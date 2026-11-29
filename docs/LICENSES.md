@@ -30,3 +30,7 @@ The versions below were observed through the npm registry on 2026-11-29. None wa
 | [json-render](https://json-render.dev/docs/ai-sdk) | 0.23.2 for core/react | Apache-2.0. Core peers Zod ^4, React package peers React ^19.2.3. Consult official catalog and integration contracts when adopting. |
 | [Zod](https://zod.dev/) | 4.6.7 | MIT. |
 | [Vitest](https://vitest.dev/) | 5.1.2 | MIT. Node ^22.12, ^24 or ≥26, with Vite ^6.4, ^7 or ^8. |
+
+## Phase 2 typography studio
+
+DM Sans, Manrope, Space Grotesk, Playfair Display, Noto Sans JP and Noto Serif JP were checked against the [Google Fonts upstream OFL directories](https://github.com/google/fonts/tree/main/ofl). Each declares SIL OFL 1.1. The studio loads selected families from the [Google Fonts CSS2 API](https://developers.google.com/fonts/docs/css2). The build bundles the same Inter Latin WOFF2 as Phase 1. The CSS export references the selected Google Fonts and leaves their binaries on the serving host.

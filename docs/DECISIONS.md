@@ -20,3 +20,10 @@
 - Generate the three supplied desktop briefs separately and keep them in `art/concepts/`. The production image tool did not expose an exact model identifier. Use an original SVG for the interactive optical study. The public-facing effect is SVG rotation and color filtering.
 - Add only Playwright `1.65.1` and its locked `playwright-core@1.65.1` for QA. Verify against system Chromium `156.0.8078.79`. Node `24.22.3`, npm `11.19.1`, pnpm `11.25.0`, Python `3.12.14` and Git `2.56.1` were observed on Debian 13. See [license matrix](LICENSES.md).
 - Build a portable HTML file in addition to the three HTTP routes because the managed preview relay did not start and this environment exposes no HTTP portal. The approval gate is unchanged.
+
+## Phase 2 — V1 design system
+
+- Owner selected V1 Editorial Index and requested Phase 2 on the existing `phase-0-1/design-review` branch. Keep the V1–V3 comparison routes and original captures available.
+- Share one light/dark button and one first-paint theme initialization across the site and review surfaces. Initial preference follows the device. An explicit choice is stored in the browser. Explicit review URL parameters support reproducing screenshot states.
+- Keep the typography studio at `/design-system/`, outside the ordinary navigation. Use the rendered V1 home as a same-origin preview, preserving the real grid, breakpoints, and content. Scope text adjustments to display, heading, body and label roles, with shell-level margin and padding controls.
+- The owner chose browser-loaded Google Fonts and CSS export. The six designer-selected font families load through the official CSS2 service on selection, and the export includes CSS2 imports and custom-property overrides. Keep the default locally bundled Inter and platform Japanese fallback. Exported settings remain an explicit adoption step.

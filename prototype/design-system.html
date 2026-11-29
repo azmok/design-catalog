@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>タイポグラフィ・スタジオ · FORM / ARCHIVE.</title>
+  <script src="/assets/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/studio.css">
+  <script type="module" src="/assets/studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="shell">
+    <header class="masthead studio-header">
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span> FORM / ARCHIVE.</a>
+      <div class="tools">
+        <a class="studio-back" href="/">サイトを見る</a>
+        <button type="button" class="icon" data-theme-toggle></button>
+      </div>
+    </header>
+    <main id="main" class="studio">
+      <div class="studio-heading">
+        <p class="eyebrow">V1 Editorial Index / 制作・レビュー</p>
+        <h1>タイポグラフィ・スタジオ<span>。</span></h1>
+      </div>
+      <div class="studio-layout">
+        <section class="studio-preview" aria-labelledby="preview-title">
+          <div class="studio-preview-header">
+            <h2 id="preview-title">V1 プレビュー</h2>
+            <div class="studio-preview-tools">
+              <label class="studio-field">画面幅
+                <select id="preview-width">
+                  <option value="fit">表示幅に合わせる</option>
+                  <option value="390">390 px</option>
+                  <option value="768">768 px</option>
+                  <option value="1440">1440 px</option>
+                </select>
+              </label>
+              <label class="studio-field">言語
+                <select id="preview-language"><option value="en">EN</option><option value="ja">JA</option></select>
+              </label>
+            </div>
+          </div>
+          <div class="studio-measurement">
+            <label><input id="show-box" type="checkbox" checked> 余白を図示</label>
+            <div class="studio-legend" aria-label="凡例">
+              <span class="legend-margin">マージン</span>
+              <span class="legend-padding">パディング</span>
+            </div>
+            <output id="box-output" aria-label="選択範囲の実測値"></output>
+          </div>
+          <div id="preview-stage" class="studio-stage">
+            <iframe id="type-preview" title="FORM / ARCHIVE. V1 ライブプレビュー"></iframe>
+          </div>
+        </section>
+        <section class="studio-controls" aria-labelledby="controls-title">
+          <h2 id="controls-title">編集</h2>
+          <label class="studio-field">対象
+            <select id="type-target">
+              <option value="site">サイト全体</option>
+              <option value="display">ヒーロー見出し</option>
+              <option value="heading">セクション・作品見出し</option>
+              <option value="body">本文・作品説明</option>
+              <option value="label">ラベル・メタデータ</option>
+            </select>
+          </label>
+          <label class="studio-field">フォント
+            <select id="type-font"><option value="">V1の標準書体</option></select>
+          </label>
+          <p id="font-status" class="studio-status" role="status"></p>
+          <div id="type-sliders"></div>
+          <div class="studio-actions">
+            <button id="reset-target" type="button" class="action">この対象をリセット</button>
+            <button id="reset-all" type="button" class="action">すべてリセット</button>
+          </div>
+          <details class="studio-css">
+            <summary>設定CSSを表示</summary>
+            <label class="studio-field">CSS<textarea id="css-output" rows="7" readonly spellcheck="false"></textarea></label>
+          </details>
+          <button id="save-css" type="button" class="action solid" disabled>CSSを保存</button>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,6 +1,14 @@
-# Status — Phase 0–1
+# Status — Phase 2
 
-2026-11-29 · Implemented and locally reviewed. The owner has yet to select a concrete layout. **Phase 2 is gated on that approval.**
+V1 Editorial Index approved by the owner. The V1 design system and typography studio are implemented on `phase-0-1/design-review`. The owner requested this existing branch for Phase 2. Visual signoff for Phase 2 is pending.
+
+- V1 is the normal home route at `/`. `/design-system/` is a direct-entry studio for creation and review. Phase 1 routes and screenshots remain available.
+- The shared theme button initializes before styles, follows the system by default, persists the explicit setting in the browser, and syncs on the studio preview.
+- Seven typography and spacing controls are available for the site shell and four text roles. The actual V1 page supports responsive widths, EN/JA and a box overlay. A local draft can be downloaded as CSS for adoption.
+- Six verified Google Fonts families may be requested by the editor through the CSS2 API. Fonts are applied after a browser font-face load, and a failure leaves the applied family available.
+- Browser captures and validation commands are in [art/phase-2](../art/phase-2/README.md).
+
+## Phase 0–1 record — 2026-11-29
 
 ## Deliverables
 

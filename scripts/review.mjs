@@ -1,31 +1,16 @@
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { readFile, stat, mkdir } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { serveReviewBuild } from './review-server.mjs';
 
 const checkout = fileURLToPath(new URL('../', import.meta.url));
-const dist = join(checkout, 'dist');
 const review = join(checkout, 'art/review');
-const mime = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', woff2: 'font/woff2' };
-const server = createServer(async (req, res) => {
-  const path = resolve(dist, '.' + new URL(req.url, 'http://localhost').pathname);
-  try {
-    assert(path === dist || path.startsWith(dist + '/'));
-    const isDir = (await stat(path)).isDirectory();
-    const file = isDir ? join(path, 'index.html') : path;
-    res.setHeader('Content-Type', mime[file.split('.').pop()] ?? 'application/octet-stream');
-    res.end(await readFile(file));
-  } catch {
-    res.writeHead(404).end('Not found');
-  }
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-const url = 'http://127.0.0.1:' + server.address().port;
+const { server, url } = await serveReviewBuild(checkout);
 const browser = await chromium.launch({ executablePath: process.env.REVIEW_CHROMIUM });
 const errors = [];
-const languageTheme = ['', '?theme=dark', '?lang=ja', '?lang=ja&theme=dark'];
+const languageTheme = ['?theme=light', '?theme=dark', '?lang=ja&theme=light', '?lang=ja&theme=dark'];
 const sizes = [[1440,1000], [768,1024], [390,844], [320,844], [1024,900]];
 const variants = ['v1', 'v2', 'v3'];
 let assertions = 0;
@@ -50,7 +35,7 @@ try {
         const dimensions = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth, document.querySelector('h1').scrollWidth, document.querySelector('h1').clientWidth]);
         check(dimensions[0], dimensions[1], variant + ' document overflow ' + width + suffix);
         check(dimensions[2], dimensions[3], variant + ' title overflow ' + width + suffix);
-        if ([1440,768,390].includes(width)) {
+        if (process.env.REVIEW_CAPTURE !== '0' && [1440,768,390].includes(width)) {
           const file = `${variant}-${width}x${height}-${ja ? 'ja' : 'en'}-${dark ? 'dark' : 'light'}`;
           await page.screenshot({ path: join(review, file + '.png'), animations: 'disabled' });
           if (width === 1440 && index === 0) {
@@ -62,7 +47,7 @@ try {
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(url + '/design-review/' + variant + '/');
+    await page.goto(url + '/design-review/' + variant + '/?theme=light');
     const angle = page.locator('.exhibition [data-knob="angle"]');
     await angle.focus();
     await angle.press('End');
@@ -122,7 +107,7 @@ try {
       }
       await page.keyboard.press('Escape');
     }
-    await page.locator('a[aria-label="Dark theme"]').click();
+    await page.getByRole('button', { name: 'Dark theme' }).click();
     await page.getByRole('link', { name: '日本語に切り替え' }).click();
     await page.getByRole('navigation', { name: 'レイアウト比較' }).getByRole('link', { name: 'V2 Featured Exhibition' }).click();
     check(await page.locator('html').getAttribute('data-theme'), 'dark', 'theme survives layout switch');
