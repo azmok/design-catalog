@@ -1,6 +1,6 @@
 # Status — Phase 2
 
-V1 Editorial Index approved by the owner. The V1 design system and typography studio are implemented on `phase-0-1/design-review`. The owner requested this existing branch for Phase 2. Visual signoff for Phase 2 is pending.
+V1 Editorial Index approved by the owner. The V1 design system and typography studio are implemented on `phase-2/v1-design-system`. The branch starts from the merged Phase 0–1 snapshot. Visual signoff for Phase 2 is pending.
 
 - V1 is the normal home route at `/`. `/design-system/` is a direct-entry studio for creation and review. Phase 1 routes and screenshots remain available.
 - The shared theme button initializes before styles, follows the system by default, persists the explicit setting in the browser, and syncs on the studio preview.

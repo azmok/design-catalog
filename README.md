@@ -37,10 +37,12 @@ Open `http://127.0.0.1:4173/design-review/v1/`. The review navigation also opens
 
 ## Phase 2 — V1 design system
 
-Run `npm run build` and start the local HTTP server above. Open [the V1 site](http://127.0.0.1:4173/) or the [typography studio](http://127.0.0.1:4173/design-system/) directly. The studio is for production and review work and has a separate entry point.
+Check out `phase-2/v1-design-system`, run `npm run build`, and start the local HTTP server above. Open [the V1 site](http://127.0.0.1:4173/) or the [typography studio](http://127.0.0.1:4173/design-system/) directly. The studio is for production and review work and has a separate entry point.
 
 Use the theme button on either page to switch between light and dark. It follows the device preference on the first visit and remembers an explicit choice in the browser. The studio shows the actual V1 site, with adjustable viewport widths, EN/JA, and a margin and padding overlay.
 
 Select the entire site or a typography role before editing. The site-wide spacing controls adjust the page shell. Role-specific controls apply to the supported text elements of that role. Google Fonts load on selection and are used in the preview. **CSSを保存** downloads the current overrides as `form-archive-typography.css`. To adopt a set of overrides, load the saved stylesheet after `assets/style.css`. The studio draft is held in the current session until exported.
 
 [Phase 2 screenshots and validation](art/phase-2/README.md)
+
+Netlify builds this branch with `npm run build` and serves `dist/`. The preview includes the same home and studio paths.

@@ -2,6 +2,8 @@
 
 Each phase: read core and decisions -> inspect repo -> plan small changes -> implement -> run checks -> capture evidence -> update STATUS/DECISIONS -> commit if authorized -> report. Do not skip design gates. Use git branches or commits following repo rules; never deploy or push to unrelated production. If blocked, implement safe independent work and report exact blocker. Screenshots are from real running UI, not image-generated mockups.
 
+Start each phase on its own `phase-N/<short-name>` branch from the prior approved snapshot. Keep reviewed phase branches available for comparison and recovery. The initial Phase 0–1 review was collected in `phase-0-1/design-review`. Phase 2 uses `phase-2/v1-design-system`.
+
 | Phase | Deliverable | Acceptance / gate |
 |---|---|---|
 | 0 Discovery | repo audit, version/license matrix, environment, setup | install/build baseline; no secrets; report constraints |

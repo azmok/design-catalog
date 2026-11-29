@@ -19,5 +19,7 @@ Read all files, inspect the current repository, then execute Phase 0 and Phase 1
 
 After each approved phase, use the next prompt in `prompts/CLI_PHASES.md`. Implement, test, capture screenshots, update documentation, and commit. No changes to other projects or production deployments. Main-branch push only when repository and remote are confirmed and owner has authorized it; follow existing AI Brains rules where applicable. Never push secrets or proprietary source to public repositories.
 
+Create a separate `phase-N/<short-name>` branch before starting each phase. Branch from the last approved phase, using `main` when that snapshot has been merged. Keep the phase branches as review and recovery points.
+
 ## v2 entry prompt
 Copy `prompts/START_CLI.md` into the CLI agent. `README.md` preserves the approved manifesto. Earlier PRISM reference remains unchanged and subordinate to the parent project.

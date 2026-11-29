@@ -23,7 +23,7 @@
 
 ## Phase 2 — V1 design system
 
-- Owner selected V1 Editorial Index and requested Phase 2 on the existing `phase-0-1/design-review` branch. Keep the V1–V3 comparison routes and original captures available.
+- Owner selected V1 Editorial Index. The work was first saved on `phase-0-1/design-review`, then moved into the dedicated `phase-2/v1-design-system` branch from the merged Phase 0–1 snapshot. Start future phases on their own branches. Keep the V1–V3 comparison routes and original captures available.
 - Share one light/dark button and one first-paint theme initialization across the site and review surfaces. Initial preference follows the device. An explicit choice is stored in the browser. Explicit review URL parameters support reproducing screenshot states.
 - Keep the typography studio at `/design-system/`, outside the ordinary navigation. Use the rendered V1 home as a same-origin preview, preserving the real grid, breakpoints, and content. Scope text adjustments to display, heading, body and label roles, with shell-level margin and padding controls.
 - The owner chose browser-loaded Google Fonts and CSS export. The six designer-selected font families load through the official CSS2 service on selection, and the export includes CSS2 imports and custom-property overrides. Keep the default locally bundled Inter and platform Japanese fallback. Exported settings remain an explicit adoption step.
