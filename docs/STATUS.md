@@ -4,11 +4,11 @@
 
 ## Deliverables
 
-- Base checkout `4faa0b8`, local branch `phase-0-1/design-review`. Read START_HERE, START_CLI, all canonical and referenced docs, README and CLI phase prompts. The checkout had no app, dependency lockfile, or repository agent instructions.
+- Base checkout `4faa0b8`, review branch `phase-0-1/design-review`. Read START_HERE, START_CLI, all canonical and referenced docs, README and CLI phase prompts. The checkout had no app, dependency lockfile, or repository agent instructions.
 - Three routes under `/design-review/v1/`, `/design-review/v2/`, and `/design-review/v3/`. The same 6 works cover all 5 disciplines and include a dedicated scroll study, typography and swatches. All 6 previews can be operated. Free and premium-candidate details state present availability.
 - Build output `dist/form-archive-review.html` opens as a portable single-file review. The URL-based routes are also available in the static build.
 - 39 actual browser screenshots in [art/review](../art/review/README.md) and 3 generated concept studies in `art/concepts/`. Provenance and exact dimensions are in `art/manifest.json`.
-- Reviewed references, dependency versions and licenses are in [DECISIONS.md](DECISIONS.md) and [LICENSES.md](LICENSES.md). No deployment, remote push, payment service, or API credentials.
+- Reviewed references, dependency versions and licenses are in [DECISIONS.md](DECISIONS.md) and [LICENSES.md](LICENSES.md). The owner authorized saving the review branch to GitHub for comparison and local cloning. No deployment, payment service, or API credentials.
 
 ## Commands and observations
 
