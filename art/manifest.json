@@ -438,6 +438,46 @@
       "width": 1440,
       "height": 1000,
       "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/phase-2/studio-1440x1000-dark.png",
+      "purpose": "Phase 2 layout and typography studio review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Private review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/phase-2/studio-1440x1000-light.png",
+      "purpose": "Phase 2 layout and typography studio review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Private review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/phase-2/studio-390x844-controls.png",
+      "purpose": "Phase 2 layout and typography studio review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Private review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/phase-2/studio-390x844-preview.png",
+      "purpose": "Phase 2 layout and typography studio review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Private review of original prototype with bundled OFL Inter."
     }
   ]
 }

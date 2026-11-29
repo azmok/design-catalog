@@ -1,15 +1,15 @@
+import { mountThemeToggle } from './theme.js';
 import { categories, palette, variants, works } from './fixtures.js';
 
 const params = new URLSearchParams(location.search);
+const site = document.body.hasAttribute('data-site');
 const offline = document.body.hasAttribute('data-offline');
 const selectedLayout = params.get('layout');
 const variant = offline && variants.some(([key]) => key === selectedLayout) ? selectedLayout : document.body.dataset.variant;
 document.body.className = variant;
-document.title = variants.find(([key]) => key === variant)[1] + ' · FORM / ARCHIVE.';
+document.title = site ? 'FORM / ARCHIVE.' : variants.find(([key]) => key === variant)[1] + ' · FORM / ARCHIVE.';
 const ja = params.get('lang') === 'ja';
-const dark = params.get('theme') === 'dark';
 document.documentElement.lang = ja ? 'ja' : 'en';
-document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 const t = (en, jp) => ja ? jp : en;
 const localized = (pair) => pair[ja ? 1 : 0];
 const categoryName = (id) => categories.find(([key]) => key === id)[ja ? 2 : 1];
@@ -22,17 +22,16 @@ const pathFor = (layout, search = params) => {
     return '?' + localSearch.toString();
   }
   const query = search.toString();
-  return '/design-review/' + layout + '/' + (query ? '?' + query : '');
+  return (site ? '/' : '/design-review/' + layout + '/') + (query ? '?' + query : '');
 };
 const withParam = (name, value) => {
-  const search = new URLSearchParams(params);
+  const search = new URLSearchParams(location.search);
+  search.set('theme', document.documentElement.dataset.theme);
   if (value) search.set(name, value);
   else search.delete(name);
   return pathFor(variant, search) + location.hash;
 };
 
-const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>';
-const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>';
 const searchIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>';
 
 function prism() {
@@ -95,10 +94,10 @@ function thumbnail(work) {
 
 const [feature, ...collection] = works;
 const manifesto = `<strong>Beauty is not decoration.<br>Function is not a compromise.</strong>
-  <p lang="ja">美しさは装飾ではない。<br>機能性は美しさを犠牲にする理由ではない。<br>デザインと技術の両方を追求し、触れることそのものが喜びになるデジタル体験を作る。</p>
-  <p>DISCOVER / EXPERIENCE / UNDERSTAND / CUSTOMIZE / IMPLEMENT</p>
-  <p lang="ja">Pinterestのように眺めるだけでも楽しく、shadcn/uiのように実務でも使える。そして、美術館のように一つひとつの作品が丁寧に展示されている。<br>静止画だけでなく全5カテゴリにインタラクティブな体験を用意する。見るためのカタログではなく、触って研究して持ち帰れるカタログ。各コンポーネントを一つの作品として扱う。</p>
-  <p>Quality principles: Visual Excellence / Functional Elegance / Engineering Craftsmanship.</p>`;
+  <p data-type="body" lang="ja">美しさは装飾ではない。<br>機能性は美しさを犠牲にする理由ではない。<br>デザインと技術の両方を追求し、触れることそのものが喜びになるデジタル体験を作る。</p>
+  <p data-type="body">DISCOVER / EXPERIENCE / UNDERSTAND / CUSTOMIZE / IMPLEMENT</p>
+  <p data-type="body" lang="ja">Pinterestのように眺めるだけでも楽しく、shadcn/uiのように実務でも使える。そして、美術館のように一つひとつの作品が丁寧に展示されている。<br>静止画だけでなく全5カテゴリにインタラクティブな体験を用意する。見るためのカタログではなく、触って研究して持ち帰れるカタログ。各コンポーネントを一つの作品として扱う。</p>
+  <p data-type="body">Quality principles: Visual Excellence / Functional Elegance / Engineering Craftsmanship.</p>`;
 
 document.querySelector('#app').innerHTML = `
   <div class="shell">
@@ -111,20 +110,20 @@ document.querySelector('#app').innerHTML = `
       </nav>
       <div class="tools">
         <button class="icon" data-search aria-label="${t('Search the archive', 'アーカイブを検索')}">${searchIcon}</button>
-        <a class="icon locale" href="${withParam('lang', ja ? '' : 'ja')}" aria-label="${ja ? 'Switch to English' : '日本語に切り替え'}" lang="${ja ? 'en' : 'ja'}">${ja ? 'EN' : 'JP'}</a>
-        <a class="icon" href="${withParam('theme', dark ? '' : 'dark')}" aria-label="${dark ? t('Light theme', 'ライトテーマ') : t('Dark theme', 'ダークテーマ')}">${dark ? sun : moon}</a>
+        <a class="icon locale" data-locale href="${withParam('lang', ja ? '' : 'ja')}" aria-label="${ja ? 'Switch to English' : '日本語に切り替え'}" lang="${ja ? 'en' : 'ja'}">${ja ? 'EN' : 'JP'}</a>
+        <button type="button" class="icon" data-theme-toggle></button>
       </div>
     </header>
-    <nav class="review-nav" aria-label="${t('Layout review', 'レイアウト比較')}">
+    ${site ? '' : `<nav class="review-nav" aria-label="${t('Layout review', 'レイアウト比較')}">
       ${variants.map(([key, name]) => `<a href="${pathFor(key)}" ${key === variant ? 'aria-current="page"' : ''}><span>${key.toUpperCase()}</span> ${name}</a>`).join('')}
-    </nav>
+    </nav>`}
     <main id="main">
       <div class="hero">
         <div class="hero-intro">
-          <p class="eyebrow hero-index"><span></span> ${t('The digital design archive', 'デジタルデザイン・アーカイブ')}</p>
-          <h1>${t('Design, in<br> its element<span>.</span>', 'デザインを、<br>その本質から<span>。</span>')}</h1>
+          <p data-type="label" class="eyebrow hero-index"><span></span> ${t('The digital design archive', 'デジタルデザイン・アーカイブ')}</p>
+          <h1 data-type="display">${t('Design, in<br> its element<span>.</span>', 'デザインを、<br>その本質から<span>。</span>')}</h1>
           <div class="hero-caption">
-            <p>${t('An archive of digital craftsmanship.', 'デジタルクラフトのためのアーカイブ。')}</p>
+            <p data-type="body">${t('An archive of digital craftsmanship.', 'デジタルクラフトのためのアーカイブ。')}</p>
             <div class="hero-actions">
               <a class="action solid" href="#archive">${t('Explore the archive', '作品を探す')}</a>
               <a class="action subtle" href="#exhibition">${t('Open a live demo', 'ライブデモを開く')}</a>
@@ -134,17 +133,17 @@ document.querySelector('#app').innerHTML = `
         <div id="exhibition" class="exhibition">
           ${prism()}
           <div class="exhibit-label">
-            <div><span class="eyebrow">${t('Featured work', '特集作品')} / 001</span>
-            <h2>Prismatic Surface</h2></div>
+            <div><span data-type="label" class="eyebrow">${t('Featured work', '特集作品')} / 001</span>
+            <h2 data-type="heading">Prismatic Surface</h2></div>
             <button data-work="${feature.id}" class="text-link">${t('View exhibit', '展示を見る')}</button>
           </div>
         </div>
       </div>
       <section id="archive" class="archive" aria-labelledby="archive-title">
         <div class="archive-heading">
-          <div><p class="eyebrow">${t('The permanent collection', '常設コレクション')}</p>
-          <h2 id="archive-title">${t('Collection', 'コレクション')}<span>.</span></h2></div>
-          <span class="collection-count">${t('05 disciplines / 06 works', '5分野 / 6作品')}</span>
+          <div><p data-type="label" class="eyebrow">${t('The permanent collection', '常設コレクション')}</p>
+          <h2 data-type="heading" id="archive-title">${t('Collection', 'コレクション')}<span>.</span></h2></div>
+          <span data-type="label" class="collection-count">${t('05 disciplines / 06 works', '5分野 / 6作品')}</span>
         </div>
         <div class="archive-layout">
           <div class="directory">
@@ -159,9 +158,9 @@ document.querySelector('#app').innerHTML = `
               <article class="work" data-id="${work.id}">
                 <button class="work-button" type="button" data-work="${work.id}">
                   ${thumbnail(work)}
-                  <span class="work-meta"><span>${categoryName(work.category)}</span><span>${access(work)}</span></span>
-                  <strong>${work.title}</strong>
-                  <span class="work-summary">${localized(work.summary)}</span>
+                  <span data-type="label" class="work-meta"><span>${categoryName(work.category)}</span><span>${access(work)}</span></span>
+                  <strong data-type="heading">${work.title}</strong>
+                  <span data-type="body" class="work-summary">${localized(work.summary)}</span>
                 </button>
               </article>`).join('')}
             </div>
@@ -170,17 +169,28 @@ document.querySelector('#app').innerHTML = `
         </div>
       </section>
       <section id="about" class="about" aria-labelledby="about-title">
-        <h2 id="about-title">${t('About the archive', 'このアーカイブについて')}</h2>
+        <h2 data-type="heading" id="about-title">${t('About the archive', 'このアーカイブについて')}</h2>
         <div>${manifesto}</div>
       </section>
     </main>
-    <footer><span>FORM / ARCHIVE.</span><a href="#about">${t('Manifesto', 'マニフェスト')}</a><span>${t('Phase 1 · Layout review', 'Phase 1・レイアウトレビュー')}</span></footer>
+    <footer><span>FORM / ARCHIVE.</span><a href="#about">${t('Manifesto', 'マニフェスト')}</a>${site ? '' : `<span>${t('Phase 1 · Layout review', 'Phase 1・レイアウトレビュー')}</span>`}</footer>
   </div>
   <dialog id="detail" aria-labelledby="detail-title">
-    <div class="detail-top"><span class="eyebrow">${t('Work study', '作品研究')}</span><form method="dialog"><button class="action" aria-label="${t('Close exhibit', '展示を閉じる')}">${t('Close', '閉じる')}</button></form></div>
+    <div class="detail-top"><span data-type="label" class="eyebrow">${t('Work study', '作品研究')}</span><form method="dialog"><button class="action" aria-label="${t('Close exhibit', '展示を閉じる')}">${t('Close', '閉じる')}</button></form></div>
     <div id="detail-body"></div>
   </dialog>`;
 
+mountThemeToggle(document.querySelector('[data-theme-toggle]'), t('Dark theme', 'ダークテーマ'));
+document.querySelector('[data-locale]').addEventListener('click', (event) => {
+  event.currentTarget.href = withParam('lang', ja ? '' : 'ja');
+});
+window.addEventListener('form-archive-theme', () => {
+  const search = new URLSearchParams(location.search);
+  document.querySelector('.wordmark').href = pathFor(variant, search);
+  document.querySelectorAll('.review-nav a').forEach((link, index) => {
+    link.href = pathFor(variants[index][0], search);
+  });
+});
 bindPrism(document.querySelector('.exhibition .prism'));
 
 let category = '';
@@ -247,11 +257,11 @@ function lab(work) {
 const dialog = document.querySelector('#detail');
 const detailBody = document.querySelector('#detail-body');
 function openWork(work) {
-  detailBody.innerHTML = `<p class="eyebrow">${categoryName(work.category)} / ${access(work)}</p>
-    <h2 id="detail-title">${work.title}</h2><p>${localized(work.summary)}</p>${lab(work)}
-    <h3>${t('Design notes', 'デザインノート')}</h3><p>${localized(work.notes)}</p>
-    <h3>${t('Access', '入手方法')}</h3>
-    <p>${work.premium
+  detailBody.innerHTML = `<p data-type="label" class="eyebrow">${categoryName(work.category)} / ${access(work)}</p>
+    <h2 data-type="heading" id="detail-title">${work.title}</h2><p data-type="body">${localized(work.summary)}</p>${lab(work)}
+    <h3 data-type="heading">${t('Design notes', 'デザインノート')}</h3><p data-type="body">${localized(work.notes)}</p>
+    <h3 data-type="heading">${t('Access', '入手方法')}</h3>
+    <p data-type="body">${work.premium
       ? t('Premium candidate. The interactive preview is open for review. The full implementation package is not yet for sale.', '有料候補。インタラクティブなプレビューを試せます。実装パッケージは販売開始前です。')
       : t('Free work. The prototype preview is available now. The reusable package is planned for a later phase.', '無料作品。現在は試作プレビューを利用できます。再利用用のパッケージは後続フェーズを予定しています。')}</p>`;
   dialog.scrollTop = 0;

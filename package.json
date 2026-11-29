@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node --check prototype/assets/app.js && node --check prototype/assets/fixtures.js",
-    "review": "node scripts/review.mjs"
+    "check": "node --check prototype/assets/app.js && node --check prototype/assets/fixtures.js && node --check prototype/assets/theme-init.js && node --check prototype/assets/theme.js && node --check prototype/assets/studio.js",
+    "review": "node scripts/review.mjs",
+    "review:design-system": "node scripts/review-design-system.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"
