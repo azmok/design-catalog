@@ -1,0 +1,443 @@
+{
+  "assets": [
+    {
+      "path": "art/concepts/v1.png",
+      "purpose": "Phase 1 private art-direction study",
+      "source": "generated",
+      "tool": "OpenAI image generation",
+      "model": null,
+      "date": "2026-11-29",
+      "prompt": "Generate a high-fidelity desktop website design concept, 1440:1000 composition, straight-on flat interface, for FORM / ARCHIVE., a curated digital craftsmanship library. Swiss International Typographic Style meets contemporary art museum. Warm off-white paper canvas, near-black ink, extremely precise asymmetric 12-column grid, huge editorial headline 'Design, in its element.', restrained indigo accent, generous negative space, small collection indices 01–05, sophisticated typography specimen and original abstract prismatic sculpture as a hero exhibit. Header: wordmark, Archive, Labs, About, search, theme. Below hero: staggered gallery of interactive UI, typography, color swatches, scroll-motion exhibits. Realistic legible hierarchy, no generic SaaS bento dashboard, no fake browser/device frame, no external logos, no copied website. Design must be credible to implement with React/CSS. One distinct concept only.\n\nA Swiss editorial museum is the structural base; integrate B digital laboratory through one expressive functional exhibit, C quiet modernism through disciplined whitespace and tactile neutrals, D avant-garde through selective oversized type. Same content across variants: FORM / ARCHIVE., Design, in its element., all five collection categories, one featured work, Explore the archive. Avoid generic SaaS cards, copied layouts, gratuitous gradients and excessive rounded rectangles. Distinct layout, consistent brand.",
+      "width": 1505,
+      "height": 1045,
+      "rightsReview": "Concept study for owner review. External publication and commercial use pending."
+    },
+    {
+      "path": "art/concepts/v2.png",
+      "purpose": "Phase 1 private art-direction study",
+      "source": "generated",
+      "tool": "OpenAI image generation",
+      "model": null,
+      "date": "2026-11-29",
+      "prompt": "Create an original premium desktop website concept for FORM / ARCHIVE., 1440:1000 composition. Warm off-white editorial museum shell with a near-black matte featured exhibit stage, exquisite restrained typography, precise technical metadata, thin rules, luminous physically inspired glass/shader artwork in one featured exhibit, generous breathing room, asymmetric editorial composition. Show five disciplines GenUI, Components, Typography, Color Palettes, Animation. High-end design engineering studio, not neon cyberpunk, not a dashboard of repetitive cards. Clear navigation and functional browsing. No copied logos, mockup frames or illegible filler.\n\nA Swiss editorial museum is the structural base; integrate B digital laboratory through one expressive functional exhibit, C quiet modernism through disciplined whitespace and tactile neutrals, D avant-garde through selective oversized type. Same content across variants: FORM / ARCHIVE., Design, in its element., all five collection categories, one featured work, Explore the archive. Avoid generic SaaS cards, copied layouts, gratuitous gradients and excessive rounded rectangles. Distinct layout, consistent brand.",
+      "width": 1505,
+      "height": 1045,
+      "rightsReview": "Concept study for owner review. External publication and commercial use pending."
+    },
+    {
+      "path": "art/concepts/v3.png",
+      "purpose": "Phase 1 private art-direction study",
+      "source": "generated",
+      "tool": "OpenAI image generation",
+      "model": null,
+      "date": "2026-11-29",
+      "prompt": "Create a refined digital design museum website, FORM / ARCHIVE., desktop 1440:1000. Warm ivory canvas, natural graphite text, museum wall-like layout, oversized type paired with quiet captions, tactile geometric artworks, dramatic whitespace, subtle monochrome rhythm, small functional navigation. Distinct collection index and real-looking exhibit tiles. Quiet Japanese modernist influence without cliché. Original and buildable; no device mockup, no imitation of existing sites.\n\nA Swiss editorial museum is the structural base; integrate B digital laboratory through one expressive functional exhibit, C quiet modernism through disciplined whitespace and tactile neutrals, D avant-garde through selective oversized type. Same content across variants: FORM / ARCHIVE., Design, in its element., all five collection categories, one featured work, Explore the archive. Avoid generic SaaS cards, copied layouts, gratuitous gradients and excessive rounded rectangles. Distinct layout, consistent brand.",
+      "width": 1505,
+      "height": 1045,
+      "rightsReview": "Concept study for owner review. External publication and commercial use pending."
+    },
+    {
+      "path": "prototype/assets/prismatic.svg",
+      "purpose": "Interactive Prismatic Surface preview",
+      "source": "original SVG authored for this repository",
+      "date": "2026-11-29",
+      "width": 720,
+      "height": 510,
+      "alt": {
+        "en": "An indigo optical sculpture with folded, translucent facets",
+        "ja": "折り重なる半透明の面を持つ藍色のオブジェ"
+      },
+      "rightsReview": "Project-owned source pending owner license decision."
+    },
+    {
+      "path": "art/review/v1-1440x1000-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-1440x1000-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-1440x1000-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-1440x1000-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-390x844-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-390x844-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-390x844-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-390x844-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-768x1024-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-768x1024-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-768x1024-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-768x1024-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v1-collection.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-1440x1000-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-1440x1000-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-1440x1000-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-1440x1000-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-390x844-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-390x844-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-390x844-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-390x844-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-768x1024-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-768x1024-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-768x1024-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-768x1024-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v2-collection.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-1440x1000-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-1440x1000-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-1440x1000-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-1440x1000-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-390x844-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-390x844-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-390x844-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-390x844-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 390,
+      "height": 844,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-768x1024-en-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-768x1024-en-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-768x1024-ja-dark.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-768x1024-ja-light.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 768,
+      "height": 1024,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    },
+    {
+      "path": "art/review/v3-collection.png",
+      "purpose": "Phase 1 responsive layout review",
+      "source": "browser screenshot",
+      "tool": "Playwright 1.65.1 / Chromium 156.0.8078.79",
+      "date": "2026-11-29",
+      "width": 1440,
+      "height": 1000,
+      "rightsReview": "Internal review of original prototype with bundled OFL Inter."
+    }
+  ]
+}
