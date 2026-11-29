@@ -16,3 +16,21 @@ Pinterestのように眺めるだけでも楽しく、shadcn/uiのように実�
 Quality principles: Visual Excellence / Functional Elegance / Engineering Craftsmanship. The manifesto must appear verbatim in README and in the About page (localized presentation, original English and Japanese preserved).
 
 Start with `START_HERE.md`; copy the first prompt from `prompts/START_CLI.md`.
+
+## Phase 1 prototype review
+
+Clone this review branch and build it with Node.js 20 or newer.
+
+```sh
+git clone --branch phase-0-1/design-review --single-branch https://github.com/azmok/design-catalog.git
+cd design-catalog
+npm run build
+```
+
+Open `dist/form-archive-review.html` in a browser and switch between the three layouts using the review navigation. To preview the separate routes over HTTP, run the following from the checkout with Python 3.
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+Open `http://127.0.0.1:4173/design-review/v1/`. The review navigation also opens `v2/` and `v3/`. The full evaluation and screenshot index are in [art/review/README.md](art/review/README.md). Test commands and the approval gate are in [docs/STATUS.md](docs/STATUS.md).
