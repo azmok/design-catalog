@@ -1,0 +1,552 @@
+[
+  {
+    "id": 1,
+    "title": "Open Intelligent UI — CopilotKit",
+    "path": "assets/preview-001.png",
+    "image_url": "https://docs.copilotkit.ai/images/generative-ui/chat-plus-surface.png",
+    "source_url": "https://docs.copilotkit.ai/learn/generative-ui",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 2,
+    "title": "json-render — Vercel Labs",
+    "path": "assets/preview-002.png",
+    "image_url": "https://devio2024-media.developers.io/image/upload/f_auto/q_auto/v1774248551/2026/03/23/yzgluvf5yebbo5vzjbf1.png",
+    "source_url": "https://dev.classmethod.jp/articles/mcpapps-20260323/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 3,
+    "title": "Tambo",
+    "path": "assets/preview-003.png",
+    "image_url": "https://ph-files.imgix.net/021f1987-c37e-4cbf-95e6-84c8e78108c9.png?auto=format&fit=crop",
+    "source_url": "https://www.producthunt.com/products/tambo",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 4,
+    "title": "assistant-ui",
+    "path": "assets/preview-004.png",
+    "image_url": "https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/yonom-assistant-ui-thumbnail-2x.webp",
+    "source_url": "https://www.builtatlightspeed.com/theme/yonom-assistant-ui",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 5,
+    "title": "A2UI — Google",
+    "path": "assets/preview-005.png",
+    "image_url": "https://storage.googleapis.com/gweb-cloudblog-publish/images/2-maps-ge.max-2200x2200.png",
+    "source_url": "https://cloud.google.com/blog/topics/developers-practitioners/guide-to-gemini-enterprise-and-a2ui-integration",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 6,
+    "title": "Affect UI",
+    "path": "assets/preview-006.png",
+    "image_url": "",
+    "source_url": "https://www.affectui.com/",
+    "kind": "page_capture_pending",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 7,
+    "title": "Aceternity UI",
+    "path": "assets/preview-007.png",
+    "image_url": "https://dev.api.uiscore.io/459/desktop-8f82e548-6dc7-49e0-ab52-6c25923807f7.jpg",
+    "source_url": "https://library.uiscore.io/Design%20Kits/Aceternity%20UI",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 8,
+    "title": "Magic UI",
+    "path": "assets/preview-008.png",
+    "image_url": "https://www.shadcn.io/_next/image?q=75&url=https%3A%2F%2Fwww.shadcn.io%2Ftemplate%2Fmagicuidesign-magicui-thumbnail-2x.webp&w=3840",
+    "source_url": "https://www.shadcn.io/template/magicuidesign-magicui",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 9,
+    "title": "Tremor",
+    "path": "assets/preview-009.png",
+    "image_url": "https://medevel.com/content/images/size/w1000/2023/03/Screenshot-2023-03-17-at-06.11.39.png",
+    "source_url": "https://medevel.com/tremor-dashboard-react/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 10,
+    "title": "Cult UI",
+    "path": "assets/preview-010.png",
+    "image_url": "https://cdn.shadcn.io/directories/awesome/tools/cult-ui/screenshot.webp?v=1777392204139",
+    "source_url": "https://www.shadcn.io/awesome/item/cult-ui",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 11,
+    "title": "SmoothUI",
+    "path": "assets/preview-011.png",
+    "image_url": "https://collections.designzig.com/_astro/smooth-ui-screenshot.DrkL9dSn_YQIMd.webp",
+    "source_url": "https://collections.designzig.com/smooth-ui/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 12,
+    "title": "HeroUI v3",
+    "path": "assets/preview-012.png",
+    "image_url": "https://shot.huntscreens.com/fd3ee0ad-a15b-4c12-8fb8-d161fb8e6fd6_large.webp",
+    "source_url": "https://huntscreens.com/products/heroui",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 13,
+    "title": "Motion Primitives",
+    "path": "assets/preview-013.png",
+    "image_url": "https://cdn.allutilitycss.com/at-assets/preview-images/premitives-ui.png",
+    "source_url": "https://allutilitycss.com/tools/motion-primitives/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 14,
+    "title": "Skiper UI",
+    "path": "assets/preview-014.png",
+    "image_url": "https://eliteai.tools/storage/tools/skiper-ui/screenshot.webp",
+    "source_url": "https://eliteai.tools/tool/skiper-ui",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 15,
+    "title": "coss ui（旧Origin UI）",
+    "path": "assets/preview-015.png",
+    "image_url": "https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/coss-coss-ui-thumbnail-2x.webp",
+    "source_url": "https://shadcntemplates.com/theme/coss-coss-ui",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 16,
+    "title": "Kokonut UI",
+    "path": "assets/preview-016.png",
+    "image_url": "https://collections.designzig.com/_astro/kokonut-ui-screenshot.mkxS-b3Y_Z4fdv2.webp",
+    "source_url": "https://collections.designzig.com/kokonut-ui/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 17,
+    "title": "React Bits",
+    "path": "assets/preview-017.png",
+    "image_url": "https://reactscript.com/wp-content/uploads/2025/09/animated-components-bits.webp",
+    "source_url": "https://reactscript.com/animated-components-bits/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 18,
+    "title": "glasscn",
+    "path": "assets/preview-018.png",
+    "image_url": "",
+    "source_url": "https://glasscn.app/docs",
+    "kind": "page_capture_pending",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 19,
+    "title": "GlassCN UI",
+    "path": "assets/preview-019.png",
+    "image_url": "https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/itsjavi-glasscn-ui-thumbnail-2x.webp",
+    "source_url": "https://shadcntemplates.com/theme/itsjavi-glasscn-ui",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 20,
+    "title": "Glassy Liquid",
+    "path": "assets/preview-020.png",
+    "image_url": "",
+    "source_url": "https://9und30.github.io/glassy-liquid/",
+    "kind": "page_capture_pending",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 21,
+    "title": "Liquid Glass（StarKnightt）",
+    "path": "assets/preview-021.png",
+    "image_url": "",
+    "source_url": "https://github.com/StarKnightt/liquid-glass",
+    "kind": "page_capture_pending",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 22,
+    "title": "coss ui — 基本コンポーネント",
+    "path": "assets/preview-022.png",
+    "image_url": "https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/coss-coss-ui-thumbnail-2x.webp",
+    "source_url": "https://shadcntemplates.com/theme/coss-coss-ui",
+    "kind": "search_image",
+    "reused_from": 15,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 23,
+    "title": "Cult UI — 高品質なビジュアル",
+    "path": "assets/preview-023.png",
+    "image_url": "https://cdn.shadcn.io/directories/awesome/tools/cult-ui/screenshot.webp?v=1777392204139",
+    "source_url": "https://www.shadcn.io/awesome/item/cult-ui",
+    "kind": "search_image",
+    "reused_from": 10,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 24,
+    "title": "Motion Primitives — 自然な状態遷移",
+    "path": "assets/preview-024.png",
+    "image_url": "https://cdn.allutilitycss.com/at-assets/preview-images/premitives-ui.png",
+    "source_url": "https://allutilitycss.com/tools/motion-primitives/",
+    "kind": "search_image",
+    "reused_from": 13,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 25,
+    "title": "glasscn — 光学的な質感",
+    "path": "assets/preview-025.png",
+    "image_url": "",
+    "source_url": "https://glasscn.app/docs",
+    "kind": "page_capture_pending",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 26,
+    "title": "Tremor — データビジュアライゼーション",
+    "path": "assets/preview-026.png",
+    "image_url": "https://medevel.com/content/images/size/w1000/2023/03/Screenshot-2023-03-17-at-06.11.39.png",
+    "source_url": "https://medevel.com/tremor-dashboard-react/",
+    "kind": "search_image",
+    "reused_from": 9,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 27,
+    "title": "Kokonut UI — AIインターフェース",
+    "path": "assets/preview-027.png",
+    "image_url": "https://collections.designzig.com/_astro/kokonut-ui-screenshot.mkxS-b3Y_Z4fdv2.webp",
+    "source_url": "https://collections.designzig.com/kokonut-ui/",
+    "kind": "search_image",
+    "reused_from": 16,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 28,
+    "title": "21st.dev",
+    "path": "assets/preview-028.png",
+    "image_url": "https://collections.designzig.com/_astro/21st-dev-screenshot.BPKUUxi4_8Tm9P.webp",
+    "source_url": "https://collections.designzig.com/21st-dev/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 29,
+    "title": "Aestheta — Design Factory",
+    "path": "assets/preview-029.png",
+    "image_url": "",
+    "source_url": "https://aestheta.ai/classic",
+    "kind": "page_capture_pending",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 30,
+    "title": "Linear",
+    "path": "assets/preview-030.png",
+    "image_url": "https://assets.designmd.directory/cdn-cgi/image/width%3D640%2Cformat%3Dwebp/designmd/thumbnails/linear-design-md.webp",
+    "source_url": "https://designmd.directory/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 31,
+    "title": "Vercel",
+    "path": "assets/preview-031.png",
+    "image_url": "https://cdnimg.co/1365d92d-e2c4-4b0d-8a9a-6d0e2db08842/screenshots/32ada6e8-7e42-4142-8115-2efff31c71bb/website-dev-tools-vercel-homepage.jpg",
+    "source_url": "https://www.digitaltoolpad.com/blog/website-dev-tools",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 32,
+    "title": "Apple",
+    "path": "assets/preview-032.png",
+    "image_url": "https://images.squarespace-cdn.com/content/v1/6303b79c27736455120cce67/1668642807604-RZ4807I2DITIVBFOAXTW/image-asset.jpeg",
+    "source_url": "https://originalbox.co/blog/minimal-website-design-examples",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 33,
+    "title": "Stripe",
+    "path": "assets/preview-033.png",
+    "image_url": "https://pbs.twimg.com/media/Fg0honhXkAEh1gQ.png",
+    "source_url": "https://x.com/levelsio/status/1927833700504326581",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 34,
+    "title": "FORM / ARCHIVE — ブランドコンセプト",
+    "path": "assets/preview-034.png",
+    "image_url": "https://cdn.promptden.com/images/77a0066d-371d-47e8-9fc4-9aad05d2c6cc.jpg",
+    "source_url": "https://promptden.com/inspiration/midjourney/fluid%2Ball",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 35,
+    "title": "COLLECTION 01 — Generative UI",
+    "path": "assets/preview-035.png",
+    "image_url": "https://cdn.dribbble.com/userupload/43120147/file/original-d83f7d42cb2d2e254eba86ddbfcaeb3f.png?resize=%7Bwidth%7Dx%7Bheight%7D&vertical=center",
+    "source_url": "https://dribbble.com/shots/25963620-Fuse-AI-Dashboard-Overview-Interface-AI",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 36,
+    "title": "COLLECTION 02 — Components",
+    "path": "assets/preview-036.png",
+    "image_url": "https://nwnasmoivmpcejtijhxs.supabase.co/storage/v1/object/public/optimized_images/fcda8e80-ec72-4e02-be54-69e6d7ceed43.webp",
+    "source_url": "https://app.setproduct.com/components/card?imageId=de2ac954-d354-408b-8eaf-55b73556cda0",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 37,
+    "title": "COLLECTION 03 — Typography",
+    "path": "assets/preview-037.png",
+    "image_url": "https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg",
+    "source_url": "https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 38,
+    "title": "COLLECTION 04 — Color Palettes",
+    "path": "assets/preview-038.png",
+    "image_url": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/50de04157250301.637562b2f244e.png",
+    "source_url": "https://www.behance.net/gallery/157250301/Styling-guide",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 39,
+    "title": "COLLECTION 05 — Animation",
+    "path": "assets/preview-039.png",
+    "image_url": "https://assets.awwwards.com/awards/element/2025/02/67b4aa469b680293106787_static.jpeg",
+    "source_url": "https://www.awwwards.com/inspiration/page-transition-with-static-header-oaksun-studio",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 40,
+    "title": "Swiss Typography",
+    "path": "assets/preview-040.png",
+    "image_url": "https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg",
+    "source_url": "https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1",
+    "kind": "search_image",
+    "reused_from": 37,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 41,
+    "title": "Avant-garde",
+    "path": "assets/preview-041.png",
+    "image_url": "https://www.int.studio/site/assets/files/2315/01csr.1081x0.png",
+    "source_url": "https://www.int.studio/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 42,
+    "title": "Apple — 余白・質感・完成度",
+    "path": "assets/preview-042.png",
+    "image_url": "https://images.squarespace-cdn.com/content/v1/6303b79c27736455120cce67/1668642807604-RZ4807I2DITIVBFOAXTW/image-asset.jpeg",
+    "source_url": "https://originalbox.co/blog/minimal-website-design-examples",
+    "kind": "search_image",
+    "reused_from": 32,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 43,
+    "title": "Linear / Vercel",
+    "path": "assets/preview-043.png",
+    "image_url": "https://assets.designmd.directory/cdn-cgi/image/width%3D640%2Cformat%3Dwebp/designmd/thumbnails/linear-design-md.webp",
+    "source_url": "https://designmd.directory/",
+    "kind": "search_image",
+    "reused_from": 30,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 44,
+    "title": "Prismatic Surface",
+    "path": "assets/preview-044.png",
+    "image_url": "https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&w=1500",
+    "source_url": "https://www.lummi.ai/3d/iridescent-3d-sculpture-froya",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 45,
+    "title": "A — Editorial Museum",
+    "path": "assets/preview-045.png",
+    "image_url": "https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg",
+    "source_url": "https://tdc.org/winner/x-museum-rebranding/",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 46,
+    "title": "B — Digital Laboratory",
+    "path": "assets/preview-046.png",
+    "image_url": "https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&w=1500",
+    "source_url": "https://www.lummi.ai/3d/iridescent-3d-sculpture-froya",
+    "kind": "search_image",
+    "reused_from": 44,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 47,
+    "title": "C — Quiet Modernism",
+    "path": "assets/preview-047.png",
+    "image_url": "https://image-cdn.learnin.tw/bnextmedia/image/album/2024-07/img-1721974365-30804.jpg?output=webp&w=600",
+    "source_url": "https://www.shoppingdesign.com.tw/post/view/10621",
+    "kind": "search_image",
+    "reused_from": null,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 48,
+    "title": "D — Avant-garde Archive",
+    "path": "assets/preview-048.png",
+    "image_url": "https://www.int.studio/site/assets/files/2315/01csr.1081x0.png",
+    "source_url": "https://www.int.studio/",
+    "kind": "search_image",
+    "reused_from": 41,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 49,
+    "title": "A — Editorial Museum（確定）",
+    "path": "assets/preview-049.png",
+    "image_url": "https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg",
+    "source_url": "https://tdc.org/winner/x-museum-rebranding/",
+    "kind": "search_image",
+    "reused_from": 45,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 50,
+    "title": "B — Laboratory",
+    "path": "assets/preview-050.png",
+    "image_url": "https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&w=1500",
+    "source_url": "https://www.lummi.ai/3d/iridescent-3d-sculpture-froya",
+    "kind": "search_image",
+    "reused_from": 44,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 51,
+    "title": "C — Modernism",
+    "path": "assets/preview-051.png",
+    "image_url": "https://image-cdn.learnin.tw/bnextmedia/image/album/2024-07/img-1721974365-30804.jpg?output=webp&w=600",
+    "source_url": "https://www.shoppingdesign.com.tw/post/view/10621",
+    "kind": "search_image",
+    "reused_from": 47,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 52,
+    "title": "D — Avant-garde",
+    "path": "assets/preview-052.png",
+    "image_url": "https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg",
+    "source_url": "https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1",
+    "kind": "search_image",
+    "reused_from": 37,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 53,
+    "title": "VARIATION 01 — Editorial Index",
+    "path": "assets/preview-053.png",
+    "image_url": "https://www.int.studio/site/assets/files/2315/01csr.1081x0.png",
+    "source_url": "https://www.int.studio/",
+    "kind": "search_image",
+    "reused_from": 41,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 54,
+    "title": "VARIATION 02 — Featured Exhibition",
+    "path": "assets/preview-054.png",
+    "image_url": "https://cdn.promptden.com/images/77a0066d-371d-47e8-9fc4-9aad05d2c6cc.jpg",
+    "source_url": "https://promptden.com/inspiration/midjourney/fluid%2Ball",
+    "kind": "search_image",
+    "reused_from": 34,
+    "local_status": "not_downloaded"
+  },
+  {
+    "id": 55,
+    "title": "VARIATION 03 — Atelier Journal",
+    "path": "assets/preview-055.png",
+    "image_url": "https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg",
+    "source_url": "https://tdc.org/winner/x-museum-rebranding/",
+    "kind": "search_image",
+    "reused_from": 45,
+    "local_status": "not_downloaded"
+  }
+]

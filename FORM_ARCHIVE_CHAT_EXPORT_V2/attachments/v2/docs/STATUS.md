@@ -1,0 +1,2 @@
+# Status — v2
+Owner approved product experience, hybrid creative direction and manifesto on 2026-11-29. Updated specifications and prompts; no website implementation, actual generated artwork, dependency installation or browser tests performed. Next: Phase 0 then Phase 1 layout variations V1–V3. Await approval of concrete visual layout before Phase 2. Name, exact tokens, stack and pricing remain provisional.

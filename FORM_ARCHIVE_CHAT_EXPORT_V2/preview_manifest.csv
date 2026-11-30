@@ -1,0 +1,56 @@
+﻿id,title,path,image_url,source_url,kind,reused_from,local_status
+1,Open Intelligent UI — CopilotKit,assets/preview-001.png,https://docs.copilotkit.ai/images/generative-ui/chat-plus-surface.png,https://docs.copilotkit.ai/learn/generative-ui,search_image,,not_downloaded
+2,json-render — Vercel Labs,assets/preview-002.png,https://devio2024-media.developers.io/image/upload/f_auto/q_auto/v1774248551/2026/03/23/yzgluvf5yebbo5vzjbf1.png,https://dev.classmethod.jp/articles/mcpapps-20260323/,search_image,,not_downloaded
+3,Tambo,assets/preview-003.png,https://ph-files.imgix.net/021f1987-c37e-4cbf-95e6-84c8e78108c9.png?auto=format&fit=crop,https://www.producthunt.com/products/tambo,search_image,,not_downloaded
+4,assistant-ui,assets/preview-004.png,https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/yonom-assistant-ui-thumbnail-2x.webp,https://www.builtatlightspeed.com/theme/yonom-assistant-ui,search_image,,not_downloaded
+5,A2UI — Google,assets/preview-005.png,https://storage.googleapis.com/gweb-cloudblog-publish/images/2-maps-ge.max-2200x2200.png,https://cloud.google.com/blog/topics/developers-practitioners/guide-to-gemini-enterprise-and-a2ui-integration,search_image,,not_downloaded
+6,Affect UI,assets/preview-006.png,,https://www.affectui.com/,page_capture_pending,,not_downloaded
+7,Aceternity UI,assets/preview-007.png,https://dev.api.uiscore.io/459/desktop-8f82e548-6dc7-49e0-ab52-6c25923807f7.jpg,https://library.uiscore.io/Design%20Kits/Aceternity%20UI,search_image,,not_downloaded
+8,Magic UI,assets/preview-008.png,https://www.shadcn.io/_next/image?q=75&url=https%3A%2F%2Fwww.shadcn.io%2Ftemplate%2Fmagicuidesign-magicui-thumbnail-2x.webp&w=3840,https://www.shadcn.io/template/magicuidesign-magicui,search_image,,not_downloaded
+9,Tremor,assets/preview-009.png,https://medevel.com/content/images/size/w1000/2023/03/Screenshot-2023-03-17-at-06.11.39.png,https://medevel.com/tremor-dashboard-react/,search_image,,not_downloaded
+10,Cult UI,assets/preview-010.png,https://cdn.shadcn.io/directories/awesome/tools/cult-ui/screenshot.webp?v=1777392204139,https://www.shadcn.io/awesome/item/cult-ui,search_image,,not_downloaded
+11,SmoothUI,assets/preview-011.png,https://collections.designzig.com/_astro/smooth-ui-screenshot.DrkL9dSn_YQIMd.webp,https://collections.designzig.com/smooth-ui/,search_image,,not_downloaded
+12,HeroUI v3,assets/preview-012.png,https://shot.huntscreens.com/fd3ee0ad-a15b-4c12-8fb8-d161fb8e6fd6_large.webp,https://huntscreens.com/products/heroui,search_image,,not_downloaded
+13,Motion Primitives,assets/preview-013.png,https://cdn.allutilitycss.com/at-assets/preview-images/premitives-ui.png,https://allutilitycss.com/tools/motion-primitives/,search_image,,not_downloaded
+14,Skiper UI,assets/preview-014.png,https://eliteai.tools/storage/tools/skiper-ui/screenshot.webp,https://eliteai.tools/tool/skiper-ui,search_image,,not_downloaded
+15,coss ui（旧Origin UI）,assets/preview-015.png,https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/coss-coss-ui-thumbnail-2x.webp,https://shadcntemplates.com/theme/coss-coss-ui,search_image,,not_downloaded
+16,Kokonut UI,assets/preview-016.png,https://collections.designzig.com/_astro/kokonut-ui-screenshot.mkxS-b3Y_Z4fdv2.webp,https://collections.designzig.com/kokonut-ui/,search_image,,not_downloaded
+17,React Bits,assets/preview-017.png,https://reactscript.com/wp-content/uploads/2025/09/animated-components-bits.webp,https://reactscript.com/animated-components-bits/,search_image,,not_downloaded
+18,glasscn,assets/preview-018.png,,https://glasscn.app/docs,page_capture_pending,,not_downloaded
+19,GlassCN UI,assets/preview-019.png,https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/itsjavi-glasscn-ui-thumbnail-2x.webp,https://shadcntemplates.com/theme/itsjavi-glasscn-ui,search_image,,not_downloaded
+20,Glassy Liquid,assets/preview-020.png,,https://9und30.github.io/glassy-liquid/,page_capture_pending,,not_downloaded
+21,Liquid Glass（StarKnightt）,assets/preview-021.png,,https://github.com/StarKnightt/liquid-glass,page_capture_pending,,not_downloaded
+22,coss ui — 基本コンポーネント,assets/preview-022.png,https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/coss-coss-ui-thumbnail-2x.webp,https://shadcntemplates.com/theme/coss-coss-ui,search_image,15,not_downloaded
+23,Cult UI — 高品質なビジュアル,assets/preview-023.png,https://cdn.shadcn.io/directories/awesome/tools/cult-ui/screenshot.webp?v=1777392204139,https://www.shadcn.io/awesome/item/cult-ui,search_image,10,not_downloaded
+24,Motion Primitives — 自然な状態遷移,assets/preview-024.png,https://cdn.allutilitycss.com/at-assets/preview-images/premitives-ui.png,https://allutilitycss.com/tools/motion-primitives/,search_image,13,not_downloaded
+25,glasscn — 光学的な質感,assets/preview-025.png,,https://glasscn.app/docs,page_capture_pending,,not_downloaded
+26,Tremor — データビジュアライゼーション,assets/preview-026.png,https://medevel.com/content/images/size/w1000/2023/03/Screenshot-2023-03-17-at-06.11.39.png,https://medevel.com/tremor-dashboard-react/,search_image,9,not_downloaded
+27,Kokonut UI — AIインターフェース,assets/preview-027.png,https://collections.designzig.com/_astro/kokonut-ui-screenshot.mkxS-b3Y_Z4fdv2.webp,https://collections.designzig.com/kokonut-ui/,search_image,16,not_downloaded
+28,21st.dev,assets/preview-028.png,https://collections.designzig.com/_astro/21st-dev-screenshot.BPKUUxi4_8Tm9P.webp,https://collections.designzig.com/21st-dev/,search_image,,not_downloaded
+29,Aestheta — Design Factory,assets/preview-029.png,,https://aestheta.ai/classic,page_capture_pending,,not_downloaded
+30,Linear,assets/preview-030.png,https://assets.designmd.directory/cdn-cgi/image/width%3D640%2Cformat%3Dwebp/designmd/thumbnails/linear-design-md.webp,https://designmd.directory/,search_image,,not_downloaded
+31,Vercel,assets/preview-031.png,https://cdnimg.co/1365d92d-e2c4-4b0d-8a9a-6d0e2db08842/screenshots/32ada6e8-7e42-4142-8115-2efff31c71bb/website-dev-tools-vercel-homepage.jpg,https://www.digitaltoolpad.com/blog/website-dev-tools,search_image,,not_downloaded
+32,Apple,assets/preview-032.png,https://images.squarespace-cdn.com/content/v1/6303b79c27736455120cce67/1668642807604-RZ4807I2DITIVBFOAXTW/image-asset.jpeg,https://originalbox.co/blog/minimal-website-design-examples,search_image,,not_downloaded
+33,Stripe,assets/preview-033.png,https://pbs.twimg.com/media/Fg0honhXkAEh1gQ.png,https://x.com/levelsio/status/1927833700504326581,search_image,,not_downloaded
+34,FORM / ARCHIVE — ブランドコンセプト,assets/preview-034.png,https://cdn.promptden.com/images/77a0066d-371d-47e8-9fc4-9aad05d2c6cc.jpg,https://promptden.com/inspiration/midjourney/fluid%2Ball,search_image,,not_downloaded
+35,COLLECTION 01 — Generative UI,assets/preview-035.png,https://cdn.dribbble.com/userupload/43120147/file/original-d83f7d42cb2d2e254eba86ddbfcaeb3f.png?resize=%7Bwidth%7Dx%7Bheight%7D&vertical=center,https://dribbble.com/shots/25963620-Fuse-AI-Dashboard-Overview-Interface-AI,search_image,,not_downloaded
+36,COLLECTION 02 — Components,assets/preview-036.png,https://nwnasmoivmpcejtijhxs.supabase.co/storage/v1/object/public/optimized_images/fcda8e80-ec72-4e02-be54-69e6d7ceed43.webp,https://app.setproduct.com/components/card?imageId=de2ac954-d354-408b-8eaf-55b73556cda0,search_image,,not_downloaded
+37,COLLECTION 03 — Typography,assets/preview-037.png,https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg,https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1,search_image,,not_downloaded
+38,COLLECTION 04 — Color Palettes,assets/preview-038.png,https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/50de04157250301.637562b2f244e.png,https://www.behance.net/gallery/157250301/Styling-guide,search_image,,not_downloaded
+39,COLLECTION 05 — Animation,assets/preview-039.png,https://assets.awwwards.com/awards/element/2025/02/67b4aa469b680293106787_static.jpeg,https://www.awwwards.com/inspiration/page-transition-with-static-header-oaksun-studio,search_image,,not_downloaded
+40,Swiss Typography,assets/preview-040.png,https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg,https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1,search_image,37,not_downloaded
+41,Avant-garde,assets/preview-041.png,https://www.int.studio/site/assets/files/2315/01csr.1081x0.png,https://www.int.studio/,search_image,,not_downloaded
+42,Apple — 余白・質感・完成度,assets/preview-042.png,https://images.squarespace-cdn.com/content/v1/6303b79c27736455120cce67/1668642807604-RZ4807I2DITIVBFOAXTW/image-asset.jpeg,https://originalbox.co/blog/minimal-website-design-examples,search_image,32,not_downloaded
+43,Linear / Vercel,assets/preview-043.png,https://assets.designmd.directory/cdn-cgi/image/width%3D640%2Cformat%3Dwebp/designmd/thumbnails/linear-design-md.webp,https://designmd.directory/,search_image,30,not_downloaded
+44,Prismatic Surface,assets/preview-044.png,https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&w=1500,https://www.lummi.ai/3d/iridescent-3d-sculpture-froya,search_image,,not_downloaded
+45,A — Editorial Museum,assets/preview-045.png,https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg,https://tdc.org/winner/x-museum-rebranding/,search_image,,not_downloaded
+46,B — Digital Laboratory,assets/preview-046.png,https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&w=1500,https://www.lummi.ai/3d/iridescent-3d-sculpture-froya,search_image,44,not_downloaded
+47,C — Quiet Modernism,assets/preview-047.png,https://image-cdn.learnin.tw/bnextmedia/image/album/2024-07/img-1721974365-30804.jpg?output=webp&w=600,https://www.shoppingdesign.com.tw/post/view/10621,search_image,,not_downloaded
+48,D — Avant-garde Archive,assets/preview-048.png,https://www.int.studio/site/assets/files/2315/01csr.1081x0.png,https://www.int.studio/,search_image,41,not_downloaded
+49,A — Editorial Museum（確定）,assets/preview-049.png,https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg,https://tdc.org/winner/x-museum-rebranding/,search_image,45,not_downloaded
+50,B — Laboratory,assets/preview-050.png,https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&w=1500,https://www.lummi.ai/3d/iridescent-3d-sculpture-froya,search_image,44,not_downloaded
+51,C — Modernism,assets/preview-051.png,https://image-cdn.learnin.tw/bnextmedia/image/album/2024-07/img-1721974365-30804.jpg?output=webp&w=600,https://www.shoppingdesign.com.tw/post/view/10621,search_image,47,not_downloaded
+52,D — Avant-garde,assets/preview-052.png,https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg,https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1,search_image,37,not_downloaded
+53,VARIATION 01 — Editorial Index,assets/preview-053.png,https://www.int.studio/site/assets/files/2315/01csr.1081x0.png,https://www.int.studio/,search_image,41,not_downloaded
+54,VARIATION 02 — Featured Exhibition,assets/preview-054.png,https://cdn.promptden.com/images/77a0066d-371d-47e8-9fc4-9aad05d2c6cc.jpg,https://promptden.com/inspiration/midjourney/fluid%2Ball,search_image,34,not_downloaded
+55,VARIATION 03 — Atelier Journal,assets/preview-055.png,https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg,https://tdc.org/winner/x-museum-rebranding/,search_image,45,not_downloaded

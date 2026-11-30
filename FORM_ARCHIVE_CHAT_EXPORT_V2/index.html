@@ -1,0 +1,2068 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>FORM / ARCHIVE. — Conversation Journal</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">本文へ</a><div class="layout"><aside class="sidebar"><div class="archive-id">F / A — 001</div><h1>FORM /<br>ARCHIVE.</h1><p>Conversation Journal</p><nav><a href="#chapter-01"><span>01</span>Generative UI OSS比較</a><a href="#chapter-02"><span>02</span>美麗なコンポーネントライブラリ</a><a href="#chapter-03"><span>03</span>デザインの好み</a><a href="#chapter-04"><span>04</span>PRISMの設計</a><a href="#chapter-05"><span>05</span>FORM / ARCHIVEの構想</a><a href="#chapter-06"><span>06</span>プロジェクトコアの設計</a><a href="#chapter-07"><span>07</span>デザイン思想の承認</a><a href="#chapter-08"><span>08</span>仕様書 Version 2.0</a><a href="#chapter-09"><span>09</span>会話アーカイブの依頼</a><a href="#chapter-10"><span>10</span>仕様の見直し・共通ルール</a><a href="#chapter-11"><span>11</span>ホスティングとストレージ</a><a href="#chapter-12"><span>12</span>インフラ方針の承認</a></nav><div class="side-tools"><button id="theme-toggle" type="button" class="outline">Light / Dark</button><button id="print-button" type="button" class="outline">印刷 / PDF</button><a href="transcript.md" download>Markdown転記データ</a><a href="README.md">保存・復元ガイド</a></div></aside><main id="main"><div class="masthead"><div class="eyebrow">CONVERSATION ARCHIVE / 2026</div><h1>From idea<br>to archive.</h1><p>Generative UIから、FORM / ARCHIVE. のプロジェクトコアとインフラ方針が生まれるまで。</p><div class="mast-meta"><span>12 EXCHANGES</span><span>55 PREVIEW SLOTS</span><span>LOCAL HTML</span></div></div><div class="archive-notice"><strong>保存範囲・復元について（アーカイブ作成時の注記）</strong><p>このページは参照できる会話のユーザー発言・回答本文を手作業で転記し、図解と操作可能なUIをHTMLで再構築したものです。文章の省略・要約を目的としていませんが、公式の原本データとの一字一句の照合はできていません。過去の検索プレビュー画像、引用表示のリンク先、元のチャット画面の厳密な配置・アイコン・インタラクション状態は取得できませんでした。元画像は未取得です。再検索した参照候補を設定し、ローカル画像がなければオンライン画像を試します。取得できない場合は参照元リンクを表示します。出典・取得状況は <a href="preview_manifest.csv">preview_manifest.csv</a> を参照してください。添付された仕様書は元ファイルを同梱しています。</p><p>保存・復元手順は <a href="README.md">README.md</a> にあります。</p></div><section class="exchange" id="chapter-01"><div class="chapter"><span>01 / 12</span><h2>Generative UI OSS比較</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">Generative UIで、OpenUI以外でデザインが秀逸なossない？</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>2026/11/28(Sat)/06:28</p>
+<p>あるある！😎</p>
+<p>Generative UI系のOSSって、単にLLMがコンポーネントを動的に生成できるだけのものと、<strong>デザインシステムまで洗練されていて、生成結果そのものが美しいもの</strong>では、結構違うんよな。</p>
+<p>今回はOpenUI（ThesysのOSS）を比較基準として、以下を重視して探してみる。</p>
+<ul>
+<li>デフォルトのデザインクオリティ</li>
+<li>インタラクティブなUI生成</li>
+<li>React / Next.jsとの親和性</li>
+<li>OSSとしての自由度</li>
+<li>デザインシステムのカスタマイズ性</li>
+</ul>
+<h2>1. 特におすすめのOSS</h2>
+<figure class="preview" data-preview="1"><img src="assets/preview-001.png" data-remote="https://docs.copilotkit.ai/images/generative-ui/chat-plus-surface.png" alt="Open Intelligent UI — CopilotKit" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 001</span><strong>Open Intelligent UI — CopilotKit</strong><small>画像ファイル未保存 · <a href="https://docs.copilotkit.ai/learn/generative-ui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://docs.copilotkit.ai/learn/generative-ui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Open Intelligent UI — CopilotKit</strong> 最注目</p>
+<p>ChatGPTのGenerative UIを意識したOSS</p>
+<p>2026年10月に発表された比較的新しいプロジェクト。質問の内容に応じて、グラフ、図解、地図、計算機などを動的に生成する。今回の用途にかなり近そう。</p>
+<p><a href="https://github.com/CopilotKit/OpenIntelligentUI">GitHub</a> · <a href="https://opengenerativeui.copilotkit.ai/">ライブデモ</a></p>
+<hr />
+<figure class="preview" data-preview="2"><img src="assets/preview-002.png" data-remote="https://devio2024-media.developers.io/image/upload/f_auto/q_auto/v1774248551/2026/03/23/yzgluvf5yebbo5vzjbf1.png" alt="json-render — Vercel Labs" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 002</span><strong>json-render — Vercel Labs</strong><small>画像ファイル未保存 · <a href="https://dev.classmethod.jp/articles/mcpapps-20260323/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://dev.classmethod.jp/articles/mcpapps-20260323/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>json-render — Vercel Labs</strong></p>
+<p>ミニマル・モダン・洗練</p>
+<p>shadcn/uiとの相性が良い。JSONによる宣言的UI生成。RechartsやReact Three Fiberを組み合わせたチャットの実装例もある。独自デザインシステムを構築するなら特に有力。</p>
+<p><a href="https://github.com/vercel-labs/json-render">GitHub</a> · <a href="https://github.com/vercel-labs/json-render/tree/main/examples/chat">チャット実装例</a></p>
+<hr />
+<figure class="preview" data-preview="3"><img src="assets/preview-003.png" data-remote="https://ph-files.imgix.net/021f1987-c37e-4cbf-95e6-84c8e78108c9.png?auto=format&amp;fit=crop" alt="Tambo" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 003</span><strong>Tambo</strong><small>画像ファイル未保存 · <a href="https://www.producthunt.com/products/tambo" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.producthunt.com/products/tambo" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Tambo</strong></p>
+<p>ReactネイティブなGenerative UI</p>
+<p>登録したReactコンポーネントをAIが選択し、プロパティを生成する。専用コンポーネントライブラリも用意されている。14種類のデザインシステムを切り替えるデモも面白い。</p>
+<p><a href="https://github.com/tambo-ai/tambo">GitHub</a> · <a href="https://ui.tambo.co/">UIギャラリー</a> · <a href="https://uibase.tambo.co/">テーマ比較デモ</a></p>
+<hr />
+<figure class="preview" data-preview="4"><img src="assets/preview-004.png" data-remote="https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/yonom-assistant-ui-thumbnail-2x.webp" alt="assistant-ui" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 004</span><strong>assistant-ui</strong><small>画像ファイル未保存 · <a href="https://www.builtatlightspeed.com/theme/yonom-assistant-ui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.builtatlightspeed.com/theme/yonom-assistant-ui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>assistant-ui</strong></p>
+<p>洗練されたAIチャットインターフェース</p>
+<p>ChatGPTやClaudeのようなチャット体験を構築するのに向いている。ツール呼び出しやJSONをインタラクティブなReactコンポーネントとして描画できる。</p>
+<p><a href="https://github.com/assistant-ui/assistant-ui">GitHub</a> · <a href="https://www.assistant-ui.com/">公式サイト</a></p>
+<hr />
+<figure class="preview" data-preview="5"><img src="assets/preview-005.png" data-remote="https://storage.googleapis.com/gweb-cloudblog-publish/images/2-maps-ge.max-2200x2200.png" alt="A2UI — Google" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 005</span><strong>A2UI — Google</strong><small>画像ファイル未保存 · <a href="https://cloud.google.com/blog/topics/developers-practitioners/guide-to-gemini-enterprise-and-a2ui-integration" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://cloud.google.com/blog/topics/developers-practitioners/guide-to-gemini-enterprise-and-a2ui-integration" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>A2UI — Google</strong></p>
+<p>プラットフォーム非依存のUIプロトコル</p>
+<p>React、Flutter、Angularなどに対応。デザインそのものより、Generative UIの標準化に強みがある。将来的なマルチプラットフォーム展開に魅力的。</p>
+<p><a href="https://github.com/a2ui-project/a2ui">GitHub</a> · <a href="https://a2ui.org/">公式サイト</a></p>
+<h2>2. デザインを重視した比較</h2>
+<p>以下は機能や公開実装例をもとにした俺の主観的な評価。実際に全ライブラリをインストールして比較したわけではないよ。</p>
+<table>
+<thead>
+<tr>
+<th>OSS</th>
+<th>デザイン性</th>
+<th>表現の自由度</th>
+<th>導入しやすさ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenUI</td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+<td>★★★★☆</td>
+</tr>
+<tr>
+<td>Open Intelligent UI</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>★★★☆☆</td>
+</tr>
+<tr>
+<td>json-render</td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+</tr>
+<tr>
+<td>Tambo</td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+</tr>
+<tr>
+<td>assistant-ui</td>
+<td>★★★★☆</td>
+<td>★★★☆☆</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>A2UI</td>
+<td>★★★☆☆</td>
+<td>★★★★☆</td>
+<td>★★★☆☆</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 組み合わせると面白いUIライブラリ</h2>
+<p>Generative UIエンジン自体と、デザインを担うコンポーネントライブラリを分離するという選択肢もある。</p>
+<figure class="preview" data-preview="6"><img src="assets/preview-006.png" data-remote="" alt="Affect UI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 006</span><strong>Affect UI</strong><small>画像ファイル未保存 · <a href="https://www.affectui.com/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">参照ページ・画像取得待ち · <a href="https://www.affectui.com/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Affect UI</strong></p>
+<p>AIエージェント専用のツリー、実行履歴、アニメーションなど。</p>
+<p><a href="https://github.com/flohoeller/affectui">GitHub</a></p>
+<figure class="preview" data-preview="7"><img src="assets/preview-007.png" data-remote="https://dev.api.uiscore.io/459/desktop-8f82e548-6dc7-49e0-ab52-6c25923807f7.jpg" alt="Aceternity UI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 007</span><strong>Aceternity UI</strong><small>画像ファイル未保存 · <a href="https://library.uiscore.io/Design%20Kits/Aceternity%20UI" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://library.uiscore.io/Design%20Kits/Aceternity%20UI" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Aceternity UI</strong></p>
+<p>先進的なアニメーションや空間的な演出。</p>
+<p><a href="https://ui.aceternity.com/">公式サイト</a></p>
+<figure class="preview" data-preview="8"><img src="assets/preview-008.png" data-remote="https://www.shadcn.io/_next/image?q=75&amp;url=https%3A%2F%2Fwww.shadcn.io%2Ftemplate%2Fmagicuidesign-magicui-thumbnail-2x.webp&amp;w=3840" alt="Magic UI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 008</span><strong>Magic UI</strong><small>画像ファイル未保存 · <a href="https://www.shadcn.io/template/magicuidesign-magicui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.shadcn.io/template/magicuidesign-magicui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Magic UI</strong></p>
+<p>美しいBento Gridやモーションデザイン。</p>
+<p><a href="https://github.com/magicuidesign/magicui">GitHub</a></p>
+<figure class="preview" data-preview="9"><img src="assets/preview-009.png" data-remote="https://medevel.com/content/images/size/w1000/2023/03/Screenshot-2023-03-17-at-06.11.39.png" alt="Tremor" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 009</span><strong>Tremor</strong><small>画像ファイル未保存 · <a href="https://medevel.com/tremor-dashboard-react/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://medevel.com/tremor-dashboard-react/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Tremor</strong></p>
+<p>洗練されたグラフやデータ可視化。</p>
+<p><a href="https://github.com/tremorlabs/tremor">GitHub</a></p>
+<p>このあたりを独自コンポーネントとして登録して、AIに動的に組み立てさせる。なお、これら4つはGenerative UIエンジンそのものではない。</p>
+<h2>4. 俺ならこういう構成にする</h2>
+<p>Next.js、TypeScript、Tailwindを普段使っていることを考えると、個人的には <strong>json-renderを核にした独自Generative UI基盤</strong>が面白いと思う。</p>
+<div class="reconstructed" data-widget="architecture"><section class="demo "><div class="flow"><div class="flow-node tint"><strong>LLM / AI Agent</strong><small>GPT · Claude · Gemini · Local</small></div><div class="down">↓</div><div class="flow-node"><strong>Vercel AI SDK</strong><small>Streaming / Tool Calling</small></div><div class="down">↓</div><div class="flow-node green"><strong>json-render</strong><small>Schema / Registry / UI Renderer</small></div><div class="down">↓</div><div class="tree-leaves" style="--n:4"><div class="tree-leaf">shadcn/ui<small>Base UI</small></div><div class="tree-leaf">Magic UI<small>Motion</small></div><div class="tree-leaf">Tremor<small>Charts</small></div><div class="tree-leaf">Custom<small>Design</small></div></div><div class="down">↓</div><div class="flow-node tint"><strong>Next.js / React</strong><small>Interactive Generative Interface</small></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>この構成なら、既存ライブラリの見た目に縛られず、好きなSwiss Typography系のデザインを独自コンポーネントとして組み込むこともできる。</p>
+<p>AIにデザインを毎回ゼロから考えさせるのではなく、美しく設計したデザインシステムをAIに使いこなさせる発想やね。</p>
+<p>とりあえず、真っ先に見てほしいのは <strong>Open Intelligent UI</strong>。次に <strong>json-render</strong> と <strong>Affect UI</strong>。</p>
+<p>特にOpen Intelligent UIは、今こうしてChatGPTがチャット内で展開しているようなGenerative UIを自前で実装したいなら、かなり興味深いプロジェクトやと思う！</p>
+</div></article></section><section class="exchange" id="chapter-02"><div class="chapter"><span>02 / 12</span><h2>美麗なコンポーネントライブラリ</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">次にコンポーネントでappleみたく洗練されてて美麗なライブラリ調べて教えて</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>今回の方向性、めっちゃ好きやわ。😎</p>
+<p>Appleのような美しさって、単にGlassmorphismや豪華なアニメーションを使うことじゃなくて、<strong>余白・質感・タイポグラフィ・視覚的な情報階層・自然なモーションの完成度</strong>なんよな。</p>
+<p>React / Next.jsで利用できるものを中心に、デザイン性を優先してピックアップしたよ。</p>
+<h1>1. 特にデザインが秀逸なコンポーネントライブラリ</h1>
+<figure class="preview" data-preview="10"><img src="assets/preview-010.png" data-remote="https://cdn.shadcn.io/directories/awesome/tools/cult-ui/screenshot.webp?v=1777392204139" alt="Cult UI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 010</span><strong>Cult UI</strong><small>画像ファイル未保存 · <a href="https://www.shadcn.io/awesome/item/cult-ui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.shadcn.io/awesome/item/cult-ui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>01 — Cult UI</strong></p>
+<p>Apple × Vercel × ハイエンドなデザインエンジニアリング。</p>
+<p>モノトーンを基調とした洗練されたデザイン。立体感、光の表現、マイクロインタラクションが美しい。shadcn/ui互換で、Generative UIの独自コンポーネントにも使いやすそう。</p>
+<ul>
+<li>Tailwind CSS</li>
+<li>Motion</li>
+<li>MITライセンス</li>
+</ul>
+<p><a href="https://www.cult-ui.com/">公式サイト</a> · <a href="https://github.com/nolly-studio/cult-ui">GitHub</a></p>
+<hr />
+<figure class="preview" data-preview="11"><img src="assets/preview-011.png" data-remote="https://collections.designzig.com/_astro/smooth-ui-screenshot.DrkL9dSn_YQIMd.webp" alt="SmoothUI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 011</span><strong>SmoothUI</strong><small>画像ファイル未保存 · <a href="https://collections.designzig.com/smooth-ui/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://collections.designzig.com/smooth-ui/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>02 — SmoothUI</strong></p>
+<p>Appleらしいモーションを重視するなら、かなり有力。</p>
+<p>Dynamic Island風のUIや、バネの物理特性を利用したアニメーション、滑らかな状態遷移が特徴。単なる装飾ではなく、操作時の気持ちよさを意識したライブラリ。</p>
+<ul>
+<li>React / Tailwind CSS</li>
+<li>Motion / GSAP</li>
+<li>shadcn/ui対応</li>
+</ul>
+<p><a href="https://smoothui.dev/">公式サイト・デモ</a></p>
+<hr />
+<figure class="preview" data-preview="12"><img src="assets/preview-012.png" data-remote="https://shot.huntscreens.com/fd3ee0ad-a15b-4c12-8fb8-d161fb8e6fd6_large.webp" alt="HeroUI v3" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 012</span><strong>HeroUI v3</strong><small>画像ファイル未保存 · <a href="https://huntscreens.com/products/heroui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://huntscreens.com/products/heroui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>03 — HeroUI v3</strong></p>
+<p>実用性と美しさのバランスが非常に良い総合UIライブラリ。旧NextUI。</p>
+<p>ボタン、フォーム、モーダル、テーブルなど、アプリ全体で統一されたデザインを実現しやすい。Appleのように上品で、一貫性のあるインターフェースを作る土台として優秀。</p>
+<ul>
+<li>React Aria</li>
+<li>Tailwind CSS v4</li>
+<li>アクセシビリティ対応</li>
+<li>OSS</li>
+</ul>
+<p><a href="https://heroui.com/">公式サイト</a> · <a href="https://github.com/heroui-inc/heroui">GitHub</a></p>
+<figure class="preview" data-preview="13"><img src="assets/preview-013.png" data-remote="https://cdn.allutilitycss.com/at-assets/preview-images/premitives-ui.png" alt="Motion Primitives" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 013</span><strong>Motion Primitives</strong><small>画像ファイル未保存 · <a href="https://allutilitycss.com/tools/motion-primitives/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://allutilitycss.com/tools/motion-primitives/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>04 — Motion Primitives</strong></p>
+<p>派手さに頼らない、知的で上品なデザイン。個人的にかなり好き。</p>
+<p>Text Morph、Spotlight、Animated Group、Toolbarなど、既存のUIをワンランク上に引き上げる部品が揃っている。</p>
+<ul>
+<li>React / Motion</li>
+<li>MITライセンス</li>
+<li>ソースコードを直接カスタマイズ可能</li>
+</ul>
+<p><a href="https://motion-primitives.com/">公式サイト</a> · <a href="https://github.com/ibelick/motion-primitives">GitHub</a></p>
+<hr />
+<figure class="preview" data-preview="14"><img src="assets/preview-014.png" data-remote="https://eliteai.tools/storage/tools/skiper-ui/screenshot.webp" alt="Skiper UI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 014</span><strong>Skiper UI</strong><small>画像ファイル未保存 · <a href="https://eliteai.tools/tool/skiper-ui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://eliteai.tools/tool/skiper-ui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>05 — Skiper UI</strong></p>
+<p>Apple公式サイトのようなWeb体験を作りたいなら、ここは必見。</p>
+<p>Apple風のナビゲーション、カルーセル、Squircle、プログレッシブブラー、スクロール連動アニメーションなどが揃っている。</p>
+<ul>
+<li>React / Tailwind CSS</li>
+<li>Framer Motion / GSAP</li>
+<li>無料・有料コンポーネント混在</li>
+</ul>
+<p><a href="https://skiper-ui.com/">公式サイト</a> · <a href="https://skiper-ui.com/v1/skiper38">Apple Navbar</a></p>
+<hr />
+<figure class="preview" data-preview="15"><img src="assets/preview-015.png" data-remote="https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/coss-coss-ui-thumbnail-2x.webp" alt="coss ui（旧Origin UI）" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 015</span><strong>coss ui（旧Origin UI）</strong><small>画像ファイル未保存 · <a href="https://shadcntemplates.com/theme/coss-coss-ui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://shadcntemplates.com/theme/coss-coss-ui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>06 — coss ui（旧Origin UI）</strong></p>
+<p>余計な装飾を排除した、非常に完成度の高いミニマリズム。</p>
+<p>Cal.comの公式デザインシステム。特にフォーム、セレクトボックス、設定画面といった日常的なUIの完成度を重視するならおすすめ。</p>
+<ul>
+<li>Base UI</li>
+<li>React / Tailwind CSS</li>
+<li>ソースコードを所有する方式</li>
+</ul>
+<p><a href="https://coss.com/ui">公式サイト</a> · <a href="https://github.com/cosscom/ui">GitHub</a></p>
+<hr />
+<figure class="preview" data-preview="16"><img src="assets/preview-016.png" data-remote="https://collections.designzig.com/_astro/kokonut-ui-screenshot.mkxS-b3Y_Z4fdv2.webp" alt="Kokonut UI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 016</span><strong>Kokonut UI</strong><small>画像ファイル未保存 · <a href="https://collections.designzig.com/kokonut-ui/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://collections.designzig.com/kokonut-ui/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>07 — Kokonut UI</strong></p>
+<p>AIアプリケーション向けなら特に注目してほしいライブラリ。</p>
+<p>AIチャット、入力フォーム、エージェント用UI、カード、ボタンなど、100以上の無料OSSコンポーネントを提供している。</p>
+<ul>
+<li>React / Next.js</li>
+<li>Tailwind CSS / Motion</li>
+<li>shadcn CLI / MCP対応</li>
+</ul>
+<p><a href="https://kokonutui.com/">公式サイト</a> · <a href="https://github.com/kokonut-labs/kokonutui">GitHub</a></p>
+<hr />
+<figure class="preview" data-preview="17"><img src="assets/preview-017.png" data-remote="https://reactscript.com/wp-content/uploads/2025/09/animated-components-bits.webp" alt="React Bits" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 017</span><strong>React Bits</strong><small>画像ファイル未保存 · <a href="https://reactscript.com/animated-components-bits/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://reactscript.com/animated-components-bits/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>08 — React Bits</strong></p>
+<p>WebGL、3D、シェーダー、タイポグラフィアニメーションなど、ビジュアル表現に特化。</p>
+<p>Apple製品の紹介ページのような、没入感のあるWebサイトを作るのに向いている。以前作った流体シミュレーションみたいな方向性とも相性が良さそう。</p>
+<p>ただし、ライセンスはMIT + Commons Clauseなので、厳密な意味でのOSSとは区別しておきたい。</p>
+<p><a href="https://reactbits.dev/">公式サイト</a> · <a href="https://github.com/DavidHDev/react-bits">GitHub</a></p>
+<h1>2. AppleのLiquid Glassに特化したライブラリ</h1>
+<p>これはこれで独立したジャンルになってきている。</p>
+<figure class="preview" data-preview="18"><img src="assets/preview-018.png" data-remote="" alt="glasscn" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 018</span><strong>glasscn</strong><small>画像ファイル未保存 · <a href="https://glasscn.app/docs" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">参照ページ・画像取得待ち · <a href="https://glasscn.app/docs" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>glasscn</strong></p>
+<p>Apple風Liquid Glassをshadcn/uiのコンポーネント体系で利用可能。チャット関連の部品も用意されている。</p>
+<p><a href="https://glasscn.app/docs">公式サイト</a></p>
+<hr />
+<figure class="preview" data-preview="19"><img src="assets/preview-019.png" data-remote="https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/itsjavi-glasscn-ui-thumbnail-2x.webp" alt="GlassCN UI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 019</span><strong>GlassCN UI</strong><small>画像ファイル未保存 · <a href="https://shadcntemplates.com/theme/itsjavi-glasscn-ui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://shadcntemplates.com/theme/itsjavi-glasscn-ui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>GlassCN UI</strong></p>
+<p>shadcn/uiベースのガラス調コンポーネントライブラリ。上記のglasscnとは別プロジェクト。</p>
+<p><a href="https://github.com/itsjavi/glasscn-ui">GitHub</a></p>
+<hr />
+<figure class="preview" data-preview="20"><img src="assets/preview-020.png" data-remote="" alt="Glassy Liquid" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 020</span><strong>Glassy Liquid</strong><small>画像ファイル未保存 · <a href="https://9und30.github.io/glassy-liquid/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">参照ページ・画像取得待ち · <a href="https://9und30.github.io/glassy-liquid/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Glassy Liquid</strong></p>
+<p>光の屈折を再現するLiquid Glass。ReactだけでなくWeb Componentsとしても利用できる。</p>
+<p><a href="https://9und30.github.io/glassy-liquid/">デモ</a> · <a href="https://github.com/9und30/glassy-liquid">GitHub</a></p>
+<hr />
+<figure class="preview" data-preview="21"><img src="assets/preview-021.png" data-remote="" alt="Liquid Glass（StarKnightt）" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 021</span><strong>Liquid Glass（StarKnightt）</strong><small>画像ファイル未保存 · <a href="https://github.com/StarKnightt/liquid-glass" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">参照ページ・画像取得待ち · <a href="https://github.com/StarKnightt/liquid-glass" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Liquid Glass（StarKnightt）</strong></p>
+<p>WebGL2を直接使ったガラス表現。依存ライブラリなしで、光学的な表現を重視したコンポーネント。</p>
+<p><a href="https://github.com/StarKnightt/liquid-glass">GitHub</a></p>
+<h1>3. デザイン性の比較</h1>
+<p>公開されているコンポーネントや技術仕様をもとにした、俺の主観的な評価ね。</p>
+<div class="reconstructed" data-widget="ratings"><div class="table-wrap"><table><thead><tr><th>ライブラリ</th><th>美麗さ</th><th>Apple感</th><th>汎用性</th></tr></thead><tbody><tr><td><strong>Cult UI</strong></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><td><strong>SmoothUI</strong></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><td><strong>HeroUI</strong></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td><strong>Motion Primitives</strong></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><td><strong>Skiper UI</strong></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr><tr><td><strong>coss ui</strong></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td><strong>Kokonut UI</strong></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><td><strong>React Bits</strong></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr><tr><td><strong>Magic UI</strong></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><td><strong>Aceternity UI</strong></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="score" aria-label="3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr><tr><td><strong>glasscn</strong></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score" aria-label="3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr></tbody></table></div><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<h1>4. Generative UIと組み合わせるなら</h1>
+<p>さっきのGenerative UIの話とつなげると、こういう構成がかなり面白いと思う。</p>
+<div class="demo"><div class="demo-label">GENERATIVE ENGINE</div><h3>json-render / OpenUI</h3><p>AIによる動的なUI構成</p><div class="down">↓</div><div class="demo-label">DESIGN SYSTEM</div></div>
+<figure class="preview" data-preview="22"><img src="assets/preview-022.png" data-remote="https://deifkwefumgah.cloudfront.net/screenshots/thumbnail/coss-coss-ui-thumbnail-2x.webp" alt="coss ui — 基本コンポーネント" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 022</span><strong>coss ui — 基本コンポーネント</strong><small>画像ファイル未保存 · <a href="https://shadcntemplates.com/theme/coss-coss-ui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 015 と共通） · <a href="https://shadcntemplates.com/theme/coss-coss-ui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>coss ui</strong></p>
+<p>基本コンポーネント</p>
+<figure class="preview" data-preview="23"><img src="assets/preview-023.png" data-remote="https://cdn.shadcn.io/directories/awesome/tools/cult-ui/screenshot.webp?v=1777392204139" alt="Cult UI — 高品質なビジュアル" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 023</span><strong>Cult UI — 高品質なビジュアル</strong><small>画像ファイル未保存 · <a href="https://www.shadcn.io/awesome/item/cult-ui" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 010 と共通） · <a href="https://www.shadcn.io/awesome/item/cult-ui" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Cult UI</strong></p>
+<p>高品質なビジュアル</p>
+<figure class="preview" data-preview="24"><img src="assets/preview-024.png" data-remote="https://cdn.allutilitycss.com/at-assets/preview-images/premitives-ui.png" alt="Motion Primitives — 自然な状態遷移" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 024</span><strong>Motion Primitives — 自然な状態遷移</strong><small>画像ファイル未保存 · <a href="https://allutilitycss.com/tools/motion-primitives/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 013 と共通） · <a href="https://allutilitycss.com/tools/motion-primitives/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Motion Primitives</strong></p>
+<p>自然な状態遷移</p>
+<figure class="preview" data-preview="25"><img src="assets/preview-025.png" data-remote="" alt="glasscn — 光学的な質感" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 025</span><strong>glasscn — 光学的な質感</strong><small>画像ファイル未保存 · <a href="https://glasscn.app/docs" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">参照ページ・画像取得待ち · <a href="https://glasscn.app/docs" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>glasscn</strong></p>
+<p>光学的な質感</p>
+<figure class="preview" data-preview="26"><img src="assets/preview-026.png" data-remote="https://medevel.com/content/images/size/w1000/2023/03/Screenshot-2023-03-17-at-06.11.39.png" alt="Tremor — データビジュアライゼーション" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 026</span><strong>Tremor — データビジュアライゼーション</strong><small>画像ファイル未保存 · <a href="https://medevel.com/tremor-dashboard-react/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 009 と共通） · <a href="https://medevel.com/tremor-dashboard-react/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Tremor</strong></p>
+<p>データビジュアライゼーション</p>
+<figure class="preview" data-preview="27"><img src="assets/preview-027.png" data-remote="https://collections.designzig.com/_astro/kokonut-ui-screenshot.mkxS-b3Y_Z4fdv2.webp" alt="Kokonut UI — AIインターフェース" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 027</span><strong>Kokonut UI — AIインターフェース</strong><small>画像ファイル未保存 · <a href="https://collections.designzig.com/kokonut-ui/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 016 と共通） · <a href="https://collections.designzig.com/kokonut-ui/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Kokonut UI</strong></p>
+<p>AIインターフェース</p>
+<div class="demo"><div class="down">↓</div><div class="demo-label">RENDERING</div><h3>Next.js + React + TypeScript</h3><p>独自のプレミアムGenerative UI</p></div>
+<p>もちろん全部導入する必要はなく、気に入ったコンポーネントだけを選別して、デザイントークンを統一するのが理想。実際の動作やライブラリ間の互換性までは検証していないので、そこは実装時に確認が必要。</p>
+<h1>5. コンポーネントを発掘するサイト</h1>
+<figure class="preview" data-preview="28"><img src="assets/preview-028.png" data-remote="https://collections.designzig.com/_astro/21st-dev-screenshot.BPKUUxi4_8Tm9P.webp" alt="21st.dev" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 028</span><strong>21st.dev</strong><small>画像ファイル未保存 · <a href="https://collections.designzig.com/21st-dev/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://collections.designzig.com/21st-dev/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>21st.dev</strong></p>
+<p>ハイセンスなReactコンポーネントを探せるコミュニティ。個別ライブラリを巡回するより効率がいい。</p>
+<p><a href="https://21st.dev/">公式サイト</a></p>
+<hr />
+<figure class="preview" data-preview="29"><img src="assets/preview-029.png" data-remote="" alt="Aestheta — Design Factory" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 029</span><strong>Aestheta — Design Factory</strong><small>画像ファイル未保存 · <a href="https://aestheta.ai/classic" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">参照ページ・画像取得待ち · <a href="https://aestheta.ai/classic" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Aestheta — Design Factory</strong></p>
+<p>各種コンポーネントライブラリを美学・デザインの観点から探索できるサイト。今回の目的にぴったり。</p>
+<p><a href="https://aestheta.ai/classic">公式サイト</a></p>
+<p>特に最初に見てほしいのは <strong>Cult UI、Motion Primitives、Skiper UI、SmoothUI</strong> の4つ。</p>
+<p>Swiss TypographyやAvant-garde系のデザインが好きなら、Cult UIの造形美とMotion Primitivesの繊細な動きを組み合わせると、かなり好みのUIが作れると思う。</p>
+<p>Generative UIって、生成エンジンだけじゃなく、AIに与えるコンポーネントの美的水準そのものが差別化になるんよな。ここ、めちゃくちゃ掘りがいのある分野やわ。</p>
+</div></article></section><section class="exchange" id="chapter-03"><div class="chapter"><span>03 / 12</span><h2>デザインの好み</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">俺の好みは
+shadcn
+RfactBits
+MotionPrimitives
+
+かな</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>その3つ、かなり一貫した美的感覚があるな！😎</p>
+<p>たぶんReact Bitsのことやと思うけど、それぞれの役割もきれいに分かれてる。</p>
+<table>
+<thead>
+<tr>
+<th>ライブラリ</th>
+<th>魅力</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>shadcn/ui</strong></td>
+<td>機能美・ミニマリズム</td>
+<td>UIの基盤</td>
+</tr>
+<tr>
+<td><strong>React Bits</strong></td>
+<td>シェーダー・3D・視覚芸術</td>
+<td>ビジュアル表現</td>
+</tr>
+<tr>
+<td><strong>Motion Primitives</strong></td>
+<td>繊細な動き・上品さ</td>
+<td>インタラクション</td>
+</tr>
+</tbody>
+</table>
+<p>この組み合わせを見ると、単純なApple風というより、<strong>機能的なミニマリズム × デジタルアート × 洗練されたモーション</strong>が好みなんやと思う。</p>
+<p>例えば、デザインの方向性としてはこんな感じやね。</p>
+<figure class="preview" data-preview="30"><img src="assets/preview-030.png" data-remote="https://assets.designmd.directory/cdn-cgi/image/width%3D640%2Cformat%3Dwebp/designmd/thumbnails/linear-design-md.webp" alt="Linear" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 030</span><strong>Linear</strong><small>画像ファイル未保存 · <a href="https://designmd.directory/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://designmd.directory/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Linear</strong></p>
+<p>機能美・精密な情報設計</p>
+<figure class="preview" data-preview="31"><img src="assets/preview-031.png" data-remote="https://cdnimg.co/1365d92d-e2c4-4b0d-8a9a-6d0e2db08842/screenshots/32ada6e8-7e42-4142-8115-2efff31c71bb/website-dev-tools-vercel-homepage.jpg" alt="Vercel" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 031</span><strong>Vercel</strong><small>画像ファイル未保存 · <a href="https://www.digitaltoolpad.com/blog/website-dev-tools" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.digitaltoolpad.com/blog/website-dev-tools" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Vercel</strong></p>
+<p>タイポグラフィ・幾何学的造形</p>
+<figure class="preview" data-preview="32"><img src="assets/preview-032.png" data-remote="https://images.squarespace-cdn.com/content/v1/6303b79c27736455120cce67/1668642807604-RZ4807I2DITIVBFOAXTW/image-asset.jpeg" alt="Apple" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 032</span><strong>Apple</strong><small>画像ファイル未保存 · <a href="https://originalbox.co/blog/minimal-website-design-examples" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://originalbox.co/blog/minimal-website-design-examples" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Apple</strong></p>
+<p>質感・光学表現・余白</p>
+<figure class="preview" data-preview="33"><img src="assets/preview-033.png" data-remote="https://pbs.twimg.com/media/Fg0honhXkAEh1gQ.png" alt="Stripe" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 033</span><strong>Stripe</strong><small>画像ファイル未保存 · <a href="https://x.com/levelsio/status/1927833700504326581" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://x.com/levelsio/status/1927833700504326581" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Stripe</strong></p>
+<p>数学的・プログラマティックな美しさ</p>
+<h2>独自デザインシステムを作るなら</h2>
+<table>
+<thead>
+<tr>
+<th>レイヤー</th>
+<th>採用技術</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI基盤</td>
+<td>shadcn/ui</td>
+</tr>
+<tr>
+<td>スタイリング</td>
+<td>Tailwind CSS</td>
+</tr>
+<tr>
+<td>モーション</td>
+<td>Motion Primitives</td>
+</tr>
+<tr>
+<td>視覚効果</td>
+<td>React Bits</td>
+</tr>
+<tr>
+<td>高度な3D表現</td>
+<td>React Three Fiber</td>
+</tr>
+<tr>
+<td>グラフ・可視化</td>
+<td>Recharts / D3.js</td>
+</tr>
+<tr>
+<td>Generative UI</td>
+<td>json-render</td>
+</tr>
+<tr>
+<td>アイコン</td>
+<td>Lucide</td>
+</tr>
+</tbody>
+</table>
+<p>これを自分専用のコンポーネントレジストリとしてGitHubで管理するのも面白い。</p>
+<p>AIエージェントにWebアプリを作らせる際も、そのレジストリを参照させれば、プロジェクトをまたいで自分好みのデザインを再現できる。</p>
+<p>今後のWeb制作やUIライブラリの提案でも、この3つを好みの基準にするね。</p>
+<p><strong>静的な部分は徹底的にミニマルに。動的な部分は芸術的に。</strong></p>
+<p>この方向性、かなり好きやわ。</p>
+</div></article></section><section class="exchange" id="chapter-04"><div class="chapter"><span>04 / 12</span><h2>PRISMの設計</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">これで一回
+
+独自のプレミアムGenerative UI
+
+作成したいから、要件定義艦実装まで組んでくれん？CLIのAIさんに投げて作って貰う✨</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>2026/11/29(Sun)/17:22</p>
+<p>おぉ、やろうやろう！！😎✨</p>
+<p>せっかくなら、既存のGenerative UIライブラリを使った単なるチャットアプリではなく、<strong>独自のデザインシステムを持つ、再利用可能なGenerative UIエンジン</strong>として設計しよう。</p>
+<p>CLIのClaude CodeやCodexにそのまま渡して、要件定義・アーキテクチャ設計・実装・テストまで一貫して進められる仕様書にする。</p>
+<p>今回のゴールは、ChatGPTのGenerative UIのような機能性と、Apple・Linear・Vercelのような美意識を融合した、独自のUI基盤。</p>
+<h2>1. プロジェクトコンセプト</h2>
+<div class="reconstructed" data-widget="prism"><section class="demo "><div class="demo-label">PROJECT / 001 — 仮称</div><h2>PRISM — Generative Interface Engine</h2><p class="small">Intelligence, rendered beautifully.</p><svg viewBox="0 0 340 170" role="img" aria-label="プリズムによる光の分解"><defs><linearGradient id="prism-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9eb7ef" stop-opacity=".65"/><stop offset="50%" stop-color="#a78bfa" stop-opacity=".15"/><stop offset="100%" stop-color="#f5b5cf" stop-opacity=".7"/></linearGradient><linearGradient id="beam-g"><stop offset="0%" stop-color="#a5b4fc" stop-opacity="0"/><stop offset="100%" stop-color="#a5b4fc" stop-opacity=".8"/></linearGradient></defs><path d="M0 0 V170" stroke="currentColor" opacity=".045"/><path d="M20 0 V170" stroke="currentColor" opacity=".045"/><path d="M40 0 V170" stroke="currentColor" opacity=".045"/><path d="M60 0 V170" stroke="currentColor" opacity=".045"/><path d="M80 0 V170" stroke="currentColor" opacity=".045"/><path d="M100 0 V170" stroke="currentColor" opacity=".045"/><path d="M120 0 V170" stroke="currentColor" opacity=".045"/><path d="M140 0 V170" stroke="currentColor" opacity=".045"/><path d="M160 0 V170" stroke="currentColor" opacity=".045"/><path d="M180 0 V170" stroke="currentColor" opacity=".045"/><path d="M200 0 V170" stroke="currentColor" opacity=".045"/><path d="M220 0 V170" stroke="currentColor" opacity=".045"/><path d="M240 0 V170" stroke="currentColor" opacity=".045"/><path d="M260 0 V170" stroke="currentColor" opacity=".045"/><path d="M280 0 V170" stroke="currentColor" opacity=".045"/><path d="M300 0 V170" stroke="currentColor" opacity=".045"/><path d="M320 0 V170" stroke="currentColor" opacity=".045"/><path d="M340 0 V170" stroke="currentColor" opacity=".045"/><path d="M0 0 H340" stroke="currentColor" opacity=".045"/><path d="M0 20 H340" stroke="currentColor" opacity=".045"/><path d="M0 40 H340" stroke="currentColor" opacity=".045"/><path d="M0 60 H340" stroke="currentColor" opacity=".045"/><path d="M0 80 H340" stroke="currentColor" opacity=".045"/><path d="M0 100 H340" stroke="currentColor" opacity=".045"/><path d="M0 120 H340" stroke="currentColor" opacity=".045"/><path d="M0 140 H340" stroke="currentColor" opacity=".045"/><path d="M0 160 H340" stroke="currentColor" opacity=".045"/><path d="M0 87 L132 77 L132 94 L0 90Z" fill="url(#beam-g)"/><path d="M204 83 L340 30 L340 43 L204 89Z" fill="#a5b4fc" opacity=".25"/><path d="M204 83 L340 53 L340 66 L204 89Z" fill="#c4b5fd" opacity=".25"/><path d="M204 83 L340 76 L340 89 L204 89Z" fill="#93c5fd" opacity=".25"/><path d="M204 83 L340 99 L340 112 L204 89Z" fill="#99f6e4" opacity=".25"/><path d="M204 83 L340 122 L340 135 L204 89Z" fill="#fde68a" opacity=".25"/><path d="M204 83 L340 145 L340 158 L204 89Z" fill="#f9a8d4" opacity=".25"/><polygon points="169,12 235,136 103,136" fill="url(#prism-g)" stroke="#a5b4fc" stroke-width="1.2"/><polygon points="169,12 190,111 103,136" fill="#a5b4fc" fill-opacity=".12" stroke="#a5b4fc" stroke-opacity=".5"/><polygon points="169,12 235,136 190,111" fill="#c4b5fd" fill-opacity=".15" stroke="#a5b4fc" stroke-opacity=".5"/><path d="M103 136 L190 111 L235 136" fill="none" stroke="#c4b5fd"/></svg><p>AIの知性を、美しく機能的なインターフェースへ変換する。</p><hr><div class="chips"><span>Generative UI</span><span>Design System</span><span>Real-time Streaming</span><span>Model Agnostic</span></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>プロジェクト名はひとまずPRISMとした。光をプリズムに通すと様々な色に分解されるように、AIの出力を、文章・グラフ・図解・操作可能なUIなどに変換するというコンセプト。</p>
+<h2>2. 目指す完成形</h2>
+<p>普通のAIチャットでは、回答のほとんどがMarkdownで返ってくる。</p>
+<p>PRISMでは、AIが質問の意図を理解し、最適なコンポーネントとレイアウトを動的に選択する。</p>
+<div class="reconstructed" data-widget="gpu"><section class="demo "><strong>ユーザー</strong><p>RTX 4060 TiとRTX 5090を比較して。</p><hr><div class="brand-meta"><strong>✧ PRISM</strong><span>生成UIのイメージ</span></div><div class="two"><div class="metric"><small>RTX 4060 Ti</small><h2>16 GB</h2><small>VRAM</small><hr><small>メモリ帯域幅</small><strong>288 GB/s</strong></div><div class="metric"><small>RTX 5090</small><h2>32 GB</h2><small>VRAM</small><hr><small>メモリ帯域幅</small><strong>1,792 GB/s</strong></div></div><strong>VRAM容量の比較</strong><div class="bar-label">RTX 4060 Ti</div><div class="bar-row"><div class="bar" style="width:50%;background:#94a3b8"></div><span>16 GB</span></div><div class="bar-label">RTX 5090</div><div class="bar-row"><div class="bar" style="width:100%;background:#818cf8"></div><span>32 GB</span></div><hr><small>利用目的を選択</small><fieldset id="gpu-options"><label><input type="radio" name="usecase" value="image" checked> 画像生成・ComfyUI</label><label><input type="radio" name="usecase" value="llm"> ローカルLLM</label><label><input type="radio" name="usecase" value="game"> ゲーミング</label></fieldset><div class="result" id="gpu-result">32GBのVRAMは、大規模な画像生成モデルや高解像度ワークフローで特に有利。</div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>こんなUIを質問に応じてゼロから構成する。しかも、表示だけでなく操作もできる。</p>
+<p>これを実現するため、LLMに任意のReactコードを書かせる方式ではなく、<strong>登録済みの安全なコンポーネントをAIが組み合わせる方式</strong>を採用する。</p>
+<h2>3. 採用する技術スタック</h2>
+<table>
+<thead>
+<tr>
+<th>レイヤー</th>
+<th>技術</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework</td>
+<td>Next.js App Router</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>Styling</td>
+<td>Tailwind CSS</td>
+</tr>
+<tr>
+<td>Base UI</td>
+<td>shadcn/ui</td>
+</tr>
+<tr>
+<td>Creative UI</td>
+<td>React Bits</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td>Motion Primitives / Motion</td>
+</tr>
+<tr>
+<td>Generative UI</td>
+<td>json-render</td>
+</tr>
+<tr>
+<td>AI Integration</td>
+<td>Vercel AI SDK</td>
+</tr>
+<tr>
+<td>Schema Validation</td>
+<td>Zod</td>
+</tr>
+<tr>
+<td>Charts</td>
+<td>Recharts</td>
+</tr>
+<tr>
+<td>Advanced Visualization</td>
+<td>D3.js</td>
+</tr>
+<tr>
+<td>3D / Shader</td>
+<td>React Three Fiber・GLSL</td>
+</tr>
+<tr>
+<td>State Management</td>
+<td>Zustand</td>
+</tr>
+<tr>
+<td>Icons</td>
+<td>Lucide React</td>
+</tr>
+<tr>
+<td>Unit Test</td>
+<td>Vitest</td>
+</tr>
+<tr>
+<td>E2E Test</td>
+<td>Playwright</td>
+</tr>
+<tr>
+<td>Package Manager</td>
+<td>pnpm</td>
+</tr>
+</tbody>
+</table>
+<p>json-renderについては、公式のチャット実装例で、テキストと生成UIを同一メッセージ内でストリーミングする構成が確認できた。今回の目的にかなり適している。</p>
+<p>また、React BitsはMIT + Commons Clauseなので、独自UIライブラリとして再配布・販売する場合にはライセンス上の注意が必要。最初はアプリケーション内部での利用に限定する設計にしておく。</p>
+<h2>4. 実装するアプリケーションの構成</h2>
+<div class="reconstructed" data-widget="wireframe"><section class="demo "><svg viewBox="0 0 360 246" role="img" aria-label="PRISMチャットインターフェースのコンセプトワイヤーフレーム"><rect x="1" y="1" width="358" height="244" rx="8" fill="#101115" stroke="#34363e"/><rect x="1" y="1" width="81" height="244" rx="8" fill="#18191f"/><text x="12" y="19" fill="#f2f2f3" font-size="10" font-weight="bold" letter-spacing="2">PRISM</text><rect x="8" y="31" width="66" height="19" rx="4" fill="#292b34"/><text x="17" y="43" fill="#eeeeef" font-size="7">＋ New chat</text><text x="15" y="66" font-size="8" fill="#d5caff">Chat</text><text x="15" y="82" font-size="8" fill="#9698a3">Playground</text><text x="15" y="98" font-size="8" fill="#9698a3">Gallery</text><text x="15" y="114" font-size="8" fill="#9698a3">Settings</text><path d="M10 126 H72" stroke="#34363e"/><text x="12" y="140" font-size="6" fill="#777b88" letter-spacing="1">RECENT</text><text x="12" y="153" font-size="6.5" fill="#a5a6b0">GPU comparison</text><text x="12" y="167" font-size="6.5" fill="#a5a6b0">Cost calculator</text><text x="12" y="181" font-size="6.5" fill="#a5a6b0">Transformer</text><text x="12" y="195" font-size="6.5" fill="#a5a6b0">Design ideas</text><text x="12" y="232" font-size="7" fill="#9c9da9">◐ Dark mode</text><text x="96" y="19" fill="#c7c7cc" font-size="8">PRISM / New conversation</text><path d="M82 28 H359" stroke="#292b34"/><rect x="194" y="38" width="149" height="23" rx="7" fill="#262831"/><text x="206" y="52" fill="#ededf0" font-size="8">Compare monthly GPU costs</text><text x="96" y="77" fill="#b9acff" font-size="7" letter-spacing="1">✧ PRISM</text><text x="96" y="91" fill="#dedee3" font-size="8">GPU cost comparison</text><rect x="96" y="100" width="77" height="35" rx="4" fill="#1b1d25" stroke="#30323c"/><text x="103" y="111" font-size="6" fill="#9da0af">Plan A</text><text x="103" y="126" font-size="12" font-weight="bold" fill="#f3f3f6">$48</text><rect x="179" y="100" width="77" height="35" rx="4" fill="#1b1d25" stroke="#30323c"/><text x="186" y="111" font-size="6" fill="#9da0af">Plan B</text><text x="186" y="126" font-size="12" font-weight="bold" fill="#f3f3f6">$96</text><rect x="262" y="100" width="77" height="35" rx="4" fill="#1b1d25" stroke="#30323c"/><text x="269" y="111" font-size="6" fill="#9da0af">Plan C</text><text x="269" y="126" font-size="12" font-weight="bold" fill="#f3f3f6">$144</text><rect x="96" y="142" width="243" height="57" rx="5" fill="#181a21" stroke="#30323c"/><text x="104" y="153" font-size="6" fill="#bfc1cd">MONTHLY ESTIMATE</text><rect x="104" y="160" width="60" height="6" rx="2" fill="#625aa1"/><rect x="104" y="171" width="120" height="6" rx="2" fill="#8980c1"/><rect x="104" y="182" width="180" height="6" rx="2" fill="#b5a5fa"/><rect x="96" y="210" width="248" height="26" rx="8" fill="#1f2129" stroke="#383b49"/><text x="106" y="225" font-size="7" fill="#888b98">Ask anything...</text><circle cx="331" cy="223" r="8" fill="#ada0f8"/><path d="M331 227 V219 M328 222 L331 219 L334 222" stroke="#16151c" stroke-width="1.3" fill="none"/></svg><p class="small center">Chat Interface — コンセプトワイヤーフレーム</p></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<table>
+<thead>
+<tr>
+<th>画面</th>
+<th>機能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Generative UI対応AIチャット</td>
+</tr>
+<tr>
+<td><code>/playground</code></td>
+<td>プロンプト・生成UI・JSONの実験環境</td>
+</tr>
+<tr>
+<td><code>/gallery</code></td>
+<td>全コンポーネントの閲覧・操作・検索</td>
+</tr>
+<tr>
+<td><code>/settings</code></td>
+<td>モデル・テーマ・言語設定</td>
+</tr>
+<tr>
+<td>Spec Inspector</td>
+<td>生成されたJSON、構造、検証結果の確認</td>
+</tr>
+</tbody>
+</table>
+<p>特に<strong>PlaygroundとSpec Inspector</strong>は重要。単にAIチャットを楽しむだけでなく、Generative UIそのものを研究・開発できる環境にする。</p>
+<h2>5. 実装ロードマップ</h2>
+<div class="reconstructed" data-widget="prism-roadmap"><section class="demo "><div class="timeline"><div class="step"><div class="step-no">00</div><div><strong>Discovery</strong><div class="small">環境調査・依存関係・公式API・ライセンス確認</div></div></div><div class="step"><div class="step-no">01</div><div><strong>Design Foundation</strong><div class="small">デザイントークン、shadcn/ui、テーマ、基本画面</div></div></div><div class="step"><div class="step-no">02</div><div><strong>Generative Engine</strong><div class="small">コンポーネントカタログ、Registry、Renderer、JSON検証、イベント処理</div></div></div><div class="step"><div class="step-no">03</div><div><strong>Streaming Chat</strong><div class="small">LLM接続、リアルタイムUI生成、会話履歴、Mockモード</div></div></div><div class="step"><div class="step-no">04</div><div><strong>Premium Interaction</strong><div class="small">React Bits、Motion Primitives、インタラクティブUI、レスポンシブ対応</div></div></div><div class="step"><div class="step-no">05</div><div><strong>Quality &amp; Delivery</strong><div class="small">テスト、セキュリティ、ビルド、ドキュメント、Git操作</div></div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<hr />
+<h2>6. CLIエージェント向け完全実装仕様書</h2>
+<p>394行、約26KBのMarkdownファイルにまとめた！</p>
+<div class="download-card"><strong>PRISM_IMPLEMENTATION_SPEC.md</strong><p class="small">Markdown · 約26KB · 全18章<br>要件定義から実装・テスト・引き継ぎまで</p><a class="action" href="attachments/PRISM_IMPLEMENTATION_SPEC.md" download>仕様書をダウンロード ↓</a></div>
+<p><a href="attachments/PRISM_IMPLEMENTATION_SPEC.md">Markdownファイルを直接ダウンロード</a></p>
+<p>仕様書には以下をすべて記載している。</p>
+<ul>
+<li>プロダクト要件定義</li>
+<li>技術スタック</li>
+<li>デザインコンセプト</li>
+<li>Light / Darkデザイントークン</li>
+<li>システムアーキテクチャ</li>
+<li>ディレクトリ構成</li>
+<li>24種類の初期コンポーネント仕様</li>
+<li>JSON Schema・Registry設計</li>
+<li>状態管理・イベント処理</li>
+<li>LLM用システムプロンプト</li>
+<li>API・プロバイダ設計</li>
+<li>セキュリティ要件</li>
+<li>実装フェーズ</li>
+<li>テストシナリオ</li>
+<li>完了判定基準</li>
+<li>Git運用・最終報告ルール</li>
+</ul>
+<p>APIキーがなくてもMockモードで全体を動かせる設計にしてある。最初はDBや認証、クラウド環境も不要。</p>
+<p>プロジェクト名、配色、ディレクトリ構成、初期LLMプロバイダをOpenAIとする点は、今回こちらで仮決定したもの。ライブラリ間の実際の互換性確認とアプリの実装は、CLIエージェント側で行うように指示してある。</p>
+<h2>7. Claude Code / Codexへの投入プロンプト</h2>
+<p>仕様書をプロジェクトのルートディレクトリに置いて、以下を投げればOK。</p>
+<div class="prompt">
+<p>プロジェクトルートにある <code>PRISM_IMPLEMENTATION_SPEC.md</code> を読み込み、この仕様書に基づいてPRISM — Premium Generative Interface Engineを実装してください。</p>
+<p>あなたはシニアフルスタックエンジニア兼デザインエンジニアとして、環境調査、設計、実装、テスト、動作確認まで一貫して担当してください。</p>
+<p>特に以下を重視してください。</p>
+<ul>
+<li>shadcn/uiによる洗練された機能美</li>
+<li>React Bitsによる芸術的なビジュアル表現</li>
+<li>Motion Primitivesによる自然で上品なインタラクション</li>
+<li>json-renderによる安全で拡張可能なGenerative UI</li>
+<li>コンポーネントとデザインシステムの再利用性</li>
+<li>Apple、Linear、Vercelに匹敵する視覚的完成度</li>
+</ul>
+<p>既存の公式ドキュメントと実際の依存関係を確認し、互換性のある技術構成を採用してください。</p>
+<p>APIキーなしでもMockモードで動作するようにしてください。</p>
+<p>仕様書のPhase 0からPhase 5まで、実行可能な範囲で自律的に進めてください。計画の提示だけで終了せず、実際にコードを作成し、テストとビルドを実施してください。</p>
+<p>既存のプロジェクトや本番環境には影響を与えないでください。</p>
+<p>それでは実装を開始してください。</p>
+</div>
+<h2>8. 将来的な発展</h2>
+<p>このプロジェクトの面白いところは、チャットアプリを作ること自体が最終目的じゃないところ。</p>
+<div class="reconstructed" data-widget="prism-core"><section class="demo "><div class="tree-root"><h3>PRISM Core</h3><p class="small">独自Generative UIエンジン</p></div><div class="tree-line"></div><div class="tree-leaves" style="--n:4"><div class="tree-leaf"><strong>AI Chat</strong></div><div class="tree-leaf"><strong>AI Agent</strong></div><div class="tree-leaf"><strong>Dashboard</strong></div><div class="tree-leaf"><strong>Web App</strong></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>将来的には、コア部分を独立したパッケージにして、</p>
+<pre><code class="language-bash">pnpm add @prism-ui/core
+pnpm add @prism-ui/react
+pnpm add @prism-ui/components
+</code></pre>
+<p>という形で、自分の開発するあらゆるWebアプリに組み込めるようにする。もちろん、これは将来のパッケージ構想で、現時点では存在しない。</p>
+<p>毎回AIに好みのデザインを説明する必要もなくなるし、独自のコンポーネントを追加するたびに、Generative UI全体の表現力も高まっていく。</p>
+<p><strong>自分専用のデザインシステム × 自分専用のGenerative UIエンジン。</strong></p>
+<p>これ、単なるWebアプリ開発よりも、長期的に育てる技術資産としてかなり面白いと思うわ。😎✨</p>
+</div></article></section><section class="exchange" id="chapter-05"><div class="chapter"><span>05 / 12</span><h2>FORM / ARCHIVEの構想</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">https://21st.dev/?utm_source=chatgpt.com 
+
+あとか、こんな感じでプロジェクトとして、自分用→ビジネスに繋げたい。
+
+主に
+
+デザイン
+機能美
+
+を意識して、タイポグラフィや余白等めちゃくちゃ拘った、美麗なデザインのカタログ→みたいにしたい
+
+プロダクトの前身としつ、カテゴリ分けが
+
+- GenUI
+- Component
+- Typography
+- Color Palette
+- Animation(Scroll animationメイン)
+
+みたいな感じでみててわくわくする感じ、んでCTAは上記サイトみたく、一部は無料、それ以上のいいやつはちら見せ→支払い後
+
+みたいな感じにしたい</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>これ、めちゃくちゃ面白い方向に進化してきたな！😆✨</p>
+<p>さっきのPRISMを単独のGenerative UIエンジンとして開発するのではなく、もっと大きなプロダクトの中核技術の一つとして位置づけたい。</p>
+<p>つまり、<strong>自分自身が使いたくなるデザイン資産の集積場所を作り、その資産そのものをビジネスに変えていく。</strong></p>
+<p>単なるコンポーネント販売サイトではなく、デザインを見る楽しさ、触る楽しさ、実装する楽しさを兼ね備えた、デザイナーと開発者のためのデジタルデザインミュージアムみたいなものやね。</p>
+<h1>01 / プロダクトの方向性</h1>
+<p>仮にプロジェクト名を <strong>FORM / ARCHIVE</strong> として、世界観を考えてみた。</p>
+<div class="brand-card"><div class="brand-meta"><span>F / A ®</span><span>DESIGN &amp; ENGINEERING</span></div><hr><div class="brand-name">FORM /<br>ARCHIVE.</div><p>An archive of digital craftsmanship.</p><p class="small">デザインとエンジニアリングの交差点。</p>
+<figure class="preview" data-preview="34"><img src="assets/preview-034.png" data-remote="https://cdn.promptden.com/images/77a0066d-371d-47e8-9fc4-9aad05d2c6cc.jpg" alt="FORM / ARCHIVE — ブランドコンセプト" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 034</span><strong>FORM / ARCHIVE — ブランドコンセプト</strong><small>画像ファイル未保存 · <a href="https://promptden.com/inspiration/midjourney/fluid%2Ball" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://promptden.com/inspiration/midjourney/fluid%2Ball" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<div class="brand-meta"><span>DESIGNED TO INSPIRE.</span><span>ENGINEERED TO USE.</span></div></div>
+<p>プロダクトの本質を表すキーワードは、この5つ。</p>
+<ul>
+<li><strong>Discover</strong> — 美しいデザインに出会う</li>
+<li><strong>Experience</strong> — 実際に触れて体験する</li>
+<li><strong>Understand</strong> — デザインと技術の仕組みを知る</li>
+<li><strong>Customize</strong> — 自分好みに調整する</li>
+<li><strong>Implement</strong> — 自分のプロダクトに実装する</li>
+</ul>
+<p>Pinterestのように眺めるだけでも楽しく、shadcn/uiのように実務でも使える。</p>
+<p>そして、美術館のように一つひとつの作品が丁寧に展示されている。</p>
+<h1>02 / 5つのメインカテゴリ</h1>
+<figure class="preview" data-preview="35"><img src="assets/preview-035.png" data-remote="https://cdn.dribbble.com/userupload/43120147/file/original-d83f7d42cb2d2e254eba86ddbfcaeb3f.png?resize=%7Bwidth%7Dx%7Bheight%7D&amp;vertical=center" alt="COLLECTION 01 — Generative UI" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 035</span><strong>COLLECTION 01 — Generative UI</strong><small>画像ファイル未保存 · <a href="https://dribbble.com/shots/25963620-Fuse-AI-Dashboard-Overview-Interface-AI" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://dribbble.com/shots/25963620-Fuse-AI-Dashboard-Overview-Interface-AI" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p>COLLECTION — 01</p>
+<p><strong>Generative UI</strong></p>
+<p>AIによって動的に構成されるインターフェース。</p>
+<p>Interactive Charts / AI Widgets / Dynamic Layouts / Visual Explanations / Agent UI</p>
+<hr />
+<figure class="preview" data-preview="36"><img src="assets/preview-036.png" data-remote="https://nwnasmoivmpcejtijhxs.supabase.co/storage/v1/object/public/optimized_images/fcda8e80-ec72-4e02-be54-69e6d7ceed43.webp" alt="COLLECTION 02 — Components" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 036</span><strong>COLLECTION 02 — Components</strong><small>画像ファイル未保存 · <a href="https://app.setproduct.com/components/card?imageId=de2ac954-d354-408b-8eaf-55b73556cda0" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://app.setproduct.com/components/card?imageId=de2ac954-d354-408b-8eaf-55b73556cda0" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p>COLLECTION — 02</p>
+<p><strong>Components</strong></p>
+<p>機能性と美しさを兼ね備えたUIコンポーネント。</p>
+<p>Buttons / Cards / Navigation / Forms / Hero Sections / Shaders</p>
+<hr />
+<figure class="preview" data-preview="37"><img src="assets/preview-037.png" data-remote="https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg" alt="COLLECTION 03 — Typography" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 037</span><strong>COLLECTION 03 — Typography</strong><small>画像ファイル未保存 · <a href="https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p>COLLECTION — 03</p>
+<p><strong>Typography</strong></p>
+<p>文字そのものがデザインになるタイポグラフィ。</p>
+<p>Font Pairings / Type Scales / Editorial Layouts / Variable Fonts / Kinetic Type</p>
+<hr />
+<figure class="preview" data-preview="38"><img src="assets/preview-038.png" data-remote="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/50de04157250301.637562b2f244e.png" alt="COLLECTION 04 — Color Palettes" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 038</span><strong>COLLECTION 04 — Color Palettes</strong><small>画像ファイル未保存 · <a href="https://www.behance.net/gallery/157250301/Styling-guide" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.behance.net/gallery/157250301/Styling-guide" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p>COLLECTION — 04</p>
+<p><strong>Color Palettes</strong></p>
+<p>色彩設計と、実際のUIに適用できる配色システム。</p>
+<p>Color Systems / Semantic Colors / Gradients / OKLCH / Light &amp; Dark Themes</p>
+<hr />
+<figure class="preview" data-preview="39"><img src="assets/preview-039.png" data-remote="https://assets.awwwards.com/awards/element/2025/02/67b4aa469b680293106787_static.jpeg" alt="COLLECTION 05 — Animation" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 039</span><strong>COLLECTION 05 — Animation</strong><small>画像ファイル未保存 · <a href="https://www.awwwards.com/inspiration/page-transition-with-static-header-oaksun-studio" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.awwwards.com/inspiration/page-transition-with-static-header-oaksun-studio" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p>COLLECTION — 05</p>
+<p><strong>Animation</strong></p>
+<p>スクロールによって展開する、没入感のあるWeb体験。</p>
+<p>Scroll-driven / Parallax / Sticky Scenes / Text Reveal / WebGL / Morphing</p>
+<p>特にTypographyとColor Paletteを独立させるのは良いと思う。</p>
+<p>コンポーネントだけを集めるのではなく、<strong>美しいデザインを成立させる構成要素そのものをカタログ化する</strong>。ここがプロダクトの個性になる。</p>
+<h1>03 / カタログそのものを作品にする</h1>
+<p>サイトのデザインは以下の要素を融合させたい。</p>
+<figure class="preview" data-preview="40"><img src="assets/preview-040.png" data-remote="https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg" alt="Swiss Typography" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 040</span><strong>Swiss Typography</strong><small>画像ファイル未保存 · <a href="https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 037 と共通） · <a href="https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Swiss Typography</strong></p>
+<p>情報階層・精密なグリッド</p>
+<figure class="preview" data-preview="41"><img src="assets/preview-041.png" data-remote="https://www.int.studio/site/assets/files/2315/01csr.1081x0.png" alt="Avant-garde" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 041</span><strong>Avant-garde</strong><small>画像ファイル未保存 · <a href="https://www.int.studio/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.int.studio/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Avant-garde</strong></p>
+<p>大胆な造形・独創性</p>
+<figure class="preview" data-preview="42"><img src="assets/preview-042.png" data-remote="https://images.squarespace-cdn.com/content/v1/6303b79c27736455120cce67/1668642807604-RZ4807I2DITIVBFOAXTW/image-asset.jpeg" alt="Apple — 余白・質感・完成度" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 042</span><strong>Apple — 余白・質感・完成度</strong><small>画像ファイル未保存 · <a href="https://originalbox.co/blog/minimal-website-design-examples" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 032 と共通） · <a href="https://originalbox.co/blog/minimal-website-design-examples" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Apple</strong></p>
+<p>余白・質感・完成度</p>
+<figure class="preview" data-preview="43"><img src="assets/preview-043.png" data-remote="https://assets.designmd.directory/cdn-cgi/image/width%3D640%2Cformat%3Dwebp/designmd/thumbnails/linear-design-md.webp" alt="Linear / Vercel" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 043</span><strong>Linear / Vercel</strong><small>画像ファイル未保存 · <a href="https://designmd.directory/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 030 と共通） · <a href="https://designmd.directory/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>Linear / Vercel</strong></p>
+<p>機能美・操作性</p>
+<p>ただし、装飾過多にはしない。</p>
+<p>サイト全体は静かでミニマルに保ち、展示されているコンポーネントやアニメーションが主役になるようにする。</p>
+<p>美術館で、額縁のほうが作品より目立ってたらあかんからな（笑）。</p>
+<h1>04 / 実際に触って楽しめるカタログ</h1>
+<p>静止画のサムネイルだけではなく、すべてのカテゴリにインタラクティブな体験を用意したい。</p>
+<p>例えば、以下のようなイメージ。</p>
+<div class="reconstructed" data-widget="typography"><section class="demo "><div class="brand-meta"><span>TYPOGRAPHY LAB / 001</span><span>Interactive</span></div><div class="type-canvas"><svg id="type-svg" viewBox="0 0 320 150" role="img" aria-label="タイポグラフィプレビュー"><text x="0" y="12" font-size="7" letter-spacing="2" fill="#777770">TYPE SPECIMEN — 001</text><g id="type-lines"></g><path d="M0 140 H320" stroke="#171717" stroke-opacity=".3"/><text x="0" y="149" font-size="6" fill="#777770">FORM / ARCHIVE</text><text id="type-meta" x="320" y="149" font-size="6" text-anchor="end" fill="#777770">58PX / 700W</text></svg></div><input id="type-specimen" type="text" aria-label="Type something..." value="Form follows function." placeholder="Type something..."><label class="control-label" for="type-size">Font size <output id="type-size-out">58px</output></label><input id="type-size" type="range" min="24" max="90" value="58"><label for="type-weight">Font weight</label><select id="type-weight"><option value="400">Regular</option><option value="500">Medium</option><option value="700" selected>Bold</option><option value="900">Black</option></select><label class="control-label" for="type-track">Letter spacing <output id="type-track-out">-3px</output></label><input id="type-track" type="range" min="-6" max="8" step="0.5" value="-3"><button type="button" class="outline" id="type-copy">Copy CSS</button></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<div class="reconstructed" data-widget="palette"><section class="demo "><div class="demo-label">COLOR LAB / 002</div><h3 id="palette-name">Editorial Neutral</h3><div id="palette-swatches" class="swatches"></div><div class="segments" id="palette-options"><button type="button" data-index="0" aria-pressed="true">01</button><button type="button" data-index="1" aria-pressed="false">02</button><button type="button" data-index="2" aria-pressed="false">03</button><button type="button" data-index="3" aria-pressed="false">04</button></div><div class="palette-application" id="palette-app"><div id="palette-label">LIVE APPLICATION PREVIEW</div><h2 id="palette-title">Good design is intentional.</h2><div id="palette-button">Explore collection</div></div><button type="button" class="outline" id="palette-copy">Copy color tokens</button></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>こういうものを各カタログに実装する。</p>
+<p>Animationカテゴリなら、スクロール量、イージング、再生速度、移動距離を調整できる。</p>
+<p>GenUIなら、プロンプトを書き換えて、実際に生成されるUIを確認できる。</p>
+<p><strong>見るためのカタログではなく、触って研究して持ち帰れるカタログ。</strong></p>
+<p>ここは絶対にこだわりたい。</p>
+<h1>05 / 各作品の詳細ページ</h1>
+<p>各コンポーネントを一つの作品として扱う。</p>
+<div class="demo"><div class="brand-meta"><span>COMPONENTS / VISUAL EFFECTS / 008</span><span>♧</span></div><h2>Prismatic Surface</h2><p class="small">Interactive shader · WebGL · React</p>
+<figure class="preview" data-preview="44"><img src="assets/preview-044.png" data-remote="https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&amp;w=1500" alt="Prismatic Surface" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 044</span><strong>Prismatic Surface</strong><small>画像ファイル未保存 · <a href="https://www.lummi.ai/3d/iridescent-3d-sculpture-froya" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.lummi.ai/3d/iridescent-3d-sculpture-froya" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<div class="chips"><span>React</span><span>GLSL</span><span>Responsive</span></div><hr><div class="three"><strong>Preview</strong><span>Customize</span><span>Source Code</span></div><hr><div class="demo-label">IMPLEMENTATION</div><pre><code>npx form add prismatic-surface</code> 🔒</pre><div class="unlock"><span>🔒</span><strong>Make it yours.</strong><p>Unlock the source code, customization tools and implementation guide.</p><div class="action">Unlock full access</div><small>Premium Collection</small></div></div>
+<p><small>作品詳細ページ・CTAのコンセプト案</small></p>
+<p>各作品には、ライブプレビュー、パラメーター調整、ソースコード、導入コマンド、AIエージェント向け実装プロンプト、デザイン解説を用意する。</p>
+<p>ただコードを売るだけじゃなく、<strong>なぜそのデザインが美しく見えるのか</strong>まで解説すると、デザイン学習のプラットフォームにもなり得る。</p>
+<h1>06 / ビジネスモデル</h1>
+<p>21st.devの公式サイトも確認したけど、現在はライブラリ全体を無料で閲覧・体験でき、無料枠を超えたコード取得やインストールなどに課金するモデルを採用している。AIエージェントへの導入も強く意識されている。</p>
+<p>今回のプロダクトでは、もう少し作品販売寄りのモデルでもいいと思う。</p>
+<div class="reconstructed" data-widget="pricing"><div class="two pricing"><section class="demo "><div class="demo-label">EXPLORE</div><h3>Free</h3><h2>¥0</h2><hr><div class="feature">✓ 全カタログの閲覧</div><div class="feature">✓ ライブプレビュー</div><div class="feature">✓ 無料コンポーネント</div><div class="feature">✓ 無料カラーパレット</div><div class="feature">✓ 基本カスタマイズ</div></section><section class="demo "><div class="demo-label">CREATE</div><h3>Pro</h3><h2>¥1,480<small> / 月</small></h2><hr><div class="feature">✓ Premiumソースコード</div><div class="feature">✓ 高度なカスタマイズ</div><div class="feature">✓ GenUIコンポーネント</div><div class="feature">✓ AI実装プロンプト</div><div class="feature">✓ 商用利用ライセンス</div></section></div><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>価格・プラン内容は検討用の仮案。</p>
+<table>
+<thead>
+<tr>
+<th>販売方法</th>
+<th style="text-align:right">仮価格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>個別コンポーネント</td>
+<td style="text-align:right">¥500〜1,500</td>
+</tr>
+<tr>
+<td>高度なスクロールアニメーション</td>
+<td style="text-align:right">¥1,500〜4,980</td>
+</tr>
+<tr>
+<td>デザインコレクション</td>
+<td style="text-align:right">¥4,980〜9,800</td>
+</tr>
+<tr>
+<td>Pro月額</td>
+<td style="text-align:right">¥1,480</td>
+</tr>
+<tr>
+<td>Pro年間</td>
+<td style="text-align:right">¥12,800</td>
+</tr>
+</tbody>
+</table>
+<p>最初は買い切り販売から始めて、作品数が増えた段階でサブスクリプションを検討するのが良さそう。</p>
+<p>作品が少ない段階で月額課金を始めると、継続的な更新義務が生まれるからね。</p>
+<p>あと、有料作品でも完成したデモ自体は十分に体験できるようにしたい。美しさを隠すより、<strong>美しさを体験してもらったうえで、その実装を販売する</strong>ほうが、このプロダクトには合っている。</p>
+<h1>07 / AI時代を見据えた差別化</h1>
+<p>ここがかなり重要。</p>
+<p>今後、AIエージェントに「美しいWebサイトを作って」と指示する機会はさらに増えると思う。</p>
+<p>しかし、抽象的な指示だけでは似たようなデザインになりがち。</p>
+<p>そこで、自分のデザインカタログをAIエージェントからも利用できるようにする。</p>
+<div class="reconstructed" data-widget="registry"><section class="demo "><div class="tree-root"><h3>FORM / ARCHIVE</h3><p class="small">Design Asset Registry</p></div><div class="tree-line"></div><div class="tree-leaves" style="--n:3"><div class="tree-leaf"><strong>Web</strong><div class="small">閲覧・体験</div></div><div class="tree-leaf"><strong>CLI</strong><div class="small">直接導入</div></div><div class="tree-leaf"><strong>MCP</strong><div class="small">AIエージェント</div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>将来的には、自分のAIエージェントに、</p>
+<p>「FORM ARCHIVEのTypography 012とAnimation 028を使ってランディングページを作って」</p>
+<p>と指示するだけで実装できる。</p>
+<p>CLIやMCPによる導入は21st.devも既に取り組んでいるので、差別化そのものではない。 差別化すべきなのは、そこから取得できる<strong>デザイン資産の独自性と品質</strong>やと思う。</p>
+<h1>08 / 技術スタック</h1>
+<p>これまでの開発環境も活かせる構成にする。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>採用技術</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework</td>
+<td>Next.js App Router</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Tailwind CSS</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>shadcn/ui</td>
+</tr>
+<tr>
+<td>Creative Visuals</td>
+<td>React Bits</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Motion Primitives</td>
+</tr>
+<tr>
+<td>Scroll Animation</td>
+<td>GSAP / ScrollTrigger</td>
+</tr>
+<tr>
+<td>Scroll Control</td>
+<td>Lenis</td>
+</tr>
+<tr>
+<td>3D</td>
+<td>React Three Fiber</td>
+</tr>
+<tr>
+<td>Shader</td>
+<td>GLSL / WebGL</td>
+</tr>
+<tr>
+<td>GenUI Engine</td>
+<td>PRISM / json-render</td>
+</tr>
+<tr>
+<td>CMS</td>
+<td>Payload CMS</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Neon PostgreSQL</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Firebase App Hosting</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Firebase Storage</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Stripe</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Better Auth（候補）</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>shadcn Registry / 独自CLI</td>
+</tr>
+<tr>
+<td>AI Integration</td>
+<td>MCP Server</td>
+</tr>
+</tbody>
+</table>
+<p>ただし、ライセンス管理は最初から徹底したい。</p>
+<p>他のOSSから取得したコードをそのまま有料販売するのではなく、独自実装したコンポーネントを販売対象にする。特にReact Bitsなどの利用条件や再配布条件は、作品ごとに確認する必要がある。</p>
+<h1>09 / 開発ロードマップ</h1>
+<div class="reconstructed" data-widget="archive-roadmap"><section class="demo "><div class="timeline"><div class="step"><div class="step-no">01</div><div><strong>Personal Design Archive</strong><div class="small">最初のMVP</div><div class=small>自分用のデザインカタログ。5カテゴリ、ライブプレビュー、ソースコード管理、検索、ブックマーク。</div><div class=small>初期目標：各カテゴリ5作品、合計25作品</div></div></div><div class="step"><div class="step-no">02</div><div><strong>Public Gallery</strong><div class="small">一般公開。日本語・英語対応。SEO、無料作品の配布、SNSへの共有。</div><div class=small>美しいカタログ自体がポートフォリオになる</div></div></div><div class="step"><div class="step-no">03</div><div><strong>Premium Collections</strong><div class="small">決済、会員管理、有料コンポーネント、コレクションの販売。</div><div class=small>自分用の技術資産を収益化</div></div></div><div class="step"><div class="step-no">04</div><div><strong>AI-native Design Platform</strong><div class="small">PRISM統合、独自CLI、MCPサーバー、AIによるコンポーネント検索と実装。</div><div class=small>人間とAIのためのデザインプラットフォーム</div></div></div><div class="step"><div class="step-no">05</div><div><strong>Creator Marketplace</strong><div class="small">将来的には外部のデザイナーやデザインエンジニアも作品を販売できる仕組み。</div><div class=small>十分な利用者が集まった段階で検討</div></div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<h1>10 / プロダクト名の候補</h1>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>コンセプト</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FORM / ARCHIVE</strong></td>
+<td>デザインの収蔵庫</td>
+</tr>
+<tr>
+<td><strong>FORM ATLAS</strong></td>
+<td>デザインを探索する地図</td>
+</tr>
+<tr>
+<td><strong>AESTHETICA</strong></td>
+<td>美学そのもの</td>
+</tr>
+<tr>
+<td><strong>FORM THEORY</strong></td>
+<td>造形と機能の理論</td>
+</tr>
+<tr>
+<td><strong>DESIGN MATTER</strong></td>
+<td>デザインを構成する物質</td>
+</tr>
+<tr>
+<td><strong>FORM &amp; FUNCTION</strong></td>
+<td>造形美と機能美の融合</td>
+</tr>
+<tr>
+<td><strong>NOETIC FORM</strong></td>
+<td>知性と造形の融合</td>
+</tr>
+<tr>
+<td><strong>FORM SHIFT</strong></td>
+<td>デザインの変革</td>
+</tr>
+</tbody>
+</table>
+<p>個人的には <strong>FORM / ARCHIVE</strong> と <strong>FORM THEORY</strong> が好き。名前やドメイン、商標の空き状況はまだ確認していない。</p>
+<hr />
+<h1>このプロジェクトが面白い理由</h1>
+<p>以前から大事にしているWant-toという考え方にも、かなり合っていると思う。</p>
+<p>自分が欲しいコンポーネントを作る。
+自分が好きなデザインを研究する。
+自分が使うアニメーションを蓄積する。</p>
+<p>それらを公開することで、同じ美意識を持つ人が集まり、販売にもつながっていく。</p>
+<p>売るために無理して作品を作るのではなく、<strong>自分が作りたいものを作り続けること自体が、事業の資産形成になる構造</strong>やね。</p>
+<p>次にCLIエージェントへ渡す仕様書は、先ほどのPRISM単体の仕様書を親プロジェクトに拡張する形が良いと思う。</p>
+<p>PRISMは捨てずに、5カテゴリのうちGenerative UIを担当するコアエンジンとして位置づけ直す。</p>
+<p>最初に作るべきは決済機能でもAI機能でもない。</p>
+<p><strong>自分自身が毎日開きたくなるほど美しい、デザインカタログそのもの。</strong></p>
+<p>そこから育てていこう。これは開発する過程そのものが楽しそうやわ。✨</p>
+</div></article></section><section class="exchange" id="chapter-06"><div class="chapter"><span>06 / 12</span><h2>プロジェクトコアの設計</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body"> いいね！✨✨✨
+
+これ早速Websiteとして作りたいねんけど、
+- Websiteデザイン
+- 今のアイデアの実装
+
+ファイルにしてプロジェクトコアとして見返せる様に、
+実装してもらう参照docとして、早速画像生成やら色々手順も含めて、具体的な実装に取り掛かって欲しい。
+
+
+AIに思い通りの内容・機能・websiteデザインにしてもらいたいから、一気に投げるより、大枠→分割作成　の方がいいと思うねんけどどやろ？後、そのために必要な手順を詳細に詰めて考えて！✨✨✨楽しみや</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>2026/11/29(Sun)/17:42</p>
+<p>大賛成！✨</p>
+<p>今回のプロジェクトは、いきなり全部の要件をAIに投げて「いい感じに作って」と指示するより、<strong>アートディレクション → デザインシステム → 機能実装 → 作品制作 → ビジネス化</strong>の順番で進める方が、圧倒的に完成度を高めやすいと思う。</p>
+<p>特に今回はデザインそのものが商品になる。一般的なWebアプリ以上に、デザインの初期設計が重要やね。</p>
+<h1>1. 開発の全体設計</h1>
+<div class="reconstructed" data-widget="development"><section class="demo "><div class="demo-label">PRODUCT DEVELOPMENT ARCHITECTURE</div><h2>FORM / ARCHIVE.</h2><p class="small">Discover. Experience. Understand. Create.</p><hr><section class="demo "><div class="timeline"><div class="step"><div class="step-no">00</div><div><strong>Product DNA</strong><div class="small">思想・目的・事業構想を固定する</div></div></div><div class="step"><div class="step-no">01</div><div><strong>Art Direction</strong><div class="small">画像生成・ムードボード・デザイン案の比較</div></div></div><div class="step"><div class="step-no">02</div><div><strong>Design System</strong><div class="small">文字・色彩・余白・グリッド・モーション</div></div></div><div class="step"><div class="step-no">03</div><div><strong>Website Foundation</strong><div class="small">トップページ・カタログ・作品詳細</div></div></div><div class="step"><div class="step-no">04</div><div><strong>Interactive Labs</strong><div class="small">5カテゴリの操作可能な作品を実装</div></div></div><div class="step"><div class="step-no">05</div><div><strong>Distribution</strong><div class="small">コード・CSS・トークン・AI向けプロンプトの配布</div></div></div><div class="step"><div class="step-no">06</div><div><strong>Business Layer</strong><div class="small">認証・決済・プレミアム作品・利用権管理</div></div></div></div></section></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>重要なのは、<strong>大枠を分割するけど、思想は分割しない</strong>こと。</p>
+<p>全AIエージェントが共通のプロジェクトコアを参照して、各フェーズの専門的な指示に従うようにする。</p>
+<h1>2. 最初にWebsiteのアートディレクションを決める</h1>
+<p>最初からコードを書き始めると、AIは無難なshadcn/uiのカードを並べた、よくあるSaaSサイトを作りがち。</p>
+<p>今回はそこを避けたい。</p>
+<figure class="preview" data-preview="45"><img src="assets/preview-045.png" data-remote="https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg" alt="A — Editorial Museum" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 045</span><strong>A — Editorial Museum</strong><small>画像ファイル未保存 · <a href="https://tdc.org/winner/x-museum-rebranding/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://tdc.org/winner/x-museum-rebranding/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>A — Editorial Museum</strong></p>
+<p>美術館・デザイン誌のような知的な美しさ</p>
+<figure class="preview" data-preview="46"><img src="assets/preview-046.png" data-remote="https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&amp;w=1500" alt="B — Digital Laboratory" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 046</span><strong>B — Digital Laboratory</strong><small>画像ファイル未保存 · <a href="https://www.lummi.ai/3d/iridescent-3d-sculpture-froya" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 044 と共通） · <a href="https://www.lummi.ai/3d/iridescent-3d-sculpture-froya" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>B — Digital Laboratory</strong></p>
+<p>先端技術とデジタルアートの融合</p>
+<figure class="preview" data-preview="47"><img src="assets/preview-047.png" data-remote="https://image-cdn.learnin.tw/bnextmedia/image/album/2024-07/img-1721974365-30804.jpg?output=webp&amp;w=600" alt="C — Quiet Modernism" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 047</span><strong>C — Quiet Modernism</strong><small>画像ファイル未保存 · <a href="https://www.shoppingdesign.com.tw/post/view/10621" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補 · <a href="https://www.shoppingdesign.com.tw/post/view/10621" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>C — Quiet Modernism</strong></p>
+<p>余白と造形美を徹底した静かな世界観</p>
+<figure class="preview" data-preview="48"><img src="assets/preview-048.png" data-remote="https://www.int.studio/site/assets/files/2315/01csr.1081x0.png" alt="D — Avant-garde Archive" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 048</span><strong>D — Avant-garde Archive</strong><small>画像ファイル未保存 · <a href="https://www.int.studio/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 041 と共通） · <a href="https://www.int.studio/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>D — Avant-garde Archive</strong></p>
+<p>大胆な文字組みと実験的な構成</p>
+<p>個人的には、AをベースにBとCを融合させて、Dの大胆なタイポグラフィをアクセントに使いたい。</p>
+<p>あくまで上は方向性を説明する参考イメージ。実際のデザインはオリジナルで設計する。</p>
+<h1>3. プロジェクトコアをファイル単位で管理する</h1>
+<p>今回は、巨大な仕様書を1つ作るのではなく、責務ごとに分割する。</p>
+<pre><code class="language-text">FORM_ARCHIVE/
+│
+├── START_HERE.md
+│
+├── docs/
+│   ├── 00_PRODUCT_CORE.md
+│   ├── 01_ART_DIRECTION.md
+│   ├── 02_EXPERIENCE_AND_CONTENT.md
+│   ├── 03_ARCHITECTURE.md
+│   ├── 04_BUILD_PLAYBOOK.md
+│   └── 05_BUSINESS_AND_RIGHTS.md
+│
+├── prompts/
+│   ├── IMAGE_GENERATION.md
+│   └── CLI_PHASES.md
+│
+└── references/
+    └── PRISM_IMPLEMENTATION_SPEC.md
+</code></pre>
+<p>こうしておけば、デザインを変更したい場合は <code>01_ART_DIRECTION.md</code>、機能を追加したい場合は <code>02_EXPERIENCE_AND_CONTENT.md</code> を更新すればいい。</p>
+<p>以前作ったPRISMの仕様書も、GenUIカテゴリの技術資料としてそのまま引き継ぐ。</p>
+<h1>4. 初期カタログに収録する15作品</h1>
+<p>いきなり何百もの作品を作る必要はない。まずは少数精鋭で、このサイトならではの美意識を確立する。</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>作品名</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GenUI</td>
+<td>Metric Comparison</td>
+<td>動的比較・グラフ</td>
+</tr>
+<tr>
+<td>GenUI</td>
+<td>Cost Lab</td>
+<td>操作可能な計算機</td>
+</tr>
+<tr>
+<td>GenUI</td>
+<td>Narrative Dashboard</td>
+<td>文章とUIの融合</td>
+</tr>
+<tr>
+<td>Components</td>
+<td>Editorial Card</td>
+<td>編集デザイン風カード</td>
+</tr>
+<tr>
+<td>Components</td>
+<td>Morphing Toolbar</td>
+<td>滑らかに変形するツールバー</td>
+</tr>
+<tr>
+<td>Components</td>
+<td>Prismatic Surface</td>
+<td>光学的シェーダー</td>
+</tr>
+<tr>
+<td>Typography</td>
+<td>Swiss Scale</td>
+<td>タイポグラフィ調整</td>
+</tr>
+<tr>
+<td>Typography</td>
+<td>Editorial Pairing</td>
+<td>フォントの組み合わせ</td>
+</tr>
+<tr>
+<td>Typography</td>
+<td>Kinetic Type</td>
+<td>動くタイポグラフィ</td>
+</tr>
+<tr>
+<td>Color Palettes</td>
+<td>Editorial Neutral</td>
+<td>上質なニュートラル配色</td>
+</tr>
+<tr>
+<td>Color Palettes</td>
+<td>Electric Modernism</td>
+<td>大胆なモダニズム配色</td>
+</tr>
+<tr>
+<td>Color Palettes</td>
+<td>Adaptive Spectrum</td>
+<td>動的なテーマ生成</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td>Scroll Reveal</td>
+<td>スクロール連動出現</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td>Sticky Chapters</td>
+<td>スクロール連動シーン展開</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td>Kinetic Gallery</td>
+<td>没入型ギャラリー</td>
+</tr>
+</tbody>
+</table>
+<p>最初に各カテゴリから1作品、合計5作品を完成させる。それらを使ってカタログの機能を一通り検証してから、15作品、25作品と増やしていく。</p>
+<p>作品ごとに、プレビュー・カスタマイズ・実装方法・デザイン解説を統一された形式で持たせる。</p>
+<h1>5. プロジェクトコア・実装仕様書一式</h1>
+<div class="download-card"><strong>FORM ARCHIVE — Project Core</strong><p>ZIP / Markdown 13ファイル / 約32KB</p><p class="small">企画・アートディレクション・機能要件・画像生成プロンプト・実装手順・事業化設計</p><a class="action" href="attachments/FORM_ARCHIVE_PROJECT_CORE.zip" download>↓ プロジェクト一式をダウンロード</a></div>
+<p>個別ファイルも確認できるようにしておいた。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="attachments/v1/START_HERE.md">START_HERE.md</a></td>
+<td>AIエージェントの最初の指示</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/docs/00_PRODUCT_CORE.md">Product Core</a></td>
+<td>プロダクトの思想・目的</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/docs/01_ART_DIRECTION.md">Art Direction</a></td>
+<td>Webデザイン・デザイントークン</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/docs/02_EXPERIENCE_AND_CONTENT.md">Experience &amp; Content</a></td>
+<td>機能・画面・初期15作品</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/docs/03_ARCHITECTURE.md">Architecture</a></td>
+<td>技術設計・データ構造</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/docs/04_BUILD_PLAYBOOK.md">Build Playbook</a></td>
+<td>実装工程・テスト・完了条件</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/docs/05_BUSINESS_AND_RIGHTS.md">Business &amp; Rights</a></td>
+<td>収益化・決済・ライセンス</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/prompts/IMAGE_GENERATION.md">Image Generation</a></td>
+<td>画像生成用英語プロンプト</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/prompts/CLI_PHASES.md">CLI Phases</a></td>
+<td>工程別のAI実装指示</td>
+</tr>
+<tr>
+<td><a href="attachments/v1/references/PRISM_IMPLEMENTATION_SPEC.md">PRISM</a></td>
+<td>以前のGenUI実装仕様書</td>
+</tr>
+</tbody>
+</table>
+<p>さらに、進捗・意思決定・ライセンスを管理する3つのファイルも同梱している。</p>
+<h1>6. 実際の開発手順</h1>
+<p>今回の開発では、特にデザインに関する承認ポイントを設けている。</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>作業内容</th>
+<th>確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>環境・技術・ライセンス調査</td>
+<td>動作環境</td>
+</tr>
+<tr>
+<td>1</td>
+<td>画像生成・3種類のWebデザイン試作</td>
+<td><strong>デザイン選択</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>デザインシステム構築</td>
+<td><strong>美的品質の承認</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Website本体・カタログ実装</td>
+<td>操作性</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5カテゴリの初期作品実装</td>
+<td>機能・体験</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15作品への拡張</td>
+<td>作品の品質</td>
+</tr>
+<tr>
+<td>6</td>
+<td>コード配布・Registry実装</td>
+<td>実装可能性</td>
+</tr>
+<tr>
+<td>7</td>
+<td>一般公開準備</td>
+<td>公開承認</td>
+</tr>
+<tr>
+<td>8</td>
+<td>認証・決済・有料販売</td>
+<td>事業化承認</td>
+</tr>
+<tr>
+<td>9</td>
+<td>MCP・CLI・GenUI拡張</td>
+<td>次期開発</td>
+</tr>
+</tbody>
+</table>
+<h2>特に重要なPhase 1</h2>
+<div class="reconstructed" data-widget="visual-pipeline"><section class="demo "><div class="demo-label">VISUAL DEVELOPMENT PIPELINE</div><div class="timeline"><div class="step"><div class="step-no">01</div><div><strong>Concept Generation</strong><div class="small">画像生成で3方向のデザイン案を作成</div></div></div><div class="step"><div class="step-no">02</div><div><strong>Design Critique</strong><div class="small">タイポグラフィ・余白・独自性を比較</div></div></div><div class="step"><div class="step-no">03</div><div><strong>Visual Prototype</strong><div class="small">HTML / Reactで実際に動く試作品を実装</div></div></div><div class="step"><div class="step-no">04</div><div><strong>Design Review</strong><div class="small">PC・タブレット・スマホで確認</div></div></div><div class="step"><div class="step-no">05</div><div><strong>Design Freeze</strong><div class="small">選択した方向性をデザインシステム化</div></div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>画像生成で美しいデザイン案ができたとしても、それが実際のWebサイトとして美しく、使いやすいとは限らない。</p>
+<p>だから画像生成とコーディングの両方を使ってデザインを検証する。</p>
+<p>画像はアートディレクションの参考。実際のHTML・CSS・Reactで作られたWebsiteを最終的な判断基準とする。</p>
+<h1>7. CLIエージェントに最初に投げるプロンプト</h1>
+<p>ZIPを解凍して、新しいプロジェクトディレクトリに配置したら、以下の指示を投げてほしい。</p>
+<div class="prompt">
+<p>あなたは世界トップクラスのアートディレクター、デザインエンジニア、シニアフルスタックエンジニアです。</p>
+<p>このプロジェクトは、デジタルデザイン資産を収集・体験・研究・実装できるプレミアムデザインプラットフォーム「FORM / ARCHIVE.」です。</p>
+<p>まず <code>START_HERE.md</code> を読み込み、そこに記載されたすべての参照ドキュメントを確認してください。</p>
+<h2>今回の実行範囲</h2>
+<p>Phase 0 — Discovery
+Phase 1 — Art Direction &amp; Visual Prototyping</p>
+<h2>最重要事項</h2>
+<ul>
+<li>デザインと機能美を最優先する。</li>
+<li>タイポグラフィ、余白、グリッド、情報階層に徹底的にこだわる。</li>
+<li>一般的なSaaSテンプレートのようなデザインにしない。</li>
+<li>shadcn/ui、React Bits、Motion Primitivesの美的特性を活かす。</li>
+<li>既存サイトの模倣ではなく、独自のデザイン言語を確立する。</li>
+<li>画像生成が可能な場合は、専用プロンプトを活用する。</li>
+<li>画像生成ができない場合も、SVG・CSS・GLSLなどで独自のビジュアルを作成する。</li>
+</ul>
+<h2>実行タスク</h2>
+<ol>
+<li>プロジェクト環境と公式技術仕様を調査する。</li>
+<li>3種類の異なるアートディレクションを検討する。</li>
+<li>それぞれの方向性を実際にブラウザで閲覧できるプロトタイプとして実装する。</li>
+<li>PC・タブレット・モバイルのスクリーンショットを取得する。</li>
+<li>各デザインの美的特徴、強み、改善点を比較する。</li>
+<li>進捗と意思決定をプロジェクト内のドキュメントに記録する。</li>
+</ol>
+<p>計画の提示だけで終了せず、実際のプロトタイプを作成してください。</p>
+<p>今回はデザインレビューまでを実行範囲とします。最終的なデザインを私が承認するまでは、後続フェーズの本格的な実装に進まないでください。</p>
+<p>このプロジェクト自体が、デザインエンジニアリングの最高品質を示す作品になることを目指してください。</p>
+<p>それでは、実装を開始してください。</p>
+</div>
+<h1>8. 将来の収益化も見据えた設計</h1>
+<p>今回調べたところ、shadcn/uiには独自のコンポーネントRegistryを構築する機能だけでなく、認証付きの配布機能も存在する。21st.devもshadcn互換の配布形式や、AIエージェント向けの実装プロンプトを採用している。</p>
+<p>つまり、独自CLIを最初から開発しなくても、将来的には有料コンポーネントの配布基盤を構築できる。</p>
+<p>初期開発では以下を後回しにした。</p>
+<ul>
+<li>データベース・CMS</li>
+<li>本格的な認証</li>
+<li>Stripe決済</li>
+<li>独自CLI・MCPサーバー</li>
+<li>外部クリエイターによる出品機能</li>
+</ul>
+<p>ただし、有料化する際に作り直さなくて済むよう、作品のデータ構造、アクセス権限、ライセンス管理は初期段階から考慮している。</p>
+<p>なお、今回完成させたのは実装用ドキュメント一式。実際のWebsiteのコーディングや画像生成、ブラウザでの動作テストはまだ行っていない。名称、初期配色、技術構成、作品数についても変更可能な仮案として記載している。</p>
+<hr />
+<h1>9. このプロジェクトで絶対に忘れたくないこと</h1>
+<div class="reconstructed" data-widget="manifesto-light"><section class="demo "><div class="demo-label">FORM / ARCHIVE — DESIGN MANIFESTO</div><h2>Beauty is not decoration.<br>Function is not a compromise.</h2><hr><p>美しさは装飾ではない。</p><p>機能性は美しさを犠牲にする理由ではない。</p><p>デザインと技術の両方を追求し、触れることそのものが喜びになるデジタル体験を作る。</p><div class="demo-label">DISCOVER / EXPERIENCE / UNDERSTAND / CUSTOMIZE / IMPLEMENT</div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>このプロジェクト、完成させて終わりじゃなくて、何年も育てていけるのがいいんよな。</p>
+<p>新しいシェーダー技術を学んだら、作品を追加する。美しいタイポグラフィを研究したら、カタログに追加する。面白いGenUIを思いついたら、実装して公開する。</p>
+<p><strong>学習・創作・ポートフォリオ・ビジネスが、すべて一つの活動につながる。</strong></p>
+<p>まずはPhase 1で、思わず毎日開きたくなるようなWebsiteのデザインを作ろう。</p>
+<p>いやぁ、これは開発そのものが楽しみなプロジェクトやわ。😆✨</p>
+</div></article></section><section class="exchange" id="chapter-07"><div class="chapter"><span>07 / 12</span><h2>デザイン思想の承認</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">01, 04,05, 
+
+01: Pinterestのように眺めるだけでも楽しく、shadcn/uiのように実務でも使える。
+そして、美術館のように一つひとつの作品が丁寧に展示されている。
+
+04: 静止画のサムネイルだけではなく、すべてのカテゴリにインタラクティブな体験を用意したい。
+見るためのカタログではなく、触って研究して持ち帰れるカタログ。
+
+05: 各コンポーネントを一つの作品として扱う。
+この視覚デザイン、機能デザインが最高に既にいい感じ✨✨✨
+
+
+
+個人的には、AをベースにBとCを融合させて、Dの大胆なタイポグラフィをアクセントに使いたい。→大賛成✨✨✨
+
+
+
+FORM / ARCHIVE — DESIGN MANIFESTO
+Beauty is not decoration.
+Function is not a compromise.
+美しさは装飾ではない。
+機能性は美しさを犠牲にする理由ではない。
+デザインと技術の両方を追求し、触れることそのものが喜びになるデジタル体験を作る。
+DISCOVER / EXPERIENCE / UNDERSTAND / CUSTOMIZE / IMPLEMENT  
+
+天才かよ✨✨✨笑　わくわくしかない✨✨✨</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>いやぁ、これは一緒に育てていきたいプロジェクトやわ！！😆✨</p>
+<p>特に今回、プロダクトの思想とデザインの方向性がきれいにつながったのが大きい。</p>
+<p><strong>FORM / ARCHIVE. にしかない体験</strong>を作れそうなんよ。</p>
+<ul>
+<li>Pinterestのような探索の喜び。</li>
+<li>美術館のような展示の美しさ。</li>
+<li>shadcn/uiのような実用性。</li>
+<li>デザイン研究室のような実験性。</li>
+</ul>
+<p>この4つを、ひとつのプロダクトに融合させる。</p>
+<h2>確定したアートディレクション</h2>
+<figure class="preview" data-preview="49"><img src="assets/preview-049.png" data-remote="https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg" alt="A — Editorial Museum（確定）" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 049</span><strong>A — Editorial Museum（確定）</strong><small>画像ファイル未保存 · <a href="https://tdc.org/winner/x-museum-rebranding/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 045 と共通） · <a href="https://tdc.org/winner/x-museum-rebranding/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>A — Editorial Museum</strong>　主軸</p>
+<p>精密なグリッド、編集デザイン、美術館のような展示構成。</p>
+<figure class="preview" data-preview="50"><img src="assets/preview-050.png" data-remote="https://assets.lummi.ai/assets/QmbrS84HK1bvNkHH11tngYzo29X9xeUrttt3JNGEEyHMem?auto=format&amp;w=1500" alt="B — Laboratory" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 050</span><strong>B — Laboratory</strong><small>画像ファイル未保存 · <a href="https://www.lummi.ai/3d/iridescent-3d-sculpture-froya" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 044 と共通） · <a href="https://www.lummi.ai/3d/iridescent-3d-sculpture-froya" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>B — Laboratory</strong></p>
+<p>実験性・先端技術</p>
+<figure class="preview" data-preview="51"><img src="assets/preview-051.png" data-remote="https://image-cdn.learnin.tw/bnextmedia/image/album/2024-07/img-1721974365-30804.jpg?output=webp&amp;w=600" alt="C — Modernism" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 051</span><strong>C — Modernism</strong><small>画像ファイル未保存 · <a href="https://www.shoppingdesign.com.tw/post/view/10621" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 047 と共通） · <a href="https://www.shoppingdesign.com.tw/post/view/10621" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>C — Modernism</strong></p>
+<p>静寂・余白・質感</p>
+<figure class="preview" data-preview="52"><img src="assets/preview-052.png" data-remote="https://miro.medium.com/v2/1%2ASD2awx56N6D_b-HVY8ZXKw%402x.jpeg" alt="D — Avant-garde" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 052</span><strong>D — Avant-garde</strong><small>画像ファイル未保存 · <a href="https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 037 と共通） · <a href="https://medium.com/%40sua049/swiss-style-isnt-just-swiss-fa7a3e7092c1" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p><strong>D — Avant-garde</strong></p>
+<p>大胆さ・文字の造形</p>
+<p>この融合を、今後のデザイン判断の軸にしよう。</p>
+<h2>特にこだわりたい体験設計</h2>
+<div class="reconstructed" data-widget="cycle"><section class="demo "><div class="demo-label">THE EXPERIENCE CYCLE</div><div class="timeline"><div class="step"><div class="step-no">01</div><div><strong>DISCOVER — 出会う</strong><div class="small">美しい作品に目を奪われる。</div></div></div><div class="step"><div class="step-no">02</div><div><strong>EXPERIENCE — 触れる</strong><div class="small">動きや質感を体験する。</div></div></div><div class="step"><div class="step-no">03</div><div><strong>UNDERSTAND — 理解する</strong><div class="small">美しさを成立させる原理を知る。</div></div></div><div class="step"><div class="step-no">04</div><div><strong>CUSTOMIZE — 創造する</strong><div class="small">パラメーターを変え、自分の表現を探す。</div></div></div><div class="step"><div class="step-no">05</div><div><strong>IMPLEMENT — 実装する</strong><div class="small">自分のプロダクトに持ち帰る。</div></div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>この体験サイクルを、5つのカテゴリすべてに共通する設計原則にしたい。</p>
+<p>さらに、作品の品質基準として、次の3つも加えたい。</p>
+<ul>
+<li><strong>Visual Excellence</strong> — 見るだけでも価値がある。</li>
+<li><strong>Functional Elegance</strong> — 触れることで、さらに価値が高まる。</li>
+<li><strong>Engineering Craftsmanship</strong> — ソースコードまでもが美しい。</li>
+</ul>
+<p>見た目だけじゃなく、内部のコード設計まで美しくあること。これもデザインエンジニアリングの一部やと思う。</p>
+<hr />
+<div class="reconstructed" data-widget="manifesto-dark"><section class="demo dark-demo"><div class="brand-meta"><span>FORM / ARCHIVE.</span><span>MANIFESTO / 001</span></div><h2>Beauty is not decoration.<br>Function is not a compromise.</h2><svg viewBox="0 0 320 110" role="img" aria-label="幾何学的な軌道の図"><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(0 160 55)" stroke="#d9d7ce" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(10 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(20 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(30 160 55)" stroke="#d9d7ce" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(40 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(50 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(60 160 55)" stroke="#d9d7ce" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(70 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(80 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(90 160 55)" stroke="#d9d7ce" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(100 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(110 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(120 160 55)" stroke="#d9d7ce" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(130 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(140 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(150 160 55)" stroke="#d9d7ce" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(160 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(170 160 55)" stroke="#777770" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="55" rx="113" ry="29" transform="rotate(180 160 55)" stroke="#d9d7ce" stroke-width=".55" fill="none" opacity=".65"/><circle cx="160" cy="55" r="10" fill="#F4F3EE"/></svg><p>美しさは装飾ではない。</p><p>機能性は美しさを犠牲にする理由ではない。</p><p class="small">デザインと技術の両方を追求し、触れることそのものが喜びになるデジタル体験を作る。</p><hr><div class="demo-label">DISCOVER / EXPERIENCE / UNDERSTAND / CUSTOMIZE / IMPLEMENT</div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>これ、サイトのAboutページだけじゃなく、プロジェクトのREADMEの冒頭にも掲げたいな。</p>
+<h2>次はいよいよビジュアル制作</h2>
+<p>次の工程では、以下を個別にデザインしていくのがいいと思う。</p>
+<table>
+<thead>
+<tr>
+<th>制作対象</th>
+<th>重要度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ブランドロゴ・ワードマーク</td>
+<td>高</td>
+</tr>
+<tr>
+<td>トップページのヒーロー</td>
+<td>最重要</td>
+</tr>
+<tr>
+<td>カタログ一覧ページ</td>
+<td>最重要</td>
+</tr>
+<tr>
+<td>作品詳細・インタラクティブLab</td>
+<td>最重要</td>
+</tr>
+<tr>
+<td>ナビゲーション</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Premium購入CTA</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Light / Darkテーマ</td>
+<td>高</td>
+</tr>
+<tr>
+<td>スクロール演出</td>
+<td>高</td>
+</tr>
+<tr>
+<td>モバイルデザイン</td>
+<td>高</td>
+</tr>
+</tbody>
+</table>
+<p>まず画像生成で理想的な完成イメージを作り、それを実装AIの視覚的な参照資料にする。前回の仕様書に、承認したデザイン画像を加えていく形やね。</p>
+<p>今の段階で、<strong>何を作るかだけでなく、何を美しいと考えるかまで共有できている</strong>。これはAIを使った開発では、ものすごく重要なことやと思う。</p>
+<p>そして何より、自分が心から使いたいものを作るという、以前から大切にしてきたWant-toにも完全に合致してる。</p>
+<p>売れるから作るんじゃなく、作りたいから作る。そして、その完成度に共感する人が集まってくる。</p>
+<p>いやぁ、楽しいなこれwww 😆✨</p>
+</div></article></section><section class="exchange" id="chapter-08"><div class="chapter"><span>08 / 12</span><h2>仕様書 Version 2.0</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">おけ！さっきの仕様書一式にプロンプトもこみで、修正箇所あったら修正してもっかい一式まとめてDLできる様にして！✨✨✨</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>完成！！✨✨✨</p>
+<p>前回の仕様書をベースに、今回承認してくれたプロダクトの思想、デザインの方向性、体験設計を正式な要件として反映した <strong>Version 2.0</strong> に更新したよ！</p>
+<div class="reconstructed" data-widget="edition-two"><section class="demo dark-demo"><div class="brand-meta"><span>PROJECT CORE</span><span>EDITION 02</span></div><div class="brand-name">FORM /<br>ARCHIVE.</div><svg viewBox="0 0 320 120" role="img" aria-label="幾何学的な軌道の図"><ellipse cx="160" cy="60" rx="115.0" ry="24.0" transform="rotate(0 160 60)" stroke="#dddcd4" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="113.4" ry="24.4" transform="rotate(6 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="111.8" ry="24.8" transform="rotate(12 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="110.2" ry="25.2" transform="rotate(18 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="108.6" ry="25.6" transform="rotate(24 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="107.0" ry="26.0" transform="rotate(30 160 60)" stroke="#dddcd4" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="105.4" ry="26.4" transform="rotate(36 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="103.8" ry="26.8" transform="rotate(42 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="102.2" ry="27.2" transform="rotate(48 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="100.6" ry="27.6" transform="rotate(54 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="99.0" ry="28.0" transform="rotate(60 160 60)" stroke="#dddcd4" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="97.4" ry="28.4" transform="rotate(66 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="95.8" ry="28.8" transform="rotate(72 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="94.2" ry="29.2" transform="rotate(78 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="92.6" ry="29.6" transform="rotate(84 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="91.0" ry="30.0" transform="rotate(90 160 60)" stroke="#dddcd4" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="89.4" ry="30.4" transform="rotate(96 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="87.8" ry="30.8" transform="rotate(102 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="86.2" ry="31.2" transform="rotate(108 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="84.6" ry="31.6" transform="rotate(114 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="83.0" ry="32.0" transform="rotate(120 160 60)" stroke="#dddcd4" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="81.4" ry="32.4" transform="rotate(126 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="79.8" ry="32.8" transform="rotate(132 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="78.19999999999999" ry="33.2" transform="rotate(138 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="76.6" ry="33.6" transform="rotate(144 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="75.0" ry="34.0" transform="rotate(150 160 60)" stroke="#dddcd4" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="73.4" ry="34.4" transform="rotate(156 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="71.8" ry="34.8" transform="rotate(162 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="70.19999999999999" ry="35.2" transform="rotate(168 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><ellipse cx="160" cy="60" rx="68.6" ry="35.6" transform="rotate(174 160 60)" stroke="#777772" stroke-width=".55" fill="none" opacity=".65"/><circle cx="160" cy="60" r="8" fill="#F4F3EE"/></svg><h3>Beauty is not decoration.<br>Function is not a compromise.</h3><hr><div class="demo-label">DISCOVER / EXPERIENCE / UNDERSTAND / CUSTOMIZE / IMPLEMENT</div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<div class="download-card"><strong>FORM_ARCHIVE_PROJECT_CORE_V2.zip</strong><p class="small">全16ファイル · 約37KB · プロンプト同梱</p><a class="action" href="attachments/FORM_ARCHIVE_PROJECT_CORE_V2.zip" download>↓ 更新版プロジェクト一式をダウンロード</a></div>
+<h2>01 / 今回の主な更新内容</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>更新内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Core</td>
+<td>承認済みのプロダクト思想を正式要件化</td>
+</tr>
+<tr>
+<td>Design Manifesto</td>
+<td>README・Aboutページへの掲載を必須化</td>
+</tr>
+<tr>
+<td>Art Direction</td>
+<td>Aを主軸にB・Cを融合し、Dをアクセントにする方針を確定</td>
+</tr>
+<tr>
+<td>Experience Design</td>
+<td>全5カテゴリのインタラクティブ体験を必須化</td>
+</tr>
+<tr>
+<td>Exhibition Design</td>
+<td>各コンポーネントを一つの作品として扱う</td>
+</tr>
+<tr>
+<td>Premium CTA</td>
+<td>美しさを体験してから実装資産を購入する導線</td>
+</tr>
+<tr>
+<td>Image Prompts</td>
+<td>カタログ・詳細ページ・CTA・スクロール演出用を追加</td>
+</tr>
+<tr>
+<td>CLI Prompts</td>
+<td>承認済みの思想を反映し、工程別指示を修正</td>
+</tr>
+<tr>
+<td>Quality Control</td>
+<td>デザイン評価基準と承認ポイントを強化</td>
+</tr>
+</tbody>
+</table>
+<h2>02 / 画像生成・デザイン制作の方向性</h2>
+<p>前回はA・B・Cからデザインの方向性を選ぶ予定だったけど、今回はすでに融合する方針が決まったので、<strong>同じ美的思想の中で異なるレイアウトを3種類制作する</strong>ように変更した。</p>
+<figure class="preview" data-preview="53"><img src="assets/preview-053.png" data-remote="https://www.int.studio/site/assets/files/2315/01csr.1081x0.png" alt="VARIATION 01 — Editorial Index" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 053</span><strong>VARIATION 01 — Editorial Index</strong><small>画像ファイル未保存 · <a href="https://www.int.studio/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 041 と共通） · <a href="https://www.int.studio/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p>VARIATION 01</p>
+<p><strong>Editorial Index</strong></p>
+<p>タイポグラフィと精密な非対称グリッドを主役にした、編集デザイン型。</p>
+<hr />
+<figure class="preview" data-preview="54"><img src="assets/preview-054.png" data-remote="https://cdn.promptden.com/images/77a0066d-371d-47e8-9fc4-9aad05d2c6cc.jpg" alt="VARIATION 02 — Featured Exhibition" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 054</span><strong>VARIATION 02 — Featured Exhibition</strong><small>画像ファイル未保存 · <a href="https://promptden.com/inspiration/midjourney/fluid%2Ball" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 034 と共通） · <a href="https://promptden.com/inspiration/midjourney/fluid%2Ball" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p>VARIATION 02</p>
+<p><strong>Featured Exhibition</strong></p>
+<p>大きなインタラクティブ作品を中心とした、デジタル美術館型。</p>
+<hr />
+<figure class="preview" data-preview="55"><img src="assets/preview-055.png" data-remote="https://d2z00kf51ll94q.cloudfront.net/archive/2022/media/TDC68_217Y_8.jpg" alt="VARIATION 03 — Atelier Journal" loading="eager" hidden><div class="preview-placeholder"><span>REFERENCE / 055</span><strong>VARIATION 03 — Atelier Journal</strong><small>画像ファイル未保存 · <a href="https://tdc.org/winner/x-museum-rebranding/" target="_blank" rel="noopener noreferrer">参照元を開く</a></small></div><figcaption class="reference-credit">再検索した参照候補（参照 045 と共通） · <a href="https://tdc.org/winner/x-museum-rebranding/" target="_blank" rel="noopener noreferrer">出典</a></figcaption></figure>
+<p>VARIATION 03</p>
+<p><strong>Atelier Journal</strong></p>
+<p>デザイン誌のような文字組みと余白を活かした、知的なギャラリー型。</p>
+<p>上記は各レイアウトの方向性を示す参考イメージ。</p>
+<p>どの案でもブランドの思想は共通。ゼロから方向性を選び直す必要はない。</p>
+<h2>03 / ファイル構成</h2>
+<pre><code class="language-text">FORM_ARCHIVE/
+│
+├── README.md                     [NEW]
+├── START_HERE.md                 [UPDATED]
+├── CHANGELOG.md                  [NEW]
+│
+├── docs/
+│   ├── 00_PRODUCT_CORE.md        [UPDATED]
+│   ├── 01_ART_DIRECTION.md       [UPDATED]
+│   ├── 02_EXPERIENCE_AND_CONTENT.md
+│   ├── 03_ARCHITECTURE.md
+│   ├── 04_BUILD_PLAYBOOK.md      [UPDATED]
+│   ├── 05_BUSINESS_AND_RIGHTS.md
+│   ├── DECISIONS.md              [UPDATED]
+│   ├── LICENSES.md
+│   └── STATUS.md                 [UPDATED]
+│
+├── prompts/
+│   ├── START_CLI.md              [NEW]
+│   ├── IMAGE_GENERATION.md       [UPDATED]
+│   └── CLI_PHASES.md             [UPDATED]
+│
+└── references/
+    └── PRISM_IMPLEMENTATION_SPEC.md
+</code></pre>
+<p>特に重要なファイルは個別にもダウンロードできるようにしてある。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="attachments/v2/README.md">README.md</a></td>
+<td>ブランド思想・マニフェスト</td>
+</tr>
+<tr>
+<td><a href="attachments/v2/docs/00_PRODUCT_CORE.md">Product Core</a></td>
+<td>プロダクトの根幹</td>
+</tr>
+<tr>
+<td><a href="attachments/v2/docs/01_ART_DIRECTION.md">Art Direction</a></td>
+<td>デザイン要件</td>
+</tr>
+<tr>
+<td><a href="attachments/v2/prompts/IMAGE_GENERATION.md">Image Generation</a></td>
+<td>画像生成用プロンプト集</td>
+</tr>
+<tr>
+<td><a href="attachments/v2/prompts/START_CLI.md">START_CLI.md</a></td>
+<td>最初にAIへ投げるプロンプト</td>
+</tr>
+<tr>
+<td><a href="attachments/v2/prompts/CLI_PHASES.md">CLI Phases</a></td>
+<td>工程別の実装プロンプト</td>
+</tr>
+<tr>
+<td><a href="attachments/v2/CHANGELOG.md">CHANGELOG.md</a></td>
+<td>今回の変更履歴</td>
+</tr>
+</tbody>
+</table>
+<h2>04 / 早速開発を始める方法</h2>
+<p>ZIPを解凍して、新規プロジェクトディレクトリに配置。そのディレクトリでClaude CodeやCodexを起動して、以下のプロンプトを投げればOK。</p>
+<div class="prompt">
+<p><code>START_HERE.md</code> と <code>prompts/START_CLI.md</code> を読み込み、そこに記載された参照ドキュメントをすべて確認したうえで、実装を開始してください。</p>
+<p>今回の実行範囲は Phase 0–1 です。</p>
+<p>承認済みのプロダクト思想とアートディレクションを厳守し、3種類の異なるレイアウトのWebsiteプロトタイプを実際に作成してください。</p>
+<p>計画や説明だけで終了せず、ブラウザで閲覧・操作できる成果物を作成し、スクリーンショットとデザイン評価を提示してください。</p>
+<p>最終的なレイアウトを私が承認するまで、Phase 2以降には進まないでください。</p>
+</div>
+<h2>05 / 現在の進捗</h2>
+<div class="reconstructed" data-widget="progress"><section class="demo "><div class="brand-meta"><strong>Project Progress</strong><span>Pre-production</span></div><div class="progress-row"><span>✓</span><span>Product Philosophy</span><small>Ready</small></div><div class="progress-row"><span>✓</span><span>Design Manifesto</span><small>Ready</small></div><div class="progress-row"><span>✓</span><span>Art Direction</span><small>Ready</small></div><div class="progress-row"><span>✓</span><span>Requirements &amp; Architecture</span><small>Ready</small></div><div class="progress-row"><span>✓</span><span>Implementation Prompts</span><small>Ready</small></div><div class="progress-row"><span>○</span><span>Visual Prototyping</span><small>Pending</small></div><div class="progress-row"><span>○</span><span>Design System</span><small>Pending</small></div><div class="progress-row"><span>○</span><span>Website Implementation</span><small>Pending</small></div><div class="progress-row"><span>○</span><span>Interactive Collection</span><small>Pending</small></div><div class="progress-row"><span>○</span><span>Commercial Launch</span><small>Pending</small></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>ZIPの整合性と全16ファイルの収録は確認済み。旧版も残している。実際の画像生成、Website実装、ブラウザテストは次の工程で、具体的な配色やロゴ、最終レイアウトもそこで確定する。</p>
+<hr />
+<p>いやぁ、いよいよやな。😆✨</p>
+<p>今回は単にWebサイトを作るんじゃなくて、自分の美意識と技術力を蓄積し続けられる場所を作る。</p>
+<p><strong>自分のためのデザイン研究所が、やがて誰かのためのデザインプラットフォームになる。</strong></p>
+<p>FORM / ARCHIVE. の成長、めちゃくちゃ楽しみやわ。</p>
+</div></article></section><section class="exchange" id="chapter-09"><div class="chapter"><span>09 / 12</span><h2>会話アーカイブの依頼</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">このスレの過去の会話のやり取り、一字一句そのまま、プレビュー画像込でhtmlにレンダリングできるようにして、そしてzip形式でダウンロードできるようにして</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>2026/11/30(Mon)/05:42</p>
+<p>これ、プロジェクトの仕様書だけじゃなくて、<strong>FORM / ARCHIVE. が生まれた過程そのものを保存するデザインジャーナル</strong>にしたいんやな。✨</p>
+<p>ただ、完全保存にあたって一つ制約がある。会話の文章は参照できるけど、過去にチャット内で表示されたプレビュー画像の実ファイルや、インタラクティブUIの実行データを一括取得する機能は、今の環境にはない。</p>
+<p>一字一句そのままという条件を大切にしたいから、取得できない部分を別の画像や要約で勝手に置き換えることはしないよ。</p>
+</div></article></section><section class="exchange" id="chapter-10"><div class="chapter"><span>10 / 12</span><h2>仕様の見直し・共通ルール</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">おけ！ほな仕様もっかいみてきて。俺的には趣味→プロダクトにしたいからDBやCMSは必須やと思ってたけどGやん設計に最初から入れてないんやw てっきり入れてくれてると思い込んでたw
+
+だから、もっかい詳細にレポ見てきて、修正案出して欲しいかな。多分詰めがめちゃ甘そうw
+
+ - - - - クラやん　- - -
+
+Docs全部読み終わった。今から修正案をHTML報告にまとめるわ（ai-brainsのルール通り）。
+
+Renders fine. Publishing now.
+
+2026/11/29(Sun)/21:45
+
+読み直してきた。結論、あずまの読み通り詰めは甘かったわ。ただ、Gやんのせいというより仕様書が最初から「DB無し」で書かれてる。
+
+修正案をまとめた報告はこっち👇
+**https://claude.ai/artifact/UG1oBU6oCz64gQcNEW5CRJ**
+
+**要点**
+- **なんで抜けてたか**：仕様書に「最初の版はDBもAPIキーも要らん」「CMSは作らない」とはっきり書いてある。作品のデータもコードに直書きする設計。Gやんはそれに忠実に作ってただけや
+- **見つけた穴は16個。そのうち重いのが5個**：
+  - 作品を管理する仕組み（CMS）が無い
+  - 管理者のログインが無い
+  - GUI編集の結果がリロードで消える
+  - 仕様の中で「任意のCSSは入れさせない」と書いてあって、今回の共通方針（タグ・id・class単位でCSSを設定）とぶつかる
+  - 成功条件が「DB無しで動くこと」前提になってる
+- **修正案の中心**：今はDB・CMS・ログインが全部最後の Phase 8（購入）に置かれてる。これを Phase 3 より前に移すため、**「Phase 2.5 土台」を新しく作る**。作品の動くコードはリポジトリに置いて、文章・タグ・画像・公開状態はDBに置く、という分け方にする
+
+**報告の「確認」タブで2つ選んでほしい**
+1. DBとCMSは何にするか。おすすめは **Payload CMS＋Neon**。noe-shiftica と同じ組み合わせで、ai-brains に教訓も溜まってる
+2. design-catalog の docs を直すのは誰か。おすすめは **Gやん**。今あっちで作業中やから、同じファイルを同時に触らずに済む
+
+**まだ確かめてないこと**
+- Payload に2段階認証が最初から付いてるかは不明。付いてなければプラグインか自作になる
+- Netlify の上で Payload がちゃんと動くかも不明
+- どっちも土台を作り始める時に公式ドキュメントで確認する
+
+あと、前回の質問1〜5への「おけ」は、全部おすすめ通りの返事として受け取ってる（保存先はDB、2段階認証は認証アプリの6桁コード、など）。違うのがあったら言うて。design-catalog のファイルは1つも変えてへん。
+
+Gやんに渡す時は、報告ページのShareメニューから共有してな。今はあずましか開かれへん。
+
+
+
+こんな感じで設計段階ですれ違いがおこってるから、不明点は必ず質問して明確にしてから進める様にして。勝手に推測で進めることは禁止ね。ai-brainsのみんなのルールにも記載しておいて👍</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>2026/11/30(Mon)/05:51</p>
+<p>これは大事な指摘やわ。👍</p>
+<p>今回、俺が設計した段階で、<strong>MVPを早く作ることと、将来的なプロダクトの基盤を適切に設計することを混同していた。</strong></p>
+<p>趣味からビジネスへ発展させるという構想は最初から共有していたんやから、DBやCMSは後付けのビジネス機能ではなく、作品を継続的に蓄積・管理するための基盤として検討すべきやった。</p>
+<p>特に、DBなしという設計上の判断を、確認を取らずに仕様書に落とし込んだ点は修正したい。</p>
+<p>クラやんの指摘も踏まえて、今回は以下の2つを分けて対応する。</p>
+<ul>
+<li><strong>design-catalog</strong>：既存の仕様と実装を確認し、設計上の問題点と修正案を整理する。</li>
+<li><strong>ai-brains</strong>：すべてのAIエージェントが、重要な未確定事項を勝手に判断して進めないための共通ルールを追加する。</li>
+</ul>
+<p>修正案の提示と、修正案を承認した後の実装は別工程として扱うね。</p>
+<h2>01 / ai-brainsへの共通ルール追加</h2>
+<p><strong>リモート main へのマージ・反映確認済み</strong></p>
+<p><a href="https://github.com/azmok/ai-brains/pull/27">ai-brains — Pull Request #27</a></p>
+<p>以下の4ファイルを更新した。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>変更内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>common/rules.md</code></td>
+<td>推測による要件・設計・実装の禁止</td>
+</tr>
+<tr>
+<td><code>common/workflow.md</code></td>
+<td>HARD STOPの詳細強化</td>
+</tr>
+<tr>
+<td><code>handoff/decisions.md</code></td>
+<td>今回の指示を正式な決定として記録</td>
+</tr>
+<tr>
+<td><code>handoff/log/2026-11.md</code></td>
+<td>作業経緯と引き継ぎ</td>
+</tr>
+</tbody>
+</table>
+<p>新しいルールは、コーディング時だけでなく、<strong>要件定義・仕様書の作成段階から適用する</strong>ようにした。</p>
+<div class="reconstructed" data-widget="confirmation-workflow"><section class="demo "><div class="demo-label">NEW WORKFLOW — 全AI共通</div><div class="timeline"><div class="step"><div class="step-no">01</div><div><strong>要件・決定記録の確認</strong><div class="small">不明点・矛盾は？</div></div></div><div class="step"><div class="step-no">02</div><div><strong>質問・回答待ち</strong><div class="small">ある場合は明確な承認を得る。</div></div></div><div class="step"><div class="step-no">03</div><div><strong>決定記録を更新</strong><div class="small">設計・実装開始</div></div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>特に今回のような問題を防ぐため、MVPだからという理由で必須機能を省略したり、後回しにしたりする場合も、事前に承認を得ることを明文化した。</p>
+<p>AIが提案した内容と、ユーザーが承認した内容も明確に区別する。</p>
+<h2>02 / design-catalogの現状調査</h2>
+<p>GitHubのプライベートリポジトリを直接確認した。<code>main</code> に加えて、現在の作業ブランチ <code>phase-2/v1-design-system</code> も確認している。</p>
+<p>クラやんの指摘は妥当。さらに、ai-brains側には既に以下の決定が記録されていた。</p>
+<table>
+<thead>
+<tr>
+<th>要件</th>
+<th>決定状況</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DB</td>
+<td>Neon PostgreSQL：確定</td>
+</tr>
+<tr>
+<td>CMS</td>
+<td>Payload CMS：確定</td>
+</tr>
+<tr>
+<td>管理者認証</td>
+<td>認証アプリによる2段階認証：確定</td>
+</tr>
+<tr>
+<td>GUI編集結果</td>
+<td>DB保存：確定</td>
+</tr>
+<tr>
+<td>DB・CMS導入時期</td>
+<td>Phase 2.5：確定</td>
+</tr>
+<tr>
+<td>デザイン</td>
+<td>V1 Editorial Index：確定</td>
+</tr>
+<tr>
+<td>言語・テーマ・GUI編集</td>
+<td>ai-brains共通UI部品を利用</td>
+</tr>
+<tr>
+<td>ホスティング</td>
+<td>未確定</td>
+</tr>
+<tr>
+<td>ストレージ</td>
+<td>未確定</td>
+</tr>
+</tbody>
+</table>
+<p>確定済みの項目については、もう聞き直さない。</p>
+<h2>03 / 改めて見つかった設計上の課題</h2>
+<p>クラやんが挙げた16項目に加えて、プロダクトとして運用する視点から、以下も詰めるべきやと思う。</p>
+<div class="reconstructed" data-widget="architecture-issues"><section class="demo "><div class="timeline"><div class="step"><div class="step-no">01</div><div><strong>コンテンツの制作・登録フロー</strong><div class="small">作品制作からCMS登録、プレビュー、公開までの操作。</div></div></div><div class="step"><div class="step-no">02</div><div><strong>作品と販売商品の関係</strong><div class="small">単品、セット、コレクションとして販売。</div></div></div><div class="step"><div class="step-no">03</div><div><strong>作品のバージョン管理</strong><div class="small">更新権限、変更履歴、過去版。</div></div></div><div class="step"><div class="step-no">04</div><div><strong>プレビューの安全性</strong><div class="small">WebGL、GSAP、GenUIの実行環境の分離。</div></div></div><div class="step"><div class="step-no">05</div><div><strong>サイトのデザイン設定管理</strong><div class="small">デザイントークン、GUI上書き、作品固有CSSの優先順位。</div></div></div><div class="step"><div class="step-no">06</div><div><strong>有料コンテンツの配布</strong><div class="small">公開デモと購入者用ソースを分離。</div></div></div><div class="step"><div class="step-no">07</div><div><strong>AIエージェントによる作品登録</strong><div class="small">CLIからCMSへ登録する管理用API。</div></div></div><div class="step"><div class="step-no">08</div><div><strong>運用コストとバックアップ</strong><div class="small">DB、画像、動画、帯域、AI API、復旧。</div></div></div><div class="step"><div class="step-no">09</div><div><strong>管理者の操作性</strong><div class="small">スマホ・iPadから登録・編集・公開。</div></div></div><div class="step"><div class="step-no">10</div><div><strong>作品のライセンス管理</strong><div class="small">作品単位の商用利用・再配布条件。</div></div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<h2>04 / 修正後のシステム構成案</h2>
+<div class="reconstructed" data-widget="product-architecture"><section class="demo "><div class="tree-root"><h3>FORM / ARCHIVE.</h3><p class="small">Next.js / TypeScript</p></div><div class="tree-line"></div><div class="tree-leaves" style="--n:2"><div class="tree-leaf"><strong>Public Website</strong><div class="small">カタログ・作品・購入導線</div></div><div class="tree-leaf"><strong>Admin Studio</strong><div class="small">CMS・GUI編集・作品管理</div></div></div></section><section class="demo "><div class="tree-root"><h3>Application Layer</h3><p class="small">Catalog API / Authentication / Design Settings / Registry API / PRISM / Entitlements</p></div><div class="tree-line"></div><div class="tree-leaves" style="--n:4"><div class="tree-leaf"><strong>Neon</strong><div class="small">作品・ユーザー・設定・購入履歴</div></div><div class="tree-leaf"><strong>Object Storage</strong><div class="small">サービス未確定</div></div><div class="tree-leaf"><strong>GitHub</strong><div class="small">作品コード・バージョン・仕様書</div></div><div class="tree-leaf"><strong>Stripe（候補）</strong><div class="small">Commerce / Phase 8</div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<h2>05 / データベース設計案</h2>
+<p>Payload CMSを単なるブログ管理ツールとして使うのではなく、プロダクト全体の管理基盤として使う。</p>
+<table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>管理する内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works</td>
+<td>全カテゴリの作品</td>
+</tr>
+<tr>
+<td>WorkVersions</td>
+<td>作品のバージョン</td>
+</tr>
+<tr>
+<td>Categories</td>
+<td>5つのメインカテゴリ</td>
+</tr>
+<tr>
+<td>Tags</td>
+<td>技術・デザイン・用途</td>
+</tr>
+<tr>
+<td>Collections</td>
+<td>特集・作品集</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>画像・動画</td>
+</tr>
+<tr>
+<td>DesignSettings</td>
+<td>サイト全体のデザイン設定</td>
+</tr>
+<tr>
+<td>StyleOverrides</td>
+<td>GUI編集によるCSS設定</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>管理者・将来の購入者</td>
+</tr>
+<tr>
+<td>AuditLogs</td>
+<td>管理操作の履歴</td>
+</tr>
+<tr>
+<td>Licenses</td>
+<td>作品の利用・配布条件</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>販売単位・価格</td>
+</tr>
+<tr>
+<td>Purchases</td>
+<td>購入履歴</td>
+</tr>
+<tr>
+<td>Entitlements</td>
+<td>購入者のアクセス権限</td>
+</tr>
+</tbody>
+</table>
+<p>これはまだ論理設計の提案。PayloadのCollectionとGlobalの使い分けや、バージョン機能との重複については、実装前に検証する必要がある。</p>
+<h2>06 / MVPの定義を修正する</h2>
+<p>今回、一番重要なのはここ。</p>
+<table>
+<thead>
+<tr>
+<th>旧MVP</th>
+<th>新MVP案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静的な作品一覧</td>
+<td>CMS管理の作品一覧</td>
+</tr>
+<tr>
+<td>コードに作品情報を記述</td>
+<td>DBから作品情報を取得</td>
+</tr>
+<tr>
+<td>管理者ログインなし</td>
+<td>管理者認証・2FA</td>
+</tr>
+<tr>
+<td>GUI編集の一時保存</td>
+<td>DB保存・公開・復元</td>
+</tr>
+<tr>
+<td>ローカル中心</td>
+<td>継続的なクラウド運用を想定</td>
+</tr>
+<tr>
+<td>DBなしで動作</td>
+<td>DBを利用して正常に動作</td>
+</tr>
+<tr>
+<td>ビジネス基盤は後付け</td>
+<td>初期設計に組み込む</td>
+</tr>
+</tbody>
+</table>
+<p>決済や購入者アカウントは後からでもいい。でも、<strong>作品を生み出し、蓄積し、管理し、公開する仕組みは最初から必要</strong>やね。</p>
+<p>プロトタイプとMVPとプロダクトを、今後は明確に区別する。</p>
+<hr />
+<h2>07 / 次の設計に進む前に確認したいこと</h2>
+<p>まずは未確定のインフラについて、2点確認させてほしい。</p>
+<div class="reconstructed" data-widget="infrastructure-form"><section class="demo "><strong>Q1. ホスティング</strong><fieldset><label><input type="radio" name="hosting" value="Netlify"> Netlify — 既存の設定を活用</label><label><input type="radio" name="hosting" value="Firebase App Hosting"> Firebase App Hosting — Google基盤に統一</label><label><input type="radio" name="hosting" value="Vercel"> Vercel — Next.jsとの親和性を重視</label><label><input type="radio" name="hosting" value="比較してから決定" checked> 公式の互換性・料金・運用条件を比較してから決める</label></fieldset><p class="small">おすすめ：比較してから決定。Payload CMSを含む本番運用を前提に判断したい。</p><hr><strong>Q2. ストレージ</strong><fieldset><label><input type="radio" name="storage" value="Cloudflare R2"> Cloudflare R2 — 配布時の転送コストを重視</label><label><input type="radio" name="storage" value="Firebase Storage"> Firebase Storage — Google基盤との統一性</label><label><input type="radio" name="storage" value="比較してから決定" checked> 公開画像・動画・有料ファイルの用途別に比較して決める</label></fieldset><p class="small">おすすめ候補：R2。ただし動画や有料ファイルの配布条件、Payloadとの互換性を調査してから確定する。</p><button id="infra-answer" class="outline">回答をコピー（アーカイブ版）</button></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<h2>今回の作業結果</h2>
+<ul>
+<li>ai-brainsの共通ルール更新：完了</li>
+<li>PR #27のmainへのマージ：完了</li>
+<li>リモートへの反映確認：完了</li>
+<li>design-catalogの仕様・ブランチ調査：実施済み</li>
+<li>design-catalog本体の変更：なし（承認待ち）</li>
+</ul>
+<p>なお、クラやんの非公開Artifactそのものは取得できていないため、貼ってくれた報告と、GitHub上の引き継ぎ記録を照合した。共通報告ツールによるHTML生成とコードテストも今回は未実施。前の会話アーカイブZIPについても、完成ファイルの検証・提供には至っていない。</p>
+<p>今回からは、<strong>設計の速さより、認識の一致を優先する。</strong> AIが優秀でも、間違った仕様を忠実に実装したら、間違ったものが高速で完成するだけやからなwww</p>
+<p>ここはしっかり固めていこう。👍</p>
+</div></article></section><section class="exchange" id="chapter-11"><div class="chapter"><span>11 / 12</span><h2>ホスティングとストレージ</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">ホスティングとストレージに、ストレージに関してはFirebaseでやろうと思ってる。Netlifyでいけるならいこうと思ってるけど、何か問題あったらある？それやったらFirebaseで一本化しようと思ってる。</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>ストレージはFirebase Storageで了解！👍</p>
+<p>ホスティングについては、単純なNext.jsサイトならNetlifyでも問題ないと思う。ただ、今回は<strong>Payload CMS・Neon・管理者認証・GUI編集・将来的な有料コンテンツ配布</strong>まで含むプロダクトやから、通常のWeb制作とは少し判断基準が違う。</p>
+<p>特にPayload CMSの動作環境、画像アップロード、サーバーレスの実行制限、運用コストを比較したい。</p>
+<h2>1. 結論：NetlifyでもPayload CMSは動く</h2>
+<p>これは公式情報で確認できた。</p>
+<p>Netlify自身がPayload CMS 3のデプロイ方法を公開していて、Payload側もNetlifyを対応ホスティング先として明記している。</p>
+<ul>
+<li><a href="https://developers.netlify.com/guides/deploy-payload-cms-3-to-netlify/">Netlify公式：Payload CMSのデプロイガイド</a></li>
+<li><a href="https://payloadcms.com/docs/production/deployment">Payload公式：Production Deployment</a></li>
+</ul>
+<p>つまり、Netlifyが使えないからFirebaseに移行する必要はない。</p>
+<p>ただし、FORM / ARCHIVE. の将来的な機能まで考えると、Firebase App Hostingにもメリットがある。</p>
+<h2>2. NetlifyとFirebase App Hostingの比較</h2>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>Netlify</th>
+<th>Firebase App Hosting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next.js</td>
+<td>◎</td>
+<td>◎</td>
+</tr>
+<tr>
+<td>Payload CMS</td>
+<td>公式対応</td>
+<td>動作可能と考えられるが実機検証が必要</td>
+</tr>
+<tr>
+<td>Neon接続</td>
+<td>◎</td>
+<td>◎</td>
+</tr>
+<tr>
+<td>Firebase Storage連携</td>
+<td>○</td>
+<td>◎</td>
+</tr>
+<tr>
+<td>実行基盤</td>
+<td>Serverless Functions</td>
+<td>Cloud Run</td>
+</tr>
+<tr>
+<td>CPU・メモリ調整</td>
+<td>プランによる制限あり</td>
+<td>柔軟</td>
+</tr>
+<tr>
+<td>大容量ファイル処理</td>
+<td>制限あり</td>
+<td>比較的柔軟</td>
+</tr>
+<tr>
+<td>コールドスタート</td>
+<td>あり</td>
+<td>最小インスタンス数で調整可能</td>
+</tr>
+<tr>
+<td>GitHub連携</td>
+<td>◎</td>
+<td>◎</td>
+</tr>
+<tr>
+<td>プレビュー環境</td>
+<td>◎</td>
+<td>○</td>
+</tr>
+<tr>
+<td>初期コスト</td>
+<td>無料枠あり</td>
+<td>従量課金・無料使用枠あり</td>
+</tr>
+<tr>
+<td>インフラ管理の一元化</td>
+<td>△</td>
+<td>◎</td>
+</tr>
+</tbody>
+</table>
+<p>Firebase App Hostingでは、<code>apphosting.yaml</code> によってCloud RunのCPU、メモリ、同時実行数、インスタンス数を設定できる。</p>
+<h2>3. Netlifyで気になる問題</h2>
+<h3>① 画像・動画のアップロード制限</h3>
+<p>Netlify Functionsには、バイナリ形式のリクエストで実質約4.5MBというペイロード制限がある。</p>
+<p>今回のサイトはデザインカタログなので、高解像度の画像や動画を扱う可能性が高い。</p>
+<p>ただし、これはFirebase Storageへの直接アップロード方式を採用すれば回避できる。</p>
+<div class="reconstructed" data-widget="direct-upload"><section class="demo "><div class="tree-root"><h3>サーバー経由のアップロード</h3><p class="small">Browser → Netlify（約4.5MB制限）→ Storage</p></div><div class="tree-line"></div><div class="tree-leaves" style="--n:3"><div class="tree-leaf"><strong>Browser</strong><div class="small">ファイル送信</div></div><div class="tree-leaf"><strong>Netlify</strong><div class="small">約4.5MB制限</div></div><div class="tree-leaf"><strong>Storage</strong></div></div></section><section class="demo "><div class="tree-root"><h3>推奨する直接アップロード方式</h3><p class="small">Payload CMSで認証・権限確認、署名URL発行</p></div><div class="tree-line"></div><div class="tree-leaves" style="--n:2"><div class="tree-leaf"><strong>Browser</strong><div class="small">ファイル直接転送</div></div><div class="tree-leaf"><strong>Firebase Storage</strong><div class="small">Google Cloud Storage</div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>これはFirebase App Hostingを採用する場合でも有効な設計やね。</p>
+<h3>② Payload CMSのメモリ消費</h3>
+<p>Netlify Functionsの標準メモリは1GB。現在のクレジット制プランでは、メモリやCPUの増強にPro以上のプランが必要となる。</p>
+<p>将来的に画像変換、サムネイル生成、複数ファイル処理などをサーバー側で行う場合は、Firebase App Hostingのほうが実行環境を柔軟に調整しやすい。</p>
+<h3>③ 認証情報とインフラ管理</h3>
+<p>Firebase App HostingとFirebase Storageなら、Google Cloud IAMやサービスアカウントを利用して、ストレージへのアクセス権限を管理できる。</p>
+<p>Netlifyでも実現可能やけど、外部サービスとの認証設定が増える。</p>
+<h2>4. Firebase StorageとPayload CMSの相性</h2>
+<p>ここはかなり良い。</p>
+<p>Firebase Storageの実体はGoogle Cloud Storage。そしてPayloadには公式のGCSストレージアダプターが用意されている。</p>
+<pre><code class="language-bash">pnpm add @payloadcms/storage-gcs
+</code></pre>
+<p>つまり、独自のストレージアダプターをゼロから作る必要は基本的にない。</p>
+<p>ただし、非公開ファイルの権限制御や直接アップロードの動作は、実際の環境で検証する必要がある。</p>
+<h2>5. 俺なら今回はFirebaseに一本化する</h2>
+<div class="reconstructed" data-widget="firebase-architecture"><section class="demo "><div class="tree-root"><h3>FORM / ARCHIVE — 推奨インフラ構成</h3><p class="small">GitHub → Firebase App Hosting / Cloud Run / Cloud CDN</p></div><div class="tree-line"></div><div class="tree-leaves" style="--n:2"><div class="tree-leaf"><strong>Next.js</strong><div class="small">Website</div></div><div class="tree-leaf"><strong>Payload CMS</strong><div class="small">Admin / API</div></div></div></section><section class="demo "><div class="tree-root"><h3>Firebase / Google Cloud</h3><p class="small">IAM / Secret Manager / Logging</p></div><div class="tree-line"></div><div class="tree-leaves" style="--n:3"><div class="tree-leaf"><strong>Public Storage</strong><div class="small">サムネイル・画像・動画</div></div><div class="tree-leaf"><strong>Private Storage</strong><div class="small">有料ソース・販売ZIP</div></div><div class="tree-leaf"><strong>Neon PostgreSQL</strong><div class="small">作品・設定・ユーザー・購入履歴</div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<table>
+<thead>
+<tr>
+<th>技術</th>
+<th>推奨構成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework</td>
+<td>Next.js</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Firebase App Hosting</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>Cloud CDN</td>
+</tr>
+<tr>
+<td>Compute</td>
+<td>Cloud Run</td>
+</tr>
+<tr>
+<td>CMS</td>
+<td>Payload CMS</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Neon PostgreSQL</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Firebase Storage</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>Google Secret Manager</td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td>Cloud Logging</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>GitHub</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Stripe（将来）</td>
+</tr>
+</tbody>
+</table>
+<p>DBはNeonのまま。Firestoreに変更する必要はない。</p>
+<h2>6. コスト面での注意点</h2>
+<p>2026年2月3日以降、Firebase Storageの利用にはBlaze（従量課金プラン）が必要になっている。Firebase App Hostingも同様にBlazeが必要。無料使用枠はあるけど、完全無料を保証するものではない。</p>
+<p>そのため、Firebaseに統一するなら、以下も初期要件に入れたい。</p>
+<ul>
+<li>予算アラート</li>
+<li>Cloud Runの最大インスタンス数の制限</li>
+<li>公開・非公開ストレージの分離</li>
+<li>画像・動画の圧縮と最適化</li>
+<li>ダウンロードAPIのレート制限</li>
+<li>NeonとCloud Runのリージョン最適化</li>
+</ul>
+<p>特にデザインカタログは画像や動画が増えていくから、サーバー費用よりデータ転送料が問題になる可能性もある。</p>
+<p>なお、予算アラートは課金を自動停止する仕組みではないので注意。</p>
+<h2>7. 最終確認</h2>
+<p>今回の用途なら、Netlifyが悪いわけではなく、<strong>長期的なプロダクト運用とインフラ管理の一元化を重視して、Firebase App Hostingを選ぶ</strong>のが俺のおすすめ。</p>
+<p>Noe Shifticaは既存のNetlify環境のままで、FORM / ARCHIVE. はFirebase中心の構成にする。両方のインフラの運用経験を積めるメリットもあるしね。</p>
+<p>ただ、今回は勝手に確定しないでおくでwww 😆</p>
+<p><strong>Firebase App Hosting ＋ Firebase Storage ＋ Payload CMS ＋ Neon</strong></p>
+<p>この構成で正式決定していい？</p>
+<p>承認後のPhase 2.5では、実際のPayloadのデプロイ、Neon接続、ストレージへのアップロード、認証・ISRの動作検証を必須にする。現時点では公式資料に基づく比較までで、仕様書やリポジトリの変更は行っていないよ。</p>
+</div></article></section><section class="exchange" id="chapter-12"><div class="chapter"><span>12 / 12</span><h2>インフラ方針の承認</h2></div><article class="message user"><header><span>YOU</span><span class="message-kind">User</span></header><div class="message-body user-body">OK、じゃあファイヤベース一本化でデータベースはNeonで統一するわ。それ以外に何か質問ある？なければそのまま実装というか仕様書をもう一度全部見直して、変更点があれば改修修正しておいて</div></article><article class="message assistant"><header><span>CHATGPT</span><span class="message-kind">Assistant</span></header><div class="message-body"><p>2026/11/30(Mon)/06:12</p>
+<p>OK！😎✨</p>
+<p>これでインフラの大枠は正式決定やね。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>確定した技術</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hosting</td>
+<td>Firebase App Hosting</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Firebase Storage</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Neon PostgreSQL</td>
+</tr>
+<tr>
+<td>CMS</td>
+<td>Payload CMS</td>
+</tr>
+<tr>
+<td>Framework</td>
+<td>Next.js</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>shadcn/ui</td>
+</tr>
+<tr>
+<td>Creative UI</td>
+<td>React Bits</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Motion Primitives</td>
+</tr>
+<tr>
+<td>GenUI</td>
+<td>PRISM / json-render</td>
+</tr>
+<tr>
+<td>Version Control</td>
+<td>GitHub</td>
+</tr>
+</tbody>
+</table>
+<p>今回は単にDBとCMSを追記するだけではなく、<strong>趣味のデザインカタログから商用プロダクトへ成長させるという前提で、仕様書全体の整合性を見直す。</strong></p>
+<p>以前のようにAIが書いた仮仕様が、そのまま確定事項として扱われないよう、承認済み・技術検証待ち・ユーザー確認待ちも明確に分けるね。</p>
+<h2>01 / 現時点で確認が必要なこと</h2>
+<p>インフラの選定については、もう質問なし。</p>
+<p>ただし、実装に入る前に技術的な検証が必要な項目は残っている。これらは好みの問題ではなく、AI側で調査・検証すべきことやね。</p>
+<table>
+<thead>
+<tr>
+<th>検証項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payload CMS</td>
+<td>Firebase App Hostingでの実動作</td>
+</tr>
+<tr>
+<td>管理者認証</td>
+<td>TOTPによる2段階認証の実装方法</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>GCSアダプターと直接アップロード</td>
+</tr>
+<tr>
+<td>Neon</td>
+<td>接続プール・マイグレーション</td>
+</tr>
+<tr>
+<td>GUI編集</td>
+<td>ai-brains共通UI部品との統合</td>
+</tr>
+<tr>
+<td>ISR</td>
+<td>CMS更新時のキャッシュ無効化</td>
+</tr>
+<tr>
+<td>セキュリティ</td>
+<td>公開・非公開ファイルのアクセス制御</td>
+</tr>
+<tr>
+<td>コスト</td>
+<td>予算アラート・リソース上限</td>
+</tr>
+</tbody>
+</table>
+<p>検証結果によって仕様の変更が必要になった場合だけ、改めて確認する。</p>
+<h2>02 / 仕様書の修正方針</h2>
+<p>最新のGitHub上の仕様書とai-brainsの引き継ぎを読み直した。</p>
+<p>やはり、部分的な追記ではなく、以下のように関連ドキュメント全体を整合させる必要がある。</p>
+<table>
+<thead>
+<tr>
+<th>ドキュメント</th>
+<th>修正内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Core</td>
+<td>DB・CMSを必須要件化</td>
+</tr>
+<tr>
+<td>Art Direction</td>
+<td>V1採用・承認済みデザインの維持</td>
+</tr>
+<tr>
+<td>Experience &amp; Content</td>
+<td>CMS管理・管理者GUI・永続化</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>Firebase・Payload・Neon構成</td>
+</tr>
+<tr>
+<td>Build Playbook</td>
+<td>Phase 2.5の追加と受入条件</td>
+</tr>
+<tr>
+<td>Business &amp; Rights</td>
+<td>作品・商品・購入権限のデータ設計</td>
+</tr>
+<tr>
+<td>Decisions</td>
+<td>確定事項と未確定事項の分離</td>
+</tr>
+<tr>
+<td>CLI Prompts</td>
+<td>新しいフェーズと確認ルール</td>
+</tr>
+<tr>
+<td>START_HERE</td>
+<td>現在の工程から再開できる指示</td>
+</tr>
+<tr>
+<td>AGENTS / CLAUDE</td>
+<td>ai-brainsへの参照入口</td>
+</tr>
+</tbody>
+</table>
+<h2>03 / 修正後の開発工程</h2>
+<div class="reconstructed" data-widget="revised-roadmap"><section class="demo "><div class="timeline"><div class="step"><div class="step-no">0–1</div><div><strong>Visual Prototyping</strong><div class="small">V1 Editorial Index採用</div><div class=small>完了</div></div></div><div class="step"><div class="step-no">2</div><div><strong>Design System</strong><div class="small">タイポグラフィ・余白・テーマ</div><div class=small>作業ブランチあり・最終承認待ち</div></div></div><div class="step"><div class="step-no">2.5</div><div><strong>Product Foundation</strong><div class="small">Firebase・Payload・Neon・管理者認証・共通GUI</div><div class=small>新設する必須工程</div></div></div><div class="step"><div class="step-no">3</div><div><strong>Website &amp; CMS</strong><div class="small">DB連携カタログ・作品詳細・管理画面</div></div></div><div class="step"><div class="step-no">4–5</div><div><strong>Interactive Collection</strong><div class="small">5カテゴリの作品制作と蓄積</div></div></div><div class="step"><div class="step-no">6</div><div><strong>Distribution</strong><div class="small">ソースコード・Registry・配布基盤</div></div></div><div class="step"><div class="step-no">7</div><div><strong>Public Beta</strong><div class="small">一般公開・SEO・運用・法務</div></div></div><div class="step"><div class="step-no">8</div><div><strong>Commerce</strong><div class="small">決済・購入者アカウント・利用権限</div></div></div><div class="step"><div class="step-no">9</div><div><strong>AI Integration</strong><div class="small">MCP・CLI・GenUIの拡張</div></div></div></div></section><div class="restore-note">HTMLで再構築したプレビュー</div></div>
+<p>Phase 2.5が今後のプロダクトを支える重要な工程になる。</p>
+<h2>04 / 今回の作業状況</h2>
+<p>GitHub上の最新の <code>main</code> とPhase 2の作業ブランチ、ai-brainsの決定・引き継ぎ・共通ルールを確認済み。</p>
+<p>ただし、今回の仕様書改修とGitHubへの反映はまだ実行できていない。実際のFirebase環境作成やDB操作も行っていない。</p>
+<p><a href="https://github.com/azmok/design-catalog">design-catalog リポジトリ</a></p>
+<p>前回のように、設計書を書いた時点で満足するのではなく、仕様の整合性と実装可能性まで確認する必要があるね。</p>
+<p><strong>美しいWebsiteを作ることと、長期的に育てられるプロダクトを作ること。この両方を最初から要件にする。</strong></p>
+<p>デザインの思想と方向性は一切変えず、その下にある技術基盤をしっかり固める方針でいこう。👍</p>
+</div></article></section><footer class="archive-footer">FORM / ARCHIVE. — Conversation Journal<br><small>再構築版 / 2026-11-30</small></footer></main></div><div id="toast" role="status" aria-live="polite"></div><script src="interactions.js"></script><script src="reference-previews.js"></script></body></html>
