@@ -1,6 +1,14 @@
-# Status — Phase 0–1
+# Status
 
-2026-11-29 · Implemented and locally reviewed. The owner has yet to select a concrete layout. **Phase 2 is gated on that approval.**
+## 2026-12-01 — Spec updated for the platform decisions
+
+- The docs now include the owner's decisions of 2026-11-29 to 2026-12-01 (see [DECISIONS](DECISIONS.md)): Payload CMS + Neon, admin two-factor sign-in, Firebase App Hosting and Firebase Storage, shadcn/ui with UI SDK, the shared UI standard, and the new Phase 2.5.
+- Phase 2 (V1 design system) is on `phase-2/v1-design-system` and waits for the owner's visual approval. Its `netlify.toml` must be removed when it is merged.
+- Next: after Phase 2 is approved, Claude starts Phase 2.5. Open questions to settle first are listed in `03_ARCHITECTURE.md` under Platform and environments.
+
+## Phase 0–1 — 2026-11-29
+
+2026-11-29 · Implemented and locally reviewed. The owner has yet to select a concrete layout. **Phase 2 is gated on that approval.** (Later the same day the owner selected V1 Editorial Index.)
 
 ## Deliverables
 

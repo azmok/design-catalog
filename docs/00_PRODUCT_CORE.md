@@ -2,7 +2,7 @@
 
 ## Purpose
 「見るためのカタログではなく、触って研究して持ち帰れるカタログ。」
-An archive of digital craftsmanship. Design and functional beauty are equally important. Build what the owner genuinely wants to use, then monetize original assets when the collection earns trust. The interface is a design museum and a working laboratory, not a marketplace of random snippets.
+An archive of digital craftsmanship. Design and functional beauty are equally important. Build what the owner genuinely wants to use, then monetize original assets when the collection earns trust. This is a product, not a hobby archive: a database-backed CMS, owner/admin sign-in and managed content are required from the foundation phase onward (owner decision 2026-11-29). The interface is a design museum and a working laboratory, not a marketplace of random snippets.
 
 ## Product pillars
 - Discover: browse a deliberately curated collection, discover by category, technique and visual mood.
@@ -12,16 +12,16 @@ An archive of digital craftsmanship. Design and functional beauty are equally im
 - Implement: copy code/CSS/tokens, install via registry, or copy an agent-ready prompt; include version, license and requirements.
 
 ## Scope
-Five first-class categories: GenUI, Components, Typography, Color Palettes, Animation (scroll-driven priority). PRISM is a subsystem for GenUI, not the parent product. Personal-first, editorially curated, no third-party submissions initially. Bilingual EN/JA with stable locale routes; EN default proposed, owner may change. Desktop, tablet and mobile first-class. Light and dark themes.
+Five first-class categories: GenUI, Components, Typography, Color Palettes, Animation (scroll-driven priority). PRISM is a subsystem for GenUI, not the parent product. Personal-first, editorially curated, no third-party submissions initially. Bilingual EN/JA with stable locale routes (`/ja`, `/en`). The first visit follows the browser language (Japanese for `ja`, otherwise English); an always-visible header button switches language and the choice is remembered in a cookie. Desktop, tablet and mobile first-class. Light and dark themes follow the OS on the first visit; an always-visible icon button switches and remembers the choice. An admin-only GUI edit mode for spacing and typography is required. These three follow the shared standard in ai-brains `common/ui-standards.md` and use its `tools/ui-kit`.
 
 ## Business progression
 Personal archive -> public free gallery -> individually purchased premium assets -> optional memberships -> agent integration. Monetization never compromises preview quality. Free items provide genuine usable assets. Paid items demonstrate their value, then gate downloadable source, complete packages and documentation. Do not claim full client-side source secrecy. No artificial scarcity or deceptive CTA.
 
 ## Non-goals for MVP
-No public marketplace, social feed, full CMS, production billing, AI chat platform, custom CLI, MCP server, user-generated arbitrary code execution or massive 3D landing page. No need for paid API keys to explore MVP. No cloning of external sites.
+No public marketplace, social feed, multi-author or public CMS, production billing, AI chat platform, custom CLI, MCP server, user-generated arbitrary code execution or massive 3D landing page. No need for paid API keys to explore MVP. The owner-only CMS (Payload) is in scope; visitors never need an account to browse. No cloning of external sites.
 
 ## Success criteria
-Owner uses archive to build a real project; every category has a working lab; five free assets install/copy cleanly; visual quality approved at desktop/mobile; meaningful controls work; premium previews clearly labeled; no hidden paid payload in public build; app runs without external account. Later measure preview-to-copy, repeat visits, free-to-paid conversion with privacy-aware analytics, not vanity counts.
+Owner uses archive to build a real project; every category has a working lab; five free assets install/copy cleanly; visual quality approved at desktop/mobile; meaningful controls work; premium previews clearly labeled; no hidden paid payload in public build; visitors browse without an account; local development runs against a local or branched Neon database. Later measure preview-to-copy, repeat visits, free-to-paid conversion with privacy-aware analytics, not vanity counts.
 
 ## Source of truth
 Product core governs purpose; approved art direction governs visuals; architecture governs implementation. Record contradictions and resolve explicitly. Never overwrite owner-approved design without approval. Maintain STATUS, DECISIONS, LICENSES and asset manifest in repository.

@@ -17,6 +17,10 @@ Quality principles: Visual Excellence / Functional Elegance / Engineering Crafts
 
 Start with `START_HERE.md`; copy the first prompt from `prompts/START_CLI.md`.
 
+## Platform (owner decisions, 2026-12-01)
+
+Next.js with shadcn/ui and UI SDK, Payload CMS on Neon, Firebase App Hosting for every environment and Firebase Storage for images and video. Netlify is not used. Claude (Claude Code) leads the phases from Phase 2.5 in the cloud environment `ai-brains`, with `azmok/ai-brains` and `azmok/design-catalog` attached. Details are in `docs/03_ARCHITECTURE.md` and `docs/DECISIONS.md`.
+
 ## Phase 1 prototype review
 
 Clone this review branch and build it with Node.js 20 or newer.
