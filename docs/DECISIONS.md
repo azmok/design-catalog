@@ -35,6 +35,7 @@ Recorded by Claude (Claude Code, cloud) on 2026-12-01. These supersede earlier t
 - 2026-12-01 The Firebase project and the Neon project are dedicated to design-catalog. App Hosting is connected to `azmok/design-catalog`.
 - 2026-12-01 shadcn/ui is the base for components. UI SDK is used only for behaviors shadcn/ui lacks.
 - 2026-12-01 The Firebase project ID is `design-catalog-2e526`.
+- 2026-12-01 There is a staging environment: a second App Hosting backend from the `staging` branch with its own Neon branch. Production rolls out from `main`.
 - 2026-12-01 One data model: Work (exhibited piece), WorkVersion (released version), Product (what is sold: one Work or a bundle). The earlier Asset / AssetVersion names are replaced.
 - 2026-12-01 Claude may merge its own pull requests into `main` at any time, without asking first.
 - 2026-12-01 From now on Claude (Claude Code) leads the phases and keeps these docs up to date. The working environment is the Claude Code cloud environment `ai-brains` with `azmok/ai-brains` and `azmok/design-catalog` attached.
