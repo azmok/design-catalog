@@ -10,7 +10,7 @@ Next.js App Router (React 19+), TypeScript strict, Tailwind, shadcn/ui, UI SDK, 
 - **Hosting:** Firebase App Hosting for every environment, from prototype review to production. Netlify is not used; remove `netlify.toml` from the Phase 2 branch when it is merged.
 - **Media:** Firebase Storage for images and video.
 - **Database and CMS:** Payload CMS 3 running inside the Next.js app, on Neon Postgres.
-- **Dedicated projects:** the Firebase project and the Neon project belong to design-catalog only. Nothing is shared with other projects. The App Hosting backend is connected to the GitHub repository `azmok/design-catalog`.
+- **Dedicated projects:** the Firebase project (`design-catalog-2e526`) and the Neon project belong to design-catalog only. Nothing is shared with other projects. The App Hosting backend is connected to the GitHub repository `azmok/design-catalog`.
 - **Secrets:** register with `firebase apphosting:secrets:set` and confirm with `firebase apphosting:secrets:describe`. A secret read during the build needs `BUILD` in its `availability` in `apphosting.yaml`. A new secret version needs a new rollout.
 - **Fonts:** bundle with `next/font/local`. Do not use `next/font/google` (build failures seen in another project).
 - **Agent workspace:** Claude Code in the cloud, environment `ai-brains`, with `azmok/ai-brains` and `azmok/design-catalog` attached. Its network is limited and Postgres port 5432 is not reachable, so run migrations through Neon's HTTPS driver. Run a migration before deploying the code that needs it, and create a Neon backup branch before running it.
@@ -60,6 +60,8 @@ type ControlSpec =
  | {kind:'toggle';key:string;label:Localized;default:boolean}
  | {kind:'text';key:string;label:Localized;default:string;maxLength:number};
 ```
+**One data model (owner decision 2026-12-01).** A *Work* is an exhibited piece (what the archive shows; the type below). A *WorkVersion* is a released version of a Work's implementation. A *Product* is what is sold: one Work or a bundle of Works. Purchases and entitlements point to Products and WorkVersions. Do not introduce a separate "Asset" entity.
+
 Works are stored in Payload (Neon) with these fields; the TypeScript type is generated from the Payload config. Zod runtime validation: unique slug/id, valid enum, bounded ranges/defaults, finite numbers, options membership, valid paths, safe text length. Public metadata excludes paid source or secret locations. Map preview key to lazy import using explicit allowlist, not dynamic arbitrary paths. Separate public manifests from server-only acquisition data. Per-work state initialized from validated defaults; reset deterministic; share URL only non-sensitive bounded parameters.
 
 ## Renderer / GenUI
