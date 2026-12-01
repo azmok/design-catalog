@@ -7,14 +7,15 @@ Next.js App Router (React 19+), TypeScript strict, Tailwind, shadcn/ui, UI SDK, 
 - **Shared UI (owner decision 2026-11-29):** language toggle, light/dark toggle and the admin GUI edit mode come from ai-brains `tools/ui-kit`; the rules are in ai-brains `common/ui-standards.md`.
 
 ## Platform and environments (owner decisions 2026-11-29 to 2026-12-01)
-- **Hosting:** Firebase App Hosting for every environment, from prototype review to production. Netlify is not used; remove `netlify.toml` from the Phase 2 branch when it is merged.
+- **Hosting:** Firebase App Hosting for every environment (staging and production), from prototype review to production. Netlify is not used; remove `netlify.toml` from the Phase 2 branch when it is merged.
 - **Media:** Firebase Storage for images and video.
 - **Database and CMS:** Payload CMS 3 running inside the Next.js app, on Neon Postgres.
 - **Dedicated projects:** the Firebase project (`design-catalog-2e526`) and the Neon project belong to design-catalog only. Nothing is shared with other projects. The App Hosting backend is connected to the GitHub repository `azmok/design-catalog`.
 - **Secrets:** register with `firebase apphosting:secrets:set` and confirm with `firebase apphosting:secrets:describe`. A secret read during the build needs `BUILD` in its `availability` in `apphosting.yaml`. A new secret version needs a new rollout.
 - **Fonts:** bundle with `next/font/local`. Do not use `next/font/google` (build failures seen in another project).
 - **Agent workspace:** Claude Code in the cloud, environment `ai-brains`, with `azmok/ai-brains` and `azmok/design-catalog` attached. Its network is limited and Postgres port 5432 is not reachable, so run migrations through Neon's HTTPS driver. Run a migration before deploying the code that needs it, and create a Neon backup branch before running it.
-- **Not decided yet (ask the owner before building):** how preview and staging environments map onto App Hosting backends and Neon branches; where paid source files are stored; the domain.
+- **Environments (owner decision 2026-12-01):** two App Hosting backends in `design-catalog-2e526`. *Production* rolls out from `main`; *staging* rolls out from the `staging` branch and is for the owner and Claude to try changes on the real platform before production. The Neon project has a production branch and a staging branch, so staging data never touches production. No per-pull-request environments.
+- **Not decided yet (ask the owner before building):** where paid source files are stored; the domain; how staging is kept private (sign-in or not linked publicly).
 
 ## Admin and GUI edit mode
 - Only admins sign in, at `/admin`, with two-factor authentication (authenticator app, 6-digit code). Verify whether Payload provides this natively or needs a plugin before building it. Buyer accounts in Phase 8 are a separate role.
