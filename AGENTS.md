@@ -1,12 +1,20 @@
-# design-catalog（FORM / ARCHIVE.）
+# AGENTS.md
 
-AI がこのリポジトリで働くときの入口。決まりの正本は ai-brains（`azmok/ai-brains`。クラウドでは `../ai-brains`）。
+デザインカタログのリポジトリ。
 
-1. ai-brains の `CLAUDE.md` と、そこから読む共通ルール（`common/rules.md`・`common/workflow.md`・`common/reporting.md`・`common/ui-standards.md`）を読む。
-2. ai-brains の `projects/design-catalog/`（`README.md`・`handoff/tasks.md`・`handoff/decisions.md`・`handoff/context.md`）を読む。
-3. このリポジトリの `START_HERE.md` から仕様書を読む。
+1. 全プロジェクト共通のルールは ai-brains（`azmok/ai-brains`。クラウドでは `../ai-brains`）の `CLAUDE.md` から読む。読めないときは黙って進めず、あずまに伝える
+2. このリポジトリの仕様は `spec/ai/SPEC.md` を読む
 
-- フェーズは Phase 2.5 から Claude（Claude Code）が進める。作業場所は Claude Code のクラウド環境 `ai-brains`（`azmok/ai-brains` と `azmok/design-catalog` を入れる）。
-- 不明なことは、設計・実装の前にあずまに聞く。推測で決めない。
-- デプロイ先は、このプロジェクト専用の Firebase App Hosting だけ。ほかのプロジェクトのものには触らない。
-- ai-brains が読めないときは、黙って進めずあずまに伝える。
+## 必ずやること
+
+- データを変えたら `python scripts/validate.py` を実行し、エラー 0 で終える（要 `jsonschema`）
+- タグの値と意味は `schema/catalog-entry.schema.json` を正本として読む。推測で値を作らない
+- 仕様やデータの重要な変更は、AI 用（`spec/ai/`・`schema/`・`data/`）と人間用（`spec/human/`）の両方に反映する
+
+## 構成
+
+- `spec/ai/SPEC.md` — AI 用の仕様（判断手順と規約）
+- `spec/human/` — 人間用の仕様書
+- `schema/` — JSON Schema
+- `data/` — カタログの項目（柱ごとのフォルダ）
+- `scripts/` — 検証スクリプト

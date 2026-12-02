@@ -1,0 +1,72 @@
+# デザインカタログ仕様 v0（AI 用）
+
+この文書は AI エージェントがカタログを読む・選ぶ・書くための規約。人間用の解説は `spec/human/` にある。
+
+## 0. 正本の優先順位
+
+1. `schema/catalog-entry.schema.json` — 項目の書式とタグの値・意味の正本
+2. この `SPEC.md` — 判断手順と規約
+3. `spec/human/` — 人間用の解説。食い違ったら 1 → 2 → 3 の順で正しい
+
+タグの値をこの文書に書き写さない。値と意味は常にスキーマを読む。
+
+## 1. ファイルの場所
+
+| パス | 中身 |
+| --- | --- |
+| `schema/catalog-entry.schema.json` | 1項目の JSON Schema（draft 2020-12） |
+| `data/<pillar>/*.json` | 項目の配列。1ファイル＝1つの柱の1まとまり |
+| `scripts/validate.py` | 全データの検証。スキーマ違反・id 重複・存在しない related を検出 |
+| `spec/ai/SPEC.md` | この文書 |
+| `spec/human/` | 人間用の仕様書 |
+
+## 2. 分類の骨組み
+
+- 柱（`pillar`）は2本の軸で決まる4つ: 構造×止まってる＝`info`、表層×止まってる＝`visual`、構造×時間＝`flow`、表層×時間＝`motion`
+- 粒度（`granularity`）は軸ではなく全項目に付けるタグ: `token` < `element` < `component` < `section` < `page` < `flow`
+- `info` の枝（`branch`）は5つ: `構造（IA）` / `レイアウト` / `セクション` / `UI 要素` / `コンテンツの見せ方`
+- `コンテンツの見せ方` の中は `facets.form` の6値＋修飾子（`facets.modifier: true`）で並べる
+- v0 で中身があるのは `info` のみ。ほかの3本は枝の名前だけ決まっている:
+  - `visual`: 原則 / Token / スタイル / 画像・アイコン・イラスト
+  - `motion`: 画面遷移 / マイクロインタラクション / スクロールアニメ / 動きの Token
+  - `flow`: 入り口 / 申し込み・購入 / 設定と管理 / 状態
+
+## 3. Pattern を選ぶ手順（`info` ＞ `コンテンツの見せ方`）
+
+伝えたい中身ごとに、次の順で絞り込む。
+
+1. `facets.intent` を決める。読み手にわかってほしいのか、決めてほしいのか、動いてほしいのか、記録なのか
+2. `facets.form` を決める。中身の形が単体・集まり・時間と順番・比較と量・構造・場所のどれか
+3. `facets.material` で絞る。文・数・画像・動画・原文・ファイル
+4. 候補が複数なら `when` と `avoid` を読んで1つに決める。`related` の `next` があれば続けて使う
+5. 必要なら修飾子（`modifier: true`）を足す。修飾子だけで使わない
+
+判断の例:
+
+- 2つ以上の案から選んでほしい → intent `decide` × form `compare` → 選択肢の比較。続けて `related.next` の確認
+- 変更前と変更後の画像 → form `compare` × material `image` → 前と後（`variants` の「前と後の画像」）
+- 実行ログ → form `sequence` × material `raw` → ログ・出力
+
+## 4. 項目を追加・編集するときの規約
+
+- MUST: 書き終えたら `python scripts/validate.py` を実行し、エラー 0 を確認する
+- MUST: `id` は `<pillar>-<枝の略>-<3桁連番>`。既存の id を変えない、使い回さない
+- MUST: `references` が0件の項目は `status: draft` のまま。`stable` にできるのは実例が1件以上あるときだけ（スキーマで強制）
+- MUST: 似た Pattern を新しく作る前に、既存項目の `variants` に入れられないか確認する
+- MUST: 固定語彙（スキーマの `oneOf` / `enum`）に無い値を作らない。必要なら人間に提案する
+- SHOULD: `industry` と `style` はゆるい語彙。既存の値を優先して使い、新しい値は小文字の英単語1語
+- SHOULD: `why` は「この Pattern が無いと何が困るか」を1〜2文で書く
+- MUST NOT: `legacy_no` を新しい項目に付けない（ai-brains の旧 38 Pattern からの移行専用）
+
+## 5. 人間用ドキュメントとの同期
+
+- このリポジトリの仕様と、データの重要な変更は、AI 用と人間用の両方を更新する
+- AI 用（この文書・スキーマ・データ）を先に直し、人間用はその内容に合わせる
+- 人間用で決まったことが AI 用に無い場合は、人間に確認してから AI 用に反映する
+
+## 6. 未決事項
+
+- `implementation` に報告用 Component（OpenUI Lang）と制作用部品（React・shadcn）を両方持たせるか
+- `style` の初期語彙（実例 20〜30 件を入れてから決める）
+- `info` の `構造（IA）` `レイアウト` `セクション` `UI 要素` の第3階層
+- design-reference-db へのスキーマの載せ方

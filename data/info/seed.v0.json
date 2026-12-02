@@ -1,0 +1,995 @@
+[
+  {
+    "id": "info-content-001",
+    "name": "結論",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "毎回の先頭",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "# lead:",
+      "shadcn": "Typography（lead）"
+    },
+    "legacy_no": 1,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-002",
+    "name": "数字カード",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "大事な数字が1〜4個",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "number",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Grid([Stat(...)])",
+      "shadcn": "Card"
+    },
+    "legacy_no": 2,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-003",
+    "name": "用語の説明",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "element",
+    "summary": "",
+    "when": "初めて出る言葉",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Text",
+      "shadcn": "Tooltip・Hover Card"
+    },
+    "legacy_no": 3,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-004",
+    "name": "引用",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "人の言葉・元の文を正確に見せる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "record",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Text",
+      "shadcn": "Typography（blockquote）"
+    },
+    "legacy_no": 4,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-005",
+    "name": "やること",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "相手がやることが1〜5個",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "act",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "set"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Bullets(..., true)",
+      "shadcn": "Typography（list）・Item"
+    },
+    "legacy_no": 5,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-006",
+    "name": "ToDo",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "相手が1つずつ済ませて印を付けていく",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "act",
+      "material": "text",
+      "interactive": true,
+      "modifier": false,
+      "form": "set"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Todo",
+      "shadcn": "Checkbox＋Item"
+    },
+    "legacy_no": 6,
+    "status": "draft"
+  },
+  {
+    "id": "info-ui-001",
+    "name": "確認",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "component",
+    "summary": "",
+    "when": "選んでほしいことがある",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "decide",
+      "material": "text",
+      "interactive": true,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Ask＋Button",
+      "shadcn": "Radio Group＋Button"
+    },
+    "legacy_no": 7,
+    "status": "draft",
+    "related": [
+      {
+        "id": "info-content-018",
+        "relation": "part-of"
+      }
+    ]
+  },
+  {
+    "id": "info-content-007",
+    "name": "箇条書き",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "順番の無い事実",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "set"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Bullets",
+      "shadcn": "Typography（list）"
+    },
+    "legacy_no": 8,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-008",
+    "name": "項目の一覧",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "名前＋一言＋説明＋リンク",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "set"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Rows([Media])",
+      "shadcn": "Item"
+    },
+    "legacy_no": 9,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-009",
+    "name": "キーと値",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "1つの物の属性（設定・情報）",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "KeyValue",
+      "shadcn": "Item・Table"
+    },
+    "legacy_no": 10,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-010",
+    "name": "タイル",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "同じ重さの題と一言を並べる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "set"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Grid([Tile])",
+      "shadcn": "Card"
+    },
+    "legacy_no": 11,
+    "status": "draft"
+  },
+  {
+    "id": "info-ui-002",
+    "name": "札",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "element",
+    "summary": "",
+    "when": "種類・状態を一言で",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Tag",
+      "shadcn": "Badge"
+    },
+    "legacy_no": 12,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-011",
+    "name": "課題の一覧",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "まだ片付いていないこと",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "decide",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "set"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Rows([Issue])",
+      "shadcn": "Item＋Badge"
+    },
+    "legacy_no": 13,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-012",
+    "name": "手順",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "やり方（これから誰かがやる順番）",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "act",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "sequence"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Steps",
+      "shadcn": "Item"
+    },
+    "legacy_no": 14,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-013",
+    "name": "タイムライン",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "いつ何が起きたか・起きるか（日時が主役）",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "record",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "sequence"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Timeline([TimelineItem])",
+      "shadcn": "Trace"
+    },
+    "legacy_no": 15,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-014",
+    "name": "ロードマップ",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "これからの段階",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "sequence"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Steps(..., true)",
+      "shadcn": "Trace・Item"
+    },
+    "legacy_no": 16,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-015",
+    "name": "進み具合",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "作業・確認の状態",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "sequence"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Progress＋Check",
+      "shadcn": "Item＋Badge・Spinner"
+    },
+    "legacy_no": 17,
+    "status": "draft",
+    "variants": [
+      {
+        "name": "進捗バー",
+        "legacy_no": 23,
+        "note": "旧 23 を統合"
+      }
+    ]
+  },
+  {
+    "id": "info-content-016",
+    "name": "表",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "2つ以上を2つ以上の点で比べる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "compare"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Table",
+      "shadcn": "Table・Data Table"
+    },
+    "legacy_no": 18,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-017",
+    "name": "前と後",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "変えた所を見せる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "compare"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Table（前・今の列）",
+      "shadcn": "Table"
+    },
+    "legacy_no": 19,
+    "status": "draft",
+    "variants": [
+      {
+        "name": "前と後の画像",
+        "legacy_no": 28,
+        "note": "旧 28 を統合。素材が画像"
+      }
+    ]
+  },
+  {
+    "id": "info-content-018",
+    "name": "選択肢の比較",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "どれにするか決めてもらう",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "decide",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "compare"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Table＋Tag、最後に Ask",
+      "shadcn": "Table＋Badge"
+    },
+    "legacy_no": 20,
+    "status": "draft",
+    "related": [
+      {
+        "id": "info-ui-001",
+        "relation": "next"
+      }
+    ]
+  },
+  {
+    "id": "info-content-019",
+    "name": "評価",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "何段階かで比べる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "decide",
+      "material": "number",
+      "interactive": false,
+      "modifier": false,
+      "form": "compare"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Rating",
+      "shadcn": "Progress・Badge"
+    },
+    "legacy_no": 21,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-020",
+    "name": "グラフ",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "数の変化・大きさ・割合・分布・関係",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "number",
+      "interactive": false,
+      "modifier": false,
+      "form": "compare"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Chart",
+      "shadcn": "Chart"
+    },
+    "legacy_no": 22,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-021",
+    "name": "図",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "つながりを見せる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "structure"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Panel([Flow])",
+      "shadcn": "Card をつなぐ"
+    },
+    "legacy_no": 24,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-022",
+    "name": "階層（ツリー）",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "入れ子を見せる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": false,
+      "form": "structure"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Code（木の形）",
+      "shadcn": "Collapsible"
+    },
+    "legacy_no": 25,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-023",
+    "name": "画像",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "見た目そのものが中身",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "image",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Media の image",
+      "shadcn": "Aspect Ratio"
+    },
+    "legacy_no": 26,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-024",
+    "name": "複数画像",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "複数の見た目を並べる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "image",
+      "interactive": false,
+      "modifier": false,
+      "form": "set"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Grid([Tile(..., image)])",
+      "shadcn": "Carousel・Aspect Ratio"
+    },
+    "legacy_no": 27,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-025",
+    "name": "動画",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "動きそのものが中身",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "video",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Links",
+      "shadcn": "Aspect Ratio"
+    },
+    "legacy_no": 29,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-026",
+    "name": "地図",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "場所が主役",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "image",
+      "interactive": false,
+      "modifier": false,
+      "form": "place"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Links"
+    },
+    "legacy_no": 30,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-027",
+    "name": "コード・設定",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "一字一句そのまま使う",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "record",
+      "material": "raw",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Code",
+      "shadcn": "Code Block"
+    },
+    "legacy_no": 31,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-028",
+    "name": "差分",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "変更を行単位で見せる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "record",
+      "material": "raw",
+      "interactive": false,
+      "modifier": false,
+      "form": "compare"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Code",
+      "shadcn": "Code Block"
+    },
+    "legacy_no": 32,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-029",
+    "name": "ログ・出力",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "実行結果をそのまま見せる",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "record",
+      "material": "raw",
+      "interactive": false,
+      "modifier": false,
+      "form": "sequence"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "# verification: か Code",
+      "shadcn": "Code Block＋Collapsible"
+    },
+    "legacy_no": 33,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-030",
+    "name": "注意",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "読み飛ばされると困ること",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": true
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Note",
+      "shadcn": "Alert"
+    },
+    "legacy_no": 34,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-031",
+    "name": "折りたたみ",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "長い補足を畳む",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": true,
+      "modifier": true
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "# verification:",
+      "shadcn": "Collapsible・Accordion"
+    },
+    "legacy_no": 35,
+    "status": "draft"
+  },
+  {
+    "id": "info-ia-001",
+    "name": "見出しのタブ",
+    "pillar": "info",
+    "branch": "構造（IA）",
+    "granularity": "section",
+    "summary": "",
+    "when": "見出しが多いページで移動を助ける",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": true,
+      "modifier": false
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "自動",
+      "shadcn": "Tabs"
+    },
+    "legacy_no": 36,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-032",
+    "name": "出典・リンク",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "element",
+    "summary": "",
+    "when": "根拠を辿れるようにする",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": false,
+      "modifier": true
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "Links",
+      "shadcn": "Typography（link）"
+    },
+    "legacy_no": 37,
+    "status": "draft"
+  },
+  {
+    "id": "info-content-033",
+    "name": "ファイル",
+    "pillar": "info",
+    "branch": "コンテンツの見せ方",
+    "granularity": "component",
+    "summary": "",
+    "when": "ファイルを渡す",
+    "why": "",
+    "facets": {
+      "page_type": [
+        "report"
+      ],
+      "intent": "record",
+      "material": "file",
+      "interactive": false,
+      "modifier": false,
+      "form": "single"
+    },
+    "references": [],
+    "implementation": {
+      "report_component": "FileCard",
+      "shadcn": "Attachment"
+    },
+    "legacy_no": 38,
+    "status": "draft"
+  }
+]

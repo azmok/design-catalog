@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema/catalog-entry.schema.json",
+  "title": "デザインカタログ 1項目（v0）",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "pillar",
+    "branch",
+    "granularity",
+    "summary",
+    "when",
+    "why",
+    "facets",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(info|visual|flow|motion)-[a-z]+-[0-9]{3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pillar": {
+      "oneOf": [
+        {
+          "const": "info",
+          "description": "情報デザイン：構造×止まってる。IA・レイアウト・セクション・UI 要素・コンテンツの見せ方"
+        },
+        {
+          "const": "visual",
+          "description": "視覚デザイン：表層×止まってる。原則・Token・スタイル・画像"
+        },
+        {
+          "const": "flow",
+          "description": "フロー：構造×時間。入り口・申し込み・設定と管理・状態"
+        },
+        {
+          "const": "motion",
+          "description": "モーション：表層×時間。画面遷移・マイクロインタラクション・スクロールアニメ・動きの Token"
+        }
+      ]
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "granularity": {
+      "oneOf": [
+        {
+          "const": "token",
+          "description": "デザインの値（色・余白・文字サイズ・easing）"
+        },
+        {
+          "const": "element",
+          "description": "それ以上分けない最小の部品（札・リンク・用語の説明）"
+        },
+        {
+          "const": "component",
+          "description": "要素を組み合わせた部品（表・カード・手順）"
+        },
+        {
+          "const": "section",
+          "description": "ページの中の1区画（ヒーロー・料金）"
+        },
+        {
+          "const": "page",
+          "description": "1ページ全体"
+        },
+        {
+          "const": "flow",
+          "description": "複数ページ・複数ステップにまたがる流れ"
+        }
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "when": {
+      "type": "string"
+    },
+    "why": {
+      "type": "string"
+    },
+    "avoid": {
+      "type": "string"
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "relation"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "next",
+              "alternative",
+              "variant-of",
+              "contains",
+              "part-of"
+            ]
+          }
+        }
+      }
+    },
+    "facets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "page_type": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "lp",
+                "description": "ランディングページ"
+              },
+              {
+                "const": "corporate",
+                "description": "会社・サービス紹介"
+              },
+              {
+                "const": "portfolio",
+                "description": "作品集"
+              },
+              {
+                "const": "ec",
+                "description": "通販"
+              },
+              {
+                "const": "media",
+                "description": "ブログ・記事"
+              },
+              {
+                "const": "saas",
+                "description": "アプリの画面"
+              },
+              {
+                "const": "dashboard",
+                "description": "ダッシュボード"
+              },
+              {
+                "const": "docs",
+                "description": "ドキュメント"
+              },
+              {
+                "const": "report",
+                "description": "AI の作業報告"
+              }
+            ]
+          }
+        },
+        "industry": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ゆるい語彙。自由に付け、50〜100件たまったら整理して固定語彙に昇格させる"
+        },
+        "style": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ゆるい語彙。industry と同じ運用"
+        },
+        "tone": {
+          "oneOf": [
+            {
+              "const": "productive",
+              "description": "効率的で控えめ。作業中の操作向け"
+            },
+            {
+              "const": "expressive",
+              "description": "目立たせる。大事な場面だけに使う"
+            }
+          ]
+        },
+        "interactive": {
+          "type": "boolean",
+          "description": "true＝読み手が操作する（チェック・選択・開閉）"
+        },
+        "form": {
+          "oneOf": [
+            {
+              "const": "single",
+              "description": "単体：1つのことを言い切る・見せる"
+            },
+            {
+              "const": "set",
+              "description": "集まり：順番の無い複数の項目"
+            },
+            {
+              "const": "sequence",
+              "description": "時間・順番：手順・時系列・段階"
+            },
+            {
+              "const": "compare",
+              "description": "比較・量：2つ以上を同じ物差しで見る、数の大きさ・変化"
+            },
+            {
+              "const": "structure",
+              "description": "構造：つながり・入れ子"
+            },
+            {
+              "const": "place",
+              "description": "場所：地図・位置"
+            }
+          ]
+        },
+        "intent": {
+          "oneOf": [
+            {
+              "const": "understand",
+              "description": "わかってもらう"
+            },
+            {
+              "const": "decide",
+              "description": "決めてもらう"
+            },
+            {
+              "const": "act",
+              "description": "動いてもらう"
+            },
+            {
+              "const": "record",
+              "description": "記録する・後で見返す"
+            }
+          ]
+        },
+        "material": {
+          "oneOf": [
+            {
+              "const": "text",
+              "description": "文"
+            },
+            {
+              "const": "number",
+              "description": "数"
+            },
+            {
+              "const": "image",
+              "description": "画像"
+            },
+            {
+              "const": "video",
+              "description": "動画"
+            },
+            {
+              "const": "raw",
+              "description": "原文：コード・ログ・差分など一字一句そのまま"
+            },
+            {
+              "const": "file",
+              "description": "ファイル"
+            }
+          ]
+        },
+        "modifier": {
+          "type": "boolean",
+          "description": "true＝単独では使わず、ほかの Pattern に付ける補助（注意・折りたたみ・出典）"
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "capture": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "component_path": {
+          "type": "string"
+        },
+        "shadcn": {
+          "type": "string"
+        },
+        "report_component": {
+          "type": "string"
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "legacy_no": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "legacy_no": {
+      "type": "integer",
+      "description": "ai-brains 見本の旧番号"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "stable"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stable"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "references"
+        ],
+        "properties": {
+          "references": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "description": "デザインカタログの1項目。タグの値と意味の正本はこのファイル。spec/ai/SPEC.md はこのファイルを参照する。"
+}
