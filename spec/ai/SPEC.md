@@ -17,6 +17,9 @@
 | `schema/catalog-entry.schema.json` | 1項目の JSON Schema（draft 2020-12） |
 | `data/<pillar>/*.json` | 項目の配列。1ファイル＝1つの柱の1まとまり |
 | `scripts/validate.py` | 全データの検証。スキーマ違反・id 重複・存在しない related を検出 |
+| `spec/ai/taxonomy.json` | 階層（柱 → 枝 → その下のまとまり）の正本。`branch` の値はここの枝の名前と同じにする |
+| `spec/ai/progress.json` | 作業の単位ごとの進み具合の正本 |
+| `scripts/build_overview.py` | taxonomy・progress・data から人間用の全体像 `spec/human/overview.html` を作る（見た目は ai-brains の answer-style） |
 | `spec/ai/SPEC.md` | この文書 |
 | `spec/human/` | 人間用の仕様書 |
 
@@ -60,6 +63,7 @@
 
 ## 5. 人間用ドキュメントとの同期
 
+- 枝やその下のまとまりを足したら `taxonomy.json` を、作業の状態が変わったら `progress.json` を直し、`python scripts/build_overview.py` で `spec/human/overview.html` を作り直す
 - このリポジトリの仕様と、データの重要な変更は、AI 用と人間用の両方を更新する
 - AI 用（この文書・スキーマ・データ）を先に直し、人間用はその内容に合わせる
 - 人間用で決まったことが AI 用に無い場合は、人間に確認してから AI 用に反映する

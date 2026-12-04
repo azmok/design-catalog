@@ -10,6 +10,7 @@
 - データを変えたら `python scripts/validate.py` を実行し、エラー 0 で終える（要 `jsonschema`）
 - タグの値と意味は `schema/catalog-entry.schema.json` を正本として読む。推測で値を作らない
 - 仕様やデータの重要な変更は、AI 用（`spec/ai/`・`schema/`・`data/`）と人間用（`spec/human/`）の両方に反映する
+- データ・`spec/ai/taxonomy.json`・`spec/ai/progress.json` を変えたら `python scripts/build_overview.py` で全体像（`spec/human/overview.html`）を作り直す
 
 ## 構成
 

@@ -105,8 +105,9 @@
 - ブランチ `info-design/phase-1` で作業し、`main` 宛ての PR を出す。本文に、変えたこと・理由・確かめたことを書く
 - 自分の PR はマージしてよい（ai-brains の決まり）。マージしたら `main` に入ったことを確かめる
 
-### 5-8. 引き継ぎと報告
+### 5-8. 全体像・引き継ぎ・報告
 
+- 始めるときに `spec/ai/progress.json` の「情報デザイン フェーズ1」を `doing` に、終わったら `done` にする。枝の下のまとまりを足したら `spec/ai/taxonomy.json` も直す。そのたびに `python scripts/build_overview.py` で全体像を作り直す
 - ai-brains の `projects/design-catalog/handoff/` を更新する（`tasks.md`・`log/2026-12.md`。あずまが何か決めたら `decisions.md`）
 - 報告は ai-brains の `tools/report` で HTML にする。最後の「確認」で、新しい Pattern を `stable` にしてよいか、あずまに聞く
 
