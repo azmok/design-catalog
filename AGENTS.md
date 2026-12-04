@@ -18,3 +18,4 @@
 - `schema/` — JSON Schema
 - `data/` — カタログの項目（柱ごとのフォルダ）
 - `scripts/` — 検証スクリプト
+- `prompts/` — チャットのクラやんが書いた、Claude Code 向けの作業の指示
