@@ -7,7 +7,7 @@
     "todo": "未着手",
     "undecided": "やるか未定"
   },
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "phases": [
     {
       "id": "p0",
@@ -25,6 +25,15 @@
       "owner": "チャットのクラやん",
       "date": "2026-12-04",
       "detail": "claude.ai のコネクタで接続。タグの表記ゆれをまとめた（46個 → 40個）"
+    },
+    {
+      "id": "t-blog-editor",
+      "name": "ブログ記事エディタ（templates）",
+      "status": "done",
+      "owner": "チャットのクラやん",
+      "date": "2026-12-06",
+      "detail": "スイスデザインのブログ記事の型と、文字組み・色・余白の編集＋CSS 書き出しの道具。index.html・README.md・spec.json",
+      "ref": "templates/blog-article-editor/"
     },
     {
       "id": "p1-info",
