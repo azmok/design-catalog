@@ -1,0 +1,80 @@
+{
+  "id": "tpl-color-studio",
+  "name": "Color Studio / SGCS",
+  "version": "2.0",
+  "status": "experimental",
+  "updated": "2026-12-06",
+  "author": "Gやん",
+  "sourceEditor": {
+    "path": "templates/blog-article-editor/index.html",
+    "blob": "1d14506039788a29403d3aef07ad8efb0a0f929f",
+    "mode": "embedded source snapshot with token bridge; original unchanged"
+  },
+  "files": {
+    "page": "index.html",
+    "human": "README.md"
+  },
+  "config": {
+    "familyCount": [
+      0,
+      1,
+      2
+    ],
+    "triple": "disabled",
+    "primary": {
+      "initialLock": true,
+      "automatic": false,
+      "presetSelection": "explicitly select and lock"
+    },
+    "secondary": {
+      "initialLock": false,
+      "automatic": "on strategy, tension, foundation, primary or family change; locked seed preserved"
+    },
+    "single": {
+      "scaleSteps": 10,
+      "roles": [
+        "Secondary",
+        "Tertiary",
+        "Fourth"
+      ],
+      "manualRole": "persists across strategy changes; automatic reset per role"
+    }
+  },
+  "strategies": [
+    "Swiss",
+    "Editorial",
+    "Nordic",
+    "Avant-garde",
+    "Neo-Brutalism",
+    "Complementary (Dual only)"
+  ],
+  "composition": [
+    "neutral",
+    "type",
+    "surface",
+    "tonal",
+    "duo (Dual only)"
+  ],
+  "colorModel": {
+    "space": "OKLab/OKLCH",
+    "gamut": "sRGB chroma reduction",
+    "score": "heuristic compatibility, not probability",
+    "accessibility": "WCAG relative luminance contrast for 9 generated pairs",
+    "picker": "up to 690px; pointer capture, relative 1/10 mode, fitted or absolute gamut, numeric/HEX input"
+  },
+  "views": [
+    "Color Studio",
+    "Split",
+    "Article Editor"
+  ],
+  "editor": {
+    "preserved": "original editor markup, page paging, layout, inspector, grid, numerical grips, swatches, local library and undo/redo",
+    "bridge": "postMessage with validated colors from parent; live token update, history commit, CSS/JSON export and favorites carry generated palette; explicit reapply after article-local overrides",
+    "storage": "local browser; original Claude cloud features only in Claude runtime"
+  },
+  "verification": {
+    "studio": "Chromium real DOM, mouse and emulated touch, responsive 320–1180, 20 composition/theme combinations × 9 pairs",
+    "bridge": "syntax and mocked application/restoration/source check; actual embedded editor/browser and iPad physical device not yet verified"
+  },
+  "scope": "independent research tool, not replacement for report, catalog schema or global standards"
+}
