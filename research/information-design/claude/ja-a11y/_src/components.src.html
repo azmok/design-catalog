@@ -6,132 +6,136 @@
 <title>部品の見本｜日本語の UI 文 × アクセシビリティ｜クラやん</title>
 <script>
 /* ちらつき防止：保存したテーマを描く前に当てる（ai-brains 共通 UI 2） */
-(function(){try{var t=localStorage.getItem('ja-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+(function(){var r=document.documentElement;r.setAttribute('data-chroma','2');try{var t=localStorage.getItem('ja-theme');if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);}var p=localStorage.getItem('ja-palette');if(p&&/^[a-z0-9-]+$/.test(p)&&p!=='primary-base'){r.setAttribute('data-palette',p);}var c=localStorage.getItem('ja-chroma');if(c==='3'||c==='4'){r.setAttribute('data-chroma',c);}}catch(e){}})();
 </script>
 <style>
 /*{{TOKENS_CSS}}*/
 /*{{BASE_CSS}}*/
 
-/* ---------- 見本の画面だけの CSS ---------- */
+/* ---------- 見本の画面だけの CSS（縦は 14px＝0.875rem の倍数） ---------- */
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
   animation-duration: 150ms !important; animation-iteration-count: 1 !important;
   transition-property: opacity, color, background-color, border-color !important; transition-duration: 150ms !important;
 }
-body { font-size: var(--ja-font-size-base); }
-.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 6rem; }
-header.bar {
-  position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ja-bg) 92%, transparent);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--ja-border-subtle);
-}
-header.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding-block: .625rem; padding-bottom: .625rem; }
-header.bar h1 { font-size: var(--ja-font-size-base); margin: 0; margin-inline-end: auto; }
-.tools { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
-fieldset.seg { border: 0; padding: 0; margin: 0; display: flex; align-items: center; gap: .5rem; }
-fieldset.seg legend { float: left; font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); margin-inline-end: .25rem; padding: 0; }
-.seg-group { display: inline-flex; border: 1px solid var(--ja-border-control); border-radius: var(--ja-radius-md); overflow: hidden; }
-.seg-group label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: var(--ja-target-min); min-width: 2.75rem; padding: .25rem .625rem; font-size: var(--ja-font-size-sm); cursor: pointer; line-height: 1.3; }
-.seg-group label + label { border-inline-start: 1px solid var(--ja-border-control); }
-.seg-group input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.seg-group input:checked + span { font-weight: 700; }
-.seg-group label:has(input:checked) { background: var(--ja-ink); color: var(--ja-bg); }
-.seg-group label:has(input:focus-visible) { outline: var(--ja-focus-width) solid var(--ja-focus); outline-offset: -4px; }
+
+/* ヘッダーの道具 */
+header.bar { position: sticky; top: 0; z-index: 20; background: var(--ja-bg); border-block-end: 1px solid var(--ja-border-subtle); }
 @media (max-width: 52rem) { header.bar { position: static; } }
-.tool-switch { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--ja-font-size-sm); }
+header.bar .ja-page { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ja-space-half) var(--ja-space-2); padding-block: var(--ja-space-half); }
+.bar-title { font-weight: var(--ja-weight-bold); margin-inline-end: auto; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--ja-space-half) var(--ja-space-1); align-items: center; }
+fieldset.seg { border: 0; padding: 0; margin: 0; display: flex; align-items: center; gap: var(--ja-space-half); }
+fieldset.seg legend { float: left; font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); padding: 0; }
+.seg-group { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--ja-radius-pill); background: var(--ja-surface); }
+.seg-group label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: var(--ja-target-min); min-width: 2.625rem; padding: 0 .75rem; border-radius: var(--ja-radius-pill); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); cursor: pointer; }
+.seg-group input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg-group label:has(input:checked) { background: var(--ja-ink); color: var(--ja-bg); font-weight: var(--ja-weight-bold); }
+.seg-group label:has(input:focus-visible) { outline: var(--ja-focus-width) solid var(--ja-focus); outline-offset: 2px; }
+.tool-switch { display: inline-flex; align-items: center; gap: var(--ja-space-half); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
 
-.intro { padding-block: 2rem 1rem; }
-.intro h2 { font-size: var(--ja-font-size-2xl); margin: 0 0 .5rem; }
-.intro p { color: var(--ja-ink-muted); margin: .25rem 0; max-inline-size: 46em; }
-nav.toc { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin-top: 1rem; font-size: var(--ja-font-size-sm); }
-nav.toc a { display: inline-flex; align-items: center; min-height: var(--ja-target-min); }
+/* 題（1ページに1つ。橙の印はここだけ） */
+.hero { padding-block: var(--ja-space-4) var(--ja-space-2); }
+.mark { display: block; inline-size: 3.5rem; block-size: .4375rem; background: var(--ja-accent); margin-block-end: var(--ja-space-1); }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 3.5rem); }
+.hero .ja-lead { margin-block-start: var(--ja-space-1); }
+.hero .meta { margin-block-start: var(--ja-space-half); color: var(--ja-ink-muted); }
+nav.toc { margin-block-start: var(--ja-space-2); border-block: 1px solid var(--ja-border-subtle); padding-block: var(--ja-space-half); display: flex; flex-wrap: wrap; gap: 0 var(--ja-space-1); }
+nav.toc a { display: inline-flex; align-items: center; min-height: var(--ja-target-min); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
 
-section.c { border-top: 2px solid var(--ja-ink); padding-top: 1.25rem; margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; }
-section.c > h2 { grid-column: 1 / -1; font-size: var(--ja-font-size-xl); margin: 0; }
-section.c > h2 small { font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); font-weight: 400; margin-inline-start: .5rem; letter-spacing: 0; }
-@media (max-width: 52rem) { section.c { grid-template-columns: minmax(0, 1fr); } }
-.demo { border: 1px solid var(--ja-border-subtle); border-radius: var(--ja-radius-lg); padding: 1.25rem; background: var(--ja-bg); }
-.demo + .demo { margin-top: 1rem; }
-.demo h3 { font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); margin: 0 0 .75rem; font-weight: 600; letter-spacing: 0; font-feature-settings: normal; }
+/* IR-02・IR-08：番号つきの見出し → 前置き → 中身 */
+section.sec { margin-block-start: var(--ja-section-gap); }
+section.sec > h2 + .intro { margin-block-start: var(--ja-space-half); color: var(--ja-ink-muted); }
+section.sec > .intro + * { margin-block-start: var(--ja-space-1); }
+section.sec h3 { margin-block: var(--ja-space-2) var(--ja-space-half); }
+.en { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); font-weight: var(--ja-weight-regular); letter-spacing: 0; margin-inline-start: var(--ja-space-half); font-family: var(--ja-font-display); }
+
+/* IR-03：箱は見本だけ */
+.demo { background: var(--ja-surface); border-radius: var(--ja-radius-card); padding: var(--ja-space-2) 1.25rem; }
+.demo + .demo { margin-block-start: var(--ja-space-1); }
+.demo-label { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); font-weight: var(--ja-weight-bold); margin-block-end: var(--ja-space-half); }
 .row { display: flex; flex-wrap: wrap; gap: var(--ja-gap-bezel); align-items: center; }
-.notes { font-size: var(--ja-font-size-sm); line-height: 1.6; }
-.notes h3 { font-size: var(--ja-font-size-sm); margin: 0 0 .5rem; }
-.notes ul { margin: 0 0 1rem; padding-inline-start: 1.2em; }
-.notes li { margin: .25rem 0; }
-.rid { font-family: var(--ja-font-mono); font-size: .8125rem; color: var(--ja-ink-muted); white-space: nowrap; }
-.avoid { border-inline-start: 4px solid var(--ja-danger); background: var(--ja-danger-surface); padding: .5rem .75rem; border-radius: 0 var(--ja-radius-md) var(--ja-radius-md) 0; margin: .5rem 0; }
-.good { border-inline-start: 4px solid var(--ja-success); background: var(--ja-success-surface); padding: .5rem .75rem; border-radius: 0 var(--ja-radius-md) var(--ja-radius-md) 0; margin: .5rem 0; }
-.avoid b, .good b { font-weight: 700; margin-inline-end: .5rem; }
 
-/* ---------- Button ---------- */
+/* IR-04：決まりは区切り線の一覧 */
+ul.rules { list-style: none; padding: 0; border-block-start: 1px solid var(--ja-border-subtle); }
+ul.rules li { display: flex; gap: var(--ja-space-1); justify-content: space-between; align-items: baseline; padding-block: var(--ja-space-half); border-block-end: 1px solid var(--ja-border-subtle); }
+.rid { flex: none; font-family: var(--ja-font-mono); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); white-space: nowrap; }
+/* IR-05：避ける／使うの表 */
+table.vs th:first-child { inline-size: 5.25rem; }
+table.vs td.no::before, table.vs td.yes::before { display: inline-block; inline-size: 1.25rem; font-weight: var(--ja-weight-bold); }
+table.vs td.no::before { content: "×"; color: var(--ja-danger); }
+table.vs td.yes::before { content: "○"; color: var(--ja-success); }
+.try { margin-block-start: var(--ja-space-1); color: var(--ja-ink-muted); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+
+/* ---------- Button（見た目42px・押せる範囲44px、丸） ---------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: var(--ja-control-md); min-width: var(--ja-control-md); padding: 0 1rem;
-  border-radius: var(--ja-radius-md); border: 1px solid transparent;
-  font: inherit; font-weight: var(--ja-weight-strong); line-height: var(--ja-leading-ui); cursor: pointer;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ja-space-half);
+  height: var(--ja-control); min-width: var(--ja-control); padding: 0 1.25rem;
+  border-radius: var(--ja-radius-pill); border: 1px solid transparent;
+  font: inherit; font-weight: var(--ja-weight-bold); line-height: var(--ja-leading-body); letter-spacing: 0; cursor: pointer;
   transition: background-color var(--ja-duration-fast), transform var(--ja-duration-fast);
 }
+.btn::before { content: ""; position: absolute; inset: -2px 0; }  /* 押せる範囲を上下に広げて44px以上 */
 .btn:active:not([aria-disabled="true"]) { transform: scale(.98); }
-.btn-primary { background: var(--ja-accent); color: var(--ja-on-accent); }
-.btn-primary:hover { background: color-mix(in srgb, var(--ja-accent) 88%, var(--ja-ink)); }
+.btn-primary { background: var(--ja-primary); color: var(--ja-on-primary); }
+.btn-primary:hover { background: color-mix(in srgb, var(--ja-primary) 86%, var(--ja-ink)); }
 .btn-secondary { background: var(--ja-bg); color: var(--ja-ink); border-color: var(--ja-border-control); }
-.btn-secondary:hover { background: var(--ja-surface); }
+.btn-secondary:hover { border-color: var(--ja-ink); }
 .btn-destructive { background: var(--ja-danger); color: var(--ja-on-danger); }
-.btn-ghost { background: transparent; color: var(--ja-accent); }
-.btn-ghost:hover { background: var(--ja-surface); }
-.btn-sm { min-height: var(--ja-control-sm); min-width: var(--ja-control-sm); padding: 0 .75rem; font-size: var(--ja-font-size-sm); }
-.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ja-primary); padding-inline: .75rem; }
+.btn-ghost:hover { text-decoration: underline; text-underline-offset: .2em; }
+.btn-sm { height: var(--ja-control-sm); min-width: var(--ja-control-sm); padding: 0 .875rem; font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.btn-sm::before { inset: 0; }
+.btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .btn[aria-busy="true"] { cursor: progress; }
-.btn-icon { padding: 0; width: var(--ja-control-md); }
+.btn-icon { padding: 0; width: var(--ja-control); }
 .spinner { width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.hint { font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); margin: .375rem 0 0; }
+.hint { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); margin-block-start: var(--ja-space-half); }
 
 /* ---------- Field ---------- */
-form.f { display: grid; gap: 1.25rem; }
-.field label { display: flex; align-items: center; gap: .5rem; font-weight: var(--ja-weight-strong); line-height: var(--ja-leading-ui); }
-.tag { display: inline-flex; align-items: center; font-size: .75rem; font-weight: 700; line-height: 1; padding: .2rem .375rem; border-radius: 4px; border: 1px solid currentColor; }
-.tag.opt { font-weight: 400; color: var(--ja-ink-muted); }
+form.f { display: grid; gap: var(--ja-space-2); }
+.field label { display: flex; align-items: center; gap: var(--ja-space-half); font-weight: var(--ja-weight-bold); }
+.tag { display: inline-flex; align-items: center; padding: 0 .5rem; border-radius: var(--ja-radius-pill); border: 1px solid currentColor; font-size: var(--ja-text-note); line-height: 1.1875rem; font-weight: var(--ja-weight-bold); }
+.tag.opt { font-weight: var(--ja-weight-regular); color: var(--ja-ink-muted); }
+.field .hint { margin-block-start: 0; }
 .field input {
-  display: block; width: 100%; margin-top: .375rem; min-height: var(--ja-field); padding: 0 .75rem;
-  font: inherit; font-size: max(1rem, var(--ja-font-size-base)); color: var(--ja-ink); background: var(--ja-bg);
-  border: 1px solid var(--ja-border-control); border-radius: var(--ja-radius-md);
+  display: block; width: 100%; margin-block-start: var(--ja-space-half); height: var(--ja-control); padding: 0 .875rem;
+  font: inherit; font-size: max(1rem, var(--ja-text-body)); color: var(--ja-ink); background: var(--ja-bg);
+  border: 1px solid var(--ja-border-control); border-radius: var(--ja-radius-inner);
 }
-.field input[aria-invalid="true"] { border: 2px solid var(--ja-danger); padding-inline: calc(.75rem - 1px); }
-.field .err { display: flex; gap: .375rem; align-items: flex-start; margin: .375rem 0 0; font-weight: var(--ja-weight-strong); font-size: var(--ja-font-size-sm); line-height: 1.5; }
-.field .err svg { flex: none; width: 1.125rem; height: 1.125rem; margin-top: .1rem; color: var(--ja-danger); }
-.field .err[hidden] { display: none; }
+.field input[aria-invalid="true"] { border: 2px solid var(--ja-danger); padding-inline: calc(.875rem - 1px); }
+.field .err { display: flex; gap: var(--ja-space-half); align-items: flex-start; margin-block-start: var(--ja-space-half); font-weight: var(--ja-weight-bold); }
+.field .err svg { flex: none; width: 1.125rem; height: 1.125rem; margin-top: .3125rem; color: var(--ja-danger); }
 
-/* ---------- Error summary / Alerts ---------- */
-.alert { display: flex; gap: .75rem; border-inline-start: 4px solid; border-radius: 0 var(--ja-radius-md) var(--ja-radius-md) 0; padding: .875rem 1rem; color: var(--ja-ink); }
-.alert svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .15rem; }
-.alert h3, .alert p { margin: 0; }
-.demo .alert h3 { font-size: var(--ja-font-size-base); letter-spacing: 0; color: var(--ja-ink); font-weight: 700; margin: 0; }
-#summary { margin-bottom: 1.25rem; }
-.alert p, .alert ul { font-size: var(--ja-font-size-sm); margin-top: .25rem; }
-.alert ul { padding-inline-start: 1.2em; margin-bottom: 0; }
-.alert-info { border-color: var(--ja-accent); background: var(--ja-info-surface); } .alert-info svg { color: var(--ja-accent); }
+/* ---------- お知らせ・エラーの要約 ---------- */
+.alert { display: flex; gap: var(--ja-space-1); border-inline-start: 4px solid; border-radius: var(--ja-radius-inner); padding: var(--ja-space-1) 1rem; color: var(--ja-ink); background: var(--ja-bg); }
+.alert svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .25rem; }
+.alert .t { font-weight: var(--ja-weight-bold); }
+.alert ul { margin-block-start: var(--ja-space-half); padding-inline-start: 1.2em; }
+.alert-info { border-color: var(--ja-primary); background: var(--ja-info-surface); } .alert-info svg { color: var(--ja-primary); }
 .alert-warning { border-color: var(--ja-warning); background: var(--ja-warning-surface); } .alert-warning svg { color: var(--ja-warning); }
 .alert-error { border-color: var(--ja-danger); background: var(--ja-danger-surface); } .alert-error svg { color: var(--ja-danger); }
 .alert-success { border-color: var(--ja-success); background: var(--ja-success-surface); } .alert-success svg { color: var(--ja-success); }
-.alert + .alert { margin-top: .75rem; }
+.alert + .alert { margin-block-start: var(--ja-space-half); }
+#summary { margin-block-end: var(--ja-space-2); }
 #summary:focus { outline: var(--ja-focus-width) solid var(--ja-focus); outline-offset: 2px; }
 
-/* ---------- Dialog ---------- */
-dialog.cd { border: 1px solid var(--ja-border-subtle); border-radius: var(--ja-radius-lg); padding: 1.5rem; max-width: 28rem; width: calc(100% - 2rem); background: var(--ja-bg); color: var(--ja-ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
-dialog.cd::backdrop { background: rgba(0,0,0,.45); }
+/* ---------- Dialog（影なし、枠線と背景の暗さで分ける） ---------- */
+dialog.cd { border: 1px solid var(--ja-border-control); border-radius: var(--ja-radius-card); padding: var(--ja-space-2); max-width: 28rem; width: calc(100% - 2rem); background: var(--ja-bg); color: var(--ja-ink); }
+dialog.cd::backdrop { background: rgba(22,35,42,.55); }
 dialog.cd[open] { animation: dlg-in var(--ja-duration-base) var(--ja-easing-out); }
 @keyframes dlg-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 html[data-motion="reduce"] dialog.cd[open] { animation-name: fade-in; }
 @media (prefers-reduced-motion: reduce) { dialog.cd[open] { animation-name: fade-in; } }
-dialog.cd h2 { font-size: var(--ja-font-size-lg); margin: 0 0 .5rem; }
-dialog.cd p { margin: 0 0 1.5rem; color: var(--ja-ink-muted); }
+dialog.cd h2 { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); }
+dialog.cd p { margin-block: var(--ja-space-half) var(--ja-space-2); color: var(--ja-ink-muted); }
 dialog.cd .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--ja-gap-bezel); }
 
 /* ---------- Toast ---------- */
-.toast-region { position: fixed; inset-inline: 0; bottom: 1rem; display: grid; justify-items: center; gap: .5rem; z-index: 50; pointer-events: none; padding-inline: 1rem; }
-.toast { pointer-events: auto; display: flex; align-items: center; gap: .75rem; max-width: 32rem; padding: .5rem .5rem .5rem 1rem; border-radius: var(--ja-radius-lg); background: var(--ja-ink); color: var(--ja-bg); box-shadow: 0 8px 30px rgba(0,0,0,.25); animation: toast-in var(--ja-duration-base) var(--ja-easing-out); font-size: var(--ja-font-size-base); }
-.toast .msg { padding-block: .5rem; }
-.toast .btn-t { min-height: var(--ja-control-md); min-width: var(--ja-control-md); padding: 0 .75rem; border-radius: var(--ja-radius-md); border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
-.toast .btn-x { text-decoration: none; font-size: 1.25rem; line-height: 1; padding: 0; }
+.toast-region { position: fixed; inset-inline: 0; bottom: var(--ja-space-1); display: grid; justify-items: center; gap: var(--ja-space-half); z-index: 50; pointer-events: none; padding-inline: 16px; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: var(--ja-space-half); max-width: 32rem; padding: 0 .375rem 0 1.25rem; min-height: 3.5rem; border-radius: var(--ja-radius-pill); background: var(--ja-ink); color: var(--ja-bg); animation: toast-in var(--ja-duration-base) var(--ja-easing-out); }
+.toast .btn-t { position: relative; min-height: var(--ja-target-touch); min-width: var(--ja-target-touch); padding: 0 .75rem; border-radius: var(--ja-radius-pill); border: 0; background: transparent; color: inherit; font: inherit; font-weight: var(--ja-weight-bold); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.toast .btn-x { text-decoration: none; font-size: 1.25rem; padding: 0; }
 .toast :focus-visible { outline-color: var(--ja-bg); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -139,54 +143,80 @@ html[data-motion="reduce"] .toast { animation-name: fade-in; }
 @media (prefers-reduced-motion: reduce) { .toast { animation-name: fade-in; } }
 
 /* ---------- Switch ---------- */
-.set-list { border: 1px solid var(--ja-border-subtle); border-radius: var(--ja-radius-lg); overflow: hidden; }
-.set-row { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; min-height: var(--ja-target-touch); cursor: pointer; }
-.set-row + .set-row { border-top: 1px solid var(--ja-border-subtle); }
+.set-list { background: var(--ja-bg); border-radius: var(--ja-radius-inner); }
+.set-row { display: flex; align-items: center; gap: var(--ja-space-1); padding: var(--ja-space-1) 1rem; min-height: var(--ja-space-4); cursor: pointer; }
+.set-row + .set-row { border-block-start: 1px solid var(--ja-border-subtle); }
 .set-row .txt { flex: 1; }
-.set-row .ttl { font-weight: var(--ja-weight-strong); line-height: var(--ja-leading-ui); }
-.set-row .dsc { font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); line-height: 1.5; }
-.sw { position: relative; flex: none; width: 51px; height: 31px; border-radius: 999px; border: 0; padding: 0; background: var(--ja-border-control); cursor: pointer; transition: background-color var(--ja-duration-base); }
-.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform var(--ja-duration-base) var(--ja-easing-out); }
-.sw[aria-checked="true"] { background: var(--ja-accent); }
+.set-row .ttl { font-weight: var(--ja-weight-bold); }
+.set-row .dsc { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); }
+.sw { position: relative; flex: none; width: 51px; height: 31px; border-radius: var(--ja-radius-pill); border: 0; padding: 0; background: var(--ja-border-control); cursor: pointer; transition: background-color var(--ja-duration-base); }
+.sw::before { content: ""; position: absolute; inset: -7px -4px; }  /* 押せる範囲 44px 以上 */
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform var(--ja-duration-base) var(--ja-easing-out); }
+.sw[aria-checked="true"] { background: var(--ja-primary); }
 .sw[aria-checked="true"]::after { transform: translateX(20px); }
 .sw .io { position: absolute; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 700; line-height: 1; display: none; }
-.sw .io-on { left: 9px; color: var(--ja-on-accent); } .sw .io-off { right: 8px; color: #fff; }
+.sw .io-on { left: 9px; color: var(--ja-on-primary); } .sw .io-off { right: 8px; color: #fff; }
 html[data-contrast="more"] .sw .io { display: block; }
 @media (prefers-contrast: more) { .sw .io { display: block; } }
 .sw[aria-checked="true"] .io-off, .sw[aria-checked="false"] .io-on { display: none !important; }
 
-/* ---------- Empty ---------- */
-.empty { display: grid; place-items: center; gap: .5rem; text-align: center; padding: 2rem 1rem; }
-.empty svg { width: 72px; height: 72px; color: var(--ja-ink-muted); }
-.empty h3 { font-size: var(--ja-font-size-lg); margin: .25rem 0 0; color: var(--ja-ink); letter-spacing: -.01em; }
-.empty p { margin: 0 0 .75rem; color: var(--ja-ink-muted); font-size: var(--ja-font-size-sm); }
+/* ---------- Empty（左揃え） ---------- */
+.empty { display: grid; justify-items: start; gap: var(--ja-space-half); }
+.empty svg { width: 3.5rem; height: 3.5rem; color: var(--ja-ink-muted); }
+.empty .t { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); font-weight: var(--ja-weight-bold); }
+.empty p { color: var(--ja-ink-muted); }
+.empty .btn { margin-block-start: var(--ja-space-half); }
 
-/* ---------- Typography demo ---------- */
-.narrow { inline-size: 11.5em; border: 1px dashed var(--ja-border-control); padding: .5rem .75rem; border-radius: var(--ja-radius-md); }
-.narrow + .narrow { margin-top: .5rem; }
-.narrow h4 { margin: 0; font-size: var(--ja-font-size-lg); }
-.narrow .off { word-break: normal; text-wrap: wrap; }
-table.price { border-collapse: collapse; width: 100%; font-size: var(--ja-font-size-sm); }
-table.price th, table.price td { padding: .5rem; border-bottom: 1px solid var(--ja-border-subtle); text-align: start; }
-table.price td.num, table.price th.num { text-align: end; }
-code.k { font-family: var(--ja-font-mono); font-size: .8125rem; background: var(--ja-surface); padding: .1rem .3rem; border-radius: 4px; }
+/* ---------- 文字組み ---------- */
+.narrow { inline-size: 11.5em; padding: var(--ja-space-half) .75rem; border-radius: var(--ja-radius-inner); background: var(--ja-bg); }
+.narrow + .narrow { margin-block-start: var(--ja-space-half); }
+.narrow .h { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); font-weight: var(--ja-weight-bold); font-feature-settings: "palt"; letter-spacing: var(--ja-tracking-heading); word-break: auto-phrase; text-wrap: balance; }
+.narrow .h.off { word-break: normal; text-wrap: wrap; }
+.scale { display: grid; gap: var(--ja-space-half); }
+.scale div { display: flex; gap: var(--ja-space-1); align-items: baseline; border-block-end: 1px solid var(--ja-border-subtle); padding-block-end: var(--ja-space-half); }
+.scale span.v { flex: none; inline-size: 5.25rem; font-family: var(--ja-font-mono); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); }
+.s-note { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.s-lead { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); font-weight: 500; }
+.s-h { font-size: var(--ja-text-heading); line-height: var(--ja-leading-heading); font-weight: 700; font-feature-settings: "palt"; letter-spacing: -.01em; }
+.s-d { font-family: var(--ja-font-display); font-size: 2.5rem; line-height: 2.625rem; font-weight: 900; letter-spacing: -.02em; font-feature-settings: "palt"; }
+table.price td.num, table.price th.num { text-align: end; padding-inline-end: 0; }
 
-/* ---------- Targets ---------- */
+/* ---------- 押せる大きさ ---------- */
 html[data-show-targets] button, html[data-show-targets] a, html[data-show-targets] .seg-group label, html[data-show-targets] input { box-shadow: 0 0 0 2px var(--ja-danger) !important; }
-.tgt-row { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-.tgt { display: grid; justify-items: start; gap: .25rem; font-size: var(--ja-font-size-sm); }
-.tiny-row { display: flex; gap: 10px; }
-.tiny { position: relative; width: 16px; height: 16px; min-width: 0; min-height: 0; padding: 0; border-radius: 4px; border: 1px solid var(--ja-border-control); background: var(--ja-surface); cursor: pointer; }
+html[data-show-targets] .btn::before, html[data-show-targets] .sw::before { outline: 1px dashed var(--ja-danger); }
+.tgt-row { display: flex; align-items: flex-end; gap: var(--ja-space-2); flex-wrap: wrap; }
+.tgt { display: grid; justify-items: start; gap: var(--ja-space-half); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.tiny-row { display: flex; gap: 10px; padding-block: 4px; }
+.tiny { position: relative; width: 16px; height: 16px; padding: 0; border-radius: 4px; border: 1px solid var(--ja-border-control); background: var(--ja-bg); cursor: pointer; }
 .tiny::before { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%,-50%); border: 1px dashed var(--ja-ink-muted); border-radius: 50%; pointer-events: none; }
-footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-border-subtle); font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); }
+/* ---------- 色のプリセット ---------- */
+.sel { height: var(--ja-target-min); min-width: 9rem; padding: 0 .5rem; border-radius: var(--ja-radius-pill); border: 1px solid var(--ja-border-control); background: var(--ja-bg); color: var(--ja-ink); font: inherit; font-size: var(--ja-text-note); }
+html[data-chroma="2"] .only3, html[data-chroma="2"] .only4, html[data-chroma="3"] .only4 { display: none !important; }
+.sw-group + .sw-group { margin-block-start: var(--ja-space-1); }
+.sw-h { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); }
+.sw-row { display: flex; flex-wrap: wrap; gap: var(--ja-space-half); margin-block-start: var(--ja-space-half); }
+.swc { display: grid; gap: 0; min-inline-size: 6.5rem; font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.swc i { display: block; block-size: 2.625rem; border-radius: var(--ja-radius-inner); box-shadow: inset 0 0 0 1px var(--ja-border-subtle); margin-block-end: .4375rem; }
+.swc i.derived { outline: 1.5px dashed var(--ja-border-control); outline-offset: -1.5px; }
+.swc b { font-weight: var(--ja-weight-bold); }
+.swc span { color: var(--ja-ink-muted); font-family: var(--ja-font-mono); }
+.chip { display: inline-flex; align-items: center; height: var(--ja-control-sm); padding: 0 .875rem; border-radius: var(--ja-radius-pill); font-size: var(--ja-text-note); font-weight: var(--ja-weight-bold); }
+.c-accent { background: var(--ja-accent-fill); color: var(--ja-on-accent); }
+.c-secondary { background: var(--ja-secondary-fill); color: var(--ja-on-secondary); }
+.c-tertiary { background: var(--ja-tertiary-fill); color: var(--ja-on-tertiary); }
+.bars { display: grid; gap: var(--ja-space-half); margin-block-start: var(--ja-space-2); }
+.bar { display: grid; grid-template-columns: 2.625rem 1fr; align-items: center; gap: var(--ja-space-half); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.bar-v { display: block; block-size: 1.3125rem; inline-size: var(--w); border-radius: 0 var(--ja-radius-inner) var(--ja-radius-inner) 0; }
+
+footer.ft { margin-block: var(--ja-section-gap) var(--ja-space-4); padding-block-start: var(--ja-space-1); border-block-start: 1px solid var(--ja-border-subtle); color: var(--ja-ink-muted); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
 </style>
 </head>
 <body>
 <a class="ja-skip" href="#main">本文へ移動</a>
 
 <header class="bar">
-  <div class="wrap">
-    <h1>部品の見本</h1>
+  <div class="ja-page">
+    <span class="bar-title">部品の見本</span>
     <div class="tools">
       <fieldset class="seg">
         <legend>テーマ</legend>
@@ -204,6 +234,15 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
           <label><input type="radio" name="scale" value="200"><span>200%</span></label>
         </div>
       </fieldset>
+      <span class="tool-switch"><label for="t-palette">パレット</label><select id="t-palette" class="sel"></select></span>
+      <fieldset class="seg">
+        <legend>色の数</legend>
+        <div class="seg-group">
+          <label><input type="radio" name="chroma" value="2" checked><span>2色</span></label>
+          <label><input type="radio" name="chroma" value="3"><span>3色</span></label>
+          <label><input type="radio" name="chroma" value="4"><span>4色</span></label>
+        </div>
+      </fieldset>
       <span class="tool-switch"><span id="t-motion">動きを減らす</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-motion" data-toggle="motion"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
       <span class="tool-switch"><span id="t-contrast">コントラストを上げる</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-contrast" data-toggle="contrast"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
       <span class="tool-switch"><span id="t-targets">押せる範囲を表示</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-targets" data-toggle="targets"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
@@ -211,65 +250,63 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
   </div>
 </header>
 
-<main id="main" class="wrap">
-  <div class="intro">
-    <h2>日本語の UI 文 × アクセシビリティ</h2>
-    <p>クラやん版の補強資料（ja-a11y）に書いた部品を、素の HTML・CSS・JavaScript で作った見本です。右上の切り替えで、テーマ・文字の大きさ・動き・コントラストを変えて確かめられます。</p>
-    <p>Tab キーだけで最後まで操作できます。灰色の小さな文字（例：<span class="rid">AX-14</span>）は、仕様書の規則の ID です。</p>
+<main id="main" class="ja-page">
+  <div class="hero">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>日本語の UI 文 × アクセシビリティ</h1>
+    <p class="ja-lead">クラやん版 ja-a11y の部品を、素の HTML・CSS・JavaScript で作った見本です。</p>
+    <p class="meta">文字組みはスイスデザイン、組み立ては報告書 HTML、下限はアクセシビリティ。右上の切り替えで、テーマ・文字の大きさ・動き・コントラストを変えて確かめられます。灰色の英数字（例：AX-14）は仕様書の規則の ID です。</p>
     <nav class="toc" aria-label="この画面の目次">
-      <a href="#c-button">ボタン</a><a href="#c-field">入力欄とエラー</a><a href="#c-dialog">確認ダイアログ</a><a href="#c-toast">通知</a><a href="#c-switch">設定のスイッチ</a><a href="#c-alert">お知らせ</a><a href="#c-empty">空の状態</a><a href="#c-link">リンク</a><a href="#c-type">文字組み</a><a href="#c-target">押せる大きさ</a>
+      <a href="#c-button">1. ボタン</a><a href="#c-field">2. 入力欄とエラー</a><a href="#c-dialog">3. 確認ダイアログ</a><a href="#c-toast">4. 通知</a><a href="#c-switch">5. 設定のスイッチ</a><a href="#c-alert">6. お知らせ</a><a href="#c-empty">7. 空の状態</a><a href="#c-link">8. リンク</a><a href="#c-type">9. 文字組み</a><a href="#c-target">10. 押せる大きさ</a><a href="#c-palette">11. 色のプリセット</a>
     </nav>
   </div>
 
-  <!-- ===== Button ===== -->
-  <section class="c" id="c-button" aria-labelledby="h-button">
-    <h2 id="h-button">ボタン<small>Button</small></h2>
-    <div>
-      <div class="demo">
-        <h3>種類</h3>
-        <div class="row">
-          <button type="button" class="btn btn-primary" data-save>保存</button>
-          <button type="button" class="btn btn-secondary">キャンセル</button>
-          <button type="button" class="btn btn-destructive" data-open-confirm>削除</button>
-          <button type="button" class="btn btn-ghost">詳しく見る</button>
-          <button type="button" class="btn btn-secondary btn-icon" aria-label="閉じる"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
+  <!-- 1 -->
+  <section class="sec" id="c-button" aria-labelledby="h-button">
+    <h2 id="h-button">1. ボタン<span class="en">Button</span></h2>
+    <p class="intro">押すと起きることを、短い名詞で書く。見た目は42px、押せる範囲は44px。</p>
+    <div class="demo">
+      <p class="demo-label">種類</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary" data-save>保存</button>
+        <button type="button" class="btn btn-secondary">キャンセル</button>
+        <button type="button" class="btn btn-destructive" data-open-confirm>削除</button>
+        <button type="button" class="btn btn-ghost">詳しく見る</button>
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="閉じる"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
-      <div class="demo">
-        <h3>大きさ（44px と 32px）</h3>
-        <div class="row">
-          <button type="button" class="btn btn-primary">送信</button>
-          <button type="button" class="btn btn-secondary btn-sm">編集</button>
-          <button type="button" class="btn btn-secondary btn-sm">複製</button>
-        </div>
-      </div>
-      <div class="demo">
-        <h3>使用できない（理由を読ませる）</h3>
+    </div>
+    <div class="demo">
+      <p class="demo-label">大きさ（42px と 28px）と、使用できない状態</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary">送信</button>
+        <button type="button" class="btn btn-secondary btn-sm">編集</button>
+        <button type="button" class="btn btn-secondary btn-sm">複製</button>
         <button type="button" class="btn btn-primary" aria-disabled="true" aria-describedby="why-publish" data-unavailable>公開</button>
-        <p class="hint" id="why-publish">公開するには、タイトルを入力してください。</p>
       </div>
+      <p class="hint" id="why-publish">公開するには、タイトルを入力してください。</p>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>ラベルは押すと起きることを、サ変名詞で短く（保存・削除・送信）<span class="rid">JW-06・D4</span></li>
-        <li>末尾に句点を付けない <span class="rid">JW-18</span></li>
-        <li>「保存」を押すと「保存中…」に替わり、aria-busy が付く。終わったら通知で知らせる <span class="rid">AX-13</span></li>
-        <li>押せないボタンは disabled にせず aria-disabled にして、フォーカスを残したまま理由を読ませる</li>
-        <li>アイコンだけのボタンは aria-label（「閉じる」）<span class="rid">AX-16</span></li>
-        <li>44px が既定、32px の小さいボタンも押せる範囲は 24px 以上 <span class="rid">AX-04</span></li>
-      </ul>
-      <div class="avoid"><b>避ける</b>削除の確認に「OK」「はい」、ラベルの「保存する。」「クリック！」</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>ラベルは押すと起きることを、名詞で短く（保存・削除・送信）。末尾に句点を付けない</span><span class="rid">JW-06・JW-18</span></li>
+      <li><span>「保存」を押すと「保存中…」に替わり aria-busy が付く。終わったら通知で知らせる</span><span class="rid">AX-13</span></li>
+      <li><span>押せないボタンは aria-disabled にして、フォーカスを残したまま理由を読ませる</span><span class="rid">AX-07</span></li>
+      <li><span>アイコンだけのボタンには aria-label（「閉じる」）</span><span class="rid">AX-16</span></li>
+      <li><span>見た目は14の倍数（42px・28px）、押せる範囲は44px・24px以上。丸いボタン</span><span class="rid">AX-04・JT-15・IR-07</span></li>
+    </ul>
+    <table class="vs"><thead><tr><th scope="col">区分</th><th scope="col">例</th></tr></thead><tbody>
+      <tr><td>避ける</td><td class="no">削除の確認に「OK」「はい」、ラベルの「保存する。」「クリック！」</td></tr>
+      <tr><td>使う</td><td class="yes">「保存」「削除」「送信」「新しい記事を書く」</td></tr>
+    </tbody></table>
   </section>
 
-  <!-- ===== Field ===== -->
-  <section class="c" id="c-field" aria-labelledby="h-field">
-    <h2 id="h-field">入力欄とエラー<small>TextField ＋ ErrorSummary</small></h2>
+  <!-- 2 -->
+  <section class="sec" id="c-field" aria-labelledby="h-field">
+    <h2 id="h-field">2. 入力欄とエラー<span class="en">TextField ＋ ErrorSummary</span></h2>
+    <p class="intro">何も入れずに「送信」を押すと、先頭に要約が出てフォーカスが移ります。</p>
     <div class="demo">
       <div id="summary" class="alert alert-error" tabindex="-1" hidden aria-labelledby="summary-title">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke-linecap="round"/></svg>
-        <div><h3 id="summary-title"></h3><ul id="summary-list"></ul></div>
+        <div><div class="t" id="summary-title"></div><ul id="summary-list"></ul></div>
       </div>
       <form class="f" id="form" novalidate>
         <div class="field">
@@ -297,75 +334,69 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
         <div><button type="submit" class="btn btn-primary">送信</button></div>
       </form>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>見えるラベル。プレースホルダーをラベルにしない <span class="rid">AX-07</span></li>
-        <li>必須は「必須」と文字で。任意の項目は「任意」<span class="rid">AX-08</span></li>
-        <li>エラーは欄を離れたときか送信したときに出す。入力中には出さない</li>
-        <li>エラーは文字＋三角の形。色を消しても分かる <span class="rid">AX-03・AX-09</span></li>
-        <li>送信すると先頭に要約が出てフォーカスが移る。リンクで欄に飛べる <span class="rid">AX-09</span></li>
-        <li>全角の数字・ハイフン・前後の空白は、エラーにせずコードで直す <span class="rid">AX-10</span></li>
-        <li>読み上げは「ラベル → 必須 → エラー → 補足」の順（aria-describedby にエラーを先に並べる）</li>
-        <li>入力欄の文字は16px以上（iOS で入力時に拡大されない）</li>
-      </ul>
-      <div class="avoid"><b>避ける</b>「入力内容に誤りがあります」「不正な値です」「赤字の項目を確認してください」</div>
-      <div class="good"><b>使う</b>「7桁の数字で入力してください（例：1500001）」</div>
-      <p>試し方：何も入れずに「送信」を押す → 要約からリンクで欄へ → 郵便番号に「１５０－０００１」と入れて欄を離れる。</p>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>見えるラベル。プレースホルダーをラベルにしない</span><span class="rid">AX-07</span></li>
+      <li><span>必須は「必須」と文字で。任意の項目は「任意」</span><span class="rid">AX-08</span></li>
+      <li><span>エラーは欄を離れたときか送信したときに出す。入力中には出さない</span><span class="rid">AX-09</span></li>
+      <li><span>エラーは本文と同じ16pxの太字＋三角の形。色を消しても分かる</span><span class="rid">AX-03・JT-02</span></li>
+      <li><span>読み上げは「ラベル → 必須 → エラー → 補足」の順</span><span class="rid">AX-07</span></li>
+      <li><span>全角の数字・ハイフン・前後の空白は、エラーにせずコードで直す</span><span class="rid">AX-10</span></li>
+    </ul>
+    <table class="vs"><thead><tr><th scope="col">区分</th><th scope="col">例</th></tr></thead><tbody>
+      <tr><td>避ける</td><td class="no">「入力内容に誤りがあります」「不正な値です」「赤字の項目を確認してください」</td></tr>
+      <tr><td>使う</td><td class="yes">「7桁の数字で入力してください（例：1500001）」</td></tr>
+    </tbody></table>
+    <p class="try">試し方：要約のリンクから欄へ移る → 郵便番号に「１５０－０００１」と入れて欄を離れる。</p>
   </section>
 
-  <!-- ===== Dialog ===== -->
-  <section class="c" id="c-dialog" aria-labelledby="h-dialog">
-    <h2 id="h-dialog">確認ダイアログ<small>ConfirmDialog</small></h2>
+  <!-- 3 -->
+  <section class="sec" id="c-dialog" aria-labelledby="h-dialog">
+    <h2 id="h-dialog">3. 確認ダイアログ<span class="en">ConfirmDialog</span></h2>
+    <p class="intro">取り消せない操作の前に、何が起きるかを確かめる。</p>
     <div class="demo">
-      <h3>取り消せない操作</h3>
       <button type="button" class="btn btn-secondary" data-open-confirm>下書きを削除</button>
       <dialog class="cd" id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
         <h2 id="confirm-title">この下書きを削除しますか？</h2>
         <p id="confirm-desc">削除すると元に戻せません。</p>
         <div class="actions">
-          <button type="button" class="btn btn-secondary" value="cancel" autofocus data-close>キャンセル</button>
-          <button type="button" class="btn btn-destructive" value="confirm" data-confirm>削除</button>
+          <button type="button" class="btn btn-secondary" autofocus data-close>キャンセル</button>
+          <button type="button" class="btn btn-destructive" data-confirm>削除</button>
         </div>
       </dialog>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>見出しは質問、本文は結果、ボタンは動詞 <span class="rid">JW-06・JW-03</span></li>
-        <li>開いたときのフォーカスは「キャンセル」。Enter の連打で消えない <span class="rid">AX-14</span></li>
-        <li>Esc で閉じ、開いたボタンにフォーカスが戻る。後ろは操作できない（showModal）<span class="rid">AX-15</span></li>
-        <li>「動きを減らす」ではフェードだけで出る <span class="rid">AX-18</span></li>
-      </ul>
-      <div class="avoid"><b>避ける</b>見出し「確認」、ボタン「OK」「はい／いいえ」</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>見出しは質問、本文は結果、ボタンは動作の名前</span><span class="rid">JW-06・JW-03</span></li>
+      <li><span>開いたときのフォーカスは「キャンセル」。Enter の連打で消えない</span><span class="rid">AX-14</span></li>
+      <li><span>Esc で閉じ、開いたボタンにフォーカスが戻る。後ろは操作できない</span><span class="rid">AX-15</span></li>
+      <li><span>影を使わず、枠線と背景の暗さで分ける</span><span class="rid">IR-07</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Toast ===== -->
-  <section class="c" id="c-toast" aria-labelledby="h-toast">
-    <h2 id="h-toast">通知<small>Toast（role="status"）</small></h2>
+  <!-- 4 -->
+  <section class="sec" id="c-toast" aria-labelledby="h-toast">
+    <h2 id="h-toast">4. 通知<span class="en">Toast</span></h2>
+    <p class="intro">終わった操作の結果を、作業を止めずに知らせる。</p>
     <div class="demo">
-      <h3>出してみる</h3>
       <div class="row">
         <button type="button" class="btn btn-secondary" data-toast="plain">保存の通知</button>
         <button type="button" class="btn btn-secondary" data-toast="undo">元に戻せる通知</button>
       </div>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>文は過去形で短く、句点なし（「下書きを保存しました」）<span class="rid">JW-18</span></li>
-        <li>入れ物は最初から画面にある role="status"。フォーカスを奪わずに読み上げる <span class="rid">AX-13</span></li>
-        <li>操作ボタンのない通知は6秒。マウスを重ねる・フォーカスしている間は消えない</li>
-        <li>「元に戻す」がある通知は自動で消さない。閉じるボタンで消す <span class="rid">AX-20</span></li>
-      </ul>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>文は過去形で短く、句点なし（「下書きを保存しました」）</span><span class="rid">JW-18</span></li>
+      <li><span>入れ物は最初から画面にある role="status"。フォーカスを奪わずに読み上げる</span><span class="rid">AX-13</span></li>
+      <li><span>操作ボタンのない通知は6秒。マウスを重ねる・フォーカスしている間は消えない</span><span class="rid">AX-20</span></li>
+      <li><span>「元に戻す」がある通知は自動で消さない</span><span class="rid">AX-20</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Switch ===== -->
-  <section class="c" id="c-switch" aria-labelledby="h-switch">
-    <h2 id="h-switch">設定のスイッチ<small>Switch（role="switch"）</small></h2>
+  <!-- 5 -->
+  <section class="sec" id="c-switch" aria-labelledby="h-switch">
+    <h2 id="h-switch">5. 設定のスイッチ<span class="en">Switch</span></h2>
+    <p class="intro">すぐ反映する設定を、オンかオフにする。行のどこを押しても切り替わります。</p>
     <div class="demo">
       <div class="set-list">
         <div class="set-row" data-row>
@@ -378,138 +409,176 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
         </div>
       </div>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>ラベルは機能の名前、説明は何が変わるか。状態は「オン／オフ」<span class="rid">JW-09</span></li>
-        <li>つまみの位置でも状態が分かる。「コントラストを上げる」では I／O の印が出る <span class="rid">AX-23・AX-22</span></li>
-        <li>行のどこを押しても切り替わる（押せる範囲は44px以上）<span class="rid">AX-04</span></li>
-        <li>すぐ反映する設定だけ。保存ボタンが要るならチェックボックスにする</li>
-      </ul>
-      <div class="avoid"><b>避ける</b>ラベル「位置情報を有効化する」、オフの地を薄い灰色だけにする</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>ラベルは機能の名前、説明は何が変わるか。状態は「オン／オフ」</span><span class="rid">JW-09</span></li>
+      <li><span>つまみの位置でも分かる。「コントラストを上げる」では I／O の印が出る</span><span class="rid">AX-23・AX-22</span></li>
+      <li><span>オンの地は主の色（Deep Sea Green）、オフの地は輪郭の色（3:1以上）</span><span class="rid">IR-06・AX-02</span></li>
+      <li><span>保存ボタンが要る設定なら、スイッチではなくチェックボックスにする</span><span class="rid">AX-23</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Alert ===== -->
-  <section class="c" id="c-alert" aria-labelledby="h-alert">
-    <h2 id="h-alert">お知らせ<small>InlineAlert</small></h2>
+  <!-- 6 -->
+  <section class="sec" id="c-alert" aria-labelledby="h-alert">
+    <h2 id="h-alert">6. お知らせ<span class="en">InlineAlert</span></h2>
+    <p class="intro">種類は色だけでなく、形の違うアイコンと見出しの言葉で示す。</p>
     <div class="demo">
-      <div class="alert alert-info"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><div><h3>メンテナンスのお知らせ</h3><p>12月10日（木）2:00〜4:00 は、記事を保存できません。</p></div></div>
-      <div class="alert alert-warning"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke-linecap="round"/></svg><div><h3>注意：画像の説明がありません</h3><p>3枚の画像に説明（alt）がありません。読み上げで内容が伝わりません。</p></div></div>
-      <div class="alert alert-error"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke-linecap="round"/></svg><div><h3>エラー：公開できませんでした</h3><p>通信が切れています。接続を確かめて、もう一度お試しください。</p></div></div>
-      <div class="alert alert-success"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>公開しました</h3><p>記事は誰でも読める状態です。</p></div></div>
+      <div class="alert alert-info"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><div><div class="t">メンテナンスのお知らせ</div><p>12月10日（木）2:00〜4:00 は、記事を保存できません。</p></div></div>
+      <div class="alert alert-warning"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke-linecap="round"/></svg><div><div class="t">注意：画像の説明がありません</div><p>3枚の画像に説明（alt）がありません。読み上げで内容が伝わりません。</p></div></div>
+      <div class="alert alert-error"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke-linecap="round"/></svg><div><div class="t">エラー：公開できませんでした</div><p>通信が切れています。接続を確かめて、もう一度お試しください。</p></div></div>
+      <div class="alert alert-success"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="t">公開しました</div><p>記事は誰でも読める状態です。</p></div></div>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>種類は色だけでなく、形の違うアイコンと見出しの言葉（「注意：」「エラー：」）でも示す <span class="rid">AX-03</span></li>
-        <li>文字は本文の色（--ja-ink）。色の付いた文字にしない <span class="rid">AX-01</span></li>
-        <li>最初から画面にあるお知らせには role を付けない。あとから出るものだけ status か alert</li>
-        <li>日付は「12月10日（木）」、時刻は24時間制 <span class="rid">JW-16</span></li>
-      </ul>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>案内は主の色、注意は黄、失敗は赤、完了は緑。青は足さない</span><span class="rid">IR-06</span></li>
+      <li><span>文字は本文の色。色の付いた文字にしない</span><span class="rid">AX-01</span></li>
+      <li><span>最初から画面にあるお知らせには role を付けない。あとから出るものだけ status か alert</span><span class="rid">AX-13</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Empty ===== -->
-  <section class="c" id="c-empty" aria-labelledby="h-empty">
-    <h2 id="h-empty">空の状態<small>EmptyState</small></h2>
+  <!-- 7 -->
+  <section class="sec" id="c-empty" aria-labelledby="h-empty">
+    <h2 id="h-empty">7. 空の状態<span class="en">EmptyState</span></h2>
+    <p class="intro">何もない理由と、次の一手を1つ。中央に寄せず、左の軸に揃える。</p>
     <div class="demo">
       <div class="empty">
-        <svg aria-hidden="true" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="10" width="44" height="52" rx="6"/><path d="M24 26h24M24 36h24M24 46h14" stroke-linecap="round"/></svg>
-        <h3>まだ下書きがありません</h3>
+        <svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="6" width="36" height="44" rx="4"/><path d="M18 20h20M18 28h20M18 36h12" stroke-linecap="round"/></svg>
+        <div class="t">まだ下書きがありません</div>
         <p>書きかけの記事は、ここに自動で保存されます。</p>
         <button type="button" class="btn btn-primary">新しい記事を書く</button>
       </div>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>何もない理由と、次の一手を1つ。ボタンは動詞 <span class="rid">JW-03・JW-06</span></li>
-        <li>絵は飾りなので読み上げない（aria-hidden）<span class="rid">AX-16</span></li>
-      </ul>
-      <div class="avoid"><b>避ける</b>「データがありません」「簡単に始められます！」</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>ボタンは動作の名前</span><span class="rid">JW-06</span></li>
+      <li><span>左揃え（中央揃えにしない）</span><span class="rid">JT-16</span></li>
+      <li><span>絵は飾りなので読み上げない（aria-hidden）</span><span class="rid">AX-16</span></li>
+    </ul>
+    <table class="vs"><thead><tr><th scope="col">区分</th><th scope="col">例</th></tr></thead><tbody>
+      <tr><td>避ける</td><td class="no">「データがありません」「簡単に始められます！」</td></tr>
+      <tr><td>使う</td><td class="yes">「まだ下書きがありません」＋「新しい記事を書く」</td></tr>
+    </tbody></table>
   </section>
 
-  <!-- ===== Link ===== -->
-  <section class="c" id="c-link" aria-labelledby="h-link">
-    <h2 id="h-link">リンク<small>TextLink</small></h2>
+  <!-- 8 -->
+  <section class="sec" id="c-link" aria-labelledby="h-link">
+    <h2 id="h-link">8. リンク<span class="en">TextLink</span></h2>
+    <p class="intro">リンクの文字だけで行き先が分かるようにする。</p>
     <div class="demo ja-prose">
       <p>このサイトの取り組みは、<a href="#c-link">アクセシビリティの方針</a>にまとめています。</p>
       <p><a href="#c-link">Apple のヒューマンインターフェイスガイドライン<span class="ja-sr-only">（新しいタブで開きます）</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="margin-inline-start:.25em;vertical-align:-1px"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>リンクの文字だけで行き先が分かる <span class="rid">JW-26</span></li>
-        <li>本文の中のリンクは下線付き（色だけにしない）<span class="rid">AX-03</span></li>
-        <li>別タブで開くなら、印と読み上げ用の文字で伝える</li>
-      </ul>
-      <div class="avoid"><b>避ける</b>「詳しくは<u>こちら</u>」</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>本文の中のリンクは主の色＋下線（色だけにしない）</span><span class="rid">JW-26・AX-03</span></li>
+      <li><span>別タブで開くなら、印と読み上げ用の文字で伝える</span><span class="rid">AX-16</span></li>
+    </ul>
+    <table class="vs"><thead><tr><th scope="col">区分</th><th scope="col">例</th></tr></thead><tbody>
+      <tr><td>避ける</td><td class="no">「詳しくはこちら」</td></tr>
+      <tr><td>使う</td><td class="yes">「アクセシビリティの方針を読む」</td></tr>
+    </tbody></table>
   </section>
 
-  <!-- ===== Typography ===== -->
-  <section class="c" id="c-type" aria-labelledby="h-type">
-    <h2 id="h-type">文字組み<small>base.css</small></h2>
-    <div>
-      <div class="demo ja-prose">
-        <h3>本文（16px・行の高さ1.7・ベタ組み・1行40字まで）</h3>
-        <p>VoiceOverがオンのときは、画面を左右にスワイプして項目を順に選び、ダブルタップで決定します。和文と英字の間には手で空白を入れず、間隔はブラウザに任せます（Safari 18.4 以降の text-autospace）。「閉じ括弧」や句読点、小さい「ゃ」「っ」は行頭に来ません。</p>
-        <p>読みにくい語には<ruby>瞥見<rt>べっけん</rt></ruby>のように読みを付けられます。強調は<strong>太字</strong>で、<em>em 要素も斜体にしません</em>。</p>
-      </div>
-      <div class="demo">
-        <h3>見出しの折り返し（狭い幅）</h3>
-        <div class="narrow"><h4>すべての人が使いやすい画面を作る</h4><p class="hint">文節で折り返す（auto-phrase）</p></div>
-        <div class="narrow"><h4 class="off">すべての人が使いやすい画面を作る</h4><p class="hint">指定しない場合</p></div>
-      </div>
-    </div>
-    <div>
-      <div class="demo">
-        <h3>日付・時刻・金額（コードで整える）</h3>
-        <table class="price">
-          <thead><tr><th scope="col">項目</th><th scope="col" class="num">表示</th></tr></thead>
-          <tbody>
-            <tr><td>今日の日付</td><td class="num" id="fmt-date"></td></tr>
-            <tr><td>時刻（24時間制）</td><td class="num" id="fmt-time"></td></tr>
-            <tr><td>金額</td><td class="num" id="fmt-yen"></td></tr>
-            <tr><td>大きな数</td><td class="num" id="fmt-big"></td></tr>
-            <tr><td>機械向けの日付（ISO 8601）</td><td class="num" id="fmt-iso"></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="notes" style="margin-top:1rem">
-        <ul>
-          <li>lang="ja"。英語だけの段落には lang="en" <span class="rid">JT-01</span></li>
-          <li>見出しは palt と −0.01em、本文はベタ組み <span class="rid">JT-05・D6</span></li>
-          <li>表の数字は tabular-nums で桁をそろえる <span class="rid">JT-11</span></li>
-          <li>日付は Intl.DateTimeFormat の部品から「（日）」の全角括弧で組む <span class="rid">JW-16</span></li>
-        </ul>
+  <!-- 9 -->
+  <section class="sec" id="c-type" aria-labelledby="h-type">
+    <h2 id="h-type">9. 文字組み<span class="en">base.css</span></h2>
+    <p class="intro">大きさは5段階だけ。行送りはすべて14pxの倍数。</p>
+    <div class="demo">
+      <p class="demo-label">5段階（大きさ / 行送り）</p>
+      <div class="scale">
+        <div><span class="v">40–84/1.08</span><span class="s-d">題</span></div>
+        <div><span class="v">30 / 42</span><span class="s-h">見出し</span></div>
+        <div><span class="v">20 / 28</span><span class="s-lead">リード・小見出し</span></div>
+        <div><span class="v">16 / 28</span><span>本文・入力欄・ボタン</span></div>
+        <div><span class="v">13 / 21</span><span class="s-note">注・キャプション・補足</span></div>
       </div>
     </div>
+    <div class="demo ja-prose">
+      <p class="demo-label">本文（16/28・字間0.01em・1行35字まで・左揃え）</p>
+      <p>VoiceOverがオンのときは、画面を左右にスワイプして項目を順に選び、ダブルタップで決定します。和文と英字の間には手で空白を入れず、間隔はブラウザに任せます（Safari 18.4 以降の text-autospace）。「閉じ括弧」や句読点、小さい「ゃ」「っ」は行頭に来ません。</p>
+      <p>読みにくい語には<ruby>瞥見<rt>べっけん</rt></ruby>のように読みを付けられます。強調は<strong>太字</strong>で、<em>em 要素も斜体にしません</em>。</p>
+    </div>
+    <div class="demo">
+      <p class="demo-label">見出しの折り返し（狭い幅）</p>
+      <div class="narrow"><div class="h">すべての人が使いやすい画面を作る</div><p class="hint">文節で折り返す（auto-phrase）</p></div>
+      <div class="narrow"><div class="h off">すべての人が使いやすい画面を作る</div><p class="hint">指定しない場合</p></div>
+    </div>
+    <div class="demo">
+      <p class="demo-label">日付・時刻・金額（コードで整える）</p>
+      <table class="price">
+        <thead><tr><th scope="col">項目</th><th scope="col" class="num">表示</th></tr></thead>
+        <tbody>
+          <tr><td>今日の日付</td><td class="num" id="fmt-date"></td></tr>
+          <tr><td>時刻（24時間制）</td><td class="num" id="fmt-time"></td></tr>
+          <tr><td>金額</td><td class="num" id="fmt-yen"></td></tr>
+          <tr><td>大きな数</td><td class="num" id="fmt-big"></td></tr>
+          <tr><td>機械向けの日付（ISO 8601）</td><td class="num" id="fmt-iso"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>書体は Noto Sans JP の1系統。欧文の大きな題だけ Inter Tight</span><span class="rid">JT-14</span></li>
+      <li><span>本文は palt なし、見出しは palt と −0.01em。太さは400と700</span><span class="rid">JT-05</span></li>
+      <li><span>縦の寸法（行送り・余白・部品の高さ）は14pxの倍数</span><span class="rid">JT-15</span></li>
+      <li><span>日付は Intl.DateTimeFormat の部品から「（日）」の全角括弧で組む。表の数字は桁をそろえる</span><span class="rid">JW-16・JT-11</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Target ===== -->
-  <section class="c" id="c-target" aria-labelledby="h-target">
-    <h2 id="h-target">押せる大きさ<small>AX-04・AX-05</small></h2>
+  <!-- 10 -->
+  <section class="sec" id="c-target" aria-labelledby="h-target">
+    <h2 id="h-target">10. 押せる大きさ<span class="en">AX-04・AX-05</span></h2>
+    <p class="intro">見た目は14の倍数、押せる範囲はアクセシビリティの下限を守る。右上の「押せる範囲を表示」で確かめられます。</p>
     <div class="demo">
       <div class="tgt-row">
-        <div class="tgt"><button type="button" class="btn btn-primary">44px</button><span>指で使う既定</span></div>
-        <div class="tgt"><button type="button" class="btn btn-secondary btn-sm" style="min-height:24px;min-width:24px;padding:0 .5rem">24px</button><span>下限</span></div>
+        <div class="tgt"><button type="button" class="btn btn-primary">42px</button><span>見た目42px・押せる範囲44px</span></div>
+        <div class="tgt"><button type="button" class="btn btn-secondary btn-sm">28px</button><span>小さいボタン（24px以上）</span></div>
         <div class="tgt"><div class="tiny-row"><button type="button" class="tiny" aria-label="赤"></button><button type="button" class="tiny" aria-label="青"></button><button type="button" class="tiny" aria-label="緑"></button></div><span>16px＋間隔（点線の円が重ならない）</span></div>
       </div>
     </div>
-    <div class="notes">
-      <ul>
-        <li>上の「押せる範囲を表示」をオンにすると、押せる部品の範囲に赤い線が出ます</li>
-        <li>24px より小さい部品は、中心の直径24pxの円どうしが重ならない間隔を空ける <span class="rid">AX-04</span></li>
-        <li>枠のある部品どうしは約12px、枠のない部品どうしは約24px 空ける <span class="rid">AX-05</span></li>
-      </ul>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>24px より小さい部品は、中心の直径24pxの円どうしが重ならない間隔を空ける</span><span class="rid">AX-04</span></li>
+      <li><span>枠のある部品どうしは14px、枠のない部品どうしは28px 空ける</span><span class="rid">AX-05</span></li>
+    </ul>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="c-palette" aria-labelledby="h-palette">
+    <h2 id="h-palette">11. 色のプリセット<span class="en">data-palette・data-chroma</span></h2>
+    <p class="intro">右上の「パレット」と「色の数」で切り替えると、この画面全体の色が変わります。形はどれも白3・黒3・その他2〜4色。</p>
+    <div class="demo">
+      <p class="demo-label" id="pal-name"></p>
+      <div class="sw-group"><p class="sw-h">白</p><div class="sw-row" id="pal-white"></div></div>
+      <div class="sw-group"><p class="sw-h">黒</p><div class="sw-row" id="pal-black"></div></div>
+      <div class="sw-group"><p class="sw-h">その他</p><div class="sw-row" id="pal-chroma"></div></div>
     </div>
+    <div class="demo">
+      <p class="demo-label">役割の見本</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary">主のボタン</button>
+        <a href="#c-palette">主のリンク</a>
+        <span class="chip c-accent">印</span>
+        <span class="chip c-secondary only3">副</span>
+        <span class="chip c-tertiary only4">第4</span>
+      </div>
+      <div class="bars" role="img" aria-label="区分の色の見本のグラフ。主、副、第4の順の棒">
+        <div class="bar"><span class="bar-l">主</span><span class="bar-v" style="--w:82%;background:var(--ja-primary-fill)"></span></div>
+        <div class="bar only3"><span class="bar-l">副</span><span class="bar-v" style="--w:58%;background:var(--ja-secondary-fill)"></span></div>
+        <div class="bar only4"><span class="bar-l">第4</span><span class="bar-v" style="--w:36%;background:var(--ja-tertiary-fill)"></span></div>
+      </div>
+    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>2色の組は主＋印。白と黒は入れない。3色は副、4色は第4を足す（主と印は変わらない）</span><span class="rid">IR-06</span></li>
+      <li><span>文字に使う色は、色相を保ったまま明るさだけ直して4.5:1以上にする（面に塗る元の色は -fill）</span><span class="rid">AX-01</span></li>
+      <li><span>印は地の上で3:1以上。1画面に1か所（この画面では題の上の帯と、このチップ）</span><span class="rid">IR-06・AX-02</span></li>
+      <li><span>グラフは色だけでなく、棒の横に名前を書く</span><span class="rid">AX-03</span></li>
+    </ul>
   </section>
 
   <footer class="ft">
-    <p>作成：クラやん（Claude）・2026-12-06。仕様書：<a href="human.html">日本語の UI 文 × アクセシビリティ｜実装の準備仕様</a>。トークンと CSS はこのファイルに取り込み済み（tokens.css・base.css）。</p>
+    <p>作成：クラやん（Claude）・2026-12-06・v0.2。仕様書：<a href="human.html">日本語の UI 文 × アクセシビリティ｜実装の準備仕様</a>。色はパレット「Primary Base」（Mirage・Wild Sand・Deep Sea Green・Blaze Orange）。</p>
   </footer>
 </main>
 
@@ -529,6 +598,37 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
       else { root.setAttribute('data-theme', r.value); store('ja-theme', r.value); }
     });
   });
+  /* ---- 色のプリセット ---- */
+  var PAL = /*{{PALETTES_JSON}}*/null;
+  var selP = document.getElementById('t-palette');
+  PAL.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.name; selP.appendChild(o); });
+  selP.value = root.getAttribute('data-palette') || 'primary-base';
+  function swatch(name, hex, derived, role) {
+    var d = document.createElement('div'); d.className = 'swc';
+    var i = document.createElement('i'); i.style.background = hex; if (derived) i.className = 'derived'; d.appendChild(i);
+    var b = document.createElement('b'); b.textContent = (role ? role + '：' : '') + name; d.appendChild(b);
+    var s = document.createElement('span'); s.textContent = hex; d.appendChild(s); return d;
+  }
+  function drawPalette() {
+    var id = root.getAttribute('data-palette') || 'primary-base', n = Number(root.getAttribute('data-chroma') || 2);
+    var p = PAL.filter(function (x) { return x.id === id; })[0] || PAL[0];
+    document.getElementById('pal-name').textContent = p.name + '・' + n + '色';
+    var w = document.getElementById('pal-white'), k = document.getElementById('pal-black'), c = document.getElementById('pal-chroma');
+    w.innerHTML = ''; k.innerHTML = ''; c.innerHTML = '';
+    ['白', '弱い白 1', '弱い白 2'].forEach(function (nm, i) { w.appendChild(swatch(nm, p.white[i])); });
+    ['黒', '弱い黒 1', '弱い黒 2'].forEach(function (nm, i) { k.appendChild(swatch(nm, p.black[i])); });
+    p.chroma.slice(0, n).forEach(function (x) { c.appendChild(swatch(x.name, x.hex, x.derived, x.role)); });
+  }
+  selP.addEventListener('change', function () {
+    if (selP.value === 'primary-base') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', selP.value);
+    store('ja-palette', selP.value); drawPalette();
+  });
+  document.querySelectorAll('input[name="chroma"]').forEach(function (r) {
+    r.checked = r.value === (root.getAttribute('data-chroma') || '2');
+    r.addEventListener('change', function () { root.setAttribute('data-chroma', r.value); store('ja-chroma', r.value); drawPalette(); });
+  });
+  drawPalette();
+
   /* ---- 文字の大きさ（JT-13 の確認用） ---- */
   document.querySelectorAll('input[name="scale"]').forEach(function (r) {
     r.addEventListener('change', function () { root.style.fontSize = r.value === '100' ? '' : r.value + '%'; });

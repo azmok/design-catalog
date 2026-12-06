@@ -6,312 +6,2162 @@
 <title>部品の見本｜日本語の UI 文 × アクセシビリティ｜クラやん</title>
 <script>
 /* ちらつき防止：保存したテーマを描く前に当てる（ai-brains 共通 UI 2） */
-(function(){try{var t=localStorage.getItem('ja-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+(function(){var r=document.documentElement;r.setAttribute('data-chroma','2');try{var t=localStorage.getItem('ja-theme');if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);}var p=localStorage.getItem('ja-palette');if(p&&/^[a-z0-9-]+$/.test(p)&&p!=='primary-base'){r.setAttribute('data-palette',p);}var c=localStorage.getItem('ja-chroma');if(c==='3'||c==='4'){r.setAttribute('data-chroma',c);}}catch(e){}})();
 </script>
 <style>
-/* ja-a11y tokens.css — tokens.json から自動生成。手で直さない。
-   モード：OS の設定（prefers-color-scheme / prefers-contrast）に従う。
-   上書き：<html data-theme="light|dark"> と <html data-contrast="more|normal">。 */
+/* ja-a11y tokens.css — tokens.json と _src/palettes.py から自動生成。手で直さない。
+   色のプリセット：<html data-palette="id">（既定は primary-base）。色の数（2・3・4）は data-chroma で、使う役割を決めるだけ。
+   モード：OS の設定（prefers-color-scheme / prefers-contrast）に従う。上書き：data-theme="light|dark"、data-contrast="more|normal"。 */
 :root {
-  --ja-font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --ja-font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+  --ja-font-display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, "Noto Sans JP", "Hiragino Sans", sans-serif;
   --ja-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --ja-font-size-xs: 0.75rem;
-  --ja-font-size-sm: 0.875rem;
-  --ja-font-size-base: 1rem;
-  --ja-font-size-md: 1.0625rem;
-  --ja-font-size-lg: 1.25rem;
-  --ja-font-size-xl: 1.5rem;
-  --ja-font-size-2xl: 2rem;
-  --ja-leading-tight: 1.4;
-  --ja-leading-ui: 1.5;
-  --ja-leading-body: 1.7;
-  --ja-tracking-body: 0;
+  --ja-palette-default: primary-base;
+  --ja-palette-default_chroma: 2;
+  --ja-palette-ids: ['primary-base', 'kate-safonova-1', 'kate-safonova-2', 'blue-green', 'mehdi-graphicus', 'mp088-alex-cristache'];
+  --ja-text-note: 0.8125rem;
+  --ja-leading-note: 1.3125rem;
+  --ja-text-body: 1rem;
+  --ja-leading-body: 1.75rem;
+  --ja-text-lead: 1.25rem;
+  --ja-leading-lead: 1.75rem;
+  --ja-text-heading: 1.875rem;
+  --ja-leading-heading: 2.625rem;
+  --ja-text-display: clamp(2.5rem, 6.6vw, 5.25rem);
+  --ja-leading-display: round(up, 1.08em, 0.875rem);
+  --ja-tracking-body: 0.01em;
   --ja-tracking-heading: -0.01em;
-  --ja-measure-body: 40em;
+  --ja-tracking-display: -0.02em;
+  --ja-measure-body: 35em;
   --ja-weight-regular: 400;
-  --ja-weight-strong: 600;
-  --ja-weight-heading: 700;
+  --ja-weight-lead: 500;
+  --ja-weight-bold: 700;
+  --ja-weight-display: 900;
+  --ja-B: 1.75rem;
+  --ja-b: 0.875rem;
+  --ja-page-max: 744px;
+  --ja-page-pad: 24px;
   --ja-target-min: 1.5rem;
   --ja-target-touch: 2.75rem;
-  --ja-control-sm: 2rem;
-  --ja-control-md: 2.75rem;
-  --ja-field: 3rem;
-  --ja-gap-bezel: 0.75rem;
-  --ja-gap-plain: 1.5rem;
-  --ja-radius-sm: 6px;
-  --ja-radius-md: 8px;
-  --ja-radius-lg: 12px;
+  --ja-control: 2.625rem;
+  --ja-control-sm: 1.75rem;
+  --ja-gap-bezel: 0.875rem;
+  --ja-gap-plain: 1.75rem;
+  --ja-section-gap: 3.5rem;
+  --ja-radius-card: 20px;
+  --ja-radius-inner: 12px;
+  --ja-radius-pill: 999px;
   --ja-focus-width: 2px;
   --ja-focus-offset: 2px;
-  --ja-space-1: 0.25rem;
-  --ja-space-2: 0.5rem;
-  --ja-space-3: 0.75rem;
-  --ja-space-4: 1rem;
-  --ja-space-5: 1.25rem;
-  --ja-space-6: 1.5rem;
-  --ja-space-8: 2rem;
-  --ja-space-10: 2.5rem;
-  --ja-space-12: 3rem;
-  --ja-space-16: 4rem;
+  --ja-space-half: 0.4375rem;
+  --ja-space-1: 0.875rem;
+  --ja-space-2: 1.75rem;
+  --ja-space-3: 2.625rem;
+  --ja-space-4: 3.5rem;
+  --ja-space-6: 5.25rem;
+  --ja-space-8: 7rem;
   --ja-duration-fast: 120ms;
   --ja-duration-base: 200ms;
   --ja-easing-out: cubic-bezier(.2,.8,.2,1);
-  --ja-bg: #ffffff;
-  --ja-surface: #f5f5f7;
-  --ja-ink: #1d1d1f;
-  --ja-ink-muted: #5c5c63;
-  --ja-border-subtle: #d2d2d7;
-  --ja-border-control: #85858b;
-  --ja-accent: #0a66d8;
-  --ja-on-accent: #ffffff;
-  --ja-focus: #0a66d8;
-  --ja-danger: #c4161c;
-  --ja-on-danger: #ffffff;
-  --ja-danger-surface: #fdecec;
-  --ja-warning: #9a6200;
-  --ja-warning-surface: #fff4d6;
-  --ja-success: #1a7f37;
-  --ja-success-surface: #e6f4ea;
-  --ja-info-surface: #e8f1fd;
+}
+:root {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F2F6F8;
+  --ja-surface: #E4EEF0;
+  --ja-ink: #16232A;
+  --ja-ink-muted: #61696E;
+  --ja-border-control: #7D8488;
+  --ja-border-subtle: #DADCDD;
+  --ja-primary: #075056;
+  --ja-primary-fill: #075056;
+  --ja-accent: #FF5B04;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #4D6E70;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #BA4000;
+  --ja-tertiary-fill: #FFAD82;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #075056;
+  --ja-info-surface: #E6EEEE;
+  --ja-danger: #B3261E;
+  --ja-warning: #8A5A00;
+  --ja-success: #2F7D3A;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #FBE9E7;
+  --ja-warning-surface: #FDF3D8;
+  --ja-success-surface: #E5F3E7;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-  --ja-bg: #141416;
-  --ja-surface: #1f1f22;
-  --ja-ink: #f5f5f7;
-  --ja-ink-muted: #a8a8ae;
-  --ja-border-subtle: #38383b;
-  --ja-border-control: #7d7d84;
-  --ja-accent: #4c9bff;
-  --ja-on-accent: #0b1220;
-  --ja-focus: #7ab6ff;
-  --ja-danger: #ff6b6b;
-  --ja-on-danger: #1a0505;
-  --ja-danger-surface: #3a1d1f;
-  --ja-warning: #f2b84b;
-  --ja-warning-surface: #3a2e12;
-  --ja-success: #4cc38a;
-  --ja-success-surface: #15301f;
-  --ja-info-surface: #16273d;
+  --ja-bg: #16232A;
+  --ja-surface-soft: #263239;
+  --ja-surface: #374248;
+  --ja-ink: #F2F6F8;
+  --ja-ink-muted: #ACB2B6;
+  --ja-border-control: #889195;
+  --ja-border-subtle: #39454B;
+  --ja-primary: #2DC2CE;
+  --ja-primary-fill: #075056;
+  --ja-accent: #FF5B04;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #96B4B6;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #FFAD82;
+  --ja-tertiary-fill: #FFAD82;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #2DC2CE;
+  --ja-info-surface: #1B434B;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
   }
 }
 :root[data-theme="dark"] {
-  --ja-bg: #141416;
-  --ja-surface: #1f1f22;
-  --ja-ink: #f5f5f7;
-  --ja-ink-muted: #a8a8ae;
-  --ja-border-subtle: #38383b;
-  --ja-border-control: #7d7d84;
-  --ja-accent: #4c9bff;
-  --ja-on-accent: #0b1220;
-  --ja-focus: #7ab6ff;
-  --ja-danger: #ff6b6b;
-  --ja-on-danger: #1a0505;
-  --ja-danger-surface: #3a1d1f;
-  --ja-warning: #f2b84b;
-  --ja-warning-surface: #3a2e12;
-  --ja-success: #4cc38a;
-  --ja-success-surface: #15301f;
-  --ja-info-surface: #16273d;
+  --ja-bg: #16232A;
+  --ja-surface-soft: #263239;
+  --ja-surface: #374248;
+  --ja-ink: #F2F6F8;
+  --ja-ink-muted: #ACB2B6;
+  --ja-border-control: #889195;
+  --ja-border-subtle: #39454B;
+  --ja-primary: #2DC2CE;
+  --ja-primary-fill: #075056;
+  --ja-accent: #FF5B04;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #96B4B6;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #FFAD82;
+  --ja-tertiary-fill: #FFAD82;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #2DC2CE;
+  --ja-info-surface: #1B434B;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
 }
 @media (prefers-contrast: more) {
   :root:not([data-contrast="normal"]) {
-  --ja-bg: #ffffff;
-  --ja-surface: #f2f2f4;
-  --ja-ink: #000000;
-  --ja-ink-muted: #3a3a40;
-  --ja-border-subtle: #8a8a90;
-  --ja-border-control: #4a4a50;
-  --ja-accent: #004fb0;
-  --ja-on-accent: #ffffff;
-  --ja-focus: #004fb0;
-  --ja-danger: #a00f14;
-  --ja-on-danger: #ffffff;
-  --ja-danger-surface: #fde3e3;
-  --ja-warning: #7a4d00;
-  --ja-warning-surface: #ffefc2;
-  --ja-success: #136129;
-  --ja-success-surface: #dcefe2;
-  --ja-info-surface: #deebfc;
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F2F6F8;
+  --ja-surface: #E4EEF0;
+  --ja-ink: #0B1215;
+  --ja-ink-muted: #464B4D;
+  --ja-border-control: #636769;
+  --ja-border-subtle: #B6B8B9;
+  --ja-primary: #075056;
+  --ja-primary-fill: #075056;
+  --ja-accent: #D04800;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #385052;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #8C3000;
+  --ja-tertiary-fill: #FFAD82;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #075056;
+  --ja-info-surface: #E6EEEE;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
   }
   :root:not([data-contrast="normal"])[data-theme="dark"] {
-  --ja-bg: #000000;
-  --ja-surface: #1a1a1c;
-  --ja-ink: #ffffff;
-  --ja-ink-muted: #d4d4da;
-  --ja-border-subtle: #8a8a90;
-  --ja-border-control: #b4b4ba;
-  --ja-accent: #82bcff;
+  --ja-bg: #0D1519;
+  --ja-surface-soft: #16232A;
+  --ja-surface: #263239;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #BEC1C3;
+  --ja-border-control: #949A9D;
+  --ja-border-subtle: #565B5E;
+  --ja-primary: #6ACCD4;
+  --ja-primary-fill: #075056;
+  --ja-accent: #FF5B04;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #ACC2C4;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #FFAD82;
+  --ja-tertiary-fill: #FFAD82;
   --ja-on-accent: #000000;
-  --ja-focus: #a6d0ff;
-  --ja-danger: #ff9a9a;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #6ACCD4;
+  --ja-info-surface: #203A3E;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
   --ja-on-danger: #000000;
-  --ja-danger-surface: #2a0f11;
-  --ja-warning: #ffd27a;
-  --ja-warning-surface: #2a2008;
-  --ja-success: #7fe0b0;
-  --ja-success-surface: #0c2214;
-  --ja-info-surface: #0b1a2e;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
   }
 }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root:not([data-contrast="normal"]):not([data-theme="light"]) {
-  --ja-bg: #000000;
-  --ja-surface: #1a1a1c;
-  --ja-ink: #ffffff;
-  --ja-ink-muted: #d4d4da;
-  --ja-border-subtle: #8a8a90;
-  --ja-border-control: #b4b4ba;
-  --ja-accent: #82bcff;
+  --ja-bg: #0D1519;
+  --ja-surface-soft: #16232A;
+  --ja-surface: #263239;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #BEC1C3;
+  --ja-border-control: #949A9D;
+  --ja-border-subtle: #565B5E;
+  --ja-primary: #6ACCD4;
+  --ja-primary-fill: #075056;
+  --ja-accent: #FF5B04;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #ACC2C4;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #FFAD82;
+  --ja-tertiary-fill: #FFAD82;
   --ja-on-accent: #000000;
-  --ja-focus: #a6d0ff;
-  --ja-danger: #ff9a9a;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #6ACCD4;
+  --ja-info-surface: #203A3E;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
   --ja-on-danger: #000000;
-  --ja-danger-surface: #2a0f11;
-  --ja-warning: #ffd27a;
-  --ja-warning-surface: #2a2008;
-  --ja-success: #7fe0b0;
-  --ja-success-surface: #0c2214;
-  --ja-info-surface: #0b1a2e;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
   }
 }
 :root[data-contrast="more"] {
-  --ja-bg: #ffffff;
-  --ja-surface: #f2f2f4;
-  --ja-ink: #000000;
-  --ja-ink-muted: #3a3a40;
-  --ja-border-subtle: #8a8a90;
-  --ja-border-control: #4a4a50;
-  --ja-accent: #004fb0;
-  --ja-on-accent: #ffffff;
-  --ja-focus: #004fb0;
-  --ja-danger: #a00f14;
-  --ja-on-danger: #ffffff;
-  --ja-danger-surface: #fde3e3;
-  --ja-warning: #7a4d00;
-  --ja-warning-surface: #ffefc2;
-  --ja-success: #136129;
-  --ja-success-surface: #dcefe2;
-  --ja-info-surface: #deebfc;
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F2F6F8;
+  --ja-surface: #E4EEF0;
+  --ja-ink: #0B1215;
+  --ja-ink-muted: #464B4D;
+  --ja-border-control: #636769;
+  --ja-border-subtle: #B6B8B9;
+  --ja-primary: #075056;
+  --ja-primary-fill: #075056;
+  --ja-accent: #D04800;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #385052;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #8C3000;
+  --ja-tertiary-fill: #FFAD82;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #075056;
+  --ja-info-surface: #E6EEEE;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
 }
 :root[data-contrast="more"][data-theme="dark"] {
-  --ja-bg: #000000;
-  --ja-surface: #1a1a1c;
-  --ja-ink: #ffffff;
-  --ja-ink-muted: #d4d4da;
-  --ja-border-subtle: #8a8a90;
-  --ja-border-control: #b4b4ba;
-  --ja-accent: #82bcff;
+  --ja-bg: #0D1519;
+  --ja-surface-soft: #16232A;
+  --ja-surface: #263239;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #BEC1C3;
+  --ja-border-control: #949A9D;
+  --ja-border-subtle: #565B5E;
+  --ja-primary: #6ACCD4;
+  --ja-primary-fill: #075056;
+  --ja-accent: #FF5B04;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #ACC2C4;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #FFAD82;
+  --ja-tertiary-fill: #FFAD82;
   --ja-on-accent: #000000;
-  --ja-focus: #a6d0ff;
-  --ja-danger: #ff9a9a;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #6ACCD4;
+  --ja-info-surface: #203A3E;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
   --ja-on-danger: #000000;
-  --ja-danger-surface: #2a0f11;
-  --ja-warning: #ffd27a;
-  --ja-warning-surface: #2a2008;
-  --ja-success: #7fe0b0;
-  --ja-success-surface: #0c2214;
-  --ja-info-surface: #0b1a2e;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-contrast="more"]:not([data-theme="light"]) {
-  --ja-bg: #000000;
-  --ja-surface: #1a1a1c;
-  --ja-ink: #ffffff;
-  --ja-ink-muted: #d4d4da;
-  --ja-border-subtle: #8a8a90;
-  --ja-border-control: #b4b4ba;
-  --ja-accent: #82bcff;
+  --ja-bg: #0D1519;
+  --ja-surface-soft: #16232A;
+  --ja-surface: #263239;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #BEC1C3;
+  --ja-border-control: #949A9D;
+  --ja-border-subtle: #565B5E;
+  --ja-primary: #6ACCD4;
+  --ja-primary-fill: #075056;
+  --ja-accent: #FF5B04;
+  --ja-accent-fill: #FF5B04;
+  --ja-secondary: #ACC2C4;
+  --ja-secondary-fill: #83A8AA;
+  --ja-tertiary: #FFAD82;
+  --ja-tertiary-fill: #FFAD82;
   --ja-on-accent: #000000;
-  --ja-focus: #a6d0ff;
-  --ja-danger: #ff9a9a;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #6ACCD4;
+  --ja-info-surface: #203A3E;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
   --ja-on-danger: #000000;
-  --ja-danger-surface: #2a0f11;
-  --ja-warning: #ffd27a;
-  --ja-warning-surface: #2a2008;
-  --ja-success: #7fe0b0;
-  --ja-success-surface: #0c2214;
-  --ja-info-surface: #0b1a2e;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F2F6F8;
+  --ja-white-2: #E4EEF0;
+  --ja-black-0: #16232A;
+  --ja-black-1: #263239;
+  --ja-black-2: #374248;
   }
 }
 
-/* ja-a11y base.css — 日本語の文字組みとアクセシビリティの土台。tokens.css のあとに読み込む。
-   規則 ID はクラやん版 ja-a11y/ai.md を参照。 */
+/* ---- Kate Safonova 1 ---- */
+:root[data-palette="kate-safonova-1"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F7F7F8;
+  --ja-surface: #EFEFF0;
+  --ja-ink: #1A1A2E;
+  --ja-ink-muted: #686875;
+  --ja-border-control: #83838E;
+  --ja-border-subtle: #DADADE;
+  --ja-primary: #5B2C8E;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #FF581B;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #157A53;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #C83500;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #5B2C8E;
+  --ja-info-surface: #EFEAF4;
+  --ja-danger: #B3261E;
+  --ja-warning: #8A5A00;
+  --ja-success: #2F7D3A;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #FBE9E7;
+  --ja-warning-surface: #FDF3D8;
+  --ja-success-surface: #E5F3E7;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="kate-safonova-1"]:not([data-theme="light"]) {
+  --ja-bg: #1A1A2E;
+  --ja-surface-soft: #2A2A3D;
+  --ja-surface: #3A3A4B;
+  --ja-ink: #F7F7F8;
+  --ja-ink-muted: #A7A7AF;
+  --ja-border-control: #888893;
+  --ja-border-subtle: #3D3D4E;
+  --ja-primary: #B89ED3;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #FF6B35;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #A8F0D4;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #FFB59A;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #B89ED3;
+  --ja-info-surface: #3A344F;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+  }
+}
+:root[data-palette="kate-safonova-1"][data-theme="dark"] {
+  --ja-bg: #1A1A2E;
+  --ja-surface-soft: #2A2A3D;
+  --ja-surface: #3A3A4B;
+  --ja-ink: #F7F7F8;
+  --ja-ink-muted: #A7A7AF;
+  --ja-border-control: #888893;
+  --ja-border-subtle: #3D3D4E;
+  --ja-primary: #B89ED3;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #FF6B35;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #A8F0D4;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #FFB59A;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #B89ED3;
+  --ja-info-surface: #3A344F;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+}
+@media (prefers-contrast: more) {
+  :root[data-palette="kate-safonova-1"]:not([data-contrast="normal"]) {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F7F7F8;
+  --ja-surface: #EFEFF0;
+  --ja-ink: #0D0D17;
+  --ja-ink-muted: #4C4C53;
+  --ja-border-control: #69696F;
+  --ja-border-subtle: #B6B6B9;
+  --ja-primary: #5B2C8E;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #D83A00;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #105B3E;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #952800;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #5B2C8E;
+  --ja-info-surface: #EFEAF4;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+  }
+  :root[data-palette="kate-safonova-1"]:not([data-contrast="normal"])[data-theme="dark"] {
+  --ja-bg: #10101C;
+  --ja-surface-soft: #1A1A2E;
+  --ja-surface: #2A2A3D;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #BABAC0;
+  --ja-border-control: #96969F;
+  --ja-border-subtle: #585860;
+  --ja-primary: #C5B1DA;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #FF6B35;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #A8F0D4;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #FFB59A;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #C5B1DA;
+  --ja-info-surface: #343042;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root[data-palette="kate-safonova-1"]:not([data-contrast="normal"]):not([data-theme="light"]) {
+  --ja-bg: #10101C;
+  --ja-surface-soft: #1A1A2E;
+  --ja-surface: #2A2A3D;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #BABAC0;
+  --ja-border-control: #96969F;
+  --ja-border-subtle: #585860;
+  --ja-primary: #C5B1DA;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #FF6B35;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #A8F0D4;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #FFB59A;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #C5B1DA;
+  --ja-info-surface: #343042;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+  }
+}
+:root[data-palette="kate-safonova-1"][data-contrast="more"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F7F7F8;
+  --ja-surface: #EFEFF0;
+  --ja-ink: #0D0D17;
+  --ja-ink-muted: #4C4C53;
+  --ja-border-control: #69696F;
+  --ja-border-subtle: #B6B6B9;
+  --ja-primary: #5B2C8E;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #D83A00;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #105B3E;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #952800;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #5B2C8E;
+  --ja-info-surface: #EFEAF4;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+}
+:root[data-palette="kate-safonova-1"][data-contrast="more"][data-theme="dark"] {
+  --ja-bg: #10101C;
+  --ja-surface-soft: #1A1A2E;
+  --ja-surface: #2A2A3D;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #BABAC0;
+  --ja-border-control: #96969F;
+  --ja-border-subtle: #585860;
+  --ja-primary: #C5B1DA;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #FF6B35;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #A8F0D4;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #FFB59A;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #C5B1DA;
+  --ja-info-surface: #343042;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="kate-safonova-1"][data-contrast="more"]:not([data-theme="light"]) {
+  --ja-bg: #10101C;
+  --ja-surface-soft: #1A1A2E;
+  --ja-surface: #2A2A3D;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #BABAC0;
+  --ja-border-control: #96969F;
+  --ja-border-subtle: #585860;
+  --ja-primary: #C5B1DA;
+  --ja-primary-fill: #5B2C8E;
+  --ja-accent: #FF6B35;
+  --ja-accent-fill: #FF6B35;
+  --ja-secondary: #A8F0D4;
+  --ja-secondary-fill: #A8F0D4;
+  --ja-tertiary: #FFB59A;
+  --ja-tertiary-fill: #FFB59A;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #C5B1DA;
+  --ja-info-surface: #343042;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F7F7F8;
+  --ja-white-2: #EFEFF0;
+  --ja-black-0: #1A1A2E;
+  --ja-black-1: #2A2A3D;
+  --ja-black-2: #3A3A4B;
+  }
+}
+
+/* ---- Kate Safonova 2 ---- */
+:root[data-palette="kate-safonova-2"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F6F6F6;
+  --ja-surface: #EEEEEE;
+  --ja-ink: #0D0D0D;
+  --ja-ink-muted: #696969;
+  --ja-border-control: #868686;
+  --ja-border-subtle: #D8D8D8;
+  --ja-primary: #005CF5;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #C28200;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #D40029;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #8F6000;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #005CF5;
+  --ja-info-surface: #E6EFFE;
+  --ja-danger: #B3261E;
+  --ja-warning: #8A5A00;
+  --ja-success: #2F7D3A;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #FBE9E7;
+  --ja-warning-surface: #FDF3D8;
+  --ja-success-surface: #E5F3E7;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="kate-safonova-2"]:not([data-theme="light"]) {
+  --ja-bg: #0D0D0D;
+  --ja-surface-soft: #1E1E1E;
+  --ja-surface: #2F2F2F;
+  --ja-ink: #EEEEEE;
+  --ja-ink-muted: #989898;
+  --ja-border-control: #7D7D7D;
+  --ja-border-subtle: #313131;
+  --ja-primary: #5D97F9;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #FFAB00;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #F66D87;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #FFD580;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #5D97F9;
+  --ja-info-surface: #1D293C;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+  }
+}
+:root[data-palette="kate-safonova-2"][data-theme="dark"] {
+  --ja-bg: #0D0D0D;
+  --ja-surface-soft: #1E1E1E;
+  --ja-surface: #2F2F2F;
+  --ja-ink: #EEEEEE;
+  --ja-ink-muted: #989898;
+  --ja-border-control: #7D7D7D;
+  --ja-border-subtle: #313131;
+  --ja-primary: #5D97F9;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #FFAB00;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #F66D87;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #FFD580;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #5D97F9;
+  --ja-info-surface: #1D293C;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+}
+@media (prefers-contrast: more) {
+  :root[data-palette="kate-safonova-2"]:not([data-contrast="normal"]) {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F6F6F6;
+  --ja-surface: #EEEEEE;
+  --ja-ink: #060606;
+  --ja-ink-muted: #4C4C4C;
+  --ja-border-control: #6A6A6A;
+  --ja-border-subtle: #B4B4B4;
+  --ja-primary: #0045B8;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #9E6A00;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #A1001F;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #6C4800;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #0045B8;
+  --ja-info-surface: #E6ECF8;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+  }
+  :root[data-palette="kate-safonova-2"]:not([data-contrast="normal"])[data-theme="dark"] {
+  --ja-bg: #080808;
+  --ja-surface-soft: #0D0D0D;
+  --ja-surface: #1E1E1E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #A8A8A8;
+  --ja-border-control: #868686;
+  --ja-border-subtle: #525252;
+  --ja-primary: #7EABF7;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #FFAB00;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #F5879D;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #FFD580;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #7EABF7;
+  --ja-info-surface: #202938;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root[data-palette="kate-safonova-2"]:not([data-contrast="normal"]):not([data-theme="light"]) {
+  --ja-bg: #080808;
+  --ja-surface-soft: #0D0D0D;
+  --ja-surface: #1E1E1E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #A8A8A8;
+  --ja-border-control: #868686;
+  --ja-border-subtle: #525252;
+  --ja-primary: #7EABF7;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #FFAB00;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #F5879D;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #FFD580;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #7EABF7;
+  --ja-info-surface: #202938;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+  }
+}
+:root[data-palette="kate-safonova-2"][data-contrast="more"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F6F6F6;
+  --ja-surface: #EEEEEE;
+  --ja-ink: #060606;
+  --ja-ink-muted: #4C4C4C;
+  --ja-border-control: #6A6A6A;
+  --ja-border-subtle: #B4B4B4;
+  --ja-primary: #0045B8;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #9E6A00;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #A1001F;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #6C4800;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #0045B8;
+  --ja-info-surface: #E6ECF8;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+}
+:root[data-palette="kate-safonova-2"][data-contrast="more"][data-theme="dark"] {
+  --ja-bg: #080808;
+  --ja-surface-soft: #0D0D0D;
+  --ja-surface: #1E1E1E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #A8A8A8;
+  --ja-border-control: #868686;
+  --ja-border-subtle: #525252;
+  --ja-primary: #7EABF7;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #FFAB00;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #F5879D;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #FFD580;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #7EABF7;
+  --ja-info-surface: #202938;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="kate-safonova-2"][data-contrast="more"]:not([data-theme="light"]) {
+  --ja-bg: #080808;
+  --ja-surface-soft: #0D0D0D;
+  --ja-surface: #1E1E1E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #A8A8A8;
+  --ja-border-control: #868686;
+  --ja-border-subtle: #525252;
+  --ja-primary: #7EABF7;
+  --ja-primary-fill: #2979FF;
+  --ja-accent: #FFAB00;
+  --ja-accent-fill: #FFAB00;
+  --ja-secondary: #F5879D;
+  --ja-secondary-fill: #FF1744;
+  --ja-tertiary: #FFD580;
+  --ja-tertiary-fill: #FFD580;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #7EABF7;
+  --ja-info-surface: #202938;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F6F6F6;
+  --ja-white-2: #EEEEEE;
+  --ja-black-0: #0D0D0D;
+  --ja-black-1: #1E1E1E;
+  --ja-black-2: #2F2F2F;
+  }
+}
+
+/* ---- Blue · Green ---- */
+:root[data-palette="blue-green"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F4FAFE;
+  --ja-surface: #E8F4FC;
+  --ja-ink: #152641;
+  --ja-ink-muted: #606B7E;
+  --ja-border-control: #818A98;
+  --ja-border-subtle: #DADCE1;
+  --ja-primary: #0360F7;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #709E06;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #0260F6;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #527404;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #0360F7;
+  --ja-info-surface: #E6EFFE;
+  --ja-danger: #B3261E;
+  --ja-warning: #8A5A00;
+  --ja-success: #2F7D3A;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #FBE9E7;
+  --ja-warning-surface: #FDF3D8;
+  --ja-success-surface: #E5F3E7;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="blue-green"]:not([data-theme="light"]) {
+  --ja-bg: #152641;
+  --ja-surface-soft: #25354E;
+  --ja-surface: #36445C;
+  --ja-ink: #F4FAFE;
+  --ja-ink-muted: #ADB6C2;
+  --ja-border-control: #8994A3;
+  --ja-border-subtle: #39485F;
+  --ja-primary: #8DB4F3;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #C3F84A;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #89B6FE;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #E1FCA4;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #8DB4F3;
+  --ja-info-surface: #2D4265;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+  }
+}
+:root[data-palette="blue-green"][data-theme="dark"] {
+  --ja-bg: #152641;
+  --ja-surface-soft: #25354E;
+  --ja-surface: #36445C;
+  --ja-ink: #F4FAFE;
+  --ja-ink-muted: #ADB6C2;
+  --ja-border-control: #8994A3;
+  --ja-border-subtle: #39485F;
+  --ja-primary: #8DB4F3;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #C3F84A;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #89B6FE;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #E1FCA4;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #8DB4F3;
+  --ja-info-surface: #2D4265;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+}
+@media (prefers-contrast: more) {
+  :root[data-palette="blue-green"]:not([data-contrast="normal"]) {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F4FAFE;
+  --ja-surface: #E8F4FC;
+  --ja-ink: #0A1320;
+  --ja-ink-muted: #4A505A;
+  --ja-border-control: #676D75;
+  --ja-border-subtle: #B6B8BC;
+  --ja-primary: #0249BB;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #5B8005;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #0248B9;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #3D5703;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #0249BB;
+  --ja-info-surface: #E6EDF8;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+  }
+  :root[data-palette="blue-green"]:not([data-contrast="normal"])[data-theme="dark"] {
+  --ja-bg: #0D1727;
+  --ja-surface-soft: #152641;
+  --ja-surface: #25354E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #C2C7CE;
+  --ja-border-control: #98A0AB;
+  --ja-border-subtle: #565D68;
+  --ja-primary: #ABC6F3;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #C3F84A;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #A4C6FC;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #E1FCA4;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #ABC6F3;
+  --ja-info-surface: #2D3A50;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root[data-palette="blue-green"]:not([data-contrast="normal"]):not([data-theme="light"]) {
+  --ja-bg: #0D1727;
+  --ja-surface-soft: #152641;
+  --ja-surface: #25354E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #C2C7CE;
+  --ja-border-control: #98A0AB;
+  --ja-border-subtle: #565D68;
+  --ja-primary: #ABC6F3;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #C3F84A;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #A4C6FC;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #E1FCA4;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #ABC6F3;
+  --ja-info-surface: #2D3A50;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+  }
+}
+:root[data-palette="blue-green"][data-contrast="more"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F4FAFE;
+  --ja-surface: #E8F4FC;
+  --ja-ink: #0A1320;
+  --ja-ink-muted: #4A505A;
+  --ja-border-control: #676D75;
+  --ja-border-subtle: #B6B8BC;
+  --ja-primary: #0249BB;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #5B8005;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #0248B9;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #3D5703;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #0249BB;
+  --ja-info-surface: #E6EDF8;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+}
+:root[data-palette="blue-green"][data-contrast="more"][data-theme="dark"] {
+  --ja-bg: #0D1727;
+  --ja-surface-soft: #152641;
+  --ja-surface: #25354E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #C2C7CE;
+  --ja-border-control: #98A0AB;
+  --ja-border-subtle: #565D68;
+  --ja-primary: #ABC6F3;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #C3F84A;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #A4C6FC;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #E1FCA4;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #ABC6F3;
+  --ja-info-surface: #2D3A50;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="blue-green"][data-contrast="more"]:not([data-theme="light"]) {
+  --ja-bg: #0D1727;
+  --ja-surface-soft: #152641;
+  --ja-surface: #25354E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #C2C7CE;
+  --ja-border-control: #98A0AB;
+  --ja-border-subtle: #565D68;
+  --ja-primary: #ABC6F3;
+  --ja-primary-fill: #136CFC;
+  --ja-accent: #C3F84A;
+  --ja-accent-fill: #C3F84A;
+  --ja-secondary: #A4C6FC;
+  --ja-secondary-fill: #89B6FE;
+  --ja-tertiary: #E1FCA4;
+  --ja-tertiary-fill: #E1FCA4;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #ABC6F3;
+  --ja-info-surface: #2D3A50;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4FAFE;
+  --ja-white-2: #E8F4FC;
+  --ja-black-0: #152641;
+  --ja-black-1: #25354E;
+  --ja-black-2: #36445C;
+  }
+}
+
+/* ---- Mehdi Graphicus ---- */
+:root[data-palette="mehdi-graphicus"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #EBF4FC;
+  --ja-surface: #D7E8FA;
+  --ja-ink: #292B3A;
+  --ja-ink-muted: #61626D;
+  --ja-border-control: #7F8089;
+  --ja-border-subtle: #DDDDDF;
+  --ja-primary: #3B1EFF;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #06A76D;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #563CFF;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #04744C;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #3B1EFF;
+  --ja-info-surface: #EBE8FF;
+  --ja-danger: #B3261E;
+  --ja-warning: #8A5A00;
+  --ja-success: #2F7D3A;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #FBE9E7;
+  --ja-warning-surface: #FDF3D8;
+  --ja-success-surface: #E5F3E7;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="mehdi-graphicus"]:not([data-theme="light"]) {
+  --ja-bg: #292B3A;
+  --ja-surface-soft: #383A48;
+  --ja-surface: #474956;
+  --ja-ink: #EBF4FC;
+  --ja-ink-muted: #B5BCC6;
+  --ja-border-control: #969CA7;
+  --ja-border-subtle: #484B59;
+  --ja-primary: #BEB6F6;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #5DF9C0;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #BEB4FD;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #AEFCE0;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #BEB6F6;
+  --ja-info-surface: #474760;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+  }
+}
+:root[data-palette="mehdi-graphicus"][data-theme="dark"] {
+  --ja-bg: #292B3A;
+  --ja-surface-soft: #383A48;
+  --ja-surface: #474956;
+  --ja-ink: #EBF4FC;
+  --ja-ink-muted: #B5BCC6;
+  --ja-border-control: #969CA7;
+  --ja-border-subtle: #484B59;
+  --ja-primary: #BEB6F6;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #5DF9C0;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #BEB4FD;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #AEFCE0;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #BEB6F6;
+  --ja-info-surface: #474760;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+}
+@media (prefers-contrast: more) {
+  :root[data-palette="mehdi-graphicus"]:not([data-contrast="normal"]) {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #EBF4FC;
+  --ja-surface: #D7E8FA;
+  --ja-ink: #14161D;
+  --ja-ink-muted: #48494F;
+  --ja-border-control: #64656A;
+  --ja-border-subtle: #B8B9BB;
+  --ja-primary: #1F00F4;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #058556;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #2000F4;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #035638;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #1F00F4;
+  --ja-info-surface: #E9E6FE;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+  }
+  :root[data-palette="mehdi-graphicus"]:not([data-contrast="normal"])[data-theme="dark"] {
+  --ja-bg: #191A23;
+  --ja-surface-soft: #292B3A;
+  --ja-surface: #383A48;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #CCCCD0;
+  --ja-border-control: #A5A6AC;
+  --ja-border-subtle: #5E5F65;
+  --ja-primary: #CFC9F7;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #5DF9C0;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #CFC9FC;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #AEFCE0;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #CFC9F7;
+  --ja-info-surface: #3D3D4D;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root[data-palette="mehdi-graphicus"]:not([data-contrast="normal"]):not([data-theme="light"]) {
+  --ja-bg: #191A23;
+  --ja-surface-soft: #292B3A;
+  --ja-surface: #383A48;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #CCCCD0;
+  --ja-border-control: #A5A6AC;
+  --ja-border-subtle: #5E5F65;
+  --ja-primary: #CFC9F7;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #5DF9C0;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #CFC9FC;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #AEFCE0;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #CFC9F7;
+  --ja-info-surface: #3D3D4D;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+  }
+}
+:root[data-palette="mehdi-graphicus"][data-contrast="more"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #EBF4FC;
+  --ja-surface: #D7E8FA;
+  --ja-ink: #14161D;
+  --ja-ink-muted: #48494F;
+  --ja-border-control: #64656A;
+  --ja-border-subtle: #B8B9BB;
+  --ja-primary: #1F00F4;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #058556;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #2000F4;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #035638;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #1F00F4;
+  --ja-info-surface: #E9E6FE;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+}
+:root[data-palette="mehdi-graphicus"][data-contrast="more"][data-theme="dark"] {
+  --ja-bg: #191A23;
+  --ja-surface-soft: #292B3A;
+  --ja-surface: #383A48;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #CCCCD0;
+  --ja-border-control: #A5A6AC;
+  --ja-border-subtle: #5E5F65;
+  --ja-primary: #CFC9F7;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #5DF9C0;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #CFC9FC;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #AEFCE0;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #CFC9F7;
+  --ja-info-surface: #3D3D4D;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="mehdi-graphicus"][data-contrast="more"]:not([data-theme="light"]) {
+  --ja-bg: #191A23;
+  --ja-surface-soft: #292B3A;
+  --ja-surface: #383A48;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #CCCCD0;
+  --ja-border-control: #A5A6AC;
+  --ja-border-subtle: #5E5F65;
+  --ja-primary: #CFC9F7;
+  --ja-primary-fill: #3B1EFF;
+  --ja-accent: #5DF9C0;
+  --ja-accent-fill: #5DF9C0;
+  --ja-secondary: #CFC9FC;
+  --ja-secondary-fill: #9D8EFF;
+  --ja-tertiary: #AEFCE0;
+  --ja-tertiary-fill: #AEFCE0;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #000000;
+  --ja-on-primary: #000000;
+  --ja-focus: #CFC9F7;
+  --ja-info-surface: #3D3D4D;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #EBF4FC;
+  --ja-white-2: #D7E8FA;
+  --ja-black-0: #292B3A;
+  --ja-black-1: #383A48;
+  --ja-black-2: #474956;
+  }
+}
+
+/* ---- MP088 · Alex Cristache ---- */
+:root[data-palette="mp088-alex-cristache"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F4ECE4;
+  --ja-surface: #E9D8C8;
+  --ja-ink: #142030;
+  --ja-ink-muted: #565E6A;
+  --ja-border-control: #727983;
+  --ja-border-subtle: #D9DBDE;
+  --ja-primary: #732553;
+  --ja-primary-fill: #732553;
+  --ja-accent: #FF4D82;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #476370;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #1E3442;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #732553;
+  --ja-info-surface: #F1E9EE;
+  --ja-danger: #B3261E;
+  --ja-warning: #8A5A00;
+  --ja-success: #2F7D3A;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #FBE9E7;
+  --ja-warning-surface: #FDF3D8;
+  --ja-success-surface: #E5F3E7;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="mp088-alex-cristache"]:not([data-theme="light"]) {
+  --ja-bg: #142030;
+  --ja-surface-soft: #24303E;
+  --ja-surface: #353F4D;
+  --ja-ink: #F4ECE4;
+  --ja-ink-muted: #ACABAA;
+  --ja-border-control: #8D8E91;
+  --ja-border-subtle: #38414D;
+  --ja-primary: #D09FBB;
+  --ja-primary-fill: #732553;
+  --ja-accent: #FF5C8D;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #95AFBB;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #97AFBE;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #000000;
+  --ja-focus: #D09FBB;
+  --ja-info-surface: #3A394C;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+  }
+}
+:root[data-palette="mp088-alex-cristache"][data-theme="dark"] {
+  --ja-bg: #142030;
+  --ja-surface-soft: #24303E;
+  --ja-surface: #353F4D;
+  --ja-ink: #F4ECE4;
+  --ja-ink-muted: #ACABAA;
+  --ja-border-control: #8D8E91;
+  --ja-border-subtle: #38414D;
+  --ja-primary: #D09FBB;
+  --ja-primary-fill: #732553;
+  --ja-accent: #FF5C8D;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #95AFBB;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #97AFBE;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #000000;
+  --ja-focus: #D09FBB;
+  --ja-info-surface: #3A394C;
+  --ja-danger: #FF8A80;
+  --ja-warning: #F2B84B;
+  --ja-success: #6CC785;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #3A2427;
+  --ja-warning-surface: #3A3220;
+  --ja-success-surface: #1F3A2A;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+}
+@media (prefers-contrast: more) {
+  :root[data-palette="mp088-alex-cristache"]:not([data-contrast="normal"]) {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F4ECE4;
+  --ja-surface: #E9D8C8;
+  --ja-ink: #0A1018;
+  --ja-ink-muted: #3B4046;
+  --ja-border-control: #585C62;
+  --ja-border-subtle: #B6B7BA;
+  --ja-primary: #732553;
+  --ja-primary-fill: #732553;
+  --ja-accent: #EB0047;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #31454E;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #1E3442;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #732553;
+  --ja-info-surface: #F1E9EE;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+  }
+  :root[data-palette="mp088-alex-cristache"]:not([data-contrast="normal"])[data-theme="dark"] {
+  --ja-bg: #0C131D;
+  --ja-surface-soft: #142030;
+  --ja-surface: #24303E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #B8BCC1;
+  --ja-border-control: #9398A0;
+  --ja-border-subtle: #555A61;
+  --ja-primary: #D7B1C7;
+  --ja-primary-fill: #732553;
+  --ja-accent: #FF5C8D;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #ACBFC8;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #AEBFCA;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #000000;
+  --ja-focus: #D7B1C7;
+  --ja-info-surface: #35333F;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root[data-palette="mp088-alex-cristache"]:not([data-contrast="normal"]):not([data-theme="light"]) {
+  --ja-bg: #0C131D;
+  --ja-surface-soft: #142030;
+  --ja-surface: #24303E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #B8BCC1;
+  --ja-border-control: #9398A0;
+  --ja-border-subtle: #555A61;
+  --ja-primary: #D7B1C7;
+  --ja-primary-fill: #732553;
+  --ja-accent: #FF5C8D;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #ACBFC8;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #AEBFCA;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #000000;
+  --ja-focus: #D7B1C7;
+  --ja-info-surface: #35333F;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+  }
+}
+:root[data-palette="mp088-alex-cristache"][data-contrast="more"] {
+  --ja-bg: #FFFFFF;
+  --ja-surface-soft: #F4ECE4;
+  --ja-surface: #E9D8C8;
+  --ja-ink: #0A1018;
+  --ja-ink-muted: #3B4046;
+  --ja-border-control: #585C62;
+  --ja-border-subtle: #B6B7BA;
+  --ja-primary: #732553;
+  --ja-primary-fill: #732553;
+  --ja-accent: #EB0047;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #31454E;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #1E3442;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #FFFFFF;
+  --ja-focus: #732553;
+  --ja-info-surface: #F1E9EE;
+  --ja-danger: #8C1D17;
+  --ja-warning: #6B4500;
+  --ja-success: #1F5E29;
+  --ja-on-danger: #FFFFFF;
+  --ja-danger-surface: #F9DEDB;
+  --ja-warning-surface: #FBEDC4;
+  --ja-success-surface: #D9EDDC;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+}
+:root[data-palette="mp088-alex-cristache"][data-contrast="more"][data-theme="dark"] {
+  --ja-bg: #0C131D;
+  --ja-surface-soft: #142030;
+  --ja-surface: #24303E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #B8BCC1;
+  --ja-border-control: #9398A0;
+  --ja-border-subtle: #555A61;
+  --ja-primary: #D7B1C7;
+  --ja-primary-fill: #732553;
+  --ja-accent: #FF5C8D;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #ACBFC8;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #AEBFCA;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #000000;
+  --ja-focus: #D7B1C7;
+  --ja-info-surface: #35333F;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="mp088-alex-cristache"][data-contrast="more"]:not([data-theme="light"]) {
+  --ja-bg: #0C131D;
+  --ja-surface-soft: #142030;
+  --ja-surface: #24303E;
+  --ja-ink: #FFFFFF;
+  --ja-ink-muted: #B8BCC1;
+  --ja-border-control: #9398A0;
+  --ja-border-subtle: #555A61;
+  --ja-primary: #D7B1C7;
+  --ja-primary-fill: #732553;
+  --ja-accent: #FF5C8D;
+  --ja-accent-fill: #FF5C8D;
+  --ja-secondary: #ACBFC8;
+  --ja-secondary-fill: #85A3B2;
+  --ja-tertiary: #AEBFCA;
+  --ja-tertiary-fill: #1E3442;
+  --ja-on-accent: #000000;
+  --ja-on-secondary: #000000;
+  --ja-on-tertiary: #FFFFFF;
+  --ja-on-primary: #000000;
+  --ja-focus: #D7B1C7;
+  --ja-info-surface: #35333F;
+  --ja-danger: #FFB3AB;
+  --ja-warning: #FFD27A;
+  --ja-success: #9BE0AA;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2A1214;
+  --ja-warning-surface: #2A2410;
+  --ja-success-surface: #102617;
+  --ja-white-0: #FFFFFF;
+  --ja-white-1: #F4ECE4;
+  --ja-white-2: #E9D8C8;
+  --ja-black-0: #142030;
+  --ja-black-1: #24303E;
+  --ja-black-2: #353F4D;
+  }
+}
+
+/* ja-a11y base.css v0.2 — 文字組みはスイスデザイン、ページの組み立ては報告書 HTML、下限はアクセシビリティ。
+   tokens.css のあとに読み込む。規則 ID は ja-a11y/ai.md を参照。 */
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-/* JT-13：文字の大きさは rem。ルートは利用者の設定（ブラウザの文字サイズ）を尊重して指定しない */
+/* JT-13：ルートの文字の大きさは指定しない（利用者の設定を尊重）。寸法は rem なので拡大しても縦のリズムが保たれる */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   color-scheme: light dark;
+  scroll-padding-block-start: var(--ja-space-4); /* AX-06：固定ヘッダーの下にフォーカスが隠れないように */
 }
 
 body {
   margin: 0;
   background: var(--ja-bg);
   color: var(--ja-ink);
-  font-family: var(--ja-font-sans);
-  font-size: var(--ja-font-size-base);   /* JT-02 */
-  line-height: var(--ja-leading-body);   /* JT-03 */
-  letter-spacing: var(--ja-tracking-body); /* JT-05：本文はベタ組み */
-  line-break: strict;                    /* JT-06 */
-  overflow-wrap: anywhere;               /* JT-08 */
-  text-autospace: normal;                /* JT-09：対応ブラウザだけ効く */
+  font-family: var(--ja-font-sans);           /* JT-14 */
+  font-size: var(--ja-text-body);              /* JT-02：16px */
+  line-height: var(--ja-leading-body);         /* JT-03：28px */
+  letter-spacing: var(--ja-tracking-body);     /* JT-05：0.01em、palt なし */
+  font-weight: var(--ja-weight-regular);
+  text-align: start;                           /* JT-16 */
+  line-break: strict;                          /* JT-06 */
+  overflow-wrap: anywhere;                     /* JT-08 */
+  text-autospace: normal;                      /* JT-09 */
   -webkit-font-smoothing: antialiased;
 }
 
-/* JT-04：読む本文の1行の長さ */
-.ja-prose { max-inline-size: var(--ja-measure-body); }
-.ja-prose p { margin-block: 0 1em; }
+/* IR-01：1列（最大744px、外の余白 24px・スマホ 16px） */
+.ja-page { max-inline-size: calc(var(--ja-page-max) + 2 * var(--ja-page-pad)); margin-inline: auto; padding-inline: var(--ja-page-pad); }
+@media (max-width: 600px) { .ja-page { padding-inline: 16px; } }
 
-/* JT-05・JT-07：見出しは詰めて、文節で折り返す */
+/* JT-04 */
+.ja-prose { max-inline-size: var(--ja-measure-body); }
+
+/* JT-15：縦の寸法は14pxの倍数。段落の間は1行（28px） */
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, figure, blockquote, pre, table { margin-block: 0; }
+p + p { margin-block-start: var(--ja-B); }
+
+/* JT-02・JT-03・JT-05：5段階だけ */
+h1 {
+  font-family: var(--ja-font-display);
+  font-size: var(--ja-text-display);
+  line-height: round(up, 1.08em, var(--ja-b));
+  font-weight: var(--ja-weight-display);
+  letter-spacing: var(--ja-tracking-display);
+}
+h2 { font-size: var(--ja-text-heading); line-height: var(--ja-leading-heading); font-weight: var(--ja-weight-bold); letter-spacing: var(--ja-tracking-heading); }
+h3 { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); font-weight: var(--ja-weight-bold); letter-spacing: var(--ja-tracking-heading); }
+h4, h5, h6 { font-size: var(--ja-text-body); line-height: var(--ja-leading-body); font-weight: var(--ja-weight-bold); }
 h1, h2, h3, h4, h5, h6 {
-  line-height: var(--ja-leading-tight);
-  letter-spacing: var(--ja-tracking-heading);
   font-feature-settings: "palt";
-  font-weight: var(--ja-weight-heading);
-  word-break: auto-phrase;               /* Chrome 119+、lang="ja" が要る */
+  word-break: auto-phrase;                     /* JT-07：Chrome 119+、lang="ja" が要る */
   text-wrap: balance;
 }
+.ja-lead { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); font-weight: var(--ja-weight-lead); }
+small, figcaption, .ja-note { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
 button, .ja-label { word-break: auto-phrase; }
 
 /* JT-10：日本語の強調に斜体を使わない */
 em, i, cite, var, dfn { font-style: normal; }
-em, strong { font-weight: var(--ja-weight-strong); }
+em, strong, b { font-weight: var(--ja-weight-bold); }
 
 /* JT-11 */
-.ja-num, table td.num { font-variant-numeric: tabular-nums; }
+.ja-num, td.num { font-variant-numeric: tabular-nums; }
 
 /* JT-12 */
 ruby rt { font-size: 0.5em; }
 
-/* AX-06：フォーカスの印（2px の線と 2px のすき間） */
+/* IR-05：表は横線だけ */
+table { border-collapse: collapse; inline-size: 100%; }
+th, td { padding-block: var(--ja-space-half); padding-inline: 0 var(--ja-space-1); text-align: start; vertical-align: top; border-block-end: 1px solid var(--ja-border-subtle); }
+th { font-weight: var(--ja-weight-bold); border-block-end-color: var(--ja-ink); }
+
+/* AX-06：フォーカスの印（2px の線と 2px のすき間、主の色） */
 :focus { outline: none; }
-:focus-visible {
-  outline: var(--ja-focus-width) solid var(--ja-focus);
-  outline-offset: var(--ja-focus-offset);
-}
-/* AX-06：固定ヘッダーの下にフォーカスが隠れないように（ヘッダーの高さに合わせる） */
-html { scroll-padding-block-start: 5rem; }
+:focus-visible { outline: var(--ja-focus-width) solid var(--ja-focus); outline-offset: var(--ja-focus-offset); }
 
 /* AX-26 */
 .ja-skip {
-  position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem;
-  padding: .5rem 1rem; background: var(--ja-bg); color: var(--ja-ink);
-  border: 2px solid var(--ja-focus); border-radius: var(--ja-radius-md); z-index: 100;
+  position: absolute; inset-inline-start: 16px; inset-block-start: -10rem; z-index: 100;
+  padding: var(--ja-space-half) var(--ja-space-1); background: var(--ja-bg); color: var(--ja-ink);
+  border: 2px solid var(--ja-focus); border-radius: var(--ja-radius-inner);
 }
-.ja-skip:focus { inset-block-start: 1rem; }
+.ja-skip:focus { inset-block-start: 16px; }
 
-/* 読み上げだけに出す文字 */
 .ja-sr-only {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* JW-26・AX-03：本文の中のリンクは下線を付ける */
-a { color: var(--ja-accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+/* JW-26・AX-03：本文の中のリンクは主の色＋下線 */
+a { color: var(--ja-primary); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 
 /* AX-18：動きを減らす設定。移動・拡大・ぼかしをやめ、フェードだけにする */
@@ -325,137 +2175,139 @@ a:hover { text-decoration-thickness: 2px; }
   }
 }
 
-/* AX-22：コントラストを上げる設定。tokens.css 側で色を差し替える。ここでは線を太くする */
-@media (prefers-contrast: more) {
-  :focus-visible { outline-width: 3px; }
-}
+/* AX-22：コントラストを上げる設定。色は tokens.css で差し替え、ここでは線を太くする */
+@media (prefers-contrast: more) { :focus-visible { outline-width: 3px; } }
 
-/* Windows の「ハイコントラスト」（forced-colors）：枠を残す */
+/* Windows のハイコントラスト（forced-colors）：枠を残す */
 @media (forced-colors: active) {
   button, input, select, textarea, [role="switch"] { border: 1px solid ButtonText; }
 }
 
 
-/* ---------- 見本の画面だけの CSS ---------- */
+/* ---------- 見本の画面だけの CSS（縦は 14px＝0.875rem の倍数） ---------- */
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
   animation-duration: 150ms !important; animation-iteration-count: 1 !important;
   transition-property: opacity, color, background-color, border-color !important; transition-duration: 150ms !important;
 }
-body { font-size: var(--ja-font-size-base); }
-.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 6rem; }
-header.bar {
-  position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ja-bg) 92%, transparent);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--ja-border-subtle);
-}
-header.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding-block: .625rem; padding-bottom: .625rem; }
-header.bar h1 { font-size: var(--ja-font-size-base); margin: 0; margin-inline-end: auto; }
-.tools { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
-fieldset.seg { border: 0; padding: 0; margin: 0; display: flex; align-items: center; gap: .5rem; }
-fieldset.seg legend { float: left; font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); margin-inline-end: .25rem; padding: 0; }
-.seg-group { display: inline-flex; border: 1px solid var(--ja-border-control); border-radius: var(--ja-radius-md); overflow: hidden; }
-.seg-group label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: var(--ja-target-min); min-width: 2.75rem; padding: .25rem .625rem; font-size: var(--ja-font-size-sm); cursor: pointer; line-height: 1.3; }
-.seg-group label + label { border-inline-start: 1px solid var(--ja-border-control); }
-.seg-group input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.seg-group input:checked + span { font-weight: 700; }
-.seg-group label:has(input:checked) { background: var(--ja-ink); color: var(--ja-bg); }
-.seg-group label:has(input:focus-visible) { outline: var(--ja-focus-width) solid var(--ja-focus); outline-offset: -4px; }
+
+/* ヘッダーの道具 */
+header.bar { position: sticky; top: 0; z-index: 20; background: var(--ja-bg); border-block-end: 1px solid var(--ja-border-subtle); }
 @media (max-width: 52rem) { header.bar { position: static; } }
-.tool-switch { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--ja-font-size-sm); }
+header.bar .ja-page { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ja-space-half) var(--ja-space-2); padding-block: var(--ja-space-half); }
+.bar-title { font-weight: var(--ja-weight-bold); margin-inline-end: auto; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--ja-space-half) var(--ja-space-1); align-items: center; }
+fieldset.seg { border: 0; padding: 0; margin: 0; display: flex; align-items: center; gap: var(--ja-space-half); }
+fieldset.seg legend { float: left; font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); padding: 0; }
+.seg-group { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--ja-radius-pill); background: var(--ja-surface); }
+.seg-group label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: var(--ja-target-min); min-width: 2.625rem; padding: 0 .75rem; border-radius: var(--ja-radius-pill); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); cursor: pointer; }
+.seg-group input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg-group label:has(input:checked) { background: var(--ja-ink); color: var(--ja-bg); font-weight: var(--ja-weight-bold); }
+.seg-group label:has(input:focus-visible) { outline: var(--ja-focus-width) solid var(--ja-focus); outline-offset: 2px; }
+.tool-switch { display: inline-flex; align-items: center; gap: var(--ja-space-half); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
 
-.intro { padding-block: 2rem 1rem; }
-.intro h2 { font-size: var(--ja-font-size-2xl); margin: 0 0 .5rem; }
-.intro p { color: var(--ja-ink-muted); margin: .25rem 0; max-inline-size: 46em; }
-nav.toc { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin-top: 1rem; font-size: var(--ja-font-size-sm); }
-nav.toc a { display: inline-flex; align-items: center; min-height: var(--ja-target-min); }
+/* 題（1ページに1つ。橙の印はここだけ） */
+.hero { padding-block: var(--ja-space-4) var(--ja-space-2); }
+.mark { display: block; inline-size: 3.5rem; block-size: .4375rem; background: var(--ja-accent); margin-block-end: var(--ja-space-1); }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 3.5rem); }
+.hero .ja-lead { margin-block-start: var(--ja-space-1); }
+.hero .meta { margin-block-start: var(--ja-space-half); color: var(--ja-ink-muted); }
+nav.toc { margin-block-start: var(--ja-space-2); border-block: 1px solid var(--ja-border-subtle); padding-block: var(--ja-space-half); display: flex; flex-wrap: wrap; gap: 0 var(--ja-space-1); }
+nav.toc a { display: inline-flex; align-items: center; min-height: var(--ja-target-min); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
 
-section.c { border-top: 2px solid var(--ja-ink); padding-top: 1.25rem; margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; }
-section.c > h2 { grid-column: 1 / -1; font-size: var(--ja-font-size-xl); margin: 0; }
-section.c > h2 small { font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); font-weight: 400; margin-inline-start: .5rem; letter-spacing: 0; }
-@media (max-width: 52rem) { section.c { grid-template-columns: minmax(0, 1fr); } }
-.demo { border: 1px solid var(--ja-border-subtle); border-radius: var(--ja-radius-lg); padding: 1.25rem; background: var(--ja-bg); }
-.demo + .demo { margin-top: 1rem; }
-.demo h3 { font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); margin: 0 0 .75rem; font-weight: 600; letter-spacing: 0; font-feature-settings: normal; }
+/* IR-02・IR-08：番号つきの見出し → 前置き → 中身 */
+section.sec { margin-block-start: var(--ja-section-gap); }
+section.sec > h2 + .intro { margin-block-start: var(--ja-space-half); color: var(--ja-ink-muted); }
+section.sec > .intro + * { margin-block-start: var(--ja-space-1); }
+section.sec h3 { margin-block: var(--ja-space-2) var(--ja-space-half); }
+.en { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); font-weight: var(--ja-weight-regular); letter-spacing: 0; margin-inline-start: var(--ja-space-half); font-family: var(--ja-font-display); }
+
+/* IR-03：箱は見本だけ */
+.demo { background: var(--ja-surface); border-radius: var(--ja-radius-card); padding: var(--ja-space-2) 1.25rem; }
+.demo + .demo { margin-block-start: var(--ja-space-1); }
+.demo-label { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); font-weight: var(--ja-weight-bold); margin-block-end: var(--ja-space-half); }
 .row { display: flex; flex-wrap: wrap; gap: var(--ja-gap-bezel); align-items: center; }
-.notes { font-size: var(--ja-font-size-sm); line-height: 1.6; }
-.notes h3 { font-size: var(--ja-font-size-sm); margin: 0 0 .5rem; }
-.notes ul { margin: 0 0 1rem; padding-inline-start: 1.2em; }
-.notes li { margin: .25rem 0; }
-.rid { font-family: var(--ja-font-mono); font-size: .8125rem; color: var(--ja-ink-muted); white-space: nowrap; }
-.avoid { border-inline-start: 4px solid var(--ja-danger); background: var(--ja-danger-surface); padding: .5rem .75rem; border-radius: 0 var(--ja-radius-md) var(--ja-radius-md) 0; margin: .5rem 0; }
-.good { border-inline-start: 4px solid var(--ja-success); background: var(--ja-success-surface); padding: .5rem .75rem; border-radius: 0 var(--ja-radius-md) var(--ja-radius-md) 0; margin: .5rem 0; }
-.avoid b, .good b { font-weight: 700; margin-inline-end: .5rem; }
 
-/* ---------- Button ---------- */
+/* IR-04：決まりは区切り線の一覧 */
+ul.rules { list-style: none; padding: 0; border-block-start: 1px solid var(--ja-border-subtle); }
+ul.rules li { display: flex; gap: var(--ja-space-1); justify-content: space-between; align-items: baseline; padding-block: var(--ja-space-half); border-block-end: 1px solid var(--ja-border-subtle); }
+.rid { flex: none; font-family: var(--ja-font-mono); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); white-space: nowrap; }
+/* IR-05：避ける／使うの表 */
+table.vs th:first-child { inline-size: 5.25rem; }
+table.vs td.no::before, table.vs td.yes::before { display: inline-block; inline-size: 1.25rem; font-weight: var(--ja-weight-bold); }
+table.vs td.no::before { content: "×"; color: var(--ja-danger); }
+table.vs td.yes::before { content: "○"; color: var(--ja-success); }
+.try { margin-block-start: var(--ja-space-1); color: var(--ja-ink-muted); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+
+/* ---------- Button（見た目42px・押せる範囲44px、丸） ---------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: var(--ja-control-md); min-width: var(--ja-control-md); padding: 0 1rem;
-  border-radius: var(--ja-radius-md); border: 1px solid transparent;
-  font: inherit; font-weight: var(--ja-weight-strong); line-height: var(--ja-leading-ui); cursor: pointer;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ja-space-half);
+  height: var(--ja-control); min-width: var(--ja-control); padding: 0 1.25rem;
+  border-radius: var(--ja-radius-pill); border: 1px solid transparent;
+  font: inherit; font-weight: var(--ja-weight-bold); line-height: var(--ja-leading-body); letter-spacing: 0; cursor: pointer;
   transition: background-color var(--ja-duration-fast), transform var(--ja-duration-fast);
 }
+.btn::before { content: ""; position: absolute; inset: -2px 0; }  /* 押せる範囲を上下に広げて44px以上 */
 .btn:active:not([aria-disabled="true"]) { transform: scale(.98); }
-.btn-primary { background: var(--ja-accent); color: var(--ja-on-accent); }
-.btn-primary:hover { background: color-mix(in srgb, var(--ja-accent) 88%, var(--ja-ink)); }
+.btn-primary { background: var(--ja-primary); color: var(--ja-on-primary); }
+.btn-primary:hover { background: color-mix(in srgb, var(--ja-primary) 86%, var(--ja-ink)); }
 .btn-secondary { background: var(--ja-bg); color: var(--ja-ink); border-color: var(--ja-border-control); }
-.btn-secondary:hover { background: var(--ja-surface); }
+.btn-secondary:hover { border-color: var(--ja-ink); }
 .btn-destructive { background: var(--ja-danger); color: var(--ja-on-danger); }
-.btn-ghost { background: transparent; color: var(--ja-accent); }
-.btn-ghost:hover { background: var(--ja-surface); }
-.btn-sm { min-height: var(--ja-control-sm); min-width: var(--ja-control-sm); padding: 0 .75rem; font-size: var(--ja-font-size-sm); }
-.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ja-primary); padding-inline: .75rem; }
+.btn-ghost:hover { text-decoration: underline; text-underline-offset: .2em; }
+.btn-sm { height: var(--ja-control-sm); min-width: var(--ja-control-sm); padding: 0 .875rem; font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.btn-sm::before { inset: 0; }
+.btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .btn[aria-busy="true"] { cursor: progress; }
-.btn-icon { padding: 0; width: var(--ja-control-md); }
+.btn-icon { padding: 0; width: var(--ja-control); }
 .spinner { width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.hint { font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); margin: .375rem 0 0; }
+.hint { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); margin-block-start: var(--ja-space-half); }
 
 /* ---------- Field ---------- */
-form.f { display: grid; gap: 1.25rem; }
-.field label { display: flex; align-items: center; gap: .5rem; font-weight: var(--ja-weight-strong); line-height: var(--ja-leading-ui); }
-.tag { display: inline-flex; align-items: center; font-size: .75rem; font-weight: 700; line-height: 1; padding: .2rem .375rem; border-radius: 4px; border: 1px solid currentColor; }
-.tag.opt { font-weight: 400; color: var(--ja-ink-muted); }
+form.f { display: grid; gap: var(--ja-space-2); }
+.field label { display: flex; align-items: center; gap: var(--ja-space-half); font-weight: var(--ja-weight-bold); }
+.tag { display: inline-flex; align-items: center; padding: 0 .5rem; border-radius: var(--ja-radius-pill); border: 1px solid currentColor; font-size: var(--ja-text-note); line-height: 1.1875rem; font-weight: var(--ja-weight-bold); }
+.tag.opt { font-weight: var(--ja-weight-regular); color: var(--ja-ink-muted); }
+.field .hint { margin-block-start: 0; }
 .field input {
-  display: block; width: 100%; margin-top: .375rem; min-height: var(--ja-field); padding: 0 .75rem;
-  font: inherit; font-size: max(1rem, var(--ja-font-size-base)); color: var(--ja-ink); background: var(--ja-bg);
-  border: 1px solid var(--ja-border-control); border-radius: var(--ja-radius-md);
+  display: block; width: 100%; margin-block-start: var(--ja-space-half); height: var(--ja-control); padding: 0 .875rem;
+  font: inherit; font-size: max(1rem, var(--ja-text-body)); color: var(--ja-ink); background: var(--ja-bg);
+  border: 1px solid var(--ja-border-control); border-radius: var(--ja-radius-inner);
 }
-.field input[aria-invalid="true"] { border: 2px solid var(--ja-danger); padding-inline: calc(.75rem - 1px); }
-.field .err { display: flex; gap: .375rem; align-items: flex-start; margin: .375rem 0 0; font-weight: var(--ja-weight-strong); font-size: var(--ja-font-size-sm); line-height: 1.5; }
-.field .err svg { flex: none; width: 1.125rem; height: 1.125rem; margin-top: .1rem; color: var(--ja-danger); }
-.field .err[hidden] { display: none; }
+.field input[aria-invalid="true"] { border: 2px solid var(--ja-danger); padding-inline: calc(.875rem - 1px); }
+.field .err { display: flex; gap: var(--ja-space-half); align-items: flex-start; margin-block-start: var(--ja-space-half); font-weight: var(--ja-weight-bold); }
+.field .err svg { flex: none; width: 1.125rem; height: 1.125rem; margin-top: .3125rem; color: var(--ja-danger); }
 
-/* ---------- Error summary / Alerts ---------- */
-.alert { display: flex; gap: .75rem; border-inline-start: 4px solid; border-radius: 0 var(--ja-radius-md) var(--ja-radius-md) 0; padding: .875rem 1rem; color: var(--ja-ink); }
-.alert svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .15rem; }
-.alert h3, .alert p { margin: 0; }
-.demo .alert h3 { font-size: var(--ja-font-size-base); letter-spacing: 0; color: var(--ja-ink); font-weight: 700; margin: 0; }
-#summary { margin-bottom: 1.25rem; }
-.alert p, .alert ul { font-size: var(--ja-font-size-sm); margin-top: .25rem; }
-.alert ul { padding-inline-start: 1.2em; margin-bottom: 0; }
-.alert-info { border-color: var(--ja-accent); background: var(--ja-info-surface); } .alert-info svg { color: var(--ja-accent); }
+/* ---------- お知らせ・エラーの要約 ---------- */
+.alert { display: flex; gap: var(--ja-space-1); border-inline-start: 4px solid; border-radius: var(--ja-radius-inner); padding: var(--ja-space-1) 1rem; color: var(--ja-ink); background: var(--ja-bg); }
+.alert svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .25rem; }
+.alert .t { font-weight: var(--ja-weight-bold); }
+.alert ul { margin-block-start: var(--ja-space-half); padding-inline-start: 1.2em; }
+.alert-info { border-color: var(--ja-primary); background: var(--ja-info-surface); } .alert-info svg { color: var(--ja-primary); }
 .alert-warning { border-color: var(--ja-warning); background: var(--ja-warning-surface); } .alert-warning svg { color: var(--ja-warning); }
 .alert-error { border-color: var(--ja-danger); background: var(--ja-danger-surface); } .alert-error svg { color: var(--ja-danger); }
 .alert-success { border-color: var(--ja-success); background: var(--ja-success-surface); } .alert-success svg { color: var(--ja-success); }
-.alert + .alert { margin-top: .75rem; }
+.alert + .alert { margin-block-start: var(--ja-space-half); }
+#summary { margin-block-end: var(--ja-space-2); }
 #summary:focus { outline: var(--ja-focus-width) solid var(--ja-focus); outline-offset: 2px; }
 
-/* ---------- Dialog ---------- */
-dialog.cd { border: 1px solid var(--ja-border-subtle); border-radius: var(--ja-radius-lg); padding: 1.5rem; max-width: 28rem; width: calc(100% - 2rem); background: var(--ja-bg); color: var(--ja-ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
-dialog.cd::backdrop { background: rgba(0,0,0,.45); }
+/* ---------- Dialog（影なし、枠線と背景の暗さで分ける） ---------- */
+dialog.cd { border: 1px solid var(--ja-border-control); border-radius: var(--ja-radius-card); padding: var(--ja-space-2); max-width: 28rem; width: calc(100% - 2rem); background: var(--ja-bg); color: var(--ja-ink); }
+dialog.cd::backdrop { background: rgba(22,35,42,.55); }
 dialog.cd[open] { animation: dlg-in var(--ja-duration-base) var(--ja-easing-out); }
 @keyframes dlg-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 html[data-motion="reduce"] dialog.cd[open] { animation-name: fade-in; }
 @media (prefers-reduced-motion: reduce) { dialog.cd[open] { animation-name: fade-in; } }
-dialog.cd h2 { font-size: var(--ja-font-size-lg); margin: 0 0 .5rem; }
-dialog.cd p { margin: 0 0 1.5rem; color: var(--ja-ink-muted); }
+dialog.cd h2 { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); }
+dialog.cd p { margin-block: var(--ja-space-half) var(--ja-space-2); color: var(--ja-ink-muted); }
 dialog.cd .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--ja-gap-bezel); }
 
 /* ---------- Toast ---------- */
-.toast-region { position: fixed; inset-inline: 0; bottom: 1rem; display: grid; justify-items: center; gap: .5rem; z-index: 50; pointer-events: none; padding-inline: 1rem; }
-.toast { pointer-events: auto; display: flex; align-items: center; gap: .75rem; max-width: 32rem; padding: .5rem .5rem .5rem 1rem; border-radius: var(--ja-radius-lg); background: var(--ja-ink); color: var(--ja-bg); box-shadow: 0 8px 30px rgba(0,0,0,.25); animation: toast-in var(--ja-duration-base) var(--ja-easing-out); font-size: var(--ja-font-size-base); }
-.toast .msg { padding-block: .5rem; }
-.toast .btn-t { min-height: var(--ja-control-md); min-width: var(--ja-control-md); padding: 0 .75rem; border-radius: var(--ja-radius-md); border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
-.toast .btn-x { text-decoration: none; font-size: 1.25rem; line-height: 1; padding: 0; }
+.toast-region { position: fixed; inset-inline: 0; bottom: var(--ja-space-1); display: grid; justify-items: center; gap: var(--ja-space-half); z-index: 50; pointer-events: none; padding-inline: 16px; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: var(--ja-space-half); max-width: 32rem; padding: 0 .375rem 0 1.25rem; min-height: 3.5rem; border-radius: var(--ja-radius-pill); background: var(--ja-ink); color: var(--ja-bg); animation: toast-in var(--ja-duration-base) var(--ja-easing-out); }
+.toast .btn-t { position: relative; min-height: var(--ja-target-touch); min-width: var(--ja-target-touch); padding: 0 .75rem; border-radius: var(--ja-radius-pill); border: 0; background: transparent; color: inherit; font: inherit; font-weight: var(--ja-weight-bold); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.toast .btn-x { text-decoration: none; font-size: 1.25rem; padding: 0; }
 .toast :focus-visible { outline-color: var(--ja-bg); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -463,54 +2315,80 @@ html[data-motion="reduce"] .toast { animation-name: fade-in; }
 @media (prefers-reduced-motion: reduce) { .toast { animation-name: fade-in; } }
 
 /* ---------- Switch ---------- */
-.set-list { border: 1px solid var(--ja-border-subtle); border-radius: var(--ja-radius-lg); overflow: hidden; }
-.set-row { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; min-height: var(--ja-target-touch); cursor: pointer; }
-.set-row + .set-row { border-top: 1px solid var(--ja-border-subtle); }
+.set-list { background: var(--ja-bg); border-radius: var(--ja-radius-inner); }
+.set-row { display: flex; align-items: center; gap: var(--ja-space-1); padding: var(--ja-space-1) 1rem; min-height: var(--ja-space-4); cursor: pointer; }
+.set-row + .set-row { border-block-start: 1px solid var(--ja-border-subtle); }
 .set-row .txt { flex: 1; }
-.set-row .ttl { font-weight: var(--ja-weight-strong); line-height: var(--ja-leading-ui); }
-.set-row .dsc { font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); line-height: 1.5; }
-.sw { position: relative; flex: none; width: 51px; height: 31px; border-radius: 999px; border: 0; padding: 0; background: var(--ja-border-control); cursor: pointer; transition: background-color var(--ja-duration-base); }
-.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform var(--ja-duration-base) var(--ja-easing-out); }
-.sw[aria-checked="true"] { background: var(--ja-accent); }
+.set-row .ttl { font-weight: var(--ja-weight-bold); }
+.set-row .dsc { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); }
+.sw { position: relative; flex: none; width: 51px; height: 31px; border-radius: var(--ja-radius-pill); border: 0; padding: 0; background: var(--ja-border-control); cursor: pointer; transition: background-color var(--ja-duration-base); }
+.sw::before { content: ""; position: absolute; inset: -7px -4px; }  /* 押せる範囲 44px 以上 */
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform var(--ja-duration-base) var(--ja-easing-out); }
+.sw[aria-checked="true"] { background: var(--ja-primary); }
 .sw[aria-checked="true"]::after { transform: translateX(20px); }
 .sw .io { position: absolute; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 700; line-height: 1; display: none; }
-.sw .io-on { left: 9px; color: var(--ja-on-accent); } .sw .io-off { right: 8px; color: #fff; }
+.sw .io-on { left: 9px; color: var(--ja-on-primary); } .sw .io-off { right: 8px; color: #fff; }
 html[data-contrast="more"] .sw .io { display: block; }
 @media (prefers-contrast: more) { .sw .io { display: block; } }
 .sw[aria-checked="true"] .io-off, .sw[aria-checked="false"] .io-on { display: none !important; }
 
-/* ---------- Empty ---------- */
-.empty { display: grid; place-items: center; gap: .5rem; text-align: center; padding: 2rem 1rem; }
-.empty svg { width: 72px; height: 72px; color: var(--ja-ink-muted); }
-.empty h3 { font-size: var(--ja-font-size-lg); margin: .25rem 0 0; color: var(--ja-ink); letter-spacing: -.01em; }
-.empty p { margin: 0 0 .75rem; color: var(--ja-ink-muted); font-size: var(--ja-font-size-sm); }
+/* ---------- Empty（左揃え） ---------- */
+.empty { display: grid; justify-items: start; gap: var(--ja-space-half); }
+.empty svg { width: 3.5rem; height: 3.5rem; color: var(--ja-ink-muted); }
+.empty .t { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); font-weight: var(--ja-weight-bold); }
+.empty p { color: var(--ja-ink-muted); }
+.empty .btn { margin-block-start: var(--ja-space-half); }
 
-/* ---------- Typography demo ---------- */
-.narrow { inline-size: 11.5em; border: 1px dashed var(--ja-border-control); padding: .5rem .75rem; border-radius: var(--ja-radius-md); }
-.narrow + .narrow { margin-top: .5rem; }
-.narrow h4 { margin: 0; font-size: var(--ja-font-size-lg); }
-.narrow .off { word-break: normal; text-wrap: wrap; }
-table.price { border-collapse: collapse; width: 100%; font-size: var(--ja-font-size-sm); }
-table.price th, table.price td { padding: .5rem; border-bottom: 1px solid var(--ja-border-subtle); text-align: start; }
-table.price td.num, table.price th.num { text-align: end; }
-code.k { font-family: var(--ja-font-mono); font-size: .8125rem; background: var(--ja-surface); padding: .1rem .3rem; border-radius: 4px; }
+/* ---------- 文字組み ---------- */
+.narrow { inline-size: 11.5em; padding: var(--ja-space-half) .75rem; border-radius: var(--ja-radius-inner); background: var(--ja-bg); }
+.narrow + .narrow { margin-block-start: var(--ja-space-half); }
+.narrow .h { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); font-weight: var(--ja-weight-bold); font-feature-settings: "palt"; letter-spacing: var(--ja-tracking-heading); word-break: auto-phrase; text-wrap: balance; }
+.narrow .h.off { word-break: normal; text-wrap: wrap; }
+.scale { display: grid; gap: var(--ja-space-half); }
+.scale div { display: flex; gap: var(--ja-space-1); align-items: baseline; border-block-end: 1px solid var(--ja-border-subtle); padding-block-end: var(--ja-space-half); }
+.scale span.v { flex: none; inline-size: 5.25rem; font-family: var(--ja-font-mono); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); }
+.s-note { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.s-lead { font-size: var(--ja-text-lead); line-height: var(--ja-leading-lead); font-weight: 500; }
+.s-h { font-size: var(--ja-text-heading); line-height: var(--ja-leading-heading); font-weight: 700; font-feature-settings: "palt"; letter-spacing: -.01em; }
+.s-d { font-family: var(--ja-font-display); font-size: 2.5rem; line-height: 2.625rem; font-weight: 900; letter-spacing: -.02em; font-feature-settings: "palt"; }
+table.price td.num, table.price th.num { text-align: end; padding-inline-end: 0; }
 
-/* ---------- Targets ---------- */
+/* ---------- 押せる大きさ ---------- */
 html[data-show-targets] button, html[data-show-targets] a, html[data-show-targets] .seg-group label, html[data-show-targets] input { box-shadow: 0 0 0 2px var(--ja-danger) !important; }
-.tgt-row { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-.tgt { display: grid; justify-items: start; gap: .25rem; font-size: var(--ja-font-size-sm); }
-.tiny-row { display: flex; gap: 10px; }
-.tiny { position: relative; width: 16px; height: 16px; min-width: 0; min-height: 0; padding: 0; border-radius: 4px; border: 1px solid var(--ja-border-control); background: var(--ja-surface); cursor: pointer; }
+html[data-show-targets] .btn::before, html[data-show-targets] .sw::before { outline: 1px dashed var(--ja-danger); }
+.tgt-row { display: flex; align-items: flex-end; gap: var(--ja-space-2); flex-wrap: wrap; }
+.tgt { display: grid; justify-items: start; gap: var(--ja-space-half); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.tiny-row { display: flex; gap: 10px; padding-block: 4px; }
+.tiny { position: relative; width: 16px; height: 16px; padding: 0; border-radius: 4px; border: 1px solid var(--ja-border-control); background: var(--ja-bg); cursor: pointer; }
 .tiny::before { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%,-50%); border: 1px dashed var(--ja-ink-muted); border-radius: 50%; pointer-events: none; }
-footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-border-subtle); font-size: var(--ja-font-size-sm); color: var(--ja-ink-muted); }
+/* ---------- 色のプリセット ---------- */
+.sel { height: var(--ja-target-min); min-width: 9rem; padding: 0 .5rem; border-radius: var(--ja-radius-pill); border: 1px solid var(--ja-border-control); background: var(--ja-bg); color: var(--ja-ink); font: inherit; font-size: var(--ja-text-note); }
+html[data-chroma="2"] .only3, html[data-chroma="2"] .only4, html[data-chroma="3"] .only4 { display: none !important; }
+.sw-group + .sw-group { margin-block-start: var(--ja-space-1); }
+.sw-h { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); }
+.sw-row { display: flex; flex-wrap: wrap; gap: var(--ja-space-half); margin-block-start: var(--ja-space-half); }
+.swc { display: grid; gap: 0; min-inline-size: 6.5rem; font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.swc i { display: block; block-size: 2.625rem; border-radius: var(--ja-radius-inner); box-shadow: inset 0 0 0 1px var(--ja-border-subtle); margin-block-end: .4375rem; }
+.swc i.derived { outline: 1.5px dashed var(--ja-border-control); outline-offset: -1.5px; }
+.swc b { font-weight: var(--ja-weight-bold); }
+.swc span { color: var(--ja-ink-muted); font-family: var(--ja-font-mono); }
+.chip { display: inline-flex; align-items: center; height: var(--ja-control-sm); padding: 0 .875rem; border-radius: var(--ja-radius-pill); font-size: var(--ja-text-note); font-weight: var(--ja-weight-bold); }
+.c-accent { background: var(--ja-accent-fill); color: var(--ja-on-accent); }
+.c-secondary { background: var(--ja-secondary-fill); color: var(--ja-on-secondary); }
+.c-tertiary { background: var(--ja-tertiary-fill); color: var(--ja-on-tertiary); }
+.bars { display: grid; gap: var(--ja-space-half); margin-block-start: var(--ja-space-2); }
+.bar { display: grid; grid-template-columns: 2.625rem 1fr; align-items: center; gap: var(--ja-space-half); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.bar-v { display: block; block-size: 1.3125rem; inline-size: var(--w); border-radius: 0 var(--ja-radius-inner) var(--ja-radius-inner) 0; }
+
+footer.ft { margin-block: var(--ja-section-gap) var(--ja-space-4); padding-block-start: var(--ja-space-1); border-block-start: 1px solid var(--ja-border-subtle); color: var(--ja-ink-muted); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
 </style>
 </head>
 <body>
 <a class="ja-skip" href="#main">本文へ移動</a>
 
 <header class="bar">
-  <div class="wrap">
-    <h1>部品の見本</h1>
+  <div class="ja-page">
+    <span class="bar-title">部品の見本</span>
     <div class="tools">
       <fieldset class="seg">
         <legend>テーマ</legend>
@@ -528,6 +2406,15 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
           <label><input type="radio" name="scale" value="200"><span>200%</span></label>
         </div>
       </fieldset>
+      <span class="tool-switch"><label for="t-palette">パレット</label><select id="t-palette" class="sel"></select></span>
+      <fieldset class="seg">
+        <legend>色の数</legend>
+        <div class="seg-group">
+          <label><input type="radio" name="chroma" value="2" checked><span>2色</span></label>
+          <label><input type="radio" name="chroma" value="3"><span>3色</span></label>
+          <label><input type="radio" name="chroma" value="4"><span>4色</span></label>
+        </div>
+      </fieldset>
       <span class="tool-switch"><span id="t-motion">動きを減らす</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-motion" data-toggle="motion"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
       <span class="tool-switch"><span id="t-contrast">コントラストを上げる</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-contrast" data-toggle="contrast"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
       <span class="tool-switch"><span id="t-targets">押せる範囲を表示</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-targets" data-toggle="targets"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
@@ -535,65 +2422,63 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
   </div>
 </header>
 
-<main id="main" class="wrap">
-  <div class="intro">
-    <h2>日本語の UI 文 × アクセシビリティ</h2>
-    <p>クラやん版の補強資料（ja-a11y）に書いた部品を、素の HTML・CSS・JavaScript で作った見本です。右上の切り替えで、テーマ・文字の大きさ・動き・コントラストを変えて確かめられます。</p>
-    <p>Tab キーだけで最後まで操作できます。灰色の小さな文字（例：<span class="rid">AX-14</span>）は、仕様書の規則の ID です。</p>
+<main id="main" class="ja-page">
+  <div class="hero">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>日本語の UI 文 × アクセシビリティ</h1>
+    <p class="ja-lead">クラやん版 ja-a11y の部品を、素の HTML・CSS・JavaScript で作った見本です。</p>
+    <p class="meta">文字組みはスイスデザイン、組み立ては報告書 HTML、下限はアクセシビリティ。右上の切り替えで、テーマ・文字の大きさ・動き・コントラストを変えて確かめられます。灰色の英数字（例：AX-14）は仕様書の規則の ID です。</p>
     <nav class="toc" aria-label="この画面の目次">
-      <a href="#c-button">ボタン</a><a href="#c-field">入力欄とエラー</a><a href="#c-dialog">確認ダイアログ</a><a href="#c-toast">通知</a><a href="#c-switch">設定のスイッチ</a><a href="#c-alert">お知らせ</a><a href="#c-empty">空の状態</a><a href="#c-link">リンク</a><a href="#c-type">文字組み</a><a href="#c-target">押せる大きさ</a>
+      <a href="#c-button">1. ボタン</a><a href="#c-field">2. 入力欄とエラー</a><a href="#c-dialog">3. 確認ダイアログ</a><a href="#c-toast">4. 通知</a><a href="#c-switch">5. 設定のスイッチ</a><a href="#c-alert">6. お知らせ</a><a href="#c-empty">7. 空の状態</a><a href="#c-link">8. リンク</a><a href="#c-type">9. 文字組み</a><a href="#c-target">10. 押せる大きさ</a><a href="#c-palette">11. 色のプリセット</a>
     </nav>
   </div>
 
-  <!-- ===== Button ===== -->
-  <section class="c" id="c-button" aria-labelledby="h-button">
-    <h2 id="h-button">ボタン<small>Button</small></h2>
-    <div>
-      <div class="demo">
-        <h3>種類</h3>
-        <div class="row">
-          <button type="button" class="btn btn-primary" data-save>保存</button>
-          <button type="button" class="btn btn-secondary">キャンセル</button>
-          <button type="button" class="btn btn-destructive" data-open-confirm>削除</button>
-          <button type="button" class="btn btn-ghost">詳しく見る</button>
-          <button type="button" class="btn btn-secondary btn-icon" aria-label="閉じる"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
+  <!-- 1 -->
+  <section class="sec" id="c-button" aria-labelledby="h-button">
+    <h2 id="h-button">1. ボタン<span class="en">Button</span></h2>
+    <p class="intro">押すと起きることを、短い名詞で書く。見た目は42px、押せる範囲は44px。</p>
+    <div class="demo">
+      <p class="demo-label">種類</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary" data-save>保存</button>
+        <button type="button" class="btn btn-secondary">キャンセル</button>
+        <button type="button" class="btn btn-destructive" data-open-confirm>削除</button>
+        <button type="button" class="btn btn-ghost">詳しく見る</button>
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="閉じる"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
-      <div class="demo">
-        <h3>大きさ（44px と 32px）</h3>
-        <div class="row">
-          <button type="button" class="btn btn-primary">送信</button>
-          <button type="button" class="btn btn-secondary btn-sm">編集</button>
-          <button type="button" class="btn btn-secondary btn-sm">複製</button>
-        </div>
-      </div>
-      <div class="demo">
-        <h3>使用できない（理由を読ませる）</h3>
+    </div>
+    <div class="demo">
+      <p class="demo-label">大きさ（42px と 28px）と、使用できない状態</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary">送信</button>
+        <button type="button" class="btn btn-secondary btn-sm">編集</button>
+        <button type="button" class="btn btn-secondary btn-sm">複製</button>
         <button type="button" class="btn btn-primary" aria-disabled="true" aria-describedby="why-publish" data-unavailable>公開</button>
-        <p class="hint" id="why-publish">公開するには、タイトルを入力してください。</p>
       </div>
+      <p class="hint" id="why-publish">公開するには、タイトルを入力してください。</p>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>ラベルは押すと起きることを、サ変名詞で短く（保存・削除・送信）<span class="rid">JW-06・D4</span></li>
-        <li>末尾に句点を付けない <span class="rid">JW-18</span></li>
-        <li>「保存」を押すと「保存中…」に替わり、aria-busy が付く。終わったら通知で知らせる <span class="rid">AX-13</span></li>
-        <li>押せないボタンは disabled にせず aria-disabled にして、フォーカスを残したまま理由を読ませる</li>
-        <li>アイコンだけのボタンは aria-label（「閉じる」）<span class="rid">AX-16</span></li>
-        <li>44px が既定、32px の小さいボタンも押せる範囲は 24px 以上 <span class="rid">AX-04</span></li>
-      </ul>
-      <div class="avoid"><b>避ける</b>削除の確認に「OK」「はい」、ラベルの「保存する。」「クリック！」</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>ラベルは押すと起きることを、名詞で短く（保存・削除・送信）。末尾に句点を付けない</span><span class="rid">JW-06・JW-18</span></li>
+      <li><span>「保存」を押すと「保存中…」に替わり aria-busy が付く。終わったら通知で知らせる</span><span class="rid">AX-13</span></li>
+      <li><span>押せないボタンは aria-disabled にして、フォーカスを残したまま理由を読ませる</span><span class="rid">AX-07</span></li>
+      <li><span>アイコンだけのボタンには aria-label（「閉じる」）</span><span class="rid">AX-16</span></li>
+      <li><span>見た目は14の倍数（42px・28px）、押せる範囲は44px・24px以上。丸いボタン</span><span class="rid">AX-04・JT-15・IR-07</span></li>
+    </ul>
+    <table class="vs"><thead><tr><th scope="col">区分</th><th scope="col">例</th></tr></thead><tbody>
+      <tr><td>避ける</td><td class="no">削除の確認に「OK」「はい」、ラベルの「保存する。」「クリック！」</td></tr>
+      <tr><td>使う</td><td class="yes">「保存」「削除」「送信」「新しい記事を書く」</td></tr>
+    </tbody></table>
   </section>
 
-  <!-- ===== Field ===== -->
-  <section class="c" id="c-field" aria-labelledby="h-field">
-    <h2 id="h-field">入力欄とエラー<small>TextField ＋ ErrorSummary</small></h2>
+  <!-- 2 -->
+  <section class="sec" id="c-field" aria-labelledby="h-field">
+    <h2 id="h-field">2. 入力欄とエラー<span class="en">TextField ＋ ErrorSummary</span></h2>
+    <p class="intro">何も入れずに「送信」を押すと、先頭に要約が出てフォーカスが移ります。</p>
     <div class="demo">
       <div id="summary" class="alert alert-error" tabindex="-1" hidden aria-labelledby="summary-title">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke-linecap="round"/></svg>
-        <div><h3 id="summary-title"></h3><ul id="summary-list"></ul></div>
+        <div><div class="t" id="summary-title"></div><ul id="summary-list"></ul></div>
       </div>
       <form class="f" id="form" novalidate>
         <div class="field">
@@ -621,75 +2506,69 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
         <div><button type="submit" class="btn btn-primary">送信</button></div>
       </form>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>見えるラベル。プレースホルダーをラベルにしない <span class="rid">AX-07</span></li>
-        <li>必須は「必須」と文字で。任意の項目は「任意」<span class="rid">AX-08</span></li>
-        <li>エラーは欄を離れたときか送信したときに出す。入力中には出さない</li>
-        <li>エラーは文字＋三角の形。色を消しても分かる <span class="rid">AX-03・AX-09</span></li>
-        <li>送信すると先頭に要約が出てフォーカスが移る。リンクで欄に飛べる <span class="rid">AX-09</span></li>
-        <li>全角の数字・ハイフン・前後の空白は、エラーにせずコードで直す <span class="rid">AX-10</span></li>
-        <li>読み上げは「ラベル → 必須 → エラー → 補足」の順（aria-describedby にエラーを先に並べる）</li>
-        <li>入力欄の文字は16px以上（iOS で入力時に拡大されない）</li>
-      </ul>
-      <div class="avoid"><b>避ける</b>「入力内容に誤りがあります」「不正な値です」「赤字の項目を確認してください」</div>
-      <div class="good"><b>使う</b>「7桁の数字で入力してください（例：1500001）」</div>
-      <p>試し方：何も入れずに「送信」を押す → 要約からリンクで欄へ → 郵便番号に「１５０－０００１」と入れて欄を離れる。</p>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>見えるラベル。プレースホルダーをラベルにしない</span><span class="rid">AX-07</span></li>
+      <li><span>必須は「必須」と文字で。任意の項目は「任意」</span><span class="rid">AX-08</span></li>
+      <li><span>エラーは欄を離れたときか送信したときに出す。入力中には出さない</span><span class="rid">AX-09</span></li>
+      <li><span>エラーは本文と同じ16pxの太字＋三角の形。色を消しても分かる</span><span class="rid">AX-03・JT-02</span></li>
+      <li><span>読み上げは「ラベル → 必須 → エラー → 補足」の順</span><span class="rid">AX-07</span></li>
+      <li><span>全角の数字・ハイフン・前後の空白は、エラーにせずコードで直す</span><span class="rid">AX-10</span></li>
+    </ul>
+    <table class="vs"><thead><tr><th scope="col">区分</th><th scope="col">例</th></tr></thead><tbody>
+      <tr><td>避ける</td><td class="no">「入力内容に誤りがあります」「不正な値です」「赤字の項目を確認してください」</td></tr>
+      <tr><td>使う</td><td class="yes">「7桁の数字で入力してください（例：1500001）」</td></tr>
+    </tbody></table>
+    <p class="try">試し方：要約のリンクから欄へ移る → 郵便番号に「１５０－０００１」と入れて欄を離れる。</p>
   </section>
 
-  <!-- ===== Dialog ===== -->
-  <section class="c" id="c-dialog" aria-labelledby="h-dialog">
-    <h2 id="h-dialog">確認ダイアログ<small>ConfirmDialog</small></h2>
+  <!-- 3 -->
+  <section class="sec" id="c-dialog" aria-labelledby="h-dialog">
+    <h2 id="h-dialog">3. 確認ダイアログ<span class="en">ConfirmDialog</span></h2>
+    <p class="intro">取り消せない操作の前に、何が起きるかを確かめる。</p>
     <div class="demo">
-      <h3>取り消せない操作</h3>
       <button type="button" class="btn btn-secondary" data-open-confirm>下書きを削除</button>
       <dialog class="cd" id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
         <h2 id="confirm-title">この下書きを削除しますか？</h2>
         <p id="confirm-desc">削除すると元に戻せません。</p>
         <div class="actions">
-          <button type="button" class="btn btn-secondary" value="cancel" autofocus data-close>キャンセル</button>
-          <button type="button" class="btn btn-destructive" value="confirm" data-confirm>削除</button>
+          <button type="button" class="btn btn-secondary" autofocus data-close>キャンセル</button>
+          <button type="button" class="btn btn-destructive" data-confirm>削除</button>
         </div>
       </dialog>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>見出しは質問、本文は結果、ボタンは動詞 <span class="rid">JW-06・JW-03</span></li>
-        <li>開いたときのフォーカスは「キャンセル」。Enter の連打で消えない <span class="rid">AX-14</span></li>
-        <li>Esc で閉じ、開いたボタンにフォーカスが戻る。後ろは操作できない（showModal）<span class="rid">AX-15</span></li>
-        <li>「動きを減らす」ではフェードだけで出る <span class="rid">AX-18</span></li>
-      </ul>
-      <div class="avoid"><b>避ける</b>見出し「確認」、ボタン「OK」「はい／いいえ」</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>見出しは質問、本文は結果、ボタンは動作の名前</span><span class="rid">JW-06・JW-03</span></li>
+      <li><span>開いたときのフォーカスは「キャンセル」。Enter の連打で消えない</span><span class="rid">AX-14</span></li>
+      <li><span>Esc で閉じ、開いたボタンにフォーカスが戻る。後ろは操作できない</span><span class="rid">AX-15</span></li>
+      <li><span>影を使わず、枠線と背景の暗さで分ける</span><span class="rid">IR-07</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Toast ===== -->
-  <section class="c" id="c-toast" aria-labelledby="h-toast">
-    <h2 id="h-toast">通知<small>Toast（role="status"）</small></h2>
+  <!-- 4 -->
+  <section class="sec" id="c-toast" aria-labelledby="h-toast">
+    <h2 id="h-toast">4. 通知<span class="en">Toast</span></h2>
+    <p class="intro">終わった操作の結果を、作業を止めずに知らせる。</p>
     <div class="demo">
-      <h3>出してみる</h3>
       <div class="row">
         <button type="button" class="btn btn-secondary" data-toast="plain">保存の通知</button>
         <button type="button" class="btn btn-secondary" data-toast="undo">元に戻せる通知</button>
       </div>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>文は過去形で短く、句点なし（「下書きを保存しました」）<span class="rid">JW-18</span></li>
-        <li>入れ物は最初から画面にある role="status"。フォーカスを奪わずに読み上げる <span class="rid">AX-13</span></li>
-        <li>操作ボタンのない通知は6秒。マウスを重ねる・フォーカスしている間は消えない</li>
-        <li>「元に戻す」がある通知は自動で消さない。閉じるボタンで消す <span class="rid">AX-20</span></li>
-      </ul>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>文は過去形で短く、句点なし（「下書きを保存しました」）</span><span class="rid">JW-18</span></li>
+      <li><span>入れ物は最初から画面にある role="status"。フォーカスを奪わずに読み上げる</span><span class="rid">AX-13</span></li>
+      <li><span>操作ボタンのない通知は6秒。マウスを重ねる・フォーカスしている間は消えない</span><span class="rid">AX-20</span></li>
+      <li><span>「元に戻す」がある通知は自動で消さない</span><span class="rid">AX-20</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Switch ===== -->
-  <section class="c" id="c-switch" aria-labelledby="h-switch">
-    <h2 id="h-switch">設定のスイッチ<small>Switch（role="switch"）</small></h2>
+  <!-- 5 -->
+  <section class="sec" id="c-switch" aria-labelledby="h-switch">
+    <h2 id="h-switch">5. 設定のスイッチ<span class="en">Switch</span></h2>
+    <p class="intro">すぐ反映する設定を、オンかオフにする。行のどこを押しても切り替わります。</p>
     <div class="demo">
       <div class="set-list">
         <div class="set-row" data-row>
@@ -702,138 +2581,176 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
         </div>
       </div>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>ラベルは機能の名前、説明は何が変わるか。状態は「オン／オフ」<span class="rid">JW-09</span></li>
-        <li>つまみの位置でも状態が分かる。「コントラストを上げる」では I／O の印が出る <span class="rid">AX-23・AX-22</span></li>
-        <li>行のどこを押しても切り替わる（押せる範囲は44px以上）<span class="rid">AX-04</span></li>
-        <li>すぐ反映する設定だけ。保存ボタンが要るならチェックボックスにする</li>
-      </ul>
-      <div class="avoid"><b>避ける</b>ラベル「位置情報を有効化する」、オフの地を薄い灰色だけにする</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>ラベルは機能の名前、説明は何が変わるか。状態は「オン／オフ」</span><span class="rid">JW-09</span></li>
+      <li><span>つまみの位置でも分かる。「コントラストを上げる」では I／O の印が出る</span><span class="rid">AX-23・AX-22</span></li>
+      <li><span>オンの地は主の色（Deep Sea Green）、オフの地は輪郭の色（3:1以上）</span><span class="rid">IR-06・AX-02</span></li>
+      <li><span>保存ボタンが要る設定なら、スイッチではなくチェックボックスにする</span><span class="rid">AX-23</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Alert ===== -->
-  <section class="c" id="c-alert" aria-labelledby="h-alert">
-    <h2 id="h-alert">お知らせ<small>InlineAlert</small></h2>
+  <!-- 6 -->
+  <section class="sec" id="c-alert" aria-labelledby="h-alert">
+    <h2 id="h-alert">6. お知らせ<span class="en">InlineAlert</span></h2>
+    <p class="intro">種類は色だけでなく、形の違うアイコンと見出しの言葉で示す。</p>
     <div class="demo">
-      <div class="alert alert-info"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><div><h3>メンテナンスのお知らせ</h3><p>12月10日（木）2:00〜4:00 は、記事を保存できません。</p></div></div>
-      <div class="alert alert-warning"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke-linecap="round"/></svg><div><h3>注意：画像の説明がありません</h3><p>3枚の画像に説明（alt）がありません。読み上げで内容が伝わりません。</p></div></div>
-      <div class="alert alert-error"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke-linecap="round"/></svg><div><h3>エラー：公開できませんでした</h3><p>通信が切れています。接続を確かめて、もう一度お試しください。</p></div></div>
-      <div class="alert alert-success"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>公開しました</h3><p>記事は誰でも読める状態です。</p></div></div>
+      <div class="alert alert-info"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><div><div class="t">メンテナンスのお知らせ</div><p>12月10日（木）2:00〜4:00 は、記事を保存できません。</p></div></div>
+      <div class="alert alert-warning"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke-linecap="round"/></svg><div><div class="t">注意：画像の説明がありません</div><p>3枚の画像に説明（alt）がありません。読み上げで内容が伝わりません。</p></div></div>
+      <div class="alert alert-error"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke-linecap="round"/></svg><div><div class="t">エラー：公開できませんでした</div><p>通信が切れています。接続を確かめて、もう一度お試しください。</p></div></div>
+      <div class="alert alert-success"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="t">公開しました</div><p>記事は誰でも読める状態です。</p></div></div>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>種類は色だけでなく、形の違うアイコンと見出しの言葉（「注意：」「エラー：」）でも示す <span class="rid">AX-03</span></li>
-        <li>文字は本文の色（--ja-ink）。色の付いた文字にしない <span class="rid">AX-01</span></li>
-        <li>最初から画面にあるお知らせには role を付けない。あとから出るものだけ status か alert</li>
-        <li>日付は「12月10日（木）」、時刻は24時間制 <span class="rid">JW-16</span></li>
-      </ul>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>案内は主の色、注意は黄、失敗は赤、完了は緑。青は足さない</span><span class="rid">IR-06</span></li>
+      <li><span>文字は本文の色。色の付いた文字にしない</span><span class="rid">AX-01</span></li>
+      <li><span>最初から画面にあるお知らせには role を付けない。あとから出るものだけ status か alert</span><span class="rid">AX-13</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Empty ===== -->
-  <section class="c" id="c-empty" aria-labelledby="h-empty">
-    <h2 id="h-empty">空の状態<small>EmptyState</small></h2>
+  <!-- 7 -->
+  <section class="sec" id="c-empty" aria-labelledby="h-empty">
+    <h2 id="h-empty">7. 空の状態<span class="en">EmptyState</span></h2>
+    <p class="intro">何もない理由と、次の一手を1つ。中央に寄せず、左の軸に揃える。</p>
     <div class="demo">
       <div class="empty">
-        <svg aria-hidden="true" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="10" width="44" height="52" rx="6"/><path d="M24 26h24M24 36h24M24 46h14" stroke-linecap="round"/></svg>
-        <h3>まだ下書きがありません</h3>
+        <svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="6" width="36" height="44" rx="4"/><path d="M18 20h20M18 28h20M18 36h12" stroke-linecap="round"/></svg>
+        <div class="t">まだ下書きがありません</div>
         <p>書きかけの記事は、ここに自動で保存されます。</p>
         <button type="button" class="btn btn-primary">新しい記事を書く</button>
       </div>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>何もない理由と、次の一手を1つ。ボタンは動詞 <span class="rid">JW-03・JW-06</span></li>
-        <li>絵は飾りなので読み上げない（aria-hidden）<span class="rid">AX-16</span></li>
-      </ul>
-      <div class="avoid"><b>避ける</b>「データがありません」「簡単に始められます！」</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>ボタンは動作の名前</span><span class="rid">JW-06</span></li>
+      <li><span>左揃え（中央揃えにしない）</span><span class="rid">JT-16</span></li>
+      <li><span>絵は飾りなので読み上げない（aria-hidden）</span><span class="rid">AX-16</span></li>
+    </ul>
+    <table class="vs"><thead><tr><th scope="col">区分</th><th scope="col">例</th></tr></thead><tbody>
+      <tr><td>避ける</td><td class="no">「データがありません」「簡単に始められます！」</td></tr>
+      <tr><td>使う</td><td class="yes">「まだ下書きがありません」＋「新しい記事を書く」</td></tr>
+    </tbody></table>
   </section>
 
-  <!-- ===== Link ===== -->
-  <section class="c" id="c-link" aria-labelledby="h-link">
-    <h2 id="h-link">リンク<small>TextLink</small></h2>
+  <!-- 8 -->
+  <section class="sec" id="c-link" aria-labelledby="h-link">
+    <h2 id="h-link">8. リンク<span class="en">TextLink</span></h2>
+    <p class="intro">リンクの文字だけで行き先が分かるようにする。</p>
     <div class="demo ja-prose">
       <p>このサイトの取り組みは、<a href="#c-link">アクセシビリティの方針</a>にまとめています。</p>
       <p><a href="#c-link">Apple のヒューマンインターフェイスガイドライン<span class="ja-sr-only">（新しいタブで開きます）</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="margin-inline-start:.25em;vertical-align:-1px"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
     </div>
-    <div class="notes">
-      <h3>決まり</h3>
-      <ul>
-        <li>リンクの文字だけで行き先が分かる <span class="rid">JW-26</span></li>
-        <li>本文の中のリンクは下線付き（色だけにしない）<span class="rid">AX-03</span></li>
-        <li>別タブで開くなら、印と読み上げ用の文字で伝える</li>
-      </ul>
-      <div class="avoid"><b>避ける</b>「詳しくは<u>こちら</u>」</div>
-    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>本文の中のリンクは主の色＋下線（色だけにしない）</span><span class="rid">JW-26・AX-03</span></li>
+      <li><span>別タブで開くなら、印と読み上げ用の文字で伝える</span><span class="rid">AX-16</span></li>
+    </ul>
+    <table class="vs"><thead><tr><th scope="col">区分</th><th scope="col">例</th></tr></thead><tbody>
+      <tr><td>避ける</td><td class="no">「詳しくはこちら」</td></tr>
+      <tr><td>使う</td><td class="yes">「アクセシビリティの方針を読む」</td></tr>
+    </tbody></table>
   </section>
 
-  <!-- ===== Typography ===== -->
-  <section class="c" id="c-type" aria-labelledby="h-type">
-    <h2 id="h-type">文字組み<small>base.css</small></h2>
-    <div>
-      <div class="demo ja-prose">
-        <h3>本文（16px・行の高さ1.7・ベタ組み・1行40字まで）</h3>
-        <p>VoiceOverがオンのときは、画面を左右にスワイプして項目を順に選び、ダブルタップで決定します。和文と英字の間には手で空白を入れず、間隔はブラウザに任せます（Safari 18.4 以降の text-autospace）。「閉じ括弧」や句読点、小さい「ゃ」「っ」は行頭に来ません。</p>
-        <p>読みにくい語には<ruby>瞥見<rt>べっけん</rt></ruby>のように読みを付けられます。強調は<strong>太字</strong>で、<em>em 要素も斜体にしません</em>。</p>
-      </div>
-      <div class="demo">
-        <h3>見出しの折り返し（狭い幅）</h3>
-        <div class="narrow"><h4>すべての人が使いやすい画面を作る</h4><p class="hint">文節で折り返す（auto-phrase）</p></div>
-        <div class="narrow"><h4 class="off">すべての人が使いやすい画面を作る</h4><p class="hint">指定しない場合</p></div>
-      </div>
-    </div>
-    <div>
-      <div class="demo">
-        <h3>日付・時刻・金額（コードで整える）</h3>
-        <table class="price">
-          <thead><tr><th scope="col">項目</th><th scope="col" class="num">表示</th></tr></thead>
-          <tbody>
-            <tr><td>今日の日付</td><td class="num" id="fmt-date"></td></tr>
-            <tr><td>時刻（24時間制）</td><td class="num" id="fmt-time"></td></tr>
-            <tr><td>金額</td><td class="num" id="fmt-yen"></td></tr>
-            <tr><td>大きな数</td><td class="num" id="fmt-big"></td></tr>
-            <tr><td>機械向けの日付（ISO 8601）</td><td class="num" id="fmt-iso"></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="notes" style="margin-top:1rem">
-        <ul>
-          <li>lang="ja"。英語だけの段落には lang="en" <span class="rid">JT-01</span></li>
-          <li>見出しは palt と −0.01em、本文はベタ組み <span class="rid">JT-05・D6</span></li>
-          <li>表の数字は tabular-nums で桁をそろえる <span class="rid">JT-11</span></li>
-          <li>日付は Intl.DateTimeFormat の部品から「（日）」の全角括弧で組む <span class="rid">JW-16</span></li>
-        </ul>
+  <!-- 9 -->
+  <section class="sec" id="c-type" aria-labelledby="h-type">
+    <h2 id="h-type">9. 文字組み<span class="en">base.css</span></h2>
+    <p class="intro">大きさは5段階だけ。行送りはすべて14pxの倍数。</p>
+    <div class="demo">
+      <p class="demo-label">5段階（大きさ / 行送り）</p>
+      <div class="scale">
+        <div><span class="v">40–84/1.08</span><span class="s-d">題</span></div>
+        <div><span class="v">30 / 42</span><span class="s-h">見出し</span></div>
+        <div><span class="v">20 / 28</span><span class="s-lead">リード・小見出し</span></div>
+        <div><span class="v">16 / 28</span><span>本文・入力欄・ボタン</span></div>
+        <div><span class="v">13 / 21</span><span class="s-note">注・キャプション・補足</span></div>
       </div>
     </div>
+    <div class="demo ja-prose">
+      <p class="demo-label">本文（16/28・字間0.01em・1行35字まで・左揃え）</p>
+      <p>VoiceOverがオンのときは、画面を左右にスワイプして項目を順に選び、ダブルタップで決定します。和文と英字の間には手で空白を入れず、間隔はブラウザに任せます（Safari 18.4 以降の text-autospace）。「閉じ括弧」や句読点、小さい「ゃ」「っ」は行頭に来ません。</p>
+      <p>読みにくい語には<ruby>瞥見<rt>べっけん</rt></ruby>のように読みを付けられます。強調は<strong>太字</strong>で、<em>em 要素も斜体にしません</em>。</p>
+    </div>
+    <div class="demo">
+      <p class="demo-label">見出しの折り返し（狭い幅）</p>
+      <div class="narrow"><div class="h">すべての人が使いやすい画面を作る</div><p class="hint">文節で折り返す（auto-phrase）</p></div>
+      <div class="narrow"><div class="h off">すべての人が使いやすい画面を作る</div><p class="hint">指定しない場合</p></div>
+    </div>
+    <div class="demo">
+      <p class="demo-label">日付・時刻・金額（コードで整える）</p>
+      <table class="price">
+        <thead><tr><th scope="col">項目</th><th scope="col" class="num">表示</th></tr></thead>
+        <tbody>
+          <tr><td>今日の日付</td><td class="num" id="fmt-date"></td></tr>
+          <tr><td>時刻（24時間制）</td><td class="num" id="fmt-time"></td></tr>
+          <tr><td>金額</td><td class="num" id="fmt-yen"></td></tr>
+          <tr><td>大きな数</td><td class="num" id="fmt-big"></td></tr>
+          <tr><td>機械向けの日付（ISO 8601）</td><td class="num" id="fmt-iso"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>書体は Noto Sans JP の1系統。欧文の大きな題だけ Inter Tight</span><span class="rid">JT-14</span></li>
+      <li><span>本文は palt なし、見出しは palt と −0.01em。太さは400と700</span><span class="rid">JT-05</span></li>
+      <li><span>縦の寸法（行送り・余白・部品の高さ）は14pxの倍数</span><span class="rid">JT-15</span></li>
+      <li><span>日付は Intl.DateTimeFormat の部品から「（日）」の全角括弧で組む。表の数字は桁をそろえる</span><span class="rid">JW-16・JT-11</span></li>
+    </ul>
   </section>
 
-  <!-- ===== Target ===== -->
-  <section class="c" id="c-target" aria-labelledby="h-target">
-    <h2 id="h-target">押せる大きさ<small>AX-04・AX-05</small></h2>
+  <!-- 10 -->
+  <section class="sec" id="c-target" aria-labelledby="h-target">
+    <h2 id="h-target">10. 押せる大きさ<span class="en">AX-04・AX-05</span></h2>
+    <p class="intro">見た目は14の倍数、押せる範囲はアクセシビリティの下限を守る。右上の「押せる範囲を表示」で確かめられます。</p>
     <div class="demo">
       <div class="tgt-row">
-        <div class="tgt"><button type="button" class="btn btn-primary">44px</button><span>指で使う既定</span></div>
-        <div class="tgt"><button type="button" class="btn btn-secondary btn-sm" style="min-height:24px;min-width:24px;padding:0 .5rem">24px</button><span>下限</span></div>
+        <div class="tgt"><button type="button" class="btn btn-primary">42px</button><span>見た目42px・押せる範囲44px</span></div>
+        <div class="tgt"><button type="button" class="btn btn-secondary btn-sm">28px</button><span>小さいボタン（24px以上）</span></div>
         <div class="tgt"><div class="tiny-row"><button type="button" class="tiny" aria-label="赤"></button><button type="button" class="tiny" aria-label="青"></button><button type="button" class="tiny" aria-label="緑"></button></div><span>16px＋間隔（点線の円が重ならない）</span></div>
       </div>
     </div>
-    <div class="notes">
-      <ul>
-        <li>上の「押せる範囲を表示」をオンにすると、押せる部品の範囲に赤い線が出ます</li>
-        <li>24px より小さい部品は、中心の直径24pxの円どうしが重ならない間隔を空ける <span class="rid">AX-04</span></li>
-        <li>枠のある部品どうしは約12px、枠のない部品どうしは約24px 空ける <span class="rid">AX-05</span></li>
-      </ul>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>24px より小さい部品は、中心の直径24pxの円どうしが重ならない間隔を空ける</span><span class="rid">AX-04</span></li>
+      <li><span>枠のある部品どうしは14px、枠のない部品どうしは28px 空ける</span><span class="rid">AX-05</span></li>
+    </ul>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="c-palette" aria-labelledby="h-palette">
+    <h2 id="h-palette">11. 色のプリセット<span class="en">data-palette・data-chroma</span></h2>
+    <p class="intro">右上の「パレット」と「色の数」で切り替えると、この画面全体の色が変わります。形はどれも白3・黒3・その他2〜4色。</p>
+    <div class="demo">
+      <p class="demo-label" id="pal-name"></p>
+      <div class="sw-group"><p class="sw-h">白</p><div class="sw-row" id="pal-white"></div></div>
+      <div class="sw-group"><p class="sw-h">黒</p><div class="sw-row" id="pal-black"></div></div>
+      <div class="sw-group"><p class="sw-h">その他</p><div class="sw-row" id="pal-chroma"></div></div>
     </div>
+    <div class="demo">
+      <p class="demo-label">役割の見本</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary">主のボタン</button>
+        <a href="#c-palette">主のリンク</a>
+        <span class="chip c-accent">印</span>
+        <span class="chip c-secondary only3">副</span>
+        <span class="chip c-tertiary only4">第4</span>
+      </div>
+      <div class="bars" role="img" aria-label="区分の色の見本のグラフ。主、副、第4の順の棒">
+        <div class="bar"><span class="bar-l">主</span><span class="bar-v" style="--w:82%;background:var(--ja-primary-fill)"></span></div>
+        <div class="bar only3"><span class="bar-l">副</span><span class="bar-v" style="--w:58%;background:var(--ja-secondary-fill)"></span></div>
+        <div class="bar only4"><span class="bar-l">第4</span><span class="bar-v" style="--w:36%;background:var(--ja-tertiary-fill)"></span></div>
+      </div>
+    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>2色の組は主＋印。白と黒は入れない。3色は副、4色は第4を足す（主と印は変わらない）</span><span class="rid">IR-06</span></li>
+      <li><span>文字に使う色は、色相を保ったまま明るさだけ直して4.5:1以上にする（面に塗る元の色は -fill）</span><span class="rid">AX-01</span></li>
+      <li><span>印は地の上で3:1以上。1画面に1か所（この画面では題の上の帯と、このチップ）</span><span class="rid">IR-06・AX-02</span></li>
+      <li><span>グラフは色だけでなく、棒の横に名前を書く</span><span class="rid">AX-03</span></li>
+    </ul>
   </section>
 
   <footer class="ft">
-    <p>作成：クラやん（Claude）・2026-12-06。仕様書：<a href="human.html">日本語の UI 文 × アクセシビリティ｜実装の準備仕様</a>。トークンと CSS はこのファイルに取り込み済み（tokens.css・base.css）。</p>
+    <p>作成：クラやん（Claude）・2026-12-06・v0.2。仕様書：<a href="human.html">日本語の UI 文 × アクセシビリティ｜実装の準備仕様</a>。色はパレット「Primary Base」（Mirage・Wild Sand・Deep Sea Green・Blaze Orange）。</p>
   </footer>
 </main>
 
@@ -853,6 +2770,37 @@ footer.ft { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ja-
       else { root.setAttribute('data-theme', r.value); store('ja-theme', r.value); }
     });
   });
+  /* ---- 色のプリセット ---- */
+  var PAL = [{"id": "primary-base", "name": "Primary Base", "white": ["#FFFFFF", "#F2F6F8", "#E4EEF0"], "black": ["#16232A", "#263239", "#374248"], "chroma": [{"name": "Deep Sea Green", "hex": "#075056", "derived": false, "role": "主"}, {"name": "Blaze Orange", "hex": "#FF5B04", "derived": false, "role": "印"}, {"name": "Deep Sea Green（淡色）", "hex": "#83A8AA", "derived": true, "role": "副"}, {"name": "Blaze Orange（淡色）", "hex": "#FFAD82", "derived": true, "role": "第4"}]}, {"id": "kate-safonova-1", "name": "Kate Safonova 1", "white": ["#FFFFFF", "#F7F7F8", "#EFEFF0"], "black": ["#1A1A2E", "#2A2A3D", "#3A3A4B"], "chroma": [{"name": "Ultra Violet", "hex": "#5B2C8E", "derived": false, "role": "主"}, {"name": "Hot Tangerine", "hex": "#FF6B35", "derived": false, "role": "印"}, {"name": "Electric Mint", "hex": "#A8F0D4", "derived": false, "role": "副"}, {"name": "Hot Tangerine（淡色）", "hex": "#FFB59A", "derived": true, "role": "第4"}]}, {"id": "kate-safonova-2", "name": "Kate Safonova 2", "white": ["#FFFFFF", "#F6F6F6", "#EEEEEE"], "black": ["#0D0D0D", "#1E1E1E", "#2F2F2F"], "chroma": [{"name": "Electric Blue", "hex": "#2979FF", "derived": false, "role": "主"}, {"name": "Mango Flash", "hex": "#FFAB00", "derived": false, "role": "印"}, {"name": "Strawberry Shock", "hex": "#FF1744", "derived": false, "role": "副"}, {"name": "Mango Flash（淡色）", "hex": "#FFD580", "derived": true, "role": "第4"}]}, {"id": "blue-green", "name": "Blue · Green", "white": ["#FFFFFF", "#F4FAFE", "#E8F4FC"], "black": ["#152641", "#25354E", "#36445C"], "chroma": [{"name": "Blue", "hex": "#136CFC", "derived": false, "role": "主"}, {"name": "Green", "hex": "#C3F84A", "derived": false, "role": "印"}, {"name": "Blue（淡色）", "hex": "#89B6FE", "derived": true, "role": "副"}, {"name": "Green（淡色）", "hex": "#E1FCA4", "derived": true, "role": "第4"}]}, {"id": "mehdi-graphicus", "name": "Mehdi Graphicus", "white": ["#FFFFFF", "#EBF4FC", "#D7E8FA"], "black": ["#292B3A", "#383A48", "#474956"], "chroma": [{"name": "Ocean Blue", "hex": "#3B1EFF", "derived": false, "role": "主"}, {"name": "Lime Green", "hex": "#5DF9C0", "derived": false, "role": "印"}, {"name": "Ocean Blue（淡色）", "hex": "#9D8EFF", "derived": true, "role": "副"}, {"name": "Lime Green（淡色）", "hex": "#AEFCE0", "derived": true, "role": "第4"}]}, {"id": "mp088-alex-cristache", "name": "MP088 · Alex Cristache", "white": ["#FFFFFF", "#F4ECE4", "#E9D8C8"], "black": ["#142030", "#24303E", "#353F4D"], "chroma": [{"name": "Pico Eggplant", "hex": "#732553", "derived": false, "role": "主"}, {"name": "Stellar Strawberry", "hex": "#FF5C8D", "derived": false, "role": "印"}, {"name": "Grauzone", "hex": "#85A3B2", "derived": false, "role": "副"}, {"name": "Blue Whale", "hex": "#1E3442", "derived": false, "role": "第4"}]}];
+  var selP = document.getElementById('t-palette');
+  PAL.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.name; selP.appendChild(o); });
+  selP.value = root.getAttribute('data-palette') || 'primary-base';
+  function swatch(name, hex, derived, role) {
+    var d = document.createElement('div'); d.className = 'swc';
+    var i = document.createElement('i'); i.style.background = hex; if (derived) i.className = 'derived'; d.appendChild(i);
+    var b = document.createElement('b'); b.textContent = (role ? role + '：' : '') + name; d.appendChild(b);
+    var s = document.createElement('span'); s.textContent = hex; d.appendChild(s); return d;
+  }
+  function drawPalette() {
+    var id = root.getAttribute('data-palette') || 'primary-base', n = Number(root.getAttribute('data-chroma') || 2);
+    var p = PAL.filter(function (x) { return x.id === id; })[0] || PAL[0];
+    document.getElementById('pal-name').textContent = p.name + '・' + n + '色';
+    var w = document.getElementById('pal-white'), k = document.getElementById('pal-black'), c = document.getElementById('pal-chroma');
+    w.innerHTML = ''; k.innerHTML = ''; c.innerHTML = '';
+    ['白', '弱い白 1', '弱い白 2'].forEach(function (nm, i) { w.appendChild(swatch(nm, p.white[i])); });
+    ['黒', '弱い黒 1', '弱い黒 2'].forEach(function (nm, i) { k.appendChild(swatch(nm, p.black[i])); });
+    p.chroma.slice(0, n).forEach(function (x) { c.appendChild(swatch(x.name, x.hex, x.derived, x.role)); });
+  }
+  selP.addEventListener('change', function () {
+    if (selP.value === 'primary-base') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', selP.value);
+    store('ja-palette', selP.value); drawPalette();
+  });
+  document.querySelectorAll('input[name="chroma"]').forEach(function (r) {
+    r.checked = r.value === (root.getAttribute('data-chroma') || '2');
+    r.addEventListener('change', function () { root.setAttribute('data-chroma', r.value); store('ja-chroma', r.value); drawPalette(); });
+  });
+  drawPalette();
+
   /* ---- 文字の大きさ（JT-13 の確認用） ---- */
   document.querySelectorAll('input[name="scale"]').forEach(function (r) {
     r.addEventListener('change', function () { root.style.fontSize = r.value === '100' ? '' : r.value + '%'; });
