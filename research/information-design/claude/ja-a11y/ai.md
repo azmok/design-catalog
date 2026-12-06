@@ -2,7 +2,7 @@
 author: Claude (クラやん)
 created: 2026-12-06
 status: implementation-prep-candidate
-version: 0.2.0（2026-12-06 15:44 あずまの指示で、スイスデザインの文字組みと報告書 HTML の情報・見た目を上書き）
+version: 0.3.0（2026-12-06 16:07 あずまの指示で、6つのパレットを色のプリセットにした。v0.2：スイスデザインの文字組みと報告書 HTML の情報・見た目を上書き）
 language: ja
 parent: ../ai.md
 human_companion: human.html
@@ -12,12 +12,13 @@ files:
   - tokens.css（トークンを CSS 変数にしたもの。4つのモード）
   - base.css（日本語の文字組みとアクセシビリティの土台の CSS）
   - tailwind-theme.css（Tailwind v4 の @theme。shadcn と一緒に使う）
+  - palettes.json（色のプリセット6つ × 4モードの計算結果）
   - components.html（部品の見本。そのまま開いて触れる）
 origin: クラやん版（../ai.md）の弱点3つを補う追加調査。親ファイルは書き換えない
 ---
 
 # 日本語の UI 文 × アクセシビリティ｜実装の準備仕様
-作成：クラやん（Claude）｜2026-12-06 JST｜状態：実装準備の候補・未採用｜v0.2：スイスデザインと報告書 HTML を上書き
+作成：クラやん（Claude）｜2026-12-06 JST｜状態：実装準備の候補・未採用｜v0.3：色のプリセット6つ
 
 ## 00｜この資料の位置づけ
 
@@ -101,6 +102,47 @@ origin: クラやん版（../ai.md）の弱点3つを補う追加調査。親フ
   "status": {"success": "#2F7D3A", "warning": "#8A5A00", "danger": "#B3261E", "info": "主の色を使う（青を足さない）"}
 }
 ```
+
+### 色のプリセット：6つのパレット（VIS-jaa-presets）
+
+結論：ブログ記事エディタに入っている6つのパレットを、そのまま切り替えて使えるプリセットにした（あずまの指示 2026-12-06 16:07）。どのパレットも「白3・黒3・その他2〜4色」の形にそろえてある。
+
+- 白：白・弱い白1・弱い白2。弱い白2はパレットの白っぽい色（無いパレットは黒を7%だけ混ぜた色）、弱い白1は白とその間
+- 黒：黒・弱い黒1・弱い黒2。黒はパレットの黒っぽい色、弱い黒は白を7%・14%混ぜた色
+- その他：2色＝主＋印、3色＝＋副、4色＝＋第4。2色の組に白と黒は入れない。3色・4色は2色の組に足していく形にした（色の数を変えても、主と印の色は変わらない）
+- 足りない色：パレットのその他の色が2つしかない所は、主（または印）を白と半々に混ぜた淡色で埋めた（表の※）
+- 使い方：`<html data-palette="kate-safonova-1" data-chroma="3">`。data-palette で色が変わる。data-chroma は使う役割の数を決めるだけ（副・第4を出すかどうか）
+- 4つのモードの色は、パレットごとにスクリプトで計算する。文字に使う色が基準に届かないときは、色相と彩度を保ったまま明るさだけを動かす。印（Blaze Orange など）が白地で3:1に届かないときも同じ
+
+**再現用 SVG（VIS-jaa-presets）：**
+
+```html
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 466" role="img" aria-label="6つのパレットのプリセット。白3段階、黒3段階、その他の色4つ" width="800" height="466" style="font-family:inherit;width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#6e6e73)"/></marker></defs><text x="24" y="32" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">6つのパレット：白3・黒3・その他2〜4色</text><text x="24" y="82" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Primary Base</text><text x="24" y="98" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">既定</text><rect x="190" y="64" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="64" width="34" height="34" rx="6" style="fill:#F2F6F8;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="64" width="34" height="34" rx="6" style="fill:#E4EEF0;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="64" width="34" height="34" rx="6" style="fill:#16232A"/><rect x="352" y="64" width="34" height="34" rx="6" style="fill:#263239"/><rect x="390" y="64" width="34" height="34" rx="6" style="fill:#374248"/><rect x="446" y="64" width="56" height="34" rx="6" style="fill:#075056"/><text x="446" y="112" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="64" width="56" height="34" rx="6" style="fill:#FF5B04"/><text x="508" y="112" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="64" width="56" height="34" rx="6" style="fill:#83A8AA;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="570" y="112" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="64" width="56" height="34" rx="6" style="fill:#FFAD82;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="112" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="146" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Kate Safonova 1</text><text x="24" y="162" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="128" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="128" width="34" height="34" rx="6" style="fill:#F7F7F8;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="128" width="34" height="34" rx="6" style="fill:#EFEFF0;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="128" width="34" height="34" rx="6" style="fill:#1A1A2E"/><rect x="352" y="128" width="34" height="34" rx="6" style="fill:#2A2A3D"/><rect x="390" y="128" width="34" height="34" rx="6" style="fill:#3A3A4B"/><rect x="446" y="128" width="56" height="34" rx="6" style="fill:#5B2C8E"/><text x="446" y="176" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="128" width="56" height="34" rx="6" style="fill:#FF6B35"/><text x="508" y="176" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="128" width="56" height="34" rx="6" style="fill:#A8F0D4"/><text x="570" y="176" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="128" width="56" height="34" rx="6" style="fill:#FFB59A;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="176" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="210" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Kate Safonova 2</text><text x="24" y="226" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="192" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="192" width="34" height="34" rx="6" style="fill:#F6F6F6;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="192" width="34" height="34" rx="6" style="fill:#EEEEEE;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="192" width="34" height="34" rx="6" style="fill:#0D0D0D"/><rect x="352" y="192" width="34" height="34" rx="6" style="fill:#1E1E1E"/><rect x="390" y="192" width="34" height="34" rx="6" style="fill:#2F2F2F"/><rect x="446" y="192" width="56" height="34" rx="6" style="fill:#2979FF"/><text x="446" y="240" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="192" width="56" height="34" rx="6" style="fill:#FFAB00"/><text x="508" y="240" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="192" width="56" height="34" rx="6" style="fill:#FF1744"/><text x="570" y="240" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="192" width="56" height="34" rx="6" style="fill:#FFD580;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="240" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="274" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Blue · Green</text><text x="24" y="290" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="256" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="256" width="34" height="34" rx="6" style="fill:#F4FAFE;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="256" width="34" height="34" rx="6" style="fill:#E8F4FC;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="256" width="34" height="34" rx="6" style="fill:#152641"/><rect x="352" y="256" width="34" height="34" rx="6" style="fill:#25354E"/><rect x="390" y="256" width="34" height="34" rx="6" style="fill:#36445C"/><rect x="446" y="256" width="56" height="34" rx="6" style="fill:#136CFC"/><text x="446" y="304" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="256" width="56" height="34" rx="6" style="fill:#C3F84A"/><text x="508" y="304" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="256" width="56" height="34" rx="6" style="fill:#89B6FE;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="570" y="304" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="256" width="56" height="34" rx="6" style="fill:#E1FCA4;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="304" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="338" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Mehdi Graphicus</text><text x="24" y="354" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="320" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="320" width="34" height="34" rx="6" style="fill:#EBF4FC;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="320" width="34" height="34" rx="6" style="fill:#D7E8FA;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="320" width="34" height="34" rx="6" style="fill:#292B3A"/><rect x="352" y="320" width="34" height="34" rx="6" style="fill:#383A48"/><rect x="390" y="320" width="34" height="34" rx="6" style="fill:#474956"/><rect x="446" y="320" width="56" height="34" rx="6" style="fill:#3B1EFF"/><text x="446" y="368" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="320" width="56" height="34" rx="6" style="fill:#5DF9C0"/><text x="508" y="368" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="320" width="56" height="34" rx="6" style="fill:#9D8EFF;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="570" y="368" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="320" width="56" height="34" rx="6" style="fill:#AEFCE0;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="368" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="402" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">MP088 · Alex Cristache</text><text x="24" y="418" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="384" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="384" width="34" height="34" rx="6" style="fill:#F4ECE4;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="384" width="34" height="34" rx="6" style="fill:#E9D8C8;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="384" width="34" height="34" rx="6" style="fill:#142030"/><rect x="352" y="384" width="34" height="34" rx="6" style="fill:#24303E"/><rect x="390" y="384" width="34" height="34" rx="6" style="fill:#353F4D"/><rect x="446" y="384" width="56" height="34" rx="6" style="fill:#732553"/><text x="446" y="432" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="384" width="56" height="34" rx="6" style="fill:#FF5C8D"/><text x="508" y="432" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="384" width="56" height="34" rx="6" style="fill:#85A3B2"/><text x="570" y="432" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="384" width="56" height="34" rx="6" style="fill:#1E3442"/><text x="632" y="432" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="190" y="452" font-size="11" font-weight="600" text-anchor="start" style="fill:var(--muted,#6e6e73)">白 3</text><text x="314" y="452" font-size="11" font-weight="600" text-anchor="start" style="fill:var(--muted,#6e6e73)">黒 3</text><text x="456" y="452" font-size="11" font-weight="600" text-anchor="start" style="fill:var(--muted,#6e6e73)">その他：1〜2＝2色、〜3＝3色、〜4＝4色（点線の枠は作った淡色）</text></svg>
+```
+
+| パレット | 白（白・弱い白1・弱い白2） | 黒（黒・弱い黒1・弱い黒2） | 2色（主＋印） | 3色 | 4色 | 組み合わせの理由 |
+|---|---|---|---|---|---|---|
+| **Primary Base**（既定） | `#FFFFFF`／`#F2F6F8`／`#E4EEF0` | `#16232A`／`#263239`／`#374248` | Deep Sea Green＋Blaze Orange | ＋Deep Sea Green（淡色）※ | ＋Blaze Orange（淡色）※ | 緑を主（文字にも使える 9.2:1）、橙を印。色が2つなので、3色・4色は緑と橙の淡色で足す |
+| **Kate Safonova 1** | `#FFFFFF`／`#F7F7F8`／`#EFEFF0` | `#1A1A2E`／`#2A2A3D`／`#3A3A4B` | Ultra Violet＋Hot Tangerine | ＋Electric Mint | ＋Hot Tangerine（淡色）※ | 紫を主（9.6:1）、橙を印、ミントを副。ミントは白地で1.3:1なので面の色にだけ使う。白っぽい色が無いので、弱い白は Carbon を薄めて作る |
+| **Kate Safonova 2** | `#FFFFFF`／`#F6F6F6`／`#EEEEEE` | `#0D0D0D`／`#1E1E1E`／`#2F2F2F` | Electric Blue＋Mango Flash | ＋Strawberry Shock | ＋Mango Flash（淡色）※ | 青を主（白地で4.0:1なので文字用に少し濃くする）、マンゴーを印。赤はエラーの赤と取り違えやすいので印にせず副に回した |
+| **Blue · Green** | `#FFFFFF`／`#F4FAFE`／`#E8F4FC` | `#152641`／`#25354E`／`#36445C` | Blue＋Green | ＋Blue（淡色）※ | ＋Green（淡色）※ | 青を主（4.6:1）、黄緑を印。黄緑は白地で1.3:1なので、ライトでは印を濃くし、面の色として使う |
+| **Mehdi Graphicus** | `#FFFFFF`／`#EBF4FC`／`#D7E8FA` | `#292B3A`／`#383A48`／`#474956` | Ocean Blue＋Lime Green | ＋Ocean Blue（淡色）※ | ＋Lime Green（淡色）※ | 青を主（7.5:1）、ライムを印。ライムは白地で1.3:1なので、ライトでは印を濃くする |
+| **MP088 · Alex Cristache** | `#FFFFFF`／`#F4ECE4`／`#E9D8C8` | `#142030`／`#24303E`／`#353F4D` | Pico Eggplant＋Stellar Strawberry | ＋Grauzone | ＋Blue Whale | 茄子色を主（9.9:1）、ピンクを印、グラウツォーネを副、ブルーホエールを第4。6色そろっているので淡色は作らない |
+
+※＝パレットに色が足りないので、前の色を白と半々に混ぜて作った淡色。
+
+
+役割ごとの、文字にも使える色（基準に合わせて明るさを直したもの）：
+
+| パレット | 主（ライト / ダーク） | 印 | 副 | 第4 | 全モードの最小比 |
+|---|---|---|---|---|---|
+| Primary Base | `#075056` / `#2DC2CE` | `#FF5B04` / `#FF5B04` | `#4D6E70` / `#96B4B6` | `#BA4000` / `#FFAD82` | 3.11 |
+| Kate Safonova 1 | `#5B2C8E` / `#B89ED3` | `#FF581B` / `#FF6B35` | `#157A53` / `#A8F0D4` | `#C83500` / `#FFB59A` | 3.15 |
+| Kate Safonova 2 | `#005CF5` / `#5D97F9` | `#C28200` / `#FFAB00` | `#D40029` / `#F66D87` | `#8F6000` / `#FFD580` | 3.14 |
+| Blue · Green | `#0360F7` / `#8DB4F3` | `#709E06` / `#C3F84A` | `#0260F6` / `#89B6FE` | `#527404` / `#E1FCA4` | 3.12 |
+| Mehdi Graphicus | `#3B1EFF` / `#BEB6F6` | `#06A76D` / `#5DF9C0` | `#563CFF` / `#BEB4FD` | `#04744C` / `#AEFCE0` | 3.11 |
+| MP088 · Alex Cristache | `#732553` / `#D09FBB` | `#FF4D82` / `#FF5C8D` | `#476370` / `#95AFBB` | `#1E3442` / `#97AFBE` | 3.16 |
+
 
 ## 02｜全体像：元資料 → 5つの規則の群れ → 実装の部品
 
@@ -370,7 +412,7 @@ HIG の Accessibility（H1）は、良い設計の性質として「直感的」
 | **IR-03** | 必ず | まとまりは余白と区切り線で示す。カード（箱）は、見本・ダイアログ・コード・状態・確認欄のような意味のあるひとまとまりにだけ使う。件数のカードを並べない | src | RP1・RP2・SW1 | 全部が箱に入っていないか |
 | **IR-04** | 基本 | 1項目の形をそろえる：太字の名前 → 薄い色の一言 → 本文1〜3行 → リンク | src | RP2 | 一覧の項目の形が同じか |
 | **IR-05** | 必ず | 表は横線だけで組む（縦線と塗りの縞を使わない）。比べる表は「前」の列を控えめにする | src | RP2・RP1 | 表の罫線 |
-| **IR-06** | 必ず | 色の役割は4つだけ：地と文字（白・Mirage）、主（Deep Sea Green：リンク・主ボタン・フォーカス）、印（Blaze Orange：1画面に1か所。文字には使わない）、状態（緑＝完了、黄＝注意、赤＝失敗・削除。案内は主の色）。状態の色は必ず文字と形と組にする | adapt | SW2・SW1・RP1 | 色の使い道を一覧にする |
+| **IR-06** | 必ず | 色は6つのパレットのプリセットから選ぶ（既定は Primary Base）。形は白3・黒3・その他2〜4色。役割は：地と文字（白と黒の3段階）、主（リンク・主ボタン・フォーカス）、印（1画面に1か所）、副と第4（区分・グラフ。3色・4色のときだけ）、状態（緑＝完了、黄＝注意、赤＝失敗・削除。案内は主の色）。状態の色は必ず文字と形と組にする | adapt | SW2・SW1・RP1 | 色の使い道を一覧にする |
 | **IR-07** | 必ず | 強い影・グラデーション・広い色の塗りを使わない。角の丸みはカード20px・中の箱と入力欄12px・ボタンは丸（999px）の3つだけ | src | RP2・RP1・SW1 | box-shadow と border-radius の値を一覧にする |
 | **IR-08** | 基本 | 余白の段階：見出し→前置き 14px、前置き→中身 14〜28px、一覧の1項目は上下 14px＋区切り線、セクションの間 56px | adapt | RP2・SW2 | 縦の余白を測る |
 
@@ -423,31 +465,36 @@ HIG の Accessibility（H1）は、良い設計の性質として「直感的」
 
 WCAG の相対輝度の式で計算した（作成スクリプトの中で毎回計算し直す）。文字は4.5:1、部品の輪郭とアイコンは3:1を基準にした。
 
+既定のパレット（Primary Base）の結果：
+
 | 前景 | 背景 | 種類 | 使う所 | ライト | ダーク | ライト＋濃く | ダーク＋濃く |
 |---|---|---|---|---|---|---|---|
-| `ink` | `bg` | 文字 4.5 | 本文 | 16.06 | 13.60 | 21.00 | 18.15 |
-| `ink` | `surface` | 文字 4.5 | 面の上の本文 | 13.60 | 11.08 | 17.79 | 16.06 |
-| `ink-muted` | `bg` | 文字 4.5 | 補足の文字 | 6.32 | 7.15 | 11.54 | 12.74 |
-| `ink-muted` | `surface` | 文字 4.5 | 面の上の補足 | 5.35 | 5.83 | 9.77 | 11.27 |
-| `primary` | `bg` | 文字 4.5 | リンクの文字 | 9.17 | 6.53 | 12.67 | 10.70 |
-| `primary` | `surface` | 文字 4.5 | 面の上のリンク | 7.76 | 5.33 | 10.73 | 9.46 |
-| `on-primary` | `primary` | 文字 4.5 | 主ボタンの文字 | 9.17 | 6.53 | 12.67 | 12.38 |
-| `on-danger` | `danger` | 文字 4.5 | 削除ボタンの文字 | 6.54 | 7.03 | 9.12 | 12.29 |
-| `ink` | `danger-surface` | 文字 4.5 | 失敗の面の文字 | 13.69 | 12.17 | 16.50 | 17.57 |
-| `ink` | `warning-surface` | 文字 4.5 | 注意の面の文字 | 14.52 | 10.73 | 18.01 | 15.46 |
-| `ink` | `success-surface` | 文字 4.5 | 完了の面の文字 | 14.00 | 10.48 | 17.10 | 16.01 |
-| `ink` | `info-surface` | 文字 4.5 | 案内の面の文字 | 13.65 | 10.32 | 16.57 | 15.83 |
-| `border-control` | `bg` | 部品 3.0 | 入力欄の枠 | 4.21 | 4.94 | 8.77 | 9.12 |
-| `border-control` | `surface` | 部品 3.0 | 面の上の入力欄の枠 | 3.56 | 4.03 | 7.43 | 8.07 |
-| `focus` | `bg` | 部品 3.0 | フォーカスの線 | 9.17 | 6.53 | 12.67 | 10.70 |
-| `focus` | `surface` | 部品 3.0 | 面の上のフォーカスの線 | 7.76 | 5.33 | 10.73 | 9.46 |
-| `primary` | `bg` | 部品 3.0 | スイッチ（オン）の地 | 9.17 | 6.53 | 12.67 | 10.70 |
-| `accent` | `bg` | 部品 3.0 | 印（地の上だけで使う） | 3.11 | 5.16 | 4.82 | 8.04 |
-| `danger` | `bg` | 部品 3.0 | 失敗の枠・アイコン | 6.54 | 7.03 | 9.12 | 10.62 |
-| `warning` | `bg` | 部品 3.0 | 注意のアイコン | 5.93 | 8.97 | 8.48 | 12.75 |
-| `success` | `bg` | 部品 3.0 | 完了のアイコン | 5.10 | 7.76 | 7.80 | 11.79 |
+| `ink` | `bg` | 文字 4.5 | 本文 | 16.06 | 14.77 | 18.89 | 18.45 |
+| `ink` | `surface` | 文字 4.5 | 面の上の本文 | 13.60 | 9.49 | 16.00 | 13.14 |
+| `ink-muted` | `bg` | 文字 4.5 | 補足の文字 | 5.59 | 7.49 | 8.85 | 10.19 |
+| `ink-muted` | `surface` | 文字 4.5 | 面の上の補足 | 4.74 | 4.81 | 7.49 | 7.26 |
+| `primary` | `bg` | 文字 4.5 | リンク・主 | 9.17 | 7.43 | 9.17 | 9.84 |
+| `primary` | `surface` | 文字 4.5 | 面の上のリンク | 7.76 | 4.78 | 7.76 | 7.01 |
+| `on-primary` | `primary` | 文字 4.5 | 主ボタンの文字 | 9.17 | 9.72 | 9.17 | 11.20 |
+| `secondary` | `surface` | 文字 4.5 | 副（文字に使うとき） | 4.71 | 4.67 | 7.30 | 7.05 |
+| `tertiary` | `surface` | 文字 4.5 | 第4（文字に使うとき） | 4.65 | 5.68 | 7.01 | 7.23 |
+| `on-danger` | `danger` | 文字 4.5 | 削除ボタンの文字 | 6.54 | 9.20 | 9.12 | 12.29 |
+| `ink` | `danger-surface` | 文字 4.5 | 失敗の面の文字 | 13.69 | 13.21 | 14.84 | 17.57 |
+| `ink` | `warning-surface` | 文字 4.5 | 注意の面の文字 | 14.52 | 11.66 | 16.20 | 15.46 |
+| `ink` | `success-surface` | 文字 4.5 | 完了の面の文字 | 14.00 | 11.38 | 15.38 | 16.01 |
+| `ink` | `info-surface` | 文字 4.5 | 案内の面の文字 | 13.63 | 9.90 | 16.04 | 12.10 |
+| `border-control` | `bg` | 部品 3.0 | 入力欄の枠 | 3.80 | 4.99 | 5.71 | 6.47 |
+| `border-control` | `surface` | 部品 3.0 | 面の上の入力欄の枠 | 3.22 | 3.21 | 4.84 | 4.61 |
+| `focus` | `surface` | 部品 3.0 | 面の上のフォーカス | 7.76 | 4.78 | 7.76 | 7.01 |
+| `accent` | `bg` | 部品 3.0 | 印（地の上） | 3.11 | 5.16 | 4.56 | 5.93 |
+| `danger` | `surface` | 部品 3.0 | 失敗のアイコン | 5.54 | 4.52 | 7.72 | 7.69 |
+| `warning` | `surface` | 部品 3.0 | 注意のアイコン | 5.02 | 5.76 | 7.18 | 9.23 |
+| `success` | `surface` | 部品 3.0 | 完了のアイコン | 4.32 | 4.98 | 6.61 | 8.53 |
+| `on-accent` | `accent-fill` | 文字 4.5 | 印の面の文字 | 6.75 | 6.75 | 6.75 | 6.75 |
+| `on-secondary` | `secondary-fill` | 文字 4.5 | 副の面の文字 | 8.15 | 8.15 | 8.15 | 8.15 |
+| `on-tertiary` | `tertiary-fill` | 文字 4.5 | 第4の面の文字 | 11.55 | 11.55 | 11.55 | 11.55 |
 
-全 21 組 × 4 モード＝84 通りのうち、基準に届かないものは 0 通り。
+6つのパレットすべて：24 組 × 4 モード × 6 ＝ 576 通りのうち、基準に届かないものは 0 通り。
 
 
 ### 文字（スイスデザインの5段階）

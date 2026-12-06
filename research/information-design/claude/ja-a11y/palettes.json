@@ -1,0 +1,1501 @@
+{
+  "$comment": "色のプリセット。_src/palettes.py から自動生成。手で直さない",
+  "default": "primary-base",
+  "thresholds": {
+    "light": {
+      "text": 4.6,
+      "ui": 3.1
+    },
+    "dark": {
+      "text": 4.6,
+      "ui": 3.1
+    },
+    "light-more": {
+      "text": 7.0,
+      "ui": 4.5
+    },
+    "dark-more": {
+      "text": 7.0,
+      "ui": 4.5
+    }
+  },
+  "roles": {
+    "2": [
+      "primary",
+      "accent"
+    ],
+    "3": [
+      "primary",
+      "accent",
+      "secondary"
+    ],
+    "4": [
+      "primary",
+      "accent",
+      "secondary",
+      "tertiary"
+    ]
+  },
+  "role_ja": {
+    "primary": "主",
+    "accent": "印",
+    "secondary": "副",
+    "tertiary": "第4"
+  },
+  "presets": [
+    {
+      "id": "primary-base",
+      "name": "Primary Base",
+      "source_colors": [
+        {
+          "name": "Mirage",
+          "hex": "#16232A"
+        },
+        {
+          "name": "Blaze Orange",
+          "hex": "#FF5B04"
+        },
+        {
+          "name": "Deep Sea Green",
+          "hex": "#075056"
+        },
+        {
+          "name": "Wild Sand",
+          "hex": "#E4EEF0"
+        }
+      ],
+      "why": "緑を主（文字にも使える 9.2:1）、橙を印。色が2つなので、3色・4色は緑と橙の淡色で足す",
+      "white": [
+        {
+          "name": "白",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "弱い白 1",
+          "hex": "#F2F6F8"
+        },
+        {
+          "name": "弱い白 2（Wild Sand）",
+          "hex": "#E4EEF0"
+        }
+      ],
+      "black": [
+        {
+          "name": "黒（Mirage）",
+          "hex": "#16232A"
+        },
+        {
+          "name": "弱い黒 1",
+          "hex": "#263239"
+        },
+        {
+          "name": "弱い黒 2",
+          "hex": "#374248"
+        }
+      ],
+      "chroma": [
+        {
+          "name": "Deep Sea Green",
+          "hex": "#075056",
+          "derived": false,
+          "role": "primary"
+        },
+        {
+          "name": "Blaze Orange",
+          "hex": "#FF5B04",
+          "derived": false,
+          "role": "accent"
+        },
+        {
+          "name": "Deep Sea Green（淡色）",
+          "hex": "#83A8AA",
+          "derived": true,
+          "role": "secondary"
+        },
+        {
+          "name": "Blaze Orange（淡色）",
+          "hex": "#FFAD82",
+          "derived": true,
+          "role": "tertiary"
+        }
+      ],
+      "sets": {
+        "2": [
+          "Deep Sea Green",
+          "Blaze Orange"
+        ],
+        "3": [
+          "Deep Sea Green",
+          "Blaze Orange",
+          "Deep Sea Green（淡色）"
+        ],
+        "4": [
+          "Deep Sea Green",
+          "Blaze Orange",
+          "Deep Sea Green（淡色）",
+          "Blaze Orange（淡色）"
+        ]
+      },
+      "modes": {
+        "light": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F2F6F8",
+          "surface": "#E4EEF0",
+          "ink": "#16232A",
+          "ink-muted": "#61696E",
+          "border-control": "#7D8488",
+          "border-subtle": "#DADCDD",
+          "primary": "#075056",
+          "primary-fill": "#075056",
+          "accent": "#FF5B04",
+          "accent-fill": "#FF5B04",
+          "secondary": "#4D6E70",
+          "secondary-fill": "#83A8AA",
+          "tertiary": "#BA4000",
+          "tertiary-fill": "#FFAD82",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#075056",
+          "info-surface": "#E6EEEE",
+          "danger": "#B3261E",
+          "warning": "#8A5A00",
+          "success": "#2F7D3A",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#FBE9E7",
+          "warning-surface": "#FDF3D8",
+          "success-surface": "#E5F3E7",
+          "white-0": "#FFFFFF",
+          "white-1": "#F2F6F8",
+          "white-2": "#E4EEF0",
+          "black-0": "#16232A",
+          "black-1": "#263239",
+          "black-2": "#374248"
+        },
+        "dark": {
+          "bg": "#16232A",
+          "surface-soft": "#263239",
+          "surface": "#374248",
+          "ink": "#F2F6F8",
+          "ink-muted": "#ACB2B6",
+          "border-control": "#889195",
+          "border-subtle": "#39454B",
+          "primary": "#2DC2CE",
+          "primary-fill": "#075056",
+          "accent": "#FF5B04",
+          "accent-fill": "#FF5B04",
+          "secondary": "#96B4B6",
+          "secondary-fill": "#83A8AA",
+          "tertiary": "#FFAD82",
+          "tertiary-fill": "#FFAD82",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#2DC2CE",
+          "info-surface": "#1B434B",
+          "danger": "#FF8A80",
+          "warning": "#F2B84B",
+          "success": "#6CC785",
+          "on-danger": "#000000",
+          "danger-surface": "#3A2427",
+          "warning-surface": "#3A3220",
+          "success-surface": "#1F3A2A",
+          "white-0": "#FFFFFF",
+          "white-1": "#F2F6F8",
+          "white-2": "#E4EEF0",
+          "black-0": "#16232A",
+          "black-1": "#263239",
+          "black-2": "#374248"
+        },
+        "light-more": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F2F6F8",
+          "surface": "#E4EEF0",
+          "ink": "#0B1215",
+          "ink-muted": "#464B4D",
+          "border-control": "#636769",
+          "border-subtle": "#B6B8B9",
+          "primary": "#075056",
+          "primary-fill": "#075056",
+          "accent": "#D04800",
+          "accent-fill": "#FF5B04",
+          "secondary": "#385052",
+          "secondary-fill": "#83A8AA",
+          "tertiary": "#8C3000",
+          "tertiary-fill": "#FFAD82",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#075056",
+          "info-surface": "#E6EEEE",
+          "danger": "#8C1D17",
+          "warning": "#6B4500",
+          "success": "#1F5E29",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#F9DEDB",
+          "warning-surface": "#FBEDC4",
+          "success-surface": "#D9EDDC",
+          "white-0": "#FFFFFF",
+          "white-1": "#F2F6F8",
+          "white-2": "#E4EEF0",
+          "black-0": "#16232A",
+          "black-1": "#263239",
+          "black-2": "#374248"
+        },
+        "dark-more": {
+          "bg": "#0D1519",
+          "surface-soft": "#16232A",
+          "surface": "#263239",
+          "ink": "#FFFFFF",
+          "ink-muted": "#BEC1C3",
+          "border-control": "#949A9D",
+          "border-subtle": "#565B5E",
+          "primary": "#6ACCD4",
+          "primary-fill": "#075056",
+          "accent": "#FF5B04",
+          "accent-fill": "#FF5B04",
+          "secondary": "#ACC2C4",
+          "secondary-fill": "#83A8AA",
+          "tertiary": "#FFAD82",
+          "tertiary-fill": "#FFAD82",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#6ACCD4",
+          "info-surface": "#203A3E",
+          "danger": "#FFB3AB",
+          "warning": "#FFD27A",
+          "success": "#9BE0AA",
+          "on-danger": "#000000",
+          "danger-surface": "#2A1214",
+          "warning-surface": "#2A2410",
+          "success-surface": "#102617",
+          "white-0": "#FFFFFF",
+          "white-1": "#F2F6F8",
+          "white-2": "#E4EEF0",
+          "black-0": "#16232A",
+          "black-1": "#263239",
+          "black-2": "#374248"
+        }
+      },
+      "min_contrast": 3.11
+    },
+    {
+      "id": "kate-safonova-1",
+      "name": "Kate Safonova 1",
+      "source_colors": [
+        {
+          "name": "Electric Mint",
+          "hex": "#A8F0D4"
+        },
+        {
+          "name": "Hot Tangerine",
+          "hex": "#FF6B35"
+        },
+        {
+          "name": "Ultra Violet",
+          "hex": "#5B2C8E"
+        },
+        {
+          "name": "Carbon",
+          "hex": "#1A1A2E"
+        }
+      ],
+      "why": "紫を主（9.6:1）、橙を印、ミントを副。ミントは白地で1.3:1なので面の色にだけ使う。白っぽい色が無いので、弱い白は Carbon を薄めて作る",
+      "white": [
+        {
+          "name": "白",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "弱い白 1",
+          "hex": "#F7F7F8"
+        },
+        {
+          "name": "弱い白 2（黒を薄めて作った）",
+          "hex": "#EFEFF0"
+        }
+      ],
+      "black": [
+        {
+          "name": "黒（Carbon）",
+          "hex": "#1A1A2E"
+        },
+        {
+          "name": "弱い黒 1",
+          "hex": "#2A2A3D"
+        },
+        {
+          "name": "弱い黒 2",
+          "hex": "#3A3A4B"
+        }
+      ],
+      "chroma": [
+        {
+          "name": "Ultra Violet",
+          "hex": "#5B2C8E",
+          "derived": false,
+          "role": "primary"
+        },
+        {
+          "name": "Hot Tangerine",
+          "hex": "#FF6B35",
+          "derived": false,
+          "role": "accent"
+        },
+        {
+          "name": "Electric Mint",
+          "hex": "#A8F0D4",
+          "derived": false,
+          "role": "secondary"
+        },
+        {
+          "name": "Hot Tangerine（淡色）",
+          "hex": "#FFB59A",
+          "derived": true,
+          "role": "tertiary"
+        }
+      ],
+      "sets": {
+        "2": [
+          "Ultra Violet",
+          "Hot Tangerine"
+        ],
+        "3": [
+          "Ultra Violet",
+          "Hot Tangerine",
+          "Electric Mint"
+        ],
+        "4": [
+          "Ultra Violet",
+          "Hot Tangerine",
+          "Electric Mint",
+          "Hot Tangerine（淡色）"
+        ]
+      },
+      "modes": {
+        "light": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F7F7F8",
+          "surface": "#EFEFF0",
+          "ink": "#1A1A2E",
+          "ink-muted": "#686875",
+          "border-control": "#83838E",
+          "border-subtle": "#DADADE",
+          "primary": "#5B2C8E",
+          "primary-fill": "#5B2C8E",
+          "accent": "#FF581B",
+          "accent-fill": "#FF6B35",
+          "secondary": "#157A53",
+          "secondary-fill": "#A8F0D4",
+          "tertiary": "#C83500",
+          "tertiary-fill": "#FFB59A",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#5B2C8E",
+          "info-surface": "#EFEAF4",
+          "danger": "#B3261E",
+          "warning": "#8A5A00",
+          "success": "#2F7D3A",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#FBE9E7",
+          "warning-surface": "#FDF3D8",
+          "success-surface": "#E5F3E7",
+          "white-0": "#FFFFFF",
+          "white-1": "#F7F7F8",
+          "white-2": "#EFEFF0",
+          "black-0": "#1A1A2E",
+          "black-1": "#2A2A3D",
+          "black-2": "#3A3A4B"
+        },
+        "dark": {
+          "bg": "#1A1A2E",
+          "surface-soft": "#2A2A3D",
+          "surface": "#3A3A4B",
+          "ink": "#F7F7F8",
+          "ink-muted": "#A7A7AF",
+          "border-control": "#888893",
+          "border-subtle": "#3D3D4E",
+          "primary": "#B89ED3",
+          "primary-fill": "#5B2C8E",
+          "accent": "#FF6B35",
+          "accent-fill": "#FF6B35",
+          "secondary": "#A8F0D4",
+          "secondary-fill": "#A8F0D4",
+          "tertiary": "#FFB59A",
+          "tertiary-fill": "#FFB59A",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#B89ED3",
+          "info-surface": "#3A344F",
+          "danger": "#FF8A80",
+          "warning": "#F2B84B",
+          "success": "#6CC785",
+          "on-danger": "#000000",
+          "danger-surface": "#3A2427",
+          "warning-surface": "#3A3220",
+          "success-surface": "#1F3A2A",
+          "white-0": "#FFFFFF",
+          "white-1": "#F7F7F8",
+          "white-2": "#EFEFF0",
+          "black-0": "#1A1A2E",
+          "black-1": "#2A2A3D",
+          "black-2": "#3A3A4B"
+        },
+        "light-more": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F7F7F8",
+          "surface": "#EFEFF0",
+          "ink": "#0D0D17",
+          "ink-muted": "#4C4C53",
+          "border-control": "#69696F",
+          "border-subtle": "#B6B6B9",
+          "primary": "#5B2C8E",
+          "primary-fill": "#5B2C8E",
+          "accent": "#D83A00",
+          "accent-fill": "#FF6B35",
+          "secondary": "#105B3E",
+          "secondary-fill": "#A8F0D4",
+          "tertiary": "#952800",
+          "tertiary-fill": "#FFB59A",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#5B2C8E",
+          "info-surface": "#EFEAF4",
+          "danger": "#8C1D17",
+          "warning": "#6B4500",
+          "success": "#1F5E29",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#F9DEDB",
+          "warning-surface": "#FBEDC4",
+          "success-surface": "#D9EDDC",
+          "white-0": "#FFFFFF",
+          "white-1": "#F7F7F8",
+          "white-2": "#EFEFF0",
+          "black-0": "#1A1A2E",
+          "black-1": "#2A2A3D",
+          "black-2": "#3A3A4B"
+        },
+        "dark-more": {
+          "bg": "#10101C",
+          "surface-soft": "#1A1A2E",
+          "surface": "#2A2A3D",
+          "ink": "#FFFFFF",
+          "ink-muted": "#BABAC0",
+          "border-control": "#96969F",
+          "border-subtle": "#585860",
+          "primary": "#C5B1DA",
+          "primary-fill": "#5B2C8E",
+          "accent": "#FF6B35",
+          "accent-fill": "#FF6B35",
+          "secondary": "#A8F0D4",
+          "secondary-fill": "#A8F0D4",
+          "tertiary": "#FFB59A",
+          "tertiary-fill": "#FFB59A",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#C5B1DA",
+          "info-surface": "#343042",
+          "danger": "#FFB3AB",
+          "warning": "#FFD27A",
+          "success": "#9BE0AA",
+          "on-danger": "#000000",
+          "danger-surface": "#2A1214",
+          "warning-surface": "#2A2410",
+          "success-surface": "#102617",
+          "white-0": "#FFFFFF",
+          "white-1": "#F7F7F8",
+          "white-2": "#EFEFF0",
+          "black-0": "#1A1A2E",
+          "black-1": "#2A2A3D",
+          "black-2": "#3A3A4B"
+        }
+      },
+      "min_contrast": 3.15
+    },
+    {
+      "id": "kate-safonova-2",
+      "name": "Kate Safonova 2",
+      "source_colors": [
+        {
+          "name": "Strawberry Shock",
+          "hex": "#FF1744"
+        },
+        {
+          "name": "Electric Blue",
+          "hex": "#2979FF"
+        },
+        {
+          "name": "Mango Flash",
+          "hex": "#FFAB00"
+        },
+        {
+          "name": "Void Black",
+          "hex": "#0D0D0D"
+        }
+      ],
+      "why": "青を主（白地で4.0:1なので文字用に少し濃くする）、マンゴーを印。赤はエラーの赤と取り違えやすいので印にせず副に回した",
+      "white": [
+        {
+          "name": "白",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "弱い白 1",
+          "hex": "#F6F6F6"
+        },
+        {
+          "name": "弱い白 2（黒を薄めて作った）",
+          "hex": "#EEEEEE"
+        }
+      ],
+      "black": [
+        {
+          "name": "黒（Void Black）",
+          "hex": "#0D0D0D"
+        },
+        {
+          "name": "弱い黒 1",
+          "hex": "#1E1E1E"
+        },
+        {
+          "name": "弱い黒 2",
+          "hex": "#2F2F2F"
+        }
+      ],
+      "chroma": [
+        {
+          "name": "Electric Blue",
+          "hex": "#2979FF",
+          "derived": false,
+          "role": "primary"
+        },
+        {
+          "name": "Mango Flash",
+          "hex": "#FFAB00",
+          "derived": false,
+          "role": "accent"
+        },
+        {
+          "name": "Strawberry Shock",
+          "hex": "#FF1744",
+          "derived": false,
+          "role": "secondary"
+        },
+        {
+          "name": "Mango Flash（淡色）",
+          "hex": "#FFD580",
+          "derived": true,
+          "role": "tertiary"
+        }
+      ],
+      "sets": {
+        "2": [
+          "Electric Blue",
+          "Mango Flash"
+        ],
+        "3": [
+          "Electric Blue",
+          "Mango Flash",
+          "Strawberry Shock"
+        ],
+        "4": [
+          "Electric Blue",
+          "Mango Flash",
+          "Strawberry Shock",
+          "Mango Flash（淡色）"
+        ]
+      },
+      "modes": {
+        "light": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F6F6F6",
+          "surface": "#EEEEEE",
+          "ink": "#0D0D0D",
+          "ink-muted": "#696969",
+          "border-control": "#868686",
+          "border-subtle": "#D8D8D8",
+          "primary": "#005CF5",
+          "primary-fill": "#2979FF",
+          "accent": "#C28200",
+          "accent-fill": "#FFAB00",
+          "secondary": "#D40029",
+          "secondary-fill": "#FF1744",
+          "tertiary": "#8F6000",
+          "tertiary-fill": "#FFD580",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#005CF5",
+          "info-surface": "#E6EFFE",
+          "danger": "#B3261E",
+          "warning": "#8A5A00",
+          "success": "#2F7D3A",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#FBE9E7",
+          "warning-surface": "#FDF3D8",
+          "success-surface": "#E5F3E7",
+          "white-0": "#FFFFFF",
+          "white-1": "#F6F6F6",
+          "white-2": "#EEEEEE",
+          "black-0": "#0D0D0D",
+          "black-1": "#1E1E1E",
+          "black-2": "#2F2F2F"
+        },
+        "dark": {
+          "bg": "#0D0D0D",
+          "surface-soft": "#1E1E1E",
+          "surface": "#2F2F2F",
+          "ink": "#EEEEEE",
+          "ink-muted": "#989898",
+          "border-control": "#7D7D7D",
+          "border-subtle": "#313131",
+          "primary": "#5D97F9",
+          "primary-fill": "#2979FF",
+          "accent": "#FFAB00",
+          "accent-fill": "#FFAB00",
+          "secondary": "#F66D87",
+          "secondary-fill": "#FF1744",
+          "tertiary": "#FFD580",
+          "tertiary-fill": "#FFD580",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#5D97F9",
+          "info-surface": "#1D293C",
+          "danger": "#FF8A80",
+          "warning": "#F2B84B",
+          "success": "#6CC785",
+          "on-danger": "#000000",
+          "danger-surface": "#3A2427",
+          "warning-surface": "#3A3220",
+          "success-surface": "#1F3A2A",
+          "white-0": "#FFFFFF",
+          "white-1": "#F6F6F6",
+          "white-2": "#EEEEEE",
+          "black-0": "#0D0D0D",
+          "black-1": "#1E1E1E",
+          "black-2": "#2F2F2F"
+        },
+        "light-more": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F6F6F6",
+          "surface": "#EEEEEE",
+          "ink": "#060606",
+          "ink-muted": "#4C4C4C",
+          "border-control": "#6A6A6A",
+          "border-subtle": "#B4B4B4",
+          "primary": "#0045B8",
+          "primary-fill": "#2979FF",
+          "accent": "#9E6A00",
+          "accent-fill": "#FFAB00",
+          "secondary": "#A1001F",
+          "secondary-fill": "#FF1744",
+          "tertiary": "#6C4800",
+          "tertiary-fill": "#FFD580",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#0045B8",
+          "info-surface": "#E6ECF8",
+          "danger": "#8C1D17",
+          "warning": "#6B4500",
+          "success": "#1F5E29",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#F9DEDB",
+          "warning-surface": "#FBEDC4",
+          "success-surface": "#D9EDDC",
+          "white-0": "#FFFFFF",
+          "white-1": "#F6F6F6",
+          "white-2": "#EEEEEE",
+          "black-0": "#0D0D0D",
+          "black-1": "#1E1E1E",
+          "black-2": "#2F2F2F"
+        },
+        "dark-more": {
+          "bg": "#080808",
+          "surface-soft": "#0D0D0D",
+          "surface": "#1E1E1E",
+          "ink": "#FFFFFF",
+          "ink-muted": "#A8A8A8",
+          "border-control": "#868686",
+          "border-subtle": "#525252",
+          "primary": "#7EABF7",
+          "primary-fill": "#2979FF",
+          "accent": "#FFAB00",
+          "accent-fill": "#FFAB00",
+          "secondary": "#F5879D",
+          "secondary-fill": "#FF1744",
+          "tertiary": "#FFD580",
+          "tertiary-fill": "#FFD580",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#7EABF7",
+          "info-surface": "#202938",
+          "danger": "#FFB3AB",
+          "warning": "#FFD27A",
+          "success": "#9BE0AA",
+          "on-danger": "#000000",
+          "danger-surface": "#2A1214",
+          "warning-surface": "#2A2410",
+          "success-surface": "#102617",
+          "white-0": "#FFFFFF",
+          "white-1": "#F6F6F6",
+          "white-2": "#EEEEEE",
+          "black-0": "#0D0D0D",
+          "black-1": "#1E1E1E",
+          "black-2": "#2F2F2F"
+        }
+      },
+      "min_contrast": 3.14
+    },
+    {
+      "id": "blue-green",
+      "name": "Blue · Green",
+      "source_colors": [
+        {
+          "name": "Blue",
+          "hex": "#136CFC"
+        },
+        {
+          "name": "Dark Blue",
+          "hex": "#152641"
+        },
+        {
+          "name": "Green",
+          "hex": "#C3F84A"
+        },
+        {
+          "name": "Light Blue",
+          "hex": "#E8F4FC"
+        }
+      ],
+      "why": "青を主（4.6:1）、黄緑を印。黄緑は白地で1.3:1なので、ライトでは印を濃くし、面の色として使う",
+      "white": [
+        {
+          "name": "白",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "弱い白 1",
+          "hex": "#F4FAFE"
+        },
+        {
+          "name": "弱い白 2（Light Blue）",
+          "hex": "#E8F4FC"
+        }
+      ],
+      "black": [
+        {
+          "name": "黒（Dark Blue）",
+          "hex": "#152641"
+        },
+        {
+          "name": "弱い黒 1",
+          "hex": "#25354E"
+        },
+        {
+          "name": "弱い黒 2",
+          "hex": "#36445C"
+        }
+      ],
+      "chroma": [
+        {
+          "name": "Blue",
+          "hex": "#136CFC",
+          "derived": false,
+          "role": "primary"
+        },
+        {
+          "name": "Green",
+          "hex": "#C3F84A",
+          "derived": false,
+          "role": "accent"
+        },
+        {
+          "name": "Blue（淡色）",
+          "hex": "#89B6FE",
+          "derived": true,
+          "role": "secondary"
+        },
+        {
+          "name": "Green（淡色）",
+          "hex": "#E1FCA4",
+          "derived": true,
+          "role": "tertiary"
+        }
+      ],
+      "sets": {
+        "2": [
+          "Blue",
+          "Green"
+        ],
+        "3": [
+          "Blue",
+          "Green",
+          "Blue（淡色）"
+        ],
+        "4": [
+          "Blue",
+          "Green",
+          "Blue（淡色）",
+          "Green（淡色）"
+        ]
+      },
+      "modes": {
+        "light": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F4FAFE",
+          "surface": "#E8F4FC",
+          "ink": "#152641",
+          "ink-muted": "#606B7E",
+          "border-control": "#818A98",
+          "border-subtle": "#DADCE1",
+          "primary": "#0360F7",
+          "primary-fill": "#136CFC",
+          "accent": "#709E06",
+          "accent-fill": "#C3F84A",
+          "secondary": "#0260F6",
+          "secondary-fill": "#89B6FE",
+          "tertiary": "#527404",
+          "tertiary-fill": "#E1FCA4",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#0360F7",
+          "info-surface": "#E6EFFE",
+          "danger": "#B3261E",
+          "warning": "#8A5A00",
+          "success": "#2F7D3A",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#FBE9E7",
+          "warning-surface": "#FDF3D8",
+          "success-surface": "#E5F3E7",
+          "white-0": "#FFFFFF",
+          "white-1": "#F4FAFE",
+          "white-2": "#E8F4FC",
+          "black-0": "#152641",
+          "black-1": "#25354E",
+          "black-2": "#36445C"
+        },
+        "dark": {
+          "bg": "#152641",
+          "surface-soft": "#25354E",
+          "surface": "#36445C",
+          "ink": "#F4FAFE",
+          "ink-muted": "#ADB6C2",
+          "border-control": "#8994A3",
+          "border-subtle": "#39485F",
+          "primary": "#8DB4F3",
+          "primary-fill": "#136CFC",
+          "accent": "#C3F84A",
+          "accent-fill": "#C3F84A",
+          "secondary": "#89B6FE",
+          "secondary-fill": "#89B6FE",
+          "tertiary": "#E1FCA4",
+          "tertiary-fill": "#E1FCA4",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#8DB4F3",
+          "info-surface": "#2D4265",
+          "danger": "#FF8A80",
+          "warning": "#F2B84B",
+          "success": "#6CC785",
+          "on-danger": "#000000",
+          "danger-surface": "#3A2427",
+          "warning-surface": "#3A3220",
+          "success-surface": "#1F3A2A",
+          "white-0": "#FFFFFF",
+          "white-1": "#F4FAFE",
+          "white-2": "#E8F4FC",
+          "black-0": "#152641",
+          "black-1": "#25354E",
+          "black-2": "#36445C"
+        },
+        "light-more": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F4FAFE",
+          "surface": "#E8F4FC",
+          "ink": "#0A1320",
+          "ink-muted": "#4A505A",
+          "border-control": "#676D75",
+          "border-subtle": "#B6B8BC",
+          "primary": "#0249BB",
+          "primary-fill": "#136CFC",
+          "accent": "#5B8005",
+          "accent-fill": "#C3F84A",
+          "secondary": "#0248B9",
+          "secondary-fill": "#89B6FE",
+          "tertiary": "#3D5703",
+          "tertiary-fill": "#E1FCA4",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#0249BB",
+          "info-surface": "#E6EDF8",
+          "danger": "#8C1D17",
+          "warning": "#6B4500",
+          "success": "#1F5E29",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#F9DEDB",
+          "warning-surface": "#FBEDC4",
+          "success-surface": "#D9EDDC",
+          "white-0": "#FFFFFF",
+          "white-1": "#F4FAFE",
+          "white-2": "#E8F4FC",
+          "black-0": "#152641",
+          "black-1": "#25354E",
+          "black-2": "#36445C"
+        },
+        "dark-more": {
+          "bg": "#0D1727",
+          "surface-soft": "#152641",
+          "surface": "#25354E",
+          "ink": "#FFFFFF",
+          "ink-muted": "#C2C7CE",
+          "border-control": "#98A0AB",
+          "border-subtle": "#565D68",
+          "primary": "#ABC6F3",
+          "primary-fill": "#136CFC",
+          "accent": "#C3F84A",
+          "accent-fill": "#C3F84A",
+          "secondary": "#A4C6FC",
+          "secondary-fill": "#89B6FE",
+          "tertiary": "#E1FCA4",
+          "tertiary-fill": "#E1FCA4",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#ABC6F3",
+          "info-surface": "#2D3A50",
+          "danger": "#FFB3AB",
+          "warning": "#FFD27A",
+          "success": "#9BE0AA",
+          "on-danger": "#000000",
+          "danger-surface": "#2A1214",
+          "warning-surface": "#2A2410",
+          "success-surface": "#102617",
+          "white-0": "#FFFFFF",
+          "white-1": "#F4FAFE",
+          "white-2": "#E8F4FC",
+          "black-0": "#152641",
+          "black-1": "#25354E",
+          "black-2": "#36445C"
+        }
+      },
+      "min_contrast": 3.12
+    },
+    {
+      "id": "mehdi-graphicus",
+      "name": "Mehdi Graphicus",
+      "source_colors": [
+        {
+          "name": "Cool White",
+          "hex": "#D7E8FA"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#292B3A"
+        },
+        {
+          "name": "Lime Green",
+          "hex": "#5DF9C0"
+        },
+        {
+          "name": "Ocean Blue",
+          "hex": "#3B1EFF"
+        }
+      ],
+      "why": "青を主（7.5:1）、ライムを印。ライムは白地で1.3:1なので、ライトでは印を濃くする",
+      "white": [
+        {
+          "name": "白",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "弱い白 1",
+          "hex": "#EBF4FC"
+        },
+        {
+          "name": "弱い白 2（Cool White）",
+          "hex": "#D7E8FA"
+        }
+      ],
+      "black": [
+        {
+          "name": "黒（Charcoal）",
+          "hex": "#292B3A"
+        },
+        {
+          "name": "弱い黒 1",
+          "hex": "#383A48"
+        },
+        {
+          "name": "弱い黒 2",
+          "hex": "#474956"
+        }
+      ],
+      "chroma": [
+        {
+          "name": "Ocean Blue",
+          "hex": "#3B1EFF",
+          "derived": false,
+          "role": "primary"
+        },
+        {
+          "name": "Lime Green",
+          "hex": "#5DF9C0",
+          "derived": false,
+          "role": "accent"
+        },
+        {
+          "name": "Ocean Blue（淡色）",
+          "hex": "#9D8EFF",
+          "derived": true,
+          "role": "secondary"
+        },
+        {
+          "name": "Lime Green（淡色）",
+          "hex": "#AEFCE0",
+          "derived": true,
+          "role": "tertiary"
+        }
+      ],
+      "sets": {
+        "2": [
+          "Ocean Blue",
+          "Lime Green"
+        ],
+        "3": [
+          "Ocean Blue",
+          "Lime Green",
+          "Ocean Blue（淡色）"
+        ],
+        "4": [
+          "Ocean Blue",
+          "Lime Green",
+          "Ocean Blue（淡色）",
+          "Lime Green（淡色）"
+        ]
+      },
+      "modes": {
+        "light": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#EBF4FC",
+          "surface": "#D7E8FA",
+          "ink": "#292B3A",
+          "ink-muted": "#61626D",
+          "border-control": "#7F8089",
+          "border-subtle": "#DDDDDF",
+          "primary": "#3B1EFF",
+          "primary-fill": "#3B1EFF",
+          "accent": "#06A76D",
+          "accent-fill": "#5DF9C0",
+          "secondary": "#563CFF",
+          "secondary-fill": "#9D8EFF",
+          "tertiary": "#04744C",
+          "tertiary-fill": "#AEFCE0",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#3B1EFF",
+          "info-surface": "#EBE8FF",
+          "danger": "#B3261E",
+          "warning": "#8A5A00",
+          "success": "#2F7D3A",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#FBE9E7",
+          "warning-surface": "#FDF3D8",
+          "success-surface": "#E5F3E7",
+          "white-0": "#FFFFFF",
+          "white-1": "#EBF4FC",
+          "white-2": "#D7E8FA",
+          "black-0": "#292B3A",
+          "black-1": "#383A48",
+          "black-2": "#474956"
+        },
+        "dark": {
+          "bg": "#292B3A",
+          "surface-soft": "#383A48",
+          "surface": "#474956",
+          "ink": "#EBF4FC",
+          "ink-muted": "#B5BCC6",
+          "border-control": "#969CA7",
+          "border-subtle": "#484B59",
+          "primary": "#BEB6F6",
+          "primary-fill": "#3B1EFF",
+          "accent": "#5DF9C0",
+          "accent-fill": "#5DF9C0",
+          "secondary": "#BEB4FD",
+          "secondary-fill": "#9D8EFF",
+          "tertiary": "#AEFCE0",
+          "tertiary-fill": "#AEFCE0",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#BEB6F6",
+          "info-surface": "#474760",
+          "danger": "#FF8A80",
+          "warning": "#F2B84B",
+          "success": "#6CC785",
+          "on-danger": "#000000",
+          "danger-surface": "#3A2427",
+          "warning-surface": "#3A3220",
+          "success-surface": "#1F3A2A",
+          "white-0": "#FFFFFF",
+          "white-1": "#EBF4FC",
+          "white-2": "#D7E8FA",
+          "black-0": "#292B3A",
+          "black-1": "#383A48",
+          "black-2": "#474956"
+        },
+        "light-more": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#EBF4FC",
+          "surface": "#D7E8FA",
+          "ink": "#14161D",
+          "ink-muted": "#48494F",
+          "border-control": "#64656A",
+          "border-subtle": "#B8B9BB",
+          "primary": "#1F00F4",
+          "primary-fill": "#3B1EFF",
+          "accent": "#058556",
+          "accent-fill": "#5DF9C0",
+          "secondary": "#2000F4",
+          "secondary-fill": "#9D8EFF",
+          "tertiary": "#035638",
+          "tertiary-fill": "#AEFCE0",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#FFFFFF",
+          "focus": "#1F00F4",
+          "info-surface": "#E9E6FE",
+          "danger": "#8C1D17",
+          "warning": "#6B4500",
+          "success": "#1F5E29",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#F9DEDB",
+          "warning-surface": "#FBEDC4",
+          "success-surface": "#D9EDDC",
+          "white-0": "#FFFFFF",
+          "white-1": "#EBF4FC",
+          "white-2": "#D7E8FA",
+          "black-0": "#292B3A",
+          "black-1": "#383A48",
+          "black-2": "#474956"
+        },
+        "dark-more": {
+          "bg": "#191A23",
+          "surface-soft": "#292B3A",
+          "surface": "#383A48",
+          "ink": "#FFFFFF",
+          "ink-muted": "#CCCCD0",
+          "border-control": "#A5A6AC",
+          "border-subtle": "#5E5F65",
+          "primary": "#CFC9F7",
+          "primary-fill": "#3B1EFF",
+          "accent": "#5DF9C0",
+          "accent-fill": "#5DF9C0",
+          "secondary": "#CFC9FC",
+          "secondary-fill": "#9D8EFF",
+          "tertiary": "#AEFCE0",
+          "tertiary-fill": "#AEFCE0",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#000000",
+          "on-primary": "#000000",
+          "focus": "#CFC9F7",
+          "info-surface": "#3D3D4D",
+          "danger": "#FFB3AB",
+          "warning": "#FFD27A",
+          "success": "#9BE0AA",
+          "on-danger": "#000000",
+          "danger-surface": "#2A1214",
+          "warning-surface": "#2A2410",
+          "success-surface": "#102617",
+          "white-0": "#FFFFFF",
+          "white-1": "#EBF4FC",
+          "white-2": "#D7E8FA",
+          "black-0": "#292B3A",
+          "black-1": "#383A48",
+          "black-2": "#474956"
+        }
+      },
+      "min_contrast": 3.11
+    },
+    {
+      "id": "mp088-alex-cristache",
+      "name": "MP088 · Alex Cristache",
+      "source_colors": [
+        {
+          "name": "Hēi Sè Black",
+          "hex": "#142030"
+        },
+        {
+          "name": "Siesta Tan",
+          "hex": "#E9D8C8"
+        },
+        {
+          "name": "Pico Eggplant",
+          "hex": "#732553"
+        },
+        {
+          "name": "Stellar Strawberry",
+          "hex": "#FF5C8D"
+        },
+        {
+          "name": "Blue Whale",
+          "hex": "#1E3442"
+        },
+        {
+          "name": "Grauzone",
+          "hex": "#85A3B2"
+        }
+      ],
+      "why": "茄子色を主（9.9:1）、ピンクを印、グラウツォーネを副、ブルーホエールを第4。6色そろっているので淡色は作らない",
+      "white": [
+        {
+          "name": "白",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "弱い白 1",
+          "hex": "#F4ECE4"
+        },
+        {
+          "name": "弱い白 2（Siesta Tan）",
+          "hex": "#E9D8C8"
+        }
+      ],
+      "black": [
+        {
+          "name": "黒（Hēi Sè Black）",
+          "hex": "#142030"
+        },
+        {
+          "name": "弱い黒 1",
+          "hex": "#24303E"
+        },
+        {
+          "name": "弱い黒 2",
+          "hex": "#353F4D"
+        }
+      ],
+      "chroma": [
+        {
+          "name": "Pico Eggplant",
+          "hex": "#732553",
+          "derived": false,
+          "role": "primary"
+        },
+        {
+          "name": "Stellar Strawberry",
+          "hex": "#FF5C8D",
+          "derived": false,
+          "role": "accent"
+        },
+        {
+          "name": "Grauzone",
+          "hex": "#85A3B2",
+          "derived": false,
+          "role": "secondary"
+        },
+        {
+          "name": "Blue Whale",
+          "hex": "#1E3442",
+          "derived": false,
+          "role": "tertiary"
+        }
+      ],
+      "sets": {
+        "2": [
+          "Pico Eggplant",
+          "Stellar Strawberry"
+        ],
+        "3": [
+          "Pico Eggplant",
+          "Stellar Strawberry",
+          "Grauzone"
+        ],
+        "4": [
+          "Pico Eggplant",
+          "Stellar Strawberry",
+          "Grauzone",
+          "Blue Whale"
+        ]
+      },
+      "modes": {
+        "light": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F4ECE4",
+          "surface": "#E9D8C8",
+          "ink": "#142030",
+          "ink-muted": "#565E6A",
+          "border-control": "#727983",
+          "border-subtle": "#D9DBDE",
+          "primary": "#732553",
+          "primary-fill": "#732553",
+          "accent": "#FF4D82",
+          "accent-fill": "#FF5C8D",
+          "secondary": "#476370",
+          "secondary-fill": "#85A3B2",
+          "tertiary": "#1E3442",
+          "tertiary-fill": "#1E3442",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#FFFFFF",
+          "on-primary": "#FFFFFF",
+          "focus": "#732553",
+          "info-surface": "#F1E9EE",
+          "danger": "#B3261E",
+          "warning": "#8A5A00",
+          "success": "#2F7D3A",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#FBE9E7",
+          "warning-surface": "#FDF3D8",
+          "success-surface": "#E5F3E7",
+          "white-0": "#FFFFFF",
+          "white-1": "#F4ECE4",
+          "white-2": "#E9D8C8",
+          "black-0": "#142030",
+          "black-1": "#24303E",
+          "black-2": "#353F4D"
+        },
+        "dark": {
+          "bg": "#142030",
+          "surface-soft": "#24303E",
+          "surface": "#353F4D",
+          "ink": "#F4ECE4",
+          "ink-muted": "#ACABAA",
+          "border-control": "#8D8E91",
+          "border-subtle": "#38414D",
+          "primary": "#D09FBB",
+          "primary-fill": "#732553",
+          "accent": "#FF5C8D",
+          "accent-fill": "#FF5C8D",
+          "secondary": "#95AFBB",
+          "secondary-fill": "#85A3B2",
+          "tertiary": "#97AFBE",
+          "tertiary-fill": "#1E3442",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#FFFFFF",
+          "on-primary": "#000000",
+          "focus": "#D09FBB",
+          "info-surface": "#3A394C",
+          "danger": "#FF8A80",
+          "warning": "#F2B84B",
+          "success": "#6CC785",
+          "on-danger": "#000000",
+          "danger-surface": "#3A2427",
+          "warning-surface": "#3A3220",
+          "success-surface": "#1F3A2A",
+          "white-0": "#FFFFFF",
+          "white-1": "#F4ECE4",
+          "white-2": "#E9D8C8",
+          "black-0": "#142030",
+          "black-1": "#24303E",
+          "black-2": "#353F4D"
+        },
+        "light-more": {
+          "bg": "#FFFFFF",
+          "surface-soft": "#F4ECE4",
+          "surface": "#E9D8C8",
+          "ink": "#0A1018",
+          "ink-muted": "#3B4046",
+          "border-control": "#585C62",
+          "border-subtle": "#B6B7BA",
+          "primary": "#732553",
+          "primary-fill": "#732553",
+          "accent": "#EB0047",
+          "accent-fill": "#FF5C8D",
+          "secondary": "#31454E",
+          "secondary-fill": "#85A3B2",
+          "tertiary": "#1E3442",
+          "tertiary-fill": "#1E3442",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#FFFFFF",
+          "on-primary": "#FFFFFF",
+          "focus": "#732553",
+          "info-surface": "#F1E9EE",
+          "danger": "#8C1D17",
+          "warning": "#6B4500",
+          "success": "#1F5E29",
+          "on-danger": "#FFFFFF",
+          "danger-surface": "#F9DEDB",
+          "warning-surface": "#FBEDC4",
+          "success-surface": "#D9EDDC",
+          "white-0": "#FFFFFF",
+          "white-1": "#F4ECE4",
+          "white-2": "#E9D8C8",
+          "black-0": "#142030",
+          "black-1": "#24303E",
+          "black-2": "#353F4D"
+        },
+        "dark-more": {
+          "bg": "#0C131D",
+          "surface-soft": "#142030",
+          "surface": "#24303E",
+          "ink": "#FFFFFF",
+          "ink-muted": "#B8BCC1",
+          "border-control": "#9398A0",
+          "border-subtle": "#555A61",
+          "primary": "#D7B1C7",
+          "primary-fill": "#732553",
+          "accent": "#FF5C8D",
+          "accent-fill": "#FF5C8D",
+          "secondary": "#ACBFC8",
+          "secondary-fill": "#85A3B2",
+          "tertiary": "#AEBFCA",
+          "tertiary-fill": "#1E3442",
+          "on-accent": "#000000",
+          "on-secondary": "#000000",
+          "on-tertiary": "#FFFFFF",
+          "on-primary": "#000000",
+          "focus": "#D7B1C7",
+          "info-surface": "#35333F",
+          "danger": "#FFB3AB",
+          "warning": "#FFD27A",
+          "success": "#9BE0AA",
+          "on-danger": "#000000",
+          "danger-surface": "#2A1214",
+          "warning-surface": "#2A2410",
+          "success-surface": "#102617",
+          "white-0": "#FFFFFF",
+          "white-1": "#F4ECE4",
+          "white-2": "#E9D8C8",
+          "black-0": "#142030",
+          "black-1": "#24303E",
+          "black-2": "#353F4D"
+        }
+      },
+      "min_contrast": 3.16
+    }
+  ]
+}

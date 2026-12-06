@@ -8,7 +8,8 @@ sys.dont_write_bytecode = True
 import markdown
 sys.path.insert(0, os.path.dirname(__file__))
 from data import SOURCES, RULES, COPY, TERMS, APPLE_JA, DECISIONS, COMPONENTS
-from contrast import table as contrast_table
+from contrast import table as contrast_table, ratio
+from palettes import PALETTES, DEFAULT_PALETTE, ROLES, ROLE_JA, compute, status, TH
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
@@ -16,8 +17,62 @@ tok = json.load(open(os.path.join(OUT, "tokens.json"), encoding="utf-8"))
 esc = html.escape
 
 # ---------------- tokens.css ----------------
-def color_block(mode):
-    return "\n".join(f"  --ja-{k}: {v[mode]};" for k, v in tok["color"].items())
+MODES = ["light", "dark", "light-more", "dark-more"]
+PRE = {}
+for _p in PALETTES:
+    _r = compute(_p); _st = status(tok["color"], _r["modes"])
+    cols = {}
+    for m in MODES:
+        d = dict(_r["modes"][m]); d.update(_st[m])
+        for i, w in enumerate(_r["whites"]): d[f"white-{i}"] = w["hex"]
+        for i, b in enumerate(_r["blacks"]): d[f"black-{i}"] = b["hex"]
+        cols[m] = d
+    PRE[_p["id"]] = {"p": _p, "r": _r, "cols": cols}
+COLOR_KEYS = list(PRE[DEFAULT_PALETTE]["cols"]["light"].keys())
+
+def color_block(mode, pid=DEFAULT_PALETTE):
+    c = PRE[pid]["cols"][mode]
+    return "\n".join(f"  --ja-{k}: {c[k]};" for k in COLOR_KEYS)
+
+def mode_blocks(pid, R):
+    """R＝このパレットの :root セレクタ（既定は :root、ほかは :root[data-palette="id"]）"""
+    cb = lambda m: color_block(m, pid)
+    return f"""{R} {{
+{cb('light')}
+}}
+@media (prefers-color-scheme: dark) {{
+  {R}:not([data-theme="light"]) {{
+{cb('dark')}
+  }}
+}}
+{R}[data-theme="dark"] {{
+{cb('dark')}
+}}
+@media (prefers-contrast: more) {{
+  {R}:not([data-contrast="normal"]) {{
+{cb('light-more')}
+  }}
+  {R}:not([data-contrast="normal"])[data-theme="dark"] {{
+{cb('dark-more')}
+  }}
+}}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {{
+  {R}:not([data-contrast="normal"]):not([data-theme="light"]) {{
+{cb('dark-more')}
+  }}
+}}
+{R}[data-contrast="more"] {{
+{cb('light-more')}
+}}
+{R}[data-contrast="more"][data-theme="dark"] {{
+{cb('dark-more')}
+}}
+@media (prefers-color-scheme: dark) {{
+  {R}[data-contrast="more"]:not([data-theme="light"]) {{
+{cb('dark-more')}
+  }}
+}}
+"""
 def nonc():
     f, z = tok["font"], tok["size"]
     L = [f"  --ja-font-sans: {f['family-sans']};", f"  --ja-font-display: {f['family-display']};", f"  --ja-font-mono: {f['family-mono']};"]
@@ -41,46 +96,13 @@ def nonc():
     L += [f"  --ja-duration-fast: {m['duration-fast']};", f"  --ja-duration-base: {m['duration-base']};", f"  --ja-easing-out: {m['easing-out']};"]
     return "\n".join(L)
 
-tokens_css = f"""/* ja-a11y tokens.css — tokens.json から自動生成。手で直さない。
-   モード：OS の設定（prefers-color-scheme / prefers-contrast）に従う。
-   上書き：<html data-theme="light|dark"> と <html data-contrast="more|normal">。 */
+tokens_css = f"""/* ja-a11y tokens.css — tokens.json と _src/palettes.py から自動生成。手で直さない。
+   色のプリセット：<html data-palette="id">（既定は {DEFAULT_PALETTE}）。色の数（2・3・4）は data-chroma で、使う役割を決めるだけ。
+   モード：OS の設定（prefers-color-scheme / prefers-contrast）に従う。上書き：data-theme="light|dark"、data-contrast="more|normal"。 */
 :root {{
 {nonc()}
-{color_block('light')}
 }}
-@media (prefers-color-scheme: dark) {{
-  :root:not([data-theme="light"]) {{
-{color_block('dark')}
-  }}
-}}
-:root[data-theme="dark"] {{
-{color_block('dark')}
-}}
-@media (prefers-contrast: more) {{
-  :root:not([data-contrast="normal"]) {{
-{color_block('light-more')}
-  }}
-  :root:not([data-contrast="normal"])[data-theme="dark"] {{
-{color_block('dark-more')}
-  }}
-}}
-@media (prefers-contrast: more) and (prefers-color-scheme: dark) {{
-  :root:not([data-contrast="normal"]):not([data-theme="light"]) {{
-{color_block('dark-more')}
-  }}
-}}
-:root[data-contrast="more"] {{
-{color_block('light-more')}
-}}
-:root[data-contrast="more"][data-theme="dark"] {{
-{color_block('dark-more')}
-}}
-@media (prefers-color-scheme: dark) {{
-  :root[data-contrast="more"]:not([data-theme="light"]) {{
-{color_block('dark-more')}
-  }}
-}}
-"""
+""" + mode_blocks(DEFAULT_PALETTE, ":root") + "".join(f"\n/* ---- {PRE[pid]['p']['name']} ---- */\n" + mode_blocks(pid, f':root[data-palette="{pid}"]') for pid in PRE if pid != DEFAULT_PALETTE)
 open(os.path.join(OUT, "tokens.css"), "w", encoding="utf-8").write(tokens_css)
 
 # ---------------- tailwind-theme.css ----------------
@@ -118,7 +140,7 @@ tw = """/* ja-a11y tailwind-theme.css — Tailwind CSS v4 用。tokens.json か�
 
 @theme inline {
 """
-for k in tok["color"]:
+for k in COLOR_KEYS:
     tw += f"  --color-ja-{k}: var(--ja-{k});\n"
 tw += """  --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -283,12 +305,66 @@ T_TERMS = mdtable(["英語（Apple Style Guide）", "日本語の UI", "注意"]
 T_APPLE = mdtable(["書き方", "実例", "出典"], [(a, f"「{e}」" if not e.startswith("「") else e, s) for a, e, s in APPLE_JA])
 T_DEC = mdtable(["ID", "項目", "既定（クラやんの案）", "理由", "関係する規則"], DECISIONS)
 T_SRC = mdtable(["ID", "資料", "種類", "読んだ範囲・メモ"], [(i, f"[{n}]({u})", k, m) for i, n, u, k, m in SOURCES])
-ct = contrast_table(tok)
+def ctab(pid):
+    t = {"color": {k: {m: PRE[pid]["cols"][m][k] for m in MODES} for k in COLOR_KEYS}, "contrast_pairs": tok["contrast_pairs"]}
+    return contrast_table(t)
+ct = ctab(DEFAULT_PALETTE)
 def cell(v): return f"{v[0]:.2f}" + ("" if v[1] else " ✗")
-T_CON = mdtable(["前景", "背景", "種類", "使う所", "ライト", "ダーク", "ライト＋濃く", "ダーク＋濃く"],
+T_CON = "既定のパレット（Primary Base）の結果：\n\n" + mdtable(["前景", "背景", "種類", "使う所", "ライト", "ダーク", "ライト＋濃く", "ダーク＋濃く"],
                 [(f"`{r[0]}`", f"`{r[1]}`", "文字 4.5" if r[2] == "text" else "部品 3.0", r[3], *[cell(v) for v in r[4:]]) for r in ct])
-fails = sum(1 for r in ct for v in r[4:] if not v[1])
-T_CON += f"\n全 {len(ct)} 組 × 4 モード＝{len(ct)*4} 通りのうち、基準に届かないものは {fails} 通り。\n"
+allrows = {pid: ctab(pid) for pid in PRE}
+fails = sum(1 for rows in allrows.values() for r in rows for v in r[4:] if not v[1])
+total = sum(len(rows) * 4 for rows in allrows.values())
+mins = {pid: min(v[0] for r in rows for v in r[4:]) for pid, rows in allrows.items()}
+T_CON += f"\n6つのパレットすべて：{len(ct)} 組 × 4 モード × 6 ＝ {total} 通りのうち、基準に届かないものは {fails} 通り。\n"
+
+# presets table + svg
+def sw(h): return f"`{h}`"
+prow = []
+for pid, P in PRE.items():
+    p, r = P["p"], P["r"]
+    ch = r["chroma"]
+    def nm(x): return x["name"] + ("※" if x["derived"] else "")
+    prow.append((f"**{p['name']}**" + ("（既定）" if pid == DEFAULT_PALETTE else ""), "／".join(sw(w["hex"]) for w in r["whites"]), "／".join(sw(b["hex"]) for b in r["blacks"]),
+                 f"{nm(ch[0])}＋{nm(ch[1])}", f"＋{nm(ch[2])}", f"＋{nm(ch[3])}", p["why"]))
+T_PRESETS = mdtable(["パレット", "白（白・弱い白1・弱い白2）", "黒（黒・弱い黒1・弱い黒2）", "2色（主＋印）", "3色", "4色", "組み合わせの理由"], prow)
+T_PRESETS += "\n※＝パレットに色が足りないので、前の色を白と半々に混ぜて作った淡色。\n"
+rrow = []
+for pid, P in PRE.items():
+    L, D = P["cols"]["light"], P["cols"]["dark"]
+    rrow.append((P["p"]["name"], *[f"{sw(L[k])} / {sw(D[k])}" for k in ("primary", "accent", "secondary", "tertiary")], f"{mins[pid]:.2f}"))
+T_ROLES = mdtable(["パレット", "主（ライト / ダーク）", "印", "副", "第4", "全モードの最小比"], rrow)
+
+b = [t(24, 32, "6つのパレット：白3・黒3・その他2〜4色", 15, 600)]
+for i, (pid, P) in enumerate(PRE.items()):
+    y = 56 + i * 64; r = P["r"]
+    b.append(t(24, y + 26, P["p"]["name"], 12, 600)); b.append(t(24, y + 42, "既定" if pid == DEFAULT_PALETTE else "", 10.5, 400, MUTED))
+    x = 190
+    for w in r["whites"]:
+        b.append(f'<rect x="{x}" y="{y+8}" width="34" height="34" rx="6" style="fill:{w["hex"]};stroke:var(--edge,#c7c7cc);stroke-width:1"/>'); x += 38
+    x += 10
+    for k in r["blacks"]:
+        b.append(f'<rect x="{x}" y="{y+8}" width="34" height="34" rx="6" style="fill:{k["hex"]}"/>'); x += 38
+    x += 18
+    for j, c in enumerate(r["chroma"]):
+        dash = ";stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5" if c["derived"] else ""
+        b.append(f'<rect x="{x}" y="{y+8}" width="56" height="34" rx="6" style="fill:{c["hex"]}{dash}"/>')
+        b.append(t(x, y + 56, f"{j+1} {ROLE_JA[c['role']]}", 10, 400, MUTED)); x += 62
+b += [t(190, 452, "白 3", 11, 600, MUTED), t(314, 452, "黒 3", 11, 600, MUTED), t(456, 452, "その他：1〜2＝2色、〜3＝3色、〜4＝4色（点線の枠は作った淡色）", 11, 600, MUTED)]
+SVG_PRESETS = svg(800, 466, "6つのパレットのプリセット。白3段階、黒3段階、その他の色4つ", b)
+
+# palettes.json
+pal_json = {"$comment": "色のプリセット。_src/palettes.py から自動生成。手で直さない", "default": DEFAULT_PALETTE, "thresholds": {m: {"text": a, "ui": u} for m, (a, u) in TH.items()},
+            "roles": {"2": ROLES[:2], "3": ROLES[:3], "4": ROLES}, "role_ja": ROLE_JA, "presets": []}
+for pid, P in PRE.items():
+    p, r = P["p"], P["r"]
+    pal_json["presets"].append({"id": pid, "name": p["name"], "source_colors": [{"name": n, "hex": h} for n, h in p["colors"]], "why": p["why"],
+        "white": r["whites"], "black": r["blacks"], "chroma": r["chroma"],
+        "sets": {"2": [c["name"] for c in r["chroma"][:2]], "3": [c["name"] for c in r["chroma"][:3]], "4": [c["name"] for c in r["chroma"]]},
+        "modes": P["cols"], "min_contrast": round(mins[pid], 2)})
+json.dump(pal_json, open(os.path.join(OUT, "palettes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+JS_PALETTES = json.dumps([{"id": pid, "name": P["p"]["name"], "white": [w["hex"] for w in P["r"]["whites"]], "black": [k["hex"] for k in P["r"]["blacks"]],
+    "chroma": [{"name": c["name"], "hex": c["hex"], "derived": c["derived"], "role": ROLE_JA[c["role"]]} for c in P["r"]["chroma"]]} for pid, P in PRE.items()], ensure_ascii=False)
 
 def comp_md():
     out = []
@@ -318,6 +394,7 @@ rep = {
     "{{SVG_LAYERS}}": svgblock(SVG_LAYERS, "VIS-jaa-layers"),
     "{{SVG_PALETTE}}": svgblock(SVG_PALETTE, "VIS-jaa-palette"),
     "{{T_RULES_IR}}": rules_table("report"),
+    "{{T_PRESETS}}": T_PRESETS, "{{T_ROLES}}": T_ROLES, "{{SVG_PRESETS}}": svgblock(SVG_PRESETS, "VIS-jaa-presets"),
     "{{T_RULES_JW}}": rules_table("writing"), "{{T_RULES_IN}}": rules_table("inclusion"),
     "{{T_RULES_JT}}": rules_table("typography"), "{{T_RULES_AX}}": rules_table("a11y"),
     "{{T_COPY}}": T_COPY, "{{T_TERMS}}": T_TERMS, "{{T_APPLE_JA}}": T_APPLE, "{{T_DECISIONS}}": T_DEC,
@@ -342,6 +419,8 @@ spec = {
     "decisions_pending": [{"id": i, "topic": t_, "default": d, "why": w, "rule": r} for i, t_, d, w, r in DECISIONS],
     "components": COMPONENTS,
     "tokens_file": "tokens.json",
+    "palettes_file": "palettes.json",
+    "palette_presets": [{"id": x["id"], "name": x["name"], "sets": x["sets"]} for x in pal_json["presets"]],
     "contrast": [{"fg": r[0], "bg": r[1], "kind": r[2], "use": r[3], **{m: r[4 + n][0] for n, m in enumerate(["light", "dark", "light-more", "dark-more"])}} for r in ct],
 }
 json.dump(spec, open(os.path.join(OUT, "spec.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -349,7 +428,7 @@ json.dump(spec, open(os.path.join(OUT, "spec.json"), "w", encoding="utf-8"), ens
 # ---------------- human.html ----------------
 body = re.sub(r'^---\n.*?\n---\n', '', src, flags=re.S)
 figs = {}
-for key, s, cap in [("LAYERS", SVG_LAYERS, "VIS-jaa-layers"), ("PALETTE", SVG_PALETTE, "VIS-jaa-palette"), ("MAP", SVG_MAP, "VIS-jaa-map"), ("MESSAGE", SVG_MESSAGE, "VIS-jaa-message"), ("FIELD", SVG_FIELD, "VIS-jaa-field"), ("TARGET", SVG_TARGET, "VIS-jaa-target")]:
+for key, s, cap in [("PRESETS", SVG_PRESETS, "VIS-jaa-presets"), ("LAYERS", SVG_LAYERS, "VIS-jaa-layers"), ("PALETTE", SVG_PALETTE, "VIS-jaa-palette"), ("MAP", SVG_MAP, "VIS-jaa-map"), ("MESSAGE", SVG_MESSAGE, "VIS-jaa-message"), ("FIELD", SVG_FIELD, "VIS-jaa-field"), ("TARGET", SVG_TARGET, "VIS-jaa-target")]:
     blk = svgblock(s, cap)
     body = body.replace(blk, f"@@FIG_{key}@@")
     figs[key] = f'<figure class="vis">{s}<figcaption>{cap}</figcaption></figure>'
@@ -364,7 +443,7 @@ out = markdown.markdown(body, extensions=['tables', 'sane_lists'])
 for k, f in figs.items():
     out = out.replace(f"<p>@@FIG_{k}@@</p>", f).replace(f"@@FIG_{k}@@", f)
 out = out.replace("<li>[ ] ", '<li class="task"><input type="checkbox" aria-label="チェック"> ')
-out = re.sub(r'<table>', '<div class="tw"><table>', out); out = out.replace('</table>', '</table></div>')
+out = re.sub(r'<table>', '<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>', out); out = out.replace('</table>', '</table></div>')
 out = re.sub(r'(?<![="\'>/])(https?://[^\s<）"]+)', lambda m: f'<a href="{m.group(1)}">{m.group(1)}</a>', out)
 banner = '<p class="cta"><a href="components.html">部品の見本を開く（components.html）→</a></p>'
 out = out.replace("</h1>", "</h1>" + banner, 1)
@@ -375,10 +454,10 @@ open(os.path.join(OUT, "human.html"), "w", encoding="utf-8").write(doc)
 
 # ---------------- components.html ----------------
 comp = open(os.path.join(HERE, "components.src.html"), encoding="utf-8").read()
-comp = comp.replace("/*{{TOKENS_CSS}}*/", tokens_css).replace("/*{{BASE_CSS}}*/", base_css)
+comp = comp.replace("/*{{PALETTES_JSON}}*/null", JS_PALETTES).replace("/*{{TOKENS_CSS}}*/", tokens_css).replace("/*{{BASE_CSS}}*/", base_css)
 open(os.path.join(OUT, "components.html"), "w", encoding="utf-8").write(comp)
 
-print("rules", len(RULES), "copy", len(COPY), "terms", len(TERMS), "contrast fails", fails)
+print("rules", len(RULES), "copy", len(COPY), "terms", len(TERMS), "contrast", total, "fails", fails, "mins", mins)
 for f in sorted(os.listdir(OUT)):
     fp = os.path.join(OUT, f)
     if os.path.isfile(fp): print(f, os.path.getsize(fp))

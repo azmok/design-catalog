@@ -6,7 +6,7 @@
 <title>部品の見本｜日本語の UI 文 × アクセシビリティ｜クラやん</title>
 <script>
 /* ちらつき防止：保存したテーマを描く前に当てる（ai-brains 共通 UI 2） */
-(function(){try{var t=localStorage.getItem('ja-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+(function(){var r=document.documentElement;r.setAttribute('data-chroma','2');try{var t=localStorage.getItem('ja-theme');if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);}var p=localStorage.getItem('ja-palette');if(p&&/^[a-z0-9-]+$/.test(p)&&p!=='primary-base'){r.setAttribute('data-palette',p);}var c=localStorage.getItem('ja-chroma');if(c==='3'||c==='4'){r.setAttribute('data-chroma',c);}}catch(e){}})();
 </script>
 <style>
 /*{{TOKENS_CSS}}*/
@@ -189,6 +189,25 @@ html[data-show-targets] .btn::before, html[data-show-targets] .sw::before { outl
 .tiny-row { display: flex; gap: 10px; padding-block: 4px; }
 .tiny { position: relative; width: 16px; height: 16px; padding: 0; border-radius: 4px; border: 1px solid var(--ja-border-control); background: var(--ja-bg); cursor: pointer; }
 .tiny::before { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%,-50%); border: 1px dashed var(--ja-ink-muted); border-radius: 50%; pointer-events: none; }
+/* ---------- 色のプリセット ---------- */
+.sel { height: var(--ja-target-min); min-width: 9rem; padding: 0 .5rem; border-radius: var(--ja-radius-pill); border: 1px solid var(--ja-border-control); background: var(--ja-bg); color: var(--ja-ink); font: inherit; font-size: var(--ja-text-note); }
+html[data-chroma="2"] .only3, html[data-chroma="2"] .only4, html[data-chroma="3"] .only4 { display: none !important; }
+.sw-group + .sw-group { margin-block-start: var(--ja-space-1); }
+.sw-h { font-size: var(--ja-text-note); line-height: var(--ja-leading-note); color: var(--ja-ink-muted); }
+.sw-row { display: flex; flex-wrap: wrap; gap: var(--ja-space-half); margin-block-start: var(--ja-space-half); }
+.swc { display: grid; gap: 0; min-inline-size: 6.5rem; font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.swc i { display: block; block-size: 2.625rem; border-radius: var(--ja-radius-inner); box-shadow: inset 0 0 0 1px var(--ja-border-subtle); margin-block-end: .4375rem; }
+.swc i.derived { outline: 1.5px dashed var(--ja-border-control); outline-offset: -1.5px; }
+.swc b { font-weight: var(--ja-weight-bold); }
+.swc span { color: var(--ja-ink-muted); font-family: var(--ja-font-mono); }
+.chip { display: inline-flex; align-items: center; height: var(--ja-control-sm); padding: 0 .875rem; border-radius: var(--ja-radius-pill); font-size: var(--ja-text-note); font-weight: var(--ja-weight-bold); }
+.c-accent { background: var(--ja-accent-fill); color: var(--ja-on-accent); }
+.c-secondary { background: var(--ja-secondary-fill); color: var(--ja-on-secondary); }
+.c-tertiary { background: var(--ja-tertiary-fill); color: var(--ja-on-tertiary); }
+.bars { display: grid; gap: var(--ja-space-half); margin-block-start: var(--ja-space-2); }
+.bar { display: grid; grid-template-columns: 2.625rem 1fr; align-items: center; gap: var(--ja-space-half); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
+.bar-v { display: block; block-size: 1.3125rem; inline-size: var(--w); border-radius: 0 var(--ja-radius-inner) var(--ja-radius-inner) 0; }
+
 footer.ft { margin-block: var(--ja-section-gap) var(--ja-space-4); padding-block-start: var(--ja-space-1); border-block-start: 1px solid var(--ja-border-subtle); color: var(--ja-ink-muted); font-size: var(--ja-text-note); line-height: var(--ja-leading-note); }
 </style>
 </head>
@@ -215,6 +234,15 @@ footer.ft { margin-block: var(--ja-section-gap) var(--ja-space-4); padding-block
           <label><input type="radio" name="scale" value="200"><span>200%</span></label>
         </div>
       </fieldset>
+      <span class="tool-switch"><label for="t-palette">パレット</label><select id="t-palette" class="sel"></select></span>
+      <fieldset class="seg">
+        <legend>色の数</legend>
+        <div class="seg-group">
+          <label><input type="radio" name="chroma" value="2" checked><span>2色</span></label>
+          <label><input type="radio" name="chroma" value="3"><span>3色</span></label>
+          <label><input type="radio" name="chroma" value="4"><span>4色</span></label>
+        </div>
+      </fieldset>
       <span class="tool-switch"><span id="t-motion">動きを減らす</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-motion" data-toggle="motion"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
       <span class="tool-switch"><span id="t-contrast">コントラストを上げる</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-contrast" data-toggle="contrast"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
       <span class="tool-switch"><span id="t-targets">押せる範囲を表示</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="t-targets" data-toggle="targets"><span class="io io-on" aria-hidden="true">I</span><span class="io io-off" aria-hidden="true">O</span></button></span>
@@ -229,7 +257,7 @@ footer.ft { margin-block: var(--ja-section-gap) var(--ja-space-4); padding-block
     <p class="ja-lead">クラやん版 ja-a11y の部品を、素の HTML・CSS・JavaScript で作った見本です。</p>
     <p class="meta">文字組みはスイスデザイン、組み立ては報告書 HTML、下限はアクセシビリティ。右上の切り替えで、テーマ・文字の大きさ・動き・コントラストを変えて確かめられます。灰色の英数字（例：AX-14）は仕様書の規則の ID です。</p>
     <nav class="toc" aria-label="この画面の目次">
-      <a href="#c-button">1. ボタン</a><a href="#c-field">2. 入力欄とエラー</a><a href="#c-dialog">3. 確認ダイアログ</a><a href="#c-toast">4. 通知</a><a href="#c-switch">5. 設定のスイッチ</a><a href="#c-alert">6. お知らせ</a><a href="#c-empty">7. 空の状態</a><a href="#c-link">8. リンク</a><a href="#c-type">9. 文字組み</a><a href="#c-target">10. 押せる大きさ</a>
+      <a href="#c-button">1. ボタン</a><a href="#c-field">2. 入力欄とエラー</a><a href="#c-dialog">3. 確認ダイアログ</a><a href="#c-toast">4. 通知</a><a href="#c-switch">5. 設定のスイッチ</a><a href="#c-alert">6. お知らせ</a><a href="#c-empty">7. 空の状態</a><a href="#c-link">8. リンク</a><a href="#c-type">9. 文字組み</a><a href="#c-target">10. 押せる大きさ</a><a href="#c-palette">11. 色のプリセット</a>
     </nav>
   </div>
 
@@ -515,6 +543,40 @@ footer.ft { margin-block: var(--ja-section-gap) var(--ja-space-4); padding-block
     </ul>
   </section>
 
+  <!-- 11 -->
+  <section class="sec" id="c-palette" aria-labelledby="h-palette">
+    <h2 id="h-palette">11. 色のプリセット<span class="en">data-palette・data-chroma</span></h2>
+    <p class="intro">右上の「パレット」と「色の数」で切り替えると、この画面全体の色が変わります。形はどれも白3・黒3・その他2〜4色。</p>
+    <div class="demo">
+      <p class="demo-label" id="pal-name"></p>
+      <div class="sw-group"><p class="sw-h">白</p><div class="sw-row" id="pal-white"></div></div>
+      <div class="sw-group"><p class="sw-h">黒</p><div class="sw-row" id="pal-black"></div></div>
+      <div class="sw-group"><p class="sw-h">その他</p><div class="sw-row" id="pal-chroma"></div></div>
+    </div>
+    <div class="demo">
+      <p class="demo-label">役割の見本</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary">主のボタン</button>
+        <a href="#c-palette">主のリンク</a>
+        <span class="chip c-accent">印</span>
+        <span class="chip c-secondary only3">副</span>
+        <span class="chip c-tertiary only4">第4</span>
+      </div>
+      <div class="bars" role="img" aria-label="区分の色の見本のグラフ。主、副、第4の順の棒">
+        <div class="bar"><span class="bar-l">主</span><span class="bar-v" style="--w:82%;background:var(--ja-primary-fill)"></span></div>
+        <div class="bar only3"><span class="bar-l">副</span><span class="bar-v" style="--w:58%;background:var(--ja-secondary-fill)"></span></div>
+        <div class="bar only4"><span class="bar-l">第4</span><span class="bar-v" style="--w:36%;background:var(--ja-tertiary-fill)"></span></div>
+      </div>
+    </div>
+    <h3>決まり</h3>
+    <ul class="rules">
+      <li><span>2色の組は主＋印。白と黒は入れない。3色は副、4色は第4を足す（主と印は変わらない）</span><span class="rid">IR-06</span></li>
+      <li><span>文字に使う色は、色相を保ったまま明るさだけ直して4.5:1以上にする（面に塗る元の色は -fill）</span><span class="rid">AX-01</span></li>
+      <li><span>印は地の上で3:1以上。1画面に1か所（この画面では題の上の帯と、このチップ）</span><span class="rid">IR-06・AX-02</span></li>
+      <li><span>グラフは色だけでなく、棒の横に名前を書く</span><span class="rid">AX-03</span></li>
+    </ul>
+  </section>
+
   <footer class="ft">
     <p>作成：クラやん（Claude）・2026-12-06・v0.2。仕様書：<a href="human.html">日本語の UI 文 × アクセシビリティ｜実装の準備仕様</a>。色はパレット「Primary Base」（Mirage・Wild Sand・Deep Sea Green・Blaze Orange）。</p>
   </footer>
@@ -536,6 +598,37 @@ footer.ft { margin-block: var(--ja-section-gap) var(--ja-space-4); padding-block
       else { root.setAttribute('data-theme', r.value); store('ja-theme', r.value); }
     });
   });
+  /* ---- 色のプリセット ---- */
+  var PAL = /*{{PALETTES_JSON}}*/null;
+  var selP = document.getElementById('t-palette');
+  PAL.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.name; selP.appendChild(o); });
+  selP.value = root.getAttribute('data-palette') || 'primary-base';
+  function swatch(name, hex, derived, role) {
+    var d = document.createElement('div'); d.className = 'swc';
+    var i = document.createElement('i'); i.style.background = hex; if (derived) i.className = 'derived'; d.appendChild(i);
+    var b = document.createElement('b'); b.textContent = (role ? role + '：' : '') + name; d.appendChild(b);
+    var s = document.createElement('span'); s.textContent = hex; d.appendChild(s); return d;
+  }
+  function drawPalette() {
+    var id = root.getAttribute('data-palette') || 'primary-base', n = Number(root.getAttribute('data-chroma') || 2);
+    var p = PAL.filter(function (x) { return x.id === id; })[0] || PAL[0];
+    document.getElementById('pal-name').textContent = p.name + '・' + n + '色';
+    var w = document.getElementById('pal-white'), k = document.getElementById('pal-black'), c = document.getElementById('pal-chroma');
+    w.innerHTML = ''; k.innerHTML = ''; c.innerHTML = '';
+    ['白', '弱い白 1', '弱い白 2'].forEach(function (nm, i) { w.appendChild(swatch(nm, p.white[i])); });
+    ['黒', '弱い黒 1', '弱い黒 2'].forEach(function (nm, i) { k.appendChild(swatch(nm, p.black[i])); });
+    p.chroma.slice(0, n).forEach(function (x) { c.appendChild(swatch(x.name, x.hex, x.derived, x.role)); });
+  }
+  selP.addEventListener('change', function () {
+    if (selP.value === 'primary-base') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', selP.value);
+    store('ja-palette', selP.value); drawPalette();
+  });
+  document.querySelectorAll('input[name="chroma"]').forEach(function (r) {
+    r.checked = r.value === (root.getAttribute('data-chroma') || '2');
+    r.addEventListener('change', function () { root.setAttribute('data-chroma', r.value); store('ja-chroma', r.value); drawPalette(); });
+  });
+  drawPalette();
+
   /* ---- 文字の大きさ（JT-13 の確認用） ---- */
   document.querySelectorAll('input[name="scale"]').forEach(function (r) {
     r.addEventListener('change', function () { root.style.fontSize = r.value === '100' ? '' : r.value + '%'; });

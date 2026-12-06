@@ -27,7 +27,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 @media(prefers-color-scheme:dark){.cta a{color:#16232A}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style></head><body><main id="main"><h1>日本語の UI 文 × アクセシビリティ｜実装の準備仕様</h1><p class="cta"><a href="components.html">部品の見本を開く（components.html）→</a></p>
-<p>作成：クラやん（Claude）｜2026-12-06 JST｜状態：実装準備の候補・未採用｜v0.2：スイスデザインと報告書 HTML を上書き</p>
+<p>作成：クラやん（Claude）｜2026-12-06 JST｜状態：実装準備の候補・未採用｜v0.3：色のプリセット6つ</p>
 <h2>00｜この資料の位置づけ</h2>
 <p>結論：親資料（<code>../ai.md</code>）で足りなかった3つ ── 日本語の UI 文の書き方、Apple Style Guide の中身、HIG のアクセシビリティ ── を一次情報で読み直し、そのまま実装に使える形（規則 ID、値、言い換え辞書、部品の仕様、トークン、見本の画面）にした。</p>
 <ul>
@@ -62,7 +62,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 }</code></pre></details>
 
 <h3>v0.1 から変えたこと（ぶつかった所と決め方）</h3>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>項目</th>
@@ -177,6 +177,150 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
   &quot;status&quot;: {&quot;success&quot;: &quot;#2F7D3A&quot;, &quot;warning&quot;: &quot;#8A5A00&quot;, &quot;danger&quot;: &quot;#B3261E&quot;, &quot;info&quot;: &quot;主の色を使う（青を足さない）&quot;}
 }</code></pre></details>
 
+<h3>色のプリセット：6つのパレット（VIS-jaa-presets）</h3>
+<p>結論：ブログ記事エディタに入っている6つのパレットを、そのまま切り替えて使えるプリセットにした（あずまの指示 2026-12-06 16:07）。どのパレットも「白3・黒3・その他2〜4色」の形にそろえてある。</p>
+<ul>
+<li>白：白・弱い白1・弱い白2。弱い白2はパレットの白っぽい色（無いパレットは黒を7%だけ混ぜた色）、弱い白1は白とその間</li>
+<li>黒：黒・弱い黒1・弱い黒2。黒はパレットの黒っぽい色、弱い黒は白を7%・14%混ぜた色</li>
+<li>その他：2色＝主＋印、3色＝＋副、4色＝＋第4。2色の組に白と黒は入れない。3色・4色は2色の組に足していく形にした（色の数を変えても、主と印の色は変わらない）</li>
+<li>足りない色：パレットのその他の色が2つしかない所は、主（または印）を白と半々に混ぜた淡色で埋めた（表の※）</li>
+<li>使い方：<code>&lt;html data-palette="kate-safonova-1" data-chroma="3"&gt;</code>。data-palette で色が変わる。data-chroma は使う役割の数を決めるだけ（副・第4を出すかどうか）</li>
+<li>4つのモードの色は、パレットごとにスクリプトで計算する。文字に使う色が基準に届かないときは、色相と彩度を保ったまま明るさだけを動かす。印（Blaze Orange など）が白地で3:1に届かないときも同じ</li>
+</ul>
+<figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 466" role="img" aria-label="6つのパレットのプリセット。白3段階、黒3段階、その他の色4つ" width="800" height="466" style="font-family:inherit;width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#6e6e73)"/></marker></defs><text x="24" y="32" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">6つのパレット：白3・黒3・その他2〜4色</text><text x="24" y="82" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Primary Base</text><text x="24" y="98" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">既定</text><rect x="190" y="64" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="64" width="34" height="34" rx="6" style="fill:#F2F6F8;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="64" width="34" height="34" rx="6" style="fill:#E4EEF0;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="64" width="34" height="34" rx="6" style="fill:#16232A"/><rect x="352" y="64" width="34" height="34" rx="6" style="fill:#263239"/><rect x="390" y="64" width="34" height="34" rx="6" style="fill:#374248"/><rect x="446" y="64" width="56" height="34" rx="6" style="fill:#075056"/><text x="446" y="112" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="64" width="56" height="34" rx="6" style="fill:#FF5B04"/><text x="508" y="112" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="64" width="56" height="34" rx="6" style="fill:#83A8AA;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="570" y="112" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="64" width="56" height="34" rx="6" style="fill:#FFAD82;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="112" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="146" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Kate Safonova 1</text><text x="24" y="162" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="128" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="128" width="34" height="34" rx="6" style="fill:#F7F7F8;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="128" width="34" height="34" rx="6" style="fill:#EFEFF0;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="128" width="34" height="34" rx="6" style="fill:#1A1A2E"/><rect x="352" y="128" width="34" height="34" rx="6" style="fill:#2A2A3D"/><rect x="390" y="128" width="34" height="34" rx="6" style="fill:#3A3A4B"/><rect x="446" y="128" width="56" height="34" rx="6" style="fill:#5B2C8E"/><text x="446" y="176" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="128" width="56" height="34" rx="6" style="fill:#FF6B35"/><text x="508" y="176" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="128" width="56" height="34" rx="6" style="fill:#A8F0D4"/><text x="570" y="176" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="128" width="56" height="34" rx="6" style="fill:#FFB59A;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="176" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="210" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Kate Safonova 2</text><text x="24" y="226" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="192" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="192" width="34" height="34" rx="6" style="fill:#F6F6F6;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="192" width="34" height="34" rx="6" style="fill:#EEEEEE;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="192" width="34" height="34" rx="6" style="fill:#0D0D0D"/><rect x="352" y="192" width="34" height="34" rx="6" style="fill:#1E1E1E"/><rect x="390" y="192" width="34" height="34" rx="6" style="fill:#2F2F2F"/><rect x="446" y="192" width="56" height="34" rx="6" style="fill:#2979FF"/><text x="446" y="240" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="192" width="56" height="34" rx="6" style="fill:#FFAB00"/><text x="508" y="240" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="192" width="56" height="34" rx="6" style="fill:#FF1744"/><text x="570" y="240" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="192" width="56" height="34" rx="6" style="fill:#FFD580;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="240" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="274" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Blue · Green</text><text x="24" y="290" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="256" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="256" width="34" height="34" rx="6" style="fill:#F4FAFE;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="256" width="34" height="34" rx="6" style="fill:#E8F4FC;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="256" width="34" height="34" rx="6" style="fill:#152641"/><rect x="352" y="256" width="34" height="34" rx="6" style="fill:#25354E"/><rect x="390" y="256" width="34" height="34" rx="6" style="fill:#36445C"/><rect x="446" y="256" width="56" height="34" rx="6" style="fill:#136CFC"/><text x="446" y="304" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="256" width="56" height="34" rx="6" style="fill:#C3F84A"/><text x="508" y="304" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="256" width="56" height="34" rx="6" style="fill:#89B6FE;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="570" y="304" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="256" width="56" height="34" rx="6" style="fill:#E1FCA4;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="304" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="338" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Mehdi Graphicus</text><text x="24" y="354" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="320" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="320" width="34" height="34" rx="6" style="fill:#EBF4FC;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="320" width="34" height="34" rx="6" style="fill:#D7E8FA;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="320" width="34" height="34" rx="6" style="fill:#292B3A"/><rect x="352" y="320" width="34" height="34" rx="6" style="fill:#383A48"/><rect x="390" y="320" width="34" height="34" rx="6" style="fill:#474956"/><rect x="446" y="320" width="56" height="34" rx="6" style="fill:#3B1EFF"/><text x="446" y="368" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="320" width="56" height="34" rx="6" style="fill:#5DF9C0"/><text x="508" y="368" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="320" width="56" height="34" rx="6" style="fill:#9D8EFF;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="570" y="368" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="320" width="56" height="34" rx="6" style="fill:#AEFCE0;stroke-dasharray:3 3;stroke:var(--edge,#c7c7cc);stroke-width:1.5"/><text x="632" y="368" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="24" y="402" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">MP088 · Alex Cristache</text><text x="24" y="418" font-size="10.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)"></text><rect x="190" y="384" width="34" height="34" rx="6" style="fill:#FFFFFF;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="228" y="384" width="34" height="34" rx="6" style="fill:#F4ECE4;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="266" y="384" width="34" height="34" rx="6" style="fill:#E9D8C8;stroke:var(--edge,#c7c7cc);stroke-width:1"/><rect x="314" y="384" width="34" height="34" rx="6" style="fill:#142030"/><rect x="352" y="384" width="34" height="34" rx="6" style="fill:#24303E"/><rect x="390" y="384" width="34" height="34" rx="6" style="fill:#353F4D"/><rect x="446" y="384" width="56" height="34" rx="6" style="fill:#732553"/><text x="446" y="432" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">1 主</text><rect x="508" y="384" width="56" height="34" rx="6" style="fill:#FF5C8D"/><text x="508" y="432" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">2 印</text><rect x="570" y="384" width="56" height="34" rx="6" style="fill:#85A3B2"/><text x="570" y="432" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">3 副</text><rect x="632" y="384" width="56" height="34" rx="6" style="fill:#1E3442"/><text x="632" y="432" font-size="10" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">4 第4</text><text x="190" y="452" font-size="11" font-weight="600" text-anchor="start" style="fill:var(--muted,#6e6e73)">白 3</text><text x="314" y="452" font-size="11" font-weight="600" text-anchor="start" style="fill:var(--muted,#6e6e73)">黒 3</text><text x="456" y="452" font-size="11" font-weight="600" text-anchor="start" style="fill:var(--muted,#6e6e73)">その他：1〜2＝2色、〜3＝3色、〜4＝4色（点線の枠は作った淡色）</text></svg><figcaption>VIS-jaa-presets</figcaption></figure>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+<thead>
+<tr>
+<th>パレット</th>
+<th>白（白・弱い白1・弱い白2）</th>
+<th>黒（黒・弱い黒1・弱い黒2）</th>
+<th>2色（主＋印）</th>
+<th>3色</th>
+<th>4色</th>
+<th>組み合わせの理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary Base</strong>（既定）</td>
+<td><code>#FFFFFF</code>／<code>#F2F6F8</code>／<code>#E4EEF0</code></td>
+<td><code>#16232A</code>／<code>#263239</code>／<code>#374248</code></td>
+<td>Deep Sea Green＋Blaze Orange</td>
+<td>＋Deep Sea Green（淡色）※</td>
+<td>＋Blaze Orange（淡色）※</td>
+<td>緑を主（文字にも使える 9.2:1）、橙を印。色が2つなので、3色・4色は緑と橙の淡色で足す</td>
+</tr>
+<tr>
+<td><strong>Kate Safonova 1</strong></td>
+<td><code>#FFFFFF</code>／<code>#F7F7F8</code>／<code>#EFEFF0</code></td>
+<td><code>#1A1A2E</code>／<code>#2A2A3D</code>／<code>#3A3A4B</code></td>
+<td>Ultra Violet＋Hot Tangerine</td>
+<td>＋Electric Mint</td>
+<td>＋Hot Tangerine（淡色）※</td>
+<td>紫を主（9.6:1）、橙を印、ミントを副。ミントは白地で1.3:1なので面の色にだけ使う。白っぽい色が無いので、弱い白は Carbon を薄めて作る</td>
+</tr>
+<tr>
+<td><strong>Kate Safonova 2</strong></td>
+<td><code>#FFFFFF</code>／<code>#F6F6F6</code>／<code>#EEEEEE</code></td>
+<td><code>#0D0D0D</code>／<code>#1E1E1E</code>／<code>#2F2F2F</code></td>
+<td>Electric Blue＋Mango Flash</td>
+<td>＋Strawberry Shock</td>
+<td>＋Mango Flash（淡色）※</td>
+<td>青を主（白地で4.0:1なので文字用に少し濃くする）、マンゴーを印。赤はエラーの赤と取り違えやすいので印にせず副に回した</td>
+</tr>
+<tr>
+<td><strong>Blue · Green</strong></td>
+<td><code>#FFFFFF</code>／<code>#F4FAFE</code>／<code>#E8F4FC</code></td>
+<td><code>#152641</code>／<code>#25354E</code>／<code>#36445C</code></td>
+<td>Blue＋Green</td>
+<td>＋Blue（淡色）※</td>
+<td>＋Green（淡色）※</td>
+<td>青を主（4.6:1）、黄緑を印。黄緑は白地で1.3:1なので、ライトでは印を濃くし、面の色として使う</td>
+</tr>
+<tr>
+<td><strong>Mehdi Graphicus</strong></td>
+<td><code>#FFFFFF</code>／<code>#EBF4FC</code>／<code>#D7E8FA</code></td>
+<td><code>#292B3A</code>／<code>#383A48</code>／<code>#474956</code></td>
+<td>Ocean Blue＋Lime Green</td>
+<td>＋Ocean Blue（淡色）※</td>
+<td>＋Lime Green（淡色）※</td>
+<td>青を主（7.5:1）、ライムを印。ライムは白地で1.3:1なので、ライトでは印を濃くする</td>
+</tr>
+<tr>
+<td><strong>MP088 · Alex Cristache</strong></td>
+<td><code>#FFFFFF</code>／<code>#F4ECE4</code>／<code>#E9D8C8</code></td>
+<td><code>#142030</code>／<code>#24303E</code>／<code>#353F4D</code></td>
+<td>Pico Eggplant＋Stellar Strawberry</td>
+<td>＋Grauzone</td>
+<td>＋Blue Whale</td>
+<td>茄子色を主（9.9:1）、ピンクを印、グラウツォーネを副、ブルーホエールを第4。6色そろっているので淡色は作らない</td>
+</tr>
+</tbody>
+</table></div>
+<p>※＝パレットに色が足りないので、前の色を白と半々に混ぜて作った淡色。</p>
+<p>役割ごとの、文字にも使える色（基準に合わせて明るさを直したもの）：</p>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+<thead>
+<tr>
+<th>パレット</th>
+<th>主（ライト / ダーク）</th>
+<th>印</th>
+<th>副</th>
+<th>第4</th>
+<th>全モードの最小比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary Base</td>
+<td><code>#075056</code> / <code>#2DC2CE</code></td>
+<td><code>#FF5B04</code> / <code>#FF5B04</code></td>
+<td><code>#4D6E70</code> / <code>#96B4B6</code></td>
+<td><code>#BA4000</code> / <code>#FFAD82</code></td>
+<td>3.11</td>
+</tr>
+<tr>
+<td>Kate Safonova 1</td>
+<td><code>#5B2C8E</code> / <code>#B89ED3</code></td>
+<td><code>#FF581B</code> / <code>#FF6B35</code></td>
+<td><code>#157A53</code> / <code>#A8F0D4</code></td>
+<td><code>#C83500</code> / <code>#FFB59A</code></td>
+<td>3.15</td>
+</tr>
+<tr>
+<td>Kate Safonova 2</td>
+<td><code>#005CF5</code> / <code>#5D97F9</code></td>
+<td><code>#C28200</code> / <code>#FFAB00</code></td>
+<td><code>#D40029</code> / <code>#F66D87</code></td>
+<td><code>#8F6000</code> / <code>#FFD580</code></td>
+<td>3.14</td>
+</tr>
+<tr>
+<td>Blue · Green</td>
+<td><code>#0360F7</code> / <code>#8DB4F3</code></td>
+<td><code>#709E06</code> / <code>#C3F84A</code></td>
+<td><code>#0260F6</code> / <code>#89B6FE</code></td>
+<td><code>#527404</code> / <code>#E1FCA4</code></td>
+<td>3.12</td>
+</tr>
+<tr>
+<td>Mehdi Graphicus</td>
+<td><code>#3B1EFF</code> / <code>#BEB6F6</code></td>
+<td><code>#06A76D</code> / <code>#5DF9C0</code></td>
+<td><code>#563CFF</code> / <code>#BEB4FD</code></td>
+<td><code>#04744C</code> / <code>#AEFCE0</code></td>
+<td>3.11</td>
+</tr>
+<tr>
+<td>MP088 · Alex Cristache</td>
+<td><code>#732553</code> / <code>#D09FBB</code></td>
+<td><code>#FF4D82</code> / <code>#FF5C8D</code></td>
+<td><code>#476370</code> / <code>#95AFBB</code></td>
+<td><code>#1E3442</code> / <code>#97AFBE</code></td>
+<td>3.16</td>
+</tr>
+</tbody>
+</table></div>
 <h2>02｜全体像：元資料 → 5つの規則の群れ → 実装の部品</h2>
 <h3>図：資料から実装までのつながり（VIS-jaa-map）</h3>
 <ul>
@@ -237,7 +381,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <li>Apple Style Guide（S1）の UI の言葉の決まりは英語向けなので、日本語に置き換えた（adapt）</li>
 </ul>
 <h3>Apple の日本語版で観察した書き方</h3>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>書き方</th>
@@ -300,7 +444,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 </table></div>
 <p>読み取れること：Apple の日本語版は、要素名を「」で囲む・和欧間に空白を入れない・手順は「〜します」で書く、という点で一貫している。一方、語末の長音（ユーザガイド／ジェスチャー）と「障害／障がい」は、同じ会社の中でもゆれている。この2つはあずまが決める項目にした（14）。</p>
 <h3>規則</h3>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -555,7 +699,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 </tbody>
 </table></div>
 <h3>操作の言葉（Apple Style Guide → 日本語）</h3>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>英語（Apple Style Guide）</th>
@@ -705,7 +849,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
   W[&quot;何が起きたか&lt;br&gt;（過去形・主語なし）&lt;br&gt;保存できませんでした&quot;] --&gt; Y[&quot;理由（行動が変わるときだけ）&lt;br&gt;通信が切れています&quot;] --&gt; H[&quot;どうすればよいか&lt;br&gt;（してください）&lt;br&gt;接続を確かめて、もう一度お試しください&quot;] --&gt; A[&quot;次の一手のボタン&lt;br&gt;（動詞）&lt;br&gt;もう一度試す&quot;]</code></pre></details>
 
 <figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" role="img" aria-label="エラーの文の組み立て：何が起きたか、理由、どうすればよいか、次の一手" width="800" height="200" style="font-family:inherit;width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#6e6e73)"/></marker></defs><text x="24" y="32" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">エラーの文は「何が起きたか」→「どうすればよいか」</text><rect x="24" y="56" width="160" height="92" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.10;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="36" y="80" font-size="12.5" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">1  何が起きたか</text><text x="36" y="108" font-size="12" font-weight="400" text-anchor="start" style="fill:var(--ink,#1d1d1f)">保存できませんでした。</text><text x="36" y="132" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">主語なし・過去形</text><rect x="198" y="56" width="160" height="92" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25;stroke-dasharray:4 3"/><text x="210" y="80" font-size="12.5" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">2  理由（必要なときだけ）</text><text x="210" y="108" font-size="12" font-weight="400" text-anchor="start" style="fill:var(--ink,#1d1d1f)">通信が切れています。</text><text x="210" y="132" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">行動が変わるなら書く</text><rect x="372" y="56" width="240" height="92" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.10;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="384" y="80" font-size="12.5" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">3  どうすればよいか</text><text x="384" y="108" font-size="12" font-weight="400" text-anchor="start" style="fill:var(--ink,#1d1d1f)">接続を確かめて、もう一度お試しください。</text><text x="384" y="132" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">「〜してください」で頼む</text><rect x="626" y="56" width="140" height="92" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="638" y="80" font-size="12.5" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">4  次の一手</text><text x="638" y="108" font-size="12" font-weight="400" text-anchor="start" style="fill:var(--ink,#1d1d1f)">［もう一度試す］</text><text x="638" y="132" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">ボタンは動詞</text><text x="24" y="182" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">入れないもの：</text><text x="112" y="182" font-size="12" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">「エラーが発生しました」だけ・責める語（不正・無効）・冗談・何度も謝る</text></svg><figcaption>VIS-jaa-message</figcaption></figure>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>場面</th>
@@ -749,7 +893,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 </table></div>
 <h2>04｜誰も置いていかない言葉（IN）</h2>
 <p>HIG の Inclusion（H3）と Apple Style Guide の「Writing inclusively」（S1）を日本語に置き換えた。H3 は、読み手を「you」で呼び「the user」と呼ばないこと、「we」は会社やソフトの側を指すときだけ使うこと、障害を「人が先」の言い方で書くこと、障害は一時的・状況的なものも含む連続したものだと捉えることを求めている。S1 はさらに、本人の好みで「人が先」か「障害が先」かを選ぶこと、「勇気がある」「感動的」と持ち上げないこと、「normal」「able-bodied」で対比しないことを書いている。</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -830,7 +974,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <h2>05｜日本語の文字組み（JT）：スイスデザインで上書き</h2>
 <p>v0.2 では、文字の大きさ・行送り・字間・行長・書体・揃え方を、スイスデザインの型「ブログ記事エディタ」（SW2）の値に置き換えた。行送り28pxを B、その半分の14pxを縦の寸法の単位にする（SW1 の「縦の寸法はすべて行送りの倍数」）。その値が日本語の組版の要件と WCAG の下限に収まることを、下の規則ごとに確かめてある。</p>
 <p>もとにした考え：W3C の JLReq（K2）は印刷の要件で、CSS の規則ではないと自分で断っている。そこで、JLReq の数値（横組みの1行は最大40字、35字を超える行は行間を全角1つ近く、本文はベタ組み、閉じ括弧と句読点は行頭に置かない）を、CSS で実現できる形に置き換えた。デジタル庁の決まり（本文の行の高さ150%以上）と WCAG 1.4.12（行の高さ1.5倍などに広げても崩れない）を下限にした。</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -974,7 +1118,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 </table></div>
 <h2>06｜アクセシビリティ（AX）</h2>
 <p>HIG の Accessibility（H1）は、良い設計の性質として「直感的」「知覚できる」「合わせられる」の3つを挙げ、文字の拡大（200%、watchOS は140%）、コントラスト（Accessibility Inspector で WCAG AA を確かめる）、色だけに頼らない、押せる大きさ（iOS 44×44pt、最小28×28pt）、ジェスチャの代わりを画面に用意する、時間で消える UI を減らす、「視差効果を減らす」への対応、を求めている。VoiceOver（H2）は、重要な要素にラベル、意味のある画像だけに説明、飾りは読ませない、見出しを中身どおりに、配置が変わったら知らせる、を求めている。これらを、Web で測れる WCAG 2.2 の達成基準（W1・W2）と組み合わせた。WCAG 2.2 で増えた項目（フォーカスを隠さない、ドラッグの代わり、押せる大きさ、ヘルプの位置をそろえる、同じ入力を繰り返させない、ログインで記憶を強制しない）も入れてある。</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -1206,7 +1350,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 </table></div>
 <h2>07｜情報と見た目（IR）：報告書 HTML で上書き</h2>
 <p>ページの組み立てと見た目は、あずまが承認した報告書の設計（RP1）と、その見た目の正本（RP2）に合わせた。報告書の文字の大きさ（17/22/28px）は使わず、文字組みはスイスデザインの5段階にした（あずまの方針：文字組みと簡潔さはスイスデザインを優先）。余白の値は、報告書の値を14pxの倍数に丸めた。</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -1261,7 +1405,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <tr>
 <td><strong>IR-06</strong></td>
 <td>必ず</td>
-<td>色の役割は4つだけ：地と文字（白・Mirage）、主（Deep Sea Green：リンク・主ボタン・フォーカス）、印（Blaze Orange：1画面に1か所。文字には使わない）、状態（緑＝完了、黄＝注意、赤＝失敗・削除。案内は主の色）。状態の色は必ず文字と形と組にする</td>
+<td>色は6つのパレットのプリセットから選ぶ（既定は Primary Base）。形は白3・黒3・その他2〜4色。役割は：地と文字（白と黒の3段階）、主（リンク・主ボタン・フォーカス）、印（1画面に1か所）、副と第4（区分・グラフ。3色・4色のときだけ）、状態（緑＝完了、黄＝注意、赤＝失敗・削除。案内は主の色）。状態の色は必ず文字と形と組にする</td>
 <td>adapt</td>
 <td>SW2・SW1・RP1</td>
 <td>色の使い道を一覧にする</td>
@@ -1285,7 +1429,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 </tbody>
 </table></div>
 <h2>08｜言い換え辞書（避ける → 使う）</h2>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>避ける</th>
@@ -1505,7 +1649,8 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <p>正本は <code>tokens.json</code>。CSS 変数は <code>tokens.css</code>（<code>--ja-</code> で始まる名前）、Tailwind v4 は <code>tailwind-theme.css</code>。色は4つのモードを持つ：ライト、ダーク、それぞれの「コントラストを上げる」（<code>prefers-contrast: more</code>）。</p>
 <h3>コントラストの計算結果（AX-01・AX-02・AX-22・AX-25）</h3>
 <p>WCAG の相対輝度の式で計算した（作成スクリプトの中で毎回計算し直す）。文字は4.5:1、部品の輪郭とアイコンは3:1を基準にした。</p>
-<div class="tw"><table>
+<p>既定のパレット（Primary Base）の結果：</p>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>前景</th>
@@ -1525,9 +1670,9 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>文字 4.5</td>
 <td>本文</td>
 <td>16.06</td>
-<td>13.60</td>
-<td>21.00</td>
-<td>18.15</td>
+<td>14.77</td>
+<td>18.89</td>
+<td>18.45</td>
 </tr>
 <tr>
 <td><code>ink</code></td>
@@ -1535,39 +1680,39 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>文字 4.5</td>
 <td>面の上の本文</td>
 <td>13.60</td>
-<td>11.08</td>
-<td>17.79</td>
-<td>16.06</td>
+<td>9.49</td>
+<td>16.00</td>
+<td>13.14</td>
 </tr>
 <tr>
 <td><code>ink-muted</code></td>
 <td><code>bg</code></td>
 <td>文字 4.5</td>
 <td>補足の文字</td>
-<td>6.32</td>
-<td>7.15</td>
-<td>11.54</td>
-<td>12.74</td>
+<td>5.59</td>
+<td>7.49</td>
+<td>8.85</td>
+<td>10.19</td>
 </tr>
 <tr>
 <td><code>ink-muted</code></td>
 <td><code>surface</code></td>
 <td>文字 4.5</td>
 <td>面の上の補足</td>
-<td>5.35</td>
-<td>5.83</td>
-<td>9.77</td>
-<td>11.27</td>
+<td>4.74</td>
+<td>4.81</td>
+<td>7.49</td>
+<td>7.26</td>
 </tr>
 <tr>
 <td><code>primary</code></td>
 <td><code>bg</code></td>
 <td>文字 4.5</td>
-<td>リンクの文字</td>
+<td>リンク・主</td>
 <td>9.17</td>
-<td>6.53</td>
-<td>12.67</td>
-<td>10.70</td>
+<td>7.43</td>
+<td>9.17</td>
+<td>9.84</td>
 </tr>
 <tr>
 <td><code>primary</code></td>
@@ -1575,9 +1720,9 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>文字 4.5</td>
 <td>面の上のリンク</td>
 <td>7.76</td>
-<td>5.33</td>
-<td>10.73</td>
-<td>9.46</td>
+<td>4.78</td>
+<td>7.76</td>
+<td>7.01</td>
 </tr>
 <tr>
 <td><code>on-primary</code></td>
@@ -1585,9 +1730,29 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>文字 4.5</td>
 <td>主ボタンの文字</td>
 <td>9.17</td>
-<td>6.53</td>
-<td>12.67</td>
-<td>12.38</td>
+<td>9.72</td>
+<td>9.17</td>
+<td>11.20</td>
+</tr>
+<tr>
+<td><code>secondary</code></td>
+<td><code>surface</code></td>
+<td>文字 4.5</td>
+<td>副（文字に使うとき）</td>
+<td>4.71</td>
+<td>4.67</td>
+<td>7.30</td>
+<td>7.05</td>
+</tr>
+<tr>
+<td><code>tertiary</code></td>
+<td><code>surface</code></td>
+<td>文字 4.5</td>
+<td>第4（文字に使うとき）</td>
+<td>4.65</td>
+<td>5.68</td>
+<td>7.01</td>
+<td>7.23</td>
 </tr>
 <tr>
 <td><code>on-danger</code></td>
@@ -1595,7 +1760,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>文字 4.5</td>
 <td>削除ボタンの文字</td>
 <td>6.54</td>
-<td>7.03</td>
+<td>9.20</td>
 <td>9.12</td>
 <td>12.29</td>
 </tr>
@@ -1605,8 +1770,8 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>文字 4.5</td>
 <td>失敗の面の文字</td>
 <td>13.69</td>
-<td>12.17</td>
-<td>16.50</td>
+<td>13.21</td>
+<td>14.84</td>
 <td>17.57</td>
 </tr>
 <tr>
@@ -1615,8 +1780,8 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>文字 4.5</td>
 <td>注意の面の文字</td>
 <td>14.52</td>
-<td>10.73</td>
-<td>18.01</td>
+<td>11.66</td>
+<td>16.20</td>
 <td>15.46</td>
 </tr>
 <tr>
@@ -1625,8 +1790,8 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>文字 4.5</td>
 <td>完了の面の文字</td>
 <td>14.00</td>
-<td>10.48</td>
-<td>17.10</td>
+<td>11.38</td>
+<td>15.38</td>
 <td>16.01</td>
 </tr>
 <tr>
@@ -1634,106 +1799,116 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td><code>info-surface</code></td>
 <td>文字 4.5</td>
 <td>案内の面の文字</td>
-<td>13.65</td>
-<td>10.32</td>
-<td>16.57</td>
-<td>15.83</td>
+<td>13.63</td>
+<td>9.90</td>
+<td>16.04</td>
+<td>12.10</td>
 </tr>
 <tr>
 <td><code>border-control</code></td>
 <td><code>bg</code></td>
 <td>部品 3.0</td>
 <td>入力欄の枠</td>
-<td>4.21</td>
-<td>4.94</td>
-<td>8.77</td>
-<td>9.12</td>
+<td>3.80</td>
+<td>4.99</td>
+<td>5.71</td>
+<td>6.47</td>
 </tr>
 <tr>
 <td><code>border-control</code></td>
 <td><code>surface</code></td>
 <td>部品 3.0</td>
 <td>面の上の入力欄の枠</td>
-<td>3.56</td>
-<td>4.03</td>
-<td>7.43</td>
-<td>8.07</td>
-</tr>
-<tr>
-<td><code>focus</code></td>
-<td><code>bg</code></td>
-<td>部品 3.0</td>
-<td>フォーカスの線</td>
-<td>9.17</td>
-<td>6.53</td>
-<td>12.67</td>
-<td>10.70</td>
+<td>3.22</td>
+<td>3.21</td>
+<td>4.84</td>
+<td>4.61</td>
 </tr>
 <tr>
 <td><code>focus</code></td>
 <td><code>surface</code></td>
 <td>部品 3.0</td>
-<td>面の上のフォーカスの線</td>
+<td>面の上のフォーカス</td>
 <td>7.76</td>
-<td>5.33</td>
-<td>10.73</td>
-<td>9.46</td>
-</tr>
-<tr>
-<td><code>primary</code></td>
-<td><code>bg</code></td>
-<td>部品 3.0</td>
-<td>スイッチ（オン）の地</td>
-<td>9.17</td>
-<td>6.53</td>
-<td>12.67</td>
-<td>10.70</td>
+<td>4.78</td>
+<td>7.76</td>
+<td>7.01</td>
 </tr>
 <tr>
 <td><code>accent</code></td>
 <td><code>bg</code></td>
 <td>部品 3.0</td>
-<td>印（地の上だけで使う）</td>
+<td>印（地の上）</td>
 <td>3.11</td>
 <td>5.16</td>
-<td>4.82</td>
-<td>8.04</td>
+<td>4.56</td>
+<td>5.93</td>
 </tr>
 <tr>
 <td><code>danger</code></td>
-<td><code>bg</code></td>
+<td><code>surface</code></td>
 <td>部品 3.0</td>
-<td>失敗の枠・アイコン</td>
-<td>6.54</td>
-<td>7.03</td>
-<td>9.12</td>
-<td>10.62</td>
+<td>失敗のアイコン</td>
+<td>5.54</td>
+<td>4.52</td>
+<td>7.72</td>
+<td>7.69</td>
 </tr>
 <tr>
 <td><code>warning</code></td>
-<td><code>bg</code></td>
+<td><code>surface</code></td>
 <td>部品 3.0</td>
 <td>注意のアイコン</td>
-<td>5.93</td>
-<td>8.97</td>
-<td>8.48</td>
-<td>12.75</td>
+<td>5.02</td>
+<td>5.76</td>
+<td>7.18</td>
+<td>9.23</td>
 </tr>
 <tr>
 <td><code>success</code></td>
-<td><code>bg</code></td>
+<td><code>surface</code></td>
 <td>部品 3.0</td>
 <td>完了のアイコン</td>
-<td>5.10</td>
-<td>7.76</td>
-<td>7.80</td>
-<td>11.79</td>
+<td>4.32</td>
+<td>4.98</td>
+<td>6.61</td>
+<td>8.53</td>
+</tr>
+<tr>
+<td><code>on-accent</code></td>
+<td><code>accent-fill</code></td>
+<td>文字 4.5</td>
+<td>印の面の文字</td>
+<td>6.75</td>
+<td>6.75</td>
+<td>6.75</td>
+<td>6.75</td>
+</tr>
+<tr>
+<td><code>on-secondary</code></td>
+<td><code>secondary-fill</code></td>
+<td>文字 4.5</td>
+<td>副の面の文字</td>
+<td>8.15</td>
+<td>8.15</td>
+<td>8.15</td>
+<td>8.15</td>
+</tr>
+<tr>
+<td><code>on-tertiary</code></td>
+<td><code>tertiary-fill</code></td>
+<td>文字 4.5</td>
+<td>第4の面の文字</td>
+<td>11.55</td>
+<td>11.55</td>
+<td>11.55</td>
+<td>11.55</td>
 </tr>
 </tbody>
 </table></div>
-<p>全 21 組 × 4 モード＝84 通りのうち、基準に届かないものは 0 通り。</p>
+<p>6つのパレットすべて：24 組 × 4 モード × 6 ＝ 576 通りのうち、基準に届かないものは 0 通り。</p>
 <h3>文字（スイスデザインの5段階）</h3>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>トークン</th>
@@ -1788,7 +1963,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 </tbody>
 </table></div>
 <h3>大きさと余白（縦は14pxの倍数）</h3>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>トークン</th>
@@ -2315,7 +2490,7 @@ a:hover { text-decoration-thickness: 2px; }
 </ul>
 <h2>14｜あずまが決める項目</h2>
 <p>既定の値を入れて作ってあるので、決めなくても実装は進められる。v0.1 の D5（本文の大きさ）と D6（本文の palt）は、あずまの方針（文字組みはスイスデザインを優先）で決まったので外した。変えるときは <code>_src/data.py</code>（と必要なら <code>tokens.json</code>）を直して作り直す。</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -2358,7 +2533,7 @@ a:hover { text-decoration-thickness: 2px; }
 </table></div>
 <h2>15｜出典</h2>
 <p>「一次」は規則や仕様を出している本人の資料、「二次」はそれ以外。取得ツールの要約を通して読んだ資料は、語の細部を原文で確かめる余地がある。</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
 <thead>
 <tr>
 <th>ID</th>
