@@ -127,3 +127,9 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 - 記事：表紙（題の帯の右）・図版・動画の静止画を、選んだポスターに切り替えた。記事の先頭の別欄はやめた。
 - ページの背景は、クラやんのノイズ・パターン（上）と Gやんのテクスチャ（下）を重ねる。
 - 撤去：幾何学パターンの選択、図形プロパティ（拡大・位置・回転・影・奥行き）、Image Poster の写真処理と差し替え（ポスターの写真欄に一本化）。
+
+### 2026-12-06 22:10 別の記事でプレビュー（クラやん）
+
+- 設定パネルの Split view の下に「別の記事でプレビュー」。見本記事（元のまま）＋ Noe Shiftica の Blog の最新3つから選ぶと、記事エディタの題の帯・リード・本文・目次が入れ替わる。配色・ポスター・文字組み・編集の道具はそのまま効く。選んだ記事は localStorage `sgcs-article-source-v1` に覚える。
+- 記事は Neon の noe-shiftica-db の posts テーブルから読むだけで取った（本番には書き戻さない）。Lexical の JSON を `tools/noe_posts.py` で HTML にして、`data/noe-posts.json`（AI 用）と index.html の `<script type="application/json" id="noe-posts">` に入れる。新しい記事にするときは「更新して」とクラやんに頼む。
+- 画像は公開中の Firebase Storage の URL をそのまま表示する（ネットが要る）。サイトの上の帯と左の著者欄は見本のまま。
