@@ -180,7 +180,7 @@
       "single": "auto slots: secondary 8-11, tertiary 1-3, fourth 6-10 by tension",
       "none": "neutral steps 8, 2 and ink"
     },
-    "notice": "contrast 1.10 to background (replaces OKLab distance 0.045)",
+    "notice": "contrast 1.10 to background, built on the side away from the text color when possible (else toward it); surface uses the seed hue",
     "tonal": "background at contrast 1.45",
     "contrast": {
       "floor": "WCAG 2 AA (4.5 text, 3 non-text)",
@@ -188,9 +188,11 @@
       "darkBody": "soften toward background when Lc>90, keep >=7:1, skip custom white"
     },
     "open": [
-      "surface mode with mid-tone seeds cannot reach Lc 60 (176 of 3608)",
+      "lime surface: tertiary nearly equals background luminance (11 of 3608)",
       "strategy constants and area formula unsourced"
     ],
-    "verification": "sweep.py 3608 pairs before/after; Chrome JS errors 0, axe 0; iPad unverified"
+    "verification": "sweep.py 3608 pairs before/after; Chrome JS errors 0, axe 0; iPad unverified",
+    "surface": "if neither white nor black text reaches 4.5:1 and APCA Lc 60 on the seed, shift the background to the nearest readable step of the seed's scale; report as surfaceShift {from,to,steps,darker} and a status line under the palette",
+    "merge": "wait for Gyan's current work to reach a break, then rebase onto latest main and merge (Azuma 2026-12-06 21:19)"
   }
 }
