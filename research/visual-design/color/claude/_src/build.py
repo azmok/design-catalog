@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
-"""色の調査のまとめを作る。python3 research/visual-design/color/claude/_src/build.py（要 markdown）
+"""色の調査のまとめを作る（人間用は scripts/research_html.py で報告書と同じ見た目にする）。python3 research/visual-design/color/claude/_src/build.py（要 markdown）
 入力：_src/ai.src.md・この中の SOURCES。出力：../ai.md・../human.html"""
 import os, re, sys, html, colorsys
 sys.dont_write_bytecode = True
 import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE)
-CSS = os.path.join(HERE, "..", "..", "..", "..", "information-design", "claude", "ja-a11y", "_src", "page.css")
 esc = html.escape
 
 SOURCES = [
@@ -153,19 +152,8 @@ src = src.replace("{{T_SOURCES}}", T_SRC)
 assert "{{" not in src, re.findall(r"\{\{\w+\}\}", src)
 open(os.path.join(OUT, "ai.md"), "w", encoding="utf-8").write(src)
 
-body = re.sub(r'^---\n.*?\n---\n', '', src, flags=re.S)
-figs = {}
-for k, s, cap in FIGS:
-    body = body.replace(svgblock(s, cap), f"@@FIG_{k}@@"); figs[k] = f'<figure class="vis">{s}<figcaption>{cap}</figcaption></figure>'
-def det(m):
-    lab = {"mermaid": "AI 用：Mermaid", "json": "AI 用：構造化データ（JSON）"}.get(m.group(1), m.group(1))
-    return f'\n<details><summary>{lab}</summary><pre><code>{esc(m.group(2))}</code></pre></details>\n'
-body = re.sub(r'```(mermaid|json)\n(.*?)\n```', det, body, flags=re.S)
-out = markdown.markdown(body, extensions=['tables', 'sane_lists'])
-for k, f in figs.items(): out = out.replace(f"<p>@@FIG_{k}@@</p>", f).replace(f"@@FIG_{k}@@", f)
-out = re.sub(r'<table>', '<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>', out).replace('</table>', '</table></div>')
-out = re.sub(r'(?<![="\'>/])(https?://[^\s<）"]+)', lambda m: f'<a href="{m.group(1)}">{m.group(1)}</a>', out)
-css = open(CSS, encoding="utf-8").read()
-doc = f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>色とパレットの原理：調査のまとめ｜クラやん</title><style>{css}</style></head><body><main id="main">{out}</main></body></html>'
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "..", "scripts"))
+from research_html import build as rh_build
+doc = rh_build(src, "色とパレットの原理：調査のまとめ｜クラやん", {cap: s for k, s, cap in FIGS})
 open(os.path.join(OUT, "human.html"), "w", encoding="utf-8").write(doc)
 print(len(src), len(doc))

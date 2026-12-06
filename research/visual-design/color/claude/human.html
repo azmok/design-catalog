@@ -1,43 +1,562 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>色とパレットの原理：調査のまとめ｜クラやん</title><style>/* human.html の見た目 v0.2：文字組みはスイスデザイン（16/28・5段階・14pxの倍数）、組み立ては報告書 HTML（1列744px・区切り線）、色は Primary Base */
-:root{color-scheme:light dark;--bg:#fff;--ink:#16232A;--muted:#53626A;--line:#D5DADA;--soft:#E4EEF0;--edge:#6F7E84;--accent:#075056;--mark:#FF5B04;--danger:#B3261E}
-@media(prefers-color-scheme:dark){:root{--bg:#16232A;--ink:#E4EEF0;--muted:#9FB0B5;--line:#33464F;--soft:#22333B;--edge:#7F9298;--accent:#5FB3AE;--danger:#FF8A80}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.75rem "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;letter-spacing:.01em;line-break:strict;overflow-wrap:anywhere}
-main{max-width:calc(744px + 48px);margin:0 auto;padding:3.5rem 24px 7rem}
-@media(max-width:600px){main{padding-inline:16px}}
-main>h1:first-child::before{content:"";display:block;width:3.5rem;height:.4375rem;background:var(--mark);margin-bottom:.875rem}
-h1,h2,h3{font-feature-settings:"palt";word-break:auto-phrase;text-wrap:balance}
-h1{font-size:1.875rem;line-height:2.625rem;font-weight:700;letter-spacing:-.01em;margin:5.25rem 0 .875rem;padding-top:1.75rem;border-top:2px solid var(--ink)}
-main>h1:first-child{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,"Noto Sans JP",sans-serif;font-size:clamp(2.5rem,6vw,3.5rem);line-height:round(up,1.08em,.875rem);font-weight:900;letter-spacing:-.02em;margin-top:0;padding-top:0;border:0}
-h2{font-size:1.875rem;line-height:2.625rem;font-weight:700;letter-spacing:-.01em;margin:3.5rem 0 .875rem}
-h3{font-size:1.25rem;line-height:1.75rem;font-weight:700;letter-spacing:-.01em;margin:2.625rem 0 .4375rem}
-p{margin:.875rem 0}ul,ol{margin:.875rem 0;padding-left:1.4em}li{margin:0}
-strong{font-weight:700}em{font-style:normal;font-weight:700}
-a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
-.tw{overflow-x:auto;margin:.875rem 0}table{border-collapse:collapse;width:100%;font-size:.8125rem;line-height:1.3125rem}
-th,td{padding:.4375rem .875rem .4375rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:700;border-bottom-color:var(--ink);white-space:nowrap}
-td strong{white-space:nowrap}
-figure.vis{margin:1.75rem 0;padding:1.75rem 1.25rem;background:var(--soft);border-radius:20px}figure.vis figcaption{font-size:.8125rem;line-height:1.3125rem;color:var(--muted);margin-top:.875rem}
-@media (orientation:portrait){figure.vis{margin-inline:-16px;border-radius:0}}
-@media (orientation:landscape) and (min-width:1000px){figure.vis{margin-inline:-6em}}
-details{margin:.875rem 0;border-radius:12px;padding:.4375rem .875rem;background:var(--soft)}summary{cursor:pointer;font-size:.8125rem;line-height:1.75rem;color:var(--muted)}
-pre{overflow-x:auto;font-size:.8125rem;line-height:1.3125rem;margin:.4375rem 0}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
-li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);padding:.4375rem 0}li.task input{margin-right:.5rem;transform:translateY(1px)}
-.cta{margin:1.75rem 0 .875rem}.cta a{display:inline-flex;align-items:center;height:2.625rem;padding:0 1.25rem;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
-@media(prefers-color-scheme:dark){.cta a{color:#16232A}}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style></head><body><main id="main"><h1>色とパレットの原理：調査のまとめ</h1>
-<p>作成：クラやん（Claude）｜2026-12-06 JST｜状態：調査のまとめ（原理はまだ作っていない）</p>
-<h2>00｜この資料の位置づけ</h2>
-<p>結論：スイスデザインと、その源流（Itten・Albers）、今のデザインシステム（Material 3・Radix・USWDS・Adobe Leonardo・Stripe・Apple）、読みやすさの研究（APCA・極性・ハレーション）を読み、色の決め方を「抽象度の段」と「あずまの問い」の2つの切り口で整理した。原理そのもの（数式・フロー）はまだ作っていない。次の段で作る。</p>
-<ul>
+<!doctype html><html lang="ja" data-ans-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>色とパレットの原理：調査のまとめ｜クラやん</title><style>/*
+ * answer-style — ChatGPT の回答画面のような、静かで読みやすい見た目。
+ * 2026-12-01 クラやん（クラウド）。あずまが見せてくれた ChatGPT の画面（iPad、2倍の画面）を画素で測って写した。
+ * 使い方は同じフォルダの SKILL.md。どの HTML でも、このファイルを読み込んで ans- のクラスを使えばよい。
+ *
+ * 測った値（2倍の画面 → CSS px は半分）：
+ *   背景 #000 / 本文 #fff / 薄い文字 #afafaf / 区切り線 #1e1e1e（1px）
+ *   塗りのカード #1c1c1c / コードの箱 #212121 / カードの中の箱 #242424 / 小さなチップ #414141
+ *   本文の幅 約 696px
+ *   文字の大きさ（2026-12-01 に重ね合わせで測り直し。iPhone・iPad の標準の段階と同じ）：
+ *     大見出し 28px / 見出し 22px / 図の箱の題 23px / 項目の題・本文 17px / 表 16px / 補足 15px / 小さい文字 13px
+ *   項目の上下の余白 約 24px / 角の丸み：大きいカード 20px・中の箱 12px・番号の枠 10px
+ */
+
+:root,
+[data-ans-theme="dark"] {
+  --ans-bg: #000000;
+  --ans-fg: #ffffff;
+  --ans-muted: #afafaf;
+  --ans-faint: #8a8a8a;
+  --ans-line: #1e1e1e;
+  --ans-border: #2a2a2a;
+  --ans-card: #1c1c1c;
+  --ans-code: #212121;
+  --ans-inner: #242424;
+  --ans-chip: #414141;
+  --ans-btn-bg: #ffffff;
+  --ans-btn-fg: #0d0d0d;
+  --ans-green: #5ab463;
+  --ans-green-bg: #0b2412;
+  --ans-green-fg: #7cc283;
+  --ans-amber: #e0a44a;
+  --ans-amber-bg: #2a1d08;
+  --ans-red: #ef6b6b;
+  --ans-red-bg: #2c1010;
+  --ans-blue: #6aa6ff;
+  --ans-blue-bg: #0d1a2e;
+  --ans-accent: #8b8cf6;      /* 図の強調の枠（紫） */
+  --ans-accent-bg: #1e1e2e;
+  --ans-teal: #4f9e8f;        /* 図の強調の枠（緑青） */
+  --ans-teal-bg: #1b2624;
+  /* グラフの色（dataviz スキルの検証済みの順番。黒の背景で全部の検査を通過。2026-12-01） */
+  --ans-series-1: #338ced;
+  --ans-series-2: #e76624;
+  --ans-series-3: #00a888;
+  --ans-series-4: #d28e05;
+  color-scheme: dark;
+}
+
+[data-ans-theme="light"] {
+  --ans-bg: #ffffff;
+  --ans-fg: #0d0d0d;
+  --ans-muted: #5d5d5d;
+  --ans-faint: #8f8f8f;
+  --ans-line: #ececec;
+  --ans-border: #e3e3e3;
+  --ans-card: #f4f4f4;
+  --ans-code: #f7f7f7;
+  --ans-inner: #ebebeb;
+  --ans-chip: #e3e3e3;
+  --ans-btn-bg: #0d0d0d;
+  --ans-btn-fg: #ffffff;
+  --ans-green: #2f9a3e;
+  --ans-green-bg: #e6f4e8;
+  --ans-green-fg: #237a31;
+  --ans-amber: #a86400;
+  --ans-amber-bg: #fbf0dc;
+  --ans-red: #c7372f;
+  --ans-red-bg: #fbe7e5;
+  --ans-blue: #1f6fe0;
+  --ans-blue-bg: #e6f0fd;
+  --ans-accent: #5b5bd6;
+  --ans-accent-bg: #efeffd;
+  --ans-teal: #2c7a6c;
+  --ans-teal-bg: #e7f3f1;
+  /* グラフの色（白では 2〜4 が 3:1 未満なので、グラフには必ず「数字で見る」の表を付ける） */
+  --ans-series-1: #257de0;
+  --ans-series-2: #f47230;
+  --ans-series-3: #00b894;
+  --ans-series-4: #f2a600;
+  color-scheme: light;
+}
+
+/* ---------- 大きさと角の丸みのトークン（2026-12-01。shadcn と同じ「決まった値に名前を付けて、それだけ使う」考え方）
+ * 値は ChatGPT の画面を測ったもの。変えるときはここだけ直す。部品の中に新しい数字を書かない。
+ */
+:root {
+  /* 文字の大きさ（iPhone・iPad の標準の段階） */
+  --ans-text-title1: 28px;   /* 大見出し */
+  --ans-text-title2: 22px;   /* 見出し */
+  --ans-text-title3: 20px;   /* 小見出し・大きい番号 */
+  --ans-text-body: 17px;     /* 本文・項目の題 */
+  --ans-text-callout: 16px;  /* 表 */
+  --ans-text-subhead: 15px;  /* 補足 */
+  --ans-text-code: 14px;     /* コード */
+  --ans-text-footnote: 13px; /* 小さい文字・札 */
+  /* 大きい図・手順の番号だけの大きさ（ChatGPT の図を測った値） */
+  --ans-text-node: 23px;     /* 大きい図の箱の題 */
+  --ans-text-step-num: 21px; /* 手順の番号 */
+  --ans-text-group: 19px;    /* 大きい図のまとまりの題 */
+  --ans-text-node-sub: 18px; /* 大きい図の補足・帯 */
+  /* 角の丸み */
+  --ans-radius-xl: 20px;     /* 大きいカード */
+  --ans-radius-lg: 16px;     /* 図の箱 */
+  --ans-radius-md: 14px;     /* 注意・選択肢・折りたたみの中 */
+  --ans-radius-sm: 12px;     /* 中の箱・コード */
+  --ans-radius-xs: 10px;     /* 番号の枠 */
+  --ans-radius-2xs: 8px;     /* アイコンのボタン */
+  --ans-radius-3xs: 6px;     /* 文中のコード */
+  --ans-radius-pill: 999px;  /* ボタン・タブ・札 */
+}
+
+/* ---------- 土台 ---------- */
+.ans {
+  --ans-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --ans-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  background: var(--ans-bg);
+  color: var(--ans-fg);
+  font-family: var(--ans-font);
+  font-size: var(--ans-text-body);
+  line-height: 1.42;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.ans *, .ans *::before, .ans *::after { box-sizing: border-box; }
+.ans-page { max-width: 744px; margin: 0 auto; padding: 32px 24px 96px; }
+@media (max-width: 520px) { .ans-page { padding: 24px 16px 72px; } }
+
+.ans a { color: inherit; }
+.ans a.ans-btn { color: var(--ans-btn-fg); }
+.ans a.ans-btn.secondary { color: var(--ans-fg); }
+.ans code {
+  font-family: var(--ans-mono);
+  font-size: 0.875em;
+  background: var(--ans-inner);
+  border-radius: var(--ans-radius-3xs);
+  padding: 0.1em 0.38em;
+}
+.ans strong { font-weight: 600; }
+
+/* ---------- 文字の大きさ ---------- */
+.ans-h1 { font-size: var(--ans-text-title1); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.ans-lead { font-size: var(--ans-text-body); line-height: 1.5; margin: 12px 0 0; }
+.ans-h2 { font-size: var(--ans-text-title2); line-height: 1.3; font-weight: 700; letter-spacing: -0.005em; margin: 0; }
+.ans-title { font-size: var(--ans-text-body); line-height: 1.4; font-weight: 600; margin: 0; }
+.ans-text { font-size: var(--ans-text-body); line-height: 1.42; margin: 0; }
+.ans-small { font-size: var(--ans-text-subhead); line-height: 1.45; }
+.ans-caption { font-size: var(--ans-text-footnote); line-height: 1.45; color: var(--ans-muted); }
+.ans-muted { color: var(--ans-muted); }
+.ans-eyebrow { font-size: var(--ans-text-footnote); line-height: 1.4; color: var(--ans-muted); letter-spacing: 0.03em; text-transform: uppercase; }
+
+/* ---------- 並び ---------- */
+.ans-stack > * + * { margin-top: 12px; }
+.ans-section { margin-top: 44px; }
+.ans-section:first-child { margin-top: 32px; }
+.ans-section > .ans-h2 + .ans-intro { margin-top: 10px; }
+.ans-section > .ans-h2 + .ans-body,
+.ans-section > .ans-intro + .ans-body { margin-top: 18px; }
+.ans-intro { font-size: var(--ans-text-body); line-height: 1.42; margin: 0; }
+.ans-body > * + * { margin-top: 16px; }
+
+/* ---------- 箇条書き ---------- */
+.ans-bullets { margin: 0; padding-left: 1.25em; }
+.ans-bullets li { line-height: 1.42; padding-left: 0.2em; }
+.ans-bullets li + li { margin-top: 8px; }
+.ans-bullets li::marker { color: var(--ans-fg); }
+
+/* ---------- 項目のリスト（区切り線で分ける） ---------- */
+.ans-rows > .ans-row { padding: 24px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-rows > .ans-row:first-child { padding-top: 4px; }
+.ans-rows > .ans-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+
+/* 左に絵、右に説明（絵が無ければ説明だけ） */
+.ans-media { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 18px; align-items: start; }
+.ans-media.no-image { grid-template-columns: minmax(0, 1fr); }
+.ans-media-img { width: 156px; aspect-ratio: 156 / 116; border-radius: var(--ans-radius-lg); overflow: hidden; background: var(--ans-card); border: 1px solid var(--ans-border); }
+.ans-media-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 画像を題の下に大きく（サイトのスクショなど。2026-12-01） */
+.ans-media.below { display: block; }
+.ans-media-shot { margin-top: 12px; aspect-ratio: 16 / 9; border-radius: var(--ans-radius-lg); overflow: hidden; background: var(--ans-card); border: 1px solid var(--ans-border); }
+.ans-media-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.ans-media-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ans-media .ans-sub { margin-top: 4px; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-media .ans-desc { margin-top: 8px; }
+.ans-media .ans-links { margin-top: 8px; }
+@media (max-width: 520px) {
+  .ans-media { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .ans-media-img { width: 96px; border-radius: var(--ans-radius-sm); }
+}
+
+/* リンク（点線の下線＋↗） */
+.ans-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--ans-text-body); }
+.ans-link { text-decoration: none; border-bottom: 1px dotted currentColor; padding-bottom: 1px; }
+.ans-link::after { content: " ↗"; font-size: 0.85em; }
+.ans-links .ans-dot { color: var(--ans-muted); }
+
+/* 小さな札 */
+.ans-tag { display: inline-flex; align-items: center; gap: 4px; font-size: var(--ans-text-footnote); line-height: 1; padding: 6px 8px; border-radius: var(--ans-radius-3xs); background: var(--ans-chip); color: var(--ans-fg); font-weight: 500; white-space: nowrap; }
+.ans-tag.green { background: var(--ans-green-bg); color: var(--ans-green-fg); }
+.ans-tag.amber { background: var(--ans-amber-bg); color: var(--ans-amber); }
+.ans-tag.red { background: var(--ans-red-bg); color: var(--ans-red); }
+.ans-tag.blue { background: var(--ans-blue-bg); color: var(--ans-blue); }
+.ans-tag.quiet { background: transparent; padding: 0; color: var(--ans-muted); font-weight: 400; }
+
+/* ---------- 表（横線だけ） ---------- */
+.ans-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ans-table { width: 100%; border-collapse: collapse; font-size: var(--ans-text-callout); line-height: 1.45; }
+.ans-table th { text-align: left; font-weight: 600; padding: 0 16px 12px 0; border-bottom: 1px solid var(--ans-line); white-space: nowrap; }
+.ans-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--ans-line); vertical-align: top; }
+.ans-table tr:last-child td { border-bottom: 0; }
+.ans-table th:last-child, .ans-table td:last-child { padding-right: 0; }
+
+/* 評価（★ か 棒） */
+.ans-rating { display: inline-flex; gap: 2px; letter-spacing: 1px; white-space: nowrap; }
+.ans-rating.bar { gap: 3px; align-items: center; }
+.ans-rating.bar i { display: inline-block; width: 6px; height: 14px; border-radius: 2px; background: var(--ans-muted); }
+.ans-rating.bar i.off { background: var(--ans-inner); }
+
+/* ---------- 番号つきの手順（枠の数字＋題＋説明） ---------- */
+.ans-steps > .ans-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-steps > .ans-step:first-child { padding-top: 4px; }
+.ans-steps > .ans-step:last-child { border-bottom: 0; padding-bottom: 4px; }
+.ans-step-num { width: 40px; height: 40px; border-radius: var(--ans-radius-xs); border: 1px solid var(--ans-border); display: grid; place-items: center; font-size: var(--ans-text-step-num); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ans-step .ans-title { margin-top: 2px; }
+.ans-step .ans-small { margin-top: 4px; color: var(--ans-muted); }
+/* 縦の線でつなぐ形（カードの中の手順） */
+.ans-steps.linked > .ans-step { border-bottom: 0; padding: 0; position: relative; }
+.ans-steps.linked > .ans-step + .ans-step { margin-top: 30px; }
+.ans-steps.linked > .ans-step + .ans-step::before { content: ""; position: absolute; left: 20px; top: -24px; height: 18px; border-left: 1px solid var(--ans-border); }
+
+/* ---------- 課題の一覧（大きいグレーの番号） ---------- */
+.ans-issue { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ans-issue-num { font-size: var(--ans-text-title3); line-height: 1.35; color: var(--ans-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ans-issue .ans-small { margin-top: 6px; }
+.ans-issue .ans-tagline { margin-top: 6px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+
+/* ---------- カード ---------- */
+.ans-card { background: var(--ans-card); border-radius: var(--ans-radius-xl); padding: 20px 20px; }
+.ans-card.outline { background: transparent; border: 1px solid var(--ans-border); }
+.ans-card-head { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--ans-line); }
+.ans-card-head .ans-h1 { font-size: var(--ans-text-title1); margin-top: 6px; }
+.ans-card-head .ans-sub { margin-top: 10px; color: var(--ans-muted); font-size: var(--ans-text-body); }
+.ans-inner { background: var(--ans-inner); border-radius: var(--ans-radius-sm); padding: 14px 16px; }
+
+/* 進み具合 */
+.ans-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.ans-progress-head .ans-title { font-size: var(--ans-text-body); }
+.ans-check { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: var(--ans-text-body); line-height: 1.4; }
+.ans-check-mark { width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.ans-check-mark.done { background: var(--ans-green); color: #000; }
+.ans-check-mark.doing { background: transparent; border: 2px solid var(--ans-amber); }
+.ans-check-mark.blocked { background: var(--ans-red); color: #000; }
+.ans-check-mark.todo { background: var(--ans-faint); opacity: 0.75; }
+.ans-check-mark svg { width: 13px; height: 13px; }
+.ans-check-label { flex: 1; min-width: 0; }
+.ans-check.todo .ans-check-label { color: var(--ans-muted); }
+.ans-check-status { font-size: var(--ans-text-footnote); color: var(--ans-muted); white-space: nowrap; }
+
+/* ---------- 図（箱を線でつなぐ） ---------- */
+.ans-flow { display: flex; flex-direction: column; align-items: stretch; }
+.ans-node { border: 1px solid var(--ans-border); background: var(--ans-inner); border-radius: var(--ans-radius-lg); padding: 14px 16px; text-align: center; }
+.ans-node.plain { background: var(--ans-card); }
+.ans-node.accent { border: 2px solid var(--ans-accent); background: var(--ans-accent-bg); }
+.ans-node.teal { border: 2px solid var(--ans-teal); background: var(--ans-teal-bg); }
+.ans-node.group { text-align: left; background: transparent; }
+.ans-node-icon { display: grid; place-items: center; margin-bottom: 8px; color: var(--ans-fg); }
+.ans-node-title { font-size: var(--ans-text-node); font-weight: 700; line-height: 1.3; }
+.ans-node-sub { font-size: var(--ans-text-node-sub); color: var(--ans-muted); margin-top: 4px; }
+.ans-node.group > .ans-node-title { font-size: var(--ans-text-group); margin-bottom: 12px; }
+.ans-node.group > .ans-flow { margin-top: 4px; }
+.ans-arrow { display: flex; flex-direction: column; align-items: center; padding: 6px 0; color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+.ans-arrow::before { content: ""; width: 1px; height: 22px; background: var(--ans-muted); }
+.ans-arrow::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--ans-muted); border-bottom: 1.5px solid var(--ans-muted); transform: rotate(45deg); margin-top: -7px; }
+.ans-arrow .ans-arrow-label { order: 3; margin-top: 4px; }
+.ans-flow > .ans-node + .ans-node,
+.ans-flow > .ans-node + .ans-node-row,
+.ans-flow > .ans-node-row + .ans-node,
+.ans-flow > .ans-node-row + .ans-node-row { margin-top: 12px; }
+.ans-node.bar { padding: 12px 16px; }
+.ans-node.bar .ans-node-title { font-size: var(--ans-text-node-sub); font-weight: 500; }
+/* 小さい図（Flow の size "small"）。ChatGPT の「推奨インフラ構成」を重ねて測った値（2026-12-01） */
+.ans-flow.small .ans-node { padding: 13px 16px; }
+.ans-flow.small .ans-node-icon { margin-bottom: 14px; }
+.ans-flow.small .ans-arrow { padding: 10px 0 8px; }
+.ans-flow.small .ans-arrow::before { height: 12px; }
+.ans-flow.small .ans-node-icon svg { width: 20px; height: 20px; }
+.ans-flow.small .ans-node-title { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-flow.small .ans-node-sub { font-size: var(--ans-text-footnote); margin-top: 6px; }
+.ans-flow.small .ans-node.group > .ans-node-title { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-flow.small .ans-node.group > .ans-node-title svg { width: 20px; height: 20px; }
+.ans-flow.small .ans-node.bar .ans-node-title { font-size: var(--ans-text-subhead); font-weight: 400; }
+.ans-flow.small .ans-arrow { font-size: var(--ans-text-footnote); }
+.ans-node-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+@media (max-width: 520px) { .ans-node-row { grid-auto-flow: row; } }
+
+/* ---------- コード・ファイル ---------- */
+.ans-code { background: var(--ans-code); border-radius: var(--ans-radius-xl); padding: 16px 16px 18px; }
+.ans-code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: var(--ans-text-footnote); font-weight: 500; }
+.ans-code pre { margin: 0; font-family: var(--ans-mono); font-size: var(--ans-text-code); line-height: 1.45; color: var(--ans-muted); white-space: pre; overflow-x: auto; }
+.ans-icon-btn { appearance: none; background: none; border: 0; color: var(--ans-fg); padding: 4px; border-radius: var(--ans-radius-2xs); cursor: pointer; display: inline-grid; place-items: center; }
+.ans-icon-btn:hover { background: var(--ans-inner); }
+.ans-file { background: var(--ans-card); border-radius: var(--ans-radius-xl); padding: 18px 18px; }
+.ans-file-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; }
+.ans-file-icon { color: var(--ans-fg); display: grid; place-items: center; }
+.ans-file .ans-title { font-size: var(--ans-text-body); }
+.ans-file .ans-small { color: var(--ans-muted); margin-top: 2px; }
+.ans-file .ans-btn { margin-top: 16px; width: 100%; }
+
+/* ---------- ボタン・選択 ---------- */
+.ans-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: var(--ans-radius-pill); font: inherit; font-size: var(--ans-text-body); font-weight: 500; cursor: pointer; border: 1px solid transparent; background: var(--ans-btn-bg); color: var(--ans-btn-fg); }
+.ans-btn.secondary { background: transparent; color: var(--ans-fg); border-color: var(--ans-border); }
+.ans-btn:active { transform: translateY(1px); }
+.ans-choices { display: grid; gap: 10px; }
+.ans-choice { appearance: none; text-align: left; width: 100%; font: inherit; color: var(--ans-fg); background: transparent; border: 1px solid var(--ans-border); border-radius: var(--ans-radius-md); padding: 12px 14px; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ans-choice[aria-checked="true"] { border-color: var(--ans-fg); background: var(--ans-inner); }
+.ans-choice-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ans-muted); margin-top: 2px; display: grid; place-items: center; }
+.ans-choice[aria-checked="true"] .ans-choice-dot { border-color: var(--ans-fg); }
+.ans-choice[aria-checked="true"] .ans-choice-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ans-fg); }
+.ans-choice-label { font-size: var(--ans-text-body); font-weight: 600; line-height: 1.4; }
+.ans-choice-desc { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+.ans-ask > * + * { margin-top: 14px; }
+.ans-ask .ans-q { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-ask .ans-hint { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 4px; }
+
+/* ---------- お知らせ（注意など） ---------- */
+.ans-note { border-radius: var(--ans-radius-md); padding: 14px 16px; background: var(--ans-card); display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ans-note-icon { margin-top: 2px; }
+.ans-note.warning .ans-note-icon { color: var(--ans-amber); }
+.ans-note.danger .ans-note-icon { color: var(--ans-red); }
+.ans-note.info .ans-note-icon { color: var(--ans-blue); }
+.ans-note.success .ans-note-icon { color: var(--ans-green); }
+.ans-note-title { font-weight: 600; font-size: var(--ans-text-body); }
+.ans-note-text { font-size: var(--ans-text-body); line-height: 1.42; }
+.ans-note-title + .ans-note-text { margin-top: 2px; }
+
+/* ---------- 並べるカード（題と一言） ---------- */
+.ans-grid { display: grid; grid-template-columns: repeat(var(--ans-cols, 2), minmax(0, 1fr)); gap: 24px 16px; }
+@media (max-width: 520px) { .ans-grid { grid-template-columns: minmax(0, 1fr); } }
+.ans-tile .ans-eyebrow { margin-bottom: 6px; }
+.ans-tile-visual { border-radius: var(--ans-radius-xl); background: var(--ans-card); border: 1px solid var(--ans-border); aspect-ratio: 16 / 10; display: grid; place-items: center; margin-bottom: 14px; color: var(--ans-muted); overflow: hidden; }
+.ans-tile-visual img { width: 100%; height: 100%; object-fit: cover; }
+.ans-tile .ans-title { font-size: var(--ans-text-title2); font-weight: 600; }
+.ans-tile .ans-small { color: var(--ans-muted); margin-top: 4px; font-size: var(--ans-text-body); }
+
+.ans-divider { border: 0; border-top: 1px solid var(--ans-line); margin: 8px 0; }
+
+/* ---------- 折りたたみ（詳しく・検証ログ） ---------- */
+.ans-details { border-top: 1px solid var(--ans-line); padding-top: 14px; }
+.ans-details summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-details summary::-webkit-details-marker { display: none; }
+.ans-details summary::after { content: "＋"; font-size: var(--ans-text-callout); }
+.ans-details[open] summary::after { content: "－"; }
+.ans-details pre { margin: 12px 0 0; font-family: var(--ans-mono); font-size: var(--ans-text-footnote); line-height: 1.5; color: var(--ans-muted); white-space: pre-wrap; background: var(--ans-code); border-radius: var(--ans-radius-md); padding: 14px 16px; }
+
+/* ---------------------------------------------------------------- 見出しのタブ（2026-12-01 あずまの希望）
+ * 「すべて」＋各見出し。丸いチップを横に並べ、はみ出したら横にスクロール。選んだタブは白地に黒い文字。
+ * <div class="ans-tabs" role="tablist"><button class="ans-tab" role="tab" aria-selected="true">すべて</button>…</div>
+ */
+.ans [hidden] { display: none !important; }
+.ans-tabs {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 12px 0; margin: 0;
+}
+.ans-tabs::-webkit-scrollbar { display: none; }
+.ans-tab {
+  flex: none; appearance: none; cursor: pointer; font: inherit; font-size: var(--ans-text-subhead); line-height: 1;
+  height: 36px; padding: 0 16px; border-radius: var(--ans-radius-pill);
+  border: 1px solid var(--ans-border); background: transparent; color: var(--ans-muted);
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.ans-tab:hover { color: var(--ans-fg); border-color: var(--ans-chip); }
+.ans-tab[aria-selected="true"] { background: var(--ans-btn-bg); color: var(--ans-btn-fg); border-color: var(--ans-btn-bg); }
+.ans-tab:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- 追加の Component（2026-12-01）
+ * グラフ・タイムライン・ToDo・数字カード・キーと値・前後の画像。手本は shadcn の Chart・Trace・Checkbox・Card・Item・Aspect Ratio。
+ */
+.ans .num { font-variant-numeric: tabular-nums; }
+
+/* グラフ（dataviz：線は 2px、棒は 24px まで・上の端だけ 4px の丸み、目盛りと線は控えめ、色の付いた文字は使わない） */
+.ans-chart { margin: 0; }
+.ans-chart + .ans-chart { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--ans-line); }
+.ans-chart-title { font-size: var(--ans-text-body); font-weight: 600; line-height: 1.4; }
+.ans-chart .ans-legend { margin-top: 8px; }
+.ans-chart-plot { position: relative; margin-top: 12px; }
+.ans-chart-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ans-chart-grid { stroke: var(--ans-line); stroke-width: 1; }
+.ans-chart-base { stroke: var(--ans-border); stroke-width: 1; }
+.ans-chart-cross { stroke: var(--ans-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.ans-chart-tick { fill: var(--ans-muted); font-size: var(--ans-text-footnote); font-family: var(--ans-font); font-variant-numeric: tabular-nums; }
+.ans-chart-label { fill: var(--ans-fg); font-size: var(--ans-text-footnote); font-family: var(--ans-font); }
+.ans-chart-ring { stroke: var(--ans-bg); stroke-width: 2; }
+.ans-chart-tip {
+  position: absolute; top: 0; transform: translateX(-50%); pointer-events: none; z-index: 2;
+  min-width: 140px; padding: 8px 10px; border-radius: var(--ans-radius-sm);
+  background: var(--ans-card); border: 1px solid var(--ans-border); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  font-size: var(--ans-text-footnote);
+}
+.ans-chart-tip-title { color: var(--ans-muted); margin-bottom: 4px; }
+.ans-chart-tip-row { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
+.ans-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ans-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.ans-legend-value { color: var(--ans-fg); }
+.ans-chart-note { margin-top: 10px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-chart-table { margin-top: 10px; }
+.ans-chart-table .ans-table { margin-top: 8px; }
+.ans-table .num, .ans-table th.num { text-align: right; }
+.ans-hbars { display: grid; gap: 10px; margin-top: 12px; }
+.ans-hbar { display: grid; grid-template-columns: minmax(80px, 28%) 1fr auto; gap: 12px; align-items: center; font-size: var(--ans-text-subhead); }
+.ans-hbar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ans-hbar-track { display: block; height: 16px; }
+.ans-hbar-fill { display: block; height: 100%; background: var(--ans-series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.ans-hbar-value { color: var(--ans-muted); }
+.ans-share { margin-top: 12px; display: grid; gap: 10px; }
+.ans-share-bar { display: flex; gap: 2px; height: 28px; }
+.ans-share-bar > span { display: block; min-width: 4px; border-radius: 4px; }
+
+/* タイムライン（日時が先。縦の線に点） */
+.ans-timeline { list-style: none; margin: 0; padding: 0; }
+.ans-tl-item { position: relative; padding: 0 0 22px 28px; }
+.ans-tl-item::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: -2px; width: 1px; background: var(--ans-border); }
+.ans-tl-item:last-child { padding-bottom: 0; }
+.ans-tl-item:last-child::before { display: none; }
+.ans-tl-dot { position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--ans-muted); box-shadow: 0 0 0 3px var(--ans-bg); }
+.ans-tl-item.now .ans-tl-dot { background: var(--ans-green); }
+.ans-tl-item.next .ans-tl-dot { background: transparent; border: 1.5px solid var(--ans-muted); }
+.ans-tl-time { font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-tl-title { font-size: var(--ans-text-body); font-weight: 600; margin-top: 2px; }
+.ans-tl-item.next .ans-tl-title { color: var(--ans-muted); font-weight: 500; }
+.ans-tl-body { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+
+/* ToDo（相手が1つずつ済ませる。押すと印が付く。この画面の中だけ） */
+.ans-todo { border: 1px solid var(--ans-border); border-radius: var(--ans-radius-lg); padding: 14px 16px; }
+.ans-todo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.ans-todo-title { font-weight: 600; }
+.ans-todo-count { font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-todo ul { list-style: none; margin: 0; padding: 0; }
+.ans-todo-item { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 8px 0; }
+.ans-todo-item + .ans-todo-item { border-top: 1px solid var(--ans-line); }
+.ans-todo-box {
+  appearance: none; width: 20px; height: 20px; margin-top: 2px; padding: 0; cursor: pointer;
+  display: grid; place-items: center; border-radius: var(--ans-radius-3xs);
+  border: 1.5px solid var(--ans-muted); background: transparent; color: var(--ans-btn-fg);
+}
+.ans-todo-box[aria-checked="true"] { background: var(--ans-fg); border-color: var(--ans-fg); }
+.ans-todo-box:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-todo-label.done { color: var(--ans-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.ans-todo-note { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+
+/* 数字カード（何の数字か → 数字 → 比べる相手と良し悪し。色だけにせず矢印と符号も） */
+.ans-stat { background: var(--ans-card); border-radius: var(--ans-radius-lg); padding: 14px 16px 16px; }
+.ans-stat-label { font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-stat-value { font-size: var(--ans-text-title1); font-weight: 600; line-height: 1.2; margin-top: 4px; letter-spacing: -0.01em; }
+.ans-stat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; font-size: var(--ans-text-footnote); }
+.ans-stat-delta { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.ans-stat-delta.good { color: var(--ans-green); }
+.ans-stat-delta.bad { color: var(--ans-red); }
+.ans-stat-delta.neutral { color: var(--ans-muted); }
+.ans-stat-note { color: var(--ans-muted); }
+
+/* キーと値（1つの物の属性。左に項目名、右に値。線だけで区切る） */
+.ans-kv { margin: 0; }
+.ans-kv-row { display: grid; grid-template-columns: minmax(96px, 32%) 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-kv-row:first-child { border-top: 1px solid var(--ans-line); }
+.ans-kv dt { color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+.ans-kv dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .ans-kv-row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* 前と後の画像（2026-12-01 あずまの希望：重ねて、縦の線を左右にドラッグして比べる。手本は shadcn の Aspect Ratio） */
+.ans-ba { margin: 0; }
+.ans-ba-compare {
+  position: relative; overflow: hidden; border: 1px solid var(--ans-border); border-radius: var(--ans-radius-sm);
+  background: var(--ans-card); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.ans-ba-img { display: block; width: 100%; height: auto; pointer-events: none; }
+.ans-ba-top { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left top; }
+.ans-ba-tag { position: absolute; top: 10px; pointer-events: none; }
+.ans-ba-tag.left { left: 10px; }
+.ans-ba-tag.right { right: 10px; }
+.ans-ba-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ans-fg); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.ans-ba-line:focus-visible { outline: none; }
+.ans-ba-line:focus-visible .ans-ba-handle { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-ba-handle {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 36px; height: 36px; border-radius: var(--ans-radius-pill); display: grid; place-items: center;
+  background: var(--ans-btn-bg); color: var(--ans-btn-fg); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.ans-ba-missing { padding: 40px 16px; text-align: center; color: var(--ans-muted); font-size: var(--ans-text-subhead); border: 1px solid var(--ans-border); border-radius: var(--ans-radius-sm); }
+.ans-ba-caption { margin-top: 10px; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+
+/* 表の「前」などの列を控えめに（Table の dim。2026-12-01 あずまの希望：前を少し小さく薄く） */
+.ans-table th.dim, .ans-table td.dim { color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+
+/* コピーのボタン（押したら分かるマイクロインタラクション。2026-12-01 あずまの希望）
+ * アイコンがコピー → チェックに回りながら替わり、左に「コピーした」がふわっと出る。1.6秒で戻る。動きを減らす設定なら動かさない。
+ */
+.ans-copy {
+  appearance: none; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ans-muted);
+  display: inline-flex; align-items: center; flex-direction: row-reverse; gap: 6px; padding: 4px 6px; border-radius: var(--ans-radius-2xs);
+  transition: color .15s, background-color .15s;
+}
+.ans-copy:hover { color: var(--ans-fg); background: var(--ans-inner); }
+.ans-copy:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-copy:active .ans-copy-icon { transform: scale(0.86); }
+.ans-copy-icon { position: relative; width: 18px; height: 18px; display: inline-block; transition: transform .12s ease-out; }
+.ans-copy-a, .ans-copy-b { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.ans-copy-b { opacity: 0; transform: scale(.4) rotate(-90deg); }
+.ans-copy.done, .ans-copy.done:hover { color: var(--ans-green); }
+.ans-copy.fail, .ans-copy.fail:hover { color: var(--ans-red); }
+.ans-copy.done .ans-copy-a, .ans-copy.fail .ans-copy-a { opacity: 0; transform: scale(.4) rotate(90deg); }
+.ans-copy.done .ans-copy-b, .ans-copy.fail .ans-copy-b { opacity: 1; transform: none; }
+.ans-copy-text { font-size: var(--ans-text-footnote); font-weight: 500; white-space: nowrap; max-width: 0; overflow: hidden; opacity: 0; transform: translateX(6px); transition: max-width .25s ease, opacity .2s ease, transform .25s ease; }
+.ans-copy.done .ans-copy-text, .ans-copy.fail .ans-copy-text { max-width: 12em; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ans-copy-a, .ans-copy-b, .ans-copy-text, .ans-copy-icon { transition: none; }
+}
+
+[data-ans-theme="dark"]{--ink:var(--ans-fg);--muted:var(--ans-muted);--edge:var(--ans-faint);--accent:var(--ans-teal);--danger:var(--ans-red)}
+[data-ans-theme="light"]{--ink:var(--ans-fg);--muted:var(--ans-muted);--edge:var(--ans-faint);--accent:var(--ans-teal);--danger:var(--ans-red)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ans-bg);line-break:strict}
+.rh-top{position:sticky;top:0;z-index:10;background:var(--ans-bg);border-bottom:1px solid var(--ans-line)}
+.rh-top-in{max-width:744px;margin:0 auto;padding:8px 24px;display:flex;gap:8px;align-items:center}
+@media (max-width:520px){.rh-top-in{padding:8px 16px}}
+.ans-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 0}
+.ans-tabs::-webkit-scrollbar{display:none}
+.ans-tab{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--ans-muted);font:inherit;font-size:var(--ans-text-subhead);cursor:pointer;white-space:nowrap}
+.ans-tab[aria-selected="true"]{background:var(--ans-chip);color:var(--ans-fg);font-weight:600}
+.ans-tab:focus-visible,.rh-theme:focus-visible{outline:2px solid var(--ans-fg);outline-offset:2px}
+.rh-theme{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--ans-border);background:transparent;color:var(--ans-fg);cursor:pointer;font-size:16px}
+.ans-page h1.ans-h1{word-break:auto-phrase;text-wrap:balance}
+.rh-meta{margin-top:10px}
+.ans-section h2.ans-h2,.ans-section h3{word-break:auto-phrase;text-wrap:balance}
+.ans-section h3{font-size:var(--ans-text-title3);line-height:1.35;font-weight:700;margin:32px 0 0}
+.ans-body > h3:first-child{margin-top:0}
+.ans-body p,.ans-body li{line-height:1.6}
+.ans-body ul,.ans-body ol{padding-left:1.3em;margin:0}
+.ans-body li+li{margin-top:6px}
+.ans-body a{color:var(--ans-fg);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;overflow-wrap:anywhere}
+.ans-body code{font-family:var(--ans-mono);font-size:.88em;background:var(--ans-chip);padding:1px 5px;border-radius:5px}
+.ans-body pre code{background:none;padding:0}
+.ans-body figure.ans-card{margin:0}
+.ans-body figure.ans-card figcaption{margin-top:12px}
+.ans-body figure.ans-card svg{display:block}
+@media (orientation:portrait){.ans-body figure.ans-card{margin-inline:-16px;border-radius:0}}
+.ans-table td,.ans-table th{font-size:var(--ans-text-callout)}
+.ans-table td strong{white-space:nowrap}
+li.task{list-style:none;margin-left:-1.3em}li.task input{margin-right:8px}
+.ans-details pre{margin-top:12px}
+.rh-one .ans-section{margin-top:32px}
+</style></head><body class="ans"><div class="rh-top"><div class="rh-top-in"><div class="ans-tabs" role="tablist" aria-label="見出し"><button type="button" role="tab" class="ans-tab" data-tab="all">すべて</button><button type="button" role="tab" class="ans-tab" data-tab="0" title="00｜この資料の位置づけ">この資料の位置づけ</button><button type="button" role="tab" class="ans-tab" data-tab="1" title="01｜要点（12個）">要点</button><button type="button" role="tab" class="ans-tab" data-tab="2" title="02｜抽象度の段で並べる">抽象度の段で並べる</button><button type="button" role="tab" class="ans-tab" data-tab="3" title="03｜あずまの問いと、調査で分かったこと">あずまの問いと、調査で分かっ</button><button type="button" role="tab" class="ans-tab" data-tab="4" title="04｜既にある方法で分かること・分からないこと">既にある方法で分かること・分</button><button type="button" role="tab" class="ans-tab" data-tab="5" title="05｜次の段取り（提案）">次の段取り</button><button type="button" role="tab" class="ans-tab" data-tab="6" title="06｜出典">出典</button><button type="button" role="tab" class="ans-tab" data-tab="7" title="AI 向け申し送り">AI 向け申し送り</button></div><button type="button" class="rh-theme" aria-label="テーマを切り替える">☾</button></div></div><main class="ans-page"><header><h1 class="ans-h1">色とパレットの原理：調査のまとめ</h1><p class="ans-caption rh-meta">作成：クラやん（Claude）｜2026-12-06 JST｜状態：調査のまとめ（原理はまだ作っていない）</p></header><div class="rh-sections"><section class="ans-section" aria-labelledby="s0"><h2 class="ans-h2" id="s0">00｜この資料の位置づけ</h2><p class="ans-intro">結論：スイスデザインと、その源流（Itten・Albers）、今のデザインシステム（Material 3・Radix・USWDS・Adobe Leonardo・Stripe・Apple）、読みやすさの研究（APCA・極性・ハレーション）を読み、色の決め方を「抽象度の段」と「あずまの問い」の2つの切り口で整理した。原理そのもの（数式・フロー）はまだ作っていない。次の段で作る。</p><div class="ans-body"><ul>
 <li>調べた理由：あずまは、スイスデザインの原則に沿って、文字色と背景色から順に決めていく独自の色の原理を作りたい。その前に、既にある考え方を全部集める</li>
 <li>読んだもの：一次情報（本人・公式の文書）を優先した。Itten と Gerstner の本は今回読めず、要約や書評などの二次情報で補った（出典の表に明記）</li>
 <li>この資料で「分かったこと」と「まだ誰も決めていないこと」を分けた（04）。後者が、あずまが独自に作る部分になる</li>
 <li>親の資料：情報デザインの研究（<code>research/information-design/claude/</code>）と ja-a11y。この資料は視覚デザインの柱の最初の調査</li>
-</ul>
-<h2>01｜要点（12個）</h2>
-<ol>
+</ul></div></section><section class="ans-section" aria-labelledby="s1"><h2 class="ans-h2" id="s1">01｜要点（12個）</h2><div class="ans-body"><ol>
 <li><strong>スイスデザインの色は「少なく・平らに・役割で」</strong>：スイス国立図書館は、この様式の特徴に、グリッドとサンセリフ、装飾のない合理的な構成、イラストの代わりの写真（多くは白黒）を挙げている（SN1）。Hofmann は白黒で組むことが多かった（SN2）。初期の作品は2〜3色に絞ることが多かった（二次 SD1）。赤・黒・白は典型だが、決まりではない（スキル swiss-design の P9）</li>
 <li><strong>色は「段階のある系列」として組むのがスイスの伝統</strong>：Lohse は 1943 年からモジュールと系列による色の作品を作り、色の配置を数学的な規則だけで決めた（SL1〜SL3）。Gerstner は色相環に幾何学を重ねて配色を作る考え方を示した（二次 SG1）。どちらも「1色ずつ選ぶ」のではなく「色を生む規則を先に作る」</li>
 <li><strong>色は周りで変わる</strong>：Albers は、同じ色が背景によって2色に見えることを示し、色の体系より先に「色は欺く」と知るべきだとした（AL1）。だから原理は、色単体ではなく「隣り合う2色の関係」で書く必要がある</li>
@@ -50,24 +569,16 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <li><strong>黒は #000 か濃い灰か</strong>：Material はダークの地に #121212 の濃い灰を勧める。影が見え、白い文字との差が少し和らぐから（MD1）。真っ白の文字は暗い地でにじむとも書いている（MD2）。APCA の作者は、ライトでは文字を #000、地を 80〜85% の白にし、周辺に純白を置く案を試している（AP3）</li>
 <li><strong>黒地に白文字より、白地に黒文字の方が読みやすい</strong>：「正極性の優位」として研究で示されている（PO1・PO2）。白い文字が黒い地でにじむハレーションは、乱視の人に特に強く出る（HA1）</li>
 <li><strong>色地に文字を乗せるときは、白か黒かを計算で選ぶ</strong>：APCA の作者は、背景の輝度 Y が 0.36 より小さければ白、大きければ黒に切り替える目安を示した（AP2）。CSS の <code>contrast-color()</code> は白か黒のうちコントラストの高い方を選ぶが、それだけで読みやすさは保証されない（CC1）。WCAG 2 の比とAPCA の値は、真ん中の明るさ（#999〜#AAA 付近）でしか一致しない（AP1）</li>
-</ol>
-<h2>02｜抽象度の段で並べる</h2>
-<h3>図：段ごとの主な考え方（VIS-color-ladder）</h3>
-<ul>
+</ol></div></section><section class="ans-section" aria-labelledby="s2"><h2 class="ans-h2" id="s2">02｜抽象度の段で並べる</h2><div class="ans-body"><h3>図：段ごとの主な考え方（VIS-color-ladder）</h3><ul>
 <li>表現型: hierarchy（上が抽象、下が具体）</li>
 <li>意図・視覚的な意味: 上の段（スイス・Itten・Albers）は「なぜ・どう組むか」、下の段（USWDS・Radix・Leonardo）は「何段で・どの数値で」を受け持つ。あずまの原理は、上の段の考えを下の段の仕組みで数式にする位置にある</li>
-</ul>
-<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
-  L1[&quot;L1 世界観｜色は少なく、役割で使う（スイス・Apple）／色は周りで変わる（Albers）&quot;]
-  L2[&quot;L2 原則｜7つの対比（Itten）・面積は明るさの逆数・色だけに頼らない&quot;]
-  L3[&quot;L3 モデル｜明るさの段（グレード・トーン）・役割（Radix 12段・Material の色の役割）・知覚の色空間&quot;]
-  L4[&quot;L4 規則｜段の差で比を保証（40/50/70）・目標の比から逆算（Leonardo・Ström）・白か黒かの切り替え&quot;]
-  L5[&quot;L5 具体値｜#121212・Y＜0.36 で白・黄9 紫3・Lc 60 ≒ 4.5:1&quot;]
-  L1 --&gt; L2 --&gt; L3 --&gt; L4 --&gt; L5</code></pre></details>
-
-<figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 388" role="img" aria-label="色の考え方の抽象度の段" width="800" height="388" style="font-family:inherit;width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"/></marker></defs><text x="24" y="32" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">色の考え方を抽象度の段で並べる</text><rect x="24" y="52" width="96" height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="72" y="74" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">L1</text><text x="72" y="92" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">世界観</text><rect x="132" y="52" width="640" height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="148" y="74" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">色は少なく、役割で使う・色は周りで変わる</text><text x="148" y="92" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">スイス・Albers・Apple</text><rect x="24" y="114" width="96" height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="72" y="136" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">L2</text><text x="72" y="154" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">原則</text><rect x="132" y="114" width="640" height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="148" y="136" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">7つの対比・面積は明るさの逆数・色だけに頼らない</text><text x="148" y="154" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">Itten・Apple</text><rect x="24" y="176" width="96" height="50" rx="10" style="fill:var(--accent,#075056);fill-opacity:.10;stroke:var(--accent,#075056);stroke-width:2"/><text x="72" y="198" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">L3</text><text x="72" y="216" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">モデル</text><rect x="132" y="176" width="640" height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="148" y="198" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">明るさの段・段ごとの役割・知覚の色空間</text><text x="148" y="216" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">USWDS・Material・Radix・OKLCH</text><rect x="24" y="238" width="96" height="50" rx="10" style="fill:var(--accent,#075056);fill-opacity:.10;stroke:var(--accent,#075056);stroke-width:2"/><text x="72" y="260" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">L4</text><text x="72" y="278" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">規則</text><rect x="132" y="238" width="640" height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="148" y="260" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">段の差で比を保証・目標の比から逆算・白か黒か</text><text x="148" y="278" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">USWDS・Leonardo・Ström・APCA</text><rect x="24" y="300" width="96" height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="72" y="322" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">L5</text><text x="72" y="340" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">具体値</text><rect x="132" y="300" width="640" height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="148" y="322" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">#121212・Y＜0.36 で白・黄9 紫3・Lc60≒4.5:1</text><text x="148" y="340" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">Material・APCA・Goethe</text><text x="24" y="372" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">色付きの段（L3・L4）が、あずまの原理を数式にするときの中心になる</text></svg><figcaption>VIS-color-ladder</figcaption></figure>
-<h3>L1｜世界観：色は何のためにあるか</h3>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</ul><details class="ans-details"><summary>AI 用：Mermaid</summary><pre class="ans-code"><code>flowchart TD
+  L1["L1 世界観｜色は少なく、役割で使う（スイス・Apple）／色は周りで変わる（Albers）"]
+  L2["L2 原則｜7つの対比（Itten）・面積は明るさの逆数・色だけに頼らない"]
+  L3["L3 モデル｜明るさの段（グレード・トーン）・役割（Radix 12段・Material の色の役割）・知覚の色空間"]
+  L4["L4 規則｜段の差で比を保証（40/50/70）・目標の比から逆算（Leonardo・Ström）・白か黒かの切り替え"]
+  L5["L5 具体値｜#121212・Y＜0.36 で白・黄9 紫3・Lc 60 ≒ 4.5:1"]
+  L1 --&gt; L2 --&gt; L3 --&gt; L4 --&gt; L5</code></pre></details><figure class="ans-card"><svg aria-label="色の考え方の抽象度の段" height="388" role="img" style="font-family:inherit;width:100%;height:auto" viewbox="0 0 800 388" width="800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"></path></marker></defs><text font-size="15" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="32">色の考え方を抽象度の段で並べる</text><rect height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="96" x="24" y="52"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="72" y="74">L1</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="72" y="92">世界観</text><rect height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="640" x="132" y="52"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="148" y="74">色は少なく、役割で使う・色は周りで変わる</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="148" y="92">スイス・Albers・Apple</text><rect height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="96" x="24" y="114"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="72" y="136">L2</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="72" y="154">原則</text><rect height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="640" x="132" y="114"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="148" y="136">7つの対比・面積は明るさの逆数・色だけに頼らない</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="148" y="154">Itten・Apple</text><rect height="50" rx="10" style="fill:var(--accent,#075056);fill-opacity:.10;stroke:var(--accent,#075056);stroke-width:2" width="96" x="24" y="176"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="72" y="198">L3</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="72" y="216">モデル</text><rect height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="640" x="132" y="176"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="148" y="198">明るさの段・段ごとの役割・知覚の色空間</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="148" y="216">USWDS・Material・Radix・OKLCH</text><rect height="50" rx="10" style="fill:var(--accent,#075056);fill-opacity:.10;stroke:var(--accent,#075056);stroke-width:2" width="96" x="24" y="238"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="72" y="260">L4</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="72" y="278">規則</text><rect height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="640" x="132" y="238"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="148" y="260">段の差で比を保証・目標の比から逆算・白か黒か</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="148" y="278">USWDS・Leonardo・Ström・APCA</text><rect height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="96" x="24" y="300"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="72" y="322">L5</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="72" y="340">具体値</text><rect height="50" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="640" x="132" y="300"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="148" y="322">#121212・Y＜0.36 で白・黄9 紫3・Lc60≒4.5:1</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="148" y="340">Material・APCA・Goethe</text><text font-size="11.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="372">色付きの段（L3・L4）が、あずまの原理を数式にするときの中心になる</text></svg><figcaption class="ans-caption">VIS-color-ladder</figcaption></figure><h3>L1｜世界観：色は何のためにあるか</h3><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>考え方</th>
@@ -92,9 +603,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>SL1〜SL3・SW1</td>
 </tr>
 </tbody>
-</table></div>
-<h3>L2｜原則：何を守るか</h3>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</table></div><h3>L2｜原則：何を守るか</h3><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>原則</th>
@@ -129,11 +638,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>AH1</td>
 </tr>
 </tbody>
-</table></div>
-<h3>L3｜モデル：色をどう組み立てるか</h3>
-<h4>明るさの段（グレード・トーン）</h4>
-<figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 242" role="img" aria-label="1色を12段にして段ごとに用途を決める図" width="800" height="242" style="font-family:inherit;width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"/></marker></defs><text x="24" y="32" font-size="13.5" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">1色を12段にして、段ごとに用途を決める（Radix の考え方。色は Deep Sea Green の色相で試作）</text><rect x="24" y="52" width="56" height="64" rx="8" style="fill:#F8FBFB;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="52" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">1</text><text x="52" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">背景</text><rect x="86" y="52" width="56" height="64" rx="8" style="fill:#EEF6F7;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="114" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">2</text><text x="114" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">控えめな背景</text><rect x="148" y="52" width="56" height="64" rx="8" style="fill:#DFF0F1;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="176" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">3</text><text x="176" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">部品の地</text><rect x="210" y="52" width="56" height="64" rx="8" style="fill:#D0EAEC;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="238" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">4</text><text x="238" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">重ねた地</text><rect x="272" y="52" width="56" height="64" rx="8" style="fill:#BCE3E6;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="300" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">5</text><text x="300" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">押した地</text><rect x="334" y="52" width="56" height="64" rx="8" style="fill:#A3D8DC;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="362" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">6</text><text x="362" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">細い枠</text><rect x="396" y="52" width="56" height="64" rx="8" style="fill:#81C9CF;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="424" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">7</text><text x="424" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">枠</text><rect x="458" y="52" width="56" height="64" rx="8" style="fill:#5CBAC1;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="486" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">8</text><text x="486" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">強い枠</text><rect x="520" y="52" width="56" height="64" rx="8" style="fill:#0D919C;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="548" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">9</text><text x="548" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">塗り</text><rect x="582" y="52" width="56" height="64" rx="8" style="fill:#0B7B84;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="610" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">10</text><text x="610" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">重ねた塗り</text><rect x="644" y="52" width="56" height="64" rx="8" style="fill:#0F646B;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="672" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">11</text><text x="672" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">弱い文字</text><rect x="706" y="52" width="56" height="64" rx="8" style="fill:#0E3639;stroke:var(--edge,#6F7E84);stroke-width:.75"/><text x="734" y="138" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">12</text><text x="734" y="156" font-size="10.5" text-anchor="middle" style="fill:var(--muted,#53626A)">強い文字</text><line x1="24" y1="176" x2="142" y2="176" style="stroke:var(--accent,#075056);stroke-width:2"/><text x="83.0" y="196" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--accent,#075056)">背景</text><line x1="148" y1="176" x2="328" y2="176" style="stroke:var(--accent,#075056);stroke-width:2"/><text x="238.0" y="196" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--accent,#075056)">部品の地</text><line x1="334" y1="176" x2="514" y2="176" style="stroke:var(--accent,#075056);stroke-width:2"/><text x="424.0" y="196" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--accent,#075056)">枠</text><line x1="520" y1="176" x2="638" y2="176" style="stroke:var(--accent,#075056);stroke-width:2"/><text x="579.0" y="196" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--accent,#075056)">塗り</text><line x1="644" y1="176" x2="762" y2="176" style="stroke:var(--accent,#075056);stroke-width:2"/><text x="703.0" y="196" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--accent,#075056)">文字</text><text x="24" y="226" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">9番は白い文字が乗る前提。11・12番は同じ色の2番の上で強いコントラストになるよう作られている（RX1・RX2）</text></svg><figcaption>VIS-color-scale12</figcaption></figure>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</table></div><h3>L3｜モデル：色をどう組み立てるか</h3><h4>明るさの段（グレード・トーン）</h4><figure class="ans-card"><svg aria-label="1色を12段にして段ごとに用途を決める図" height="242" role="img" style="font-family:inherit;width:100%;height:auto" viewbox="0 0 800 242" width="800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"></path></marker></defs><text font-size="13.5" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="32">1色を12段にして、段ごとに用途を決める（Radix の考え方。色は Deep Sea Green の色相で試作）</text><rect height="64" rx="8" style="fill:#F8FBFB;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="24" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="52" y="138">1</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="52" y="156">背景</text><rect height="64" rx="8" style="fill:#EEF6F7;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="86" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="114" y="138">2</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="114" y="156">控えめな背景</text><rect height="64" rx="8" style="fill:#DFF0F1;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="148" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="176" y="138">3</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="176" y="156">部品の地</text><rect height="64" rx="8" style="fill:#D0EAEC;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="210" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="238" y="138">4</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="238" y="156">重ねた地</text><rect height="64" rx="8" style="fill:#BCE3E6;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="272" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="300" y="138">5</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="300" y="156">押した地</text><rect height="64" rx="8" style="fill:#A3D8DC;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="334" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="362" y="138">6</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="362" y="156">細い枠</text><rect height="64" rx="8" style="fill:#81C9CF;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="396" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="424" y="138">7</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="424" y="156">枠</text><rect height="64" rx="8" style="fill:#5CBAC1;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="458" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="486" y="138">8</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="486" y="156">強い枠</text><rect height="64" rx="8" style="fill:#0D919C;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="520" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="548" y="138">9</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="548" y="156">塗り</text><rect height="64" rx="8" style="fill:#0B7B84;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="582" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="610" y="138">10</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="610" y="156">重ねた塗り</text><rect height="64" rx="8" style="fill:#0F646B;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="644" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="672" y="138">11</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="672" y="156">弱い文字</text><rect height="64" rx="8" style="fill:#0E3639;stroke:var(--edge,#6F7E84);stroke-width:.75" width="56" x="706" y="52"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="734" y="138">12</text><text font-size="10.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="734" y="156">強い文字</text><line style="stroke:var(--accent,#075056);stroke-width:2" x1="24" x2="142" y1="176" y2="176"></line><text font-size="12" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="83.0" y="196">背景</text><line style="stroke:var(--accent,#075056);stroke-width:2" x1="148" x2="328" y1="176" y2="176"></line><text font-size="12" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="238.0" y="196">部品の地</text><line style="stroke:var(--accent,#075056);stroke-width:2" x1="334" x2="514" y1="176" y2="176"></line><text font-size="12" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="424.0" y="196">枠</text><line style="stroke:var(--accent,#075056);stroke-width:2" x1="520" x2="638" y1="176" y2="176"></line><text font-size="12" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="579.0" y="196">塗り</text><line style="stroke:var(--accent,#075056);stroke-width:2" x1="644" x2="762" y1="176" y2="176"></line><text font-size="12" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="703.0" y="196">文字</text><text font-size="11.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="226">9番は白い文字が乗る前提。11・12番は同じ色の2番の上で強いコントラストになるよう作られている（RX1・RX2）</text></svg><figcaption class="ans-caption">VIS-color-scale12</figcaption></figure><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>仕組み</th>
@@ -174,9 +679,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>LE1</td>
 </tr>
 </tbody>
-</table></div>
-<h4>段ごとの役割（Radix の12段）</h4>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</table></div><h4>段ごとの役割（Radix の12段）</h4><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>段</th>
@@ -233,25 +736,16 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>強い文字</td>
 </tr>
 </tbody>
-</table></div>
-<p>出典：RX1・RX2</p>
-<h4>役割の名前（Material 3・Apple）</h4>
-<ul>
+</table></div><p>出典：RX1・RX2</p><h4>役割の名前（Material 3・Apple）</h4><ul>
 <li>Material 3：元の色から、主・副・第3・中立・中立の変種の5つの「鍵の色」を作り、それぞれを段の系列にする（M3a）。役割は「色」ではなく「役割」で呼ぶ（on-blue ではなく on-primary）。容器（container）と、その上に乗る色（on-container）の組でコントラストを保つ（M3a）。面は中立の系列から作る（M3a）</li>
 <li>Apple：iOS の背景は primary・secondary・tertiary の3段で階層を示し、文字は label・secondary・tertiary・quaternary の4段（AH1）。システムの灰色は6段（Gray〜Gray 6）を、ライト・ダーク・コントラスト強めの4通りで持つ（AH1）</li>
-</ul>
-<h4>知覚の色空間</h4>
-<ul>
+</ul><h4>知覚の色空間</h4><ul>
 <li>HSL は知覚に合わない。同じ明るさでも黄は明るく、青は暗く見える（SP1）</li>
 <li>Lab（CIELAB）の L は知覚に合わせて作られた（SP1）</li>
 <li>OKLCH は明るさの値が知覚に近く、段を式で作りやすい（OK1）。ただし明るさだけではコントラストを予測できないので、APCA などで測る必要がある（OK2）</li>
 <li>OKHsl は HSL と同じ円柱の形で、明るさと彩度が知覚に合い、彩度が sRGB の範囲に正規化されている（ST1）</li>
 <li>HCT は Material 3 の色空間で、色相・彩度・トーンを持つ（M3a）</li>
-</ul>
-<h3>L4｜規則：どう決めるか</h3>
-<h4>段の差でコントラストを保証する（マジックナンバー）</h4>
-<figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 272" role="img" aria-label="段の差とコントラスト比の関係" width="800" height="272" style="font-family:inherit;width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"/></marker></defs><text x="24" y="32" font-size="13.5" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">段の差でコントラストが決まる（USWDS のグレード、Material のトーンも同じ考え方）</text><rect x="60.0" y="56" width="68.0" height="30" style="fill:#F0F0F0"/><rect x="128.0" y="56" width="68.0" height="30" style="fill:#D4D4D4"/><rect x="196.0" y="56" width="68.0" height="30" style="fill:#B7B7B7"/><rect x="264.0" y="56" width="68.0" height="30" style="fill:#9B9B9B"/><rect x="332.0" y="56" width="68.0" height="30" style="fill:#808080"/><rect x="400.0" y="56" width="68.0" height="30" style="fill:#666666"/><rect x="468.0" y="56" width="68.0" height="30" style="fill:#4C4C4C"/><rect x="536.0" y="56" width="68.0" height="30" style="fill:#343434"/><rect x="604.0" y="56" width="68.0" height="30" style="fill:#1D1D1D"/><rect x="672.0" y="56" width="68.0" height="30" style="fill:#080808"/><rect x="60" y="56" width="680" height="30" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1"/><text x="60.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">0</text><text x="128.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">10</text><text x="196.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">20</text><text x="264.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">30</text><text x="332.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">40</text><text x="400.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">50</text><text x="468.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">60</text><text x="536.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">70</text><text x="604.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">80</text><text x="672.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">90</text><text x="740.0" y="104" font-size="11" font-weight="400" text-anchor="middle" style="fill:var(--muted,#53626A)">100</text><text x="60" y="120" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">白＝0</text><text x="740" y="120" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--ink,#16232A)">黒＝100</text><line x1="128.0" y1="150" x2="400.0" y2="150" style="stroke:var(--accent,#075056);stroke-width:2.5"/><circle cx="128.0" cy="150" r="4" style="fill:var(--accent,#075056)"/><circle cx="400.0" cy="150" r="4" style="fill:var(--accent,#075056)"/><text x="412.0" y="154" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">差 40 以上 → 3:1（大きい文字・部品）</text><line x1="128.0" y1="186" x2="468.0" y2="186" style="stroke:var(--accent,#075056);stroke-width:2.5"/><circle cx="128.0" cy="186" r="4" style="fill:var(--accent,#075056)"/><circle cx="468.0" cy="186" r="4" style="fill:var(--accent,#075056)"/><text x="480.0" y="190" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">差 50 以上 → 4.5:1（本文）</text><line x1="128.0" y1="222" x2="604.0" y2="222" style="stroke:var(--accent,#075056);stroke-width:2.5"/><circle cx="128.0" cy="222" r="4" style="fill:var(--accent,#075056)"/><circle cx="604.0" cy="222" r="4" style="fill:var(--accent,#075056)"/><text x="616.0" y="226" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">差 70 以上 → 7:1（強い強調）</text><text x="24" y="256" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">グレード50の色は、白にも黒にも 4.5:1 になる（US1）</text></svg><figcaption>VIS-color-magic-number</figcaption></figure>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</ul><h3>L4｜規則：どう決めるか</h3><h4>段の差でコントラストを保証する（マジックナンバー）</h4><figure class="ans-card"><svg aria-label="段の差とコントラスト比の関係" height="272" role="img" style="font-family:inherit;width:100%;height:auto" viewbox="0 0 800 272" width="800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"></path></marker></defs><text font-size="13.5" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="32">段の差でコントラストが決まる（USWDS のグレード、Material のトーンも同じ考え方）</text><rect height="30" style="fill:#F0F0F0" width="68.0" x="60.0" y="56"></rect><rect height="30" style="fill:#D4D4D4" width="68.0" x="128.0" y="56"></rect><rect height="30" style="fill:#B7B7B7" width="68.0" x="196.0" y="56"></rect><rect height="30" style="fill:#9B9B9B" width="68.0" x="264.0" y="56"></rect><rect height="30" style="fill:#808080" width="68.0" x="332.0" y="56"></rect><rect height="30" style="fill:#666666" width="68.0" x="400.0" y="56"></rect><rect height="30" style="fill:#4C4C4C" width="68.0" x="468.0" y="56"></rect><rect height="30" style="fill:#343434" width="68.0" x="536.0" y="56"></rect><rect height="30" style="fill:#1D1D1D" width="68.0" x="604.0" y="56"></rect><rect height="30" style="fill:#080808" width="68.0" x="672.0" y="56"></rect><rect height="30" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1" width="680" x="60" y="56"></rect><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="60.0" y="104">0</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="128.0" y="104">10</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="196.0" y="104">20</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="264.0" y="104">30</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="332.0" y="104">40</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="400.0" y="104">50</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="468.0" y="104">60</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="536.0" y="104">70</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="604.0" y="104">80</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="672.0" y="104">90</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="740.0" y="104">100</text><text font-size="11" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="60" y="120">白＝0</text><text font-size="11" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="middle" x="740" y="120">黒＝100</text><line style="stroke:var(--accent,#075056);stroke-width:2.5" x1="128.0" x2="400.0" y1="150" y2="150"></line><circle cx="128.0" cy="150" r="4" style="fill:var(--accent,#075056)"></circle><circle cx="400.0" cy="150" r="4" style="fill:var(--accent,#075056)"></circle><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="412.0" y="154">差 40 以上 → 3:1（大きい文字・部品）</text><line style="stroke:var(--accent,#075056);stroke-width:2.5" x1="128.0" x2="468.0" y1="186" y2="186"></line><circle cx="128.0" cy="186" r="4" style="fill:var(--accent,#075056)"></circle><circle cx="468.0" cy="186" r="4" style="fill:var(--accent,#075056)"></circle><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="480.0" y="190">差 50 以上 → 4.5:1（本文）</text><line style="stroke:var(--accent,#075056);stroke-width:2.5" x1="128.0" x2="604.0" y1="222" y2="222"></line><circle cx="128.0" cy="222" r="4" style="fill:var(--accent,#075056)"></circle><circle cx="604.0" cy="222" r="4" style="fill:var(--accent,#075056)"></circle><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="616.0" y="226">差 70 以上 → 7:1（強い強調）</text><text font-size="11.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="256">グレード50の色は、白にも黒にも 4.5:1 になる（US1）</text></svg><figcaption class="ans-caption">VIS-color-magic-number</figcaption></figure><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>段の差</th>
@@ -286,19 +780,14 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>US1</td>
 </tr>
 </tbody>
-</table></div>
-<h4>目標の比から段を逆算する（Ström の式）</h4>
-<ul>
+</table></div><h4>目標の比から段を逆算する（Ström の式）</h4><ul>
 <li>段の番号を 0〜1 に正規化した x に対して、目標の比を r(x)=e^(3.04x) にする（ln 20.25 ≒ 3.009 に余裕を足した値）（ST1）</li>
 <li>背景の輝度 Yb が 0.18 より大きい（明るい地）なら、文字の輝度は Yf=(Yb+0.05)/r−0.05。暗い地なら Yf=r(Yb+0.05)−0.05（ST1）</li>
 <li>0.18 は、白にも黒にも 4.5:1 になる輝度。これで明るい地と暗い地を分ける（ST1）</li>
 <li>色相は H(n)=H基準+5(1−n)：明るい段ほど少し色相をずらす（ベツォルト＝ブリュッケ効果の補正）（ST1）</li>
 <li>彩度は S(n)=−4n²+4n：両端で0、真ん中で最大の放物線。中立色は最大を約0.2にする（ST1）</li>
 <li>ダークの地では、番号が大きいほど明るくなるよう向きを反転する（ST1）</li>
-</ul>
-<h4>地の色に乗せる文字を、白か黒かで選ぶ</h4>
-<figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 256" role="img" aria-label="色地に乗せる文字の白黒の決め方の流れ" width="800" height="256" style="font-family:inherit;width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"/></marker></defs><text x="24" y="32" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">色地に乗せる文字を決める（調査で分かった範囲）</text><rect x="24" y="56" width="150" height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="36" y="82" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">背景の色</text><text x="36" y="102" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">パレットの色・段</text><rect x="196" y="56" width="150" height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="208" y="82" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">輝度 Y を出す</text><text x="208" y="102" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">相対輝度</text><rect x="368" y="56" width="190" height="62" rx="10" style="fill:var(--accent,#075056);fill-opacity:.10;stroke:var(--accent,#075056);stroke-width:2"/><text x="380" y="82" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">Y＜0.36 なら白</text><text x="380" y="102" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">それ以外は黒（AP2）</text><rect x="580" y="56" width="196" height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25"/><text x="592" y="82" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">比と APCA を確かめる</text><text x="592" y="102" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">4.5:1・Lc 60 など</text><line x1="174" y1="87" x2="194" y2="87" style="stroke:var(--muted,#53626A);stroke-width:1.25" marker-end="url(#ah)"/><line x1="346" y1="87" x2="366" y2="87" style="stroke:var(--muted,#53626A);stroke-width:1.25" marker-end="url(#ah)"/><line x1="558" y1="87" x2="578" y2="87" style="stroke:var(--muted,#53626A);stroke-width:1.25" marker-end="url(#ah)"/><rect x="368" y="150" width="190" height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25;stroke-dasharray:5 4"/><text x="380" y="176" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">その白（黒）の値は？</text><text x="380" y="196" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">#FFF か、色を混ぜた白か（未決）</text><rect x="580" y="150" width="196" height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25;stroke-dasharray:5 4"/><text x="592" y="176" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">足りないときは</text><text x="592" y="196" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">地の段を動かす（未決）</text><line x1="463" y1="118" x2="463" y2="148" style="stroke:var(--muted,#53626A);stroke-width:1.25" marker-end="url(#ah)"/><line x1="678" y1="118" x2="678" y2="148" style="stroke:var(--muted,#53626A);stroke-width:1.25" marker-end="url(#ah)"/><text x="24" y="240" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">点線＝どの資料にも決め方が無く、あずまの原理で決める所</text></svg><figcaption>VIS-color-text-on-color</figcaption></figure>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</ul><h4>地の色に乗せる文字を、白か黒かで選ぶ</h4><figure class="ans-card"><svg aria-label="色地に乗せる文字の白黒の決め方の流れ" height="256" role="img" style="font-family:inherit;width:100%;height:auto" viewbox="0 0 800 256" width="800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"></path></marker></defs><text font-size="15" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="32">色地に乗せる文字を決める（調査で分かった範囲）</text><rect height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="150" x="24" y="56"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="36" y="82">背景の色</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="36" y="102">パレットの色・段</text><rect height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="150" x="196" y="56"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="208" y="82">輝度 Y を出す</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="208" y="102">相対輝度</text><rect height="62" rx="10" style="fill:var(--accent,#075056);fill-opacity:.10;stroke:var(--accent,#075056);stroke-width:2" width="190" x="368" y="56"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="380" y="82">Y＜0.36 なら白</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="380" y="102">それ以外は黒（AP2）</text><rect height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="196" x="580" y="56"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="592" y="82">比と APCA を確かめる</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="592" y="102">4.5:1・Lc 60 など</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="174" x2="194" y1="87" y2="87"></line><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="346" x2="366" y1="87" y2="87"></line><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="558" x2="578" y1="87" y2="87"></line><rect height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25;stroke-dasharray:5 4" width="190" x="368" y="150"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="380" y="176">その白（黒）の値は？</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="380" y="196">#FFF か、色を混ぜた白か（未決）</text><rect height="62" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25;stroke-dasharray:5 4" width="196" x="580" y="150"></rect><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="592" y="176">足りないときは</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="592" y="196">地の段を動かす（未決）</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="463" x2="463" y1="118" y2="148"></line><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="678" x2="678" y1="118" y2="148"></line><text font-size="11.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="240">点線＝どの資料にも決め方が無く、あずまの原理で決める所</text></svg><figcaption class="ans-caption">VIS-color-text-on-color</figcaption></figure><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>方法</th>
@@ -339,17 +828,13 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>M3a</td>
 </tr>
 </tbody>
-</table></div>
-<h4>ダークモード</h4>
-<ul>
+</table></div><h4>ダークモード</h4><ul>
 <li>地は濃い灰（#121212）。影が見え、白い文字との差が少し和らぐ（MD1）</li>
 <li>真っ白（#FFFFFF）の文字は暗い地でにじむので、少し暗い白を使う（MD2・MD3）</li>
 <li>色は彩度を落とす（MD3）</li>
 <li>APCA の作者は、ダークの文字の最大コントラストを Lc −85〜−90 に抑える案を試している（AP3）</li>
 <li>Apple は、暗い環境では色が明るく鮮やかに見え、明るい環境では暗くくすんで見えるので、いろいろな照明で試すよう求める（AH1）</li>
-</ul>
-<h4>白と黒の値</h4>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</ul><h4>白と黒の値</h4><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>案</th>
@@ -379,9 +864,7 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>OW1（二次）</td>
 </tr>
 </tbody>
-</table></div>
-<h3>L5｜具体値</h3>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</table></div><h3>L5｜具体値</h3><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>値</th>
@@ -436,15 +919,10 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>RU1（二次）</td>
 </tr>
 </tbody>
-</table></div>
-<h3>図：面積の比（VIS-color-extension）</h3>
-<ul>
+</table></div><h3>図：面積の比（VIS-color-extension）</h3><ul>
 <li>表現型: proportion（帯の長さ＝面積）</li>
 <li>意図・視覚的な意味: 明るい色ほど小さい面積でつり合う。黄は紫の1/3の面積で釣り合う</li>
-</ul>
-<figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 272" role="img" aria-label="補色の調和する面積の比" width="800" height="272" style="font-family:inherit;width:100%;height:auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"/></marker></defs><text x="24" y="32" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">補色の調和する面積（明るさの逆数）</text><text x="24" y="82" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">黄：紫</text><text x="24" y="100" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">明るさ 9：3</text><rect x="150" y="56" width="140.0" height="44" style="fill:#F5C400"/><rect x="290.0" y="56" width="420.0" height="44" style="fill:#6B2E8E"/><text x="730" y="84" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">面積 1：3</text><text x="24" y="144" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">橙：青</text><text x="24" y="162" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">明るさ 8：4</text><rect x="150" y="118" width="186.7" height="44" style="fill:#F07A12"/><rect x="336.7" y="118" width="373.3" height="44" style="fill:#1F5FBF"/><text x="730" y="146" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">面積 1：2</text><text x="24" y="206" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">赤：緑</text><text x="24" y="224" font-size="11" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">明るさ 6：6</text><rect x="150" y="180" width="280.0" height="44" style="fill:#D62828"/><rect x="430.0" y="180" width="280.0" height="44" style="fill:#2E8B3A"/><text x="730" y="208" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--ink,#16232A)">面積 1：1</text><text x="24" y="256" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#53626A)">Goethe の明るさの比から Itten が出した比（IT2・IT4）。比をわざと崩すと表現が強くなる（IT5）</text></svg><figcaption>VIS-color-extension</figcaption></figure>
-<h2>03｜あずまの問いと、調査で分かったこと</h2>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</ul><figure class="ans-card"><svg aria-label="補色の調和する面積の比" height="272" role="img" style="font-family:inherit;width:100%;height:auto" viewbox="0 0 800 272" width="800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"></path></marker></defs><text font-size="15" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="32">補色の調和する面積（明るさの逆数）</text><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="82">黄：紫</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="100">明るさ 9：3</text><rect height="44" style="fill:#F5C400" width="140.0" x="150" y="56"></rect><rect height="44" style="fill:#6B2E8E" width="420.0" x="290.0" y="56"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="730" y="84">面積 1：3</text><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="144">橙：青</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="162">明るさ 8：4</text><rect height="44" style="fill:#F07A12" width="186.7" x="150" y="118"></rect><rect height="44" style="fill:#1F5FBF" width="373.3" x="336.7" y="118"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="730" y="146">面積 1：2</text><text font-size="13" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="206">赤：緑</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="224">明るさ 6：6</text><rect height="44" style="fill:#D62828" width="280.0" x="150" y="180"></rect><rect height="44" style="fill:#2E8B3A" width="280.0" x="430.0" y="180"></rect><text font-size="12" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="730" y="208">面積 1：1</text><text font-size="11.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="256">Goethe の明るさの比から Itten が出した比（IT2・IT4）。比をわざと崩すと表現が強くなる（IT5）</text></svg><figcaption class="ans-caption">VIS-color-extension</figcaption></figure></div></section><section class="ans-section" aria-labelledby="s3"><h2 class="ans-h2" id="s3">03｜あずまの問いと、調査で分かったこと</h2><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>あずまの問い</th>
@@ -489,37 +967,28 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>スイスの原則を UI の色のトークンに落とす具体的な手順は、まとまった資料が見つからなかった</td>
 </tr>
 </tbody>
-</table></div>
-<h2>04｜既にある方法で分かること・分からないこと</h2>
-<h3>分かること（使える部品）</h3>
-<ul>
+</table></div></div></section><section class="ans-section" aria-labelledby="s4"><h2 class="ans-h2" id="s4">04｜既にある方法で分かること・分からないこと</h2><div class="ans-body"><h3>分かること（使える部品）</h3><ul>
 <li>段の作り方：知覚の色空間で、目標のコントラストから明るさを逆算する（LE1・ST1・OK1）</li>
 <li>段の役割：背景・部品の地・枠・塗り・文字に、段を固定する（RX1）</li>
 <li>コントラストの保証：段の差で決める（US1・M3b）</li>
 <li>白か黒か：輝度の切り替え点（AP2）</li>
 <li>ダーク：濃い灰の地、少し暗い白の文字、彩度を下げる（MD1〜MD3）</li>
 <li>面積：明るさの逆数（IT4）、60-30-10（RU1）</li>
-</ul>
-<h3>分からないこと（あずまが独自に作る部分）</h3>
-<ol>
+</ul><h3>分からないこと（あずまが独自に作る部分）</h3><ol>
 <li><strong>紙とインクの組（地と文字）の選び方</strong>：純白・純黒から「少し和らげた白・黒」まで、何段の候補から、何を基準に選ぶか</li>
 <li><strong>色の数ごとの型</strong>：モノトーン・＋1・＋2・＋3色のそれぞれで、どの色を地・文字・印・面・枠に使うか</li>
 <li><strong>色地が主役の型</strong>：地を色にしたときの、文字の白（または黒）の値と、色地の段の選び方の手順</li>
 <li><strong>デュオトーンの型</strong>：2色だけで地・文字・強調を組む方法</li>
 <li><strong>スイスの面積の考えと段の役割をつなぐ式</strong>：Itten の面積比・60-30-10 を、UI の面積（地・面・文字・印）にどう割り当てるか</li>
 <li><strong>パレットからの自動化</strong>：どんなパレットを入れても、上の1〜5が式で決まること</li>
-</ol>
-<h2>05｜次の段取り（提案）</h2>
-<ol>
+</ol></div></section><section class="ans-section" aria-labelledby="s5"><h2 class="ans-h2" id="s5">05｜次の段取り（提案）</h2><div class="ans-body"><ol>
 <li>紙とインクの組を決める：白の候補（#FFF・わずかに暖かい白・わずかに冷たい白）と黒の候補（#000・#111・パレットの黒）を、スイスらしさと読みやすさの両方で並べる</li>
 <li>段の生成器を決める：色空間（OKLCH か OKHsl）、段の数（10〜12）、段の決め方（目標のコントラストで等分）</li>
 <li>役割の地図を作る：段の番号 → 用途（背景・面・枠・塗り・文字）</li>
 <li>組み合わせの型を作る：モノトーン、＋1色、＋2色、＋3色、色地＋白抜き、デュオトーン。それぞれに面積の割合の式を付ける</li>
 <li>判断のフローを作る：背景 → 文字の白か黒か → その白・黒の値 → 印の色、の順で決める手順</li>
 <li>6つのパレットで試して、コントラストと見た目を確かめる</li>
-</ol>
-<h2>06｜出典</h2>
-<div class="tw" tabindex="0" role="region" aria-label="表（横にスクロールできます）"><table>
+</ol></div></section><section class="ans-section" aria-labelledby="s6"><h2 class="ans-h2" id="s6">06｜出典</h2><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
 <thead>
 <tr>
 <th>ID</th>
@@ -734,11 +1203,35 @@ li.task{list-style:none;margin-left:-1.4em;border-bottom:1px solid var(--line);p
 <td>一次</td>
 </tr>
 </tbody>
-</table></div>
-<h2>AI 向け申し送り</h2>
-<ul>
+</table></div></div></section><section class="ans-section" aria-labelledby="s7"><h2 class="ans-h2" id="s7">AI 向け申し送り</h2><div class="ans-body"><ul>
 <li>この資料は調査のまとめで、原理ではない。原理を作るときは 04 の「分からないこと」1〜6 から始める</li>
 <li>Itten と Gerstner の本は読めていない。面積比と7つの対比は、教育資料や百科事典の要約（二次）による。原典で確かめる余地がある</li>
 <li>Material 3 の役割ごとのトーンの値（例：主＝トーン40）は、今回読んだ公式ページに書かれていなかったので、この資料には載せていない</li>
 <li>ja-a11y の色（6つのプリセット・固定の状態の色）は、あずまの指示で、この調査の後に作る原理で置き換える予定。状態の色（緑・黄・赤）はいったん忘れる</li>
-</ul></main></body></html>
+</ul></div></section></div></main><script>
+(function(){
+  var root=document.documentElement;
+  function sys(){return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  var saved=null;try{saved=localStorage.getItem('rh-theme')}catch(e){}
+  root.setAttribute('data-ans-theme',saved||sys());
+  var tb=document.querySelector('.rh-theme');
+  function label(){var d=root.getAttribute('data-ans-theme')==='dark';tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'ライトにする':'ダークにする')}
+  label();
+  tb.addEventListener('click',function(){var n=root.getAttribute('data-ans-theme')==='dark'?'light':'dark';root.setAttribute('data-ans-theme',n);try{localStorage.setItem('rh-theme',n)}catch(e){}label()});
+  var bar=document.querySelector('.ans-tabs'),body=document.querySelector('.rh-sections'),secs=[].slice.call(body.children);
+  var tabs=[].slice.call(bar.querySelectorAll('.ans-tab')),cur=0;
+  function show(i){cur=Math.max(0,Math.min(tabs.length-1,i));var id=tabs[cur].getAttribute('data-tab');
+    tabs.forEach(function(b,k){b.setAttribute('aria-selected',String(k===cur));b.tabIndex=k===cur?0:-1});
+    secs.forEach(function(s,k){s.hidden=id!=='all'&&String(k)!==id});
+    body.classList.toggle('rh-one',id!=='all');tabs[cur].scrollIntoView({block:'nearest',inline:'nearest'});}
+  bar.addEventListener('click',function(e){var b=e.target.closest('.ans-tab');if(b){show(tabs.indexOf(b));window.scrollTo({top:0})}});
+  document.addEventListener('keydown',function(e){var t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+    if(e.key==='ArrowRight'){show(cur+1);if(t.classList&&t.classList.contains('ans-tab'))tabs[cur].focus()}
+    else if(e.key==='ArrowLeft'){show(cur-1);if(t.classList&&t.classList.contains('ans-tab'))tabs[cur].focus()}});
+  var sx=0,sy=0,ok=false;
+  document.addEventListener('touchstart',function(e){var t=e.touches[0];ok=!e.target.closest('.ans-table-wrap,pre,.ans-tabs,figure')&&t.clientX>20&&t.clientX<innerWidth-20;sx=t.clientX;sy=t.clientY},{passive:true});
+  document.addEventListener('touchend',function(e){if(!ok)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&!(getSelection()+'')){show(cur+(dx<0?1:-1));window.scrollTo({top:0})}},{passive:true});
+  show(0);
+})();
+</script></body></html>
