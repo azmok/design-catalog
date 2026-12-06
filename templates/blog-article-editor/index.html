@@ -19,7 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--B);-webkit-text-size-adjust:100%;overflow-x:hidden}
 @supports (overflow:clip){html{overflow-x:clip}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px var(--jp);letter-spacing:.01em;overflow-x:clip;font-kerning:normal;line-break:strict;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs,16px)/var(--B,28px) var(--jp);letter-spacing:var(--ls,.01em);overflow-x:clip;font-kerning:normal;line-break:strict;overflow-wrap:anywhere}
 .wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
 .g12{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--G)}
 :focus-visible{outline:2px solid var(--or);outline-offset:2px}
@@ -179,7 +179,7 @@ html.paged .prose>section>h2:first-child{margin-top:0}
 .prose h5{color:var(--mute)}
 .prose h6{font:700 13px/28px var(--lat);color:var(--mute);margin:var(--B) 0 0}
 .prose h4+p,.prose h5+p,.prose h6+p{margin-top:0}
-.lead{font:500 20px/28px var(--jp);font-feature-settings:"palt"}
+.lead{font:500 calc(var(--fs,16px)*1.25)/var(--B,28px) var(--jp);font-feature-settings:"palt"}
 .prose a,.spec a{color:var(--gr);text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:4px}
 .prose a:hover,.spec a:hover{text-decoration-thickness:4px}
 .prose a:visited{color:color-mix(in srgb,var(--gr) 70%,var(--ink))}
@@ -1617,5 +1617,17 @@ for(const d of document.querySelectorAll('details:not(.grp)'))d.addEventListener
 capabilities();
 }
 </script>
-</body>
+<script id="swiss-type">
+/* 本文の文字組みを画面の幅から決める（クラやん 2026-12-06）
+   fs：本文の大きさ。360px で 14.5px → 768px 以上で 16px（その間は直線）
+   CPL：1行の字数＝本文の幅 ÷ fs（本文の幅は段の幅と、行長の上限 --m em の小さい方）
+   行送り：CPL 20字で 1.55 → 36字で 1.80（短い行ほど詰める）。px にして偶数に丸め、それを基準線の単位 B にする（b＝B/2）
+   字間：0.01em ＋ 0.02×(16/fs − 1)（小さい字ほどわずかに開ける）。見出しの大きさは変えない */
+(function(){const de=document.documentElement;
+function swissType(){const vw=de.clientWidth||innerWidth,fs=Math.min(16,Math.max(14.5,14.5+1.5*(vw-360)/408)),pr=document.getElementById('article');
+ const m=parseFloat(getComputedStyle(pr&&pr.parentElement||de).getPropertyValue('--m'))||35,w=pr&&pr.clientWidth?Math.min(pr.clientWidth,m*fs):vw-40,cpl=w/fs;
+ const t=Math.min(1,Math.max(0,(cpl-20)/16)),B=2*Math.round(fs*(1.55+.25*t)/2),ls=.01+.02*(16/fs-1);
+ de.style.setProperty('--fs',fs.toFixed(2)+'px');de.style.setProperty('--B',B+'px');de.style.setProperty('--b',B/2+'px');de.style.setProperty('--ls',ls.toFixed(4)+'em');de.dataset.cpl=cpl.toFixed(1)}
+swissType();let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{swissType();if(window.swissLayout)window.swissLayout()},80)});addEventListener('orientationchange',()=>setTimeout(swissType,120));window.swissType=swissType})();
+</script></body>
 </html>

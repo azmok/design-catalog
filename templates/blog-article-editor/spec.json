@@ -296,5 +296,17 @@
       },
       "figure_height": "図だけ、さらに (画面の高さ − 上下の余白 h×B) × 縦横比 と元の画像の幅で止め、メディアの箱の中で中央に"
     }
+  },
+  "typeScale": {
+    "author": "クラやん",
+    "date": "2026-12-06",
+    "script": "<script id=\"swiss-type\">",
+    "fontSize": "clamp(14.5, 14.5 + 1.5*(vw-360)/408, 16) px",
+    "cpl": "min(proseWidth, --m em * fs) / fs",
+    "lineHeight": "1.55 + 0.25*clamp((cpl-20)/16, 0, 1); B = even round(fs*lh) px; b = B/2; actual line-height = B",
+    "letterSpacing": "0.01 + 0.02*(16/fs - 1) em",
+    "lead": "fs*1.25 / B",
+    "unchanged": "headings; iPad and wider stay 16px/28px",
+    "verified": "375/390/430/820/1180 px Chrome; iPhone unverified"
   }
 }
