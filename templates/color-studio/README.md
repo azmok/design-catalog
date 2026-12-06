@@ -1,4 +1,4 @@
-# COLOR / STUDIO — SGCS v2.7
+# COLOR / STUDIO — SGCS v2.8
 
 Gやん・2026-12-06。独立したブラウザアプリ。Working Copy で Pull し、`index.html` を Textastic のプレビューまたはブラウザで開く。HTML 1ファイル（ブログエディターも内包）。色の生成に外部 API は使わない。元のブログの Google Fonts はネット接続時のみ。
 
@@ -8,7 +8,7 @@ Gやん・2026-12-06。独立したブラウザアプリ。Working Copy で Pull
 - 色を選び直すには選択中の Seed にプリセットまたは生成階調を適用し、微調整は色見本を直接タップ。大型 OKLCH ピッカーはタッチ・ドラッグ、色域にフィット、絶対 C 表示、1/10 精密モード、数値、HEX、Undo/Redo。
 - Single：有彩色は1ファミリー。Secondary / Tertiary / Fourth の役割を選び10段階から割り当てる。手動割り当ては戦略変更でも維持し、個別に Auto に戻せる。補色戦略と異色 Duotone は選べない。
 - Triple は選択不可。Neutral / 有彩色文字・背景 / Tonal / Duotone の構成、ライト・ダーク、適合度ランキング、9色ペアのコントラスト、CSS/JSON出力を実装。
-- Color Studio / Article Editor を切り替える。SplitはArticle設定パネル最上部の表示オプション。記事側の編集機能はクラやんの原版を内包し、文字組み・レイアウト・グリッド・選択とプロパティ・ドラッグ・履歴・お気に入り・ページめくりを残した。記事側の色を手動で変更した場合は「Studio配色を再適用」で生成色に戻す。Studioと記事の編集履歴は別。
+- Color Studio / Article Editor を切り替える。Splitは両モード共通の設定パネル最上部の表示オプション。記事側の編集機能はクラやんの原版を内包し、文字組み・レイアウト・グリッド・選択とプロパティ・ドラッグ・履歴・お気に入り・ページめくりを残した。記事側の色を手動で変更した場合は「Studio配色を再適用」で生成色に戻す。Studioと記事の編集履歴は別。
 - 元のブログエディターは `templates/blog-article-editor/index.html` の blob `1d14506039788a29403d3aef07ad8efb0a0f929f` を参照。元ファイルと研究報告書は変更なし。
 
 ## 数式と検証範囲
@@ -59,3 +59,9 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 - ナビはColor StudioとArticle Editorの2項目。ArticleのConfiguration最上部にSplit切替。狭幅はオーバーレイ、広幅は横並び。
 - Custom presets：名前付き配色設定をlocalStorage保存（最大200件）。色ファミリー、戦略、テンション、シード、Neutral上書き、階調役割、配色モデル、テーマ、図形を保持。読込時にSecondaryを再選択しない。JSON一括出力・読込、同一データは重複除外、同名別設定は別名追加。不正データは拒否。既存のSGCSトークンJSONも読込可。記事個別CSSやフォント本体は含めない。ストレージ制限時はJSONでバックアップ。
 - 検証：親子4スクリプト構文、配色/面積145項目、メディア3項目、ダブルタップ6項目、プリセット14項目、ナビ6項目のソース抽出テスト成功。実ブラウザの全画面描画・iPadのジェスチャー・再起動後localStorage・実ファイル選択は未確認。デプロイなし。
+
+## v2.8 — Split View in both workspaces
+
+- Color Studio と Article Editor の両方で Configuration 最上部の Split view を ON/OFF。設定はモードごとにセッション内で独立して保持（再起動時はOFF）。
+- 761px以上は設定パネルを開いたときに左プレビュー・右設定の横並び、760px以下は従来のオーバーレイ。OFFまたは設定を閉じる／操作UI非表示では全幅プレビューに戻る。狭い分割列では見出しサイズとパレット列数を調整。
+- 配色エンジン・プリセット・埋め込み記事コードは変更なし。親JS構文とソース抽出のナビ状態10項目成功。実DOMレイアウトとiPad実機は未検証。
