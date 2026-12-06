@@ -1,0 +1,79 @@
+{
+  "description": "作業の単位ごとの進み具合の正本。状態が変わったら直して、scripts/build_overview.py で spec/human/overview.html を作り直す。順番は固定しない（あずまの決定 2026-12-04）。",
+  "status_values": {
+    "done": "完了",
+    "doing": "進行中",
+    "ready": "次にやる（準備済み）",
+    "todo": "未着手",
+    "undecided": "やるか未定"
+  },
+  "updated": "2026-12-06",
+  "phases": [
+    {
+      "id": "p0",
+      "name": "分類と仕様 v0",
+      "status": "done",
+      "owner": "チャットのクラやん",
+      "date": "2026-12-02",
+      "detail": "4本の柱と粒度、JSON Schema、初期データ36件、検証スクリプト、AI 用と人間用の仕様書",
+      "ref": "design-catalog 7e53b80"
+    },
+    {
+      "id": "p0r",
+      "name": "Raindrop の実例を読めるようにする",
+      "status": "done",
+      "owner": "チャットのクラやん",
+      "date": "2026-12-04",
+      "detail": "claude.ai のコネクタで接続。タグの表記ゆれをまとめた（46個 → 40個）"
+    },
+    {
+      "id": "t-blog-editor",
+      "name": "ブログ記事エディタ（templates）",
+      "status": "done",
+      "owner": "チャットのクラやん",
+      "date": "2026-12-06",
+      "detail": "スイスデザインのブログ記事の型と、文字組み・色・余白の編集＋CSS 書き出しの道具。index.html・README.md・spec.json",
+      "ref": "templates/blog-article-editor/"
+    },
+    {
+      "id": "p1-info",
+      "name": "情報デザイン フェーズ1",
+      "pillar": "info",
+      "status": "ready",
+      "owner": "Claude Code",
+      "detail": "Raindrop の15件をスクショして読み取り、構造（IA）・レイアウト・セクション・UI 要素の Pattern を作る。既存36件の summary・why を埋める",
+      "ref": "prompts/info-design-phase-1.md"
+    },
+    {
+      "id": "p1-motion",
+      "name": "モーション フェーズ1",
+      "pillar": "motion",
+      "status": "todo",
+      "owner": "未定",
+      "detail": "Raindrop の動きの実例（animation 11件・transition 6件・scroll animation 7件）から Pattern を作る"
+    },
+    {
+      "id": "p1-visual",
+      "name": "視覚デザイン フェーズ1",
+      "pillar": "visual",
+      "status": "todo",
+      "owner": "未定",
+      "detail": "原則・Token・スタイルの中身。文字組みの気付きは情報デザイン フェーズ1でメモされる"
+    },
+    {
+      "id": "p1-flow",
+      "name": "フロー フェーズ1",
+      "pillar": "flow",
+      "status": "todo",
+      "owner": "未定",
+      "detail": "実例がまだ無い"
+    },
+    {
+      "id": "x-viewer",
+      "name": "閲覧用の画面",
+      "status": "undecided",
+      "owner": "あずま",
+      "detail": "作るか、何で作るかは決まっていない"
+    }
+  ]
+}

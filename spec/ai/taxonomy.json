@@ -1,0 +1,278 @@
+{
+  "description": "カタログの階層（柱 → 枝 → その下のまとまり）の正本。Pattern の手前の抽象度まで。data の branch の値はここの枝の名前と同じにする。",
+  "version": "v0",
+  "updated": "2026-12-04",
+  "pillars": [
+    {
+      "id": "info",
+      "name": "情報デザイン",
+      "axes": "構造 × 止まってる",
+      "branches": [
+        {
+          "name": "構造（IA）",
+          "children": [
+            {
+              "name": "サイトマップ"
+            },
+            {
+              "name": "ページの種類"
+            },
+            {
+              "name": "ナビゲーション",
+              "entries": [
+                "info-ia-001"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "レイアウト",
+          "children": [
+            {
+              "name": "グリッド"
+            },
+            {
+              "name": "段組み"
+            },
+            {
+              "name": "視線の流れ"
+            },
+            {
+              "name": "余白での区切り"
+            }
+          ]
+        },
+        {
+          "name": "セクション",
+          "children": [
+            {
+              "name": "ヒーロー"
+            },
+            {
+              "name": "特徴"
+            },
+            {
+              "name": "料金"
+            },
+            {
+              "name": "FAQ"
+            },
+            {
+              "name": "お客様の声"
+            },
+            {
+              "name": "CTA"
+            },
+            {
+              "name": "フッター"
+            }
+          ]
+        },
+        {
+          "name": "UI 要素",
+          "children": [
+            {
+              "name": "ボタン"
+            },
+            {
+              "name": "フォーム"
+            },
+            {
+              "name": "カード"
+            },
+            {
+              "name": "タブ"
+            },
+            {
+              "name": "モーダル"
+            },
+            {
+              "name": "表示",
+              "entries": [
+                "info-ui-002"
+              ]
+            },
+            {
+              "name": "選択",
+              "entries": [
+                "info-ui-001"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "コンテンツの見せ方",
+          "children": [
+            {
+              "name": "単体",
+              "form": "single"
+            },
+            {
+              "name": "集まり",
+              "form": "set"
+            },
+            {
+              "name": "時間・順番",
+              "form": "sequence"
+            },
+            {
+              "name": "比較・量",
+              "form": "compare"
+            },
+            {
+              "name": "構造",
+              "form": "structure"
+            },
+            {
+              "name": "場所",
+              "form": "place"
+            },
+            {
+              "name": "修飾子",
+              "modifier": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual",
+      "name": "視覚デザイン",
+      "axes": "表層 × 止まってる",
+      "branches": [
+        {
+          "name": "原則",
+          "children": [
+            {
+              "name": "スケール"
+            },
+            {
+              "name": "視覚的な階層"
+            },
+            {
+              "name": "バランス"
+            },
+            {
+              "name": "コントラスト"
+            },
+            {
+              "name": "ゲシュタルト"
+            }
+          ]
+        },
+        {
+          "name": "Token",
+          "children": [
+            {
+              "name": "primitive（生の値）"
+            },
+            {
+              "name": "semantic（意図の名前）"
+            },
+            {
+              "name": "component（部品ごと）"
+            }
+          ]
+        },
+        {
+          "name": "スタイル",
+          "children": [
+            {
+              "name": "方向性（DESIGN.md 単位）"
+            }
+          ]
+        },
+        {
+          "name": "画像・アイコン・イラスト",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "name": "フロー",
+      "axes": "構造 × 時間",
+      "branches": [
+        {
+          "name": "入り口",
+          "children": [
+            {
+              "name": "登録"
+            },
+            {
+              "name": "オンボーディング"
+            }
+          ]
+        },
+        {
+          "name": "申し込み・購入",
+          "children": []
+        },
+        {
+          "name": "設定と管理",
+          "children": []
+        },
+        {
+          "name": "状態",
+          "children": [
+            {
+              "name": "空"
+            },
+            {
+              "name": "エラー"
+            },
+            {
+              "name": "読み込み中"
+            },
+            {
+              "name": "成功"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "モーション",
+      "axes": "表層 × 時間",
+      "branches": [
+        {
+          "name": "画面遷移",
+          "children": [
+            {
+              "name": "Container transform"
+            },
+            {
+              "name": "Shared axis"
+            },
+            {
+              "name": "Fade through"
+            },
+            {
+              "name": "Fade"
+            }
+          ]
+        },
+        {
+          "name": "マイクロインタラクション",
+          "children": []
+        },
+        {
+          "name": "スクロールアニメ",
+          "children": []
+        },
+        {
+          "name": "動きの Token",
+          "children": [
+            {
+              "name": "easing・duration"
+            },
+            {
+              "name": "トーン（productive・expressive）"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
