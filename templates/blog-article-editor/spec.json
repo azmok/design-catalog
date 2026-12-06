@@ -1,7 +1,7 @@
 {
   "name": "ブログ記事エディタ",
   "id": "tpl-blog-article-editor",
-  "version": "v1",
+  "version": "1.1",
   "updated": "2026-12-06",
   "author": "チャットのクラやん（Claude）、2026-12-06 12:31",
   "description": "スイスデザインの原則で組んだブログ記事ページの型と、その場で文字組み・色・余白を調整して CSS に書き出せる編集の道具。AI はこのファイルを読み、人間は index.html を開く。",
@@ -29,7 +29,8 @@
     "article_layout": {
       "rail": "1–3（目次・著者）",
       "body": "4–9（本文、和文で約36字）",
-      "notes": "10–12（注は本文から float で張り出す）"
+      "notes": "10–12（注は本文から float で張り出す）",
+      "tablet_701_1100": "目次と本文を 3〜10段に置き、本文の行長（--measure）で幅を止めて中央寄せ"
     },
     "section_snap": "header・main・section・footer と本文の h2・h3 の頭を 14px の線に吸着（スクリプト）"
   },
@@ -170,8 +171,9 @@
     "panel_tabs": [
       "プロパティ",
       "スウォッチ",
+      "レイアウト",
       "ライブラリ",
-      "ヒストリー"
+      "履歴"
     ],
     "scope": [
       "その要素だけ",
@@ -188,7 +190,8 @@
       "offset": 0,
       "module_lines": 4,
       "module_gap": 1
-    }
+    },
+    "layout_tab": "本文の行長（em、30/35/40）、図版の横向きの配置（右へ広げる／左右均等／本文幅）・最大の段数・上下の余白（B）、縦向きの幅（画面いっぱい／本文幅）。取り消し・お気に入り・書き出しに含まれる"
   },
   "responsive_checks": {
     "widths_px": [
@@ -210,5 +213,59 @@
       "iOS の日付・ファイル入力の幅を制限",
       "html に overflow-x: clip"
     ]
+  },
+  "layout": {
+    "text_measure": {
+      "unit": "em",
+      "default": "35em",
+      "presets_em": [
+        30,
+        35,
+        40
+      ],
+      "range_em": [
+        16,
+        60
+      ],
+      "reason": "和文は 1em ≒ 1字なので em で行長を決める。ch は数字の0の幅が基準で、平均の文字幅とずれる",
+      "research": {
+        "ja": "20〜40字（電子リーダーの実験で20字以上で読む速さが頭打ち、WCAG 1.4.8 は日中韓40字以内）。ちょうどいいのは30〜35字",
+        "en": "45〜75字、66字前後（Bringhurst）。WCAG 1.4.8 は80字以内"
+      },
+      "measured_px_at_16px": {
+        "ja": {
+          "20": 319,
+          "30": 479,
+          "35": 558,
+          "40": 638
+        },
+        "en": {
+          "45": 336,
+          "66": 493,
+          "75": 560
+        },
+        "note": "Chromium・Noto Sans CJK JP / Inter。英字1字の平均 0.467em、和文1字は英字の約2.1字分"
+      },
+      "applies_to": ".prose の p・リスト・dl・引用・pre・見出し・details・表・フォーム・キャプション（キャプションは自分の文字サイズの em）"
+    },
+    "figures": {
+      "scope": ".prose の figure のうち audio を含まないもの（画像・picture・video・svg・canvas・iframe）。表とコードは本文の行長に従う",
+      "portrait": "画面の幅いっぱい（data-bleed=\"1\"）。ただし高さが「画面の高さ − 上下の余白」を超える縦長の図は、そこで止めて本文の左端にそろえる。キャプションは本文の左端にそろえる",
+      "landscape": "幅 = min(本文の幅 ＋ 段の空き, (画面の高さ − 上下の余白) × 縦横比, 元の画像の幅)",
+      "landscape_modes": {
+        "right": "右の空いた段へ広げる（既定。スイスの非対称）",
+        "center": "左右に同じだけ広げる。PC 幅では左に目次があるので本文幅になる",
+        "text": "本文の幅のまま"
+      },
+      "max_extra_columns_default": 3,
+      "height_margin_B_default": 2,
+      "orientation_by": "CSS の orientation（機種ではなく画面の向き）",
+      "script": "段の空き（--xl/--xr）と --vw・--pl・縦横比（--ar）・元の幅（--nat）はページのスクリプト window.swissLayout が計算。スクリプトなしでも本文幅＋高さの上限で表示される",
+      "html_attrs": {
+        "data-fig": "right | center | text",
+        "data-figk": "広げる最大の段数",
+        "data-bleed": "1 | 0"
+      }
+    }
   }
 }
