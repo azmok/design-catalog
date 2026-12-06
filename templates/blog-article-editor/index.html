@@ -117,11 +117,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px var(--jp)
 
 <style data-export="layout">
 /* ---------- layout: text measure in em, media width in % of the window ---------- */
-/* 本文の行長は em（和文 1em ≒ 1字）。メディア（図・画像・動画・コード・表）は
-   横向きの画面で「画面の幅の --mw%」。本文の左端から右へ広げ（data-mal="center" なら本文の中心に）、
-   右端は近い段の端にそろえる。本文より狭くはしない。図は画面の高さにも収める。
-   縦向きの画面では図は幅いっぱい（または本文幅で中央）、コードと表は本文幅。
-   --mw/--mx（幅と本文の左端からのずれ、px）は JS が計算する */
+/* 本文の行長は em（和文 1em ≒ 1字）。メディア（図・画像・動画・コード・表）は、画面の向きに関係なく
+   「画面の幅の data-mw %」。本文の左端から右へ広げ（data-mal="center" なら本文の中心に）、右端は近い段の端にそろえる。
+   本文より狭くはしない。上限は PC で本文の左端〜右端の段、タブレット・スマホでは
+   図は画面の端（100% で端から端まで）、コードと表はページの余白の内側。図は画面の高さにも収める。
+   --mw/--mx（コード・表の幅と本文の左端からのずれ）と --fw/--fx（図）は JS が px で計算する */
 .art{--m:35}
 .prose{--measure:calc(var(--m)*1em);--fhm:2}
 .prose :where(p,ul,ol,dl,blockquote,h2,h3,h4,h5,h6,details,hr,form,address,math[display=block]),.prose figcaption,.prose figure:has(audio){max-width:var(--measure)}
@@ -136,18 +136,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px var(--jp)
 /* 図は画面の高さ × 縦横比と元の幅でも止め、メディアの箱の中で中央に（:is(.fig) はメディアの箱より強くするため） */
 .prose :is(figure,.fig):not(:has(audio)){
   --H:calc(100svh - 2*var(--fhm)*var(--B));
-  --W:min(var(--mw,100%),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
-  width:var(--W);margin-left:calc(var(--mx,0px) + (var(--mw,100%) - var(--W))/2)}
+  --W:min(var(--fw,100%),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
+  width:var(--W);margin-left:calc(var(--fx,0px) + (var(--fw,100%) - var(--W))/2)}
+.prose figure>figcaption{padding-inline:var(--cpl,0px) var(--cpr,0px)}
 .prose figure :is(img,video,canvas,iframe,svg){width:100%;max-width:none}
 .prose figure picture{width:100%}
 .prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
-@media (orientation:portrait){
-  html:not([data-bleed="0"]) .prose figure:not(:has(audio)){
-    --W:min(var(--vw,100vw),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
-    --ml:min(0px,calc(var(--vw,100vw) - var(--pl,0px) - var(--W)));
-    margin-left:var(--ml)}
-  html:not([data-bleed="0"]) .prose figure:not(:has(audio))>figcaption{padding-inline:max(0px,calc(-1*var(--ml)))}
-}
 </style>
 
 <style data-export="prose">
@@ -862,14 +856,10 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
       <details class="grp" open><summary>メディア幅</summary>
         <div class="g2"><label class="fld"><span class="fl" data-scrub="ly-w">画面の</span><input id="ly-w" inputmode="decimal" autocomplete="off"><em>%</em></label>
           <label class="fld"><span class="fl" data-scrub="ly-h">図の上下</span><input id="ly-h" inputmode="decimal" autocomplete="off"><em>B</em></label></div>
-        <div class="sg" id="ly-wp" style="margin-top:8px"><button data-v="0">本文幅</button><button data-v="50">50</button><button data-v="62">62</button><button data-v="75">75</button><button data-v="90">90</button></div>
+        <div class="sg" id="ly-wp" style="margin-top:8px"><button data-v="0">本文幅</button><button data-v="50">50</button><button data-v="62">62</button><button data-v="75">75</button><button data-v="90">90</button><button data-v="100">100</button></div>
         <p class="msg" id="ly-wi"></p>
-        <div class="g2" style="margin-top:8px"><span class="lbl">揃え（横向き）</span><div class="sg" id="ly-al" style="justify-self:end"><button data-v="right">右へ広げる</button><button data-v="center">中央</button></div></div>
-        <p class="msg" style="margin-top:0">図・画像・動画・コード・表を、横向きの画面で「画面の幅の％」にする。右端は近い段の端にそろえ、本文より狭くはならない。PC では左の目次にかからないところで止まる。図は画面の高さ（上下の余白は B=28px 単位）にも収める。</p>
-      </details>
-      <details class="grp" open><summary>図版 — 縦向きの画面</summary>
-        <div class="sg" id="ly-bl"><button data-v="1">画面いっぱい</button><button data-v="0">本文幅</button></div>
-        <p class="msg">本文幅のときは中央にそろえる。縦長の画像は、画面の高さに収まるところで止まる。コードと表は縦向きではいつも本文の幅。</p>
+        <div class="g2" style="margin-top:8px"><span class="lbl">揃え</span><div class="sg" id="ly-al" style="justify-self:end"><button data-v="right">右へ広げる</button><button data-v="center">中央</button></div></div>
+        <p class="msg" style="margin-top:0">図・画像・動画・コード・表を、縦向きでも横向きでも「画面の幅の％」にする。本文より狭くはならず、右端は近い段の端にそろえる。PC では左の目次と右端の段の間で止まる。iPad やスマホでは、図は 100% で画面の端から端まで、コードと表はページの余白の内側まで。図は画面の高さ（上下の余白は B=28px 単位）にも収める。</p>
       </details>
       <p class="msg" id="ly-now"></p>
     </div>
@@ -998,26 +988,32 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
     if(w&&h)f.style.setProperty('--ar',`${w}/${h}`);
     if(m.tagName==='IMG'&&m.naturalWidth&&!/\.svg|image\/svg/.test(m.currentSrc||m.src))f.style.setProperty('--nat',m.naturalWidth+'px')}
   function layout(){
-    const mwp=+(de.dataset.mw??62),al=de.dataset.mal||'right',land=matchMedia('(orientation:landscape)').matches;
+    const mwp=+(de.dataset.mw??62),al=de.dataset.mal||'right',vw=de.clientWidth;
     const grid=prose.parentElement,gs=getComputedStyle(grid),gr=grid.getBoundingClientRect();
     const gl=gr.left+(parseFloat(gs.paddingLeft)||0),gw=gr.width-(parseFloat(gs.paddingLeft)||0)-(parseFloat(gs.paddingRight)||0);
     const pr=prose.getBoundingClientRect(),rail=document.querySelector('.rail');
     const railLeft=rail&&getComputedStyle(rail).position==='sticky'&&rail.getBoundingClientRect().right<=pr.left+1;
     const tp=prose.querySelector('section>p'),tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:pr.width);
-    let W=tw,mx=0;
-    if(land&&mwp>0){
-      const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
-      const L=railLeft?pr.left:gl,R=gl+gw,target=Math.max(tw,de.clientWidth*mwp/100);
-      W=Math.min(target,Math.max(tw,R-L));
+    const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
+    const target=Math.max(tw,vw*mwp/100);
+    /* 幅と位置を、使ってよい範囲 [L,R] の中で決める */
+    const fit=(L,R)=>{
+      let W=Math.min(target,Math.max(tw,R-L));if(W<=tw+.5)return [tw,0];
       let left=al==='center'?pr.left+tw/2-W/2:pr.left;left=Math.max(L,Math.min(left,R-W));
-      /* 右へ広げるときは、右端をいちばん近い段の端（本文の右端より右）にそろえる */
-      if(al!=='center'&&W>tw+.5){const tr=pr.left+tw,ends=[];for(let i=1;i<=n;i++){const e=gl+i*step-G;if(e>=tr-.5&&e<=R+.5)ends.push(e)}
+      /* 右へ広げるときは、右端をいちばん近い段の端（本文の右端より右）にそろえる。段の外（画面の端）まで出るときはそろえない */
+      if(al!=='center'&&left+W<gl+gw-.5){const tr=pr.left+tw,ends=[];for(let i=1;i<=n;i++){const e=gl+i*step-G;if(e>=tr-.5&&e<=gl+gw+.5)ends.push(e)}
         if(ends.length){const want=left+W,e=ends.reduce((p,c)=>Math.abs(c-want)<Math.abs(p-want)?c:p);W=Math.max(tw,e-left)}}
-      mx=left-pr.left;
-    }
-    prose.style.setProperty('--tw',Math.floor(tw)+'px');prose.style.setProperty('--mw',Math.floor(W)+'px');prose.style.setProperty('--mx',Math.round(mx)+'px');
+      return [W,left-pr.left]};
+    const [mw,mx]=fit(railLeft?pr.left:gl,gl+gw);           /* コード・表: ページの余白の内側 */
+    const [fw,fx]=railLeft||target<=gw+.5?[mw,mx]:fit(0,vw); /* 図: ページの余白より広いときだけ画面の端まで（タブレット・スマホ） */
+    prose.dataset.mcap=target>(railLeft?gl+gw-pr.left:vw)+.5?'1':'';
+    prose.style.setProperty('--tw',Math.floor(tw)+'px');
+    prose.style.setProperty('--mw',Math.floor(mw)+'px');prose.style.setProperty('--mx',Math.round(mx)+'px');
+    prose.style.setProperty('--fw',Math.floor(fw)+'px');prose.style.setProperty('--fx',Math.round(fx)+'px');
     prose.style.setProperty('--pl',Math.round(pr.left)+'px');de.style.setProperty('--vw',de.clientWidth+'px');
     for(const f of figs())ratio(f);
+    /* キャプションはページの余白の内側に（図が画面の端まで出ても文字は端に付けない） */
+    for(const f of figs()){const r=f.getBoundingClientRect();f.style.setProperty('--cpl',Math.max(0,Math.round(gl-r.left))+'px');f.style.setProperty('--cpr',Math.max(0,Math.round(r.right-(gl+gw)))+'px')}
   }
   window.swissLayout=layout;
   let t;const later=()=>{clearTimeout(t);t=setTimeout(layout,60)};
@@ -1036,7 +1032,7 @@ const num=(v,a,b)=>Math.min(b,Math.max(a,Number.isFinite(+v)?+v:a));
 const r2=v=>Math.round(v*1000)/1000;
 const isHex=h=>/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=>t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,bl:true}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2}};
 const S=clone(DEF);
 let rules={},tool='browse',xsrc='cur',xstate=null,xname='current';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),1600)}
@@ -1122,17 +1118,18 @@ function togglePG(k){S.pg[k]=!S.pg[k];pgRender();saveUI()}
 function applyLay(){
   const L=S.lay,de=document.documentElement,pr=document.querySelector('.prose');
   pr.parentElement.style.setProperty('--m',L.m);pr.style.setProperty('--fhm',L.h);
-  de.dataset.mw=L.mw;de.dataset.mal=L.al;de.dataset.bleed=L.bl?'1':'0';
+  de.dataset.mw=L.mw;de.dataset.mal=L.al;
   if(window.swissLayout)window.swissLayout();
-  for(const [id,v] of [['ly-wp',String(L.mw)],['ly-al',L.al],['ly-bl',L.bl?'1':'0'],['ly-mp',String(L.m)]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
+  for(const [id,v] of [['ly-wp',String(L.mw)],['ly-al',L.al],['ly-mp',String(L.m)]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
   layInfo();snapLater();
 }
 function layInfo(){
   const pr=document.querySelector('.prose'),fs=parseFloat(getComputedStyle(pr).fontSize)||16,ls=parseFloat(getComputedStyle(pr).letterSpacing)||0;
   const tp=pr.querySelector('section>p')||pr,px=Math.round(tp.getBoundingClientRect().width),chars=Math.round(px/(fs+ls));
   const capped=px<S.lay.m*fs-2;$('ly-mi').textContent=`いまの本文: ${px}px・和文で1行 約${chars}字`+(capped?`。${S.lay.m}em は画面${innerWidth>1100?'（右端の段）':''}の幅を超えるので、ここで止まっている`:'')+'（目安 20〜40字、ちょうどいいのは 30〜35字）';
-  {const pr2=document.querySelector('.prose'),mw=parseFloat(pr2.style.getPropertyValue('--mw'))||0,land2=matchMedia('(orientation:landscape)').matches;
-   $('ly-wi').textContent=land2?`いま: ${Math.round(mw)}px（画面 ${document.documentElement.clientWidth}px の ${Math.round(mw/document.documentElement.clientWidth*100)}%）`+(Math.round(mw/document.documentElement.clientWidth*100)<S.lay.mw-1?'・余白や目次の手前で止まっている':''):'縦向きの画面なので、メディア幅は使わない（図は下の設定、コードと表は本文の幅）'}
+  {const pr2=document.querySelector('.prose'),g=k=>parseFloat(pr2.style.getPropertyValue(k))||0,vw=document.documentElement.clientWidth,fw=g('--fw'),mw=g('--mw'),tw=g('--tw');
+   const pc=x=>Math.round(x/vw*100);
+   $('ly-wi').textContent=`いま: 図 ${Math.round(fw)}px（画面 ${vw}px の ${pc(fw)}%）・コードと表 ${Math.round(mw)}px`+(S.lay.mw>0&&vw*S.lay.mw/100<tw?'・本文より狭い値なので本文の幅':pr2.dataset.mcap?'・余白や目次の手前で止まっている':S.lay.mw>0&&fw>tw+1&&pc(fw)!==S.lay.mw?'・右端を段の端にそろえた':'')}
   const land=matchMedia('(orientation:landscape)').matches,f=[...pr.querySelectorAll('figure')].find(x=>!x.querySelector('audio'));
   $('ly-now').textContent=`いまの画面: ${land?'横向き':'縦向き'} ${innerWidth}×${innerHeight}`+(f?`・図の幅 ${Math.round(f.getBoundingClientRect().width)}px`:'');
 }
@@ -1145,7 +1142,6 @@ function buildLay(){
   $('ly-mr').onclick=e=>{e.preventDefault();lay('m',35,'本文の行長');syncNums()};
   $('ly-al').onclick=e=>{const b=e.target.closest('button');if(b)lay('al',b.dataset.v,'メディアの揃え')};
   $('ly-wp').onclick=e=>{const b=e.target.closest('button');if(b){lay('mw',+b.dataset.v,'メディア幅');syncNums()}};
-  $('ly-bl').onclick=e=>{const b=e.target.closest('button');if(b)lay('bl',b.dataset.v==='1','図の幅（縦向き）')};
   addEventListener('resize',()=>{clearTimeout(layInfo.k);layInfo.k=setTimeout(layInfo,120)});
 }
 const okLay=l=>l&&typeof l==='object';
@@ -1447,8 +1443,8 @@ function cssFor(st,name){
   const L=[`/* Swiss blog — ${name}`,` * 縦の単位 28px（半行 14px）、12段→4段、2色＋グリッド色`,` * ページのグリッド B=${st.pg.B}px offset ${st.pg.off}px、モジュール ${st.pg.L}行＋${st.pg.g}行 */`,'',
     base,'','/* 色（パネルで選んだ値で上書き） */',':root{',`  --band:${st.primary};`,`  --gr:${grVal(st.primary)};`,`  --or:${st.accent};`,`  --grid-color:${st.gridColor};`,'}'];
   const ly=Object.assign(clone(DEF.lay),st.lay||{});
-  L.push('',`/* レイアウト — 本文 ${ly.m}em。メディア幅: 横向きの画面で画面の ${ly.mw}%・${ly.al==='center'?'中央':'右へ広げる'}（図の上下 ${ly.h}B）、縦向きの図は${ly.bl?'画面いっぱい':'本文幅で中央'}`,
-    ` * HTML に data-mw="${ly.mw}" data-mal="${ly.al}" data-bleed="${ly.bl?1:0}" を付け、幅（--mw/--mx）は付属のスクリプトで計算する */`,
+  L.push('',`/* レイアウト — 本文 ${ly.m}em。メディア幅: 画面の ${ly.mw}%・${ly.al==='center'?'中央':'右へ広げる'}（縦向き・横向きとも。図の上下 ${ly.h}B）`,
+    ` * HTML に data-mw="${ly.mw}" data-mal="${ly.al}" を付け、幅（--mw/--mx・--fw/--fx）は付属のスクリプトで計算する */`,
     `.art{--m:${ly.m}}`,`.prose{--fhm:${ly.h}}`);
   const rs=st.rules||{};if(Object.keys(rs).length){L.push('','/* 要素の編集 — このページの構造に合わせたセレクタ。プレビューは !important で適用 */');for(const [sel,d] of Object.entries(rs))L.push(`${sel}{`,...Object.entries(d).map(([p,v])=>`  ${p}:${v};`),'}')}
   return L.join('\n')+'\n';
