@@ -1,7 +1,7 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.3",
+  "version": "2.5",
   "status": "experimental",
   "updated": "2026-12-06",
   "author": "Gやん",
@@ -23,11 +23,11 @@
     "triple": "disabled",
     "primary": {
       "automatic": false,
-      "selection": "tap name then choose preset/scale; tap swatch to open picker; no locks"
+      "selection": "tap name then choose preset/scale; tap swatch to open picker; no locks; direct HEX"
     },
     "secondary": {
-      "automatic": "strategy, tension, foundation, primary or family change",
-      "selection": "tap name then choose preset/scale; tap swatch to open picker; manual color retained until next automatic recalculation; no locks"
+      "automatic": "strategy, tension, primary or family change; explicit top recommendation",
+      "selection": "tap name then choose preset/scale; tap swatch to open picker; manual color retained until next automatic recalculation; no locks; direct HEX; neutral/theme/composition changes preserve selection"
     },
     "single": {
       "scaleSteps": 10,
@@ -37,6 +37,17 @@
         "Fourth"
       ],
       "manualRole": "persists across strategy changes; automatic reset per role"
+    },
+    "neutral": {
+      "presets": [
+        "Pure",
+        "Soft",
+        "Warm",
+        "Cool"
+      ],
+      "custom": "independent white and black overrides, picker on swatch, active card HEX fields; persisted with palette; reset via preset or Auto",
+      "secondary": "preserved; recommendation ranking recalculated",
+      "contrast": "keep exact custom foundation values, adjust semantic foreground if needed"
     }
   },
   "strategies": [
@@ -103,7 +114,15 @@
     "bridge": "syntax and mocked application/restoration/source check; actual embedded editor/browser and iPad physical device not yet verified",
     "v21": "Chromium locally reconstructed studio 21 checks, mock iframe; actual embedded scripts syntax checked; 10 font and 4 media mock tests; whole article source audit. Full embedded visual/browser and real Google network/iPad not verified.",
     "v22": "embedded script syntax; seven catalog/weight mock tests; extracted article component visual fixture Chromium 2 palettes × 13 checks and screenshots reviewed, not full iframe; live Google network and iPad unverified",
-    "v23": "4 scripts syntax; 13 source-extracted mock checks; actual Google transfer, IndexedDB persistence across restart, whole-browser visual and iPad unverified"
+    "v23": "4 scripts syntax; 13 source-extracted mock checks; actual Google transfer, IndexedDB persistence across restart, whole-browser visual and iPad unverified",
+    "v25": "parent/child script syntax; 19 extracted engine tests and 5 mock configuration tests; full real DOM visual and iPad verification not performed"
   },
-  "scope": "independent research tool, not replacement for report, catalog schema or global standards"
+  "scope": "independent research tool, not replacement for report, catalog schema or global standards",
+  "workspace": {
+    "default": "full-width preview, configuration closed",
+    "configuration": "right non-modal glass overlay, toggle/close/Escape, no preview resize",
+    "split": "side by side on wide screens, overlay on narrow screens",
+    "navigation": "compact floating glass header and compact article tools/dock/page tabs; opaque fallback",
+    "article": "initial inspector and options hidden; existing editing behavior retained"
+  }
 }
