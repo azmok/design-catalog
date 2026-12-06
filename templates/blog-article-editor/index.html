@@ -76,6 +76,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px var(--jp)
 .sample{grid-column:1/-1;font-size:12px;line-height:21px;opacity:.6;margin:0}
 @media(max-width:900px){.hero hgroup,.hmeta{grid-column:1/-1}.poster{grid-column:1/-1;grid-row:auto;height:220px;min-height:0}}
 </style>
+<nav class="pgtabs" id="pgtabs" aria-label="ページ" hidden><div class="wrap"><div class="tl" role="tablist"></div></div></nav>
 <header class="hero" id="top">
   <div class="wrap g12">
     <nav class="crumb" aria-label="パンくず"><ol><li><a href="#top">Raster</a></li><li><a href="#top">デザイン</a></li><li aria-current="page">ブログのためのスイスデザイン</li></ol></nav>
@@ -113,6 +114,28 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px var(--jp)
 @media(max-width:1100px){.rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}.toc ol{columns:2;column-gap:var(--G)}.prose{grid-column:1/9}}
 @media(max-width:700px){.prose{grid-column:1/-1}.toc ol{columns:1}}
 @media(min-width:701px) and (max-width:1100px){.rail,.prose{grid-column:3/11}}
+</style>
+
+<style data-export="paged">
+/* ---------- view by pages: 表紙 + h2 ごと。上の見出しタブは横にスクロールし、今のページを見える所に出す ---------- */
+.pgtabs{position:sticky;top:var(--tabs-top,0px);z-index:60;background:var(--bg);box-shadow:inset 0 -1px 0 var(--hair)}
+.pgtabs[hidden],.pager[hidden]{display:none}
+.pgtabs .tl{display:flex;gap:0 var(--G);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pgtabs .tl::-webkit-scrollbar{display:none}
+.pgtabs button{flex:none;display:flex;gap:8px;align-items:baseline;border:0;background:none;padding:18px 0 16px;font:700 13px/20px var(--jp);color:var(--mute);white-space:nowrap;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.pgtabs button .n{font:600 11px/20px var(--lat,inherit);font-variant-numeric:tabular-nums}
+.pgtabs button:hover{color:var(--ink)}
+.pgtabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--or)}
+.pgtabs button:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+html.paged .pg-hide{display:none!important}
+html.paged .prose>section>h2:first-child{margin-top:0}
+.pager{padding-block:var(--B) calc(var(--B)*2)}
+.pager .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--G);align-items:center;box-shadow:inset 0 1px 0 var(--hair);padding-top:var(--b)}
+.pager button{border:0;background:none;padding:var(--b) 0;font:700 15px/28px var(--jp);color:var(--ink);cursor:pointer;text-align:left;min-width:0}
+.pager button small{display:block;font:600 11px/14px var(--lat,inherit);color:var(--mute)}
+.pager button[data-d="1"]{text-align:right}
+.pager button:disabled{visibility:hidden}
+.pager .pos{font:600 13px/28px var(--lat,inherit);color:var(--mute);font-variant-numeric:tabular-nums}
 </style>
 
 <style data-export="layout">
@@ -554,6 +577,7 @@ dialog p{margin:0 0 var(--b)}
 .foot small{grid-column:1/-1;color:rgba(255,255,255,.7)}
 @media(max-width:900px){.related h2,.related ul{grid-column:1/-1}.related ul{grid-template-columns:minmax(0,1fr)}.foot address,.foot nav{grid-column:1/-1}}
 </style>
+<nav class="pager" id="pager" aria-label="ページ送り" hidden><div class="wrap in"><button data-d="-1"><small>前へ</small><span></span></button><span class="pos"></span><button data-d="1"><small>次へ</small><span></span></button></div></nav>
 <section class="related" aria-labelledby="rel-h"><div class="wrap g12"><h2 id="rel-h">関連する記事</h2><ul id="rel"></ul></div></section>
 <footer class="foot">
   <div class="wrap g12">
@@ -996,7 +1020,8 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
     const gl=gr.left+(parseFloat(gs.paddingLeft)||0),gw=gr.width-(parseFloat(gs.paddingLeft)||0)-(parseFloat(gs.paddingRight)||0);
     const pr=prose.getBoundingClientRect(),rail=document.querySelector('.rail');
     const railLeft=rail&&getComputedStyle(rail).position==='sticky'&&rail.getBoundingClientRect().right<=pr.left+1;
-    const tp=prose.querySelector('section>p'),tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:pr.width);
+    const tp=[...prose.querySelectorAll('section>p')].find(p=>p.offsetWidth),fs=parseFloat(getComputedStyle(prose).fontSize)||16,mm=+getComputedStyle(grid).getPropertyValue('--m')||35;
+    const tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:mm*fs);
     const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
     const target=Math.max(tw,vw*mwp/100);
     /* 幅と位置を、使ってよい範囲 [L,R] の中で決める */
@@ -1035,8 +1060,9 @@ const num=(v,a,b)=>Math.min(b,Math.max(a,Number.isFinite(+v)?+v:a));
 const r2=v=>Math.round(v*1000)/1000;
 const isHex=h=>/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=>t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
+let PGI=0;
 const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2}};
-const S=clone(DEF);
+const S=clone(DEF);S.view='scroll';
 let rules={},tool='browse',xsrc='cur',xstate=null,xname='current';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),1600)}
 
@@ -1136,7 +1162,7 @@ function applyLay(){
 }
 function layInfo(){
   const pr=document.querySelector('.prose'),fs=parseFloat(getComputedStyle(pr).fontSize)||16,ls=parseFloat(getComputedStyle(pr).letterSpacing)||0;
-  const tp=pr.querySelector('section>p')||pr,px=Math.round(tp.getBoundingClientRect().width),chars=Math.round(px/(fs+ls));
+  const tp=[...pr.querySelectorAll('section>p')].find(p=>p.offsetWidth),px=Math.round(tp?tp.getBoundingClientRect().width:Math.min(pr.getBoundingClientRect().width,S.lay.m*fs)),chars=Math.round(px/(fs+ls));
   const capped=px<S.lay.m*fs-2;$('ly-mi').textContent=`いまの本文: ${px}px・和文で1行 約${chars}字`+(capped?`。${S.lay.m}em は画面${innerWidth>1100?'（右端の段）':''}の幅を超えるので、ここで止まっている`:'')+'（目安 20〜40字、ちょうどいいのは 30〜35字）';
   {const pr2=document.querySelector('.prose'),g=k=>parseFloat(pr2.style.getPropertyValue(k))||0,vw=document.documentElement.clientWidth,fw=g('--fw'),mw=g('--mw'),tw=g('--tw');
    const pc=x=>Math.round(x/vw*100);
@@ -1193,7 +1219,7 @@ function buildColors(){
 /* ---------- inspector ---------- */
 let selEl=null,selector='',hovEl=null,esnap=.5,blRem=null;
 const edStyle=document.createElement('style');edStyle.id='edits';document.head.appendChild(edStyle);
-const inUI=el=>!el||el.nodeType!==1||!!el.closest('.ui,#hl,#ovhl,#pg,dialog[open]');
+const inUI=el=>!el||el.nodeType!==1||!!el.closest('.ui,#hl,#ovhl,#pg,#pgtabs,#pager,dialog[open]');
 function matches(sel){if(!sel||/[{}]/.test(sel))return null;try{return [...document.querySelectorAll(sel)].filter(e=>!inUI(e))}catch(e){return null}}
 function uniq(el){
   if(el.id)return '#'+CSS.escape(el.id);const parts=[];let n=el;
@@ -1207,9 +1233,11 @@ function setTool(t){
   for(const b of $('rail').querySelectorAll('[data-tool]'))b.setAttribute('aria-pressed',b.dataset.tool===t);
   $('tname').textContent=t==='select'?'選択':'閲覧';$('opt-sel').hidden=t!=='select';$('opt-grid').hidden=t==='select';
   if(t==='select'){$('opt').hidden=false;showDock(true);setTab('props')}else hovEl=null;
+  setView(t==='browse'&&S.view==='paged');eyeIcon();
   drawHL();saveUI();
 }
-document.addEventListener('mouseover',e=>{if(tool!=='select'||inUI(e.target))return;hovEl=e.target;drawHL()},true);
+document.addEventListener('mouseover',e=>{if(tool!=='select'||inUI(e.target)||matchMedia('(hover:none)').matches)return;hovEl=e.target;drawHL()},true);
+document.addEventListener('mouseout',e=>{if(tool==='select'&&hovEl&&!e.relatedTarget){hovEl=null;drawHL()}},true);
 document.addEventListener('click',e=>{if(tool!=='select'||inUI(e.target))return;e.preventDefault();e.stopPropagation();pickEl(e.target)},true);
 function pickEl(el){if(!el||inUI(el))return;selEl=el;setSel(uniq(el))}
 function setSel(sel){
@@ -1265,7 +1293,7 @@ function buildProps(){
   $('ereset').onclick=e=>{e.preventDefault();if(!Object.keys(rules).length)return;rules={};applyRules();showProps();commit('すべて戻す')};
 }
 const short=s=>s.length>28?'…'+s.slice(-27):s;
-function deselect(){selEl=null;selector='';$('selin').value='';$('selcount').textContent='';crumb();buildScope();showProps();drawHL()}
+function deselect(){selEl=null;selector='';hovEl=null;$('selin').value='';$('selcount').textContent='';crumb();buildScope();showProps();drawHL()}
 function badge(id,v,u){const b=$('bd-'+id);if(!b)return;if(v===''||!Number.isFinite(+v)){b.textContent='';return}const B=PU();b.textContent=r2(v/B)+'B';b.className='bd '+(u?((Math.abs(v%u)<.01||Math.abs(v%u-u)<.01)?'ok':'ng'):'')}
 function showProps(){
   const el=first(),d=rules[selector]||{};$('pempty').hidden=!!el;$('pform').hidden=!el;
@@ -1307,14 +1335,79 @@ let hlq=0;
 function drawHL(){if(hlq)return;hlq=requestAnimationFrame(()=>{hlq=0;
   const box=(r,c)=>r.width||r.height?`<div class="${c}" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div>`:'';
   let h='';if(tool==='select'&&hovEl&&!inUI(hovEl))h+=box(hovEl.getBoundingClientRect(),'hov');
-  if(selector){for(const el of (matches(selector)||[]).slice(0,150)){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;h+=box(r,'hit'+(el===selEl?' main':''))}}
+  if(tool==='select'&&selector){for(const el of (matches(selector)||[]).slice(0,150)){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;h+=box(r,'hit'+(el===selEl?' main':''))}}
   $('hl').innerHTML=h})}
 addEventListener('scroll',drawHL,{passive:true});
+
+/* ---------- view mode: 縦に全部 (scroll) / ページごと (paged)。目のアイコンで切り替え、前回の表示を覚える ---------- */
+const PGV={on:false,pages:[],tabs:$('pgtabs'),pager:$('pager')};
+const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const BOOK='<svg viewBox="0 0 24 24"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg>';
+function eyeIcon(){const b=$('rail').querySelector('[data-tool="browse"]');if(!b)return;const p=S.view==='paged';
+  if(b.dataset.ic!==S.view){b.innerHTML=p?BOOK:EYE;b.dataset.ic=S.view}
+  b.dataset.tip=p?'閲覧：ページごと':'閲覧：縦に全部';b.setAttribute('aria-label',p?'閲覧ツール（ページごと）':'閲覧ツール（縦に全部）')}
+function eyeClick(){
+  if(tool!=='browse'){setTool('browse');return}
+  S.view=S.view==='paged'?'scroll':'paged';setView(S.view==='paged');eyeIcon();saveUI();toast(S.view==='paged'?'ページごとに表示':'縦に全部表示');
+}
+function buildPages(){
+  const prose=$('article'),p0={label:'表紙',els:[document.querySelector('header.hero'),document.querySelector('main.art>.rail')].filter(Boolean),main:true},P=[p0];let cur=p0;
+  for(const ch of prose.children){const h=ch.tagName==='SECTION'&&ch.querySelector(':scope>h2');if(h){cur={label:h.textContent.trim(),els:[ch],main:true};P.push(cur)}else cur.els.push(ch)}
+  const sp=$('specimen');if(sp)P.push({label:(sp.querySelector('h2')||sp).innerText.replace(/\s+/g,' ').trim(),els:[sp],main:false,last:true});else P[P.length-1].last=true;
+  return P}
+const pgAll=()=>[...new Set([...PGV.pages.flatMap(p=>p.els),$('main'),document.querySelector('section.related'),document.querySelector('footer.foot')].filter(Boolean))];
+function setView(on){
+  if(on===PGV.on&&on)return pgGo(PGI,false);
+  PGV.on=on;document.documentElement.classList.toggle('paged',on);PGV.tabs.hidden=PGV.pager.hidden=!on;
+  if(on){PGV.pages=buildPages();
+    PGV.tabs.querySelector('.tl').innerHTML=PGV.pages.map((p,i)=>`<button role="tab" data-i="${i}" aria-selected="false"><span class="n">${i?String(i).padStart(2,'0'):'—'}</span>${esc(p.label)}</button>`).join('');
+    tabsTop();pgGo(Math.min(PGI,PGV.pages.length-1),false)}
+  else{for(const e of document.querySelectorAll('.pg-hide'))e.classList.remove('pg-hide');relayout()}
+}
+function relayout(){if(window.swissLayout)window.swissLayout();snapLater();drawHL()}
+function pgGo(i,scroll=true){
+  const P=PGV.pages;if(!P.length)return;i=Math.max(0,Math.min(P.length-1,i));PGI=i;const pg=P[i],show=new Set(pg.els);
+  if(pg.main)show.add($('main'));if(pg.last)for(const e of [document.querySelector('section.related'),document.querySelector('footer.foot')])if(e)show.add(e);
+  for(const e of pgAll())e.classList.toggle('pg-hide',!show.has(e));
+  for(const b of PGV.tabs.querySelectorAll('[role=tab]')){const on=+b.dataset.i===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
+  const bar=PGV.tabs.querySelector('.tl'),btn=bar.querySelector(`[data-i="${i}"]`);
+  if(btn){const pad=24,l=btn.offsetLeft-bar.offsetLeft;if(l-pad<bar.scrollLeft)bar.scrollLeft=Math.max(0,l-pad);else if(l+btn.offsetWidth+pad>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=l+btn.offsetWidth+pad-bar.clientWidth}
+  const [pv,nx]=PGV.pager.querySelectorAll('button');pv.disabled=i===0;nx.disabled=i===P.length-1;
+  pv.querySelector('span').textContent=i>0?P[i-1].label:'';nx.querySelector('span').textContent=i<P.length-1?P[i+1].label:'';
+  PGV.pager.querySelector('.pos').textContent=`${i+1} / ${P.length}`;
+  /* めくったら新しいページの頭から読めるように（タブより下まで読み進めていたときだけ戻す） */
+  if(scroll){if(i===0)scrollTo({top:0});else{const f=pg.main?$('main'):pg.els[0],y=f.getBoundingClientRect().top+scrollY-PGV.tabs.offsetHeight-(parseFloat(getComputedStyle(PGV.tabs).top)||0);if(scrollY>y)scrollTo({top:Math.max(0,y)})}}
+  relayout();
+}
+const pgStep=d=>{if(PGV.on)pgGo(PGI+d)};
+function tabsTop(){const o=$('opt'),t=!o.hidden&&getComputedStyle(o).position==='fixed'&&o.getBoundingClientRect().top<40?Math.round(o.getBoundingClientRect().bottom+6):0;document.documentElement.style.setProperty('--tabs-top',t+'px')}
+new MutationObserver(tabsTop).observe($('opt'),{attributes:true,attributeFilter:['hidden']});addEventListener('resize',tabsTop);
+PGV.tabs.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)pgGo(+b.dataset.i)});
+PGV.tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();e.stopPropagation();pgStep(e.key==='ArrowRight'?1:-1);PGV.tabs.querySelector('[aria-selected=true]')?.focus()});
+PGV.pager.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)pgStep(+b.dataset.d)});
+/* 見出しへのリンク（目次など）は、そのページへめくってから飛ぶ */
+document.addEventListener('click',e=>{if(!PGV.on)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||inUI(a))return;const id=decodeURIComponent(a.getAttribute('href').slice(1));const t=id&&document.getElementById(id);if(!t)return;
+  const i=PGV.pages.findIndex(p=>p.els.some(x=>x.contains(t)));if(i<0)return;e.preventDefault();pgGo(i,false);requestAnimationFrame(()=>{if(i===0&&id==='top')scrollTo({top:0});else t.scrollIntoView({block:'start'})})},true);
+/* めくりの操作（報告書・noe-shiftica の章めくりと同じ）：スワイプ 左＝次・右＝前、マウス 左クリック＝前・右クリック＝次（Ctrl＋右クリックはいつものメニュー）、← → キー。端で止まる */
+{const NO='a,button,input,textarea,select,label,summary,video,audio,iframe,object,embed,pre,code,img,svg,dialog,[role="button"],[role="tab"],[tabindex],[contenteditable=""],[contenteditable="true"],.ui,#pgtabs,#pager,[data-scrub]';
+ const typing=el=>!!el&&(/^(input|textarea|select)$/i.test(el.tagName)||el.isContentEditable);
+ const hasSel=()=>!!getSelection()?.toString();
+ const hScroll=t=>{for(let el=t;el&&el!==document.documentElement;el=el.parentElement){if(el.scrollWidth>el.clientWidth+1){const ox=getComputedStyle(el).overflowX;if(ox==='auto'||ox==='scroll')return true}}return false};
+ const swipeDir=(dx,dy,ms)=>ms>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6?0:dx<0?1:-1;
+ let ptr='mouse',ct=0,sx=0,sy=0,st=0,ok=false;const live=()=>PGV.on&&tool==='browse';
+ addEventListener('pointerdown',e=>{ptr=e.pointerType||'mouse'},true);
+ addEventListener('click',e=>{if(!live()||ptr!=='mouse'||e.button!==0||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(e.target.closest?.(NO)||hasSel())return;
+   clearTimeout(ct);if(e.detail>1)return;ct=setTimeout(()=>{if(!hasSel())pgStep(-1)},250)});
+ addEventListener('contextmenu',e=>{if(!live()||ptr!=='mouse'||e.ctrlKey||typing(e.target)||e.target.closest?.('.ui,dialog'))return;e.preventDefault();pgStep(1)});
+ document.addEventListener('keydown',e=>{if(!live()||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.defaultPrevented)return;const el=document.activeElement;if(typing(el)||el?.closest('[role="tablist"]'))return;e.preventDefault();pgStep(e.key==='ArrowRight'?1:-1)});
+ addEventListener('touchstart',e=>{const t=e.touches[0],tg=e.target;ok=live()&&e.touches.length===1&&t.clientX>20&&t.clientX<innerWidth-20&&!typing(tg)&&!tg.closest?.('.ui,dialog,[data-scrub]')&&!hScroll(tg);sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+ addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0];if(hasSel())return;const d=swipeDir(t.clientX-sx,t.clientY-sy,Date.now()-st);if(d)pgStep(d)},{passive:true});
+}
 
 /* ---------- dock ---------- */
 const dock=$('dock'),UK='swiss-blog-ui-v1';let dtab='props';
 const TT={props:'プロパティ',swatch:'スウォッチ',lay:'レイアウト',lib:'ライブラリ',hist:'履歴'};
-function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,open:!dock.hidden,min:dock.classList.contains('min'),tab:dtab,opt:!$('opt').hidden,pg:S.pg,lay:S.lay}))}catch(e){}}
+function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,open:!dock.hidden,min:dock.classList.contains('min'),tab:dtab,opt:!$('opt').hidden,view:S.view,pg:S.pg,lay:S.lay}))}catch(e){}}
 function showDock(on){dock.hidden=!on;$('tg-dock').setAttribute('aria-pressed',on);if(on)clampDock();saveUI()}
 function setTab(t){dtab=t;for(const b of $('dtabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const p of dock.querySelectorAll('.pn'))p.hidden=p.dataset.p!==t;$('dtitle').textContent=TT[t];dock.classList.remove('min');saveUI()}
 function clampDock(){if(!dock.style.left||dock.hidden||small())return;const r=dock.getBoundingClientRect();dock.style.left=Math.round(Math.min(Math.max(0,r.left),Math.max(0,innerWidth-r.width)))+'px';dock.style.top=Math.round(Math.min(Math.max(0,r.top),Math.max(0,innerHeight-40)))+'px'}
@@ -1323,7 +1416,7 @@ function buildDock(){
   $('dtabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
   $('dclose').onclick=()=>showDock(false);$('dmin').onclick=()=>{dock.classList.toggle('min');saveUI()};
   $('tg-dock').onclick=toggleChrome;
-  for(const b of $('rail').querySelectorAll('[data-tool]'))b.onclick=()=>setTool(b.dataset.tool);
+  for(const b of $('rail').querySelectorAll('[data-tool]'))b.onclick=()=>b.dataset.tool==='browse'?eyeClick():setTool(b.dataset.tool);
   $('tg-help').onclick=()=>{$('helpbox').hidden=!$('helpbox').hidden};$('tg-ovf').onclick=overflowCheck;$('helpclose').onclick=()=>{$('helpbox').hidden=true};
   $('dh').addEventListener('dblclick',e=>{if(!e.target.closest('button')){dock.classList.toggle('min');saveUI()}});
   addEventListener('resize',()=>{clampDock();clampRail();drawHL();snapLater()});
@@ -1383,7 +1476,7 @@ function initBars(){
 function initUI(){
   let s={};try{s=JSON.parse(localStorage.getItem(UK)||'{}')||{}}catch(e){}
   if(s.pg&&typeof s.pg==='object')for(const k of Object.keys(DEF.pg)){if(typeof s.pg[k]===typeof DEF.pg[k])S.pg[k]=s.pg[k]}
-  readLay(s.lay);
+  readLay(s.lay);if(s.view==='paged'||s.view==='scroll')S.view=s.view;
   if(s.rx&&s.ry){rail.classList.add('placed');rail.style.left=s.rx;rail.style.top=s.ry;rail.style.bottom='auto';rail.style.right='auto';requestAnimationFrame(clampRail)}
   if(s.x&&s.y&&!small()){dock.style.left=s.x;dock.style.top=s.y;dock.style.right='auto'}
   if(s.min)dock.classList.add('min');
@@ -1442,7 +1535,7 @@ document.addEventListener('keydown',e=>{
   if(e.altKey&&e.key==='ArrowDown'&&selEl){e.preventDefault();if(selEl.firstElementChild)pickEl(selEl.firstElementChild);return}
   if(e.altKey)return;
   const k=e.key.toLowerCase();
-  if(k==='v')setTool('select');else if(k==='h')setTool('browse');else if(k==='g')togglePG('cols');else if(k==='b')togglePG('base');else if(k==='r')togglePG('rows');
+  if(k==='v')setTool('select');else if(k==='h')eyeClick();else if(k==='g')togglePG('cols');else if(k==='b')togglePG('base');else if(k==='r')togglePG('rows');
   else if(e.key==='?')$('helpbox').hidden=!$('helpbox').hidden;
   else if(e.key==='Tab'&&(document.activeElement===document.body||!document.activeElement)){e.preventDefault();toggleChrome()}
 });
