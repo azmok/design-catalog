@@ -119,14 +119,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px var(--jp)
 /* ---------- layout: text measure in em, figures by orientation ---------- */
 /* 本文の行長は em で決める（和文 1em ≒ 1字）。図版は縦向きの画面で幅いっぱい、
    横向きの画面で「本文より広く、ただし画面の高さに収まる幅」。--xl/--xr は JS が段の空きから計算する */
-.prose{--measure:35em;--fhm:2}
+.art{--m:35}
+.prose{--measure:calc(var(--m)*1em);--fhm:2}
 .prose :where(p,ul,ol,dl,blockquote,pre,h2,h3,h4,h5,h6,details,hr,.tbl,form,address,math[display=block]),.prose figcaption{max-width:var(--measure)}
-@media(min-width:701px) and (max-width:1100px){.rail,.prose{width:100%;max-width:var(--measure);justify-self:center}}
+/* PC: 本文の箱は 4〜12段。文字は --measure まで伸び、上限は右端の段まで。注は右の3段に浮かせる */
+@media(min-width:1101px){.prose{grid-column:4/-1}
+  .prose .note{width:calc((100% + var(--G))/3 - var(--G));margin:0 0 var(--b) var(--G)}}
+/* タブレット・スマホ: 目次と本文を --measure の幅で中央に（上限は画面の幅） */
+@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*1rem);justify-self:center}}
 .prose figure:not(:has(audio)){
   --H:calc(100svh - 2*var(--fhm)*var(--B));
-  --W:min(calc(100% + var(--xl,0px) + var(--xr,0px)),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
+  --W:min(calc(var(--tw,100%) + var(--xl,0px) + var(--xr,0px)),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
   width:var(--W);max-width:none;clear:right;margin-left:calc(-1*var(--xl,0px))}
-html[data-fig=center] .prose figure:not(:has(audio)){margin-left:calc((100% - var(--W))/2)}
+html[data-fig=center] .prose figure:not(:has(audio)){margin-left:calc((var(--tw,100%) - var(--W))/2)}
 .prose figure :is(img,video,canvas,iframe,svg){width:100%;max-width:none}
 .prose figure picture{width:100%}
 .prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
@@ -841,7 +846,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
         <div class="sg" id="ly-fm" style="margin-bottom:8px"><button data-v="right">右へ広げる</button><button data-v="center">左右均等</button><button data-v="text">本文幅</button></div>
         <div class="g2"><label class="fld"><span class="fl" data-scrub="ly-k">最大</span><input id="ly-k" inputmode="decimal" autocomplete="off"><em>段</em></label>
           <label class="fld"><span class="fl" data-scrub="ly-h">上下</span><input id="ly-h" inputmode="decimal" autocomplete="off"><em>B</em></label></div>
-        <p class="msg">幅は「段の空き」と「画面の高さに収まる幅」の小さい方。上下は画面の上と下に残す余白（B=28px 単位）。PC 幅では左に目次があるので、左右均等は本文幅になる。</p>
+        <p class="msg">幅は「本文の幅＋右の段の空き（段の端にそろえる）」と「画面の高さに収まる幅」の小さい方。上下は画面の上と下に残す余白（B=28px 単位）。PC 幅では左に目次があるので、左右均等は本文幅になる。</p>
       </details>
       <details class="grp" open><summary>図版 — 縦向きの画面</summary>
         <div class="sg" id="ly-bl"><button data-v="1">画面いっぱい</button><button data-v="0">本文幅</button></div>
@@ -980,10 +985,12 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
     const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
     const pr=prose.getBoundingClientRect(),rail=document.querySelector('.rail');
     const railLeft=rail&&getComputedStyle(rail).position==='sticky'&&rail.getBoundingClientRect().right<=pr.left+1;
-    const roomL=railLeft?0:Math.max(0,pr.left-gl),roomR=Math.max(0,gl+gw-pr.right),cap=k*step;
+    const tp=prose.querySelector('section>p'),tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:pr.width),tr=pr.left+tw;
+    const roomL=railLeft?0:Math.max(0,pr.left-gl),roomR=Math.max(0,gl+gw-tr),cap=k*step;
     let xl=0,xr=0;
-    if(mode==='right')xr=Math.min(roomR,cap);
+    if(mode==='right'){let i=1;while(i<n&&gl+i*step-G<tr-.5)i++;const end=gl+Math.min(n,i+k)*step-G;xr=Math.min(roomR,Math.max(0,end-tr))}
     else if(mode==='center')xl=xr=Math.min(roomL,roomR,cap/2);
+    prose.style.setProperty('--tw',Math.floor(tw)+'px');
     prose.style.setProperty('--xl',Math.floor(xl)+'px');prose.style.setProperty('--xr',Math.floor(xr)+'px');
     prose.style.setProperty('--pl',Math.round(pr.left)+'px');de.style.setProperty('--vw',de.clientWidth+'px');
     for(const f of figs())ratio(f);
@@ -1072,7 +1079,7 @@ function togglePG(k){S.pg[k]=!S.pg[k];pgRender();saveUI()}
 /* ---------- layout: measure + figures ---------- */
 function applyLay(){
   const L=S.lay,de=document.documentElement,pr=document.querySelector('.prose');
-  pr.style.setProperty('--measure',L.m+'em');pr.style.setProperty('--fhm',L.h);
+  pr.parentElement.style.setProperty('--m',L.m);pr.style.setProperty('--fhm',L.h);
   de.dataset.fig=L.fm;de.dataset.figk=L.k;de.dataset.bleed=L.bl?'1':'0';
   if(window.swissLayout)window.swissLayout();
   for(const [id,v] of [['ly-fm',L.fm],['ly-bl',L.bl?'1':'0'],['ly-mp',String(L.m)]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
@@ -1081,13 +1088,13 @@ function applyLay(){
 function layInfo(){
   const pr=document.querySelector('.prose'),fs=parseFloat(getComputedStyle(pr).fontSize)||16,ls=parseFloat(getComputedStyle(pr).letterSpacing)||0;
   const tp=pr.querySelector('section>p')||pr,px=Math.round(tp.getBoundingClientRect().width),chars=Math.round(px/(fs+ls));
-  $('ly-mi').textContent=`いまの本文: ${px}px・和文で1行 約${chars}字（目安 20〜40字、ちょうどいいのは 30〜35字）`;
+  const capped=px<S.lay.m*fs-2;$('ly-mi').textContent=`いまの本文: ${px}px・和文で1行 約${chars}字`+(capped?`。${S.lay.m}em は画面${innerWidth>1100?'（右端の段）':''}の幅を超えるので、ここで止まっている`:'')+'（目安 20〜40字、ちょうどいいのは 30〜35字）';
   const land=matchMedia('(orientation:landscape)').matches,f=[...pr.querySelectorAll('figure')].find(x=>!x.querySelector('audio'));
   $('ly-now').textContent=`いまの画面: ${land?'横向き':'縦向き'} ${innerWidth}×${innerHeight}`+(f?`・図の幅 ${Math.round(f.getBoundingClientRect().width)}px`:'');
 }
 function buildLay(){
   const lay=(k,v,lb)=>{S.lay[k]=v;applyLay();saveUI();commit(lb)};
-  reg('ly-m',{label:'本文の行長',min:16,max:60,step:1,get:()=>S.lay.m,set:v=>{S.lay.m=Math.round(v);applyLay();saveUI()}});
+  reg('ly-m',{label:'本文の行長',min:10,max:Infinity,step:1,get:()=>S.lay.m,set:v=>{S.lay.m=Math.round(v);applyLay();saveUI()}});
   reg('ly-k',{label:'図の最大の段数',min:0,max:6,step:1,get:()=>S.lay.k,set:v=>{S.lay.k=Math.round(v);applyLay();saveUI()}});
   reg('ly-h',{label:'図の上下の余白',min:0,max:6,step:0.5,get:()=>S.lay.h,set:v=>{S.lay.h=Math.round(v*2)/2;applyLay();saveUI()}});
   $('ly-mp').onclick=e=>{const b=e.target.closest('button');if(b){lay('m',+b.dataset.v,'本文の行長');syncNums()}};
@@ -1396,7 +1403,7 @@ function cssFor(st,name){
   const ly=Object.assign(clone(DEF.lay),st.lay||{});
   L.push('',`/* レイアウト — 本文 ${ly.m}em。図版: 横向きは${({right:'右へ広げる',center:'左右均等',text:'本文幅'})[ly.fm]}（最大 ${ly.k} 段、上下 ${ly.h}B）、縦向きは${ly.bl?'画面いっぱい':'本文幅'}`,
     ` * HTML に data-fig="${ly.fm}" data-figk="${ly.k}" data-bleed="${ly.bl?1:0}" を付け、段の空き（--xl/--xr）は付属のスクリプトで計算する */`,
-    `.prose{--measure:${ly.m}em;--fhm:${ly.h}}`);
+    `.art{--m:${ly.m}}`,`.prose{--fhm:${ly.h}}`);
   const rs=st.rules||{};if(Object.keys(rs).length){L.push('','/* 要素の編集 — このページの構造に合わせたセレクタ。プレビューは !important で適用 */');for(const [sel,d] of Object.entries(rs))L.push(`${sel}{`,...Object.entries(d).map(([p,v])=>`  ${p}:${v};`),'}')}
   return L.join('\n')+'\n';
 }
