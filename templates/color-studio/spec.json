@@ -1,7 +1,7 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.8",
+  "version": "2.9",
   "status": "experimental",
   "updated": "2026-12-06",
   "author": "Gやん",
@@ -50,9 +50,15 @@
       "contrast": "keep exact custom foundation values, adjust semantic foreground if needed"
     },
     "pattern": {
-      "count": 10,
-      "selection": "gallery or configuration dropdown",
-      "persisted": true
+      "count": 24,
+      "categories": {
+        "classic": 10,
+        "contemporary": 10,
+        "imagePoster": 4
+      },
+      "selection": "category gallery or grouped configuration dropdown",
+      "persisted": true,
+      "legacyIds": "0–9 unchanged"
     },
     "presets": {
       "format": "sgcs-presets/v1",
@@ -62,6 +68,12 @@
       "scope": "whitelisted palette config including pattern/theme/slots; no font binaries or article-specific CSS",
       "load": "exact saved seed values, no automatic replacement",
       "collision": "deduplicate identical, suffix distinct same-name imports"
+    },
+    "visual": {
+      "geometry": "composition group scale, x/y, rotation, shadow and depth; no per-shape editor",
+      "texture": "12 families × 8 presets = 96; SVG pattern/feTurbulence, background only; spacing, grain size, opacity, intensity, rotation, softness, color source and blend; applicability differs by family",
+      "portrait": "embedded transparent grayscale NASA sample, local single image upload, mono/duotone/dot-screen/original and alpha/oval/rect; no AI extraction",
+      "persistence": "visual settings in localStorage and preset JSON; uploaded photo bytes excluded from palette presets"
     }
   },
   "strategies": [
@@ -87,7 +99,7 @@
     "picker": "up to 690px; pointer capture, relative 1/10 mode, fitted or absolute gamut, numeric/HEX input",
     "area": {
       "recommendation": "heuristic page palette budget, role and tension dependent; inverse OKLCH strength with primary weighting in surface/tonal",
-      "actual": "visible geometric artwork sampled at 100x60 points; merge identical colors; integer sum 100",
+      "actual": "100x60 sample for unmodified Classic patterns only; modern/photo/transformed/textured/filtered graphics explicitly not measured",
       "references": "Itten/Goethe historical proportions and Albers; 60/30/10 heuristic distinct; not a calibrated universal formula"
     }
   },
@@ -99,7 +111,7 @@
     "preserved": "original editor markup, page paging, layout, inspector, grid, numerical grips, swatches, local library and undo/redo",
     "bridge": "postMessage with validated colors from parent; live token update, history commit, CSS/JSON export and favorites carry generated palette; explicit reapply after article-local overrides",
     "storage": "local browser; original Claude cloud features only in Claude runtime",
-    "media": "ten shared geometric SVG compositions for studio, cover, picture and video poster; image map fixed two regions; native controls preserved",
+    "media": "24 shared SVG compositions, enlarged cover, cover texture; picture and video poster share composition; image map and native media controls retained",
     "forms": "semantic tokens for radio, checkbox, range, number, color, file, buttons, progress, meter; numeric stepper minus/plus and hover contrast",
     "fonts": {
       "catalog": 51,
@@ -135,7 +147,8 @@
     "v23": "4 scripts syntax; 13 source-extracted mock checks; actual Google transfer, IndexedDB persistence across restart, whole-browser visual and iPad unverified",
     "v25": "parent/child script syntax; 19 extracted engine tests and 5 mock configuration tests; full real DOM visual and iPad verification not performed",
     "v27": "4 scripts syntax; 145 engine/area checks, 3 shared media, 6 gesture, 14 preset, 6 navigation source-extracted tests; real DOM, iPad, browser storage restart and file picker unverified",
-    "v28": "parent script syntax; ten source-extracted navigation state tests; embedded article unchanged; full browser layout and physical iPad unverified"
+    "v28": "parent script syntax; ten source-extracted navigation state tests; embedded article unchanged; full browser layout and physical iPad unverified",
+    "v29": "parent/child script syntax; 133 extracted tests; shared renderer identical; real browser rendering, iPad, SVG filters, upload and persistence unverified"
   },
   "scope": "independent research tool, not replacement for report, catalog schema or global standards",
   "workspace": {
