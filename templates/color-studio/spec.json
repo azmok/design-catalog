@@ -1,7 +1,7 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.1",
+  "version": "2.2",
   "status": "experimental",
   "updated": "2026-12-06",
   "author": "Gやん",
@@ -71,7 +71,7 @@
     "bridge": "postMessage with validated colors from parent; live token update, history commit, CSS/JSON export and favorites carry generated palette; explicit reapply after article-local overrides",
     "storage": "local browser; original Claude cloud features only in Claude runtime",
     "media": "generated SVG picture, video poster, image map; retain native controls",
-    "forms": "semantic tokens for radio, checkbox, range, number, color, file, buttons, progress, meter",
+    "forms": "semantic tokens for radio, checkbox, range, number, color, file, buttons, progress, meter; numeric stepper minus/plus and hover contrast",
     "fonts": {
       "catalog": 51,
       "japanese": 33,
@@ -81,7 +81,7 @@
         "category",
         "weight"
       ],
-      "officialCatalog": "import Developer API items JSON",
+      "officialCatalog": "try Google public metadata (unofficial, CORS-dependent); optional official Developer API key (not saved); official items JSON fallback",
       "load": "Google CSS2 stylesheet and FontFaceSet.load before apply",
       "scope": [
         "selection",
@@ -90,14 +90,16 @@
         "all"
       ],
       "reset": "remove override, original sans-serif defaults",
-      "export": "CSS @import",
-      "limitations": "network required; browser cache only; not OS installation"
+      "export": "CSS @import for used families, including registered weights",
+      "limitations": "network required; browser cache only; not OS installation",
+      "registration": "persist explicitly loaded family and weights, distinguish registered vs loaded in current session, verify actual webfont loading on demand"
     }
   },
   "verification": {
     "studio": "Chromium real DOM, mouse and emulated touch, responsive 320–1180, 20 composition/theme combinations × 9 pairs",
     "bridge": "syntax and mocked application/restoration/source check; actual embedded editor/browser and iPad physical device not yet verified",
-    "v21": "Chromium locally reconstructed studio 21 checks, mock iframe; actual embedded scripts syntax checked; 10 font and 4 media mock tests; whole article source audit. Full embedded visual/browser and real Google network/iPad not verified."
+    "v21": "Chromium locally reconstructed studio 21 checks, mock iframe; actual embedded scripts syntax checked; 10 font and 4 media mock tests; whole article source audit. Full embedded visual/browser and real Google network/iPad not verified.",
+    "v22": "embedded script syntax; seven catalog/weight mock tests; extracted article component visual fixture Chromium 2 palettes × 13 checks and screenshots reviewed, not full iframe; live Google network and iPad unverified"
   },
   "scope": "independent research tool, not replacement for report, catalog schema or global standards"
 }
