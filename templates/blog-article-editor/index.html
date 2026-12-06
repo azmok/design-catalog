@@ -583,12 +583,7 @@ html.editing body :not(.ui):not(.ui *){cursor:crosshair!important}
 /* rail */
 .trail{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:98;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px}
 .trail hr{width:24px;height:1px;border:0;background:var(--g-sep);margin:4px auto}
-.rgrip{flex:none;width:28px;height:12px;margin:0 auto 2px;border-radius:6px;cursor:grab;touch-action:none;background:radial-gradient(circle,var(--g-mute) 1.1px,transparent 1.6px) center/6px 5px;opacity:.7}
-.rgrip:hover{background-color:var(--g-fill);opacity:1}
-.trail.drag .rgrip{cursor:grabbing}
 .trail.placed{transform:none!important}
-.trail.flip @media (hover:none){.ib[data-tip]::after{display:none!important}}
-.ib[data-tip]:hover::after{left:auto;right:calc(100% + 10px)}
 .ib{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;cursor:pointer;position:relative}
 .ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.ib:hover{background:var(--g-fill)}}
@@ -713,10 +708,18 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
 .kbd{display:inline-block;padding:0 5px;border-radius:5px;background:var(--g-fill2)}
 .toast{position:fixed;z-index:120;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:8px 14px;border-radius:10px;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* bars: drag anywhere, bigger targets for fingers */
+.ui button{touch-action:manipulation}
+#rail{touch-action:none;-webkit-user-select:none;user-select:none}
+#rail.pin,#rail.placed{transform:none!important}
+#rail.drag,.dock.drag .dh,.dock.drag .dtabs{cursor:grabbing}
+.dh,.dtabs{touch-action:none;-webkit-user-select:none;user-select:none}
+#rail.flip .ib[data-tip]:hover::after{left:auto;right:calc(100% + 10px)}
+@media (pointer:coarse) and (min-width:701px){#rail .ib{width:44px;height:44px}#rail{gap:4px}}
+@media(max-width:700px){.dtabs{touch-action:pan-x}}
 @media(max-width:700px){
   .trail{left:50%;top:auto;bottom:10px;transform:translateX(-50%);flex-direction:row;max-width:calc(100vw - 16px);overflow-x:auto}
   .trail hr{width:1px;height:24px;margin:auto 3px}
-  .rgrip{width:12px;height:28px;margin:auto 2px auto 0}
   @media (hover:none){.ib[data-tip]::after{display:none!important}}
 .ib[data-tip]:hover::after{display:none}
   .opt{top:8px;left:8px;right:8px;transform:none;max-width:none}
@@ -730,7 +733,6 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
 <div id="hl" aria-hidden="true"></div><div id="ovhl" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:0;z-index:86"></div>
 
 <nav class="ui glass trail" id="rail" aria-label="ツール">
-  <div class="rgrip" id="rgrip" role="separator" aria-label="ツールバーを移動" title="ドラッグで移動・ダブルクリックで元の位置"></div>
   <button class="ib" data-tool="browse" data-tip="閲覧" data-key="H" aria-label="閲覧ツール"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <button class="ib" data-tool="select" data-tip="選択" data-key="V" aria-label="選択ツール"><svg viewBox="0 0 24 24"><path d="M6 3l12 8.5-5.2 1.3L10 19.5z"/></svg></button>
   <hr>
@@ -883,6 +885,8 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
     <dt>ラベルをダブルクリック</dt><dd>そのプロパティを元に戻す</dd>
   </dl>
   <div id="ovres" class="msg" style="margin-top:12px"></div>
+  <button class="sb" id="barsreset" style="margin-top:14px">ツールバーとパネルを元の位置に戻す</button>
+  <p class="msg" style="margin:6px 0 0">ツールバーはどこを押しても、指やマウスを少し動かせばドラッグで動かせる。動かさずに離せばクリック。ツールバーの隙間をダブルクリックしても元に戻る。</p>
   <button class="sb pri" id="helpclose" style="margin-top:14px">閉じる</button>
 </div>
 <div class="ui glass toast" id="toast" role="status"></div>
@@ -1262,26 +1266,60 @@ function buildDock(){
   $('tg-dock').onclick=toggleChrome;
   for(const b of $('rail').querySelectorAll('[data-tool]'))b.onclick=()=>setTool(b.dataset.tool);
   $('tg-help').onclick=()=>{$('helpbox').hidden=!$('helpbox').hidden};$('tg-ovf').onclick=overflowCheck;$('helpclose').onclick=()=>{$('helpbox').hidden=true};
-  $('dh').addEventListener('pointerdown',e=>{
-    if(e.target.closest('button')||innerWidth<=700)return;const r=dock.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,h=$('dh');
-    h.setPointerCapture(e.pointerId);h.classList.add('drag');dock.style.right='auto';
-    const mv=ev=>{dock.style.left=Math.round(Math.min(Math.max(0,ev.clientX-dx),Math.max(0,innerWidth-r.width)))+'px';dock.style.top=Math.round(Math.min(Math.max(0,ev.clientY-dy),innerHeight-40))+'px'};
-    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);h.classList.remove('drag');saveUI()};
-    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
   $('dh').addEventListener('dblclick',e=>{if(!e.target.closest('button')){dock.classList.toggle('min');saveUI()}});
   addEventListener('resize',()=>{clampDock();clampRail();drawHL();snapLater()});
-  const g=$('rgrip');
-  g.addEventListener('pointerdown',e=>{
-    e.preventDefault();const r=rail.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
-    g.setPointerCapture(e.pointerId);rail.classList.add('drag','placed');rail.style.left=r.left+'px';rail.style.top=r.top+'px';rail.style.bottom='auto';rail.style.right='auto';
-    const mv=ev=>{rail.style.left=Math.round(Math.min(Math.max(4,ev.clientX-dx),innerWidth-r.width-4))+'px';rail.style.top=Math.round(Math.min(Math.max(4,ev.clientY-dy),innerHeight-r.height-4))+'px';flipRail()};
-    const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);rail.classList.remove('drag');saveUI()};
-    g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)});
-  g.addEventListener('dblclick',()=>{rail.classList.remove('placed','flip');rail.style.left=rail.style.top=rail.style.bottom=rail.style.right='';saveUI()});
 }
-const rail=$('rail');
+/* ---------- bars: tap = click, swipe anywhere on a bar = move it ---------- */
+const rail=$('rail');let supUntil=0,downB=null,pinW=0;
+/* a click goes to the button the finger first touched, even if the bar moved under it before release (iOS toolbars resize the page) */
+document.addEventListener('pointerdown',e=>{supUntil=0;const b=e.target.closest&&e.target.closest('.ui button');downB=b?{b,t:performance.now()}:null},true);
+document.addEventListener('pointercancel',()=>{downB=null},true);
+document.addEventListener('click',e=>{
+  if(supUntil&&performance.now()<supUntil){supUntil=0;downB=null;e.preventDefault();e.stopImmediatePropagation();return}
+  const d=downB;downB=null;if(!d||!e.isTrusted||e.detail===0)return;
+  const b=e.target.closest&&e.target.closest('button');
+  if(b===d.b||performance.now()-d.t>1000||!d.b.isConnected||d.b.disabled)return;
+  e.preventDefault();e.stopImmediatePropagation();d.b.click()},true);
+function dragBar(el,o){
+  let st=null;
+  el.addEventListener('pointerdown',e=>{
+    if(e.button>0||!o.enabled()||e.target.closest('input,select,textarea,[data-scrub]'))return;
+    if(o.area&&!o.area(e.target))return;
+    const r=el.getBoundingClientRect();
+    st={id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width,h:r.height,on:false,slop:e.pointerType==='mouse'?5:10};
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!st||e.pointerId!==st.id)return;
+    if(!st.on){if(Math.hypot(e.clientX-st.x,e.clientY-st.y)<st.slop)return;st.on=true;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('drag');o.start()}
+    e.preventDefault();const vis=o.vis||st.h;
+    o.move(Math.round(Math.min(Math.max(4,e.clientX-st.dx),Math.max(4,innerWidth-st.w-4))),Math.round(Math.min(Math.max(4,e.clientY-st.dy),Math.max(4,innerHeight-vis-4))));
+  });
+  const end=e=>{if(!st||e.pointerId!==st.id)return;const was=st.on;st=null;if(was){el.classList.remove('drag');supUntil=performance.now()+600;o.end()}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
 function flipRail(){const r=rail.getBoundingClientRect();rail.classList.toggle('flip',r.left+r.width/2>innerWidth/2)}
 function clampRail(){if(!rail.classList.contains('placed'))return;const r=rail.getBoundingClientRect();rail.style.left=Math.round(Math.min(Math.max(4,r.left),Math.max(4,innerWidth-r.width-4)))+'px';rail.style.top=Math.round(Math.min(Math.max(4,r.top),Math.max(4,innerHeight-r.height-4)))+'px';flipRail()}
+/* not placed: pin the rail in px so a change of the page height (toolbars showing or hiding) does not slide it under the finger */
+function pinRail(force){
+  if(rail.classList.contains('placed'))return clampRail();
+  if(innerWidth<=700){rail.classList.remove('pin');rail.style.top='';pinW=0;return}
+  const h=rail.getBoundingClientRect().height;
+  if(force||pinW!==innerWidth||!rail.classList.contains('pin')){rail.classList.add('pin');rail.style.top=Math.max(4,Math.round((innerHeight-h)/2))+'px';pinW=innerWidth}
+  else{const t=parseFloat(rail.style.top)||0;if(t+h>innerHeight-4)rail.style.top=Math.max(4,Math.round(innerHeight-h-4))+'px'}
+}
+function railTouch(){rail.style.touchAction=rail.scrollWidth>rail.clientWidth+1?'pan-x':'none'}
+function resetBars(){rail.classList.remove('placed','flip');rail.style.left=rail.style.top=rail.style.bottom=rail.style.right='';dock.style.left=dock.style.top=dock.style.right='';pinRail(true);saveUI();toast('ツールバーとパネルを元の位置に戻した')}
+function initBars(){
+  dragBar(rail,{enabled:()=>true,
+    start(){const r=rail.getBoundingClientRect();rail.classList.add('placed');rail.classList.remove('pin');rail.style.left=r.left+'px';rail.style.top=r.top+'px';rail.style.bottom=rail.style.right='auto'},
+    move(l,t){rail.style.left=l+'px';rail.style.top=t+'px';flipRail()},end:saveUI});
+  dragBar(dock,{area:t=>!!t.closest('.dh,.dtabs'),enabled:()=>innerWidth>700,vis:40,
+    start(){dock.style.right='auto'},move(l,t){dock.style.left=l+'px';dock.style.top=t+'px'},end:saveUI});
+  rail.addEventListener('dblclick',e=>{if(!e.target.closest('button'))resetBars()});
+  $('barsreset').onclick=()=>{resetBars();$('helpbox').hidden=true};
+  addEventListener('resize',()=>{pinRail();railTouch()});
+  pinRail(true);railTouch();if(rail.classList.contains('placed'))requestAnimationFrame(clampRail);
+}
 function initUI(){
   let s={};try{s=JSON.parse(localStorage.getItem(UK)||'{}')||{}}catch(e){}
   if(s.pg&&typeof s.pg==='object')for(const k of Object.keys(DEF.pg)){if(typeof s.pg[k]===typeof DEF.pg[k])S.pg[k]=s.pg[k]}
@@ -1418,7 +1456,7 @@ async function capabilities(){
 
 /* ---------- boot ---------- */
 buildPG();buildColors();buildProps();buildLay();buildDock();buildHist();buildExport();buildFavs();
-initUI();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');
+initUI();initBars();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');
 HS=[{lb:'開始',t:Date.now(),s:snapAll()}];hi=0;renderHist();showCode();
 new ResizeObserver(()=>{clearTimeout(pgRender.k);pgRender.k=setTimeout(()=>{pgRender();drawHL()},80)}).observe(document.body);
 const ready=()=>snapSections();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ready);setTimeout(ready,350);
