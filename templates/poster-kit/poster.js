@@ -56,7 +56,7 @@
     return cells[kind] ? `<defs>${cells[kind]}</defs><rect width="${W}" height="${H}" fill="url(#${id})"/>` : '';
   }
   const frame = (p, body, g, { grain = 0.12, bg } = {}) =>
-    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="ポスター" style="display:block;width:100%;height:auto;overflow:hidden">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="ポスター" style="display:block;width:100%;height:auto">` +
     TK().defs(p, { grain }) + `<rect width="${W}" height="${H}" fill="${bg || palette(g).paper}"/>` + patternLayer(p, CUR.pattern, palette(g).ink) + body +
     (CUR.noise && !['none', 'default'].includes(CUR.noise) ? `<rect width="${W}" height="${H}" filter="url(#${p}-${CUR.noise})" style="pointer-events:none"/>` : '') + `</svg>`;
 
