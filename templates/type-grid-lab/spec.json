@@ -1,0 +1,105 @@
+{
+  "id": "type-grid-lab",
+  "name": "TYPE / GRID Lab",
+  "version": "1.0.0",
+  "category": "template-tool",
+  "files": [
+    "index.html",
+    "README.md"
+  ],
+  "profiles": {
+    "version": "1.0",
+    "default": "balanced",
+    "profiles": [
+      {
+        "id": "balanced",
+        "measure": 35,
+        "label": "Balanced 35"
+      },
+      {
+        "id": "balanced",
+        "measure": 40,
+        "label": "Wide 40"
+      },
+      {
+        "id": "readable",
+        "measure": 35,
+        "label": "Readable 35"
+      },
+      {
+        "id": "legacy",
+        "label": "従来方式"
+      }
+    ],
+    "units": {
+      "font": "px",
+      "tracking": "em",
+      "grid": "half line"
+    },
+    "formula": "templates/blog-article-editor/index.html#swiss-type",
+    "anchors": [
+      {
+        "viewport": 320,
+        "measure": 35,
+        "font": 14,
+        "line": 22
+      },
+      {
+        "viewport": 390,
+        "measure": 35,
+        "font": 14.5,
+        "line": 24
+      },
+      {
+        "viewport": 820,
+        "measure": 35,
+        "font": 16,
+        "line": 28
+      },
+      {
+        "viewport": 820,
+        "measure": 40,
+        "font": 16,
+        "line": 30
+      },
+      {
+        "viewport": 1180,
+        "measure": 35,
+        "font": 16,
+        "line": 28
+      },
+      {
+        "viewport": 1440,
+        "measure": 35,
+        "font": 18,
+        "line": 32
+      }
+    ],
+    "gridSyncDefault": true,
+    "manualOverrides": "existing editor CSS rules take precedence",
+    "lab": "../type-grid-lab/index.html"
+  },
+  "controls": {
+    "font": [
+      12,
+      22
+    ],
+    "leading": [
+      1.4,
+      2.2
+    ],
+    "tracking": [
+      -0.02,
+      0.06
+    ],
+    "measure": [
+      20,
+      50
+    ],
+    "viewport": [
+      320,
+      1920
+    ]
+  },
+  "dependencies": []
+}

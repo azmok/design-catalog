@@ -19,3 +19,7 @@ python scripts/validate.py
 ## Design Systems
 
 - [Swiss Design / Web Editorial（ブログ）](design-systems/visual-design/swiss-design/applications/editorial/blog/README.md)：共通設計仕様、CSS、レイアウト処理、独立再現デモ、検証結果。
+
+## Type / Grid Lab
+
+- [独立した組版実験アプリ](templates/type-grid-lab/index.html) — 12–22px、em字間・行高、35/40em、カラム・半行・文字グリッド、比較表示。

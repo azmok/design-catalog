@@ -152,7 +152,7 @@ html.paged .prose>section>h2:first-child{margin-top:0}
 @media(min-width:1101px){.prose{grid-column:4/-1}
   .prose .note{width:calc((100% + var(--G))/3 - var(--G));margin:0 0 var(--b) var(--G)}}
 /* タブレット・スマホ: 目次と本文を --measure の幅で中央に（上限は画面の幅） */
-@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*1rem);justify-self:center}}
+@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*var(--fs,16px));justify-self:center}}
 /* メディアの箱 */
 .prose :is(figure:not(:has(audio)),pre,.tbl){
   box-sizing:border-box;width:var(--mw,100%);max-width:none;margin-left:var(--mx,0px);margin-right:0;clear:right}
@@ -172,12 +172,12 @@ html.paged .prose>section>h2:first-child{margin-top:0}
 .prose>*:first-child{margin-top:0}
 .prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}
 .prose section{position:relative}
-.prose h2{font:700 30px/42px var(--jp);letter-spacing:-.02em;font-feature-settings:"palt";margin:calc(var(--B)*4) 0 var(--B);text-wrap:balance}
+.prose h2{font:700 30px/var(--h2-line,42px) var(--jp);letter-spacing:-.02em;font-feature-settings:"palt";margin:calc(var(--B)*4) 0 var(--B);text-wrap:balance}
 .prose section:first-child>h2{margin-top:0}
-.prose h3{font:700 20px/28px var(--jp);letter-spacing:-.01em;font-feature-settings:"palt";margin:calc(var(--B)*2) 0 var(--b)}
-.prose h4,.prose h5{font:700 16px/28px var(--jp);margin:var(--B) 0 0}
+.prose h3{font:700 20px/var(--h3-line,28px) var(--jp);letter-spacing:-.01em;font-feature-settings:"palt";margin:calc(var(--B)*2) 0 var(--b)}
+.prose h4,.prose h5{font:700 16px/var(--B,28px) var(--jp);margin:var(--B) 0 0}
 .prose h5{color:var(--mute)}
-.prose h6{font:700 13px/28px var(--lat);color:var(--mute);margin:var(--B) 0 0}
+.prose h6{font:700 13px/var(--B,28px) var(--lat);color:var(--mute);margin:var(--B) 0 0}
 .prose h4+p,.prose h5+p,.prose h6+p{margin-top:0}
 .lead{font:500 calc(var(--fs,16px)*1.25)/var(--B,28px) var(--jp);font-feature-settings:"palt"}
 .prose a,.spec a{color:var(--gr);text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -875,6 +875,14 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
     </div>
 
     <div class="pn" data-p="lay">
+      <details class="grp" open><summary>Typography / 文字組み</summary>
+        <div id="ly-type" class="sg" style="display:flex;flex-wrap:wrap;gap:4px">
+          <button type="button" data-type="balanced" data-m="35">Balanced 35</button><button type="button" data-type="balanced" data-m="40">Wide 40</button><button type="button" data-type="readable" data-m="35">Readable 35</button><button type="button" data-type="legacy" data-m="">従来方式</button>
+        </div>
+        <p class="msg" id="ly-type-info" role="status">画面幅から計算中</p>
+        <label style="display:flex;gap:8px;align-items:center;font-size:12px"><input type="checkbox" id="ly-grid-sync" checked> 行高と半行グリッドを連動</label>
+        <p class="msg">35 / 40em は最大行長。狭い画面では実幅が優先。見出しの文字サイズは維持。個別に編集した CSS は優先する。手動 B 入力でグリッド連動を解除できる。</p>
+      </details>
       <details class="grp" open><summary>本文の行長<span class="sp"></span><button class="sb" id="ly-mr">35em に戻す</button></summary>
         <div class="g2"><label class="fld"><span class="fl" data-scrub="ly-m">行長</span><input id="ly-m" inputmode="decimal" autocomplete="off"><em>em</em></label>
           <div class="sg" id="ly-mp" style="justify-self:end"><button data-v="30">30</button><button data-v="35">35</button><button data-v="40">40</button></div></div>
@@ -1061,7 +1069,7 @@ const r2=v=>Math.round(v*1000)/1000;
 const isHex=h=>/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=>t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
 let PGI=0;
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true}};
 const S=clone(DEF);S.view='scroll';
 let rules={},tool='browse',xsrc='cur',xstate=null,xname='current';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),1600)}
@@ -1088,7 +1096,7 @@ function pgRender(){
   pg.innerHTML=o;
 }
 function snapSections(){
-  const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3')];
+  const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3'+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':''))];
   for(const e of els)e.style.marginTop='';
   if(S.pg.snap){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;e.style.marginTop=r2(m+B-rem)+'px'}}}
   pgRender();drawHL();
@@ -1144,7 +1152,7 @@ document.addEventListener('dblclick',e=>{const l=e.target.closest('.fl[data-prop
 /* ---------- page grid controls ---------- */
 function buildPG(){
   const o={pgB:['B',4,64,1,'ベースライン B'],pgO:['off',0,63,1,'オフセット'],pgL:['L',1,40,1,'モジュール行数'],pgG:['g',0,8,1,'モジュール間隔'],pgA:['a',5,100,5,'グリッドの濃さ']};
-  for(const [id,[k,a,b,st,lb]] of Object.entries(o))reg(id,{label:lb,min:a,max:b,step:st,get:()=>S.pg[k],set:v=>{S.pg[k]=Math.round(v);S.pg.off=Math.min(S.pg.off,S.pg.B-1);saveUI();snapSections();if(selector)blInfo();$('snaplbl').textContent=`スナップ（B=${S.pg.B}px）`}});
+  for(const [id,[k,a,b,st,lb]] of Object.entries(o))reg(id,{label:lb,min:a,max:b,step:st,get:()=>S.pg[k],set:v=>{S.pg[k]=Math.round(v);if(k==='B'){S.lay.gridSync=false;typePanel()}S.pg.off=Math.min(S.pg.off,S.pg.B-1);saveUI();snapSections();if(selector)blInfo();$('snaplbl').textContent=`スナップ（B=${S.pg.B}px）`}});
   for(const k of ['cols','base','rows'])$('tg-'+k).onclick=()=>togglePG(k);
   $('pgSnap').onclick=()=>{S.pg.snap=!S.pg.snap;snapSections();saveUI();toast(S.pg.snap?'セクション吸着 オン':'セクション吸着 オフ')};
   document.addEventListener('swiss:toggle-base',()=>togglePG('base'));
@@ -1152,13 +1160,25 @@ function buildPG(){
 function togglePG(k){S.pg[k]=!S.pg[k];pgRender();saveUI()}
 
 /* ---------- layout: measure + figures ---------- */
+/* Typography presets are part of the existing layout state (undo/favourites/export). */
+window.swissTypeState=()=>({...S.lay});
+function typePanel(){
+ const L=S.lay,v=window.swissTypeMetrics,pr=document.querySelector('.prose');
+ for(const b of $('ly-type').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===L.type&&(!b.dataset.m||+b.dataset.m===L.m)));
+ $('ly-grid-sync').checked=L.gridSync;
+ if(v&&pr){const st=getComputedStyle(pr),fs=parseFloat(st.fontSize)||v.fs,lh=parseFloat(st.lineHeight)||v.L,ls=parseFloat(st.letterSpacing)||0;
+ $('ly-type-info').textContent='本文 '+fs.toFixed(2)+'px / 行高 '+lh.toFixed(2)+'px（'+(lh/fs).toFixed(3)+'em） / 字間 '+(ls/fs).toFixed(4)+'em ・半行 '+S.pg.B+'px';}
+}
+window.swissTypeGrid=v=>{if(S.lay.gridSync){S.pg.B=v.q;S.pg.off=Math.min(S.pg.off,v.q-1);$('snaplbl').textContent='スナップ（B='+v.q+'px）';syncNums()}typePanel()};
+window.swissTypeRefresh=()=>{layInfo();snapLater();typePanel();if(xsrc==='cur')showCode()};
 function applyLay(){
   const L=S.lay,de=document.documentElement,pr=document.querySelector('.prose');
   pr.parentElement.style.setProperty('--m',L.m);pr.style.setProperty('--fhm',L.h);
   de.dataset.mw=L.mw;de.dataset.mal=L.al;
+  if(window.swissType)window.swissType();
   if(window.swissLayout)window.swissLayout();
   for(const [id,v] of [['ly-wp',String(L.mw)],['ly-al',L.al],['ly-mp',String(L.m)]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
-  layInfo();snapLater();
+  layInfo();snapLater();typePanel();if(xsrc==='cur')showCode();
 }
 function layInfo(){
   const pr=document.querySelector('.prose'),fs=parseFloat(getComputedStyle(pr).fontSize)||16,ls=parseFloat(getComputedStyle(pr).letterSpacing)||0;
@@ -1171,6 +1191,8 @@ function layInfo(){
   $('ly-now').textContent=`いまの画面: ${land?'横向き':'縦向き'} ${innerWidth}×${innerHeight}`+(f?`・図の幅 ${Math.round(f.getBoundingClientRect().width)}px`:'');
 }
 function buildLay(){
+  $('ly-type').onclick=e=>{const b=e.target.closest('button[data-type]');if(!b)return;S.lay.type=b.dataset.type;if(b.dataset.m)S.lay.m=+b.dataset.m;S.lay.gridSync=true;applyLay();syncNums();saveUI();commit('文字組みプリセット: '+b.textContent)};
+  $('ly-grid-sync').onchange=e=>{S.lay.gridSync=e.target.checked;applyLay();syncNums();saveUI();commit('半行グリッド連動')};
   const lay=(k,v,lb)=>{S.lay[k]=v;applyLay();saveUI();commit(lb)};
   reg('ly-m',{label:'本文の行長',min:10,max:Infinity,step:1,get:()=>S.lay.m,set:v=>{S.lay.m=Math.round(v);applyLay();saveUI()}});
   reg('ly-w',{label:'メディア幅',min:0,max:100,step:1,get:()=>S.lay.mw,set:v=>{S.lay.mw=Math.round(v);applyLay();saveUI()}});
@@ -1182,7 +1204,7 @@ function buildLay(){
   addEventListener('resize',()=>{clearTimeout(layInfo.k);layInfo.k=setTimeout(layInfo,120)});
 }
 const okLay=l=>l&&typeof l==='object';
-function readLay(l){if(!okLay(l))return;for(const k of Object.keys(DEF.lay))if(typeof l[k]===typeof DEF.lay[k])S.lay[k]=l[k];if(!['right','center'].includes(S.lay.al))S.lay.al='right'}
+function readLay(l){if(!okLay(l))return;for(const k of Object.keys(DEF.lay))if(typeof l[k]===typeof DEF.lay[k])S.lay[k]=l[k];if(!['right','center'].includes(S.lay.al))S.lay.al='right';S.lay.type=['balanced','readable','legacy'].includes(l.type)?l.type:'balanced';S.lay.gridSync=typeof l.gridSync==='boolean'?l.gridSync:true}
 
 /* ---------- colours ---------- */
 const PALS=[
@@ -1476,7 +1498,7 @@ function initBars(){
 function initUI(){
   let s={};try{s=JSON.parse(localStorage.getItem(UK)||'{}')||{}}catch(e){}
   if(s.pg&&typeof s.pg==='object')for(const k of Object.keys(DEF.pg)){if(typeof s.pg[k]===typeof DEF.pg[k])S.pg[k]=s.pg[k]}
-  readLay(s.lay);if(s.view==='paged'||s.view==='scroll')S.view=s.view;
+  readLay(s.lay);if(s.lay&&typeof s.lay.gridSync!=='boolean'&&s.pg&&s.pg.B!==14)S.lay.gridSync=false;if(s.view==='paged'||s.view==='scroll')S.view=s.view;
   if(s.rx&&s.ry){rail.classList.add('placed');rail.style.left=s.rx;rail.style.top=s.ry;rail.style.bottom='auto';rail.style.right='auto';requestAnimationFrame(clampRail)}
   if(s.x&&s.y&&!small()){dock.style.left=s.x;dock.style.top=s.y;dock.style.right='auto'}
   if(s.min)dock.classList.add('min');
@@ -1542,6 +1564,15 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- export ---------- */
 const snapState=()=>({primary:S.primary,accent:S.accent,gridColor:S.gridColor,rules:clone(rules),pg:clone(S.pg),lay:clone(S.lay)});
+function typeCSS(ly){
+ const mode=['balanced','readable','legacy'].includes(ly.type)?ly.type:'balanced',fn=window.swissTypeCompute;
+ const out=['/* Typography profile: '+mode+'; exact responsive calculation: swiss-type.js. CSS-only fallback uses viewport steps. */',':root{--type-profile:'+mode+';}'];
+ if(fn){for(const w of [0,320,360,390,430,500,560,600,700,820,1101,1200,1260,1320,1380,1440]){
+ const vw=Math.max(320,w),n=vw<=700?4:12,G=vw<=700?16:28,inner=Math.min(1200,vw-2*Math.max(20,vw*.04)),a=vw>1100?inner-3*(inner+G)/n:inner,v=fn(vw,a,ly.m,mode);
+ const css=':root{--fs:'+v.fs+'px;--B:'+v.L+'px;--b:'+v.q+'px;--ls:'+v.ls.toFixed(4)+'em;--h2-line:'+v.h2+'px;--h3-line:'+v.h3+'px;}';
+ out.push(w?'@media(min-width:'+w+'px){'+css+'}':css);
+ }}return out.join('\n');
+}
 function cssFor(st,name){
   const base=[...document.querySelectorAll('style[data-export]')].map(s=>s.textContent.trim()).join('\n\n');
   const L=[`/* Swiss blog — ${name}`,` * 縦の単位 28px（半行 14px）、12段→4段、2色＋グリッド色`,` * ページのグリッド B=${st.pg.B}px offset ${st.pg.off}px、モジュール ${st.pg.L}行＋${st.pg.g}行 */`,'',
@@ -1549,7 +1580,7 @@ function cssFor(st,name){
   const ly=Object.assign(clone(DEF.lay),st.lay||{});
   L.push('',`/* レイアウト — 本文 ${ly.m}em。メディア幅: 画面の ${ly.mw}%・${ly.al==='center'?'中央':'右へ広げる'}（縦向き・横向きとも。図の上下 ${ly.h}B）`,
     ` * HTML に data-mw="${ly.mw}" data-mal="${ly.al}" を付け、幅（--mw/--mx・--fw/--fx）は付属のスクリプトで計算する */`,
-    `.art{--m:${ly.m}}`,`.prose{--fhm:${ly.h}}`);
+    `.art{--m:${ly.m}}`,`.prose{--fhm:${ly.h}}`,typeCSS(ly));
   const rs=st.rules||{};if(Object.keys(rs).length){L.push('','/* 要素の編集 — このページの構造に合わせたセレクタ。プレビューは !important で適用 */');for(const [sel,d] of Object.entries(rs))L.push(`${sel}{`,...Object.entries(d).map(([p,v])=>`  ${p}:${v};`),'}')}
   return L.join('\n')+'\n';
 }
@@ -1570,7 +1601,7 @@ function buildExport(){
   $('xcur').onclick=()=>{xsrc='cur';xname='current';showCode();$('xmsg').textContent='いまの設定（操作に合わせて更新）'};
   $('xcopy').onclick=async()=>{const t=$('code').textContent;try{await navigator.clipboard.writeText(t);$('xmsg').textContent='コピーした'}catch(e){const rg=document.createRange();rg.selectNodeContents($('code'));const s=getSelection();s.removeAllRanges();s.addRange(rg);$('xmsg').textContent='選択した。⌘C / Ctrl+C でコピー'}};
   $('xdl').onclick=async()=>{if(!DL)return;const st=xsrc==='cur'?snapState():xstate,nm=xsrc==='cur'?'current':xname,b=slug(nm);
-    try{await DL.save({filename:`swiss-blog-${b}.zip`,data:zip([{name:`swiss-blog-${b}.css`,text:cssFor(st,nm)},{name:`swiss-blog-${b}.json`,text:jsonFor(st,nm)}])});$('xmsg').textContent='保存した'}
+    try{await DL.save({filename:`swiss-blog-${b}.zip`,data:zip([{name:`swiss-blog-${b}.css`,text:cssFor(st,nm)},{name:`swiss-blog-${b}.json`,text:jsonFor(st,nm)},{name:'swiss-type.js',text:document.getElementById('swiss-type').textContent}])});$('xmsg').textContent='保存した'}
     catch(err){$('xmsg').textContent=err&&err.code==='declined'?'保存をキャンセルした':'この表示では保存できない。コピーを使って'}};
 }
 
@@ -1618,16 +1649,32 @@ capabilities();
 }
 </script>
 <script id="swiss-type">
-/* 本文の文字組みを画面の幅から決める（クラやん 2026-12-06）
-   fs：本文の大きさ。360px で 14.5px → 768px 以上で 16px（その間は直線）
-   CPL：1行の字数＝本文の幅 ÷ fs（本文の幅は段の幅と、行長の上限 --m em の小さい方）
-   行送り：CPL 20字で 1.55 → 36字で 1.80（短い行ほど詰める）。px にして偶数に丸め、それを基準線の単位 B にする（b＝B/2）
-   字間：0.01em ＋ 0.02×(16/fs − 1)（小さい字ほどわずかに開ける）。見出しの大きさは変えない */
-(function(){const de=document.documentElement;
-function swissType(){const vw=de.clientWidth||innerWidth,fs=Math.min(16,Math.max(14.5,14.5+1.5*(vw-360)/408)),pr=document.getElementById('article');
- const m=parseFloat(getComputedStyle(pr&&pr.parentElement||de).getPropertyValue('--m'))||35,w=pr&&pr.clientWidth?Math.min(pr.clientWidth,m*fs):vw-40,cpl=w/fs;
- const t=Math.min(1,Math.max(0,(cpl-20)/16)),B=2*Math.round(fs*(1.55+.25*t)/2),ls=.01+.02*(16/fs-1);
- de.style.setProperty('--fs',fs.toFixed(2)+'px');de.style.setProperty('--B',B+'px');de.style.setProperty('--b',B/2+'px');de.style.setProperty('--ls',ls.toFixed(4)+'em');de.dataset.cpl=cpl.toFixed(1)}
-swissType();let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{swissType();if(window.swissLayout)window.swissLayout()},80)});addEventListener('orientationchange',()=>setTimeout(swissType,120));window.swissType=swissType})();
+/* Responsive Type/Grid profile. 2026-12-06: Gyan, from Type/Grid Lab.
+   35 / 40 em are measure caps, not guaranteed glyph counts. Geometry is CSS px, not physical screen size. */
+function swissTypeCompute(vw,available,m=35,mode='balanced'){
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),A=Math.min(560,Math.max(0,available)),t=clamp((A-280)/280),desk=clamp((vw-1200)/240),legacy=mode==='legacy';
+ let fs,ls,L;
+ if(legacy){fs=clamp(14.5+1.5*(vw-360)/408,14.5,16);ls=.01+.02*(16/fs-1);const cpl=Math.min(available,m*fs)/fs;L=2*Math.round(fs*(1.55+.25*clamp((cpl-20)/16))/2)}
+ else{fs=Math.round(4*((mode==='readable'?16:14+2*t)+2*desk))/4;ls=.01*clamp((A-350)/210);const N=Math.min(available,m*fs)/(fs*(1+ls)),extra=2*clamp((m-35)/5)*clamp((N-30)/9);L=2*Math.round(((mode==='readable'?26+2*t:22+6*t)+4*desk+extra)/2)}
+ const q=L/2,measure=Math.min(available,m*fs);
+ return {fs,ls,L,q,measure,cpl:measure/(fs*(1+ls)),h2:legacy?42:Math.max(36,Math.round(42/q)*q),h3:legacy?28:Math.max(24,Math.round(28/q)*q)};
+}
+(function(){const de=document.documentElement;let tm;
+function swissType(){
+ const vw=de.clientWidth||innerWidth,pr=document.querySelector('.prose'),grid=pr?.parentElement,rs=getComputedStyle(de),gs=grid?getComputedStyle(grid):rs;
+ const state=window.swissTypeState?.(),m=state?.m||parseFloat(gs.getPropertyValue('--m'))||35,mode=state?.type||rs.getPropertyValue('--type-profile').trim()||'balanced';
+ const n=+rs.getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
+ const available=Math.max(1,vw>1100?inner-3*(inner+G)/n:inner);
+ const v=swissTypeCompute(vw,available,m,mode);
+ for(const [k,val] of Object.entries({'--fs':v.fs+'px','--B':v.L+'px','--b':v.q+'px','--ls':v.ls.toFixed(4)+'em','--h2-line':v.h2+'px','--h3-line':v.h3+'px'}))de.style.setProperty(k,val);
+ de.dataset.cpl=v.cpl.toFixed(1);de.dataset.typeProfile=mode;window.swissTypeMetrics=v;
+ window.swissTypeGrid?.(v);
+ return v;
+}
+window.swissTypeCompute=swissTypeCompute;window.swissType=swissType;
+function refresh(){swissType();window.swissLayout?.();window.swissTypeRefresh?.()}
+function later(){clearTimeout(tm);tm=setTimeout(refresh,80)}
+addEventListener('resize',later);addEventListener('orientationchange',later);document.fonts?.ready.then(later);refresh();
+})();
 </script></body>
 </html>
