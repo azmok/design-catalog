@@ -301,7 +301,7 @@ details:not(.grp)>p:last-child{margin-bottom:var(--b)}
 }
 <span class="k">.prose h2</span>{ font: 700 30px/42px var(--jp); margin-top: calc(var(--B) * 4); }
 <span class="k">.prose p</span> { margin-bottom: var(--B); }</code></pre>
-      <p>ページの横線グリッドを確かめるには、左の <b>グリッド</b> ボタンか <kbd>G</kbd> キーを押す。14pxごとの線が出て、本文の行がその上に並んでいるのが分かる。キーの組み合わせは <kbd><kbd>⌘</kbd> + <kbd>F</kbd></kbd> のように書く。</p>
+      <p>ページの横線グリッドを確かめるには、左の <b>グリッド</b> ボタンか <kbd>B</kbd> キーを押す。14pxごとの線が出て、本文の行がその上に並んでいるのが分かる。キーの組み合わせは <kbd><kbd>⌘</kbd> + <kbd>F</kbd></kbd> のように書く。</p>
     </section>
 
     <section aria-labelledby="s-color">
@@ -538,8 +538,7 @@ dialog p{margin:0 0 var(--b)}
 .ui .seg{display:flex;gap:6px;flex-wrap:wrap}
 /* page-wide grid overlay */
 #pg{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:70}
-#pg>div{position:absolute;inset:0;display:none}
-#pg .pg-cols{left:auto;right:auto}
+#pg>div{position:absolute;pointer-events:none}
 #hl{position:relative;z-index:85}
 .hov,.hit{position:fixed;pointer-events:none;z-index:85;border:1.5px solid var(--ui);border-radius:2px}
 .hov{border-style:dashed}
@@ -563,12 +562,14 @@ html.editing body :not(.ui):not(.ui *){cursor:crosshair!important}
 .rgrip:hover{background-color:var(--g-fill);opacity:1}
 .trail.drag .rgrip{cursor:grabbing}
 .trail.placed{transform:none!important}
-.trail.flip .ib[data-tip]:hover::after{left:auto;right:calc(100% + 10px)}
+.trail.flip @media (hover:none){.ib[data-tip]::after{display:none!important}}
+.ib[data-tip]:hover::after{left:auto;right:calc(100% + 10px)}
 .ib{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;cursor:pointer;position:relative}
 .ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ib:hover{background:var(--g-fill)}
+@media (hover:hover){.ib:hover{background:var(--g-fill)}}
 .ib[aria-pressed=true]{background:var(--ui);color:#fff}
 .ib:disabled{opacity:.3;cursor:default}
+@media (hover:none){.ib[data-tip]::after{display:none!important}}
 .ib[data-tip]:hover::after{content:attr(data-tip) "  " attr(data-key);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:pre;padding:5px 9px;border-radius:7px;background:rgba(20,20,22,.88);color:#fff;font-size:12px;line-height:16px;pointer-events:none}
 
 /* options bar */
@@ -691,7 +692,8 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
   .trail{left:50%;top:auto;bottom:10px;transform:translateX(-50%);flex-direction:row;max-width:calc(100vw - 16px);overflow-x:auto}
   .trail hr{width:1px;height:24px;margin:auto 3px}
   .rgrip{width:12px;height:28px;margin:auto 2px auto 0}
-  .ib[data-tip]:hover::after{display:none}
+  @media (hover:none){.ib[data-tip]::after{display:none!important}}
+.ib[data-tip]:hover::after{display:none}
   .opt{top:8px;left:8px;right:8px;transform:none;max-width:none}
   .dock{left:8px!important;right:8px!important;top:auto!important;bottom:66px;width:auto;max-height:52svh}
   .dh{cursor:default}
@@ -699,7 +701,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
   .fld,.tin,.sb{height:34px}
 }
 </style>
-<div id="pg" aria-hidden="true"><div class="pg-rows" id="pgRows"></div><div class="pg-base" id="pgBase"></div><div class="pg-cols" id="pgCols"></div></div>
+<div id="pg" aria-hidden="true"></div>
 <div id="hl" aria-hidden="true"></div><div id="ovhl" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:0;z-index:86"></div>
 
 <nav class="ui glass trail" id="rail" aria-label="ツール">
@@ -930,18 +932,23 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 /* ---------- page-wide grid ---------- */
 function pgRender(){
   const P=S.pg,pg=$('pg'),de=document.documentElement;
-  pg.style.height='0px';pg.style.height=de.scrollHeight+'px';
-  const gc=`color-mix(in srgb,var(--gc) ${P.a}%,transparent)`,gt=`color-mix(in srgb,var(--gc) ${Math.round(P.a*.3)}%,transparent)`;
-  const base=$('pgBase'),rows=$('pgRows'),cols=$('pgCols');
-  base.style.display=P.base?'block':'none';rows.style.display=P.rows?'block':'none';cols.style.display=P.cols?'block':'none';
-  base.style.background=`repeating-linear-gradient(to bottom,transparent 0 ${P.B-1}px,${gc} ${P.B-1}px ${P.B}px)`;base.style.backgroundPosition=`0 ${P.off}px`;
-  const m=P.L*P.B,per=(P.L+P.g)*P.B;rows.style.background=`repeating-linear-gradient(to bottom,${gt} 0 ${m}px,transparent ${m}px ${per}px)`;rows.style.backgroundPosition=`0 ${P.off}px`;
-  const w=document.querySelector('.wrap');if(w){const r=w.getBoundingClientRect(),rs=getComputedStyle(de),n=+rs.getPropertyValue('--cols')||12,gg=parseFloat(rs.getPropertyValue('--G'))||24;
-    cols.style.left=r.left+'px';cols.style.width=r.width+'px';
-    cols.style.background=`repeating-linear-gradient(to right,${gt} 0 calc((100% - ${(n-1)*gg}px) / ${n}),transparent 0 calc((100% - ${(n-1)*gg}px) / ${n} + ${gg}px))`}
+  pg.style.height='0px';const H=de.scrollHeight;pg.style.height=H+'px';
   for(const k of ['cols','base','rows'])$('tg-'+k).setAttribute('aria-pressed',P[k]);
-  $('pgSnap').setAttribute('aria-pressed',P.snap);
-  const gb=$('gridbtn');if(gb)gb.setAttribute('aria-pressed',P.base);
+  $('pgSnap').setAttribute('aria-pressed',P.snap);const gb=$('gridbtn');if(gb)gb.setAttribute('aria-pressed',P.base);
+  if(!P.cols&&!P.base&&!P.rows){pg.textContent='';return}
+  const B=P.B,line=`color-mix(in srgb,var(--gc) ${P.a}%,transparent)`,tint=`color-mix(in srgb,var(--gc) ${Math.round(P.a*.3)}%,transparent)`;
+  const rs=getComputedStyle(de),n=+rs.getPropertyValue('--cols')||12,G=parseFloat(rs.getPropertyValue('--G'))||24;
+  const w=document.querySelector('.wrap'),wr=w.getBoundingClientRect(),wc=getComputedStyle(w),pl=parseFloat(wc.paddingLeft)||0,pr=parseFloat(wc.paddingRight)||0;
+  const wl=wr.left+scrollX+pl,ww=wr.width-pl-pr,cw=(ww-(n-1)*G)/n;
+  const box=(l,t,wd,h,bg)=>`<div style="left:${l}px;top:${t}px;width:${wd}px;height:${h}px;${bg}"></div>`;
+  let o='';
+  /* modules: restart at the top of every band (header / main / section / footer) */
+  if(P.rows){const per=(P.L+P.g)*B,m=P.L*B;for(const e of document.querySelectorAll('body>header,body>main,body>section,body>footer')){const r=e.getBoundingClientRect();if(r.height<1)continue;o+=box(0,r.top+scrollY,de.clientWidth,r.height,`background-image:linear-gradient(to bottom,${tint} ${m}px,transparent ${m}px);background-size:100% ${per}px`)}}
+  /* columns: one box per column, placed in exact px */
+  if(P.cols)for(let i=0;i<n;i++)o+=box(wl+i*(cw+G),0,cw,H,`background:${tint}`);
+  /* baseline: one continuous layer, integer tile of B px */
+  if(P.base)o+=box(0,0,de.clientWidth,H,`background-image:linear-gradient(to bottom,transparent ${B-1}px,${line} ${B-1}px);background-size:100% ${B}px;background-position:0 ${P.off}px`);
+  pg.innerHTML=o;
 }
 function snapSections(){
   const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3')];
