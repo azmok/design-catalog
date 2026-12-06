@@ -1,0 +1,1866 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>情報デザインの統合案｜Norman × Apple｜クラやん版</title><style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--soft:#f5f5f7;--edge:#c7c7cc;--accent:#0a66d8}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--ink:#f5f5f7;--muted:#a1a1a6;--line:#3a3a3c;--soft:#1f1f22;--edge:#48484a;--accent:#4c9bff}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;letter-spacing:-.005em;font-feature-settings:"palt"}
+main{max-width:860px;margin:0 auto;padding:40px 20px 96px}
+h1{font-size:24px;line-height:1.4;letter-spacing:-.01em;margin:72px 0 8px;padding-top:24px;border-top:2px solid var(--ink)}
+main>h1:first-child{margin-top:0;padding-top:0;border:0;font-size:27px}
+h2{font-size:19px;line-height:1.45;margin:48px 0 8px;letter-spacing:-.01em}
+h3{font-size:16px;line-height:1.5;margin:32px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:1.4em}li{margin:4px 0}
+strong{font-weight:650}a{color:var(--accent);overflow-wrap:anywhere;text-decoration:none}a:hover{text-decoration:underline}
+.tw{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:650;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+figure.vis{margin:24px 0;padding:20px 0;border-block:1px solid var(--line)}figure.vis figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+details{margin:8px 0;border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--soft)}summary{cursor:pointer;font-size:13.5px;color:var(--muted)}
+pre{overflow-x:auto;font-size:12.5px;line-height:1.55;margin:8px 0}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+li.task{list-style:none;margin-left:-1.4em}li.task input{margin-right:8px;transform:translateY(1px)}
+.meta{font-size:13px;color:var(--muted)}
+details.appx{background:none;padding:10px 14px;margin:24px 0}details.appx>summary{font-size:15px;color:var(--ink);font-weight:650}
+</style></head><body><main><h1>情報デザインの統合案 — Don Norman × Apple（クラやん版）</h1>
+<p>作成：クラやん（Claude）｜2026-12-06 JST｜状態：統合案・未採用（Gやん版の統合案と並べて、あずまが採用を決める）</p>
+<h2>00｜結論と読み方</h2>
+<ul>
+<li>結論：ノーマンは「受け手がどう理解するか」（思想・認知・原則）を、Apple は「それをどう組み、どう書き、どう見せるか」（構造・表現・仕様）を厚く書いている。両案ともこの見立てで一致しており、統合案では Gやん案の6層の梯子を土台に、クラやん案の「ノーマン＝上、Apple＝下、原則の段で重なる」という配置を重ねた</li>
+<li>統合で足したもの：両案の照合表、6層の統合ラダー、送り手から受け手までの統合モデル、統合12原則（Gやん案の12原則とクラやん案の対応表を組み直したもの）、6層で並べたチェックリスト、両案の扱いの記録</li>
+<li>原資料（<code>../../chatgpt/</code>・<code>../../claude/</code>）は変えていない。Gやん案の29個の視覚例は、付録Aにデータ（JSON・Mermaid）を全部移した。再現用の HTML は Gやん案の原本にある</li>
+<li>出所の印：本文の <code>[N1]</code> などは出典 ID（末尾の一覧）。解釈や独自の枠組みには、どちらの案から来たかを〔G〕〔C〕〔統合〕で付けた。〔統合〕はこの統合案で新しく組んだもの</li>
+<li>一次情報の確認：Gやん案だけが引いていた出典のうち、WWDC24「Add personality…」、WWDC25「Design foundations…」、WWDC26「Principles of great design」（文字起こし）、HIG の Charting data と Motion、ノーマンとニールセンの「Gestural Interfaces」（2010）は、統合の前にクラやんが読んで確かめた。読めていない出典は末尾に書いた</li>
+</ul>
+<h2>01｜照合の結果</h2>
+<h3>1.1 共通部分（両案が同じことを言っている）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>両案の主張</th>
+<th>出典</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>デザインはコミュニケーション</td>
+<td>作り手の意図は製品（システムイメージ）を通してしか受け手に届かない</td>
+<td>[N1][N3]</td>
+</tr>
+<tr>
+<td>7つの基本原則</td>
+<td>発見可能性・フィードバック・概念モデル・アフォーダンス・シグニファイア・マッピング・制約</td>
+<td>[N1][N4]</td>
+</tr>
+<tr>
+<td>行為の7段階と2つの淵</td>
+<td>実行の淵（どうすれば）と評価の淵（うまくいった？）</td>
+<td>[N1]</td>
+</tr>
+<tr>
+<td>感情の3レベル</td>
+<td>本能・行動・内省。順番に進むものではなく相互に作用する</td>
+<td>[N2]</td>
+</tr>
+<tr>
+<td>Apple の8原則</td>
+<td>2026年の HIG の Purpose〜Delight。旧来の Clarity・Deference・Depth とは分けて扱う</td>
+<td>[A1][A2]</td>
+</tr>
+<tr>
+<td>PACE</td>
+<td>Purpose・Anticipation・Context・Empathy</td>
+<td>[A4]</td>
+</tr>
+<tr>
+<td>Voice と Tone</td>
+<td>声は一定、トーンは状況で変える</td>
+<td>[A3][A5]</td>
+</tr>
+<tr>
+<td>書き方の小さな改善</td>
+<td>埋め草を削る、繰り返さない、理由を先に、用語リスト</td>
+<td>[A6]</td>
+</tr>
+<tr>
+<td>文字・色の規則</td>
+<td>書体を絞り、サイズ・ウェイトで階層。色だけに頼らない</td>
+<td>[A9][A10]</td>
+</tr>
+<tr>
+<td>2015年の批判</td>
+<td>美しさのために手がかり・発見可能性が失われたという批判</td>
+<td>[N9]</td>
+</tr>
+<tr>
+<td>抽象度の役割分担</td>
+<td>ノーマン＝なぜ、Apple＝どう、は学習用の近似で、両者とも思想と実践を持つ</td>
+<td>〔G〕〔C〕</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.2 Gやん案だけにあったもの（統合案に採った）</h3>
+<ul>
+<li>認知の層を独立させた6層の梯子（クラやん案は認知を「構造」の段に入れていて、分け方があいまいだった）〔G〕</li>
+<li>送り手→符号化→解読→結果→フィードバックの統合コミュニケーションモデル〔G〕</li>
+<li>言語と視覚の得意分野の比較（言語＝定義・理由・条件・正確な値、視覚＝全体・位置・大小・傾向）と、同じ数値を3形式で見せる比較〔G〕</li>
+<li>統合12原則、制作の8ステップ、表現手段の選択表、23項目のチェックリスト、最上位の5つの問い〔G〕</li>
+<li>ノーマンとニールセンの2010年の論考（技術に依存しない7原則）[N8]、WWDC24 の Voice の4性質（明快・簡潔・親しみ・役立つ）[A5]、WWDC25 の 構造→ナビゲーション→内容→視覚 の順 [A8]、HIG の Charts／Motion [A15][A16]</li>
+<li>Apple の製品ページの情報の流れ（観察からの再構成。公式理論ではない）〔G〕[A20]</li>
+<li>スイスデザインとカタログの4本の柱への接続案〔G〕</li>
+<li>日本語の文言例（Gやんの作例。Apple の原文ではない）〔G〕</li>
+</ul>
+<h3>1.3 クラやん案だけにあったもの（統合案に採った）</h3>
+<ul>
+<li>2026年の8原則のうち Agency・Familiarity の中身が、2015年の批判点（回復・フィードバック）と重なるという対応。ただし因果は不明〔C〕</li>
+<li>ノーマンの概念 → Apple の実装（言語・視覚）の対応表〔C〕</li>
+<li>「言葉を形の失敗の後始末に使わない」という両者の一致（ノーマンの貼り紙の話と、HIG の「言葉で解けない頻発エラーは操作を見直す」）〔C〕</li>
+<li>HIG の具体値（本文17pt／最小11pt、35%のディミングなど）と、避ける文言／推奨文言の対照表（英語・Apple 原文）[A3][A4][A7][A9][A12]</li>
+<li>Liquid Glass の機能レイヤーと内容レイヤーの2層構造、意味で定義された色 [A10][A12][A17]</li>
+<li>WWDC26 の命名の3基準 [A7]、HIG Feedback の具体例 [A13]</li>
+<li>ノーマンの Apple 在籍（1993年〜）と、2007年の「シンプルさは過大評価」論 [N5][N11]</li>
+<li>人間中心設計の4原則 [N10]</li>
+</ul>
+<h3>1.4 食い違いと、統合案での扱い</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>論点</th>
+<th>Gやん案</th>
+<th>クラやん案</th>
+<th>統合案での扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>梯子の段数</td>
+<td>6層（思想・認知・原則・構造・表現・実装）</td>
+<td>5段（世界観・原則・構造・規則・仕様）</td>
+<td>6層を採る。認知を独立させた方が、ノーマンの中心（概念モデル・7段階・2つの淵）の居場所がはっきりする。名前は「目的・思想／認知／原則／構造／表現／仕様と評価」に揃えた〔統合〕</td>
+</tr>
+<tr>
+<td>両者の重なる段</td>
+<td>「Norman＝WHY、Apple＝HOW は近似」とだけ書く</td>
+<td>「L3（構造）で接続」</td>
+<td>6層では「原則」の段で重なる、に直した。ノーマンの7原則と Apple の8原則がどちらも厚い〔統合〕</td>
+</tr>
+<tr>
+<td>フィードバックの居場所（Apple）</td>
+<td>Agency に回復、ほかに Feedback の項</td>
+<td>HIG では Familiarity に「明確なフィードバック」</td>
+<td>どちらも正しい。HIG の文面は Familiarity の下、WWDC26 の講演では Craft の「すぐ返る自然なフィードバック」として語られる [A1][A2]</td>
+</tr>
+<tr>
+<td>シンプルさの出典</td>
+<td>「Simplicity Is Not the Answer」（2008）</td>
+<td>「Simplicity Is Highly Overrated」（2007）</td>
+<td>両方を残す。2007年の主張を2008年に補った続き [N5][N6]</td>
+</tr>
+<tr>
+<td>色の例</td>
+<td>一般的な配色（Apple 固有ではないと明記）</td>
+<td>Apple のシステムカラーと意味で定義された色</td>
+<td>両方を残し、役割を分けた。意味の割り当ては一般例、値は Apple のシステムカラーを使う</td>
+</tr>
+<tr>
+<td>折れ線グラフの軸</td>
+<td>VIS-chart に「0起点の軸」</td>
+<td>記述なし</td>
+<td>棒グラフは0起点が前提、折れ線は変化を見せるため0起点でなくてよい、というのが一般的な可視化の慣習。一次出典は未確認なので、統合案では「棒は0起点、折れ線は範囲を明示」と書くだけにした〔統合〕</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.5 根拠が弱いところ</h3>
+<ul>
+<li>Gやん案の [N1][N2]（本の内容）は書誌参照のみ。統合案では、ノーマン本人のエッセイと DOET 第1章で確かめられる主張を優先した</li>
+<li>Gやん案の [A7] に含まれる HIG の Icons・Accessibility、Apple の製品ページ [A20] は、統合のときにクラやんは読み直していない（未確認）</li>
+<li>抽象度の梯子、統合12原則、チェックリスト、5つの問いは、どれも独自の枠組みで、検証された尺度ではない（両案とも明記）</li>
+</ul>
+<h3>1.6 両案とも足りないところ</h3>
+<ul>
+<li>日本語の UI 文の書き方（Apple の日本語版スタイルガイドや、日本語の HIG）を読んでいない。あずまの制作は日本語が中心なので、次に調べる価値が高い</li>
+<li>Apple Style Guide は名前を挙げただけで、中身を読んでいない</li>
+<li>HIG の Accessibility のページを、どちらも細かく読んでいない</li>
+<li>ノーマンの『Design for a Better World』（2023）を一次情報で読んでいない</li>
+</ul>
+<h2>02｜統合ラダー（6層）</h2>
+<p>上ほど抽象（なぜ）、下ほど具体（何を・いくつで）。下の層は上の層の目的に従う。抽象度は設計の考え方の階層で、脳の処理の順番でも、カタログの粒度タグでもない〔G〕。</p>
+<h3>図・デモ：統合ラダー（VIS-ladder6）</h3>
+<ul>
+<li>表現型: 3列×6行のラダー（左＝ノーマン、中央＝層の名前、右＝Apple）</li>
+<li>意図・視覚的な意味: 色付きの枠＝その側が特に厚く書いている層。ノーマンは上の3層、Apple は下の3層が色付きで、「原則」の層だけ両側が色付き＝重なり</li>
+<li>図の題（結論）: 「ノーマンは上の3層、Appleは下の3層を厚く書く。原則の層で重なる」</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart LR
+  subgraph N[&quot;ドン・ノーマン&quot;]
+    N1[&quot;1 目的・思想：デザイン＝不在の会話 / 悪いのは人ではなく設計&quot;]:::hot
+    N2[&quot;2 認知：概念モデル・システムイメージ / 7段階・2つの淵・感情3レベル&quot;]:::hot
+    N3[&quot;3 原則：7原則 / ジェスチャー論の7原則&quot;]:::hot
+    N4[&quot;4 構造：知識を世界に置く / 制約とマッピング&quot;]
+    N5[&quot;5 表現：シグニファイア / エラーの2分類&quot;]
+    N6[&quot;6 仕様と評価：ドア・コンロの事例 / 実際の人で確かめる&quot;]
+  end
+  subgraph A[&quot;Apple&quot;]
+    A1[&quot;1 目的・思想：Purpose・Responsibility / 言葉は体験の一部&quot;]
+    A2[&quot;2 認知：PACE（状況と共感） / Voice×Tone&quot;]
+    A3[&quot;3 原則：8つの設計原則（2026）/ 回復・フィードバック&quot;]:::hot
+    A4[&quot;4 構造：構造→ナビ→内容→視覚 / 機能層と内容層&quot;]:::hot
+    A5[&quot;5 表現：動詞のラベル・直し方を示す / 文字の階層・色だけに頼らない&quot;]:::hot
+    A6[&quot;6 仕様と評価：本文17pt・最小11pt / 避ける／推奨の文言対照&quot;]:::hot
+  end
+  N3 &lt;--&gt;|重なり| A3
+  classDef hot stroke-width:2px;</code></pre></details>
+
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;ladder6&quot;,
+  &quot;title&quot;: &quot;ノーマンは上の3層、Appleは下の3層を厚く書く。原則の層で重なる&quot;,
+  &quot;axis&quot;: { &quot;vertical&quot;: &quot;上＝抽象、下＝具体&quot; },
+  &quot;rows&quot;: [
+    { &quot;level&quot;: 1, &quot;name&quot;: &quot;目的・思想&quot;, &quot;question&quot;: &quot;何のために伝えるか&quot;,
+      &quot;norman&quot;: { &quot;main&quot;: &quot;デザイン＝不在の会話&quot;, &quot;sub&quot;: &quot;悪いのは人ではなく設計&quot;, &quot;emphasis&quot;: true },
+      &quot;apple&quot;:  { &quot;main&quot;: &quot;Purpose・Responsibility&quot;, &quot;sub&quot;: &quot;言葉は体験の一部&quot;, &quot;emphasis&quot;: false } },
+    { &quot;level&quot;: 2, &quot;name&quot;: &quot;認知&quot;, &quot;question&quot;: &quot;受け手はどう意味をつくるか&quot;,
+      &quot;norman&quot;: { &quot;main&quot;: &quot;概念モデル・システムイメージ&quot;, &quot;sub&quot;: &quot;7段階・2つの淵・感情3レベル&quot;, &quot;emphasis&quot;: true },
+      &quot;apple&quot;:  { &quot;main&quot;: &quot;PACE（状況と共感）&quot;, &quot;sub&quot;: &quot;Voice×Tone&quot;, &quot;emphasis&quot;: false } },
+    { &quot;level&quot;: 3, &quot;name&quot;: &quot;原則&quot;, &quot;question&quot;: &quot;何を守るか&quot;,
+      &quot;norman&quot;: { &quot;main&quot;: &quot;7原則&quot;, &quot;sub&quot;: &quot;ジェスチャー論の7原則&quot;, &quot;emphasis&quot;: true },
+      &quot;apple&quot;:  { &quot;main&quot;: &quot;8つの設計原則（2026）&quot;, &quot;sub&quot;: &quot;回復・フィードバック&quot;, &quot;emphasis&quot;: true } },
+    { &quot;level&quot;: 4, &quot;name&quot;: &quot;構造&quot;, &quot;question&quot;: &quot;どう分け、関係づけ、並べるか&quot;,
+      &quot;norman&quot;: { &quot;main&quot;: &quot;知識を世界に置く&quot;, &quot;sub&quot;: &quot;制約とマッピング&quot;, &quot;emphasis&quot;: false },
+      &quot;apple&quot;:  { &quot;main&quot;: &quot;構造→ナビ→内容→視覚&quot;, &quot;sub&quot;: &quot;機能層と内容層&quot;, &quot;emphasis&quot;: true } },
+    { &quot;level&quot;: 5, &quot;name&quot;: &quot;表現&quot;, &quot;question&quot;: &quot;言語・文字・色・形でどう伝えるか&quot;,
+      &quot;norman&quot;: { &quot;main&quot;: &quot;シグニファイア&quot;, &quot;sub&quot;: &quot;エラーの2分類&quot;, &quot;emphasis&quot;: false },
+      &quot;apple&quot;:  { &quot;main&quot;: &quot;動詞のラベル・直し方を示す&quot;, &quot;sub&quot;: &quot;文字の階層・色だけに頼らない&quot;, &quot;emphasis&quot;: true } },
+    { &quot;level&quot;: 6, &quot;name&quot;: &quot;仕様と評価&quot;, &quot;question&quot;: &quot;いくつで作り、どう確かめるか&quot;,
+      &quot;norman&quot;: { &quot;main&quot;: &quot;ドア・コンロの事例&quot;, &quot;sub&quot;: &quot;実際の人で確かめる&quot;, &quot;emphasis&quot;: false },
+      &quot;apple&quot;:  { &quot;main&quot;: &quot;本文17pt・最小11pt&quot;, &quot;sub&quot;: &quot;避ける／推奨の文言対照&quot;, &quot;emphasis&quot;: true } }
+  ],
+  &quot;legend&quot;: &quot;色付きの枠＝その側が特に厚く書いている層（原則の層で重なる）&quot;,
+  &quot;geometry&quot;: { &quot;viewBox&quot;: &quot;0 0 760 572&quot;, &quot;columns_x&quot;: { &quot;norman&quot;: [24, 304], &quot;level&quot;: [316, 444], &quot;apple&quot;: [456, 736] }, &quot;row_y_top_first&quot;: 88, &quot;row_step&quot;: 72, &quot;box_height&quot;: 56 },
+  &quot;note&quot;: &quot;色・寸法は図の再現用の例示値。正式なデザイントークンではない&quot;
+}</code></pre></details>
+
+<figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 572" width="760" height="572" role="img" aria-label="ノーマンは上の3層、Appleは下の3層を厚く書く。原則の層で重なる" style="font-family:inherit;width:100%;height:auto"><text x="24" y="32" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">ノーマンは上の3層、Appleは下の3層を厚く書く。原則の層で重なる</text><text x="24" y="70" font-size="11.5" font-weight="600" text-anchor="start" style="fill:var(--muted,#6e6e73)">ドン・ノーマン</text><text x="380" y="70" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">抽象</text><text x="456" y="70" font-size="11.5" font-weight="600" text-anchor="start" style="fill:var(--muted,#6e6e73)">Apple</text><g data-row="1"><rect x="24" y="88" width="280" height="56" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.12;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="36" y="111" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">デザイン＝不在の会話</text><text x="36" y="130" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">悪いのは人ではなく設計</text><rect x="316" y="88" width="128" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="380" y="111" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">1</text><text x="380" y="130" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">目的・思想</text><rect x="456" y="88" width="280" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="468" y="111" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">Purpose・Responsibility</text><text x="468" y="130" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">言葉は体験の一部</text></g><g data-row="2"><rect x="24" y="160" width="280" height="56" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.12;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="36" y="183" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">概念モデル・システムイメージ</text><text x="36" y="202" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">7段階・2つの淵・感情3レベル</text><rect x="316" y="160" width="128" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="380" y="183" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">2</text><text x="380" y="202" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">認知</text><rect x="456" y="160" width="280" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="468" y="183" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">PACE（状況と共感）</text><text x="468" y="202" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">Voice×Tone</text></g><g data-row="3"><rect x="24" y="232" width="280" height="56" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.12;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="36" y="255" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">7原則</text><text x="36" y="274" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">ジェスチャー論の7原則</text><rect x="316" y="232" width="128" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="380" y="255" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">3</text><text x="380" y="274" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">原則</text><rect x="456" y="232" width="280" height="56" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.12;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="468" y="255" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">8つの設計原則（2026）</text><text x="468" y="274" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">回復・フィードバック</text></g><g data-row="4"><rect x="24" y="304" width="280" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="36" y="327" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">知識を世界に置く</text><text x="36" y="346" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">制約とマッピング</text><rect x="316" y="304" width="128" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="380" y="327" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">4</text><text x="380" y="346" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">構造</text><rect x="456" y="304" width="280" height="56" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.12;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="468" y="327" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">構造→ナビ→内容→視覚</text><text x="468" y="346" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">機能層と内容層</text></g><g data-row="5"><rect x="24" y="376" width="280" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="36" y="399" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">シグニファイア</text><text x="36" y="418" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">エラーの2分類</text><rect x="316" y="376" width="128" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="380" y="399" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">5</text><text x="380" y="418" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">表現</text><rect x="456" y="376" width="280" height="56" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.12;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="468" y="399" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">動詞のラベル・直し方を示す</text><text x="468" y="418" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">文字の階層・色だけに頼らない</text></g><g data-row="6"><rect x="24" y="448" width="280" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="36" y="471" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">ドア・コンロの事例</text><text x="36" y="490" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">実際の人で確かめる</text><rect x="316" y="448" width="128" height="56" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="380" y="471" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">6</text><text x="380" y="490" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">仕様と評価</text><rect x="456" y="448" width="280" height="56" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.12;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="468" y="471" font-size="13" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">本文17pt・最小11pt</text><text x="468" y="490" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">避ける／推奨の文言対照</text></g><text x="380" y="526" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">具体</text><text x="24" y="556" font-size="11.5" font-weight="400" text-anchor="start" style="fill:var(--muted,#6e6e73)">色付きの枠＝その側が特に厚く書いている層（原則の層で重なる）</text></svg><figcaption>統合ラダー · 6層 × ノーマン／Apple</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>層</th>
+<th>問い</th>
+<th>ノーマン</th>
+<th>Apple</th>
+<th>言語情報</th>
+<th>視覚情報</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 目的・思想</td>
+<td>何のために伝えるか</td>
+<td>デザインはコミュニケーション、悪いのは人でなく設計、人間中心設計 [N1][N3][N10]</td>
+<td>Purpose・Responsibility・Delight、言葉は体験の一部 [A1][A3]</td>
+<td>伝えたいことを1文で言えるか</td>
+<td>第一印象と信頼</td>
+</tr>
+<tr>
+<td>2 認知</td>
+<td>受け手はどう意味をつくるか</td>
+<td>概念モデル、システムイメージ、行為の7段階、2つの淵、知識の置き場所、感情の3レベル [N1][N2]</td>
+<td>PACE、Voice と Tone、利用の状況 [A4][A5]</td>
+<td>受け手の疑問の順に並べる</td>
+<td>注意を引く順に並べる</td>
+</tr>
+<tr>
+<td>3 原則</td>
+<td>何を守るか</td>
+<td>7原則、技術に依存しない7原則 [N1][N8]</td>
+<td>8つの設計原則 [A1][A2]</td>
+<td>状態・結果・理由を言葉に</td>
+<td>操作できる場所と状態の変化を見せる</td>
+</tr>
+<tr>
+<td>4 構造</td>
+<td>どう分け、関係づけ、並べるか</td>
+<td>知識を世界に置く、制約、マッピング [N1]</td>
+<td>構造→ナビゲーション→内容→視覚、機能レイヤーと内容レイヤー、段階的開示 [A8][A11][A12]</td>
+<td>用語リスト、命名、流れの語の固定</td>
+<td>読み順、整列、グループ、階層</td>
+</tr>
+<tr>
+<td>5 表現</td>
+<td>言語・文字・色・形でどう伝えるか</td>
+<td>シグニファイア、エラーの2分類 [N1][N4]</td>
+<td>動詞のラベル、直し方を示すエラー、文字の階層、色だけに頼らない [A3][A9][A10]</td>
+<td>動詞・具体語・理由を先に</td>
+<td>書体を絞る、意味で定義した色、アイコン＋ラベル</td>
+</tr>
+<tr>
+<td>6 仕様と評価</td>
+<td>いくつで作り、どう確かめるか</td>
+<td>事例、実際の人で確かめる [N1][N10]</td>
+<td>本文17pt・最小11pt、文言の対照、変更履歴 [A3][A9]</td>
+<td>避ける／推奨の文言対照</td>
+<td>pt・色・余白の具体値</td>
+</tr>
+</tbody>
+</table></div>
+<h2>03｜統合モデル：送り手から受け手まで</h2>
+<p>Gやん案の「送り手→符号化→解読→結果→フィードバック」〔G〕と、ノーマンのシステムイメージと2つの淵 [N1] を1枚にした〔統合〕。作り手が受け手に話せる経路はシステムイメージ（言語・視覚・構造・挙動）しかない。受け手はそこから「どうすれば？」と「うまくいった？」を読み取り、作り手は結果を見て作り直す。</p>
+<h3>図・デモ：統合コミュニケーションモデル（VIS-model）</h3>
+<ul>
+<li>表現型: 左から右への流れ＋2本の淵＋下の反復ループ</li>
+<li>意図・視覚的な意味: 色付きの枠（システムイメージ）だけが受け手との接点。実行の淵は左→右、評価の淵は右→左。点線は作り手の反復</li>
+<li>図の題（結論）: 「受け手に届くのはシステムイメージだけ。2つの淵を埋めるのも、そこに置いた手がかり」</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart LR
+  S[&quot;送り手｜目的・概念モデル&quot;] --&gt; I[&quot;システムイメージ｜言語・視覚・構造・挙動&quot;]:::hot
+  I --&gt; R[&quot;受け手｜注意→知覚→解釈→理解&quot;]
+  R --&gt; O[&quot;行動と結果｜判断・操作・確認&quot;]
+  I -. &quot;実行の淵：どうすればできる？（手がかり・対応・制約）&quot; .-&gt; O
+  O -. &quot;評価の淵：うまくいった？（フィードバック・概念モデル）&quot; .-&gt; I
+  O -. &quot;作り手は結果を見て、目的と表現を直す（反復）&quot; .-&gt; S
+  classDef hot stroke-width:2px;</code></pre></details>
+
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;model&quot;,
+  &quot;title&quot;: &quot;受け手に届くのはシステムイメージだけ。2つの淵を埋めるのも、そこに置いた手がかり&quot;,
+  &quot;nodes&quot;: [
+    { &quot;key&quot;: &quot;sender&quot;, &quot;main&quot;: &quot;送り手&quot;, &quot;sub&quot;: [&quot;目的・概念モデル&quot;] },
+    { &quot;key&quot;: &quot;image&quot;, &quot;main&quot;: &quot;システムイメージ&quot;, &quot;sub&quot;: [&quot;言語・視覚&quot;, &quot;構造・挙動&quot;], &quot;emphasis&quot;: true },
+    { &quot;key&quot;: &quot;receiver&quot;, &quot;main&quot;: &quot;受け手&quot;, &quot;sub&quot;: [&quot;注意→知覚&quot;, &quot;→解釈→理解&quot;] },
+    { &quot;key&quot;: &quot;outcome&quot;, &quot;main&quot;: &quot;行動と結果&quot;, &quot;sub&quot;: [&quot;判断・操作&quot;, &quot;・確認&quot;] }
+  ],
+  &quot;edges&quot;: [
+    { &quot;from&quot;: &quot;sender&quot;, &quot;to&quot;: &quot;image&quot;, &quot;kind&quot;: &quot;flow&quot; },
+    { &quot;from&quot;: &quot;image&quot;, &quot;to&quot;: &quot;receiver&quot;, &quot;kind&quot;: &quot;flow&quot; },
+    { &quot;from&quot;: &quot;receiver&quot;, &quot;to&quot;: &quot;outcome&quot;, &quot;kind&quot;: &quot;flow&quot; },
+    { &quot;from&quot;: &quot;image&quot;, &quot;to&quot;: &quot;outcome&quot;, &quot;kind&quot;: &quot;gulf-execution&quot;, &quot;label&quot;: &quot;実行の淵：どうすればできる？（手がかり・対応・制約）&quot; },
+    { &quot;from&quot;: &quot;outcome&quot;, &quot;to&quot;: &quot;image&quot;, &quot;kind&quot;: &quot;gulf-evaluation&quot;, &quot;label&quot;: &quot;評価の淵：うまくいった？（フィードバック・概念モデル）&quot; },
+    { &quot;from&quot;: &quot;outcome&quot;, &quot;to&quot;: &quot;sender&quot;, &quot;kind&quot;: &quot;iteration&quot;, &quot;style&quot;: &quot;dashed&quot;, &quot;label&quot;: &quot;作り手は結果を見て、目的と表現を直す（反復）&quot; }
+  ],
+  &quot;note&quot;: &quot;直線的な認知過程を実証したモデルではなく、設計を見直すための枠組み〔G〕&quot;
+}</code></pre></details>
+
+<figure class="vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-label="受け手に届くのはシステムイメージだけ。2つの淵を埋めるのも、そこに置いた手がかり" style="font-family:inherit;width:100%;height:auto"><defs><marker id="m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted,#6e6e73)"/></marker><marker id="m-arrow-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent,#0a66d8)"/></marker></defs><text x="24" y="32" font-size="14" font-weight="600" text-anchor="start" style="fill:var(--ink,#1d1d1f)">受け手に届くのはシステムイメージだけ。2つの淵を埋めるのも、そこに置いた手がかり</text><rect x="24" y="72" width="154" height="88" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="101.0" y="102" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">送り手</text><text x="101.0" y="124" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">目的・概念モデル</text><rect x="210" y="72" width="154" height="88" rx="8" style="fill:var(--accent,#0a66d8);fill-opacity:.12;stroke:var(--accent,#0a66d8);stroke-width:2"/><text x="287.0" y="102" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">システムイメージ</text><text x="287.0" y="124" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">言語・視覚</text><text x="287.0" y="142" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">構造・挙動</text><rect x="396" y="72" width="154" height="88" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="473.0" y="102" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">受け手</text><text x="473.0" y="124" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">注意→知覚</text><text x="473.0" y="142" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">→解釈→理解</text><rect x="582" y="72" width="154" height="88" rx="8" style="fill:none;stroke:var(--edge,#c7c7cc);stroke-width:1.25"/><text x="659.0" y="102" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">行動と結果</text><text x="659.0" y="124" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">判断・操作</text><text x="659.0" y="142" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">・確認</text><path d="M180 116.0L208 116.0" style="fill:none;stroke:var(--muted,#6e6e73);stroke-width:1.25" marker-end="url(#m-arrow)"/><path d="M366 116.0L394 116.0" style="fill:none;stroke:var(--muted,#6e6e73);stroke-width:1.25" marker-end="url(#m-arrow)"/><path d="M552 116.0L580 116.0" style="fill:none;stroke:var(--muted,#6e6e73);stroke-width:1.25" marker-end="url(#m-arrow)"/><text x="473.0" y="186" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">実行の淵：どうすればできる？（手がかり・対応・制約）</text><path d="M287.0 198L659.0 198" style="fill:none;stroke:var(--accent,#0a66d8);stroke-width:1.25" marker-end="url(#m-arrow-acc)"/><text x="473.0" y="236" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--ink,#1d1d1f)">評価の淵：うまくいった？（フィードバック・概念モデル）</text><path d="M659.0 248L287.0 248" style="fill:none;stroke:var(--accent,#0a66d8);stroke-width:1.25" marker-end="url(#m-arrow-acc)"/><path d="M699.0 160V284H101.0V164" style="fill:none;stroke:var(--muted,#6e6e73);stroke-width:1.25;stroke-dasharray:4 4" marker-end="url(#m-arrow)"/><text x="380" y="306" font-size="11.5" font-weight="400" text-anchor="middle" style="fill:var(--muted,#6e6e73)">作り手は結果を見て、目的と表現を直す（反復）</text></svg><figcaption>統合コミュニケーションモデル · システムイメージと2つの淵</figcaption></figure>
+<h3>3.1 言語と視覚の分担</h3>
+<ul>
+<li>得意分野〔G〕：言語は定義・理由・条件・例外・具体的な指示・抽象概念・正確な値に強い。視覚は全体像・位置・大小・優先度・パターン・傾向・動き・印象に強い。重なる部分も大きく、文字そのものも視覚の要素（VIS-channels、VIS-compare）</li>
+<li>分担の原則〔C〕：まず形で「どこで・どう」を伝え、言葉は「なぜ・次に何を・それは何という名か」を担う。手書きの貼り紙が要る時点で設計の失敗とみなすノーマン [N1] と、言葉で解けない頻発エラーは操作を見直す合図とする HIG [A3] は、どちらも<strong>言葉を、形の失敗の後始末に使わない</strong>という点で一致する</li>
+<li>冗長化〔統合〕：状態・操作可能性・危険は、言葉・形・色・音・触覚のうち2経路以上で届ける。色や動きだけに意味を持たせない [A10][A13][A16]</li>
+</ul>
+<h1>PART 1｜ドン・ノーマン（層ごと）</h1>
+<p>背景：認知科学者。1993年に UCSD を離れて Apple Fellow として入社し、全社横断の「User Experience Architect's Office」を作った（職名に "User Experience" が入った最初の例とされる）。のちに Advanced Technology Group の VP [N11]。</p>
+<h2>1-1｜目的・思想</h2>
+<ul>
+<li><strong>デザインはコミュニケーション</strong>：取っ手やつまみの配置は、機能であると同時にメッセージ。本当の対話は作り手と使い手の間にあり、技術はその媒体（de Souza の記号論的エンジニアリングを引いて）[N3]</li>
+<li><strong>伝えたつもりではなく、受け手にできた理解で評価する</strong>〔G〕[N1][N3]</li>
+<li><strong>悪いのは人ではなく設計</strong>：DOET 第5章の題は「ヒューマンエラー？いや、悪いデザイン」[N1]</li>
+<li><strong>人間中心設計の4原則</strong>：人を中心に置く／正しい問題（根本原因）を解く／すべてはシステム／小さく単純な介入を繰り返す。近年は humanity-centered design を唱える [N10]</li>
+</ul>
+<h2>1-2｜認知</h2>
+<ul>
+<li><strong>3つのモデル</strong>：作り手の概念モデル →（製品になった）システムイメージ → 使い手のメンタルモデル。システムイメージには外観だけでなく、説明書・ラベル・Webサイト・過去の経験まで入る [N1]（VIS-system）</li>
+<li><strong>概念モデルは「目的に十分で、正しく予測できる」ことが大事</strong>。技術の事実を全部見せる必要はない。たとえばクラウド保存の説明にサーバーの内部は要らないが、同期とバックアップの違いは必要なら書く〔G〕[N1]（VIS-structure）</li>
+<li><strong>知識の置き場所</strong>：頭の中の知識（記憶・経験）と世界の中の知識（ラベル・案内・図・手がかり）。必要な知識を使う場所に置き、記憶だけに頼らせない [N1]（VIS-knowledge）</li>
+<li><strong>行為の7段階と2つの淵</strong>：目標 → 計画 → 特定 → 実行 → 知覚 → 解釈 → 比較。前半が実行の淵、後半が評価の淵。必ず一方向に進むわけではない [N1]（VIS-action）。画像生成で「どこを押す？」と「今何をしている？」は別の問題〔G〕</li>
+<li><strong>感情の3レベル</strong>：本能（第一印象）・行動（使い心地）・内省（意味・自己像）。互いに作用し、この順に進むとは限らない [N2]（VIS-emotion）</li>
+</ul>
+<h2>1-3｜原則</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>原則</th>
+<th>受け手の疑問〔G〕</th>
+<th>言語情報での現れ〔C〕</th>
+<th>視覚情報での現れ〔C〕</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>発見可能性</td>
+<td>何ができる？</td>
+<td>機能名・メニュー項目が見つかる</td>
+<td>操作できる場所が見える</td>
+</tr>
+<tr>
+<td>フィードバック</td>
+<td>何が起きた？</td>
+<td>受付・進捗・結果・失敗・次の手を言う</td>
+<td>変化・アニメーション・ハイライト</td>
+</tr>
+<tr>
+<td>概念モデル</td>
+<td>どういう仕組み？</td>
+<td>理由の説明、用語の一貫性</td>
+<td>全体と部分・因果が見えるレイアウト</td>
+</tr>
+<tr>
+<td>アフォーダンス</td>
+<td>実際に何ができる？</td>
+<td>（言葉は持たない）</td>
+<td>形・素材そのもの</td>
+</tr>
+<tr>
+<td>シグニファイア</td>
+<td>どうすればいい？</td>
+<td>「押す」「引く」「出口」の表示</td>
+<td>ボタンらしい形、スクロールバー</td>
+</tr>
+<tr>
+<td>マッピング</td>
+<td>何が何に対応？</td>
+<td>「左」「上」など対応を言い当てる語</td>
+<td>空間的に対応した配置</td>
+</tr>
+<tr>
+<td>制約</td>
+<td>何ができない？</td>
+<td>入力形式のヒント、制約の理由と代わりの手段</td>
+<td>物理・論理的に選べない形</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>アフォーダンスとシグニファイアを分ける</strong>：アフォーダンスは「何が可能か」、シグニファイアは「どこで・どう行うか」。ノーマンは後年、必要なのはシグニファイアだと書き、意図的か偶然かを問わず知覚できる手がかり全般をそう呼んだ。<strong>ラベルや文言はシグニファイアの一種</strong> [N4]。ボタンらしい見た目（シグニファイア）と、実際に押せること（アフォーダンス）は別〔G〕</li>
+<li><strong>技術に依存しない7原則</strong>（ノーマンとニールセン、2010年）：見えること（シグニファイア）、フィードバック、一貫性（標準に従う）、取り返しがつく操作（取り消し）、発見可能性（メニューを順に見ればすべての操作が見つかる）、画面の大小をまたいで使えること、確実に動くこと。ジェスチャー中心の操作は見えない、標準がない、取り消しにくい、と批判した [N8]</li>
+<li><strong>複雑さと混乱は別</strong>：不要な複雑さは取り除き、必要な複雑さは整理する。見た目だけ簡素にして手がかりを消さない〔G〕[N5][N6]</li>
+</ul>
+<p>（VIS-door、VIS-mapping、VIS-feedback）</p>
+<h2>1-4｜構造</h2>
+<ul>
+<li>知識を世界の側に置く（ラベル・配置・制約）と、記憶の負担が下がる [N1]</li>
+<li>操作子は操作対象と空間的に対応させる（自然なマッピング）[N1]</li>
+<li>制約は物理・文化・意味・論理の4種で組み合わせる [N1]</li>
+<li>人は論理より物語で理解する。設計の理由や筋道を説明すると概念モデルが作りやすい [N3]</li>
+</ul>
+<h2>1-5｜表現</h2>
+<ul>
+<li>文言はシグニファイアとして使う。ただし手書きの貼り紙が必要になったら、モノが自分で語れていない徴候 [N1]</li>
+<li>状態だけでなく理由を伝える。メニューのグレーアウトは「使えない」は伝えても「なぜ」は伝えない [N3]</li>
+<li>フィードバックは即時で情報を持つこと。多すぎても害（常に口を出す「後部座席の運転手」）[N1]</li>
+<li>エラーは<strong>スリップ</strong>（意図は正しいが実行を誤る）と<strong>ミステイク</strong>（目標・計画が誤り）に分ける。スリップは制約・確認・取り消しで、ミステイクはより良い概念モデルと説明で防ぐ。エラー文は「どう直すか」を示す（実践ルールは [S1] などの二次情報による整理）</li>
+</ul>
+<h2>1-6｜仕様と評価（事例）</h2>
+<ul>
+<li>ノーマン・ドア：押し板は「押す」、取っ手は「引く」を伝える。逆を付けて「押す」と貼るのは失敗の上塗り [N1]（VIS-door）</li>
+<li>コンロのつまみ：並びが火口と対応していればラベルなしで迷わない [N1]（VIS-mapping）</li>
+<li>スクロールバーと栞：位置と長さを示すシグニファイア（栞は偶然のもの）[N4]</li>
+<li>深夜3時に鳴る食洗機：過剰なフィードバック [N1]</li>
+<li>iOS キーボードのシフト表示：大文字状態を黒白の矢印だけで示した点を、2015年に曖昧なシグニファイアとして批判（iOS 9 で改善と本人らが言及）[N9]</li>
+<li>評価は、実際の受け手が自分の言葉で説明できるか、探せるか、操作を終えられるかを観察する〔G〕[N10]</li>
+</ul>
+<h1>PART 2｜Apple（層ごと）</h1>
+<p>系譜：1992年版 Macintosh HIG はメタファー・直接操作・See-and-Point・一貫性・WYSIWYG などを原則にした [A19]。iOS 7 以降は Clarity／Deference／Depth が広く知られ、2025年の Liquid Glass では「階層・調和・一貫性」が掲げられた [A17]。2026年6月8日に HIG の Design principles に8原則が再導入された [A1]。</p>
+<h2>2-1｜目的・思想</h2>
+<ul>
+<li>長く残る設計は、人の考え方・感じ方・関わり方への深い理解に基づく。原則は唯一の正解ではなく、優先順位を秤にかける道具 [A1]</li>
+<li>言葉は UX の不可欠な要素。言語というレンズで設計する [A3]</li>
+<li>設計とは意図を持って作ること。機能はどれも利用者の時間・注意・信頼を使うので、何を作るかは何を作らないかの選択でもある [A2]</li>
+<li>Responsibility：プライバシーと安全。許可は起動直後ではなく、理由が分かる場面で、必要な分だけ、目的を添えて求める。機能がどう悪用され、誰が傷つきうるかを考える [A1][A2]</li>
+</ul>
+<h2>2-2｜認知</h2>
+<ul>
+<li><strong>PACE</strong>：Purpose（その画面で最も伝えるべきこと）・Anticipation（次に来る疑問と行動）・Context（何をしている最中か、注意がどれだけ残っているか）・Empathy（平易な言葉、文化・能力・ローカライズ）[A4]（VIS-pace）</li>
+<li><strong>受け手の疑問から順番を決める</strong>：これは何？→メリットは？→仕組みは？→どう使う？→問題が起きたら？〔G〕（VIS-questions）。場面ごとの優先も変わる：初回は概要と案内、操作中は短く具体的に、エラー時は原因・影響・解決〔G〕</li>
+<li><strong>Voice と Tone</strong>：声はブランドと価値観の一定の表現、トーンは状況に合わせた調整。Apple 自身の声の4性質は明快・簡潔・親しみ・役立つで、場面に応じて強弱をつける（例：通信が切れた通知は明快さと役立ちを上げ、親しみを下げる）[A5]。声を決める手順は、アプリを人に見立てて形容詞を出し、まとめて主な属性を選ぶ [A5]</li>
+</ul>
+<h2>2-3｜原則：8つの設計原則（2026）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>原則</th>
+<th>一言（HIG）</th>
+<th>言語情報での現れ</th>
+<th>視覚情報での現れ</th>
+<th>講演での補足 [A2]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>意味あるものを作る</td>
+<td>各画面で一番伝えたいことを見出しに</td>
+<td>最重要の機能に焦点を絞る</td>
+<td>作る前に目的を確かめる</td>
+</tr>
+<tr>
+<td>Agency</td>
+<td>自分のやり方でやらせる</td>
+<td>何が起きているかを知らせる</td>
+<td>自由に移動でき、ミスから戻れる</td>
+<td>取り消しやすくして「許す」。割り込みは破壊的な操作の確認に絞る</td>
+</tr>
+<tr>
+<td>Responsibility</td>
+<td>人の最善の利益のために</td>
+<td>許可の理由、データの用途を明示</td>
+<td>透明性・プライバシーの可視化</td>
+<td>許可はタイミングと必要性。悪用を想定する</td>
+</tr>
+<tr>
+<td>Familiarity</td>
+<td>知っていることの上に築く</td>
+<td>用語と言語パターンの一貫性</td>
+<td>見た目と挙動の一貫性、明確なフィードバック</td>
+<td>メタファーは具体すぎず抽象すぎず。見知ったアイコンを別の意味に使わない</td>
+</tr>
+<tr>
+<td>Flexibility</td>
+<td>多様な文脈と必要に適応</td>
+<td>平易な言葉、ローカライズ、VoiceOver</td>
+<td>Dynamic Type、多様な入力、文脈の保持</td>
+<td>家・ランニング・運転で操作を変える。並べ替え・非表示を許す</td>
+</tr>
+<tr>
+<td>Simplicity</td>
+<td>明快で率直に</td>
+<td>必要な語だけ選ぶ</td>
+<td>階層を確立、認識しやすいコントロール</td>
+<td>シンプル≠ミニマル。文脈を足すことがシンプルになる場合もある</td>
+</tr>
+<tr>
+<td>Craft</td>
+<td>細部まで気を配る</td>
+<td>正確な言葉</td>
+<td>美しいビジュアル、滑らかな動き</td>
+<td>すぐ返る自然なフィードバック。ずれ・もたつきは手抜きの徴</td>
+</tr>
+<tr>
+<td>Delight</td>
+<td>人間らしく</td>
+<td>エラー文も「らしさ」の瞬間</td>
+<td>装飾と喜びを混同しない</td>
+<td>紙吹雪を足すことではない。感じてほしい感情を決めて設計で支える</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>HIG は Simplicity の説明で「シンプルさはミニマリズムではない」と明記している [A1]</li>
+<li>Agency・Familiarity・Craft の中身（状況を知らせる、回復できる、明確ですぐ返るフィードバック）は、ノーマンが2015年に「Apple が失った」と批判した原則とほぼ重なる。Apple が批判を受けて変えたと述べた一次情報は無く、因果は不明〔C〕[N9][A1][A2]</li>
+</ul>
+<h2>2-4｜構造</h2>
+<ul>
+<li><strong>構造 → ナビゲーション → 内容 → 視覚</strong> の順で考える（WWDC25 の講演の順番）[A8]（VIS-architecture）</li>
+<li>構造：どの画面も「今どこ？」「何ができる？」「次にどこへ？」に答える。機能と流れを全部書き出し、要らないものを削り、分かりにくい名前を直し、まとめる</li>
+<li>ナビゲーション：タブは移動のためで、操作のためではない。タブを増やすほど判断が増える。画面ごとの題と、必要な操作だけのツールバー</li>
+<li>内容：種類の違う内容は分ける。段階的開示で最初は少しだけ見せる。時期・進み具合・傾向でまとめる</li>
+<li>視覚：一番大事なものに目が行く「視覚の錨」をサイズとコントラストで作る</li>
+<li><strong>読み順と空間の文法</strong>：上から下、先頭側から末尾側。整列は関連、インデントは従属、余白・コンテナ・区切り線はグループ [A11]（VIS-layout）</li>
+<li><strong>段階的開示</strong>：選択肢が多すぎるときは、ディスクロージャー・メニュー・ネストで減らす [A11]。ただし重要な操作・リスク・価格・条件は隠さず、詳細があることも伝える〔G〕（VIS-disclosure）</li>
+<li><strong>2層構造</strong>：Liquid Glass は操作とナビゲーションの「機能レイヤー」として内容の上に浮く。内容レイヤーには標準マテリアルを使い、Liquid Glass を使わない [A12]</li>
+<li><strong>意味で定義された色</strong>：システムカラーは見た目ではなく役割で決まる（ラベルの primary〜quaternary、背景の primary〜tertiary、リンク、区切り線）。意味を別の用途に転用しない [A10]</li>
+<li><strong>命名の3基準</strong>：アプリに馴染む／期待を正しく設定する／どこでも通用する。文脈で重みを変える [A7]</li>
+<li><strong>製品ページの流れ</strong>（観察からの再構成。公式理論ではない）：注目 → 価値 → 説明 → 証拠 → 決定〔G〕[A20]（VIS-marketing）</li>
+</ul>
+<h2>2-5｜表現</h2>
+<p><strong>言語情報</strong></p>
+<ul>
+<li>ボタン・リンクは動詞で。気の利いた言い回しより明快さ。「ここをクリック」ではなく行き先を説明する [A3]</li>
+<li>大文字化の規則は UI 要素の種類ごとに決めて統一 [A3]</li>
+<li>流れの語を固定：開始「Get Started」、途中「Continue」か「Next」、完了「Done」[A3]</li>
+<li>所有代名詞は控えめに、「we」は使わない [A3]</li>
+<li>デバイスに合う語（タッチ端末で「click」と書かない）[A3]</li>
+<li>空の画面には次の一手とボタン [A3]</li>
+<li>エラーは問題のすぐ近くに、責めず、直し方を示す。「おっと！」は不誠実に響く。言葉で解けない頻発エラーは操作を見直す [A3][A4]</li>
+<li>設定ラベルは ON で何が起きるかだけ書く。設定の場所は文章で説明せずリンクを置く [A3]</li>
+<li>入力欄は例で導き、禁止より指示 [A3]</li>
+<li>伝える手段（通知・アラート・アクションシート）は緊急度で選ぶ [A3]</li>
+<li>アラートは具体的な題、本文で結果、ボタンは具体的な動作名 [A4]</li>
+<li>埋め草を削る、繰り返さない、理由を先に、ワードリストを作る [A6]。ただし短さのために条件・不確実性・理由を削らない〔G〕</li>
+</ul>
+<p><strong>視覚情報</strong></p>
+<ul>
+<li>文字：書体の数を絞り、サイズ・ウェイト・色で階層を作る。Ultralight・Thin・Light は避ける。システムのテキストスタイルを使うと Dynamic Type に対応でき、拡大しても階層が保たれる [A9][A8]（VIS-typography）</li>
+<li>画像の上の文字は、読みにくいときに薄いグラデーションかぼかしを敷く [A8]</li>
+<li>色：同じ色に別の意味を持たせない。色だけで区別・操作可能性・重要情報を伝えない。文化差に配慮。ライト・ダーク・高コントラストを全部用意。Liquid Glass への着色は主要アクションや状態だけ、文字ではなく背景に。アクセントカラーは控えめに [A10][A8]（VIS-color）</li>
+<li>アイコン：見知った記号を使い、馴染みのない機能や重大な操作には名前を併記 [A8]〔G〕（VIS-icons）。SF Symbols は隣のテキストとウェイトを揃え、可変カラーは変化に、奥行きは階層レンダリングで [A14]</li>
+<li>グラフ：一般的な種類（棒・折れ線）を優先。題・副題・注釈で一番大事なことを言葉にする。すべてのデータをグラフにする必要はなく、分析を助けないなら一覧や表にする。同じ目的のグラフは様式を揃える [A15]（VIS-chart、VIS-compare）</li>
+<li>動き：目的のある動きだけ。動きを唯一の伝達手段にしない（触覚・音で補う）。フィードバックの動きは短く正確に、操作の向きに合わせる。頻繁な操作には動きを足さない。動きの終わりを待たせない [A16]（VIS-motion）</li>
+<li>フィードバック：重要度と割り込みの強さを一致させる。状態は対象のそばに控えめに。予期しない取り返しのつかない損失だけ警告し、期待どおりの削除は警告しない。実行できないときは理由を示す [A13]</li>
+</ul>
+<h2>2-6｜仕様と評価</h2>
+<p><strong>文言の実例（Apple の英語原文）</strong>[A3][A4][A7]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>場面</th>
+<th>避ける</th>
+<th>推奨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ボタン</td>
+<td>Let's do it!</td>
+<td>Send</td>
+</tr>
+<tr>
+<td>ナビゲーション名</td>
+<td>Your Favorites</td>
+<td>Favorites</td>
+</tr>
+<tr>
+<td>読み込み失敗</td>
+<td>We're having trouble loading this content.</td>
+<td>Unable to load content</td>
+</tr>
+<tr>
+<td>パスワード</td>
+<td>That password is too short</td>
+<td>Choose a password with at least 8 characters</td>
+</tr>
+<tr>
+<td>名前入力</td>
+<td>Don't use numbers or symbols／Invalid name</td>
+<td>Use only letters for your name</td>
+</tr>
+<tr>
+<td>確認アラートの題</td>
+<td>Confirm Cancellation</td>
+<td>Cancel Platinum Subscription?</td>
+</tr>
+<tr>
+<td>確認アラートのボタン</td>
+<td>Yes／No</td>
+<td>Cancel Subscription／Keep Subscription</td>
+</tr>
+<tr>
+<td>残高の名称（Apple Cash）</td>
+<td>Spending Power／Current Funds</td>
+<td>Balance</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>日本語の作例（Gやんの作例。Apple の原文ではない）</strong>〔G〕</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>改善前</th>
+<th>改善後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>エラーが発生しました</td>
+<td>インターネットに接続できません（原因が分かっている場合）</td>
+</tr>
+<tr>
+<td>保存処理を実行してください</td>
+<td>保存してください</td>
+</tr>
+<tr>
+<td>OK</td>
+<td>ファイルを削除</td>
+</tr>
+<tr>
+<td>画像・写真・ピクチャを混用</td>
+<td>同じ概念は同じ語</td>
+</tr>
+<tr>
+<td>カメラを許可してください</td>
+<td>QRコードを読み取るためにカメラを許可してください</td>
+</tr>
+<tr>
+<td>入力内容が間違っています</td>
+<td>メールアドレスの形式を確認してください</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>トーンの例</strong>：転倒検知は率直で真剣、ムーブの記録更新は軽く祝う [A3]。フィットネスの達成は親しみを上げ、心拍の警告は明快さを上げる [A5]</p>
+<p><strong>視覚の仕様値</strong> [A9][A10][A11][A12]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iOS／iPadOS 本文の標準・最小サイズ</td>
+<td>17pt／11pt</td>
+</tr>
+<tr>
+<td>macOS 本文の標準・最小サイズ</td>
+<td>13pt／10pt</td>
+</tr>
+<tr>
+<td>iOS 既定サイズの Large Title・Body</td>
+<td>34pt（行送り41）・17pt（行送り22）</td>
+</tr>
+<tr>
+<td>明るい背景上の clear Liquid Glass</td>
+<td>35% の暗いディミング層を検討</td>
+</tr>
+<tr>
+<td>tvOS のセーフエリア</td>
+<td>上下60pt・左右80pt</td>
+</tr>
+<tr>
+<td>visionOS のボタン間隔</td>
+<td>中心間60pt以上</td>
+</tr>
+<tr>
+<td>株価チャートの「上昇」の色</td>
+<td>英語圏は緑、中国語圏は赤（文化差の例）</td>
+</tr>
+</tbody>
+</table></div>
+<h1>PART 3｜統合の提案（クラやん版）</h1>
+<h2>3.1 統合12原則</h2>
+<p>Gやん案の12原則〔G〕を土台に、クラやん案の対応表〔C〕と2026年の8原則・ノーマンの7原則・2010年の7原則を当てて組み直した〔統合〕。Gやん案との違い：責任（Responsibility）を横断の制約から独立した原則にした／フィードバックと回復を分けた／「明快性」と「必要十分性」を「必要十分と明快」にまとめた。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>原則</th>
+<th>判断基準</th>
+<th>言語での実装</th>
+<th>視覚での実装</th>
+<th>主な層</th>
+<th>由来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP01</td>
+<td>目的</td>
+<td>何を理解・判断・実行できるようにするかを1文で言える</td>
+<td>見出しが一番伝えたいこと</td>
+<td>視覚の錨が一番大事なもの</td>
+<td>1</td>
+<td>A1 Purpose、A4 Purpose、G P01</td>
+</tr>
+<tr>
+<td>IP02</td>
+<td>受け手と文脈</td>
+<td>知識・状況・感情・能力・注意の残量に合っている</td>
+<td>疑問の順に並べる、平易な語</td>
+<td>状況に合う量と大きさ</td>
+<td>2</td>
+<td>N11、A4、A1 Flexibility、G P02・P10</td>
+</tr>
+<tr>
+<td>IP03</td>
+<td>見つけられる</td>
+<td>必要な情報と操作が、探さずに見つかる</td>
+<td>機能名・メニュー項目</td>
+<td>操作できる場所が見える</td>
+<td>3</td>
+<td>N1、N8、G P06</td>
+</tr>
+<tr>
+<td>IP04</td>
+<td>手がかりが明確</td>
+<td>「どこで・どう」が曖昧でない</td>
+<td>動詞のラベル、行き先を言うリンク</td>
+<td>ボタンらしい形、アイコン＋ラベル</td>
+<td>5</td>
+<td>N4、A3、G P03</td>
+</tr>
+<tr>
+<td>IP05</td>
+<td>仕組みが分かる</td>
+<td>全体と部分、因果、対応が予測できる</td>
+<td>理由・筋道の説明</td>
+<td>対応した配置、関係の見える図</td>
+<td>2・4</td>
+<td>N1、N3、G P05</td>
+</tr>
+<tr>
+<td>IP06</td>
+<td>慣習と一貫性</td>
+<td>同じ意味は同じ語・形・色・操作。見知ったものの意味を変えない</td>
+<td>用語リスト、流れの語の固定</td>
+<td>同じ見た目は同じ挙動、同じ位置</td>
+<td>4</td>
+<td>A1 Familiarity、N8、G P07・P08</td>
+</tr>
+<tr>
+<td>IP07</td>
+<td>階層</td>
+<td>重要度と、順番・強弱が一致している</td>
+<td>重要なことを先に</td>
+<td>サイズ・ウェイト・コントラスト・余白</td>
+<td>4・5</td>
+<td>A8、A9、A11、G P04</td>
+</tr>
+<tr>
+<td>IP08</td>
+<td>必要十分と明快</td>
+<td>要らないものは削り、要る複雑さは整理する。シンプル≠ミニマル</td>
+<td>埋め草を削る、条件と理由は残す</td>
+<td>段階的開示、ただし重要なことは隠さない</td>
+<td>4・5</td>
+<td>A1 Simplicity、N5、N6、A6、G P03・P09</td>
+</tr>
+<tr>
+<td>IP09</td>
+<td>フィードバック</td>
+<td>受付・進捗・結果・失敗・理由が、重要度に合った強さで返る</td>
+<td>状態・結果・理由の文言</td>
+<td>対象のそばの状態表示、短く正確な動き</td>
+<td>3・5</td>
+<td>N1、A13、A2 Craft、G P12</td>
+</tr>
+<tr>
+<td>IP10</td>
+<td>回復と主体性</td>
+<td>自由に動け、取り消せ、誤りは防がれ、起きても直し方が分かる</td>
+<td>責めずに直し方を示すエラー</td>
+<td>取り消し・戻る、破壊的操作の確認</td>
+<td>3</td>
+<td>A1 Agency、N8、N1（スリップ／ミステイク）、G P12</td>
+</tr>
+<tr>
+<td>IP11</td>
+<td>誰にでも届く</td>
+<td>色・動き・音だけに頼らず、2経路以上で届く。文字の拡大でも崩れない</td>
+<td>VoiceOver の説明、代替テキスト</td>
+<td>Dynamic Type、コントラスト、触覚・音</td>
+<td>全層</td>
+<td>A1 Flexibility、A10、A16、G P11</td>
+</tr>
+<tr>
+<td>IP12</td>
+<td>責任と誠実さ</td>
+<td>安全・プライバシー・透明性を見た目のために犠牲にしない。喜びを装飾と混同しない</td>
+<td>許可の理由、データの用途</td>
+<td>誇張しない、紙吹雪で飾らない</td>
+<td>1・全層</td>
+<td>A1 Responsibility・Delight・Craft、N2、G P01・P12 の注記</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gやん案の P01〜P12 との対応：P01→IP01／P02→IP02／P03→IP04・IP08／P04→IP07／P05→IP05／P06→IP03／P07→IP06／P08→IP06／P09→IP08／P10→IP02／P11→IP11／P12→IP09・IP10。Gやん案が「全層の制約」とした責任・安全・プライバシーは IP12 として独立させた。</p>
+<h2>3.2 制作の手順</h2>
+<p>Gやん案の8ステップ〔G〕に、WWDC25 の 構造→ナビゲーション→内容→視覚 [A8] と、各ステップで見る原則を重ねた〔統合〕（VIS-workflow）。8 で問題が見つかったら、問題のある層まで戻る。</p>
+<ol>
+<li><strong>目的を決める</strong>（層1・IP01）：受け手が理解・判断・実行できるようになることを1文で</li>
+<li><strong>受け手を知る</strong>（層2・IP02）：前提知識・専門性・環境・注意の残量・次の疑問</li>
+<li><strong>情報を分ける</strong>（層4・IP05）：主題・定義・理由・構造・例・根拠・条件・行動。機能と流れを全部書き出して削り、名前を直し、まとめる [A8]</li>
+<li><strong>優先順位と構造を決める</strong>（層4・IP07）：最重要・次・詳細。ナビゲーションの骨組み [A8]</li>
+<li><strong>概念モデルを組む</strong>（層2・4・IP05）：全体と部分、因果、対応</li>
+<li><strong>表現手段を選ぶ</strong>（層5・3.3 の表）</li>
+<li><strong>言語と視覚を作る</strong>（層5・6・IP04・IP06・IP11）：文言、文字の階層、色、グリッド、UI</li>
+<li><strong>確かめて直す</strong>（層6・IP09・IP10）：実際の受け手で、理解・行動・回復を観察する</li>
+</ol>
+<h2>3.3 表現手段の選び方</h2>
+<p>先に受け手の疑問、関係の種類、必要な精度、利用の状況を決めてから選ぶ。図が増えるだけなら文章の方がよいこともある〔G〕。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>情報の性質</th>
+<th>合う表現</th>
+<th>補足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>概念・定義</td>
+<td>短い文＋例</td>
+<td></td>
+</tr>
+<tr>
+<td>全体構造</td>
+<td>構造図・概念マップ</td>
+<td></td>
+</tr>
+<tr>
+<td>因果</td>
+<td>ラベル付き矢印の図</td>
+<td>矢印は関係の種類を書き、データの経路と誤解させない〔G〕</td>
+</tr>
+<tr>
+<td>時系列</td>
+<td>タイムライン</td>
+<td></td>
+</tr>
+<tr>
+<td>分岐のある処理</td>
+<td>フローチャート</td>
+<td></td>
+</tr>
+<tr>
+<td>人の手順</td>
+<td>番号付きの手順</td>
+<td></td>
+</tr>
+<tr>
+<td>複数対象の比較</td>
+<td>比較表</td>
+<td></td>
+</tr>
+<tr>
+<td>数値の大小</td>
+<td>棒グラフ</td>
+<td>棒は0起点</td>
+</tr>
+<tr>
+<td>時間的な変化</td>
+<td>折れ線</td>
+<td>一般的な種類を優先 [A15]</td>
+</tr>
+<tr>
+<td>構成比</td>
+<td>積み上げ棒、項目が少なければ円</td>
+<td></td>
+</tr>
+<tr>
+<td>空間</td>
+<td>地図・模式図</td>
+<td></td>
+</tr>
+<tr>
+<td>外見・質感</td>
+<td>写真・イラスト</td>
+<td></td>
+</tr>
+<tr>
+<td>動作・形の変化</td>
+<td>動画・アニメーション</td>
+<td>動きだけに意味を持たせない [A16]</td>
+</tr>
+<tr>
+<td>条件・例外・注意</td>
+<td>はっきりした文章・ラベル</td>
+<td></td>
+</tr>
+<tr>
+<td>行動・選択</td>
+<td>ボタン・入力欄</td>
+<td>動詞のラベル [A3]</td>
+</tr>
+<tr>
+<td>分析を助けない一覧</td>
+<td>一覧や表（並べ替え・検索できる形）</td>
+<td>すべてのデータをグラフにしない [A15]</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3.4 両者の緊張関係</h2>
+<ol>
+<li><strong>美しさと発見可能性</strong>：2010年にノーマンとニールセンはジェスチャー中心の操作を「使いやすさの後退」と呼び [N8]、2015年にはノーマンと Tognazzini が、Apple は見た目の単純さを優先して発見可能性・フィードバック・回復・可読性を失ったと批判した [N9]。2026年の8原則と講演には、回復・明確なフィードバック・装飾と喜びの区別が並ぶ [A1][A2]。両者が競合したら、受け手の目的・安全・理解で決める〔G〕</li>
+<li><strong>シンプルさの意味</strong>：ノーマンは2007〜2008年に、人は機能を求めるので設計者の仕事は複雑さを管理することだと論じた [N5][N6]。Apple も「シンプル≠ミニマル」と明記し、機能を1か所に隠すのはミニマルに見えてもシンプルではないと講演で言う [A1][A2]。両者は「減らす」ではなく「複雑さを整理して見せる」で一致する</li>
+<li><strong>Liquid Glass と可読性</strong>：半透明のコントロールは可読性とのトレードオフを抱える。HIG は regular／clear の使い分け、35%のディミング、透明度を下げる設定への対応で緩和している [A12]。ノーマン本人の見解は見つからなかった（不明）。外部の批判は [S3]（二次情報）</li>
+<li><strong>言葉の位置づけ</strong>：ノーマンはモノが自分で語ることを第一に置き、Apple は言葉を体験の部品として UX ライターが設計する。統合すると「形で『どこで・どう』、言葉で『なぜ・次に・名前』。言葉が増え続けるなら形に戻る」〔C〕</li>
+</ol>
+<h2>3.5 チェックリスト（6層・24項目）</h2>
+<p>Gやん案の23項目〔G〕とクラやん案の7項目〔C〕を6層で並べ直し、重なりをまとめた〔統合〕。点数ではない。重要な失敗を合計で相殺しない〔G〕。</p>
+<p><strong>1 目的・思想</strong></p>
+<ul>
+<li class="task"><input type="checkbox" aria-label="チェック"> 受け手が何を理解・判断・実行できるようになるか、1文で言える（IP01）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 受け手が得る価値が決まっている（IP01）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 安全・プライバシー・必要な情報を、見た目のために削っていない（IP12）</li>
+</ul>
+<p><strong>2 認知</strong></p>
+<ul>
+<li class="task"><input type="checkbox" aria-label="チェック"> 受け手の知識・目的・状況・注意の残量を考えた（IP02）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 受け手の疑問の順に並んでいる（IP02）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 全体と部分の関係が分かる（IP05）</li>
+</ul>
+<p><strong>3 原則</strong></p>
+<ul>
+<li class="task"><input type="checkbox" aria-label="チェック"> 何ができるか、何が起きたか、どう戻るかが見て分かる（IP03・IP09・IP10）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 取り消しや確認がある。割り込みは破壊的な操作だけ（IP10）</li>
+</ul>
+<p><strong>4 構造</strong></p>
+<ul>
+<li class="task"><input type="checkbox" aria-label="チェック"> 最重要の情報がすぐ見つかる（IP03・IP07）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 関連する情報がまとまっている（IP07）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 詳しい情報は必要なときに出せる。ただし重要な条件は隠れていない（IP08）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 用語リストと Voice／Tone が決まっている（IP06）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 機能（操作）と内容の層が見分けられる（IP06・IP07）</li>
+</ul>
+<p><strong>5 表現</strong></p>
+<ul>
+<li class="task"><input type="checkbox" aria-label="チェック"> 平易で具体的な言葉。専門用語には説明がある（IP02・IP04）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 同じ概念は同じ語。不要な繰り返しが無い（IP06・IP08）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 理由・背景・条件を書いた（IP05・IP08）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 場面に合ったトーン（IP02）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 視覚の強弱と重要度が一致している（IP07）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 余白・整列・グループに意味がある（IP07）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 色・アイコンの意味が一貫していて、色や動きだけに意味を頼っていない（IP06・IP11）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 操作の手がかりが、言葉・形・色の2経路以上で届く（IP04・IP11）</li>
+</ul>
+<p><strong>6 仕様と評価</strong></p>
+<ul>
+<li class="task"><input type="checkbox" aria-label="チェック"> 文言は動詞で具体的。エラー文は直し方を示す（IP04・IP10）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 文字サイズとウェイトが最小値を割っていない。拡大しても崩れない（IP11）</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 実際の受け手が目的を達成できるか確かめた。同じエラーが続くなら操作を見直した（IP09・IP10）</li>
+</ul>
+<h2>3.6 最上位の6つの問い</h2>
+<p>Gやん案の5つの問い〔G〕に、ノーマンの評価の淵と回復から1つ足した〔統合〕（VIS-essence を拡張）。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>問い</th>
+<th>中身</th>
+<th>主な原則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>何を意味する？</td>
+<td>IP04・IP05</td>
+</tr>
+<tr>
+<td>Relationship</td>
+<td>何と何が関係する？</td>
+<td>IP05・IP07</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>何が最重要？</td>
+<td>IP01・IP07</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>なぜ今必要？</td>
+<td>IP02</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>理解した結果、何ができる？</td>
+<td>IP03・IP04</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>うまくいったか分かる？違ったら戻れる？</td>
+<td>IP09・IP10</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3.7 スイスデザインとカタログへの接続（提案）</h2>
+<ul>
+<li>役割分担〔G〕：ノーマン＝理解の原理、Apple＝伝達と体験の設計、スイスデザイン＝グリッド・文字・空間の視覚の秩序。重なりはあるが、判断の分担として使える（VIS-swiss）</li>
+<li>6層との対応〔統合〕：スイスデザインは主に層5（表現の視覚側）と層6（グリッドや文字の具体値）を担う。あずまの決定（2026-12-06）でスイスデザインが土台になったので、層5・6の視覚の既定値はスイスデザイン、層1〜4の判断はこの統合原則、という分け方を提案する</li>
+<li>カタログの4本の柱への接続候補〔G〕：info＝静的な情報構造・優先度・伝え方、visual＝文字・色・形・余白、flow＝行動・ナビゲーション・状態、motion＝時間を使った表現。スキーマの変更提案ではない。抽象原則（IP01〜IP12）と、再利用できる具体パターン（カタログの項目）を混同しない</li>
+</ul>
+<h1>PART 4｜両案の扱いの記録</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>出所</th>
+<th>統合案での扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抽象度の6層</td>
+<td>G</td>
+<td>採用。名前を揃え、各層にノーマン／Apple／言語／視覚の列を付けた</td>
+</tr>
+<tr>
+<td>抽象度の5段（L1〜L5）</td>
+<td>C</td>
+<td>6層に吸収。「L3 で接続」は「原則の層で重なる」に修正</td>
+</tr>
+<tr>
+<td>統合ラダー図</td>
+<td>C</td>
+<td>6層で描き直した（VIS-ladder6）</td>
+</tr>
+<tr>
+<td>統合コミュニケーションモデル</td>
+<td>G</td>
+<td>採用。システムイメージと2つの淵を重ねて1枚にした（VIS-model）</td>
+</tr>
+<tr>
+<td>言語と視覚の相補性</td>
+<td>G</td>
+<td>採用。クラやん案の「後始末に使わない」と冗長化の原則を足した</td>
+</tr>
+<tr>
+<td>統合12原則</td>
+<td>G</td>
+<td>組み直して IP01〜IP12 に。対応は 3.1</td>
+</tr>
+<tr>
+<td>概念→実装の対応表</td>
+<td>C</td>
+<td>12原則の「言語での実装／視覚での実装」の列に吸収</td>
+</tr>
+<tr>
+<td>制作の8ステップ</td>
+<td>G</td>
+<td>採用。WWDC25 の順と各ステップの原則を足した</td>
+</tr>
+<tr>
+<td>表現手段の選択表</td>
+<td>G</td>
+<td>採用。HIG Charting data の注意を足した</td>
+</tr>
+<tr>
+<td>チェックリスト</td>
+<td>G 23項目＋C 7項目</td>
+<td>6層・24項目にまとめた</td>
+</tr>
+<tr>
+<td>最上位の5つの問い</td>
+<td>G</td>
+<td>採用。Recovery を足して6つに</td>
+</tr>
+<tr>
+<td>文言の対照（英語・Apple 原文）</td>
+<td>C</td>
+<td>そのまま採用</td>
+</tr>
+<tr>
+<td>日本語の作例</td>
+<td>G</td>
+<td>採用。Apple の原文ではないと明記したまま</td>
+</tr>
+<tr>
+<td>視覚の仕様値</td>
+<td>C</td>
+<td>そのまま採用</td>
+</tr>
+<tr>
+<td>2015年批判と2026年8原則の対応</td>
+<td>C</td>
+<td>採用。因果は不明のまま</td>
+</tr>
+<tr>
+<td>製品ページの流れ</td>
+<td>G</td>
+<td>採用。観察からの再構成と明記したまま</td>
+</tr>
+<tr>
+<td>スイスデザイン・4本の柱への接続</td>
+<td>G</td>
+<td>採用。6層との対応を足した</td>
+</tr>
+<tr>
+<td>Noe Shiftica の Before／After（架空の改善案）</td>
+<td>G</td>
+<td>統合案の本文からは外し、付録Aに視覚例のデータとして残した。原則の説明ではなく応用例なので</td>
+</tr>
+<tr>
+<td>VIS-chart の「0起点」</td>
+<td>G</td>
+<td>棒は0起点、折れ線は範囲を明示、に書き換えた</td>
+</tr>
+</tbody>
+</table></div>
+<h1>PART 5｜未確認・不明</h1>
+<ul>
+<li>Apple が2015年の批判を受けて変えたか（不明）</li>
+<li>Liquid Glass へのノーマン本人の見解（不明）</li>
+<li>HIG の視覚規則で「制約」に当たるもの（見当たらない。不明）</li>
+<li>[N7]「Affordances and Design」、[A20] Apple の製品ページ、HIG の Icons・Accessibility は、統合のときにクラやんは読み直していない（Gやん案の引用のまま）</li>
+<li>WWDC26「Principles of great design」は、Apple のページの要約と、文字起こしを載せた外部の索引サイトで確かめた。講演の映像そのものは見ていない</li>
+<li>日本語 UI の書き方の一次情報（未調査。1.6 参照）</li>
+</ul>
+<h1>PART 6｜申し送り</h1>
+<ul>
+<li>これはクラやん版の統合案。Gやん版の統合案と並べて、あずまが採用を決める。原資料（<code>chatgpt/</code>・<code>claude/</code>）は上書きしない</li>
+<li>採用後は「原則とスキルにまとめる」タスクに進む。その時、IP01〜IP12 をそのままカタログの固定語彙に入れず、スキーマの規約（<code>schema/catalog-entry.schema.json</code> が正本）に従って提案する</li>
+<li>Gやん版と比べるときの単位の提案：層の分け方、原則の一覧と由来、モデル図、チェックリスト、未確認の扱い</li>
+</ul>
+<h1>出典・原資料</h1>
+<p>調査範囲：公開されている一次資料と、著書の参照可能な部分。HIG の各ページは 2026-12-05〜06 時点の内容。</p>
+<p><strong>ドン・ノーマン</strong></p>
+<ul>
+<li>[N1] The Design of Everyday Things, Revised and Expanded（2013）。第1章 PDF — <a href="https://web.media.mit.edu/~ascii/papers/norman_chapter1_2013.pdf">https://web.media.mit.edu/~ascii/papers/norman_chapter1_2013.pdf</a> ／ 目次 — <a href="https://jnd.org/the-design-of-everyday-things-revised-and-expanded/">https://jnd.org/the-design-of-everyday-things-revised-and-expanded/</a></li>
+<li>[N2] Emotional Design（2004）／ Emotional Design: People and Things — <a href="https://jnd.org/emotional-design/">https://jnd.org/emotional-design/</a></li>
+<li>[N3] Design as Communication（2008）— <a href="https://jnd.org/design-as-communication/">https://jnd.org/design-as-communication/</a></li>
+<li>[N4] Signifiers, not affordances（2008）— <a href="https://jnd.org/signifiers-not-affordances/">https://jnd.org/signifiers-not-affordances/</a></li>
+<li>[N5] Simplicity Is Highly Overrated（2007）— <a href="https://jnd.org/simplicity-is-highly-overrated/">https://jnd.org/simplicity-is-highly-overrated/</a></li>
+<li>[N6] Simplicity Is Not the Answer（2008）— <a href="https://jnd.org/simplicity-is-not-the-answer/">https://jnd.org/simplicity-is-not-the-answer/</a></li>
+<li>[N7] Affordances and Design — <a href="https://jnd.org/affordances-and-design/（Gやん案の引用。クラやん未読">https://jnd.org/affordances-and-design/（Gやん案の引用。クラやん未読</a>）</li>
+<li>[N8] Gestural Interfaces: A Step Backwards In Usability（Interactions 17(5), 2010、ニールセンと共著）— <a href="https://jnd.org/gestural-interfaces-a-step-backwards-in-usability/">https://jnd.org/gestural-interfaces-a-step-backwards-in-usability/</a></li>
+<li>[N9] How Apple Is Giving Design A Bad Name（Fast Company, 2015、Tognazzini と共著）— <a href="https://www.fastcompany.com/3053406/how-apple-is-giving-design-a-bad-name">https://www.fastcompany.com/3053406/how-apple-is-giving-design-a-bad-name</a> ／ 経緯 — <a href="https://jnd.org/how-apple-is-giving-design-a-bad-name/">https://jnd.org/how-apple-is-giving-design-a-bad-name/</a></li>
+<li>[N10] The Four Fundamental Principles of Human-Centered Design — <a href="https://jnd.org/the-four-fundamental-principles-ofhuman-centered-design/">https://jnd.org/the-four-fundamental-principles-ofhuman-centered-design/</a></li>
+<li>[N11] 経歴：Curriculum Vitae（2024）— <a href="https://jnd.org/wp-content/uploads/2024/01/Don-Norman-Curriculum-Vitae.pdf">https://jnd.org/wp-content/uploads/2024/01/Don-Norman-Curriculum-Vitae.pdf</a> ／ Stanford HCI 収録の本人寄稿 — <a href="https://hci.stanford.edu/publications/bds/12-norman.html">https://hci.stanford.edu/publications/bds/12-norman.html</a> ／ NN/g プロフィール — <a href="https://www.nngroup.com/people/don-norman/">https://www.nngroup.com/people/don-norman/</a></li>
+</ul>
+<p><strong>Apple</strong></p>
+<ul>
+<li>[A1] HIG: Design principles（2026-06-08 再導入）— <a href="https://developer.apple.com/design/human-interface-guidelines/design-principles">https://developer.apple.com/design/human-interface-guidelines/design-principles</a></li>
+<li>[A2] WWDC26「Principles of great design」— <a href="https://developer.apple.com/videos/play/wwdc2026/250/">https://developer.apple.com/videos/play/wwdc2026/250/</a></li>
+<li>[A3] HIG: Writing — <a href="https://developer.apple.com/design/human-interface-guidelines/writing">https://developer.apple.com/design/human-interface-guidelines/writing</a></li>
+<li>[A4] WWDC22「Writing for interfaces」— <a href="https://developer.apple.com/videos/play/wwdc2022/10037/">https://developer.apple.com/videos/play/wwdc2022/10037/</a></li>
+<li>[A5] WWDC24「Add personality to your app through UX writing」— <a href="https://developer.apple.com/videos/play/wwdc2024/10140/">https://developer.apple.com/videos/play/wwdc2024/10140/</a></li>
+<li>[A6] WWDC25「Make a big impact with small writing changes」— <a href="https://developer.apple.com/videos/play/wwdc2025/404/">https://developer.apple.com/videos/play/wwdc2025/404/</a></li>
+<li>[A7] WWDC26「Craft clear names for features and labels in your app」— <a href="https://developer.apple.com/videos/play/wwdc2026/290/">https://developer.apple.com/videos/play/wwdc2026/290/</a></li>
+<li>[A8] WWDC25「Design foundations from idea to interface」— <a href="https://developer.apple.com/videos/play/wwdc2025/359/">https://developer.apple.com/videos/play/wwdc2025/359/</a></li>
+<li>[A9] HIG: Typography — <a href="https://developer.apple.com/design/human-interface-guidelines/typography">https://developer.apple.com/design/human-interface-guidelines/typography</a></li>
+<li>[A10] HIG: Color — <a href="https://developer.apple.com/design/human-interface-guidelines/color">https://developer.apple.com/design/human-interface-guidelines/color</a></li>
+<li>[A11] HIG: Layout — <a href="https://developer.apple.com/design/human-interface-guidelines/layout">https://developer.apple.com/design/human-interface-guidelines/layout</a></li>
+<li>[A12] HIG: Materials — <a href="https://developer.apple.com/design/human-interface-guidelines/materials">https://developer.apple.com/design/human-interface-guidelines/materials</a></li>
+<li>[A13] HIG: Feedback — <a href="https://developer.apple.com/design/human-interface-guidelines/feedback">https://developer.apple.com/design/human-interface-guidelines/feedback</a></li>
+<li>[A14] HIG: SF Symbols — <a href="https://developer.apple.com/design/human-interface-guidelines/sf-symbols">https://developer.apple.com/design/human-interface-guidelines/sf-symbols</a></li>
+<li>[A15] HIG: Charting data — <a href="https://developer.apple.com/design/human-interface-guidelines/charting-data">https://developer.apple.com/design/human-interface-guidelines/charting-data</a></li>
+<li>[A16] HIG: Motion — <a href="https://developer.apple.com/design/human-interface-guidelines/motion">https://developer.apple.com/design/human-interface-guidelines/motion</a></li>
+<li>[A17] Liquid Glass 技術概要 — <a href="https://developer.apple.com/documentation/technologyoverviews/liquid-glass">https://developer.apple.com/documentation/technologyoverviews/liquid-glass</a></li>
+<li>[A18] Apple Style Guide — <a href="https://support.apple.com/guide/applestyleguide/welcome/web">https://support.apple.com/guide/applestyleguide/welcome/web</a></li>
+<li>[A19] Macintosh Human Interface Guidelines（1992）— <a href="https://archive.org/download/inside-macintosh-1992-1994/1992-human_interface_guidelines.pdf">https://archive.org/download/inside-macintosh-1992-1994/1992-human_interface_guidelines.pdf</a></li>
+<li>[A20] Apple の製品ページ（観察の対象。Gやん案の引用）— <a href="https://www.apple.com/jp/iphone/">https://www.apple.com/jp/iphone/</a> ／ <a href="https://www.apple.com/jp/iphone/compare/">https://www.apple.com/jp/iphone/compare/</a></li>
+</ul>
+<p><strong>二次情報（補足のみ）</strong></p>
+<ul>
+<li>[S1] NN/g: Preventing User Errors — <a href="https://www.nngroup.com/articles/slips/">https://www.nngroup.com/articles/slips/</a></li>
+<li>[S2] BYU Design Review: Exploring The Design of Everyday Things — <a href="https://www.designreview.byu.edu/collections/exploring-the-design-of-everyday-things">https://www.designreview.byu.edu/collections/exploring-the-design-of-everyday-things</a></li>
+<li>[S3] UX Collective: Liquid Glass と HIG の原則 — <a href="https://uxdesign.cc/did-apple-abandoned-its-own-design-heuristics-accessibility-principles-2d616ed7ace5">https://uxdesign.cc/did-apple-abandoned-its-own-design-heuristics-accessibility-principles-2d616ed7ace5</a></li>
+</ul>
+<p><strong>原案との番号の対応</strong>：この統合案の ID は新しく振り直した。Gやん案の N5（Simplicity Is Not the Answer）＝ここの N6、N6（Affordances）＝N7、N7（Gestural）＝N8、N8（2015）＝N9。Gやん案の A1〜A9 とクラやん案の A1〜A14 は、ここの A1〜A20 にまとめた。</p>
+<details class="appx"><summary>付録A：Gやん案の視覚例のデータ（29件）を開く</summary>
+<h1>付録A｜視覚例のデータ（Gやん案の VIS 29件）</h1>
+<p>Gやん案の視覚例を、意図と構造化データ（JSON・Mermaid・チェックリスト）ごと移した。再現用の HTML／SVG と操作できるデモは、Gやん案の原本（<code>../../chatgpt/ai.md</code>・<code>human.html</code>）にある。統合案で使っている VIS ID は本文から参照している。色・寸法・数値は例示値で、数値は架空のものを含む（各項目の意図の欄に書いてある）。</p>
+<h3>A-01 図・デモ：抽象度の6階層（VIS-levels）</h3>
+<ul>
+<li>表現型: flow</li>
+<li>意図・視覚的な意味: 上から下へ抽象→具体。下位は上位の目的に従う。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+  n0[&quot;01 思想 Philosophy｜目的&quot;]
+  n1[&quot;02 認知 Cognition｜意味形成&quot;]
+  n2[&quot;03 原則 Principles｜判断基準&quot;]
+  n3[&quot;04 構造 Architecture｜関係と順序&quot;]
+  n4[&quot;05 表現 Expression｜言語と視覚&quot;]
+  n5[&quot;06 実装 Implementation｜具体化・評価&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+  n2 --&gt; n3
+  n3 --&gt; n4
+  n4 --&gt; n5</code></pre></details>
+
+<h3>A-02 図・デモ：System Image（VIS-system）</h3>
+<ul>
+<li>表現型: flow</li>
+<li>意図・視覚的な意味: 中央のシステムイメージだけが受信者の直接の手掛かり。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+  n0[&quot;Designer｜意図・概念&quot;]
+  n1[&quot;System Image｜言語・図形・構造・挙動&quot;]
+  n2[&quot;User｜解釈・メンタルモデル&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2</code></pre></details>
+
+<h3>A-03 図・デモ：断片と構造の比較（VIS-structure）</h3>
+<ul>
+<li>表現型: compare</li>
+<li>意図・視覚的な意味: 右側は論理的な役割の模式図。厳密な構成や通信経路を主張しない。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;structure&quot;,
+  &quot;kind&quot;: &quot;compare&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;断片的&quot;,
+      &quot;Firebase / Next.js / PostgreSQL / Payload CMS&quot;
+    ],
+    [
+      &quot;構造化&quot;,
+      &quot;Next.js（表示） ↔ Payload CMS（管理） ↔ PostgreSQL（保存）／Firebase App Hosting（実行基盤）&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;右側は論理的な役割の模式図。厳密な構成や通信経路を主張しない。&quot;
+}</code></pre></details>
+
+<h3>A-04 図・デモ：知識の所在（VIS-knowledge）</h3>
+<ul>
+<li>表現型: compare</li>
+<li>意図・視覚的な意味: 必要な知識を利用地点に置く。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;knowledge&quot;,
+  &quot;kind&quot;: &quot;compare&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;Knowledge in the Head&quot;,
+      &quot;記憶・経験・学習済み規則&quot;
+    ],
+    [
+      &quot;Knowledge in the World&quot;,
+      &quot;ラベル・案内・図・操作の手掛かり&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;必要な知識を利用地点に置く。&quot;
+}</code></pre></details>
+
+<h3>A-05 図・デモ：感情と認知の3レベル（VIS-emotion）</h3>
+<ul>
+<li>表現型: tiles</li>
+<li>意図・視覚的な意味: 3レベルは相互作用する。階段状の時系列ではない。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;emotion&quot;,
+  &quot;kind&quot;: &quot;tiles&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;Visceral 本能的&quot;,
+      &quot;第一印象：なんかいい&quot;
+    ],
+    [
+      &quot;Behavioral 行動的&quot;,
+      &quot;使い心地：迷わず使える&quot;
+    ],
+    [
+      &quot;Reflective 内省的&quot;,
+      &quot;意味：価値観に合う&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;3レベルは相互作用する。階段状の時系列ではない。&quot;
+}</code></pre></details>
+
+<h3>A-06 図・デモ：Signifier：押す／引く（VIS-door）</h3>
+<ul>
+<li>表現型: door</li>
+<li>意図・視覚的な意味: 同じドアでも手掛かりを変える。ラベルは意味を補強。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;door&quot;,
+  &quot;kind&quot;: &quot;door&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;押す&quot;,
+      &quot;平らなプレート&quot;
+    ],
+    [
+      &quot;引く&quot;,
+      &quot;握れる取っ手&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;同じドアでも手掛かりを変える。ラベルは意味を補強。&quot;
+}</code></pre></details>
+
+<h3>A-07 図・デモ：Natural Mapping：2×2の対応（VIS-mapping）</h3>
+<ul>
+<li>表現型: mapping</li>
+<li>意図・視覚的な意味: コンロと操作子を同じ2×2配置にする。操作子を押すと同じ位置のコンロがON/OFFになる。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;mapping&quot;,
+  &quot;kind&quot;: &quot;mapping&quot;,
+  &quot;items&quot;: [
+    &quot;左上&quot;,
+    &quot;右上&quot;,
+    &quot;左下&quot;,
+    &quot;右下&quot;
+  ],
+  &quot;note&quot;: &quot;コンロと操作子を同じ2×2配置にする。操作子を押すと同じ位置のコンロがON/OFFになる。&quot;
+}</code></pre></details>
+
+<h3>A-08 図・デモ：アップロードの状態（VIS-feedback）</h3>
+<ul>
+<li>表現型: feedback</li>
+<li>意図・視覚的な意味: 受付だけでなく進捗・完了の意味を示す。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;feedback&quot;,
+  &quot;kind&quot;: &quot;feedback&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;処理中&quot;,
+      &quot;68% — 12 MB / 17.6 MB&quot;
+    ],
+    [
+      &quot;完了&quot;,
+      &quot;ファイルはクラウドに保存されています&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;受付だけでなく進捗・完了の意味を示す。&quot;
+}</code></pre></details>
+
+<h3>A-09 図・デモ：行動の7段階（VIS-action）</h3>
+<ul>
+<li>表現型: action</li>
+<li>意図・視覚的な意味: 実行側＝Plan→Specify→Perform、評価側＝Perceive→Interpret→Compare、比較からGoalに戻る。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+ G[Goal 目的] --&gt; P[Plan 計画] --&gt; S[Specify 特定] --&gt; F[Perform 実行] --&gt; W[World 環境の変化] --&gt; V[Perceive 知覚] --&gt; I[Interpret 解釈] --&gt; C[Compare 比較] --&gt; G</code></pre></details>
+
+<h3>A-10 図・デモ：PACE（VIS-pace）</h3>
+<ul>
+<li>表現型: tiles</li>
+<li>意図・視覚的な意味: 2×2の同等な観点。色で区別しても文字を残す。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;pace&quot;,
+  &quot;kind&quot;: &quot;tiles&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;P — Purpose&quot;,
+      &quot;何を伝える？&quot;
+    ],
+    [
+      &quot;A — Anticipation&quot;,
+      &quot;次の疑問は？&quot;
+    ],
+    [
+      &quot;C — Context&quot;,
+      &quot;どんな状況？&quot;
+    ],
+    [
+      &quot;E — Empathy&quot;,
+      &quot;どんな知識・感情・事情？&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;2×2の同等な観点。色で区別しても文字を残す。&quot;
+}</code></pre></details>
+
+<h3>A-11 図・デモ：受信者の疑問から順序を決める（VIS-questions）</h3>
+<ul>
+<li>表現型: pairs</li>
+<li>意図・視覚的な意味: 左の疑問に右の情報を対応させる。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;questions&quot;,
+  &quot;kind&quot;: &quot;pairs&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;これは何？&quot;,
+      &quot;概要・定義&quot;
+    ],
+    [
+      &quot;メリットは？&quot;,
+      &quot;価値・具体例&quot;
+    ],
+    [
+      &quot;仕組みは？&quot;,
+      &quot;構造・理由&quot;
+    ],
+    [
+      &quot;どう使う？&quot;,
+      &quot;手順・選択&quot;
+    ],
+    [
+      &quot;問題が起きたら？&quot;,
+      &quot;解決方法&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;左の疑問に右の情報を対応させる。&quot;
+}</code></pre></details>
+
+<h3>A-12 図・デモ：情報から画面へ（VIS-architecture）</h3>
+<ul>
+<li>表現型: flow</li>
+<li>意図・視覚的な意味: 上位の判断から下位へ。反復して設計する。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+  n0[&quot;Structure｜情報・機能の整理&quot;]
+  n1[&quot;Navigation｜移動の設計&quot;]
+  n2[&quot;Content｜意味・優先順位&quot;]
+  n3[&quot;Visual Design｜視覚化&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+  n2 --&gt; n3</code></pre></details>
+
+<h3>A-13 図・デモ：情報階層の実例（VIS-hierarchy）</h3>
+<ul>
+<li>表現型: hierarchy</li>
+<li>意図・視覚的な意味: 主題→価値→補足→行動の順。文字サイズ・ウェイト・余白で役割を示す。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;hierarchy&quot;,
+  &quot;kind&quot;: &quot;hierarchy&quot;,
+  &quot;items&quot;: [
+    &quot;写真を、もっと自由に。&quot;,
+    &quot;どのデバイスからでも、すべての写真にアクセス。&quot;,
+    &quot;撮影した写真を自動で保存。別の端末から閲覧・編集。&quot;,
+    &quot;詳しく見る&quot;
+  ],
+  &quot;note&quot;: &quot;主題→価値→補足→行動の順。文字サイズ・ウェイト・余白で役割を示す。&quot;
+}</code></pre></details>
+
+<h3>A-14 図・デモ：段階的開示：AI画像生成（VIS-disclosure）</h3>
+<ul>
+<li>表現型: disclosure</li>
+<li>意図・視覚的な意味: 主要入力は常時表示。詳細設定は明示的な開閉で表示。生成の実行機能はない。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;disclosure&quot;,
+  &quot;kind&quot;: &quot;disclosure&quot;,
+  &quot;items&quot;: [
+    &quot;夕暮れの東京、映画のような風景&quot;,
+    &quot;Model: SDXL&quot;,
+    &quot;Resolution: 1024 × 1024&quot;,
+    &quot;Steps: 28&quot;,
+    &quot;CFG Scale: 7.0&quot;,
+    &quot;Sampler: DPM++ 2M&quot;,
+    &quot;Seed: Random&quot;
+  ],
+  &quot;note&quot;: &quot;主要入力は常時表示。詳細設定は明示的な開閉で表示。生成の実行機能はない。&quot;
+}</code></pre></details>
+
+<h3>A-15 図・デモ：文字の階層（VIS-typography）</h3>
+<ul>
+<li>表現型: typography</li>
+<li>意図・視覚的な意味: 主題最大・見出し次・本文標準・補足小。必要情報は過度に薄くしない。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;typography&quot;,
+  &quot;kind&quot;: &quot;typography&quot;,
+  &quot;items&quot;: [
+    &quot;情報の主題&quot;,
+    &quot;情報のカテゴリー&quot;,
+    &quot;重要な内容・キーワード&quot;,
+    &quot;通常の本文。具体的な意味や背景を説明。&quot;,
+    &quot;補足・条件・メタデータ&quot;
+  ],
+  &quot;note&quot;: &quot;主題最大・見出し次・本文標準・補足小。必要情報は過度に薄くしない。&quot;
+}</code></pre></details>
+
+<h3>A-16 図・デモ：空間で関係を示す（VIS-layout）</h3>
+<ul>
+<li>表現型: layout</li>
+<li>意図・視覚的な意味: 4つの小さな図を2×2で比較する。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;layout&quot;,
+  &quot;kind&quot;: &quot;layout&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;Alignment&quot;,
+      &quot;同じ列に整列&quot;
+    ],
+    [
+      &quot;Proximity&quot;,
+      &quot;群内の間隔を小さく、群間を広く&quot;
+    ],
+    [
+      &quot;Hierarchy&quot;,
+      &quot;主題を大きく、補足を小さく&quot;
+    ],
+    [
+      &quot;Consistency&quot;,
+      &quot;同一役割の形と間隔を反復&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;4つの小さな図を2×2で比較する。&quot;
+}</code></pre></details>
+
+<h3>A-17 図・デモ：色と意味の冗長化（VIS-color）</h3>
+<ul>
+<li>表現型: color</li>
+<li>意図・視覚的な意味: 一般的な色の例。色だけの緑・赤の点と、文字・形を併用した正常・エラーを対比。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;color&quot;,
+  &quot;kind&quot;: &quot;color&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;#2563eb&quot;,
+      &quot;↗ 操作&quot;
+    ],
+    [
+      &quot;#16803c&quot;,
+      &quot;✓ 正常&quot;
+    ],
+    [
+      &quot;#a16207&quot;,
+      &quot;! 注意&quot;
+    ],
+    [
+      &quot;#b91c1c&quot;,
+      &quot;× エラー&quot;
+    ],
+    [
+      &quot;#64748b&quot;,
+      &quot;補足&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;一般的な色の例。色だけの緑・赤の点と、文字・形を併用した正常・エラーを対比。&quot;
+}</code></pre></details>
+
+<h3>A-18 図・デモ：アイコン＋ラベル（VIS-icons）</h3>
+<ul>
+<li>表現型: tiles</li>
+<li>意図・視覚的な意味: 記号は模式的な代替。実装時は意味の明確なアイコンとアクセシブル名を使う。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;icons&quot;,
+  &quot;kind&quot;: &quot;tiles&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;⌕&quot;,
+      &quot;検索&quot;
+    ],
+    [
+      &quot;▤&quot;,
+      &quot;削除（ごみ箱の意味）&quot;
+    ],
+    [
+      &quot;↓&quot;,
+      &quot;取得&quot;
+    ],
+    [
+      &quot;⚙&quot;,
+      &quot;設定&quot;
+    ],
+    [
+      &quot;⌂&quot;,
+      &quot;ホーム&quot;
+    ],
+    [
+      &quot;▣&quot;,
+      &quot;保護&quot;
+    ],
+    [
+      &quot;↗&quot;,
+      &quot;共有&quot;
+    ],
+    [
+      &quot;▱&quot;,
+      &quot;保存&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;記号は模式的な代替。実装時は意味の明確なアイコンとアクセシブル名を使う。&quot;
+}</code></pre></details>
+
+<h3>A-19 図・デモ：訪問者数：結論＋傾向（VIS-chart）</h3>
+<ul>
+<li>表現型: chart</li>
+<li>意図・視覚的な意味: 架空データ。11月12,480人、前月比+24.8%。折れ線は時間的変化。0起点の軸。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;chart&quot;,
+  &quot;kind&quot;: &quot;chart&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;7月&quot;,
+      4200
+    ],
+    [
+      &quot;8月&quot;,
+      6100
+    ],
+    [
+      &quot;9月&quot;,
+      7600
+    ],
+    [
+      &quot;10月&quot;,
+      10000
+    ],
+    [
+      &quot;11月&quot;,
+      12480
+    ]
+  ],
+  &quot;note&quot;: &quot;架空データ。11月12,480人、前月比+24.8%。折れ線は時間的変化。0起点の軸。&quot;
+}</code></pre></details>
+
+<h3>A-20 図・デモ：状態変化の時間軸（VIS-motion）</h3>
+<ul>
+<li>表現型: flow</li>
+<li>意図・視覚的な意味: 状態遷移の例。実装時は動きを抑える設定でも文字で同じ意味を示す。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+  n0[&quot;押下前：生成&quot;]
+  n1[&quot;受付：生成中…&quot;]
+  n2[&quot;進行：処理状況&quot;]
+  n3[&quot;終了：画像が完成&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+  n2 --&gt; n3</code></pre></details>
+
+<h3>A-21 図・デモ：製品ページの情報の流れ（VIS-marketing）</h3>
+<ul>
+<li>表現型: flow</li>
+<li>意図・視覚的な意味: Apple公式製品ページからの観察モデル。写真そのものは公式参照先で確認。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+  n0[&quot;Attention｜製品写真・見出し&quot;]
+  n1[&quot;Value｜ユーザー価値&quot;]
+  n2[&quot;Explanation｜機能・理由&quot;]
+  n3[&quot;Evidence｜数値・仕様&quot;]
+  n4[&quot;Decision｜価格・比較・選択&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+  n2 --&gt; n3
+  n3 --&gt; n4</code></pre></details>
+
+<h3>A-22 図・デモ：統合コミュニケーションモデル（VIS-integrated）</h3>
+<ul>
+<li>表現型: flow</li>
+<li>意図・視覚的な意味: FeedbackからSender/Encodingへ戻る。実際の認知は並列的・反復的。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+  n0[&quot;SENDER｜発信者の意図・目的&quot;]
+  n1[&quot;ENCODING｜言語＋視覚＋構造＋インタラクション&quot;]
+  n2[&quot;DECODING｜注意→知覚→解釈→既存知識との統合→理解&quot;]
+  n3[&quot;OUTCOME｜判断・行動・確認&quot;]
+  n4[&quot;FEEDBACK｜修正・再理解&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+  n2 --&gt; n3
+  n3 --&gt; n4
+  n4 -. 修正 .-&gt; n0</code></pre></details>
+
+<h3>A-23 図・デモ：言語と視覚の役割（VIS-channels）</h3>
+<ul>
+<li>表現型: compare</li>
+<li>意図・視覚的な意味: 対立ではなく相補。得意領域は重複する。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;channels&quot;,
+  &quot;kind&quot;: &quot;compare&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;Language 言語&quot;,
+      &quot;定義・理由・条件・指示・抽象概念・正確な値&quot;
+    ],
+    [
+      &quot;Visual 視覚&quot;,
+      &quot;全体像・位置・大小・優先度・パターン・傾向・動き・印象&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;対立ではなく相補。得意領域は重複する。&quot;
+}</code></pre></details>
+
+<h3>A-24 図・デモ：同じ数値を3つの形式で（VIS-compare）</h3>
+<ul>
+<li>表現型: comparechart</li>
+<li>意図・視覚的な意味: 文章だけ＝正確だが比較に読解が必要。図だけ＝大小は分かるが対象・値が不明。統合＝意味と大小を同時に伝える。棒は0起点、比率1:1.248。架空データ。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;compare&quot;,
+  &quot;kind&quot;: &quot;comparechart&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;10月&quot;,
+      10000
+    ],
+    [
+      &quot;11月&quot;,
+      12480
+    ]
+  ],
+  &quot;note&quot;: &quot;文章だけ＝正確だが比較に読解が必要。図だけ＝大小は分かるが対象・値が不明。統合＝意味と大小を同時に伝える。棒は0起点、比率1:1.248。架空データ。&quot;
+}</code></pre></details>
+
+<h3>A-25 図・デモ：制作の8ステップ（VIS-workflow）</h3>
+<ul>
+<li>表現型: flow</li>
+<li>意図・視覚的な意味: 8から問題のある層へ戻る。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+  n0[&quot;目的&quot;]
+  n1[&quot;受信者&quot;]
+  n2[&quot;情報分解&quot;]
+  n3[&quot;優先順位&quot;]
+  n4[&quot;概念モデル&quot;]
+  n5[&quot;表現手段&quot;]
+  n6[&quot;言語・視覚実装&quot;]
+  n7[&quot;評価・反復&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+  n2 --&gt; n3
+  n3 --&gt; n4
+  n4 --&gt; n5
+  n5 --&gt; n6
+  n6 --&gt; n7
+  n7 -. 修正 .-&gt; n0</code></pre></details>
+
+<h3>A-26 図・デモ：Web制作のBefore / After（VIS-landing）</h3>
+<ul>
+<li>表現型: landing</li>
+<li>意図・視覚的な意味: 同じ情報を技術列挙と受信者価値中心の構成で比較。紫はブランドのアクセント例。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;landing&quot;,
+  &quot;kind&quot;: &quot;landing&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;BEFORE&quot;,
+      &quot;Web制作サービス&quot;,
+      &quot;Next.js、TypeScript、Tailwind CSS、Payload CMS、PostgreSQLを使用した高速かつ高品質なサイト。SEOとレスポンシブ対応。&quot;,
+      &quot;お問い合わせ&quot;
+    ],
+    [
+      &quot;AFTER&quot;,
+      &quot;育てられる、Webサイト。&quot;,
+      &quot;公開して終わりではなく、自分で情報を更新し事業に合わせて育てられるサイトを。&quot;,
+      &quot;快適な表示速度／自分で更新／事業に合わせて拡張&quot;,
+      &quot;サービスを見る&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;同じ情報を技術列挙と受信者価値中心の構成で比較。紫はブランドのアクセント例。&quot;
+}</code></pre></details>
+
+<h3>A-27 図・デモ：評価チェックリスト（23項目）（VIS-audit）</h3>
+<ul>
+<li>表現型: audit</li>
+<li>意図・視覚的な意味: チェックは自己評価補助。重要問題を合計で隠さない。
+<strong>思想・目的</strong></li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 伝達目的が明確</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 受信者の知識・目的・状況を考慮</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 受信者が得る価値を定義
+<strong>情報構造</strong></li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 最重要情報をすぐに発見</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 優先順位が明確</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 関連情報をグループ化</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 全体像と部分の関係を理解</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 詳細情報を必要に応じて提示
+<strong>言語</strong></li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 平易で具体的な言葉</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 専門用語に必要な説明</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 用語を統一</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 理由・背景・条件を説明</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 不要な反復を排除</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 文脈に適したトーン
+<strong>視覚</strong></li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 視覚的強弱と重要度が一致</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 余白・整列・グループに意味</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 色・アイコンの意味が一貫</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 言語と視覚が補完</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 色・動きだけに意味を依存させない
+<strong>理解・行動・評価</strong></li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 次の行動が分かる</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 行動の結果・状態が分かる</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 問題の対処方法が分かる</li>
+<li class="task"><input type="checkbox" aria-label="チェック"> 実際の受信者が目的を達成できるか検証</li>
+</ul>
+<h3>A-28 図・デモ：3つの設計領域（VIS-swiss）</h3>
+<ul>
+<li>表現型: flow</li>
+<li>意図・視覚的な意味: 学習上の役割分担。領域は重複する。</li>
+</ul>
+<details><summary>AI 用：Mermaid</summary><pre><code>flowchart TD
+  n0[&quot;Don Norman｜認知科学・理解の原理&quot;]
+  n1[&quot;Apple｜コミュニケーション・体験設計&quot;]
+  n2[&quot;Swiss Design｜グリッド・文字・空間の視覚秩序&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2</code></pre></details>
+
+<h3>A-29 図・デモ：理解をつくる5つの問い（VIS-essence）</h3>
+<ul>
+<li>表現型: tiles</li>
+<li>意図・視覚的な意味: 独自の最上位チェック。</li>
+</ul>
+<details><summary>AI 用：構造化データ（JSON）</summary><pre><code>{
+  &quot;id&quot;: &quot;essence&quot;,
+  &quot;kind&quot;: &quot;tiles&quot;,
+  &quot;items&quot;: [
+    [
+      &quot;Meaning&quot;,
+      &quot;何を意味する？&quot;
+    ],
+    [
+      &quot;Relationship&quot;,
+      &quot;何と何が関係する？&quot;
+    ],
+    [
+      &quot;Priority&quot;,
+      &quot;何が最重要？&quot;
+    ],
+    [
+      &quot;Context&quot;,
+      &quot;なぜ今必要？&quot;
+    ],
+    [
+      &quot;Action&quot;,
+      &quot;理解した結果何ができる？&quot;
+    ]
+  ],
+  &quot;note&quot;: &quot;独自の最上位チェック。&quot;
+}</code></pre></details>
+
+</details>
+<h2>AI向け実装・統合メモ</h2>
+<ul>
+<li>この統合案の VIS ID：新しく描いたのは <code>VIS-ladder6</code>（統合ラダー）と <code>VIS-model</code>（統合モデル）。Gやん案の29件は付録Aに元の ID のまま。クラやん案の <code>VIS-ladder</code>・<code>VIS-integrated-ladder</code> は <code>VIS-ladder6</code> に置き換えた（原案には残っている）</li>
+<li>図の色・寸法・pt 値の一部は図の再現用の例示値。HIG 由来の仕様値（17pt／11pt など）とは区別する</li>
+<li>出所の印：<code>[ID]</code> はソースの主張、〔G〕〔C〕は各案の解釈、〔統合〕はこの統合案の新しい組み立て。統合先でもこの区別を保つ</li>
+<li>原則 ID（IP01〜IP12）と VIS ID を、カタログのスキーマの固定語彙に直接足さない</li>
+</ul></main></body></html>

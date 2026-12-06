@@ -3,6 +3,7 @@
 サイト制作と AI エージェントの両方で引けるデザインパターンのカタログ。
 
 - 分類：情報デザイン（info）・視覚デザイン（visual）・フロー（flow）・モーション（motion）の4本の柱と、粒度のタグ
+- ページの型と道具：[`templates/`](templates/)（例：ブログ記事エディタ）
 - 人間用の仕様書：[`spec/human/`](spec/human/)
 - AI 用の仕様：[`spec/ai/SPEC.md`](spec/ai/SPEC.md)（AI エージェントは [`AGENTS.md`](AGENTS.md) から読む）
 

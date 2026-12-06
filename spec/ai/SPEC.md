@@ -22,6 +22,7 @@
 | `scripts/build_overview.py` | taxonomy・progress・data から人間用の全体像 `spec/human/overview.html` を作る（見た目は ai-brains の answer-style） |
 | `spec/ai/SPEC.md` | この文書 |
 | `spec/human/` | 人間用の仕様書 |
+| `templates/<name>/` | ページの型と編集の道具。`index.html`（人間用）・`README.md`（人間用の説明）・`spec.json`（AI 用の仕様）の3点で置く |
 
 ## 2. 分類の骨組み
 
