@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture Kit — ノイズと背景パターン</title>
+<style>
+/* VOICE 静かな見本帳。IDEA 印刷所の紙見本。PICTURE 地の色×ノイズの面そのもの。COLOUR 白い紙と墨、印に朱。TYPE Inter Tight／Noto Sans JP。LAYOUT 左に操作、右に大きな見本、下に一覧 */
+:root{color-scheme:light dark;--bg:light-dark(#F6F5F2,#141414);--ink:light-dark(#141414,#EDEDED);--muted:light-dark(#5B5B5B,#A8A8A8);--line:light-dark(#0002,#fff2);--acc:#D9442C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Inter Tight","Noto Sans JP",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;border-bottom:1px solid var(--line)}
+h1{font-size:28px;line-height:1.1;margin:0;letter-spacing:-.02em}header p{margin:0;color:var(--muted);font-size:13px}
+</style>
+<header><h1>Texture Kit</h1><p>ノイズと背景パターン · 単色＋ノイズの面を CSS か SVG で · クラやん 2026-12-06</p></header>
+
+<style>
+.studio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding:24px max(4vw,16px)}
+@media(max-width:760px){.studio{grid-template-columns:1fr}}
+.ctrl{display:grid;gap:14px;align-content:start}
+.ctrl label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.ctrl select,.ctrl input[type=color]{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);padding:0 10px}
+.ctrl input[type=color]{padding:4px;width:100%}
+.ctrl input[type=range]{width:100%;min-height:32px;accent-color:var(--acc)}
+.big{min-height:min(62vh,520px);border-radius:14px;border:1px solid var(--line);display:flex;align-items:flex-end;padding:24px;position:relative;overflow:hidden}
+.big b{font-size:clamp(36px,6vw,72px);line-height:1;letter-spacing:-.04em}
+.big small{position:absolute;top:18px;right:20px;font-size:12px;opacity:.8}
+pre{overflow-x:auto;font-size:12px;line-height:1.5;background:#0000000d;padding:12px;border-radius:10px;margin:0}
+button.copy{font:inherit;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--bg);padding:0 18px;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<section class="studio" aria-label="試す">
+  <div class="ctrl">
+    <label>地の色<input type="color" id="bg" value="#E9E4DA"></label>
+    <label>ノイズ<select id="noise"></select></label>
+    <label>ノイズの濃さ <output id="opv">0.12</output><input type="range" id="op" min="0.02" max="0.35" step="0.01" value="0.12"></label>
+    <label>パターン<select id="pat"></select></label>
+    <label>パターンの間隔 <output id="szv">24</output><input type="range" id="sz" min="8" max="64" step="2" value="24"></label>
+    <button class="copy" id="copy" type="button">CSS をコピー</button>
+    <small id="msg" role="status" style="color:var(--muted)"></small>
+  </div>
+  <div style="display:grid;gap:12px">
+    <div class="big" id="big"><b id="bigt">Paper &amp; grain</b><small id="bigk"></small></div>
+    <pre id="css" aria-label="今の CSS"></pre>
+  </div>
+</section>
+
+<style>
+.list{padding:8px max(4vw,16px) 40px}
+.list h2{font-size:20px;margin:24px 0 4px;letter-spacing:-.01em}.list>p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.tile{aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;line-height:1.35}
+.tile b{font-size:13px}
+</style>
+<section class="list" aria-label="見本の一覧">
+  <h2>ノイズ × 地の色</h2><p>同じノイズでも、明るい地には黒い粒、暗い地には白い粒を自動で選ぶ。色相は変わらない。</p>
+  <div class="tiles" id="noises"></div>
+  <h2>パターン</h2><p>CSS の gradient だけで描く。線と点の色は文字の色、濃さは 0.16 が初期値。</p>
+  <div class="tiles" id="patterns"></div>
+</section>
+
+<script src="texture.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), TK = window.TextureKit;
+  const NO = Object.entries(TK.NOISE), PA = Object.entries(TK.PATTERN);
+  $('noise').innerHTML = '<option value="">なし</option>' + NO.map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+  $('pat').innerHTML = '<option value="">なし</option>' + PA.map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+  $('noise').value = 'film';
+  const ink = bg => TK.luma(bg) < 0.45 ? '#FFFFFF' : '#141414';
+  function cssText(st) { return Object.entries(st).map(([k, v]) => `  ${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}: ${v};`).join('\n'); }
+  function draw() {
+    const bg = $('bg').value, op = +$('op').value, sz = +$('sz').value;
+    $('opv').textContent = op.toFixed(2); $('szv').textContent = sz;
+    const st = TK.surface({ bg, noise: $('noise').value || null, noiseOpacity: op, pattern: $('pat').value || null, size: sz });
+    const big = $('big'); Object.assign(big.style, st); big.style.color = ink(bg);
+    $('bigk').textContent = ($('noise').selectedOptions[0].textContent) + ' · ' + ($('pat').selectedOptions[0].textContent);
+    const css = '.surface {\n' + cssText(st) + '\n}';
+    $('css').textContent = css.length > 1200 ? css.slice(0, 1200) + ' …（長いので省略。コピーは全部）' : css; $('css').dataset.full = css;
+  }
+  ['bg', 'noise', 'op', 'pat', 'sz'].forEach(id => $(id).addEventListener('input', draw));
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('css').dataset.full); $('msg').textContent = 'コピーした'; } catch { $('msg').textContent = 'コピーできなかった。上の CSS を選んでコピーしてください'; } });
+  const grounds = ['#EFEBE3', '#D9442C', '#2F3B8F', '#141414'];
+  function tile(host, st, color, title, sub) {
+    const d = document.createElement('div'); d.className = 'tile'; Object.assign(d.style, st); d.style.color = color;
+    const t = document.createElement('b'); t.textContent = title; d.append(t, document.createTextNode(sub)); host.append(d);
+  }
+  NO.forEach(([k, v]) => grounds.slice(0, k === 'mottle' ? 2 : 4).forEach(g => tile($('noises'), TK.surface({ bg: g, noise: k, noiseOpacity: 0.14, pattern: null }), ink(g), v.label, g)));
+  PA.forEach(([k, v]) => tile($('patterns'), TK.surface({ bg: '#EFEBE3', noise: 'film', noiseOpacity: 0.08, pattern: k, size: 20 }), '#141414', v.label, k));
+  draw();
+}
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.0",
+  "version": "2.9",
   "status": "experimental",
   "updated": "2026-12-06",
   "author": "Gやん",
@@ -22,22 +22,58 @@
     ],
     "triple": "disabled",
     "primary": {
-      "initialLock": true,
       "automatic": false,
-      "presetSelection": "explicitly select and lock"
+      "selection": "tap name then choose preset/scale; tap swatch to open picker; no locks; direct HEX"
     },
     "secondary": {
-      "initialLock": false,
-      "automatic": "on strategy, tension, foundation, primary or family change; locked seed preserved"
+      "automatic": "strategy, tension, primary or family change; explicit top recommendation",
+      "selection": "tap name then choose preset/scale; tap swatch to open picker; manual color retained until next automatic recalculation; no locks; direct HEX; neutral/theme/composition changes preserve selection"
     },
     "single": {
-      "scaleSteps": 10,
+      "scaleSteps": 12,
       "roles": [
         "Secondary",
         "Tertiary",
         "Fourth"
       ],
       "manualRole": "persists across strategy changes; automatic reset per role"
+    },
+    "neutral": {
+      "presets": [
+        "Pure",
+        "Soft",
+        "Warm",
+        "Cool"
+      ],
+      "custom": "independent white and black overrides, picker on swatch, active card HEX fields; persisted with palette; reset via preset or Auto",
+      "secondary": "preserved; recommendation ranking recalculated",
+      "contrast": "keep exact custom foundation values, adjust semantic foreground if needed"
+    },
+    "pattern": {
+      "count": 24,
+      "categories": {
+        "classic": 10,
+        "contemporary": 10,
+        "imagePoster": 4
+      },
+      "selection": "category gallery or grouped configuration dropdown",
+      "persisted": true,
+      "legacyIds": "0–9 unchanged"
+    },
+    "presets": {
+      "format": "sgcs-presets/v1",
+      "storage": "localStorage sgcs-custom-presets-v1",
+      "max": 200,
+      "portable": "JSON export/import; accept SGCS token JSON",
+      "scope": "whitelisted palette config including pattern/theme/slots; no font binaries or article-specific CSS",
+      "load": "exact saved seed values, no automatic replacement",
+      "collision": "deduplicate identical, suffix distinct same-name imports"
+    },
+    "visual": {
+      "geometry": "composition group scale, x/y, rotation, shadow and depth; no per-shape editor",
+      "texture": "12 families × 8 presets = 96; SVG pattern/feTurbulence, background only; spacing, grain size, opacity, intensity, rotation, softness, color source and blend; applicability differs by family",
+      "portrait": "embedded transparent grayscale NASA sample, local single image upload, mono/duotone/dot-screen/original and alpha/oval/rect; no AI extraction",
+      "persistence": "visual settings in localStorage and preset JSON; uploaded photo bytes excluded from palette presets"
     }
   },
   "strategies": [
@@ -60,21 +96,128 @@
     "gamut": "sRGB chroma reduction",
     "score": "heuristic compatibility, not probability",
     "accessibility": "WCAG relative luminance contrast for 9 generated pairs",
-    "picker": "up to 690px; pointer capture, relative 1/10 mode, fitted or absolute gamut, numeric/HEX input"
+    "picker": "up to 690px; pointer capture, relative 1/10 mode, fitted or absolute gamut, numeric/HEX input",
+    "area": {
+      "recommendation": "heuristic page palette budget, role and tension dependent; inverse OKLCH strength with primary weighting in surface/tonal",
+      "actual": "100x60 sample for unmodified Classic patterns only; modern/photo/transformed/textured/filtered graphics explicitly not measured",
+      "references": "Itten/Goethe historical proportions and Albers; 60/30/10 heuristic distinct; not a calibrated universal formula"
+    }
   },
   "views": [
     "Color Studio",
-    "Split",
     "Article Editor"
   ],
   "editor": {
     "preserved": "original editor markup, page paging, layout, inspector, grid, numerical grips, swatches, local library and undo/redo",
     "bridge": "postMessage with validated colors from parent; live token update, history commit, CSS/JSON export and favorites carry generated palette; explicit reapply after article-local overrides",
-    "storage": "local browser; original Claude cloud features only in Claude runtime"
+    "storage": "local browser; original Claude cloud features only in Claude runtime",
+    "media": "24 shared SVG compositions, enlarged cover, cover texture; picture and video poster share composition; image map and native media controls retained",
+    "forms": "semantic tokens for radio, checkbox, range, number, color, file, buttons, progress, meter; numeric stepper minus/plus and hover contrast",
+    "fonts": {
+      "catalog": 51,
+      "japanese": 33,
+      "filters": [
+        "name",
+        "language",
+        "category",
+        "weight"
+      ],
+      "officialCatalog": "try Google public metadata (unofficial, CORS-dependent); optional official Developer API key (not saved); official items JSON fallback",
+      "load": "Google CSS2 stylesheet and FontFaceSet.load before apply",
+      "scope": [
+        "selection",
+        "body",
+        "heading",
+        "all"
+      ],
+      "reset": "remove override, original sans-serif defaults",
+      "export": "CSS @import for used families, including registered weights",
+      "limitations": "storage quotas/eviction, CORS/network, 80MB per weight; no OS installation; actual network and device storage unverified",
+      "registration": "localStorage registration; selected weights binary cache via IndexedDB and FontFace API; fallback to network",
+      "workspace": "font specimen cards, sample text and size, saved filter, detail with article and glyph samples, weight selection and apply scope",
+      "backup": "JSON settings and registry, no font binaries"
+    },
+    "reset": "CSS edits and layout only; current Studio palette, theme, and fonts retained"
   },
   "verification": {
     "studio": "Chromium real DOM, mouse and emulated touch, responsive 320–1180, 20 composition/theme combinations × 9 pairs",
-    "bridge": "syntax and mocked application/restoration/source check; actual embedded editor/browser and iPad physical device not yet verified"
+    "bridge": "syntax and mocked application/restoration/source check; actual embedded editor/browser and iPad physical device not yet verified",
+    "v21": "Chromium locally reconstructed studio 21 checks, mock iframe; actual embedded scripts syntax checked; 10 font and 4 media mock tests; whole article source audit. Full embedded visual/browser and real Google network/iPad not verified.",
+    "v22": "embedded script syntax; seven catalog/weight mock tests; extracted article component visual fixture Chromium 2 palettes × 13 checks and screenshots reviewed, not full iframe; live Google network and iPad unverified",
+    "v23": "4 scripts syntax; 13 source-extracted mock checks; actual Google transfer, IndexedDB persistence across restart, whole-browser visual and iPad unverified",
+    "v25": "parent/child script syntax; 19 extracted engine tests and 5 mock configuration tests; full real DOM visual and iPad verification not performed",
+    "v27": "4 scripts syntax; 145 engine/area checks, 3 shared media, 6 gesture, 14 preset, 6 navigation source-extracted tests; real DOM, iPad, browser storage restart and file picker unverified",
+    "v28": "parent script syntax; ten source-extracted navigation state tests; embedded article unchanged; full browser layout and physical iPad unverified",
+    "v29": "parent/child script syntax; 133 extracted tests; shared renderer identical; real browser rendering, iPad, SVG filters, upload and persistence unverified"
   },
-  "scope": "independent research tool, not replacement for report, catalog schema or global standards"
+  "scope": "independent research tool, not replacement for report, catalog schema or global standards",
+  "workspace": {
+    "default": "full-width preview, configuration closed",
+    "configuration": "right non-modal glass overlay, toggle/close/Escape, no preview resize",
+    "split": "Shared Configuration top toggle in Color Studio and Article Editor; independent per-mode session state; side by side above 760px when panel open; overlay on narrow screens; closing panel or hiding chrome restores full width",
+    "navigation": "compact floating glass header and compact article tools/dock/page tabs; opaque fallback",
+    "article": "initial inspector and options hidden; existing editing behavior retained",
+    "focus": "touch double tap on non-interactive surface, 180ms fade; restore button; parent and child chrome synchronized; overflow check in Help"
+  },
+  "engine": {
+    "version": "3",
+    "author": "クラやん",
+    "branch": "merged into main 2026-12-06",
+    "date": "2026-12-06",
+    "steps": {
+      "count": 12,
+      "method": "solve OKLCH L by bisection so that WCAG2 contrast to paper equals target",
+      "targets": [
+        1.05,
+        1.1,
+        1.18,
+        1.28,
+        1.45,
+        1.7,
+        2.2,
+        3.0,
+        4.6,
+        5.8,
+        8.0,
+        13
+      ],
+      "chroma": "C_seed*min(1,4L(1-L)/(4L_seed(1-L_seed)))",
+      "seed": "replaces the step with nearest log-ratio",
+      "dark": "same targets against dark paper, lighter direction"
+    },
+    "roles": {
+      "dual": {
+        "tertiary": "secondary step 3 (1.18)",
+        "fourth": "primary step 8 (3.0)"
+      },
+      "single": "auto slots: secondary 8-11, tertiary 1-3, fourth 6-10 by tension",
+      "none": "neutral steps 8, 2 and ink"
+    },
+    "notice": "contrast 1.10 to background, built on the side away from the text color when possible (else toward it); surface uses the seed hue",
+    "tonal": "background at contrast 1.45",
+    "contrast": {
+      "floor": "WCAG 2 AA (4.5 text, 3 non-text)",
+      "guide": "APCA 0.0.98G: body Lc>=75, muted/link/hero accent Lc>=60, fallback to WCAG floor if unreachable",
+      "darkBody": "soften toward background when Lc>90, keep >=7:1, skip custom white"
+    },
+    "open": [
+      "lime surface: tertiary nearly equals background luminance (11 of 3608)",
+      "strategy constants and area formula unsourced"
+    ],
+    "verification": "sweep.py 3608 pairs before/after; Chrome JS errors 0, axe 0; iPad unverified",
+    "surface": "if neither white nor black text reaches 4.5:1 and APCA Lc 60 on the seed, shift the background to the nearest readable step of the seed's scale; report as surfaceShift {from,to,steps,darker} and a status line under the palette",
+    "merge": "merged by クラやん at Azuma request 2026-12-06 21:42"
+  },
+  "poster": {
+    "author": "クラやん",
+    "kits": [
+      "templates/texture-kit/texture.js",
+      "templates/poster-kit/poster.js"
+    ],
+    "embed": "templates/color-studio/tools/embed_kits.py",
+    "ui": "Configuration > Poster / Surface",
+    "placement": "top of studio preview and top of article (before .hero)",
+    "message": "sgcs-poster {svg, surface}",
+    "storage": "localStorage sgcs-poster-v1; photos in memory only"
+  }
 }

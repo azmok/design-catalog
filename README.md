@@ -7,9 +7,15 @@
 - 人間用の仕様書：[`spec/human/`](spec/human/)
 - AI 用の仕様：[`spec/ai/SPEC.md`](spec/ai/SPEC.md)（AI エージェントは [`AGENTS.md`](AGENTS.md) から読む）
 
+- AI別スキルと導入方法：[`skills/information-visual-design/`](skills/information-visual-design/)（ChatGPT / Claude / Gemini、Gやん独立案）
+
 ## 検証
 
 ```sh
 pip install jsonschema
 python scripts/validate.py
 ```
+
+## Design Systems
+
+- [Swiss Design / Web Editorial（ブログ）](design-systems/visual-design/swiss-design/applications/editorial/blog/README.md)：共通設計仕様、CSS、レイアウト処理、独立再現デモ、検証結果。
