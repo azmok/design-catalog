@@ -1,0 +1,99 @@
+/* ja-a11y base.css — 日本語の文字組みとアクセシビリティの土台。tokens.css のあとに読み込む。
+   規則 ID はクラやん版 ja-a11y/ai.md を参照。 */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* JT-13：文字の大きさは rem。ルートは利用者の設定（ブラウザの文字サイズ）を尊重して指定しない */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--ja-bg);
+  color: var(--ja-ink);
+  font-family: var(--ja-font-sans);
+  font-size: var(--ja-font-size-base);   /* JT-02 */
+  line-height: var(--ja-leading-body);   /* JT-03 */
+  letter-spacing: var(--ja-tracking-body); /* JT-05：本文はベタ組み */
+  line-break: strict;                    /* JT-06 */
+  overflow-wrap: anywhere;               /* JT-08 */
+  text-autospace: normal;                /* JT-09：対応ブラウザだけ効く */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* JT-04：読む本文の1行の長さ */
+.ja-prose { max-inline-size: var(--ja-measure-body); }
+.ja-prose p { margin-block: 0 1em; }
+
+/* JT-05・JT-07：見出しは詰めて、文節で折り返す */
+h1, h2, h3, h4, h5, h6 {
+  line-height: var(--ja-leading-tight);
+  letter-spacing: var(--ja-tracking-heading);
+  font-feature-settings: "palt";
+  font-weight: var(--ja-weight-heading);
+  word-break: auto-phrase;               /* Chrome 119+、lang="ja" が要る */
+  text-wrap: balance;
+}
+button, .ja-label { word-break: auto-phrase; }
+
+/* JT-10：日本語の強調に斜体を使わない */
+em, i, cite, var, dfn { font-style: normal; }
+em, strong { font-weight: var(--ja-weight-strong); }
+
+/* JT-11 */
+.ja-num, table td.num { font-variant-numeric: tabular-nums; }
+
+/* JT-12 */
+ruby rt { font-size: 0.5em; }
+
+/* AX-06：フォーカスの印（2px の線と 2px のすき間） */
+:focus { outline: none; }
+:focus-visible {
+  outline: var(--ja-focus-width) solid var(--ja-focus);
+  outline-offset: var(--ja-focus-offset);
+}
+/* AX-06：固定ヘッダーの下にフォーカスが隠れないように（ヘッダーの高さに合わせる） */
+html { scroll-padding-block-start: 5rem; }
+
+/* AX-26 */
+.ja-skip {
+  position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem;
+  padding: .5rem 1rem; background: var(--ja-bg); color: var(--ja-ink);
+  border: 2px solid var(--ja-focus); border-radius: var(--ja-radius-md); z-index: 100;
+}
+.ja-skip:focus { inset-block-start: 1rem; }
+
+/* 読み上げだけに出す文字 */
+.ja-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* JW-26・AX-03：本文の中のリンクは下線を付ける */
+a { color: var(--ja-accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* AX-18：動きを減らす設定。移動・拡大・ぼかしをやめ、フェードだけにする */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 150ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* AX-22：コントラストを上げる設定。tokens.css 側で色を差し替える。ここでは線を太くする */
+@media (prefers-contrast: more) {
+  :focus-visible { outline-width: 3px; }
+}
+
+/* Windows の「ハイコントラスト」（forced-colors）：枠を残す */
+@media (forced-colors: active) {
+  button, input, select, textarea, [role="switch"] { border: 1px solid ButtonText; }
+}

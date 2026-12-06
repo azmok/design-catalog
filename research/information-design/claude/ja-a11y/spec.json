@@ -1,0 +1,2073 @@
+{
+  "$comment": "ja-a11y の機械向けの正本。ai.md の表と同じデータから自動生成。",
+  "id": "ja-a11y",
+  "version": "0.1.0",
+  "status": "implementation-prep-candidate",
+  "author": "Claude (クラやん)",
+  "created": "2026-12-06",
+  "stack": {
+    "framework": "Next.js (App Router)",
+    "css": "Tailwind CSS v4",
+    "components": "shadcn/ui (Radix)",
+    "language": "ja"
+  },
+  "levels": {
+    "must": "必ず守る",
+    "should": "基本は守る。理由があれば外してよい"
+  },
+  "basis": {
+    "src": "出典どおり",
+    "adapt": "英語や他の媒体の規則を日本語の UI に置き換えた（クラやんの解釈）",
+    "judge": "出典なし。クラやんの判断"
+  },
+  "sources": [
+    {
+      "id": "H1",
+      "title": "Apple HIG「Accessibility」",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+      "kind": "一次",
+      "note": "全文を読んだ（2026-12-06 時点、更新履歴 2025-06-09）"
+    },
+    {
+      "id": "H2",
+      "title": "Apple HIG「VoiceOver」",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/voiceover",
+      "kind": "一次",
+      "note": "全文を読んだ（2025-03-07 新設のページ）"
+    },
+    {
+      "id": "H3",
+      "title": "Apple HIG「Inclusion」",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/inclusion",
+      "kind": "一次",
+      "note": "全文を読んだ"
+    },
+    {
+      "id": "H4",
+      "title": "Apple HIG「Writing」",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/writing",
+      "kind": "一次",
+      "note": "親資料（../ai.md）の調査で読んだ"
+    },
+    {
+      "id": "S1",
+      "title": "Apple Style Guide（英語 PDF、2026 年版、文書番号 028-00839）",
+      "url": "https://help.apple.com/pdf/applestyleguide/en_US/apple-style-guide.pdf",
+      "kind": "一次",
+      "note": "全体（約48.6万字）を5区間に分けて読んだ。読み取りは取得ツールの要約を通しているので、語の細部は原文で確かめる余地がある"
+    },
+    {
+      "id": "J1",
+      "title": "Apple サポート「iPhone ユーザガイド」日本語版",
+      "url": "https://support.apple.com/ja-jp/guide/iphone/iph3e2e415f/iOS",
+      "kind": "一次（実例）",
+      "note": "日本語の書き方の実例として観察した。規則として書かれた文書ではない"
+    },
+    {
+      "id": "J2",
+      "title": "Apple（日本）「アクセシビリティ ─ 視覚」",
+      "url": "https://www.apple.com/jp/accessibility/vision/",
+      "kind": "一次（実例）",
+      "note": "製品紹介ページの日本語の実例"
+    },
+    {
+      "id": "J3",
+      "title": "Apple Developer Forums スレッド 109260",
+      "url": "https://developer.apple.com/forums/thread/109260",
+      "kind": "二次（開発者の書き込み）",
+      "note": "iOS の日本語スタイルガイドは公開されていない、という回答"
+    },
+    {
+      "id": "J4",
+      "title": "Apple の翻訳用語集（Glossaries）",
+      "url": "https://developer.apple.com/download/all/?q=glossaries",
+      "kind": "一次",
+      "note": "Apple の Developer アカウントでのログインが要るので未読"
+    },
+    {
+      "id": "K1",
+      "title": "文化審議会「公用文作成の考え方」（建議、2022-01-07）",
+      "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf",
+      "kind": "一次",
+      "note": "表記・数字・記号・用語・文体・読み手への配慮を読んだ"
+    },
+    {
+      "id": "K2",
+      "title": "W3C「日本語組版処理の要件」JLReq（Note、2020-08-11）",
+      "url": "https://www.w3.org/TR/jlreq/",
+      "kind": "一次",
+      "note": "行長・行間・禁則・約物・ルビ。印刷が前提の要件で、CSS の規則ではない"
+    },
+    {
+      "id": "K3",
+      "title": "デジタル庁デザインシステム（公式の案内ページ）",
+      "url": "https://www.digital.go.jp/policies/servicedesign/designsystem",
+      "kind": "一次",
+      "note": "準拠する基準は JIS X 8341-3:2016 と WCAG 2.2（概要資料 2026-08-06）"
+    },
+    {
+      "id": "K3b",
+      "title": "デジタル庁「DADS の使い方」説明資料（2026-08-06）",
+      "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/79b783f4-5265-4044-a374-f8f6ccd6e5da/d3abed7f/20260806_meeting_How-to-use-DADS_outline_04.pdf",
+      "kind": "一次",
+      "note": "本文の行の高さは150%以上、押せる大きさの下限、影ではなく枠線でコントラストを取る"
+    },
+    {
+      "id": "K4",
+      "title": "open-design.ai による DADS beta v2.18.0 の要約",
+      "url": "https://open-design.ai/design-system-assets/locales/ja/DESIGN-japan-dads.md",
+      "kind": "二次",
+      "note": "本文16px以上・14pxは補助だけ・入力欄の高さ。DADS の専用サイト本文は今回読めていない"
+    },
+    {
+      "id": "K5",
+      "title": "issoh.co.jp「デジタル庁デザインシステムとは」",
+      "url": "https://www.issoh.co.jp/column/details/16618/",
+      "kind": "二次",
+      "note": "ライセンス：Figma は CC BY 4.0、コードは MIT、ガイドライン本体の引用は出典が要る"
+    },
+    {
+      "id": "W1",
+      "title": "W3C「Understanding SC 2.5.8 Target Size (Minimum)」",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "kind": "一次",
+      "note": "24×24 CSS px と、24px の円による間隔の例外"
+    },
+    {
+      "id": "W2",
+      "title": "W3C「WCAG 2.2」勧告",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "kind": "一次",
+      "note": "2.2 で増えた9項目と、本文で使う達成基準の要件を読んだ。1.1.1・1.4.1・2.1.1・2.2.2・2.4.1・2.4.4 は取得範囲から外れたので、規格の周知の内容で書いた"
+    },
+    {
+      "id": "C1",
+      "title": "Chrome for Developers「Introducing four new international features in CSS」",
+      "url": "https://developer.chrome.com/blog/css-i18n-features",
+      "kind": "一次（ブラウザの開発元）",
+      "note": "word-break: auto-phrase は Chrome 119 から（lang=\"ja\" が要る）"
+    },
+    {
+      "id": "C2",
+      "title": "MDN「text-autospace」",
+      "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-autospace",
+      "kind": "二次（定番の資料）",
+      "note": "Baseline 2025（2025-11 から主要ブラウザの最新版で動く。ただし値によって差がある）"
+    },
+    {
+      "id": "C3",
+      "title": "caniuse「text-autospace」",
+      "url": "https://caniuse.com/mdn-css_properties_text-autospace",
+      "kind": "二次",
+      "note": "Safari 18.4 から対応"
+    }
+  ],
+  "rules": [
+    {
+      "id": "JW-01",
+      "family": "writing",
+      "level": "must",
+      "rule": "文体は「です・ます」に統一する。「ございます」「申します」「させていただきます」は使わない",
+      "sources": [
+        "K1"
+      ],
+      "basis": "src",
+      "check": "画面の文言を一覧にして、語尾と過剰な敬語を検索する"
+    },
+    {
+      "id": "JW-02",
+      "family": "writing",
+      "level": "must",
+      "rule": "一文に言いたいことは1つ。1文は50〜60字までを目安にする。ラベル・ボタン・見出しは文にしない",
+      "sources": [
+        "K1"
+      ],
+      "basis": "src",
+      "check": "60字を超える文を数える"
+    },
+    {
+      "id": "JW-03",
+      "family": "writing",
+      "level": "must",
+      "rule": "結論を先に書く：何が起きたか、何をすればよいかを文の頭に置く",
+      "sources": [
+        "K1",
+        "H4"
+      ],
+      "basis": "src",
+      "check": "メッセージの1文目だけ読んで行動できるか"
+    },
+    {
+      "id": "JW-04",
+      "family": "writing",
+      "level": "must",
+      "rule": "読み手を「ユーザー」と呼ばない。日本語は主語を省くのが基本。「ユーザーは〜できます」→「〜できます」",
+      "sources": [
+        "S1",
+        "H3"
+      ],
+      "basis": "adapt",
+      "check": "画面の文言で「ユーザー」を検索する"
+    },
+    {
+      "id": "JW-05",
+      "family": "writing",
+      "level": "must",
+      "rule": "製品の動きを「私たち」「弊社」「当社」を主語にして語らない。主語を省くか、製品名を主語にする",
+      "sources": [
+        "S1",
+        "H3"
+      ],
+      "basis": "adapt",
+      "check": "「私たち」「弊社」「当社」を検索する"
+    },
+    {
+      "id": "JW-06",
+      "family": "writing",
+      "level": "must",
+      "rule": "ボタンとメニューの名前は、押すと起きることを表す語にする（「保存」「削除」「送信」）。取り消せない操作に「OK」「はい」「いいえ」を使わない",
+      "sources": [
+        "H4",
+        "S1"
+      ],
+      "basis": "adapt",
+      "check": "ダイアログのボタンだけ読んで、何が起きるか分かるか"
+    },
+    {
+      "id": "JW-07",
+      "family": "writing",
+      "level": "must",
+      "rule": "画面の要素は、画面に出ている語のまま「」で囲む。階層は「設定」>「アクセシビリティ」のように > でつなぐ",
+      "sources": [
+        "J1",
+        "S1"
+      ],
+      "basis": "adapt",
+      "check": "手順の文で、要素名と画面の表示が一字一句同じか"
+    },
+    {
+      "id": "JW-08",
+      "family": "writing",
+      "level": "must",
+      "rule": "操作の動詞をそろえる：クリック（マウス）、タップ（指）、押す（キーや本体のボタン）、選択（項目・チェックボックス）、入力（文字）、ドラッグ。「上をクリック」「タップ・オン」のような重ねた言い方をしない",
+      "sources": [
+        "S1"
+      ],
+      "basis": "adapt",
+      "check": "動詞の一覧と照らす（下の「操作の言葉」の表）"
+    },
+    {
+      "id": "JW-09",
+      "family": "writing",
+      "level": "must",
+      "rule": "機能の切り替えは「オンにする」「オフにする」。「有効にする」は、あとの操作をできるようにする設定にだけ使う。押せない状態は「使用できません」",
+      "sources": [
+        "S1",
+        "J1"
+      ],
+      "basis": "adapt",
+      "check": "「有効」「無効」を検索して、言い換えられるか"
+    },
+    {
+      "id": "JW-10",
+      "family": "writing",
+      "level": "must",
+      "rule": "エラーの文は「何が起きたか」＋「どうすればよいか」の2つを入れる。「エラーが発生しました」だけで終わらせない。読み手を責める語（不正、無効、違反）を使わない",
+      "sources": [
+        "H4",
+        "W2"
+      ],
+      "basis": "adapt",
+      "check": "エラーの文ごとに、直し方が書いてあるか"
+    },
+    {
+      "id": "JW-11",
+      "family": "writing",
+      "level": "should",
+      "rule": "謝るのは、製品の側の問題で読み手の作業を止めたときだけ。短く1回にする",
+      "sources": [],
+      "basis": "judge",
+      "check": "「申し訳」「すみません」の数と場面"
+    },
+    {
+      "id": "JW-12",
+      "family": "writing",
+      "level": "must",
+      "rule": "漢字は常用漢字表の範囲で書く。補助動詞と形式名詞は仮名にする（ください、〜こと、〜とき、〜ところ、できる）",
+      "sources": [
+        "K1"
+      ],
+      "basis": "src",
+      "check": "「下さい」「事」「時」「出来る」を検索する"
+    },
+    {
+      "id": "JW-13",
+      "family": "writing",
+      "level": "must",
+      "rule": "1つの製品の中で、同じものを同じ語で書く（例：「ログイン」と「サインイン」を混ぜない）",
+      "sources": [
+        "K1"
+      ],
+      "basis": "src",
+      "check": "用語の一覧を作って、ゆれを検索する"
+    },
+    {
+      "id": "JW-14",
+      "family": "writing",
+      "level": "must",
+      "rule": "カタカナ語は「外来語の表記」に従い、語末の長音を付ける（ユーザー、サーバー、フォルダー）。Apple の日本語サポートは「ユーザガイド」「ジェスチャ」と省く例があるので、どちらにするかはあずまが決める（既定は付ける）",
+      "sources": [
+        "K1",
+        "J1"
+      ],
+      "basis": "src",
+      "check": "語末が「ー」で終わる語の一覧"
+    },
+    {
+      "id": "JW-15",
+      "family": "writing",
+      "level": "must",
+      "rule": "数字は半角の算用数字。4桁以上は3桁ごとにコンマ（1,200円）。万・億は漢字（3万2,000人）。「か所」「か月」は平仮名",
+      "sources": [
+        "K1"
+      ],
+      "basis": "src",
+      "check": "全角数字と「ヶ月」「ケ所」を検索する"
+    },
+    {
+      "id": "JW-16",
+      "family": "writing",
+      "level": "must",
+      "rule": "日付と時刻はコードで整える（Intl.DateTimeFormat の ja-JP）。画面では「2026年12月6日（日）」「14:30」（24時間制）。機械向け・海外向けのデータは ISO 8601（2026-12-06）",
+      "sources": [
+        "S1",
+        "K1"
+      ],
+      "basis": "adapt",
+      "check": "日付を文字列で組み立てているコードを探す"
+    },
+    {
+      "id": "JW-17",
+      "family": "writing",
+      "level": "should",
+      "rule": "金額は「1,200円」。海外向けは「1,200 JPY」（ISO 4217 の3文字）。記号の「¥」だけに頼らない",
+      "sources": [
+        "S1",
+        "K1"
+      ],
+      "basis": "adapt",
+      "check": "金額の表示を一覧にする"
+    },
+    {
+      "id": "JW-18",
+      "family": "writing",
+      "level": "must",
+      "rule": "句読点は「、」「。」。ボタン・ラベル・見出し・短い項目の終わりには句点を付けない。2文以上のメッセージには付ける",
+      "sources": [
+        "K1"
+      ],
+      "basis": "adapt",
+      "check": "ボタンとラベルの末尾の「。」を検索する"
+    },
+    {
+      "id": "JW-19",
+      "family": "writing",
+      "level": "should",
+      "rule": "「？」「！」は案内の文でだけ使う。「！」は1画面に1つまで",
+      "sources": [
+        "K1"
+      ],
+      "basis": "adapt",
+      "check": "「！」の数"
+    },
+    {
+      "id": "JW-20",
+      "family": "writing",
+      "level": "must",
+      "rule": "括弧と記号は全角を基本にし、製品の中でそろえる（（）「」…）。三点リーダーは「…」1字。ボタン名に付いている「…」は、本文で名前を書くときには付けない",
+      "sources": [
+        "K1",
+        "S1"
+      ],
+      "basis": "adapt",
+      "check": "半角括弧と「...」を検索する"
+    },
+    {
+      "id": "JW-21",
+      "family": "writing",
+      "level": "must",
+      "rule": "和文と英数字の間に、手で空白を入れない（Apple 日本語版の実例：「VoiceOverがオンのとき」）。間を空けたいときは CSS の text-autospace に任せる",
+      "sources": [
+        "J1",
+        "J3",
+        "C2"
+      ],
+      "basis": "adapt",
+      "check": "「日本語 英字」の形の半角空白を正規表現で探す"
+    },
+    {
+      "id": "JW-22",
+      "family": "writing",
+      "level": "must",
+      "rule": "専門用語とカタカナ語は、日常の言葉に言い換えられるなら言い換える。できないときは初めて出る所で短く説明する。略語は初出で正式な名前を書く",
+      "sources": [
+        "K1",
+        "H3"
+      ],
+      "basis": "src",
+      "check": "初出の専門用語に説明があるか"
+    },
+    {
+      "id": "JW-23",
+      "family": "writing",
+      "level": "must",
+      "rule": "役所の言葉を使わない：「及び」→「と」、「又は」→「または」、「等」→「など」（例を挙げてから）、「当該」→「この」",
+      "sources": [
+        "K1"
+      ],
+      "basis": "src",
+      "check": "「及び」「又は」「等」「当該」を検索する"
+    },
+    {
+      "id": "JW-24",
+      "family": "writing",
+      "level": "must",
+      "rule": "二重否定と受け身の重ねを避ける（「〜できないわけではありません」→「〜できます」）",
+      "sources": [
+        "K1"
+      ],
+      "basis": "src",
+      "check": "「ない」が2回出る文"
+    },
+    {
+      "id": "JW-25",
+      "family": "writing",
+      "level": "should",
+      "rule": "「簡単に」「すぐに」「〜するだけ」で、手間を決めつけない",
+      "sources": [],
+      "basis": "judge",
+      "check": "「簡単」「だけで」を検索する"
+    },
+    {
+      "id": "JW-26",
+      "family": "writing",
+      "level": "must",
+      "rule": "リンクの文字は行き先が分かる語にする。「こちら」「詳しくはこちら」だけのリンクにしない",
+      "sources": [
+        "W2"
+      ],
+      "basis": "src",
+      "check": "リンク文の一覧で「こちら」を探す"
+    },
+    {
+      "id": "JW-27",
+      "family": "writing",
+      "level": "should",
+      "rule": "流行語・内輪の冗談・擬音を UI に入れない。失敗や待ち時間の場面で冗談を言わない",
+      "sources": [
+        "H3",
+        "S1"
+      ],
+      "basis": "adapt",
+      "check": "エラーと読み込み中の文言を読む"
+    },
+    {
+      "id": "JW-28",
+      "family": "writing",
+      "level": "must",
+      "rule": "止まった状態は「応答していません」と書く（「固まる」「落ちる」を使わない）。止める操作は「強制終了」「停止」「キャンセル」",
+      "sources": [
+        "S1"
+      ],
+      "basis": "adapt",
+      "check": "「固ま」「落ち」「kill」を検索する"
+    },
+    {
+      "id": "JW-29",
+      "family": "writing",
+      "level": "should",
+      "rule": "ヘルプの手順は「〜をタップします」「〜と選択します」のように「〜します」で書く（Apple 日本語版の書き方）。画面の中で読み手に頼むとき（エラーの直し方など）は「〜してください」",
+      "sources": [
+        "J1"
+      ],
+      "basis": "adapt",
+      "check": "手順の文の語尾"
+    },
+    {
+      "id": "JW-30",
+      "family": "writing",
+      "level": "must",
+      "rule": "読み手が打つ文字は「」で囲む（斜体にしない）。例：検索欄に「請求書」と入力します",
+      "sources": [
+        "S1"
+      ],
+      "basis": "adapt",
+      "check": "入力例の書き方"
+    },
+    {
+      "id": "IN-01",
+      "family": "inclusion",
+      "level": "must",
+      "rule": "障害に触れるのは、必要なときだけ。「健常者」「普通の人」と対比しない（→「障害のない人」）。「勇気がある」「感動的」と持ち上げない",
+      "sources": [
+        "S1",
+        "H3"
+      ],
+      "basis": "adapt",
+      "check": "「健常」「普通の人」を検索する"
+    },
+    {
+      "id": "IN-02",
+      "family": "inclusion",
+      "level": "must",
+      "rule": "状態を具体的に書く：「目が見えない人」「見えにくい人」「耳が聞こえない人・聞こえにくい人」「車いすを使う人」。「目の不自由な方」「障害者向け」でひとまとめにしない",
+      "sources": [
+        "S1",
+        "H3",
+        "J1"
+      ],
+      "basis": "adapt",
+      "check": "「不自由」「障害者向け」を検索する"
+    },
+    {
+      "id": "IN-03",
+      "family": "inclusion",
+      "level": "must",
+      "rule": "見える・聞こえることを前提にした指示をしない。「赤い文字を見てください」→「エラーの内容は各項目の下にあります」",
+      "sources": [
+        "S1",
+        "H1"
+      ],
+      "basis": "adapt",
+      "check": "「見て」「聞いて」「赤い」「右の」を検索する"
+    },
+    {
+      "id": "IN-04",
+      "family": "inclusion",
+      "level": "must",
+      "rule": "性別を決めつけない。性別の欄は本当に必要なときだけ置き、「回答しない」と自由に書ける欄を用意する。「ご主人」「奥様」→「パートナー」「ご家族」",
+      "sources": [
+        "H3",
+        "S1"
+      ],
+      "basis": "adapt",
+      "check": "性別の欄と呼び方を確かめる"
+    },
+    {
+      "id": "IN-05",
+      "family": "inclusion",
+      "level": "must",
+      "rule": "例に出す名前・家族の形・行事・食べ物・暮らしぶりを偏らせない",
+      "sources": [
+        "S1"
+      ],
+      "basis": "src",
+      "check": "サンプルの人名と例文を一覧にする"
+    },
+    {
+      "id": "IN-06",
+      "family": "inclusion",
+      "level": "must",
+      "rule": "色で良し悪しを表す語・主従の語・暴力の語を使わない：「ブラックリスト」→「ブロックリスト」、「ホワイトリスト」→「許可リスト」、「マスター／スレーブ」→「プライマリ／レプリカ」、「サニティチェック」→「簡易チェック」",
+      "sources": [
+        "S1"
+      ],
+      "basis": "src",
+      "check": "該当語を検索する"
+    },
+    {
+      "id": "IN-07",
+      "family": "inclusion",
+      "level": "should",
+      "rule": "色の意味は文化によって違う（例：白は国によって死、または純潔）。色の意味だけに頼らず、文字とアイコンでも伝える",
+      "sources": [
+        "H3",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "色だけで状態を示している所"
+    },
+    {
+      "id": "IN-08",
+      "family": "inclusion",
+      "level": "must",
+      "rule": "「障害」と「障がい」はどちらかに統一する。どちらにするかはあずまが決める（公用文は常用漢字の「障害」、Apple の日本語の製品ページは「障がい」の例がある）",
+      "sources": [
+        "K1",
+        "J2"
+      ],
+      "basis": "adapt",
+      "check": "両方の表記を検索する"
+    },
+    {
+      "id": "JT-01",
+      "family": "typography",
+      "level": "must",
+      "rule": "`<html lang=\"ja\">`を必ず付ける。英語だけの段落・語句には lang=\"en\" を付ける（固有名詞と技術用語は要らない）",
+      "sources": [
+        "W2",
+        "C1"
+      ],
+      "basis": "src",
+      "check": "html 要素の lang 属性"
+    },
+    {
+      "id": "JT-02",
+      "family": "typography",
+      "level": "must",
+      "rule": "本文は16px（1rem）以上。補助の文字は14pxまで、注記の最小は12px",
+      "sources": [
+        "K4",
+        "H1"
+      ],
+      "basis": "adapt",
+      "check": "計算後の font-size が12px未満の要素を探す"
+    },
+    {
+      "id": "JT-03",
+      "family": "typography",
+      "level": "must",
+      "rule": "本文の行の高さは1.7（下限1.5）。見出しは1.4。行の高さを1.5倍、段落の間を2倍、字間を0.12倍に広げても崩れない",
+      "sources": [
+        "K3b",
+        "W2",
+        "K2"
+      ],
+      "basis": "src",
+      "check": "WCAG 1.4.12 の値をブックマークレットで当てて確かめる"
+    },
+    {
+      "id": "JT-04",
+      "family": "typography",
+      "level": "should",
+      "rule": "本文の1行は40字くらいまで（max-inline-size: 40em）",
+      "sources": [
+        "K2"
+      ],
+      "basis": "adapt",
+      "check": "本文の幅を em で測る"
+    },
+    {
+      "id": "JT-05",
+      "family": "typography",
+      "level": "must",
+      "rule": "本文はベタ組み（字間0、palt なし）。見出しと短いラベルだけ詰める（palt と −0.01em）",
+      "sources": [
+        "K2"
+      ],
+      "basis": "adapt",
+      "check": "本文に palt と letter-spacing が当たっていないか"
+    },
+    {
+      "id": "JT-06",
+      "family": "typography",
+      "level": "must",
+      "rule": "禁則を厳しめにする（line-break: strict）。閉じ括弧・句読点・小さい仮名・長音を行頭に置かない",
+      "sources": [
+        "K2"
+      ],
+      "basis": "src",
+      "check": "狭い幅で行頭を見る"
+    },
+    {
+      "id": "JT-07",
+      "family": "typography",
+      "level": "should",
+      "rule": "見出し・ボタン・短い文は、文節で折り返す（word-break: auto-phrase、lang=\"ja\" が要る）。見出しは text-wrap: balance も使う",
+      "sources": [
+        "C1"
+      ],
+      "basis": "src",
+      "check": "狭い幅で見出しが単語の途中で切れないか"
+    },
+    {
+      "id": "JT-08",
+      "family": "typography",
+      "level": "must",
+      "rule": "URL と長い英数字は overflow-wrap: anywhere で折り返す（横にはみ出さない）",
+      "sources": [],
+      "basis": "judge",
+      "check": "幅320pxで横スクロールが出ないか"
+    },
+    {
+      "id": "JT-09",
+      "family": "typography",
+      "level": "should",
+      "rule": "和文と英数字の間は text-autospace: normal に任せる（Safari 18.4 から。ブラウザによって効き方が違うので、効かなくても困らない作りにする）",
+      "sources": [
+        "C2",
+        "C3"
+      ],
+      "basis": "src",
+      "check": "Safari と Chrome で並べて見る"
+    },
+    {
+      "id": "JT-10",
+      "family": "typography",
+      "level": "must",
+      "rule": "日本語の強調に斜体を使わない（日本語の書体には斜体がなく、機械的に傾けた形になる）。強調は太字（600〜700）",
+      "sources": [],
+      "basis": "judge",
+      "check": "em・i 要素の font-style を確かめる"
+    },
+    {
+      "id": "JT-11",
+      "family": "typography",
+      "level": "should",
+      "rule": "数字を縦にそろえたい所（表・金額・時刻）は font-variant-numeric: tabular-nums",
+      "sources": [],
+      "basis": "judge",
+      "check": "表の数字の桁がそろうか"
+    },
+    {
+      "id": "JT-12",
+      "family": "typography",
+      "level": "should",
+      "rule": "読みにくい漢字・固有名詞には `<ruby>` で読みを付けてよい（案内の文脈で）",
+      "sources": [
+        "K1",
+        "K2"
+      ],
+      "basis": "src",
+      "check": "—"
+    },
+    {
+      "id": "JT-13",
+      "family": "typography",
+      "level": "must",
+      "rule": "文字の大きさは rem で指定し、200%に拡大しても切れない・重ならないようにする（高さを固定しない）。幅320pxで横スクロールを出さない",
+      "sources": [
+        "W2",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "ブラウザで200%表示と幅320pxを試す"
+    },
+    {
+      "id": "JT-14",
+      "family": "typography",
+      "level": "must",
+      "rule": "書体は端末の日本語書体（ヒラギノ角ゴ、Noto Sans JP、游ゴシック UI）を優先する。Web フォントを読むなら font-display: swap とサブセットにする",
+      "sources": [],
+      "basis": "judge",
+      "check": "読み込み中に文字が消えないか"
+    },
+    {
+      "id": "AX-01",
+      "family": "a11y",
+      "level": "must",
+      "rule": "文字のコントラストは4.5:1以上。大きい文字（24px以上、または18.66px以上の太字）は3:1以上。ライトとダークの両方で測る",
+      "sources": [
+        "W2",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "tokens の組み合わせを計算する（下の表）"
+    },
+    {
+      "id": "AX-02",
+      "family": "a11y",
+      "level": "must",
+      "rule": "部品の輪郭・状態・フォーカスの印は、隣の色と3:1以上。影だけで区切らず、枠線を引く",
+      "sources": [
+        "W2",
+        "K3b"
+      ],
+      "basis": "src",
+      "check": "入力欄の枠とスイッチの地の色を測る"
+    },
+    {
+      "id": "AX-03",
+      "family": "a11y",
+      "level": "must",
+      "rule": "色だけで意味を伝えない。エラー・必須・状態は、文字とアイコン（形）でも示す",
+      "sources": [
+        "W2",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "画面を白黒にして意味が残るか"
+    },
+    {
+      "id": "AX-04",
+      "family": "a11y",
+      "level": "must",
+      "rule": "押せる大きさは最小24×24px（WCAG 2.5.8、AA）。主に指で使う部品は44×44px（HIG の iOS の既定）。24pxより小さくするなら、中心に置いた直径24pxの円がほかの部品と重ならない間隔を空ける",
+      "sources": [
+        "W1",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "開発者ツールで部品の大きさを測る"
+    },
+    {
+      "id": "AX-05",
+      "family": "a11y",
+      "level": "should",
+      "rule": "部品の間隔は、枠のある部品どうしで約12px、枠のない部品どうしで約24px",
+      "sources": [
+        "H1"
+      ],
+      "basis": "src",
+      "check": "隣り合うボタンの間隔を測る"
+    },
+    {
+      "id": "AX-06",
+      "family": "a11y",
+      "level": "must",
+      "rule": "キーボードだけで全部操作できる。フォーカスの印が見える（2pxの線と2pxのすき間、隣の色と3:1以上）。固定ヘッダーなどでフォーカスを完全に隠さない",
+      "sources": [
+        "W2",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "Tab キーだけで最後まで操作する"
+    },
+    {
+      "id": "AX-07",
+      "family": "a11y",
+      "level": "must",
+      "rule": "入力欄には見えるラベルを付ける。プレースホルダーをラベルの代わりにしない。補足の説明は aria-describedby でつなぐ",
+      "sources": [
+        "W2",
+        "H2"
+      ],
+      "basis": "src",
+      "check": "読み上げで、ラベル→補足の順に聞こえるか"
+    },
+    {
+      "id": "AX-08",
+      "family": "a11y",
+      "level": "must",
+      "rule": "必須は「必須」と文字で書く（* や色だけにしない）。必須でない項目が少ないフォームは、逆に「任意」と書く",
+      "sources": [
+        "W2"
+      ],
+      "basis": "adapt",
+      "check": "画面を読み上げて、必須が伝わるか"
+    },
+    {
+      "id": "AX-09",
+      "family": "a11y",
+      "level": "must",
+      "rule": "入力のエラーは項目の下に文字で出し、aria-invalid=\"true\" と aria-describedby でつなぐ。送信したときは先頭に「エラーの要約」を出してフォーカスを移し、各項目へのリンクを置く",
+      "sources": [
+        "W2"
+      ],
+      "basis": "src",
+      "check": "わざと間違えて送信し、読み上げとフォーカスの動きを確かめる"
+    },
+    {
+      "id": "AX-10",
+      "family": "a11y",
+      "level": "must",
+      "rule": "日本語の入力は寛容に受け付ける。全角と半角、ハイフンの有無、前後の空白は、エラーにせずコードで直す（郵便番号・電話番号・カード番号など）",
+      "sources": [
+        "W2"
+      ],
+      "basis": "adapt",
+      "check": "全角数字・ハイフン付きで入れても通るか"
+    },
+    {
+      "id": "AX-11",
+      "family": "a11y",
+      "level": "must",
+      "rule": "同じ手続きの中で、一度入れた情報をもう一度入れさせない（自動で入れるか、選べるようにする）",
+      "sources": [
+        "W2"
+      ],
+      "basis": "src",
+      "check": "手続きを通しでやって、同じ入力が2回ないか"
+    },
+    {
+      "id": "AX-12",
+      "family": "a11y",
+      "level": "must",
+      "rule": "ログインで記憶やパズルを強制しない。パスワード欄への貼り付けとパスワード管理を妨げない（autocomplete を正しく付ける）",
+      "sources": [
+        "W2"
+      ],
+      "basis": "src",
+      "check": "パスワードを貼り付けられるか"
+    },
+    {
+      "id": "AX-13",
+      "family": "a11y",
+      "level": "must",
+      "rule": "状態の変化（保存しました、件数が変わった など）は role=\"status\"（aria-live=\"polite\"）で読み上げる。急ぐ警告だけ role=\"alert\"",
+      "sources": [
+        "W2",
+        "H2"
+      ],
+      "basis": "src",
+      "check": "VoiceOver で、フォーカスを動かさずに読み上げられるか"
+    },
+    {
+      "id": "AX-14",
+      "family": "a11y",
+      "level": "must",
+      "rule": "取り消せない操作・お金・データを変える操作は、確認するか、あとで取り消せるようにする。確認ダイアログのボタンは動詞（「削除」）にし、最初のフォーカスは安全な側（「キャンセル」）に置く",
+      "sources": [
+        "W2",
+        "H1",
+        "H4"
+      ],
+      "basis": "src",
+      "check": "削除の流れを Enter キーの連打で進めても消えないか"
+    },
+    {
+      "id": "AX-15",
+      "family": "a11y",
+      "level": "must",
+      "rule": "ダイアログは `<dialog>` の showModal() で開く。Esc で閉じ、閉じたら開いたボタンにフォーカスを戻す。見出しを aria-labelledby、本文を aria-describedby でつなぐ",
+      "sources": [
+        "W2"
+      ],
+      "basis": "adapt",
+      "check": "開く→Esc→フォーカスの戻り先"
+    },
+    {
+      "id": "AX-16",
+      "family": "a11y",
+      "level": "must",
+      "rule": "意味のある画像には alt を付ける。飾りの画像は alt=\"\"（読み上げない）。アイコンだけのボタンには aria-label",
+      "sources": [
+        "H2",
+        "W2"
+      ],
+      "basis": "src",
+      "check": "画像の alt を一覧にする"
+    },
+    {
+      "id": "AX-17",
+      "family": "a11y",
+      "level": "must",
+      "rule": "ページごとに中身が分かる `<title>` を付ける。見出しは中身どおりにし、階層を飛ばさない",
+      "sources": [
+        "W2",
+        "H2"
+      ],
+      "basis": "src",
+      "check": "見出しの一覧（ローター）だけで内容が分かるか"
+    },
+    {
+      "id": "AX-18",
+      "family": "a11y",
+      "level": "must",
+      "rule": "「視差効果を減らす」設定（prefers-reduced-motion: reduce）のときは、移動・拡大・奥行き・ぼかしの動きをやめ、フェードに置き換える。視差を止める",
+      "sources": [
+        "H1"
+      ],
+      "basis": "src",
+      "check": "OS の設定を入れて動きを見る"
+    },
+    {
+      "id": "AX-19",
+      "family": "a11y",
+      "level": "must",
+      "rule": "1秒に3回を超えて点滅させない。自動で再生する動きは止められるようにする（5秒を超えるなら停止ボタン）",
+      "sources": [
+        "W2",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "自動再生の要素を一覧にする"
+    },
+    {
+      "id": "AX-20",
+      "family": "a11y",
+      "level": "must",
+      "rule": "時間の制限を避ける。操作ボタンの付いた通知は、自動で消さない",
+      "sources": [
+        "W2",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "通知に操作ボタンがあるか、消える時間"
+    },
+    {
+      "id": "AX-21",
+      "family": "a11y",
+      "level": "must",
+      "rule": "ドラッグやスワイプでしかできない操作を作らない。1回押すだけでできる代わり（ボタンなど）を用意する",
+      "sources": [
+        "W2",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "ドラッグを使わずに同じことができるか"
+    },
+    {
+      "id": "AX-22",
+      "family": "a11y",
+      "level": "should",
+      "rule": "「コントラストを上げる」設定（prefers-contrast: more）のときは、薄い文字と枠を濃くする",
+      "sources": [
+        "H1"
+      ],
+      "basis": "src",
+      "check": "OS の設定を入れて見る"
+    },
+    {
+      "id": "AX-23",
+      "family": "a11y",
+      "level": "must",
+      "rule": "オンとオフの切り替えは role=\"switch\" と aria-checked にする。色だけでなく、つまみの位置でも状態が分かるようにする",
+      "sources": [
+        "W2",
+        "H1"
+      ],
+      "basis": "src",
+      "check": "白黒で状態が分かるか、読み上げで「オン」「オフ」と言うか"
+    },
+    {
+      "id": "AX-24",
+      "family": "a11y",
+      "level": "must",
+      "rule": "ヘルプと問い合わせへの入口は、どのページでも同じ位置に置く",
+      "sources": [
+        "W2"
+      ],
+      "basis": "src",
+      "check": "ページを移って位置を比べる"
+    },
+    {
+      "id": "AX-25",
+      "family": "a11y",
+      "level": "must",
+      "rule": "ライトとダークは OS の設定に合わせ、両方で AX-01 と AX-02 を満たす",
+      "sources": [
+        "H1"
+      ],
+      "basis": "src",
+      "check": "両方のテーマでコントラストの表を計算する"
+    },
+    {
+      "id": "AX-26",
+      "family": "a11y",
+      "level": "should",
+      "rule": "ページの最初に「本文へ移動」のリンクを置く（フォーカスしたときだけ見える）",
+      "sources": [
+        "W2"
+      ],
+      "basis": "src",
+      "check": "Tab を1回押して出るか"
+    },
+    {
+      "id": "AX-27",
+      "family": "a11y",
+      "level": "should",
+      "rule": "動画には字幕を付け、音声だけの情報は文字起こしを用意する",
+      "sources": [
+        "H1"
+      ],
+      "basis": "src",
+      "check": "—"
+    }
+  ],
+  "copy_dictionary": [
+    {
+      "avoid": "エラーが発生しました",
+      "use": "保存できませんでした。通信の状態を確かめて、もう一度お試しください",
+      "why": "何が起きたか＋どうすればよいか",
+      "rules": [
+        "JW-10"
+      ]
+    },
+    {
+      "avoid": "不正な値です",
+      "use": "郵便番号は7桁の数字で入力してください",
+      "why": "責める語をやめ、正しい形を示す",
+      "rules": [
+        "JW-10"
+      ]
+    },
+    {
+      "avoid": "入力内容に誤りがあります",
+      "use": "2つの項目を直してください（下にリンク）",
+      "why": "どこを直すかを示す",
+      "rules": [
+        "AX-09"
+      ]
+    },
+    {
+      "avoid": "ユーザーは設定を変更できます",
+      "use": "設定はいつでも変えられます",
+      "why": "読み手を「ユーザー」と呼ばない",
+      "rules": [
+        "JW-04"
+      ]
+    },
+    {
+      "avoid": "弊社では個人情報を大切に扱います",
+      "use": "入力した情報は、この手続きにだけ使います",
+      "why": "製品を主語にしない・具体的に",
+      "rules": [
+        "JW-05"
+      ]
+    },
+    {
+      "avoid": "OK（削除の確認で）",
+      "use": "削除",
+      "why": "押すと何が起きるかを書く",
+      "rules": [
+        "JW-06",
+        "AX-14"
+      ]
+    },
+    {
+      "avoid": "はい／いいえ",
+      "use": "公開する／下書きに戻す",
+      "why": "選んだ結果が分かる語に",
+      "rules": [
+        "JW-06"
+      ]
+    },
+    {
+      "avoid": "〜させていただきます",
+      "use": "〜します",
+      "why": "過剰な敬語をやめる",
+      "rules": [
+        "JW-01"
+      ]
+    },
+    {
+      "avoid": "〜でございます",
+      "use": "〜です",
+      "why": "過剰な敬語をやめる",
+      "rules": [
+        "JW-01"
+      ]
+    },
+    {
+      "avoid": "ご入力下さい",
+      "use": "入力してください",
+      "why": "補助動詞は仮名",
+      "rules": [
+        "JW-12"
+      ]
+    },
+    {
+      "avoid": "出来ます",
+      "use": "できます",
+      "why": "補助的な用法は仮名",
+      "rules": [
+        "JW-12"
+      ]
+    },
+    {
+      "avoid": "〜する事ができます",
+      "use": "〜できます",
+      "why": "形式名詞は仮名、さらに短く",
+      "rules": [
+        "JW-12",
+        "JW-02"
+      ]
+    },
+    {
+      "avoid": "有効にする（機能を今すぐ動かすとき）",
+      "use": "オンにする",
+      "why": "切り替えはオン／オフ",
+      "rules": [
+        "JW-09"
+      ]
+    },
+    {
+      "avoid": "無効になっています（押せない状態）",
+      "use": "使用できません（理由を添える）",
+      "why": "使えない理由を書く",
+      "rules": [
+        "JW-09"
+      ]
+    },
+    {
+      "avoid": "〜をクリックオンします／〜の上をクリック",
+      "use": "〜をクリックします",
+      "why": "重ねた言い方をしない",
+      "rules": [
+        "JW-08"
+      ]
+    },
+    {
+      "avoid": "長押し／タップアンドホールド",
+      "use": "Apple の日本語版の表記は今回確かめられなかった（不明）。製品の中ではどちらかに統一する",
+      "why": "Apple の英語版は「touch and hold」を使い、「long press」「tap and hold」を避ける",
+      "rules": [
+        "JW-08",
+        "JW-13"
+      ]
+    },
+    {
+      "avoid": "固まりました／落ちました",
+      "use": "応答していません",
+      "why": "Apple は freeze・hang を避ける",
+      "rules": [
+        "JW-28"
+      ]
+    },
+    {
+      "avoid": "アプリをkillする",
+      "use": "アプリを強制終了する",
+      "why": "暴力の語をやめる",
+      "rules": [
+        "JW-28",
+        "IN-06"
+      ]
+    },
+    {
+      "avoid": "詳しくはこちら",
+      "use": "アクセシビリティの方針を読む",
+      "why": "リンク先が分かる語に",
+      "rules": [
+        "JW-26"
+      ]
+    },
+    {
+      "avoid": "簡単に設定できます！",
+      "use": "3つの手順で設定できます",
+      "why": "手間を決めつけない・具体的に",
+      "rules": [
+        "JW-25",
+        "JW-19"
+      ]
+    },
+    {
+      "avoid": "及び／又は／等",
+      "use": "と／または／など",
+      "why": "役所の言葉をやめる",
+      "rules": [
+        "JW-23"
+      ]
+    },
+    {
+      "avoid": "3ヶ月",
+      "use": "3か月",
+      "why": "「か」は平仮名",
+      "rules": [
+        "JW-15"
+      ]
+    },
+    {
+      "avoid": "１２００円",
+      "use": "1,200円",
+      "why": "半角数字と3桁のコンマ",
+      "rules": [
+        "JW-15"
+      ]
+    },
+    {
+      "avoid": "Apple ID でサインイン（和欧間に空白）",
+      "use": "Apple IDでサインイン",
+      "why": "手で空白を入れない（必要なら CSS）",
+      "rules": [
+        "JW-21"
+      ]
+    },
+    {
+      "avoid": "ファイル名を入力...",
+      "use": "ファイル名を入力…",
+      "why": "三点リーダーは1字",
+      "rules": [
+        "JW-20"
+      ]
+    },
+    {
+      "avoid": "健常者の方と同じように",
+      "use": "障害のない人と同じように",
+      "why": "対比の語を変える",
+      "rules": [
+        "IN-01"
+      ]
+    },
+    {
+      "avoid": "目の不自由な方向けの機能",
+      "use": "目が見えない人や見えにくい人のための機能",
+      "why": "状態を具体的に",
+      "rules": [
+        "IN-02"
+      ]
+    },
+    {
+      "avoid": "赤字の項目を確認してください",
+      "use": "各項目の下にある説明を確かめてください",
+      "why": "色と見た目を前提にしない",
+      "rules": [
+        "IN-03",
+        "AX-03"
+      ]
+    },
+    {
+      "avoid": "ご主人様のお名前",
+      "use": "パートナーのお名前",
+      "why": "性別と立場を決めつけない",
+      "rules": [
+        "IN-04"
+      ]
+    },
+    {
+      "avoid": "ブラックリスト／ホワイトリスト",
+      "use": "ブロックリスト／許可リスト",
+      "why": "色で良し悪しを表さない",
+      "rules": [
+        "IN-06"
+      ]
+    },
+    {
+      "avoid": "マスター／スレーブ",
+      "use": "プライマリ／レプリカ",
+      "why": "主従の語をやめる",
+      "rules": [
+        "IN-06"
+      ]
+    },
+    {
+      "avoid": "バグが見つかりました",
+      "use": "問題が見つかりました",
+      "why": "Apple は利用者向けに「bug」を避ける",
+      "rules": [
+        "JW-22"
+      ]
+    },
+    {
+      "avoid": "エラーメッセージが表示されます",
+      "use": "メッセージが表示されます",
+      "why": "Apple は利用者向けに「error message」を避ける",
+      "rules": [
+        "JW-10"
+      ]
+    },
+    {
+      "avoid": "申し訳ございません。エラーです。申し訳ございません",
+      "use": "（製品の不具合のときだけ）ご不便をおかけしています。数分たってからもう一度お試しください",
+      "why": "謝るのは1回、直し方を添える",
+      "rules": [
+        "JW-11",
+        "JW-10"
+      ]
+    }
+  ],
+  "ui_terms": [
+    {
+      "en": "click",
+      "ja": "クリック",
+      "note": "マウス・トラックパッドで押して離す。「click on」は使わない",
+      "source": "S1"
+    },
+    {
+      "en": "double-click",
+      "ja": "ダブルクリック",
+      "note": "",
+      "source": "S1"
+    },
+    {
+      "en": "tap",
+      "ja": "タップ",
+      "note": "指で軽く触れて離す。「tap on」は使わない",
+      "source": "S1"
+    },
+    {
+      "en": "double-tap",
+      "ja": "ダブルタップ",
+      "note": "",
+      "source": "S1"
+    },
+    {
+      "en": "touch and hold",
+      "ja": "長押し（Apple 日本語版の訳語は不明）",
+      "note": "英語版は「tap and hold」「long press」を避ける",
+      "source": "S1"
+    },
+    {
+      "en": "swipe",
+      "ja": "スワイプ",
+      "note": "向きが要るときは書く（左にスワイプ）。全体を動かすのは「スクロール」",
+      "source": "S1"
+    },
+    {
+      "en": "drag",
+      "ja": "ドラッグ",
+      "note": "「click and drag」「press and drag」は使わない",
+      "source": "S1"
+    },
+    {
+      "en": "press",
+      "ja": "押す",
+      "note": "キーと本体のボタン。画面の部品には使わない",
+      "source": "S1"
+    },
+    {
+      "en": "press and hold",
+      "ja": "押したままにする",
+      "note": "キーや本体のボタンを押し続ける",
+      "source": "S1"
+    },
+    {
+      "en": "choose",
+      "ja": "選択（メニューの項目）",
+      "note": "メニューの項目は choose、物は select と分ける。日本語ではどちらも「選択」でよい",
+      "source": "S1"
+    },
+    {
+      "en": "select",
+      "ja": "選択",
+      "note": "チェックボックス・ラジオボタン・テキスト。「check」「uncheck」は使わない",
+      "source": "S1"
+    },
+    {
+      "en": "deselect",
+      "ja": "選択を解除",
+      "note": "「uncheck」「unselect」は使わない",
+      "source": "S1"
+    },
+    {
+      "en": "enter",
+      "ja": "入力",
+      "note": "方法を問わず文字を入れる",
+      "source": "S1"
+    },
+    {
+      "en": "type",
+      "ja": "タイプ／入力",
+      "note": "キーで文字を打つ。打つ文字は「」で囲む",
+      "source": "S1"
+    },
+    {
+      "en": "turn on / turn off",
+      "ja": "オンにする／オフにする",
+      "note": "「activate」「enable」より優先",
+      "source": "S1"
+    },
+    {
+      "en": "unavailable / dimmed",
+      "ja": "使用できません／淡色表示",
+      "note": "「grayed」「disabled」は使わない",
+      "source": "S1"
+    },
+    {
+      "en": "quit",
+      "ja": "終了",
+      "note": "アプリを終えるのは quit（exit は使わない）",
+      "source": "S1"
+    },
+    {
+      "en": "force quit",
+      "ja": "強制終了",
+      "note": "「kill」は使わない",
+      "source": "S1"
+    },
+    {
+      "en": "open",
+      "ja": "開く",
+      "note": "アプリを開くのに「launch」を使わない",
+      "source": "S1"
+    },
+    {
+      "en": "sign in / sign out",
+      "ja": "サインイン／サインアウト",
+      "note": "アカウントとサービスに sign in。サーバーには log in",
+      "source": "S1"
+    },
+    {
+      "en": "appear",
+      "ja": "表示されます",
+      "note": "「display」を自動詞として使わない（The dialog appears）",
+      "source": "S1"
+    },
+    {
+      "en": "dialog",
+      "ja": "ダイアログ",
+      "note": "「dialog box」「sheet」は利用者向けに使わない",
+      "source": "S1"
+    },
+    {
+      "en": "shortcut menu",
+      "ja": "ショートカットメニュー",
+      "note": "「contextual menu」は利用者向けに使わない",
+      "source": "S1"
+    },
+    {
+      "en": "help tag",
+      "ja": "ヘルプタグ（開発者向けは tooltip）",
+      "note": "マウスを重ねると出る説明",
+      "source": "S1"
+    },
+    {
+      "en": "menu",
+      "ja": "メニュー",
+      "note": "「drop-down menu」は使わない。項目は「メニューの中」にある",
+      "source": "S1"
+    },
+    {
+      "en": "stops responding",
+      "ja": "応答していません",
+      "note": "「freeze」「hang」は使わない",
+      "source": "S1"
+    }
+  ],
+  "apple_ja_observed": [
+    {
+      "pattern": "画面の要素名は「」で囲み、階層は > でつなぐ",
+      "example": "「設定」>「アクセシビリティ」>「VoiceOver」と選択し、",
+      "source": "J1"
+    },
+    {
+      "pattern": "ボタン名も「」で囲む",
+      "example": "「VoiceOverチュートリアル」をタップして始めます",
+      "source": "J1"
+    },
+    {
+      "pattern": "和文と英字の間に空白を入れない",
+      "example": "VoiceOverがオンのときに",
+      "source": "J1"
+    },
+    {
+      "pattern": "手順は「〜します」で書く（「〜してください」ではない）",
+      "example": "「アクセシビリティ」をタップしてから、「リーダーと読み上げ」をタップします",
+      "source": "J1"
+    },
+    {
+      "pattern": "選択肢の前置きは「次のいずれか」",
+      "example": "次のいずれかをオンにしてカスタマイズします",
+      "source": "J1"
+    },
+    {
+      "pattern": "切り替えは「オン」「オフ」",
+      "example": "VoiceOverのオン/オフを切り替える",
+      "source": "J1"
+    },
+    {
+      "pattern": "サポート文書は語末の長音を省く例がある",
+      "example": "iPhoneユーザガイド／ジェスチャ",
+      "source": "J1"
+    },
+    {
+      "pattern": "製品紹介ページは長音を付ける例がある（同じ会社の中でもゆれる）",
+      "example": "シンプルなジェスチャー",
+      "source": "J2"
+    },
+    {
+      "pattern": "状態を具体的に書く例",
+      "example": "目が見えない人向けにまわりにあるものを説明したり",
+      "source": "J1"
+    },
+    {
+      "pattern": "製品紹介ページでは「障がい」の表記",
+      "example": "視覚に障がいのある方のために",
+      "source": "J2"
+    }
+  ],
+  "decisions_pending": [
+    {
+      "id": "D1",
+      "topic": "カタカナ語の語末の長音",
+      "default": "付ける（ユーザー、フォルダー）",
+      "why": "公用文と「外来語の表記」に合う。Apple のサポート文書は省く例（ユーザガイド）があるが、製品ページは付ける例もありゆれている",
+      "rule": "JW-14"
+    },
+    {
+      "id": "D2",
+      "topic": "「障害」と「障がい」",
+      "default": "「障害」",
+      "why": "常用漢字で、公用文の書き方に合う。Apple の日本語の製品ページは「障がい」",
+      "rule": "IN-08"
+    },
+    {
+      "id": "D3",
+      "topic": "「サインイン」と「ログイン」",
+      "default": "アカウントは「サインイン」",
+      "why": "Apple の英語の使い分け（アカウントは sign in、サーバーは log in）に合わせる。Noe Shiftica の既存の画面に合わせるなら変えてよい",
+      "rule": "JW-13"
+    },
+    {
+      "id": "D4",
+      "topic": "ボタンの語の形",
+      "default": "サ変名詞で止める（保存、削除、送信）",
+      "why": "Apple の日本語 UI のボタン（完了、キャンセル、削除）に近く、短い。文に近い「保存する」は使わない",
+      "rule": "JW-06"
+    },
+    {
+      "id": "D5",
+      "topic": "本文の文字の大きさ",
+      "default": "16px",
+      "why": "DADS の下限。あずまの好み（14〜16px で詰めた表示）の上端。15px にするなら補助の文字を14pxより下げない",
+      "rule": "JT-02"
+    },
+    {
+      "id": "D6",
+      "topic": "本文の詰め（palt）",
+      "default": "本文はベタ組み、見出しだけ palt",
+      "why": "JLReq の既定。あずまの今の CSS は全体に palt を当てているので、本文にも当てたいなら言ってもらう",
+      "rule": "JT-05"
+    }
+  ],
+  "components": {
+    "Button": {
+      "purpose": "押すと1つの動作が起きる部品",
+      "shadcn": "Button（@/components/ui/button）を使い、下の上書きを当てる",
+      "props": "type ButtonProps = { variant: 'primary' | 'secondary' | 'destructive' | 'ghost'; size: 'md' | 'sm'; children: string /* 動詞のラベル（JW-06）*/; loading?: boolean; loadingLabel?: string /* 例：保存中… */; unavailableReason?: string /* 押せない理由。あれば aria-disabled にして説明を出す */; icon?: ReactNode; iconOnlyLabel?: string /* アイコンだけのとき必須 */; onClick: () => void }",
+      "a11y": [
+        "button 要素を使う（div に onClick を付けない）",
+        "押せないときは disabled ではなく aria-disabled=\"true\" にしてフォーカスを残し、理由を aria-describedby で読ませる（理由がない一時的な状態だけ disabled）",
+        "読み込み中は aria-busy=\"true\"、ラベルを loadingLabel（例：保存中…）に替える",
+        "アイコンだけのボタンは aria-label 必須（AX-16）"
+      ],
+      "keyboard": "Enter と Space で押せる（button 要素の既定）",
+      "copy": [
+        "JW-06",
+        "JW-18",
+        "JW-20"
+      ],
+      "tokens": "高さ md=44px（2.75rem）、sm=32px（2rem、押せる範囲は24px以上）。角丸 8px。文字 16px／600",
+      "tailwind": "inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-4 rounded-md font-semibold text-base leading-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)] aria-disabled:opacity-60 aria-disabled:cursor-not-allowed",
+      "states": [
+        "通常",
+        "マウスを重ねた",
+        "フォーカス",
+        "押している",
+        "読み込み中",
+        "使用できない（理由付き）"
+      ],
+      "tests": [
+        "Tab で届き、フォーカスの印が見える",
+        "ラベルだけで何が起きるか分かる",
+        "使用できない理由が読み上げられる",
+        "44px（sm は 24px 以上）"
+      ]
+    },
+    "TextField": {
+      "purpose": "1行の文字を入れる欄。ラベル・補足・エラーを1つの部品にまとめる",
+      "shadcn": "Label ＋ Input（＋ react-hook-form を使うなら Form）。補足とエラーの id を自分でつなぐ",
+      "props": "type TextFieldProps = { id: string; label: string; required?: boolean; optional?: boolean; hint?: string; error?: string; type?: 'text' | 'email' | 'tel' | 'url' | 'password'; inputMode?: 'text' | 'numeric' | 'tel' | 'email'; autoComplete: string /* 例：postal-code, email, tel, name */; normalize?: (raw: string) => string /* 全角→半角など（AX-10）*/; value: string; onChange: (v: string) => void }",
+      "a11y": [
+        "label 要素の for と input の id をつなぐ（AX-07）",
+        "必須は見出しの横に「必須」と文字で出す。required 属性も付ける（AX-08）",
+        "補足 id と エラー id を aria-describedby に並べる（エラー → 補足 の順）",
+        "エラーのときだけ aria-invalid=\"true\"。エラー文は入力欄の下、アイコン＋文字（AX-03・AX-09）",
+        "エラーは入力中に出さない。欄を離れたとき（blur）か送信したときに出す",
+        "autocomplete を正しく付ける（AX-11・AX-12）"
+      ],
+      "keyboard": "通常の入力。Enter で送信するフォームでは、送信のときに最初のエラーの要約へフォーカスを移す",
+      "copy": [
+        "JW-10",
+        "JW-02",
+        "AX-10",
+        "JW-15"
+      ],
+      "tokens": "高さ 48px（3rem）、枠 1px（地と3:1以上の --ja-border-control）、角丸 8px、文字 16px（iOS で入力時に拡大されない）",
+      "tailwind": "block w-full min-h-12 px-3 rounded-md border border-[var(--ja-border-control)] bg-[var(--ja-bg)] text-base aria-invalid:border-[var(--ja-danger)] aria-invalid:border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)]",
+      "states": [
+        "空",
+        "入力中",
+        "フォーカス",
+        "エラー",
+        "読み取り専用"
+      ],
+      "tests": [
+        "読み上げ：ラベル→必須→補足の順",
+        "全角の数字・ハイフン付きで入れても通る",
+        "エラーが文字とアイコンで出て、色を消しても分かる",
+        "200%拡大でラベルと欄が重ならない"
+      ]
+    },
+    "ErrorSummary": {
+      "purpose": "送信したときに、直す項目をフォームの先頭にまとめて示す",
+      "shadcn": "Alert（variant=destructive）をもとに、中にリンクの一覧を置く",
+      "props": "type ErrorSummaryProps = { title?: string /* 既定：「{n}つの項目を直してください」*/; errors: { fieldId: string; message: string }[] }",
+      "a11y": [
+        "出したら要約の見出しへフォーカスを移す（tabIndex=-1）。role=\"alert\" は付けない（フォーカス移動と二重に読まれるため）",
+        "各エラーは該当の入力欄へのリンク（href=\"#fieldId\"）。押したら欄にフォーカスする",
+        "項目の下のエラー文と同じ文を使う"
+      ],
+      "keyboard": "リンクは Tab でたどれ、Enter で欄に移る",
+      "copy": [
+        "JW-10",
+        "AX-09"
+      ],
+      "tokens": "左に4pxの帯（--ja-danger）＋アイコン。地は --ja-danger-surface",
+      "tailwind": "rounded-lg border-l-4 border-[var(--ja-danger)] bg-[var(--ja-danger-surface)] p-4",
+      "states": [
+        "非表示",
+        "表示（エラー1つ以上）"
+      ],
+      "tests": [
+        "送信後にフォーカスが要約に移る",
+        "リンクから欄に飛べる",
+        "直して再送信すると消える"
+      ]
+    },
+    "ConfirmDialog": {
+      "purpose": "取り消せない操作の前に、何が起きるかを確かめる",
+      "shadcn": "AlertDialog（Radix）。ネイティブで作るなら `<dialog>` と showModal()",
+      "props": "type ConfirmDialogProps = { open: boolean; title: string /* 質問の形：「この下書きを削除しますか？」*/; description: string /* 結果：「削除すると元に戻せません。」*/; confirmLabel: string /* 動詞：「削除」*/; cancelLabel?: string /* 既定「キャンセル」*/; destructive?: boolean; onConfirm: () => void; onCancel: () => void }",
+      "a11y": [
+        "見出しを aria-labelledby、説明を aria-describedby でつなぐ（AX-15）",
+        "開いたとき、最初のフォーカスは「キャンセル」（AX-14）",
+        "Esc で閉じる。閉じたら開いたボタンへフォーカスを戻す",
+        "後ろの画面は操作できない（showModal で inert になる）"
+      ],
+      "keyboard": "Tab はダイアログの中だけを回る。Esc で閉じる",
+      "copy": [
+        "JW-06",
+        "JW-03",
+        "JW-19"
+      ],
+      "tokens": "幅は最大 28rem。ボタンは右寄せで「キャンセル」「削除」の順（削除は赤）",
+      "tailwind": "rounded-xl bg-[var(--ja-bg)] p-6 shadow-xl border border-[var(--ja-border-subtle)] max-w-md w-[calc(100%-2rem)] backdrop:bg-black/40",
+      "states": [
+        "閉じている",
+        "開いている",
+        "実行中（ボタンを読み込み中に）"
+      ],
+      "tests": [
+        "Enter の連打で削除されない",
+        "Esc で閉じてフォーカスが戻る",
+        "ボタンだけ読んで結果が分かる"
+      ]
+    },
+    "Toast": {
+      "purpose": "終わった操作の結果を、作業を止めずに知らせる",
+      "shadcn": "Sonner（toast）。読み上げの設定と消える時間を下のとおり上書きする",
+      "props": "type ToastProps = { message: string /* 過去形で短く：「下書きを保存しました」*/; action?: { label: string /* 「元に戻す」*/; onClick: () => void }; tone?: 'neutral' | 'success' | 'error' }",
+      "a11y": [
+        "入れ物は最初から DOM に置いた role=\"status\"（aria-live=\"polite\"）。中身を差し替えて読ませる（AX-13）",
+        "エラーで急ぐものだけ role=\"alert\"",
+        "操作ボタンがある通知は自動で消さない。閉じるボタンを付ける（AX-20）",
+        "操作ボタンがない通知は 6 秒以上表示する。マウスを重ねる・フォーカスしている間は止める",
+        "フォーカスを奪わない"
+      ],
+      "keyboard": "操作ボタンと閉じるボタンに Tab で届く",
+      "copy": [
+        "JW-18",
+        "JW-03"
+      ],
+      "tokens": "画面の下・中央。動きは「動きを減らす」でフェードだけ（AX-18）",
+      "tailwind": "fixed inset-x-0 bottom-4 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-lg px-4 py-3 bg-[var(--ja-ink)] text-[var(--ja-bg)] shadow-lg motion-safe:animate-[toast-in_200ms_ease-out] motion-reduce:animate-[fade-in_150ms]",
+      "states": [
+        "非表示",
+        "表示",
+        "操作つき（自動で消えない）"
+      ],
+      "tests": [
+        "VoiceOver でフォーカスを動かさずに読まれる",
+        "操作つきの通知が消えない",
+        "動きを減らす設定で移動しない"
+      ]
+    },
+    "Switch": {
+      "purpose": "設定をすぐにオンかオフにする",
+      "shadcn": "Switch（Radix、role=switch を出す）",
+      "props": "type SwitchProps = { id: string; label: string /* 機能の名前：「位置情報サービス」*/; description?: string /* 何が変わるか */; checked: boolean; onCheckedChange: (v: boolean) => void }",
+      "a11y": [
+        "button に role=\"switch\" と aria-checked（AX-23）",
+        "ラベルは aria-labelledby、説明は aria-describedby",
+        "状態はつまみの位置と色の両方で示す。「コントラストを上げる」ではオンに「I」、オフに「O」の印を出す",
+        "切り替えはすぐ反映する。保存ボタンが要る設定ならスイッチではなくチェックボックスにする"
+      ],
+      "keyboard": "Space で切り替え（Enter も可）",
+      "copy": [
+        "JW-09"
+      ],
+      "tokens": "つまみの部品は 51×31px（iOS 相当）、押せる範囲は行全体で 44px 以上。地の色はオン＝--ja-accent、オフ＝--ja-border-control（地と3:1以上）",
+      "tailwind": "relative inline-flex h-[31px] w-[51px] shrink-0 rounded-full border-2 border-transparent bg-[var(--ja-border-control)] aria-checked:bg-[var(--ja-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)]",
+      "states": [
+        "オフ",
+        "オン",
+        "フォーカス",
+        "使用できない"
+      ],
+      "tests": [
+        "白黒でオン・オフが分かる",
+        "読み上げで「オン」「オフ」と言う",
+        "行のどこを押しても切り替わる"
+      ]
+    },
+    "InlineAlert": {
+      "purpose": "画面の中で、読み手に知っておいてほしいことを伝える",
+      "shadcn": "Alert",
+      "props": "type InlineAlertProps = { tone: 'info' | 'warning' | 'error' | 'success'; title?: string; children: ReactNode }",
+      "a11y": [
+        "最初から画面にあるお知らせは、ただの要素（role を付けない）。あとから出るものだけ role=\"status\" か role=\"alert\"",
+        "種類はアイコンと文字（「注意」「エラー」など、見えない文字でもよい）でも示す（AX-03）"
+      ],
+      "keyboard": "なし（中のリンクだけ）",
+      "copy": [
+        "JW-03",
+        "JW-10"
+      ],
+      "tokens": "左に4pxの帯＋アイコン。地は種類ごとの -surface、文字は --ja-ink（色の付いた文字にしない）",
+      "tailwind": "flex gap-3 rounded-lg border-l-4 p-4 text-[var(--ja-ink)]",
+      "states": [
+        "info",
+        "warning",
+        "error",
+        "success"
+      ],
+      "tests": [
+        "白黒で種類が分かる",
+        "文字のコントラストが4.5:1以上"
+      ]
+    },
+    "EmptyState": {
+      "purpose": "まだ中身がない画面で、次にできることを示す",
+      "shadcn": "なし（Card と Button で組む）",
+      "props": "type EmptyStateProps = { title: string /* 「まだ下書きがありません」*/; description?: string /* できること */; action?: { label: string /* 動詞：「新しい記事を書く」*/; onClick: () => void } }",
+      "a11y": [
+        "見出しの階層を守る（AX-17）",
+        "飾りの絵は alt=\"\"（AX-16）"
+      ],
+      "keyboard": "なし（中のボタンだけ）",
+      "copy": [
+        "JW-03",
+        "JW-06",
+        "JW-25"
+      ],
+      "tokens": "中央寄せ。絵は 96px まで。説明は2行まで",
+      "tailwind": "grid place-items-center gap-3 py-12 text-center",
+      "states": [
+        "初めて（何もない）",
+        "検索で0件（条件を変える案内）"
+      ],
+      "tests": [
+        "次の一手が1つのボタンで分かる"
+      ]
+    },
+    "TextLink": {
+      "purpose": "別のページや場所へ移る",
+      "shadcn": "なし（a 要素）",
+      "props": "type TextLinkProps = { href: string; children: string /* 行き先が分かる語（JW-26）*/; external?: boolean }",
+      "a11y": [
+        "本文の中のリンクは下線を付ける（色だけにしない、AX-03）",
+        "別タブで開くなら、文字かアイコン＋見えない文字で「新しいタブで開きます」と伝える"
+      ],
+      "keyboard": "Enter で移る",
+      "copy": [
+        "JW-26"
+      ],
+      "tokens": "色 --ja-accent、下線の太さ 1px、位置 0.2em 下",
+      "tailwind": "text-[var(--ja-accent)] underline underline-offset-[0.2em] decoration-1 hover:decoration-2",
+      "states": [
+        "通常",
+        "訪問済み（区別するなら）",
+        "フォーカス"
+      ],
+      "tests": [
+        "リンクの一覧だけで行き先が分かる"
+      ]
+    },
+    "SkipLink": {
+      "purpose": "キーボードで、繰り返しのナビを飛ばして本文へ移る",
+      "shadcn": "なし",
+      "props": "type SkipLinkProps = { targetId: string /* 'main' */; label?: string /* 既定「本文へ移動」*/ }",
+      "a11y": [
+        "ページの最初のフォーカス先にする",
+        "フォーカスしたときだけ見せる（sr-only → focus で表示）"
+      ],
+      "keyboard": "Tab 1回で出る。Enter で本文へ",
+      "copy": [
+        "JW-06"
+      ],
+      "tokens": "左上に固定。地 --ja-bg、枠 --ja-focus",
+      "tailwind": "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--ja-bg)] focus:px-4 focus:py-2 focus:outline-2 focus:outline-[var(--ja-focus)]",
+      "states": [
+        "隠れている",
+        "フォーカスで見える"
+      ],
+      "tests": [
+        "Tab 1回で見える"
+      ]
+    }
+  },
+  "tokens_file": "tokens.json",
+  "contrast": [
+    {
+      "fg": "ink",
+      "bg": "bg",
+      "kind": "text",
+      "use": "本文",
+      "light": 16.83,
+      "dark": 16.9,
+      "light-more": 21.0,
+      "dark-more": 21.0
+    },
+    {
+      "fg": "ink",
+      "bg": "surface",
+      "kind": "text",
+      "use": "面の上の本文",
+      "light": 15.46,
+      "dark": 15.1,
+      "light-more": 18.78,
+      "dark-more": 17.38
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "bg",
+      "kind": "text",
+      "use": "補足の文字",
+      "light": 6.63,
+      "dark": 7.78,
+      "light-more": 11.3,
+      "dark-more": 14.23
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "surface",
+      "kind": "text",
+      "use": "面の上の補足",
+      "light": 6.09,
+      "dark": 6.95,
+      "light-more": 10.1,
+      "dark-more": 11.77
+    },
+    {
+      "fg": "accent",
+      "bg": "bg",
+      "kind": "text",
+      "use": "リンクの文字",
+      "light": 5.38,
+      "dark": 6.52,
+      "light-more": 7.65,
+      "dark-more": 10.59
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "kind": "text",
+      "use": "主ボタンの文字",
+      "light": 5.38,
+      "dark": 6.63,
+      "light-more": 7.65,
+      "dark-more": 10.59
+    },
+    {
+      "fg": "on-danger",
+      "bg": "danger",
+      "kind": "text",
+      "use": "削除ボタンの文字",
+      "light": 6.04,
+      "dark": 7.09,
+      "light-more": 8.16,
+      "dark-more": 10.34
+    },
+    {
+      "fg": "danger",
+      "bg": "bg",
+      "kind": "text",
+      "use": "エラー文の文字（使うなら）",
+      "light": 6.04,
+      "dark": 6.63,
+      "light-more": 8.16,
+      "dark-more": 10.34
+    },
+    {
+      "fg": "ink",
+      "bg": "danger-surface",
+      "kind": "text",
+      "use": "エラーの面の文字",
+      "light": 14.73,
+      "dark": 14.02,
+      "light-more": 17.27,
+      "dark-more": 17.87
+    },
+    {
+      "fg": "ink",
+      "bg": "warning-surface",
+      "kind": "text",
+      "use": "注意の面の文字",
+      "light": 15.36,
+      "dark": 12.21,
+      "light-more": 18.38,
+      "dark-more": 16.05
+    },
+    {
+      "fg": "ink",
+      "bg": "success-surface",
+      "kind": "text",
+      "use": "完了の面の文字",
+      "light": 14.82,
+      "dark": 13.08,
+      "light-more": 17.49,
+      "dark-more": 16.74
+    },
+    {
+      "fg": "ink",
+      "bg": "info-surface",
+      "kind": "text",
+      "use": "案内の面の文字",
+      "light": 14.77,
+      "dark": 13.86,
+      "light-more": 17.39,
+      "dark-more": 17.48
+    },
+    {
+      "fg": "border-control",
+      "bg": "bg",
+      "kind": "ui",
+      "use": "入力欄の枠",
+      "light": 3.67,
+      "dark": 4.5,
+      "light-more": 8.8,
+      "dark-more": 10.18
+    },
+    {
+      "fg": "border-control",
+      "bg": "surface",
+      "kind": "ui",
+      "use": "面の上の入力欄の枠",
+      "light": 3.37,
+      "dark": 4.02,
+      "light-more": 7.87,
+      "dark-more": 8.42
+    },
+    {
+      "fg": "focus",
+      "bg": "bg",
+      "kind": "ui",
+      "use": "フォーカスの線",
+      "light": 5.38,
+      "dark": 8.73,
+      "light-more": 7.65,
+      "dark-more": 13.09
+    },
+    {
+      "fg": "accent",
+      "bg": "bg",
+      "kind": "ui",
+      "use": "スイッチ（オン）の地",
+      "light": 5.38,
+      "dark": 6.52,
+      "light-more": 7.65,
+      "dark-more": 10.59
+    },
+    {
+      "fg": "danger",
+      "bg": "bg",
+      "kind": "ui",
+      "use": "エラーの枠・アイコン",
+      "light": 6.04,
+      "dark": 6.63,
+      "light-more": 8.16,
+      "dark-more": 10.34
+    },
+    {
+      "fg": "warning",
+      "bg": "bg",
+      "kind": "ui",
+      "use": "注意のアイコン",
+      "light": 5.1,
+      "dark": 10.28,
+      "light-more": 7.27,
+      "dark-more": 14.75
+    },
+    {
+      "fg": "success",
+      "bg": "bg",
+      "kind": "ui",
+      "use": "完了のアイコン",
+      "light": 5.08,
+      "dark": 8.31,
+      "light-more": 7.58,
+      "dark-more": 13.19
+    }
+  ]
+}

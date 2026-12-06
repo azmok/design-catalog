@@ -1,0 +1,225 @@
+/* ja-a11y tokens.css — tokens.json から自動生成。手で直さない。
+   モード：OS の設定（prefers-color-scheme / prefers-contrast）に従う。
+   上書き：<html data-theme="light|dark"> と <html data-contrast="more|normal">。 */
+:root {
+  --ja-font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --ja-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ja-font-size-xs: 0.75rem;
+  --ja-font-size-sm: 0.875rem;
+  --ja-font-size-base: 1rem;
+  --ja-font-size-md: 1.0625rem;
+  --ja-font-size-lg: 1.25rem;
+  --ja-font-size-xl: 1.5rem;
+  --ja-font-size-2xl: 2rem;
+  --ja-leading-tight: 1.4;
+  --ja-leading-ui: 1.5;
+  --ja-leading-body: 1.7;
+  --ja-tracking-body: 0;
+  --ja-tracking-heading: -0.01em;
+  --ja-measure-body: 40em;
+  --ja-weight-regular: 400;
+  --ja-weight-strong: 600;
+  --ja-weight-heading: 700;
+  --ja-target-min: 1.5rem;
+  --ja-target-touch: 2.75rem;
+  --ja-control-sm: 2rem;
+  --ja-control-md: 2.75rem;
+  --ja-field: 3rem;
+  --ja-gap-bezel: 0.75rem;
+  --ja-gap-plain: 1.5rem;
+  --ja-radius-sm: 6px;
+  --ja-radius-md: 8px;
+  --ja-radius-lg: 12px;
+  --ja-focus-width: 2px;
+  --ja-focus-offset: 2px;
+  --ja-space-1: 0.25rem;
+  --ja-space-2: 0.5rem;
+  --ja-space-3: 0.75rem;
+  --ja-space-4: 1rem;
+  --ja-space-5: 1.25rem;
+  --ja-space-6: 1.5rem;
+  --ja-space-8: 2rem;
+  --ja-space-10: 2.5rem;
+  --ja-space-12: 3rem;
+  --ja-space-16: 4rem;
+  --ja-duration-fast: 120ms;
+  --ja-duration-base: 200ms;
+  --ja-easing-out: cubic-bezier(.2,.8,.2,1);
+  --ja-bg: #ffffff;
+  --ja-surface: #f5f5f7;
+  --ja-ink: #1d1d1f;
+  --ja-ink-muted: #5c5c63;
+  --ja-border-subtle: #d2d2d7;
+  --ja-border-control: #85858b;
+  --ja-accent: #0a66d8;
+  --ja-on-accent: #ffffff;
+  --ja-focus: #0a66d8;
+  --ja-danger: #c4161c;
+  --ja-on-danger: #ffffff;
+  --ja-danger-surface: #fdecec;
+  --ja-warning: #9a6200;
+  --ja-warning-surface: #fff4d6;
+  --ja-success: #1a7f37;
+  --ja-success-surface: #e6f4ea;
+  --ja-info-surface: #e8f1fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --ja-bg: #141416;
+  --ja-surface: #1f1f22;
+  --ja-ink: #f5f5f7;
+  --ja-ink-muted: #a8a8ae;
+  --ja-border-subtle: #38383b;
+  --ja-border-control: #7d7d84;
+  --ja-accent: #4c9bff;
+  --ja-on-accent: #0b1220;
+  --ja-focus: #7ab6ff;
+  --ja-danger: #ff6b6b;
+  --ja-on-danger: #1a0505;
+  --ja-danger-surface: #3a1d1f;
+  --ja-warning: #f2b84b;
+  --ja-warning-surface: #3a2e12;
+  --ja-success: #4cc38a;
+  --ja-success-surface: #15301f;
+  --ja-info-surface: #16273d;
+  }
+}
+:root[data-theme="dark"] {
+  --ja-bg: #141416;
+  --ja-surface: #1f1f22;
+  --ja-ink: #f5f5f7;
+  --ja-ink-muted: #a8a8ae;
+  --ja-border-subtle: #38383b;
+  --ja-border-control: #7d7d84;
+  --ja-accent: #4c9bff;
+  --ja-on-accent: #0b1220;
+  --ja-focus: #7ab6ff;
+  --ja-danger: #ff6b6b;
+  --ja-on-danger: #1a0505;
+  --ja-danger-surface: #3a1d1f;
+  --ja-warning: #f2b84b;
+  --ja-warning-surface: #3a2e12;
+  --ja-success: #4cc38a;
+  --ja-success-surface: #15301f;
+  --ja-info-surface: #16273d;
+}
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="normal"]) {
+  --ja-bg: #ffffff;
+  --ja-surface: #f2f2f4;
+  --ja-ink: #000000;
+  --ja-ink-muted: #3a3a40;
+  --ja-border-subtle: #8a8a90;
+  --ja-border-control: #4a4a50;
+  --ja-accent: #004fb0;
+  --ja-on-accent: #ffffff;
+  --ja-focus: #004fb0;
+  --ja-danger: #a00f14;
+  --ja-on-danger: #ffffff;
+  --ja-danger-surface: #fde3e3;
+  --ja-warning: #7a4d00;
+  --ja-warning-surface: #ffefc2;
+  --ja-success: #136129;
+  --ja-success-surface: #dcefe2;
+  --ja-info-surface: #deebfc;
+  }
+  :root:not([data-contrast="normal"])[data-theme="dark"] {
+  --ja-bg: #000000;
+  --ja-surface: #1a1a1c;
+  --ja-ink: #ffffff;
+  --ja-ink-muted: #d4d4da;
+  --ja-border-subtle: #8a8a90;
+  --ja-border-control: #b4b4ba;
+  --ja-accent: #82bcff;
+  --ja-on-accent: #000000;
+  --ja-focus: #a6d0ff;
+  --ja-danger: #ff9a9a;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2a0f11;
+  --ja-warning: #ffd27a;
+  --ja-warning-surface: #2a2008;
+  --ja-success: #7fe0b0;
+  --ja-success-surface: #0c2214;
+  --ja-info-surface: #0b1a2e;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-contrast="normal"]):not([data-theme="light"]) {
+  --ja-bg: #000000;
+  --ja-surface: #1a1a1c;
+  --ja-ink: #ffffff;
+  --ja-ink-muted: #d4d4da;
+  --ja-border-subtle: #8a8a90;
+  --ja-border-control: #b4b4ba;
+  --ja-accent: #82bcff;
+  --ja-on-accent: #000000;
+  --ja-focus: #a6d0ff;
+  --ja-danger: #ff9a9a;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2a0f11;
+  --ja-warning: #ffd27a;
+  --ja-warning-surface: #2a2008;
+  --ja-success: #7fe0b0;
+  --ja-success-surface: #0c2214;
+  --ja-info-surface: #0b1a2e;
+  }
+}
+:root[data-contrast="more"] {
+  --ja-bg: #ffffff;
+  --ja-surface: #f2f2f4;
+  --ja-ink: #000000;
+  --ja-ink-muted: #3a3a40;
+  --ja-border-subtle: #8a8a90;
+  --ja-border-control: #4a4a50;
+  --ja-accent: #004fb0;
+  --ja-on-accent: #ffffff;
+  --ja-focus: #004fb0;
+  --ja-danger: #a00f14;
+  --ja-on-danger: #ffffff;
+  --ja-danger-surface: #fde3e3;
+  --ja-warning: #7a4d00;
+  --ja-warning-surface: #ffefc2;
+  --ja-success: #136129;
+  --ja-success-surface: #dcefe2;
+  --ja-info-surface: #deebfc;
+}
+:root[data-contrast="more"][data-theme="dark"] {
+  --ja-bg: #000000;
+  --ja-surface: #1a1a1c;
+  --ja-ink: #ffffff;
+  --ja-ink-muted: #d4d4da;
+  --ja-border-subtle: #8a8a90;
+  --ja-border-control: #b4b4ba;
+  --ja-accent: #82bcff;
+  --ja-on-accent: #000000;
+  --ja-focus: #a6d0ff;
+  --ja-danger: #ff9a9a;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2a0f11;
+  --ja-warning: #ffd27a;
+  --ja-warning-surface: #2a2008;
+  --ja-success: #7fe0b0;
+  --ja-success-surface: #0c2214;
+  --ja-info-surface: #0b1a2e;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="more"]:not([data-theme="light"]) {
+  --ja-bg: #000000;
+  --ja-surface: #1a1a1c;
+  --ja-ink: #ffffff;
+  --ja-ink-muted: #d4d4da;
+  --ja-border-subtle: #8a8a90;
+  --ja-border-control: #b4b4ba;
+  --ja-accent: #82bcff;
+  --ja-on-accent: #000000;
+  --ja-focus: #a6d0ff;
+  --ja-danger: #ff9a9a;
+  --ja-on-danger: #000000;
+  --ja-danger-surface: #2a0f11;
+  --ja-warning: #ffd27a;
+  --ja-warning-surface: #2a2008;
+  --ja-success: #7fe0b0;
+  --ja-success-surface: #0c2214;
+  --ja-info-surface: #0b1a2e;
+  }
+}
