@@ -1,7 +1,7 @@
 {
   "name": "ブログ記事エディタ",
   "id": "tpl-blog-article-editor",
-  "version": "1.3",
+  "version": "1.4",
   "updated": "2026-12-06",
   "author": "チャットのクラやん（Claude）、2026-12-06 12:31",
   "description": "スイスデザインの原則で組んだブログ記事ページの型と、その場で文字組み・色・余白を調整して CSS に書き出せる編集の道具。AI はこのファイルを読み、人間は index.html を開く。",
@@ -191,12 +191,13 @@
       "module_lines": 4,
       "module_gap": 1
     },
-    "layout_tab": "本文の行長（em、30/35/40）、図版の横向きの配置（右へ広げる／左右均等／本文幅）・最大の段数・上下の余白（B）、縦向きの幅（画面いっぱい／本文幅）。取り消し・お気に入り・書き出しに含まれる",
+    "layout_tab": "本文の行長（em、上限なし、30/35/40）／メディア幅（画面の %、本文幅/50/62/75/90、揃え 右へ広げる・中央、図の上下の余白 B）／図版の縦向き（画面いっぱい・本文幅で中央）。取り消し・お気に入り・書き出しに含まれる",
     "touch": {
       "tap_vs_drag": "指は10px・マウスは5px動いたらドラッグ、それ未満はクリック",
       "click_target": "クリックは指が最初に触れたボタンへ送る（ボタンの下で画面が動いても隣を押さない）",
       "rail_pin": "ツールバーは画面の高さの50%ではなく px で固定し、iOS のツールバーの出入りで縦にずれないようにする",
-      "target_size": "指で操作する画面（pointer:coarse・701px以上）はボタン 44px"
+      "target_size": "指で操作する画面（pointer:coarse・701px以上）はボタン 44px",
+      "short_landscape": "高さ 500px 以下の横向き（スマホを横にしたとき）は、ツールバーを下に横並び、パネルを下からのシートにする"
     }
   },
   "responsive_checks": {
@@ -256,22 +257,25 @@
       "token": ".art{--m:35}（単位なしの数。本文は --m×1em、タブレットの目次は --m×1rem）",
       "limit": "上限なし。ただし表示は PC で本文の箱（4〜12段）の右端、タブレット・スマホで画面の幅まで。止まっているときはパネルに表示"
     },
-    "figures": {
-      "scope": ".prose の figure のうち audio を含まないもの（画像・picture・video・svg・canvas・iframe）。表とコードは本文の行長に従う",
-      "portrait": "画面の幅いっぱい（data-bleed=\"1\"）。ただし高さが「画面の高さ − 上下の余白」を超える縦長の図は、そこで止めて本文の左端にそろえる。キャプションは本文の左端にそろえる",
-      "landscape": "幅 = min(本文の幅 ＋ 右の空き（右端を段の端にそろえ、最大 k 段）, (画面の高さ − 上下の余白) × 縦横比, 元の画像の幅)",
-      "landscape_modes": {
-        "right": "右の空いた段へ広げる（既定。スイスの非対称）",
-        "center": "左右に同じだけ広げる。PC 幅では左に目次があるので本文幅になる",
-        "text": "本文の幅のまま"
+    "media": {
+      "scope": ".prose の figure（audio を除く。図・画像・picture・video・svg・canvas・iframe）・pre（コード）・.tbl（表）。引用と数式は本文の行長",
+      "landscape": {
+        "width": "max(本文の幅, 画面の幅 × mw%)。上限は PC で本文の左端〜右端の段、タブレット幅で画面の余白の内側",
+        "unit": "画面の幅の %（data-mw、既定 62、0 = 本文幅、プリセット 本文幅 / 50 / 62 / 75 / 90）",
+        "align": {
+          "right": "本文の左端から右へ広げ、右端をいちばん近い段の端にそろえる（既定）",
+          "center": "本文の中心にそろえる（PC は左の目次にかからない所で止まる）"
+        },
+        "figure_height": "図だけ、さらに (画面の高さ − 上下の余白 h×B) × 縦横比 と元の画像の幅で止め、メディアの箱の中で中央に"
       },
-      "max_extra_columns_default": 3,
-      "height_margin_B_default": 2,
-      "orientation_by": "CSS の orientation（機種ではなく画面の向き）",
-      "script": "段の空き（--xl/--xr）と --vw・--pl・縦横比（--ar）・元の幅（--nat）はページのスクリプト window.swissLayout が計算。スクリプトなしでも本文幅＋高さの上限で表示される",
+      "portrait": {
+        "figure": "画面いっぱい（data-bleed=\"1\"、既定）か、本文幅で中央（data-bleed=\"0\"）",
+        "code_table": "いつも本文の幅"
+      },
+      "script": "--tw（本文の幅）・--mw（メディアの幅）・--mx（本文の左端からのずれ）・--vw・--pl・--ar・--nat を window.swissLayout が計算",
       "html_attrs": {
-        "data-fig": "right | center | text",
-        "data-figk": "広げる最大の段数",
+        "data-mw": "画面の幅の %",
+        "data-mal": "right | center",
         "data-bleed": "1 | 0"
       }
     }

@@ -116,22 +116,28 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px var(--jp)
 </style>
 
 <style data-export="layout">
-/* ---------- layout: text measure in em, figures by orientation ---------- */
-/* 本文の行長は em で決める（和文 1em ≒ 1字）。図版は縦向きの画面で幅いっぱい、
-   横向きの画面で「本文より広く、ただし画面の高さに収まる幅」。--xl/--xr は JS が段の空きから計算する */
+/* ---------- layout: text measure in em, media width in % of the window ---------- */
+/* 本文の行長は em（和文 1em ≒ 1字）。メディア（図・画像・動画・コード・表）は
+   横向きの画面で「画面の幅の --mw%」。本文の左端から右へ広げ（data-mal="center" なら本文の中心に）、
+   右端は近い段の端にそろえる。本文より狭くはしない。図は画面の高さにも収める。
+   縦向きの画面では図は幅いっぱい（または本文幅で中央）、コードと表は本文幅。
+   --mw/--mx（幅と本文の左端からのずれ、px）は JS が計算する */
 .art{--m:35}
 .prose{--measure:calc(var(--m)*1em);--fhm:2}
-.prose :where(p,ul,ol,dl,blockquote,pre,h2,h3,h4,h5,h6,details,hr,.tbl,form,address,math[display=block]),.prose figcaption{max-width:var(--measure)}
+.prose :where(p,ul,ol,dl,blockquote,h2,h3,h4,h5,h6,details,hr,form,address,math[display=block]),.prose figcaption,.prose figure:has(audio){max-width:var(--measure)}
 /* PC: 本文の箱は 4〜12段。文字は --measure まで伸び、上限は右端の段まで。注は右の3段に浮かせる */
 @media(min-width:1101px){.prose{grid-column:4/-1}
   .prose .note{width:calc((100% + var(--G))/3 - var(--G));margin:0 0 var(--b) var(--G)}}
 /* タブレット・スマホ: 目次と本文を --measure の幅で中央に（上限は画面の幅） */
 @media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*1rem);justify-self:center}}
-.prose figure:not(:has(audio)){
+/* メディアの箱 */
+.prose :is(figure:not(:has(audio)),pre,.tbl){
+  box-sizing:border-box;width:var(--mw,100%);max-width:none;margin-left:var(--mx,0px);margin-right:0;clear:right}
+/* 図は画面の高さ × 縦横比と元の幅でも止め、メディアの箱の中で中央に（:is(.fig) はメディアの箱より強くするため） */
+.prose :is(figure,.fig):not(:has(audio)){
   --H:calc(100svh - 2*var(--fhm)*var(--B));
-  --W:min(calc(var(--tw,100%) + var(--xl,0px) + var(--xr,0px)),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
-  width:var(--W);max-width:none;clear:right;margin-left:calc(-1*var(--xl,0px))}
-html[data-fig=center] .prose figure:not(:has(audio)){margin-left:calc((var(--tw,100%) - var(--W))/2)}
+  --W:min(var(--mw,100%),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
+  width:var(--W);margin-left:calc(var(--mx,0px) + (var(--mw,100%) - var(--W))/2)}
 .prose figure :is(img,video,canvas,iframe,svg){width:100%;max-width:none}
 .prose figure picture{width:100%}
 .prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
@@ -720,9 +726,9 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
 #rail.drag,.dock.drag .dh,.dock.drag .dtabs{cursor:grabbing}
 .dh,.dtabs{touch-action:none;-webkit-user-select:none;user-select:none}
 #rail.flip .ib[data-tip]:hover::after{left:auto;right:calc(100% + 10px)}
-@media (pointer:coarse) and (min-width:701px){#rail .ib{width:44px;height:44px}#rail{gap:4px}}
-@media(max-width:700px){.dtabs{touch-action:pan-x}}
-@media(max-width:700px){
+@media (pointer:coarse) and (min-width:701px) and (min-height:501px){#rail .ib{width:44px;height:44px}#rail{gap:4px}}
+@media(max-width:700px),(max-height:500px){.dtabs{touch-action:pan-x}}
+@media(max-width:700px),(max-height:500px){
   .trail{left:50%;top:auto;bottom:10px;transform:translateX(-50%);flex-direction:row;max-width:calc(100vw - 16px);overflow-x:auto}
   .trail hr{width:1px;height:24px;margin:auto 3px}
   @media (hover:none){.ib[data-tip]::after{display:none!important}}
@@ -842,15 +848,17 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
           <div class="sg" id="ly-mp" style="justify-self:end"><button data-v="30">30</button><button data-v="35">35</button><button data-v="40">40</button></div></div>
         <p class="msg" id="ly-mi"></p>
       </details>
-      <details class="grp" open><summary>図版 — 横向きの画面</summary>
-        <div class="sg" id="ly-fm" style="margin-bottom:8px"><button data-v="right">右へ広げる</button><button data-v="center">左右均等</button><button data-v="text">本文幅</button></div>
-        <div class="g2"><label class="fld"><span class="fl" data-scrub="ly-k">最大</span><input id="ly-k" inputmode="decimal" autocomplete="off"><em>段</em></label>
-          <label class="fld"><span class="fl" data-scrub="ly-h">上下</span><input id="ly-h" inputmode="decimal" autocomplete="off"><em>B</em></label></div>
-        <p class="msg">幅は「本文の幅＋右の段の空き（段の端にそろえる）」と「画面の高さに収まる幅」の小さい方。上下は画面の上と下に残す余白（B=28px 単位）。PC 幅では左に目次があるので、左右均等は本文幅になる。</p>
+      <details class="grp" open><summary>メディア幅</summary>
+        <div class="g2"><label class="fld"><span class="fl" data-scrub="ly-w">画面の</span><input id="ly-w" inputmode="decimal" autocomplete="off"><em>%</em></label>
+          <label class="fld"><span class="fl" data-scrub="ly-h">図の上下</span><input id="ly-h" inputmode="decimal" autocomplete="off"><em>B</em></label></div>
+        <div class="sg" id="ly-wp" style="margin-top:8px"><button data-v="0">本文幅</button><button data-v="50">50</button><button data-v="62">62</button><button data-v="75">75</button><button data-v="90">90</button></div>
+        <p class="msg" id="ly-wi"></p>
+        <div class="g2" style="margin-top:8px"><span class="lbl">揃え（横向き）</span><div class="sg" id="ly-al" style="justify-self:end"><button data-v="right">右へ広げる</button><button data-v="center">中央</button></div></div>
+        <p class="msg" style="margin-top:0">図・画像・動画・コード・表を、横向きの画面で「画面の幅の％」にする。右端は近い段の端にそろえ、本文より狭くはならない。PC では左の目次にかからないところで止まる。図は画面の高さ（上下の余白は B=28px 単位）にも収める。</p>
       </details>
       <details class="grp" open><summary>図版 — 縦向きの画面</summary>
         <div class="sg" id="ly-bl"><button data-v="1">画面いっぱい</button><button data-v="0">本文幅</button></div>
-        <p class="msg">縦長の画像は、画面の高さに収まるところで止まる。</p>
+        <p class="msg">本文幅のときは中央にそろえる。縦長の画像は、画面の高さに収まるところで止まる。コードと表は縦向きではいつも本文の幅。</p>
       </details>
       <p class="msg" id="ly-now"></p>
     </div>
@@ -979,19 +987,24 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
     if(w&&h)f.style.setProperty('--ar',`${w}/${h}`);
     if(m.tagName==='IMG'&&m.naturalWidth&&!/\.svg|image\/svg/.test(m.currentSrc||m.src))f.style.setProperty('--nat',m.naturalWidth+'px')}
   function layout(){
-    const mode=de.dataset.fig||'right',k=+(de.dataset.figk??3);
+    const mwp=+(de.dataset.mw??62),al=de.dataset.mal||'right',land=matchMedia('(orientation:landscape)').matches;
     const grid=prose.parentElement,gs=getComputedStyle(grid),gr=grid.getBoundingClientRect();
     const gl=gr.left+(parseFloat(gs.paddingLeft)||0),gw=gr.width-(parseFloat(gs.paddingLeft)||0)-(parseFloat(gs.paddingRight)||0);
-    const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
     const pr=prose.getBoundingClientRect(),rail=document.querySelector('.rail');
     const railLeft=rail&&getComputedStyle(rail).position==='sticky'&&rail.getBoundingClientRect().right<=pr.left+1;
-    const tp=prose.querySelector('section>p'),tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:pr.width),tr=pr.left+tw;
-    const roomL=railLeft?0:Math.max(0,pr.left-gl),roomR=Math.max(0,gl+gw-tr),cap=k*step;
-    let xl=0,xr=0;
-    if(mode==='right'){let i=1;while(i<n&&gl+i*step-G<tr-.5)i++;const end=gl+Math.min(n,i+k)*step-G;xr=Math.min(roomR,Math.max(0,end-tr))}
-    else if(mode==='center')xl=xr=Math.min(roomL,roomR,cap/2);
-    prose.style.setProperty('--tw',Math.floor(tw)+'px');
-    prose.style.setProperty('--xl',Math.floor(xl)+'px');prose.style.setProperty('--xr',Math.floor(xr)+'px');
+    const tp=prose.querySelector('section>p'),tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:pr.width);
+    let W=tw,mx=0;
+    if(land&&mwp>0){
+      const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
+      const L=railLeft?pr.left:gl,R=gl+gw,target=Math.max(tw,de.clientWidth*mwp/100);
+      W=Math.min(target,Math.max(tw,R-L));
+      let left=al==='center'?pr.left+tw/2-W/2:pr.left;left=Math.max(L,Math.min(left,R-W));
+      /* 右へ広げるときは、右端をいちばん近い段の端（本文の右端より右）にそろえる */
+      if(al!=='center'&&W>tw+.5){const tr=pr.left+tw,ends=[];for(let i=1;i<=n;i++){const e=gl+i*step-G;if(e>=tr-.5&&e<=R+.5)ends.push(e)}
+        if(ends.length){const want=left+W,e=ends.reduce((p,c)=>Math.abs(c-want)<Math.abs(p-want)?c:p);W=Math.max(tw,e-left)}}
+      mx=left-pr.left;
+    }
+    prose.style.setProperty('--tw',Math.floor(tw)+'px');prose.style.setProperty('--mw',Math.floor(W)+'px');prose.style.setProperty('--mx',Math.round(mx)+'px');
     prose.style.setProperty('--pl',Math.round(pr.left)+'px');de.style.setProperty('--vw',de.clientWidth+'px');
     for(const f of figs())ratio(f);
   }
@@ -1012,7 +1025,7 @@ const num=(v,a,b)=>Math.min(b,Math.max(a,Number.isFinite(+v)?+v:a));
 const r2=v=>Math.round(v*1000)/1000;
 const isHex=h=>/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=>t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,fm:'right',k:3,h:2,bl:true}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,bl:true}};
 const S=clone(DEF);
 let rules={},tool='browse',xsrc='cur',xstate=null,xname='current';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),1600)}
@@ -1080,31 +1093,34 @@ function togglePG(k){S.pg[k]=!S.pg[k];pgRender();saveUI()}
 function applyLay(){
   const L=S.lay,de=document.documentElement,pr=document.querySelector('.prose');
   pr.parentElement.style.setProperty('--m',L.m);pr.style.setProperty('--fhm',L.h);
-  de.dataset.fig=L.fm;de.dataset.figk=L.k;de.dataset.bleed=L.bl?'1':'0';
+  de.dataset.mw=L.mw;de.dataset.mal=L.al;de.dataset.bleed=L.bl?'1':'0';
   if(window.swissLayout)window.swissLayout();
-  for(const [id,v] of [['ly-fm',L.fm],['ly-bl',L.bl?'1':'0'],['ly-mp',String(L.m)]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
+  for(const [id,v] of [['ly-wp',String(L.mw)],['ly-al',L.al],['ly-bl',L.bl?'1':'0'],['ly-mp',String(L.m)]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
   layInfo();snapLater();
 }
 function layInfo(){
   const pr=document.querySelector('.prose'),fs=parseFloat(getComputedStyle(pr).fontSize)||16,ls=parseFloat(getComputedStyle(pr).letterSpacing)||0;
   const tp=pr.querySelector('section>p')||pr,px=Math.round(tp.getBoundingClientRect().width),chars=Math.round(px/(fs+ls));
   const capped=px<S.lay.m*fs-2;$('ly-mi').textContent=`いまの本文: ${px}px・和文で1行 約${chars}字`+(capped?`。${S.lay.m}em は画面${innerWidth>1100?'（右端の段）':''}の幅を超えるので、ここで止まっている`:'')+'（目安 20〜40字、ちょうどいいのは 30〜35字）';
+  {const pr2=document.querySelector('.prose'),mw=parseFloat(pr2.style.getPropertyValue('--mw'))||0,land2=matchMedia('(orientation:landscape)').matches;
+   $('ly-wi').textContent=land2?`いま: ${Math.round(mw)}px（画面 ${document.documentElement.clientWidth}px の ${Math.round(mw/document.documentElement.clientWidth*100)}%）`+(Math.round(mw/document.documentElement.clientWidth*100)<S.lay.mw-1?'・余白や目次の手前で止まっている':''):'縦向きの画面なので、メディア幅は使わない（図は下の設定、コードと表は本文の幅）'}
   const land=matchMedia('(orientation:landscape)').matches,f=[...pr.querySelectorAll('figure')].find(x=>!x.querySelector('audio'));
   $('ly-now').textContent=`いまの画面: ${land?'横向き':'縦向き'} ${innerWidth}×${innerHeight}`+(f?`・図の幅 ${Math.round(f.getBoundingClientRect().width)}px`:'');
 }
 function buildLay(){
   const lay=(k,v,lb)=>{S.lay[k]=v;applyLay();saveUI();commit(lb)};
   reg('ly-m',{label:'本文の行長',min:10,max:Infinity,step:1,get:()=>S.lay.m,set:v=>{S.lay.m=Math.round(v);applyLay();saveUI()}});
-  reg('ly-k',{label:'図の最大の段数',min:0,max:6,step:1,get:()=>S.lay.k,set:v=>{S.lay.k=Math.round(v);applyLay();saveUI()}});
+  reg('ly-w',{label:'メディア幅',min:0,max:100,step:1,get:()=>S.lay.mw,set:v=>{S.lay.mw=Math.round(v);applyLay();saveUI()}});
   reg('ly-h',{label:'図の上下の余白',min:0,max:6,step:0.5,get:()=>S.lay.h,set:v=>{S.lay.h=Math.round(v*2)/2;applyLay();saveUI()}});
   $('ly-mp').onclick=e=>{const b=e.target.closest('button');if(b){lay('m',+b.dataset.v,'本文の行長');syncNums()}};
   $('ly-mr').onclick=e=>{e.preventDefault();lay('m',35,'本文の行長');syncNums()};
-  $('ly-fm').onclick=e=>{const b=e.target.closest('button');if(b)lay('fm',b.dataset.v,'図の配置（横向き）')};
+  $('ly-al').onclick=e=>{const b=e.target.closest('button');if(b)lay('al',b.dataset.v,'メディアの揃え')};
+  $('ly-wp').onclick=e=>{const b=e.target.closest('button');if(b){lay('mw',+b.dataset.v,'メディア幅');syncNums()}};
   $('ly-bl').onclick=e=>{const b=e.target.closest('button');if(b)lay('bl',b.dataset.v==='1','図の幅（縦向き）')};
   addEventListener('resize',()=>{clearTimeout(layInfo.k);layInfo.k=setTimeout(layInfo,120)});
 }
 const okLay=l=>l&&typeof l==='object';
-function readLay(l){if(!okLay(l))return;for(const k of Object.keys(DEF.lay))if(typeof l[k]===typeof DEF.lay[k])S.lay[k]=l[k];if(!['right','center','text'].includes(S.lay.fm))S.lay.fm='right'}
+function readLay(l){if(!okLay(l))return;for(const k of Object.keys(DEF.lay))if(typeof l[k]===typeof DEF.lay[k])S.lay[k]=l[k];if(!['right','center'].includes(S.lay.al))S.lay.al='right'}
 
 /* ---------- colours ---------- */
 const PALS=[
@@ -1265,7 +1281,7 @@ const TT={props:'プロパティ',swatch:'スウォッチ',lay:'レイアウト'
 function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,open:!dock.hidden,min:dock.classList.contains('min'),tab:dtab,opt:!$('opt').hidden,pg:S.pg,lay:S.lay}))}catch(e){}}
 function showDock(on){dock.hidden=!on;$('tg-dock').setAttribute('aria-pressed',on);if(on)clampDock();saveUI()}
 function setTab(t){dtab=t;for(const b of $('dtabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const p of dock.querySelectorAll('.pn'))p.hidden=p.dataset.p!==t;$('dtitle').textContent=TT[t];dock.classList.remove('min');saveUI()}
-function clampDock(){if(!dock.style.left||dock.hidden||innerWidth<=700)return;const r=dock.getBoundingClientRect();dock.style.left=Math.round(Math.min(Math.max(0,r.left),Math.max(0,innerWidth-r.width)))+'px';dock.style.top=Math.round(Math.min(Math.max(0,r.top),Math.max(0,innerHeight-40)))+'px'}
+function clampDock(){if(!dock.style.left||dock.hidden||small())return;const r=dock.getBoundingClientRect();dock.style.left=Math.round(Math.min(Math.max(0,r.left),Math.max(0,innerWidth-r.width)))+'px';dock.style.top=Math.round(Math.min(Math.max(0,r.top),Math.max(0,innerHeight-40)))+'px'}
 function toggleChrome(){const show=dock.hidden;showDock(show);$('opt').hidden=!show;saveUI()}
 function buildDock(){
   $('dtabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
@@ -1277,6 +1293,7 @@ function buildDock(){
   addEventListener('resize',()=>{clampDock();clampRail();drawHL();snapLater()});
 }
 /* ---------- bars: tap = click, swipe anywhere on a bar = move it ---------- */
+const SMALL=matchMedia('(max-width:700px),(max-height:500px)'),small=()=>SMALL.matches;
 const rail=$('rail');let supUntil=0,downB=null,pinW=0;
 /* a click goes to the button the finger first touched, even if the bar moved under it before release (iOS toolbars resize the page) */
 document.addEventListener('pointerdown',e=>{supUntil=0;const b=e.target.closest&&e.target.closest('.ui button');downB=b?{b,t:performance.now()}:null},true);
@@ -1309,7 +1326,7 @@ function clampRail(){if(!rail.classList.contains('placed'))return;const r=rail.g
 /* not placed: pin the rail in px so a change of the page height (toolbars showing or hiding) does not slide it under the finger */
 function pinRail(force){
   if(rail.classList.contains('placed'))return clampRail();
-  if(innerWidth<=700){rail.classList.remove('pin');rail.style.top='';pinW=0;return}
+  if(small()){rail.classList.remove('pin');rail.style.top='';pinW=0;return}
   const h=rail.getBoundingClientRect().height;
   if(force||pinW!==innerWidth||!rail.classList.contains('pin')){rail.classList.add('pin');rail.style.top=Math.max(4,Math.round((innerHeight-h)/2))+'px';pinW=innerWidth}
   else{const t=parseFloat(rail.style.top)||0;if(t+h>innerHeight-4)rail.style.top=Math.max(4,Math.round(innerHeight-h-4))+'px'}
@@ -1320,7 +1337,7 @@ function initBars(){
   dragBar(rail,{enabled:()=>true,
     start(){const r=rail.getBoundingClientRect();rail.classList.add('placed');rail.classList.remove('pin');rail.style.left=r.left+'px';rail.style.top=r.top+'px';rail.style.bottom=rail.style.right='auto'},
     move(l,t){rail.style.left=l+'px';rail.style.top=t+'px';flipRail()},end:saveUI});
-  dragBar(dock,{area:t=>!!t.closest('.dh,.dtabs'),enabled:()=>innerWidth>700,vis:40,
+  dragBar(dock,{area:t=>!!t.closest('.dh,.dtabs'),enabled:()=>!small(),vis:40,
     start(){dock.style.right='auto'},move(l,t){dock.style.left=l+'px';dock.style.top=t+'px'},end:saveUI});
   rail.addEventListener('dblclick',e=>{if(!e.target.closest('button'))resetBars()});
   $('barsreset').onclick=()=>{resetBars();$('helpbox').hidden=true};
@@ -1332,11 +1349,11 @@ function initUI(){
   if(s.pg&&typeof s.pg==='object')for(const k of Object.keys(DEF.pg)){if(typeof s.pg[k]===typeof DEF.pg[k])S.pg[k]=s.pg[k]}
   readLay(s.lay);
   if(s.rx&&s.ry){rail.classList.add('placed');rail.style.left=s.rx;rail.style.top=s.ry;rail.style.bottom='auto';rail.style.right='auto';requestAnimationFrame(clampRail)}
-  if(s.x&&s.y&&innerWidth>700){dock.style.left=s.x;dock.style.top=s.y;dock.style.right='auto'}
+  if(s.x&&s.y&&!small()){dock.style.left=s.x;dock.style.top=s.y;dock.style.right='auto'}
   if(s.min)dock.classList.add('min');
   setTab(TT[s.tab]?s.tab:'props');
   showDock(typeof s.open==='boolean'?s.open:innerWidth>1100);
-  $('opt').hidden=typeof s.opt==='boolean'?!s.opt:innerWidth<=700;
+  $('opt').hidden=typeof s.opt==='boolean'?!s.opt:small();
   $('snaplbl').textContent=`スナップ（B=${S.pg.B}px）`;
 }
 
@@ -1401,8 +1418,8 @@ function cssFor(st,name){
   const L=[`/* Swiss blog — ${name}`,` * 縦の単位 28px（半行 14px）、12段→4段、2色＋グリッド色`,` * ページのグリッド B=${st.pg.B}px offset ${st.pg.off}px、モジュール ${st.pg.L}行＋${st.pg.g}行 */`,'',
     base,'','/* 色（パネルで選んだ値で上書き） */',':root{',`  --band:${st.primary};`,`  --gr:${grVal(st.primary)};`,`  --or:${st.accent};`,`  --grid-color:${st.gridColor};`,'}'];
   const ly=Object.assign(clone(DEF.lay),st.lay||{});
-  L.push('',`/* レイアウト — 本文 ${ly.m}em。図版: 横向きは${({right:'右へ広げる',center:'左右均等',text:'本文幅'})[ly.fm]}（最大 ${ly.k} 段、上下 ${ly.h}B）、縦向きは${ly.bl?'画面いっぱい':'本文幅'}`,
-    ` * HTML に data-fig="${ly.fm}" data-figk="${ly.k}" data-bleed="${ly.bl?1:0}" を付け、段の空き（--xl/--xr）は付属のスクリプトで計算する */`,
+  L.push('',`/* レイアウト — 本文 ${ly.m}em。メディア幅: 横向きの画面で画面の ${ly.mw}%・${ly.al==='center'?'中央':'右へ広げる'}（図の上下 ${ly.h}B）、縦向きの図は${ly.bl?'画面いっぱい':'本文幅で中央'}`,
+    ` * HTML に data-mw="${ly.mw}" data-mal="${ly.al}" data-bleed="${ly.bl?1:0}" を付け、幅（--mw/--mx）は付属のスクリプトで計算する */`,
     `.art{--m:${ly.m}}`,`.prose{--fhm:${ly.h}}`);
   const rs=st.rules||{};if(Object.keys(rs).length){L.push('','/* 要素の編集 — このページの構造に合わせたセレクタ。プレビューは !important で適用 */');for(const [sel,d] of Object.entries(rs))L.push(`${sel}{`,...Object.entries(d).map(([p,v])=>`  ${p}:${v};`),'}')}
   return L.join('\n')+'\n';
