@@ -20,9 +20,9 @@
   const NOISE = {
     film:   { label: '細かい粒（フィルム）', f: '0.9',        o: 4, type: 'fractalNoise', k: 1.0, tile: 220 },
     grain:  { label: '中くらいの粒',         f: '0.62',       o: 3, type: 'fractalNoise', k: 1.0, tile: 260 },
-    riso:   { label: '粗い粒（リソグラフ）', f: '0.42',       o: 2, type: 'fractalNoise', k: 1.2, tile: 300, post: 'discrete' },
-    paper:  { label: '紙の繊維',             f: '0.012 0.42', o: 3, type: 'turbulence',   k: 0.8, tile: 320 },
-    dust:   { label: 'ほこり（スキャン）',   f: '0.75',       o: 2, type: 'fractalNoise', k: 1.0, tile: 360, post: 'sparse' },
+    riso:   { label: '粗い粒（リソグラフ）', f: '0.8',        o: 2, type: 'fractalNoise', k: 1.2, tile: 300, post: 'threshold', thr: 0.6, sharp: 20, level: 2.4 },
+    paper:  { label: '紙の繊維',             f: '0.012 0.42', o: 3, type: 'turbulence',   k: 0.7, tile: 320, c: 0.29 },
+    dust:   { label: 'ほこり（スキャン）',   f: '0.5',        o: 3, type: 'fractalNoise', k: 1.0, tile: 360, post: 'threshold', thr: 0.73, sharp: 25, level: 6 },
     mottle: { label: 'むら（大きな濃淡）',   f: '0.009',      o: 2, type: 'fractalNoise', k: 0.7, tile: 600 }
   };
 
@@ -39,13 +39,18 @@
 
   /* 粒の SVG。tone＝'dark'（黒い粒）・'light'（白い粒）、opacity＝濃さ（0〜1、目安 0.06〜0.25） */
   function noiseSVG(kind = 'film', { opacity = 0.14, tone = 'dark', seed = 3, tile } = {}) {
-    const n = NOISE[kind] || NOISE.film, size = tile || n.tile, k = n.k * opacity * 6;
-    const c = tone === 'light' ? 1 : 0;
-    // 明るさ R を透明度にする。dark は R が高い所、light は R が低い所に粒を出す
-    const a = tone === 'light' ? `${num(-k)} 0 0 0 ${num(k * 0.5)}` : `${num(k)} 0 0 0 ${num(-k * 0.5)}`;
-    let post = '';
-    if (n.post === 'discrete') post = `<feComponentTransfer><feFuncA type="discrete" tableValues="0 0 ${num(opacity * 2.2)} ${num(opacity * 3)}"/></feComponentTransfer>`;
-    if (n.post === 'sparse') post = `<feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 ${num(Math.min(1, opacity * 6))}"/></feComponentTransfer>`;
+    const n = NOISE[kind] || NOISE.film, size = tile || n.tile, c = tone === 'light' ? 1 : 0;
+    let a, post = '';
+    if (n.post === 'threshold') {
+      // 粗い粒・ほこり：ノイズの値がしきい値を超えた所だけ、縁のはっきりした粒にする（dark は高い側、light は低い側）
+      const t = tone === 'light' ? 1 - n.thr : n.thr, sh = n.sharp;
+      a = tone === 'light' ? `${num(-sh)} 0 0 0 ${num(sh * t)}` : `${num(sh)} 0 0 0 ${num(-sh * t)}`;
+      post = `<feComponentTransfer><feFuncA type="linear" slope="${num(Math.min(1, opacity * n.level))}"/></feComponentTransfer>`;
+    } else {
+      // 細かい粒など：中心の値からのずれを透明度にする。turbulence は値の中心が低い（約 0.29）ので c で合わせる
+      const k = n.k * opacity * 6, mid = n.c || 0.5;
+      a = tone === 'light' ? `${num(-k)} 0 0 0 ${num(k * mid)}` : `${num(k)} 0 0 0 ${num(-k * mid)}`;
+    }
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
       `<filter id="n" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
       `<feTurbulence type="${n.type}" baseFrequency="${n.f}" numOctaves="${n.o}" seed="${seed}" stitchTiles="stitch"/>` +
@@ -91,9 +96,9 @@
       `<filter id="${p}-film" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${g} 0 0 0 ${num(-g * 0.5)}"/></filter>` +
       `<filter id="${p}-filmlight" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" seed="11" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${num(-g)} 0 0 0 ${num(g * 0.5)}"/></filter>` +
       `<filter id="${p}-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="3" seed="9" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${g} 0 0 0 ${num(-g * 0.5)}"/></filter>` +
-      `<filter id="${p}-riso" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="2" seed="13" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${num(g * 1.2)} 0 0 0 ${num(-g * 0.6)}"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 ${num(grain * 2.2)} ${num(grain * 3)}"/></feComponentTransfer></filter>` +
-      `<filter id="${p}-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency="0.012 0.42" numOctaves="3" seed="5" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${num(g * 0.5)} 0 0 0 ${num(-g * 0.12)}"/></filter>` +
-      `<filter id="${p}-dust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="21" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0.85"/></feComponentTransfer></filter>` +
+      `<filter id="${p}-riso" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="13" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  20 0 0 0 -12"/><feComponentTransfer><feFuncA type="linear" slope="${num(Math.min(1, grain * 2.2))}"/></feComponentTransfer></filter>` +
+      `<filter id="${p}-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency="0.012 0.42" numOctaves="3" seed="5" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${num(g * 1.3)} 0 0 0 ${num(-g * 1.3 * 0.29)}"/></filter>` +
+      `<filter id="${p}-dust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" seed="21" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  25 0 0 0 -18.25"/><feComponentTransfer><feFuncA type="linear" slope="0.85"/></feComponentTransfer></filter>` +
       `<filter id="${p}-mottle" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${num(g * 0.22)} 0 0 0 ${num(-g * 0.1)}"/></filter>` +
       `<filter id="${p}-shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dx="-10" dy="12"/><feComponentTransfer><feFuncA type="linear" slope="0.32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
       `<pattern id="${p}-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3"/></pattern>` +

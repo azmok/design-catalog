@@ -5,7 +5,11 @@
   "status": "experimental",
   "updated": "2026-12-06",
   "author": "クラやん",
-  "files": { "code": "texture.js", "page": "index.html", "human": "README.md" },
+  "files": {
+    "code": "texture.js",
+    "page": "index.html",
+    "human": "README.md"
+  },
   "api": {
     "surface": "surface({bg, noise, noiseOpacity, noiseTone, pattern, color, patternAlpha, size}) -> {backgroundColor, backgroundImage, backgroundSize, backgroundRepeat}",
     "noiseSVG": "noiseSVG(kind, {opacity, tone:'dark'|'light', seed, tile}) -> svg string",
@@ -15,18 +19,59 @@
     "luma": "relative luminance of #RRGGBB"
   },
   "noise": {
-    "film": { "type": "fractalNoise", "baseFrequency": "0.9", "octaves": 4 },
-    "grain": { "type": "fractalNoise", "baseFrequency": "0.62", "octaves": 3 },
-    "riso": { "type": "fractalNoise", "baseFrequency": "0.42", "octaves": 2, "post": "discrete alpha" },
-    "paper": { "type": "turbulence", "baseFrequency": "0.012 0.42", "octaves": 3 },
-    "dust": { "type": "fractalNoise", "baseFrequency": "0.75", "octaves": 2, "post": "sparse alpha table" },
-    "mottle": { "type": "fractalNoise", "baseFrequency": "0.009", "octaves": 2 }
+    "film": {
+      "type": "fractalNoise",
+      "baseFrequency": "0.9",
+      "octaves": 4
+    },
+    "grain": {
+      "type": "fractalNoise",
+      "baseFrequency": "0.62",
+      "octaves": 3
+    },
+    "riso": {
+      "type": "fractalNoise",
+      "baseFrequency": "0.8",
+      "octaves": 2,
+      "post": "threshold R>0.6, sharpness 20, alpha opacity*2.4",
+      "coverage": "~20%"
+    },
+    "paper": {
+      "type": "turbulence",
+      "baseFrequency": "0.012 0.42",
+      "octaves": 3,
+      "center": 0.29
+    },
+    "dust": {
+      "type": "fractalNoise",
+      "baseFrequency": "0.5",
+      "octaves": 3,
+      "post": "threshold R>0.73, sharpness 25, alpha opacity*6",
+      "coverage": "~1.7%"
+    },
+    "mottle": {
+      "type": "fractalNoise",
+      "baseFrequency": "0.009",
+      "octaves": 2
+    }
   },
-  "patterns": ["dots", "grid", "ruled", "columns", "cross", "hatch", "halftone"],
+  "patterns": [
+    "dots",
+    "grid",
+    "ruled",
+    "columns",
+    "cross",
+    "hatch",
+    "halftone"
+  ],
   "rules": [
     "grain is alpha-only black or white, never colored: hue of the ground is preserved",
     "tone auto: luma(bg) < 0.45 -> white grain, else black grain",
     "recommended opacity 0.06-0.2"
   ],
-  "verification": "Chrome 1180/390px, no JS errors, no horizontal overflow; Safari/iPad unverified"
+  "verification": "Chrome 1180/390px, no JS errors, no horizontal overflow; Safari/iPad unverified",
+  "check": "tools/check_noise.py renders every kind and fails when coverage is out of range",
+  "history": [
+    "2026-12-06 fix: riso and dust rendered nothing (alpha too small before threshold); paper centered for turbulence"
+  ]
 }
