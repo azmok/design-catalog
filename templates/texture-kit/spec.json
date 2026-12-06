@@ -1,0 +1,32 @@
+{
+  "id": "tpl-texture-kit",
+  "name": "Texture Kit",
+  "version": "1",
+  "status": "experimental",
+  "updated": "2026-12-06",
+  "author": "クラやん",
+  "files": { "code": "texture.js", "page": "index.html", "human": "README.md" },
+  "api": {
+    "surface": "surface({bg, noise, noiseOpacity, noiseTone, pattern, color, patternAlpha, size}) -> {backgroundColor, backgroundImage, backgroundSize, backgroundRepeat}",
+    "noiseSVG": "noiseSVG(kind, {opacity, tone:'dark'|'light', seed, tile}) -> svg string",
+    "noiseURL": "data URI of noiseSVG",
+    "patternLayer": "patternLayer(kind, {color, alpha, size}) -> {image, size, mask?}",
+    "defs": "defs(prefix, {grain}) -> <defs> with filters #prefix-film, -filmlight, -grain, -riso, -paper, -dust, -mottle, -shadow and pattern -dots",
+    "luma": "relative luminance of #RRGGBB"
+  },
+  "noise": {
+    "film": { "type": "fractalNoise", "baseFrequency": "0.9", "octaves": 4 },
+    "grain": { "type": "fractalNoise", "baseFrequency": "0.62", "octaves": 3 },
+    "riso": { "type": "fractalNoise", "baseFrequency": "0.42", "octaves": 2, "post": "discrete alpha" },
+    "paper": { "type": "turbulence", "baseFrequency": "0.012 0.42", "octaves": 3 },
+    "dust": { "type": "fractalNoise", "baseFrequency": "0.75", "octaves": 2, "post": "sparse alpha table" },
+    "mottle": { "type": "fractalNoise", "baseFrequency": "0.009", "octaves": 2 }
+  },
+  "patterns": ["dots", "grid", "ruled", "columns", "cross", "hatch", "halftone"],
+  "rules": [
+    "grain is alpha-only black or white, never colored: hue of the ground is preserved",
+    "tone auto: luma(bg) < 0.45 -> white grain, else black grain",
+    "recommended opacity 0.06-0.2"
+  ],
+  "verification": "Chrome 1180/390px, no JS errors, no horizontal overflow; Safari/iPad unverified"
+}

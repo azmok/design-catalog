@@ -30,7 +30,7 @@
       "selection": "tap name then choose preset/scale; tap swatch to open picker; manual color retained until next automatic recalculation; no locks; direct HEX; neutral/theme/composition changes preserve selection"
     },
     "single": {
-      "scaleSteps": 10,
+      "scaleSteps": 12,
       "roles": [
         "Secondary",
         "Tertiary",
@@ -158,5 +158,66 @@
     "navigation": "compact floating glass header and compact article tools/dock/page tabs; opaque fallback",
     "article": "initial inspector and options hidden; existing editing behavior retained",
     "focus": "touch double tap on non-interactive surface, 180ms fade; restore button; parent and child chrome synchronized; overflow check in Help"
+  },
+  "engine": {
+    "version": "3",
+    "author": "クラやん",
+    "branch": "merged into main 2026-12-06",
+    "date": "2026-12-06",
+    "steps": {
+      "count": 12,
+      "method": "solve OKLCH L by bisection so that WCAG2 contrast to paper equals target",
+      "targets": [
+        1.05,
+        1.1,
+        1.18,
+        1.28,
+        1.45,
+        1.7,
+        2.2,
+        3.0,
+        4.6,
+        5.8,
+        8.0,
+        13
+      ],
+      "chroma": "C_seed*min(1,4L(1-L)/(4L_seed(1-L_seed)))",
+      "seed": "replaces the step with nearest log-ratio",
+      "dark": "same targets against dark paper, lighter direction"
+    },
+    "roles": {
+      "dual": {
+        "tertiary": "secondary step 3 (1.18)",
+        "fourth": "primary step 8 (3.0)"
+      },
+      "single": "auto slots: secondary 8-11, tertiary 1-3, fourth 6-10 by tension",
+      "none": "neutral steps 8, 2 and ink"
+    },
+    "notice": "contrast 1.10 to background, built on the side away from the text color when possible (else toward it); surface uses the seed hue",
+    "tonal": "background at contrast 1.45",
+    "contrast": {
+      "floor": "WCAG 2 AA (4.5 text, 3 non-text)",
+      "guide": "APCA 0.0.98G: body Lc>=75, muted/link/hero accent Lc>=60, fallback to WCAG floor if unreachable",
+      "darkBody": "soften toward background when Lc>90, keep >=7:1, skip custom white"
+    },
+    "open": [
+      "lime surface: tertiary nearly equals background luminance (11 of 3608)",
+      "strategy constants and area formula unsourced"
+    ],
+    "verification": "sweep.py 3608 pairs before/after; Chrome JS errors 0, axe 0; iPad unverified",
+    "surface": "if neither white nor black text reaches 4.5:1 and APCA Lc 60 on the seed, shift the background to the nearest readable step of the seed's scale; report as surfaceShift {from,to,steps,darker} and a status line under the palette",
+    "merge": "merged by クラやん at Azuma request 2026-12-06 21:42"
+  },
+  "poster": {
+    "author": "クラやん",
+    "kits": [
+      "templates/texture-kit/texture.js",
+      "templates/poster-kit/poster.js"
+    ],
+    "embed": "templates/color-studio/tools/embed_kits.py",
+    "ui": "Configuration > Poster / Surface",
+    "placement": "top of studio preview and top of article (before .hero)",
+    "message": "sgcs-poster {svg, surface}",
+    "storage": "localStorage sgcs-poster-v1; photos in memory only"
   }
 }
