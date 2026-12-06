@@ -176,7 +176,3 @@ WebではWCAG 2.2 AAを目標にする（個別条件・例外は原文参照）
 制作依頼では成果物を主とし、必要に応じて短い説明を添える：①設計目的と最重要メッセージ、②実装した方向性/トークン、③検証結果と残課題。ユーザーがコード/画像/資料のみを要求する場合は余計な説明を減らす。監査依頼では問題→根拠/影響→具体的修正→優先度→再検査を提示。
 
 詳細な運用例は `references/PATTERNS.md`、出典と評価ケースは `references/VALIDATION.md` を必要に応じて読む。参照ファイルが使えない環境でもこのSKILL.mdだけで主要工程を遂行する。
-
-## Swiss Design / Web Editorial profile
-
-Swiss-style Web記事・ブログ制作では、汎用の初期値より媒体専用プロファイルを優先する。design-catalog の `design-systems/visual-design/swiss-design/applications/editorial/blog/` にある `README.md`、`spec.json`、`tokens.json`、`style.css`、`layout.js`、`index.html` を参照する。HTMLの構造契約を守り、配色や題材は必要に応じて変更する。これは全媒体のSwiss Designの必須値ではない。個別のユーザー指定・既存の正式仕様が優先される。取得できない場合は参照未確認と明記する。

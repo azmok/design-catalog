@@ -15,7 +15,3 @@
 pip install jsonschema
 python scripts/validate.py
 ```
-
-## Design Systems
-
-- [Swiss Design / Web Editorial（ブログ）](design-systems/visual-design/swiss-design/applications/editorial/blog/README.md)：共通設計仕様、CSS、レイアウト処理、独立再現デモ、検証結果。

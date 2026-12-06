@@ -75,7 +75,3 @@
 - `style` の初期語彙（実例 20〜30 件を入れてから決める）
 - `info` の `構造（IA）` `レイアウト` `セクション` `UI 要素` の第3階層
 - design-reference-db へのスキーマの載せ方
-
-## 7. 再利用可能なデザインシステム
-
-`design-systems/` はカタログの項目データ・研究・編集ツールとは別に実行可能な媒体別デザイン仕様を保存する。分類は設計領域 → 思想・様式 → 応用領域 → 媒体。Swissブログは `design-systems/visual-design/swiss-design/applications/editorial/blog/` を参照する。既存のスキーマ・taxonomyのタグ定義は変更しない。
