@@ -1,7 +1,7 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.7",
+  "version": "2.8",
   "status": "experimental",
   "updated": "2026-12-06",
   "author": "Gやん",
@@ -134,13 +134,14 @@
     "v22": "embedded script syntax; seven catalog/weight mock tests; extracted article component visual fixture Chromium 2 palettes × 13 checks and screenshots reviewed, not full iframe; live Google network and iPad unverified",
     "v23": "4 scripts syntax; 13 source-extracted mock checks; actual Google transfer, IndexedDB persistence across restart, whole-browser visual and iPad unverified",
     "v25": "parent/child script syntax; 19 extracted engine tests and 5 mock configuration tests; full real DOM visual and iPad verification not performed",
-    "v27": "4 scripts syntax; 145 engine/area checks, 3 shared media, 6 gesture, 14 preset, 6 navigation source-extracted tests; real DOM, iPad, browser storage restart and file picker unverified"
+    "v27": "4 scripts syntax; 145 engine/area checks, 3 shared media, 6 gesture, 14 preset, 6 navigation source-extracted tests; real DOM, iPad, browser storage restart and file picker unverified",
+    "v28": "parent script syntax; ten source-extracted navigation state tests; embedded article unchanged; full browser layout and physical iPad unverified"
   },
   "scope": "independent research tool, not replacement for report, catalog schema or global standards",
   "workspace": {
     "default": "full-width preview, configuration closed",
     "configuration": "right non-modal glass overlay, toggle/close/Escape, no preview resize",
-    "split": "Article configuration top toggle; side by side on wide screens, overlay on narrow screens",
+    "split": "Shared Configuration top toggle in Color Studio and Article Editor; independent per-mode session state; side by side above 760px when panel open; overlay on narrow screens; closing panel or hiding chrome restores full width",
     "navigation": "compact floating glass header and compact article tools/dock/page tabs; opaque fallback",
     "article": "initial inspector and options hidden; existing editing behavior retained",
     "focus": "touch double tap on non-interactive surface, 180ms fade; restore button; parent and child chrome synchronized; overflow check in Help"
