@@ -170,7 +170,7 @@ html.paged .prose>section>h2:first-child{margin-top:0}
 <style data-export="prose">
 /* ---------- prose: every element on the 14px half-line ---------- */
 .prose>*:first-child{margin-top:0}
-.prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}
+.prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}.prose .lead{margin:0 0 var(--B);hanging-punctuation:allow-end}
 .prose section{position:relative}
 .prose h2{font:700 30px/var(--h2-line,42px) var(--jp);letter-spacing:-.02em;font-feature-settings:"palt";margin:calc(var(--B)*4) 0 var(--B);text-wrap:balance}
 .prose section:first-child>h2{margin-top:0}
@@ -266,7 +266,7 @@ details:not(.grp)>p:last-child{margin-bottom:var(--b)}
   </aside>
 
   <article class="prose" id="article">
-    <p class="lead">スイスデザインは「白地に Helvetica」という見た目ではなく、内容を分析して規則に置き換える方法だ。ブログに持ち込むなら、まず4つの規則を決める。見出しの段数、本文の行長、余白の単位、そして色の数。</p>
+    <div class="lead">スイスデザインは「白地に Helvetica」という見た目ではなく、内容を分析して規則に置き換える方法だ。ブログに持ち込むなら、まず4つの規則を決める。見出しの段数、本文の行長、余白の単位、そして色の数。</div>
 
     <section aria-labelledby="s-headings">
       <h2 id="s-headings">見出しは4段で足りる</h2>
@@ -1547,10 +1547,9 @@ function clampRail(){if(!rail.classList.contains('placed'))return;const r=rail.g
 /* not placed: pin the rail in px so a change of the page height (toolbars showing or hiding) does not slide it under the finger */
 function pinRail(force){
   if(rail.classList.contains('placed'))return clampRail();
-  if(small()){rail.classList.remove('pin');rail.style.top='';pinW=0;return}
-  const h=rail.getBoundingClientRect().height;
-  if(force||pinW!==innerWidth||!rail.classList.contains('pin')){rail.classList.add('pin');rail.style.top=Math.max(4,Math.round((innerHeight-h)/2))+'px';pinW=innerWidth}
-  else{const t=parseFloat(rail.style.top)||0;if(t+h>innerHeight-4)rail.style.top=Math.max(4,Math.round(innerHeight-h-4))+'px'}
+  if(small()){rail.classList.remove('pin');rail.style.top=rail.style.left=rail.style.right=rail.style.bottom='';pinW=0;return}
+  /* 既定の位置は右下（クラやん 2026-12-07）。動かしたら placed になり、その位置を覚える */
+  const r=rail.getBoundingClientRect();rail.classList.add('pin');rail.style.left=Math.max(4,Math.round(innerWidth-r.width-12))+'px';rail.style.top=Math.max(4,Math.round(innerHeight-r.height-12))+'px';rail.style.right=rail.style.bottom='auto';pinW=innerWidth;flipRail()
 }
 function railTouch(){rail.style.touchAction=rail.scrollWidth>rail.clientWidth+1?'pan-x':'none'}
 function resetBars(){rail.classList.remove('placed','flip');rail.style.left=rail.style.top=rail.style.bottom=rail.style.right='';dock.style.left=dock.style.top=dock.style.right=dock.style.width=dock.style.height='';dock.classList.remove('sized');pinRail(true);saveUI();toast('ツールバーとパネルを元の位置に戻した')}
