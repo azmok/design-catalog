@@ -31,3 +31,9 @@ const svg = await PosterKit.render('swiss-photo', tokens, { photo: { building: d
 ## 確かめたこと
 
 Chrome（three.js は WebGL）で8種×2配色を描いて目で確認、JS 例外0。iPad 実機・Safari の feDisplacementMap と WebGL は未確認。仮の人物写真は形が単純なので、網点と2色刷りの本当の見え方は写真を入れてから確かめる。
+
+## 文字と飾りなし（bare）— 2026-12-06 23:50 クラやん
+
+- `PosterKit.render(type, tokens, { bare: true })`：文字・ロゴ・ピル・矢印・記号を描かない。記事の先頭と本文の図版で使う（記事の中では題やキャプションがあるので、ポスターの中の文字は要らない）。
+- 地を持たない4種（swiss-grid・swiss-arcs・swiss-photo・duotone）は、bare のとき地の色・背景のパターン・ノイズも描かず透ける（ページの地とノイズがそのまま見える）。`clear: false` で地を残す（図版用）。
+- `PosterKit.field(type, tokens, { bare })`：絵の主な地の色。記事側で題を黒か白にするときの目安（画素を測れないときの代わり）。

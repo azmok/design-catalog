@@ -34,13 +34,15 @@
   }
 
   /* ---------- 文字の補助 ---------- */
-  function text(x, y, s, { size = 14, weight = 400, fill = '#111', family = SANS, anchor = 'start', ls = 0, lh = 1.15, fit, italic } = {}) {
+  function text(x, y, s, opts = {}) { if (CUR.bare) return ''; return textRaw(x, y, s, opts); }
+  function textRaw(x, y, s, { size = 14, weight = 400, fill = '#111', family = SANS, anchor = 'start', ls = 0, lh = 1.15, fit, italic } = {}) {
     const lines = String(s).split('\n');
     const fitAttr = fit ? ` textLength="${fit}" lengthAdjust="spacingAndGlyphs"` : '';
     return `<text x="${x}" y="${y}" font-family="${esc(family)}" font-size="${size}" font-weight="${weight}"${italic ? ' font-style="italic"' : ''} fill="${fill}" text-anchor="${anchor}" letter-spacing="${ls}">` +
       lines.map((l, i) => `<tspan x="${x}" dy="${i ? size * lh : 0}"${fit ? fitAttr : ''}>${esc(l)}</tspan>`).join('') + `</text>`;
   }
-  const grainLayer = (p, kind = 'film', op = 1) => { const k = CUR.noise === 'none' ? 0 : 1; return k ? `<rect width="${W}" height="${H}" filter="url(#${p}-${kind})" opacity="${op}" style="pointer-events:none"/>` : ''; };
+  const deco = s => CUR.bare ? '' : s; // 飾り（ロゴ・ピル・矢印・記号など）。bare（文字と飾りなし）では描かない
+  const grainLayer = (p, kind = 'film', op = 1) => { const k = CUR.noise === 'none' || CUR.clear ? 0 : 1; return k ? `<rect width="${W}" height="${H}" filter="url(#${p}-${kind})" opacity="${op}" style="pointer-events:none"/>` : ''; };
   // 背景のパターン（地の上・中身の下）。dots・grid・ruled・columns・cross・hatch
   function patternLayer(p, kind, ink) {
     if (!kind || kind === 'none') return '';
@@ -57,8 +59,8 @@
   }
   const frame = (p, body, g, { grain = 0.12, bg } = {}) =>
     `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="ポスター" style="display:block;width:100%;height:auto;overflow:hidden">` +
-    TK().defs(p, { grain }) + `<rect width="${W}" height="${H}" fill="${bg || palette(g).paper}"/>` + patternLayer(p, CUR.pattern, palette(g).ink) + body +
-    (CUR.noise && !['none', 'default'].includes(CUR.noise) ? `<rect width="${W}" height="${H}" filter="url(#${p}-${CUR.noise})" style="pointer-events:none"/>` : '') + `</svg>`;
+    TK().defs(p, { grain }) + (CUR.clear ? '' : `<rect width="${W}" height="${H}" fill="${bg || palette(g).paper}"/>` + patternLayer(p, CUR.pattern, palette(g).ink)) + body +
+    (!CUR.clear && CUR.noise && !['none', 'default'].includes(CUR.noise) ? `<rect width="${W}" height="${H}" filter="url(#${p}-${CUR.noise})" style="pointer-events:none"/>` : '') + `</svg>`;
 
   /* ---------- 仮の写真 ---------- */
   // 建物：左へ遠ざかる打ち放しの外壁（射影で正しく縮む柱と床）
@@ -205,12 +207,12 @@
     b += `<g clip-path="url(#${p}-ph)"><image href="${img}" x="188" y="438" width="250" height="250" preserveAspectRatio="xMidYMid slice" filter="url(#${p}-bw)"/></g>`;
     b += text(m, 470, 'Steps', { size: 11.5, weight: 500, fill: c.accent }) + text(m, 486, '1.05 Paper\n1.45 Surface\n3.0 Edge\n4.6 Text\n8.0 Strong', { size: 11.5, fill: c.ink, lh: 1.36 });
     b += text(452, 470, 'A scale that keeps\nits ratios on any\npalette.', { size: 11, fill: c.ink, lh: 1.32 });
-    b += `<path d="M470 552h44M492 530v44" stroke="${c.ink}" stroke-width="9"/>`;
-    b += `<rect x="452" y="600" width="118" height="94" fill="url(#${p}-dots)" fill-opacity="0.55" style="color:${c.ink}"/>`.replace('fill="url', `fill="url`) ;
+    b += deco(`<path d="M470 552h44M492 530v44" stroke="${c.ink}" stroke-width="9"/>`);
+    b += deco(`<rect x="452" y="600" width="118" height="94" fill="url(#${p}-dots)" fill-opacity="0.55" style="color:${c.ink}"/>`);
     b += `<rect x="${m}" y="688" width="118" height="118" fill="${c.accent}"/>`;
     b += text(160, 742, 'Kyoto', { size: 52, weight: 700, fill: c.ink, ls: -2 });
     const cols = [['Design Catalog', 'Color Studio', 'Engine v3'], ['WCAG 2 AA', 'APCA guide'], ['12 steps', '1.05 – 13 : 1', 'OKLCH']];
-    cols.forEach((t, i) => { const x = 160 + i * 140; if (i) b += `<line x1="${x - 10}" x2="${x - 10}" y1="764" y2="808" stroke="${c.ink}" stroke-width="0.8"/>`; b += text(x, 776, t.join('\n'), { size: 9.6, fill: c.ink, lh: 1.3 }); });
+    cols.forEach((t, i) => { const x = 160 + i * 140; if (i) b += deco(`<line x1="${x - 10}" x2="${x - 10}" y1="764" y2="808" stroke="${c.ink}" stroke-width="0.8"/>`); b += text(x, 776, t.join('\n'), { size: 9.6, fill: c.ink, lh: 1.3 }); });
     b += grainLayer(p, 'film', 0.7) + grainLayer(p, 'mottle', 0.45);
     return frame(p, b.replace(`fill="url(#${p}-dots)"`, `fill="url(#${p}-dots)"`), g).replace(`<pattern id="${p}-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3"/>`, `<pattern id="${p}-dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="${c.ink}"/>`);
   }
@@ -280,10 +282,10 @@
     let b = shot ? `<image href="${shot}" width="${W}" height="${H}" preserveAspectRatio="none"/>` : tilesSVG(c);
     const lab = onColor(c.paper, c.vivid, c.ink);
     b += text(40, 34, 'KYOTO', { size: 7.5, fill: lab, ls: 1.5 }) + text(190, 34, 'STUDIO', { size: 7.5, fill: lab, ls: 1.5 }) + text(320, 34, '“ Contrast-first colour ”', { size: 11, fill: lab, weight: 500 }) + text(530, 34, 'STEPS', { size: 7.5, fill: lab, ls: 1.5 });
-    b += `<line x1="236" x2="460" y1="246" y2="246" stroke="${c.vivid}" stroke-width="1"/>` + text(236, 268, 'TWELVE STEPS · RATIO TO PAPER', { size: 6.8, fill: lab, ls: 1 });
+    b += deco(`<line x1="236" x2="460" y1="246" y2="246" stroke="${c.vivid}" stroke-width="1"/>`) + text(236, 268, 'TWELVE STEPS · RATIO TO PAPER', { size: 6.8, fill: lab, ls: 1 });
     b += text(470, 150, '››››', { size: 26, fill: c.vivid, weight: 700, ls: -2 });
     const dots = (x0, y0, f) => Array.from({ length: 14 }, (_, k) => `<rect x="${x0 + (k % 4) * 16 + (k > 9 ? 8 : 0)}" y="${y0 + Math.floor(k / 4) * 16}" width="8" height="8" fill="${f}"/>`).join('');
-    b += dots(470, 330, mix(c.paper, '#FFFFFF', 0.7)) + dots(40, 660, mix(c.paper, '#FFFFFF', 0.85));
+    b += deco(dots(470, 330, mix(c.paper, '#FFFFFF', 0.7)) + dots(40, 660, mix(c.paper, '#FFFFFF', 0.85)));
     b += text(560, 803, 'TONE CHAIN', { size: 48, weight: 800, fill: onColor(c.vivid, '#FFFFFF', c.ink), anchor: 'end', ls: 0.5 });
     b += grainLayer(p, 'film', 0.55);
     return frame(p, b, g);
@@ -303,13 +305,13 @@
     b += `<g clip-path="url(#${p}-tiles)"><rect width="${W}" height="${H}" fill="${c.paper}"/><g filter="url(#${p}-blur)"><rect width="${W}" height="${H}" fill="url(#${p}-field)"/><rect width="${W}" height="${H}" fill="url(#${p}-field2)"/></g></g>`;
     b += `<g fill="none" stroke="url(#${p}-hl)" stroke-width="2.2">` + Array.from({ length: 7 * 6 }, (_, k) => { const i = k % 6, j = Math.floor(k / 6); return `<rect x="${x0 + i * (cell + gap) + 1.5}" y="${y0 + j * (cell + gap) + 1.5}" width="${cell - 3}" height="${cell - 3}" rx="20.5"/>`; }).join('') + `</g>`;
     // 文字
-    b += `<rect x="48" y="58" width="22" height="22" rx="5" fill="${c.ink}"/>` + text(80, 76, 'Studio', { size: 20, weight: 600, fill: c.ink });
-    b += `<rect x="520" y="0" width="56" height="230" rx="6" fill="${c.accent}"/>` + `<text x="548" y="200" transform="rotate(-90 548 200)" font-family="${esc(SANS)}" font-size="16" font-weight="700" fill="${onColor(c.accent)}">sgcs.studio</text>`;
+    b += deco(`<rect x="48" y="58" width="22" height="22" rx="5" fill="${c.ink}"/>`) + text(80, 76, 'Studio', { size: 20, weight: 600, fill: c.ink });
+    b += deco(`<rect x="520" y="0" width="56" height="230" rx="6" fill="${c.accent}"/>` + `<text x="548" y="200" transform="rotate(-90 548 200)" font-family="${esc(SANS)}" font-size="16" font-weight="700" fill="${onColor(c.accent)}">sgcs.studio</text>`);
     b += text(290, 360, 'Tone\nthat reads', { size: 66, weight: 500, fill: c.ink, ls: -2.6, lh: 0.98 });
     b += text(292, 470, 'Contrast-first colour', { size: 20, weight: 400, fill: c.ink });
     const pill = (y, t) => `<rect x="292" y="${y}" width="${24 + t.length * 11}" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.92"/>` + text(304, y + 26, t, { size: 18, fill: c.ink });
-    b += pill(510, 'Paper') + pill(560, 'Steps') + pill(610, 'Accent');
-    b += `<path d="M60 780h22v26l-11-8-11 8z" fill="${c.accent}"/>` + text(250, 802, 'design-catalog', { size: 15, fill: c.ink }) + text(400, 802, 'Kyoto', { size: 15, fill: c.ink }) + text(470, 802, '12 steps', { size: 15, fill: c.ink });
+    b += deco(pill(510, 'Paper') + pill(560, 'Steps') + pill(610, 'Accent'));
+    b += deco(`<path d="M60 780h22v26l-11-8-11 8z" fill="${c.accent}"/>`) + text(250, 802, 'design-catalog', { size: 15, fill: c.ink }) + text(400, 802, 'Kyoto', { size: 15, fill: c.ink }) + text(470, 802, '12 steps', { size: 15, fill: c.ink });
     b += grainLayer(p, 'film', 0.35);
     return frame(p, b, g, { bg: mix(c.paper, '#FFFFFF', 0.5) });
   }
@@ -329,12 +331,12 @@
       `<ellipse cx="380" cy="600" rx="220" ry="150" fill="${c.second}" opacity="0.85"/><ellipse cx="120" cy="720" rx="200" ry="120" fill="${mix(c.ink, '#000', 0.4)}"/></g></g>`;
     b += `<rect width="${W}" height="${H}" fill="url(#${p}-ribs)"/>`;
     const fg = '#FFFFFF';
-    b += `<rect x="36" y="34" width="112" height="28" rx="14" fill="none" stroke="${fg}" stroke-opacity="0.85"/>` + text(92, 53, '600 × 840', { size: 11, fill: fg, anchor: 'middle' });
-    b += `<path d="M418 48h28m-7-6 7 6-7 6" stroke="${fg}" fill="none" stroke-width="1.4"/>` + text(458, 53, 'SGCS ENGINE V3', { size: 11, fill: fg, ls: 0.6 });
+    b += deco(`<rect x="36" y="34" width="112" height="28" rx="14" fill="none" stroke="${fg}" stroke-opacity="0.85"/>`) + text(92, 53, '600 × 840', { size: 11, fill: fg, anchor: 'middle' });
+    b += deco(`<path d="M418 48h28m-7-6 7 6-7 6" stroke="${fg}" fill="none" stroke-width="1.4"/>`) + text(458, 53, 'SGCS ENGINE V3', { size: 11, fill: fg, ls: 0.6 });
     b += text(W / 2, 382, 'COLOUR\nDEPTH', { size: 84, weight: 200, fill: fg, anchor: 'middle', ls: -1, lh: 0.98 });
-    b += `<rect x="186" y="480" width="228" height="34" rx="17" fill="none" stroke="${fg}" stroke-opacity="0.8"/>` + text(W / 2, 502, 'REEDED GLASS FIELD', { size: 12, fill: fg, anchor: 'middle', ls: 1.2 });
+    b += deco(`<rect x="186" y="480" width="228" height="34" rx="17" fill="none" stroke="${fg}" stroke-opacity="0.8"/>`) + text(W / 2, 502, 'REEDED GLASS FIELD', { size: 12, fill: fg, anchor: 'middle', ls: 1.2 });
     const cols = [['PAPER', 'The ground every step is\nmeasured against'], ['STEPS', 'Twelve ratios from\n1.05 to 13'], ['ACCENT', 'Placed on the nearest\nstep, untouched']];
-    cols.forEach(([h, t], i) => { const x = 36 + i * 186; b += text(x, 742, h, { size: 11.5, weight: 500, fill: fg, ls: 0.6 }); b += `<line x1="${x}" x2="${x + 160}" y1="756" y2="756" stroke="${fg}" stroke-opacity="0.5"/>`; b += text(x, 776, t, { size: 10, fill: fg, lh: 1.35 }); });
+    cols.forEach(([h, t], i) => { const x = 36 + i * 186; b += text(x, 742, h, { size: 11.5, weight: 500, fill: fg, ls: 0.6 }); b += deco(`<line x1="${x}" x2="${x + 160}" y1="756" y2="756" stroke="${fg}" stroke-opacity="0.5"/>`); b += text(x, 776, t, { size: 10, fill: fg, lh: 1.35 }); });
     b += grainLayer(p, 'filmlight', 0.7) + grainLayer(p, 'film', 0.5);
     return frame(p, b, g, { bg: deep });
   }
@@ -347,9 +349,9 @@
     let b = '';
     b += `<rect width="${W}" height="${H}" filter="url(#${p}-paper)" opacity="0.9"/>`;
     // 上の黒い帯（独自の記号）
-    b += `<path d="M0 0H${W}V36H330l-10 8H0Z" fill="#111"/>` + text(14, 24, 'SGCS · TONE-TYPE →', { size: 12, fill: '#EDEDED', family: MONO, ls: 1 });
-    b += `<g fill="none" stroke="#EDEDED" stroke-width="1.2"><path d="M300 12h18v14h-18zM330 19h14"/><circle cx="360" cy="19" r="6"/></g>`;
-    b += `<g>` + Array.from({ length: 16 }, (_, i) => `<path d="M${400 + i * 10} 30l10-20h5l-10 20z" fill="#EDEDED"/>`).join('') + `</g>` + text(588, 24, '12×', { size: 12, fill: '#EDEDED', family: MONO, anchor: 'end' });
+    b += deco(`<path d="M0 0H${W}V36H330l-10 8H0Z" fill="#111"/>`) + text(14, 24, 'SGCS · TONE-TYPE →', { size: 12, fill: '#EDEDED', family: MONO, ls: 1 });
+    b += deco(`<g fill="none" stroke="#EDEDED" stroke-width="1.2"><path d="M300 12h18v14h-18zM330 19h14"/><circle cx="360" cy="19" r="6"/></g>`);
+    b += deco(`<g>` + Array.from({ length: 16 }, (_, i) => `<path d="M${400 + i * 10} 30l10-20h5l-10 20z" fill="#EDEDED"/>`).join('') + `</g>`) + text(588, 24, '12×', { size: 12, fill: '#EDEDED', family: MONO, anchor: 'end' });
     // 色の札と白抜きの大きい字
     b += `<rect x="64" y="70" width="474" height="640" rx="18" fill="${card}"/>`;
     b += text(84, 300, 'TONE', { size: 236, weight: 900, fill: '#FFFFFF', fit: 434, ls: -8 });
@@ -374,7 +376,7 @@
     const tone = c.accent, letter = c.second, dk = rgb(mix(tone, '#000000', 0.55)).map(v => v / 255), rr = rgb(tone).map(v => v / 255), pp = rgb(c.paper).map(v => v / 255);
     let b = `<defs><filter id="${p}-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
       ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${dk[i].toFixed(3)} ${rr[i].toFixed(3)} ${pp[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
-    b += `<rect x="30" y="30" width="96" height="96" fill="${tone}"/>` + text(40, 58, 'CCCC\nSSSS\n////\n1212', { size: 15, weight: 800, fill: onColor(tone), lh: 1.05, ls: 1 });
+    b += deco(`<rect x="30" y="30" width="96" height="96" fill="${tone}"/>`) + text(40, 58, 'CCCC\nSSSS\n////\n1212', { size: 15, weight: 800, fill: onColor(tone), lh: 1.05, ls: 1 });
     b += text(142, 52, 'COLOUR STUDIO\nOF TODAY', { size: 22, weight: 800, fill: tone, lh: 1.05 });
     b += text(142, 106, 'DIRECTION · CONTRAST FIRST', { size: 8, weight: 700, fill: tone, ls: 0.6 });
     b += text(570, 52, 'ISSUE', { size: 22, weight: 800, fill: tone, anchor: 'end' }) + text(570, 78, '12/26', { size: 22, weight: 800, fill: tone, anchor: 'end' });
@@ -382,7 +384,7 @@
     b += text(30, 760, '1', { size: 210, weight: 800, fill: letter }) + text(330, 760, '2', { size: 210, weight: 800, fill: letter });
     b += `<image href="${src}" x="120" y="150" width="420" height="504" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-duo)"/>`;
     b += `<path d="M150 560 L470 560 L560 760 L60 760 Z" fill="${tone}" opacity="0.0"/>`;
-    b += `<rect x="456" y="610" width="114" height="116" fill="${tone}"/>` + text(466, 632, 'COLOUR STUDIO\n— SGCS V3\nKYOTO\n12 STEPS', { size: 8.4, weight: 700, fill: onColor(tone), lh: 1.3 });
+    b += deco(`<rect x="456" y="610" width="114" height="116" fill="${tone}"/>`) + text(466, 632, 'COLOUR STUDIO\n— SGCS V3\nKYOTO\n12 STEPS', { size: 8.4, weight: 700, fill: onColor(tone), lh: 1.3 });
     b += text(30, 796, 'PARTNERS', { size: 6, weight: 700, fill: tone, ls: 0.8 });
     ['design-catalog', 'color studio', 'texture kit', 'poster kit'].forEach((t, i) => { b += text(30 + i * 120, 818, t, { size: 12, weight: 800, fill: c.ink }); });
     b += grainLayer(p, 'film', 0.6);
@@ -399,10 +401,19 @@
     'collage':     { label: '網点の人物コラージュ', render: collage, photo: 'person' },
     'duotone':     { label: '2色刷りの人物と大きい字', render: duotone, photo: 'person' }
   };
+  // 地を透かせる型（自分の地の色を持たない型）。bare のときだけ透かす
+  const CLEAR = { 'swiss-grid': 1, 'swiss-arcs': 1, 'swiss-photo': 1, duotone: 1 };
+  /* opts.bare：文字と飾りを描かない（記事の先頭・図版用）。地を透かせる型は地の色・パターン・ノイズも描かない（opts.clear:false で地を残す） */
   async function render(type, tokens, opts = {}) {
     const t = TYPES[type] || TYPES['swiss-grid'];
-    CUR = opts || {};
+    CUR = { ...(opts || {}) }; CUR.clear = !!(CUR.bare && CUR.clear !== false && CLEAR[TYPES[type] ? type : 'swiss-grid']);
     try { return await t.render(tokens || {}, CUR); } finally { CUR = {}; }
   }
-  root.PosterKit = { version: '1', W, H, TYPES, render, halftone, placeholders: { building: () => svgURL(buildingSVG()), person: () => svgURL(personSVG()) } };
+  // 型ごとの、絵の主な地の色（題の色を選ぶ目安。透かす型はページの地）
+  function field(type, tokens = {}, { bare = false } = {}) {
+    const c = palette(tokens);
+    if (bare && CLEAR[type]) return c.paper;
+    return { glass: mix(c.paper, '#FFFFFF', 0.5), reeded: mix(c.accent, '#000000', 0.55), collage: mix(c.paper, '#BDBDBD', 0.45), tiles: mix(c.paper, '#FFFFFF', 0.6) }[type] || c.paper;
+  }
+  root.PosterKit = { version: '1.1', W, H, TYPES, render, field, CLEAR, halftone, placeholders: { building: () => svgURL(buildingSVG()), person: () => svgURL(personSVG()) } };
 })(typeof window !== 'undefined' ? window : globalThis);
