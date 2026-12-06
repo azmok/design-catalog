@@ -637,10 +637,21 @@ html.editing body :not(.ui):not(.ui *){cursor:crosshair!important}
 .fld .fl.ed{color:var(--ui);font-weight:700}
 .fld input{border:0;background:transparent;width:100%;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;outline:0;padding:0}
 .fld em{font-style:normal;font-size:11px;color:var(--g-mute)}
+.fld .fl{cursor:ns-resize}
+.fld:has(.sw){padding-right:26px}
+.fld .sw{position:absolute;right:0;top:0;bottom:0;width:22px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;border-radius:0 7px 7px 0;-webkit-user-select:none;user-select:none}
+.fld .sw::before{content:'';width:8px;height:14px;background:var(--g-mute);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1 5l3-3 3 3M1 9l3 3 3-3' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1 5l3-3 3 3M1 9l3 3 3-3' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.fld .sw.on{background:color-mix(in srgb,var(--ui) 16%,transparent)}
+.fld .sw:hover::before,.fld .sw.on::before{background:var(--ui)}
+.fld:has(input:disabled) .sw{opacity:.3;pointer-events:none}
+.opt{width:max-content}
+.opt .fld{width:auto}
+.opt .fld input{width:2.6em}
+@media (pointer:coarse){.fld:has(.sw){padding-right:38px}.fld .sw{width:34px;border-left:1px solid var(--g-line,rgba(127,127,127,.25))}.opt .fld{width:auto}}
 .fld .bd{position:absolute;right:-2px;top:-7px;font-size:9px;line-height:12px;padding:0 4px;border-radius:6px;font-weight:700;background:light-dark(#fff,#333);box-shadow:0 0 0 1px var(--g-sep)}
 .fld .bd:empty{display:none}
 .bd.ok{color:light-dark(#1a7f37,#4ac26b)}.bd.ng{color:#ff3b30}
-.opt .fld{width:96px;flex:none}
+.opt .fld{flex:none}
 .opt .part>*{flex:none}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -733,7 +744,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
   .trail hr{width:1px;height:24px;margin:auto 3px}
   @media (hover:none){.ib[data-tip]::after{display:none!important}}
 .ib[data-tip]:hover::after{display:none}
-  .opt{top:8px;left:8px;right:8px;transform:none;max-width:none}
+  .opt{top:8px;left:8px;right:8px;transform:none;max-width:none;width:auto}
   .dock{left:8px!important;right:8px!important;top:auto!important;bottom:66px;width:auto;max-height:52svh}
   .dh{cursor:default}
   .ib{width:40px;height:40px}
@@ -1072,11 +1083,29 @@ document.addEventListener('keydown',e=>{const id=e.target.id;if(!NUM[id])return;
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const d=NUM[id],st=stepOf(d)*(e.shiftKey?10:1);setNum(id,(+d.get()||0)+(e.key==='ArrowUp'?st:-st));e.target.select()}
   if(e.key==='Enter')e.target.blur()},true);
 document.addEventListener('focusin',e=>{if(NUM[e.target.id])setTimeout(()=>e.target.select(),0)});
-document.addEventListener('pointerdown',e=>{const l=e.target.closest('[data-scrub]');if(!l)return;const id=l.dataset.scrub,d=NUM[id];if(!d||(d.on&&!d.on()))return;
-  e.preventDefault();const x0=e.clientX,v0=+d.get()||0;let moved=false;l.setPointerCapture(e.pointerId);document.body.style.cursor='ew-resize';
-  const mv=ev=>{const dx=Math.round((ev.clientX-x0)/3);if(dx)moved=true;setNum(id,v0+dx*stepOf(d)*(ev.shiftKey?10:1),true)};
-  const up=()=>{l.removeEventListener('pointermove',mv);l.removeEventListener('pointerup',up);l.removeEventListener('pointercancel',up);document.body.style.cursor='';if(moved)commit(labOf(d));else $(id).focus()};
+/* ---------- number fields: drag the label or the ⇕ grip (up = more), mouse wheel, swipe on touch ---------- */
+const stepFor=(d,e)=>(typeof d.step==='function'?d.step():d.step)*(e&&e.shiftKey?10:1);
+const labelFor=d=>typeof d.label==='function'?d.label():d.label;
+function addGrips(){for(const f of document.querySelectorAll('.ui .fld')){const i=f.querySelector('input');if(!i||!NUM[i.id]||f.querySelector('.sw'))continue;
+  const g=document.createElement('span');g.className='sw';g.dataset.scrub=i.id;g.setAttribute('aria-hidden','true');g.title='上下にドラッグ・スワイプ、またはホイールで調整（Shift で10倍）';f.appendChild(g)}}
+{let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;addGrips()})}).observe(document.body,{childList:true,subtree:true})}
+document.addEventListener('pointerdown',e=>{const l=e.target.closest('[data-scrub]');if(!l||e.button>0)return;const id=l.dataset.scrub,d=NUM[id];if(!d||(d.on&&!d.on()))return;
+  e.preventDefault();const x0=e.clientX,y0=e.clientY,v0=+d.get()||0,px=e.pointerType==='mouse'?3:6;let moved=false;
+  try{l.setPointerCapture(e.pointerId)}catch(_){}document.body.style.cursor='ns-resize';l.classList.add('on');
+  const mv=ev=>{const n=Math.round(((ev.clientX-x0)-(ev.clientY-y0))/px);if(n)moved=true;setNum(id,v0+n*stepFor(d,ev),true)};
+  const up=()=>{l.removeEventListener('pointermove',mv);l.removeEventListener('pointerup',up);l.removeEventListener('pointercancel',up);document.body.style.cursor='';l.classList.remove('on');
+    if(moved)commit(labelFor(d));else if(!l.classList.contains('sw'))$(id).focus()};
   l.addEventListener('pointermove',mv);l.addEventListener('pointerup',up);l.addEventListener('pointercancel',up)});
+/* a tap on the grip does not focus the field (no keyboard popping up on touch) */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.fld .sw'))e.preventDefault()},true);
+/* wheel: over the label or the grip, or anywhere on a field that has focus */
+{let acc=0,wid=null,t=0;
+document.addEventListener('wheel',e=>{const f=e.target.closest&&e.target.closest('.ui .fld');if(!f)return;const i=f.querySelector('input');if(!i||!NUM[i.id])return;
+  const d=NUM[i.id];if(d.on&&!d.on())return;if(!e.target.closest('[data-scrub]')&&document.activeElement!==i)return;
+  e.preventDefault();const dy=(Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+  if(wid!==i.id){acc=0;wid=i.id}acc-=dy;const n=Math.trunc(acc/50);
+  if(n){acc-=n*50;setNum(i.id,(+d.get()||0)+n*stepFor(d,e),true);f.querySelector('.sw')?.classList.add('on')}
+  clearTimeout(t);t=setTimeout(()=>{f.querySelector('.sw')?.classList.remove('on');if(wid){commit(labelFor(d));wid=null;acc=0}},450)},{passive:false})}
 document.addEventListener('dblclick',e=>{const l=e.target.closest('.fl[data-prop]');if(l&&l.closest('#pform')){setProp(l.dataset.prop,'');commit('戻す: '+l.dataset.prop)}});
 
 /* ---------- page grid controls ---------- */
@@ -1480,7 +1509,7 @@ async function capabilities(){
 
 /* ---------- boot ---------- */
 buildPG();buildColors();buildProps();buildLay();buildDock();buildHist();buildExport();buildFavs();
-initUI();initBars();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');
+initUI();initBars();addGrips();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');
 HS=[{lb:'開始',t:Date.now(),s:snapAll()}];hi=0;renderHist();showCode();
 new ResizeObserver(()=>{clearTimeout(pgRender.k);pgRender.k=setTimeout(()=>{pgRender();drawHL()},80)}).observe(document.body);
 const ready=()=>snapSections();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ready);setTimeout(ready,350);
