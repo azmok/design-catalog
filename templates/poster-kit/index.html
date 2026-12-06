@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster Kit — 配色で変わるポスター</title>
+<style>
+/* VOICE 展示の壁。IDEA 掲示板に並ぶポスター。PICTURE ポスターそのもの。COLOUR 灰の壁に、配色トークンの色。TYPE Inter Tight。LAYOUT 上に操作の帯、下にポスターの格子 */
+:root{color-scheme:light dark;--bg:light-dark(#E7E5E1,#1B1B1B);--ink:light-dark(#141414,#EDEDED);--muted:light-dark(#5B5B5B,#A8A8A8);--line:light-dark(#0002,#fff2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Inter Tight","Noto Sans JP",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:24px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+h1{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.02em}header p{margin:0;font-size:13px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;padding:0 max(4vw,16px) 16px;align-items:end}
+.bar label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.bar select,.bar input[type=file]{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);padding:0 10px;max-width:100%}
+.bar input[type=file]{padding:8px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;padding:0 max(4vw,16px) 48px}
+figure{margin:0}figure>div{box-shadow:0 1px 2px #0002,0 12px 30px #0001;background:#fff;min-height:200px}
+figcaption{font-size:13px;margin-top:8px;color:var(--muted)}figcaption b{color:var(--ink);font-weight:600}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
+<header><h1>Poster Kit</h1><p>配色トークンで色が変わるポスター8種 · 写真は差し替えできる · クラやん 2026-12-06</p></header>
+<div class="bar">
+  <label>配色<select id="pal"></select></label>
+  <label>背景のパターン<select id="pat"><option value="">なし</option><option value="dots">ドット方眼</option><option value="grid">方眼</option><option value="ruled">罫線</option><option value="columns">段の線</option><option value="cross">十字</option><option value="hatch">斜線</option></select></label>
+  <label>ノイズ<select id="noise"><option value="default">いつもの</option><option value="none">なし</option><option value="film">細かい粒</option><option value="grain">中くらいの粒</option><option value="riso">粗い粒</option><option value="paper">紙の繊維</option><option value="dust">ほこり</option></select></label>
+  <label>人物の写真<input type="file" id="person" accept="image/*"></label>
+  <label>建物の写真<input type="file" id="building" accept="image/*"></label>
+</div>
+<p style="margin:0 max(4vw,16px) 16px;font-size:12px;color:var(--muted)">写真を入れないときは仮の写真（SVG で描いた胸像と外壁）を使う。写真はこのページの中だけで使い、どこにも送らない。立体タイルは three.js（ネットがあるとき）、ないときは SVG で描く。</p>
+<main class="wall" id="wall" aria-live="polite"></main>
+
+<script src="../texture-kit/texture.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="poster.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // 見本の配色（Color Studio のエンジン v3 で作った組）
+  const PALS = {
+    'Swiss red': { background: '#F3F1EC', foreground: '#121212', primary: '#E2462F', secondary: '#243C8F', tertiary: '#F6D9D2', fourth: '#F08A73', muted: '#5B5B5B' },
+    'Indigo / Gold': { background: '#F9F8FA', foreground: '#171518', primary: '#37308E', secondary: '#CA9A62', tertiary: '#F1E6DA', fourth: '#7C77C8', muted: '#5A5866' },
+    'Petrol': { background: '#F2F4F2', foreground: '#101614', primary: '#236D60', secondary: '#D5B45B', tertiary: '#DCEBE6', fourth: '#6FA79A', muted: '#55605C' },
+    'Vermilion / Navy': { background: '#F5F2EE', foreground: '#141210', primary: '#F0524B', secondary: '#243C55', tertiary: '#FBDCD9', fourth: '#F59A93', muted: '#5D5753' },
+    'Cobalt / Pink': { background: '#F6F6FA', foreground: '#121320', primary: '#2858C8', secondary: '#FF49A8', tertiary: '#DCE4FA', fourth: '#7E98E0', muted: '#585B6A' }
+  };
+  $('pal').innerHTML = Object.keys(PALS).map(k => `<option>${k}</option>`).join('');
+  const photo = {};
+  const read = f => new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ng; r.readAsDataURL(f); });
+  ['person', 'building'].forEach(k => $(k).addEventListener('change', async e => { const f = e.target.files[0]; if (f) { photo[k] = await read(f); draw(); } }));
+  let n = 0;
+  async function draw() {
+    const id = ++n, g = PALS[$('pal').value], opts = { photo, pattern: $('pat').value || null, noise: $('noise').value };
+    const wall = $('wall');
+    if (!wall.children.length) wall.innerHTML = Object.entries(PosterKit.TYPES).map(([k, t]) => `<figure><div id="p-${k}"></div><figcaption><b>${t.label}</b> · ${k}</figcaption></figure>`).join('');
+    for (const k of Object.keys(PosterKit.TYPES)) {
+      const svg = await PosterKit.render(k, g, opts);
+      if (id !== n) return;
+      $('p-' + k).innerHTML = svg;
+    }
+  }
+  ['pal', 'pat', 'noise'].forEach(id => $(id).addEventListener('change', draw));
+  draw();
+}
+</script>
+</body>
+</html>

@@ -98,3 +98,13 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 | 帯の強調が 4.5〜4.7 | 3,432 | 1,944 |
 
 検証：埋め込みスクリプトの構文、sweep.py、Chrome で Studio・設定・ダーク・Single の12段・色地（Vermilion）を表示して JS 例外0・axe 違反0。iPad 実機は未確認。
+
+## ポスターと背景 — クラやん（ブランチ `claude/poster-lab`、2026-12-06）
+
+- 設定パネルの一番上に「Poster / Surface」を足した。ポスター8種（`templates/poster-kit/`）、ポスターの背景のパターン、ポスターのノイズ、人物と建物の写真、ページの背景のノイズ・濃さ・パターン（`templates/texture-kit/`）。
+- ポスターはプレビューの先頭と、記事の先頭（題の帯の前）に入る。記事には `sgcs-poster` のメッセージで SVG と背景を送る。ページの背景は記事の body にも入る。
+- 縦向きの画面では横幅いっぱい、横向きでは画面の高さに収まる幅にする。
+- 立体タイルだけ three.js r128 を cdnjs から読む。読めないときは SVG で描いて、その旨を出す。
+- 写真は画面の中だけで使い、保存しない（再読み込みで仮の写真に戻る）。設定は localStorage `sgcs-poster-v1`。
+- 2つの部品の正本は `templates/texture-kit/texture.js` と `templates/poster-kit/poster.js`。直したら `python templates/color-studio/tools/embed_kits.py` で埋め込み直す。
+- 検証：Chrome（WebGL）でプレビュー・設定・記事・390px を表示。JS 例外0、axe 違反0（Studio・記事）、横のはみ出しなし。iPad 実機は未確認。
