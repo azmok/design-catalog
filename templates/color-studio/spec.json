@@ -1,7 +1,7 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.5",
+  "version": "2.7",
   "status": "experimental",
   "updated": "2026-12-06",
   "author": "Gやん",
@@ -48,6 +48,20 @@
       "custom": "independent white and black overrides, picker on swatch, active card HEX fields; persisted with palette; reset via preset or Auto",
       "secondary": "preserved; recommendation ranking recalculated",
       "contrast": "keep exact custom foundation values, adjust semantic foreground if needed"
+    },
+    "pattern": {
+      "count": 10,
+      "selection": "gallery or configuration dropdown",
+      "persisted": true
+    },
+    "presets": {
+      "format": "sgcs-presets/v1",
+      "storage": "localStorage sgcs-custom-presets-v1",
+      "max": 200,
+      "portable": "JSON export/import; accept SGCS token JSON",
+      "scope": "whitelisted palette config including pattern/theme/slots; no font binaries or article-specific CSS",
+      "load": "exact saved seed values, no automatic replacement",
+      "collision": "deduplicate identical, suffix distinct same-name imports"
     }
   },
   "strategies": [
@@ -70,18 +84,22 @@
     "gamut": "sRGB chroma reduction",
     "score": "heuristic compatibility, not probability",
     "accessibility": "WCAG relative luminance contrast for 9 generated pairs",
-    "picker": "up to 690px; pointer capture, relative 1/10 mode, fitted or absolute gamut, numeric/HEX input"
+    "picker": "up to 690px; pointer capture, relative 1/10 mode, fitted or absolute gamut, numeric/HEX input",
+    "area": {
+      "recommendation": "heuristic page palette budget, role and tension dependent; inverse OKLCH strength with primary weighting in surface/tonal",
+      "actual": "visible geometric artwork sampled at 100x60 points; merge identical colors; integer sum 100",
+      "references": "Itten/Goethe historical proportions and Albers; 60/30/10 heuristic distinct; not a calibrated universal formula"
+    }
   },
   "views": [
     "Color Studio",
-    "Split",
     "Article Editor"
   ],
   "editor": {
     "preserved": "original editor markup, page paging, layout, inspector, grid, numerical grips, swatches, local library and undo/redo",
     "bridge": "postMessage with validated colors from parent; live token update, history commit, CSS/JSON export and favorites carry generated palette; explicit reapply after article-local overrides",
     "storage": "local browser; original Claude cloud features only in Claude runtime",
-    "media": "generated SVG picture, video poster, image map; retain native controls",
+    "media": "ten shared geometric SVG compositions for studio, cover, picture and video poster; image map fixed two regions; native controls preserved",
     "forms": "semantic tokens for radio, checkbox, range, number, color, file, buttons, progress, meter; numeric stepper minus/plus and hover contrast",
     "fonts": {
       "catalog": 51,
@@ -115,14 +133,16 @@
     "v21": "Chromium locally reconstructed studio 21 checks, mock iframe; actual embedded scripts syntax checked; 10 font and 4 media mock tests; whole article source audit. Full embedded visual/browser and real Google network/iPad not verified.",
     "v22": "embedded script syntax; seven catalog/weight mock tests; extracted article component visual fixture Chromium 2 palettes × 13 checks and screenshots reviewed, not full iframe; live Google network and iPad unverified",
     "v23": "4 scripts syntax; 13 source-extracted mock checks; actual Google transfer, IndexedDB persistence across restart, whole-browser visual and iPad unverified",
-    "v25": "parent/child script syntax; 19 extracted engine tests and 5 mock configuration tests; full real DOM visual and iPad verification not performed"
+    "v25": "parent/child script syntax; 19 extracted engine tests and 5 mock configuration tests; full real DOM visual and iPad verification not performed",
+    "v27": "4 scripts syntax; 145 engine/area checks, 3 shared media, 6 gesture, 14 preset, 6 navigation source-extracted tests; real DOM, iPad, browser storage restart and file picker unverified"
   },
   "scope": "independent research tool, not replacement for report, catalog schema or global standards",
   "workspace": {
     "default": "full-width preview, configuration closed",
     "configuration": "right non-modal glass overlay, toggle/close/Escape, no preview resize",
-    "split": "side by side on wide screens, overlay on narrow screens",
+    "split": "Article configuration top toggle; side by side on wide screens, overlay on narrow screens",
     "navigation": "compact floating glass header and compact article tools/dock/page tabs; opaque fallback",
-    "article": "initial inspector and options hidden; existing editing behavior retained"
+    "article": "initial inspector and options hidden; existing editing behavior retained",
+    "focus": "touch double tap on non-interactive surface, 180ms fade; restore button; parent and child chrome synchronized; overflow check in Help"
   }
 }
