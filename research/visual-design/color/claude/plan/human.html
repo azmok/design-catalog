@@ -1,0 +1,965 @@
+<!doctype html><html lang="ja" data-ans-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>色のエンジンと編集パネル：実装の方向性（案）｜クラやん</title><style>/*
+ * answer-style — ChatGPT の回答画面のような、静かで読みやすい見た目。
+ * 2026-12-01 クラやん（クラウド）。あずまが見せてくれた ChatGPT の画面（iPad、2倍の画面）を画素で測って写した。
+ * 使い方は同じフォルダの SKILL.md。どの HTML でも、このファイルを読み込んで ans- のクラスを使えばよい。
+ *
+ * 測った値（2倍の画面 → CSS px は半分）：
+ *   背景 #000 / 本文 #fff / 薄い文字 #afafaf / 区切り線 #1e1e1e（1px）
+ *   塗りのカード #1c1c1c / コードの箱 #212121 / カードの中の箱 #242424 / 小さなチップ #414141
+ *   本文の幅 約 696px
+ *   文字の大きさ（2026-12-01 に重ね合わせで測り直し。iPhone・iPad の標準の段階と同じ）：
+ *     大見出し 28px / 見出し 22px / 図の箱の題 23px / 項目の題・本文 17px / 表 16px / 補足 15px / 小さい文字 13px
+ *   項目の上下の余白 約 24px / 角の丸み：大きいカード 20px・中の箱 12px・番号の枠 10px
+ */
+
+:root,
+[data-ans-theme="dark"] {
+  --ans-bg: #000000;
+  --ans-fg: #ffffff;
+  --ans-muted: #afafaf;
+  --ans-faint: #8a8a8a;
+  --ans-line: #1e1e1e;
+  --ans-border: #2a2a2a;
+  --ans-card: #1c1c1c;
+  --ans-code: #212121;
+  --ans-inner: #242424;
+  --ans-chip: #414141;
+  --ans-btn-bg: #ffffff;
+  --ans-btn-fg: #0d0d0d;
+  --ans-green: #5ab463;
+  --ans-green-bg: #0b2412;
+  --ans-green-fg: #7cc283;
+  --ans-amber: #e0a44a;
+  --ans-amber-bg: #2a1d08;
+  --ans-red: #ef6b6b;
+  --ans-red-bg: #2c1010;
+  --ans-blue: #6aa6ff;
+  --ans-blue-bg: #0d1a2e;
+  --ans-accent: #8b8cf6;      /* 図の強調の枠（紫） */
+  --ans-accent-bg: #1e1e2e;
+  --ans-teal: #4f9e8f;        /* 図の強調の枠（緑青） */
+  --ans-teal-bg: #1b2624;
+  /* グラフの色（dataviz スキルの検証済みの順番。黒の背景で全部の検査を通過。2026-12-01） */
+  --ans-series-1: #338ced;
+  --ans-series-2: #e76624;
+  --ans-series-3: #00a888;
+  --ans-series-4: #d28e05;
+  color-scheme: dark;
+}
+
+[data-ans-theme="light"] {
+  --ans-bg: #ffffff;
+  --ans-fg: #0d0d0d;
+  --ans-muted: #5d5d5d;
+  --ans-faint: #8f8f8f;
+  --ans-line: #ececec;
+  --ans-border: #e3e3e3;
+  --ans-card: #f4f4f4;
+  --ans-code: #f7f7f7;
+  --ans-inner: #ebebeb;
+  --ans-chip: #e3e3e3;
+  --ans-btn-bg: #0d0d0d;
+  --ans-btn-fg: #ffffff;
+  --ans-green: #2f9a3e;
+  --ans-green-bg: #e6f4e8;
+  --ans-green-fg: #237a31;
+  --ans-amber: #a86400;
+  --ans-amber-bg: #fbf0dc;
+  --ans-red: #c7372f;
+  --ans-red-bg: #fbe7e5;
+  --ans-blue: #1f6fe0;
+  --ans-blue-bg: #e6f0fd;
+  --ans-accent: #5b5bd6;
+  --ans-accent-bg: #efeffd;
+  --ans-teal: #2c7a6c;
+  --ans-teal-bg: #e7f3f1;
+  /* グラフの色（白では 2〜4 が 3:1 未満なので、グラフには必ず「数字で見る」の表を付ける） */
+  --ans-series-1: #257de0;
+  --ans-series-2: #f47230;
+  --ans-series-3: #00b894;
+  --ans-series-4: #f2a600;
+  color-scheme: light;
+}
+
+/* ---------- 大きさと角の丸みのトークン（2026-12-01。shadcn と同じ「決まった値に名前を付けて、それだけ使う」考え方）
+ * 値は ChatGPT の画面を測ったもの。変えるときはここだけ直す。部品の中に新しい数字を書かない。
+ */
+:root {
+  /* 文字の大きさ（iPhone・iPad の標準の段階） */
+  --ans-text-title1: 28px;   /* 大見出し */
+  --ans-text-title2: 22px;   /* 見出し */
+  --ans-text-title3: 20px;   /* 小見出し・大きい番号 */
+  --ans-text-body: 17px;     /* 本文・項目の題 */
+  --ans-text-callout: 16px;  /* 表 */
+  --ans-text-subhead: 15px;  /* 補足 */
+  --ans-text-code: 14px;     /* コード */
+  --ans-text-footnote: 13px; /* 小さい文字・札 */
+  /* 大きい図・手順の番号だけの大きさ（ChatGPT の図を測った値） */
+  --ans-text-node: 23px;     /* 大きい図の箱の題 */
+  --ans-text-step-num: 21px; /* 手順の番号 */
+  --ans-text-group: 19px;    /* 大きい図のまとまりの題 */
+  --ans-text-node-sub: 18px; /* 大きい図の補足・帯 */
+  /* 角の丸み */
+  --ans-radius-xl: 20px;     /* 大きいカード */
+  --ans-radius-lg: 16px;     /* 図の箱 */
+  --ans-radius-md: 14px;     /* 注意・選択肢・折りたたみの中 */
+  --ans-radius-sm: 12px;     /* 中の箱・コード */
+  --ans-radius-xs: 10px;     /* 番号の枠 */
+  --ans-radius-2xs: 8px;     /* アイコンのボタン */
+  --ans-radius-3xs: 6px;     /* 文中のコード */
+  --ans-radius-pill: 999px;  /* ボタン・タブ・札 */
+}
+
+/* ---------- 土台 ---------- */
+.ans {
+  --ans-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --ans-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  background: var(--ans-bg);
+  color: var(--ans-fg);
+  font-family: var(--ans-font);
+  font-size: var(--ans-text-body);
+  line-height: 1.42;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.ans *, .ans *::before, .ans *::after { box-sizing: border-box; }
+.ans-page { max-width: 744px; margin: 0 auto; padding: 32px 24px 96px; }
+@media (max-width: 520px) { .ans-page { padding: 24px 16px 72px; } }
+
+.ans a { color: inherit; }
+.ans a.ans-btn { color: var(--ans-btn-fg); }
+.ans a.ans-btn.secondary { color: var(--ans-fg); }
+.ans code {
+  font-family: var(--ans-mono);
+  font-size: 0.875em;
+  background: var(--ans-inner);
+  border-radius: var(--ans-radius-3xs);
+  padding: 0.1em 0.38em;
+}
+.ans strong { font-weight: 600; }
+
+/* ---------- 文字の大きさ ---------- */
+.ans-h1 { font-size: var(--ans-text-title1); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.ans-lead { font-size: var(--ans-text-body); line-height: 1.5; margin: 12px 0 0; }
+.ans-h2 { font-size: var(--ans-text-title2); line-height: 1.3; font-weight: 700; letter-spacing: -0.005em; margin: 0; }
+.ans-title { font-size: var(--ans-text-body); line-height: 1.4; font-weight: 600; margin: 0; }
+.ans-text { font-size: var(--ans-text-body); line-height: 1.42; margin: 0; }
+.ans-small { font-size: var(--ans-text-subhead); line-height: 1.45; }
+.ans-caption { font-size: var(--ans-text-footnote); line-height: 1.45; color: var(--ans-muted); }
+.ans-muted { color: var(--ans-muted); }
+.ans-eyebrow { font-size: var(--ans-text-footnote); line-height: 1.4; color: var(--ans-muted); letter-spacing: 0.03em; text-transform: uppercase; }
+
+/* ---------- 並び ---------- */
+.ans-stack > * + * { margin-top: 12px; }
+.ans-section { margin-top: 44px; }
+.ans-section:first-child { margin-top: 32px; }
+.ans-section > .ans-h2 + .ans-intro { margin-top: 10px; }
+.ans-section > .ans-h2 + .ans-body,
+.ans-section > .ans-intro + .ans-body { margin-top: 18px; }
+.ans-intro { font-size: var(--ans-text-body); line-height: 1.42; margin: 0; }
+.ans-body > * + * { margin-top: 16px; }
+
+/* ---------- 箇条書き ---------- */
+.ans-bullets { margin: 0; padding-left: 1.25em; }
+.ans-bullets li { line-height: 1.42; padding-left: 0.2em; }
+.ans-bullets li + li { margin-top: 8px; }
+.ans-bullets li::marker { color: var(--ans-fg); }
+
+/* ---------- 項目のリスト（区切り線で分ける） ---------- */
+.ans-rows > .ans-row { padding: 24px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-rows > .ans-row:first-child { padding-top: 4px; }
+.ans-rows > .ans-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+
+/* 左に絵、右に説明（絵が無ければ説明だけ） */
+.ans-media { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 18px; align-items: start; }
+.ans-media.no-image { grid-template-columns: minmax(0, 1fr); }
+.ans-media-img { width: 156px; aspect-ratio: 156 / 116; border-radius: var(--ans-radius-lg); overflow: hidden; background: var(--ans-card); border: 1px solid var(--ans-border); }
+.ans-media-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 画像を題の下に大きく（サイトのスクショなど。2026-12-01） */
+.ans-media.below { display: block; }
+.ans-media-shot { margin-top: 12px; aspect-ratio: 16 / 9; border-radius: var(--ans-radius-lg); overflow: hidden; background: var(--ans-card); border: 1px solid var(--ans-border); }
+.ans-media-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.ans-media-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ans-media .ans-sub { margin-top: 4px; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-media .ans-desc { margin-top: 8px; }
+.ans-media .ans-links { margin-top: 8px; }
+@media (max-width: 520px) {
+  .ans-media { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .ans-media-img { width: 96px; border-radius: var(--ans-radius-sm); }
+}
+
+/* リンク（点線の下線＋↗） */
+.ans-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--ans-text-body); }
+.ans-link { text-decoration: none; border-bottom: 1px dotted currentColor; padding-bottom: 1px; }
+.ans-link::after { content: " ↗"; font-size: 0.85em; }
+.ans-links .ans-dot { color: var(--ans-muted); }
+
+/* 小さな札 */
+.ans-tag { display: inline-flex; align-items: center; gap: 4px; font-size: var(--ans-text-footnote); line-height: 1; padding: 6px 8px; border-radius: var(--ans-radius-3xs); background: var(--ans-chip); color: var(--ans-fg); font-weight: 500; white-space: nowrap; }
+.ans-tag.green { background: var(--ans-green-bg); color: var(--ans-green-fg); }
+.ans-tag.amber { background: var(--ans-amber-bg); color: var(--ans-amber); }
+.ans-tag.red { background: var(--ans-red-bg); color: var(--ans-red); }
+.ans-tag.blue { background: var(--ans-blue-bg); color: var(--ans-blue); }
+.ans-tag.quiet { background: transparent; padding: 0; color: var(--ans-muted); font-weight: 400; }
+
+/* ---------- 表（横線だけ） ---------- */
+.ans-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ans-table { width: 100%; border-collapse: collapse; font-size: var(--ans-text-callout); line-height: 1.45; }
+.ans-table th { text-align: left; font-weight: 600; padding: 0 16px 12px 0; border-bottom: 1px solid var(--ans-line); white-space: nowrap; }
+.ans-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--ans-line); vertical-align: top; }
+.ans-table tr:last-child td { border-bottom: 0; }
+.ans-table th:last-child, .ans-table td:last-child { padding-right: 0; }
+
+/* 評価（★ か 棒） */
+.ans-rating { display: inline-flex; gap: 2px; letter-spacing: 1px; white-space: nowrap; }
+.ans-rating.bar { gap: 3px; align-items: center; }
+.ans-rating.bar i { display: inline-block; width: 6px; height: 14px; border-radius: 2px; background: var(--ans-muted); }
+.ans-rating.bar i.off { background: var(--ans-inner); }
+
+/* ---------- 番号つきの手順（枠の数字＋題＋説明） ---------- */
+.ans-steps > .ans-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-steps > .ans-step:first-child { padding-top: 4px; }
+.ans-steps > .ans-step:last-child { border-bottom: 0; padding-bottom: 4px; }
+.ans-step-num { width: 40px; height: 40px; border-radius: var(--ans-radius-xs); border: 1px solid var(--ans-border); display: grid; place-items: center; font-size: var(--ans-text-step-num); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ans-step .ans-title { margin-top: 2px; }
+.ans-step .ans-small { margin-top: 4px; color: var(--ans-muted); }
+/* 縦の線でつなぐ形（カードの中の手順） */
+.ans-steps.linked > .ans-step { border-bottom: 0; padding: 0; position: relative; }
+.ans-steps.linked > .ans-step + .ans-step { margin-top: 30px; }
+.ans-steps.linked > .ans-step + .ans-step::before { content: ""; position: absolute; left: 20px; top: -24px; height: 18px; border-left: 1px solid var(--ans-border); }
+
+/* ---------- 課題の一覧（大きいグレーの番号） ---------- */
+.ans-issue { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ans-issue-num { font-size: var(--ans-text-title3); line-height: 1.35; color: var(--ans-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ans-issue .ans-small { margin-top: 6px; }
+.ans-issue .ans-tagline { margin-top: 6px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+
+/* ---------- カード ---------- */
+.ans-card { background: var(--ans-card); border-radius: var(--ans-radius-xl); padding: 20px 20px; }
+.ans-card.outline { background: transparent; border: 1px solid var(--ans-border); }
+.ans-card-head { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--ans-line); }
+.ans-card-head .ans-h1 { font-size: var(--ans-text-title1); margin-top: 6px; }
+.ans-card-head .ans-sub { margin-top: 10px; color: var(--ans-muted); font-size: var(--ans-text-body); }
+.ans-inner { background: var(--ans-inner); border-radius: var(--ans-radius-sm); padding: 14px 16px; }
+
+/* 進み具合 */
+.ans-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.ans-progress-head .ans-title { font-size: var(--ans-text-body); }
+.ans-check { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: var(--ans-text-body); line-height: 1.4; }
+.ans-check-mark { width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.ans-check-mark.done { background: var(--ans-green); color: #000; }
+.ans-check-mark.doing { background: transparent; border: 2px solid var(--ans-amber); }
+.ans-check-mark.blocked { background: var(--ans-red); color: #000; }
+.ans-check-mark.todo { background: var(--ans-faint); opacity: 0.75; }
+.ans-check-mark svg { width: 13px; height: 13px; }
+.ans-check-label { flex: 1; min-width: 0; }
+.ans-check.todo .ans-check-label { color: var(--ans-muted); }
+.ans-check-status { font-size: var(--ans-text-footnote); color: var(--ans-muted); white-space: nowrap; }
+
+/* ---------- 図（箱を線でつなぐ） ---------- */
+.ans-flow { display: flex; flex-direction: column; align-items: stretch; }
+.ans-node { border: 1px solid var(--ans-border); background: var(--ans-inner); border-radius: var(--ans-radius-lg); padding: 14px 16px; text-align: center; }
+.ans-node.plain { background: var(--ans-card); }
+.ans-node.accent { border: 2px solid var(--ans-accent); background: var(--ans-accent-bg); }
+.ans-node.teal { border: 2px solid var(--ans-teal); background: var(--ans-teal-bg); }
+.ans-node.group { text-align: left; background: transparent; }
+.ans-node-icon { display: grid; place-items: center; margin-bottom: 8px; color: var(--ans-fg); }
+.ans-node-title { font-size: var(--ans-text-node); font-weight: 700; line-height: 1.3; }
+.ans-node-sub { font-size: var(--ans-text-node-sub); color: var(--ans-muted); margin-top: 4px; }
+.ans-node.group > .ans-node-title { font-size: var(--ans-text-group); margin-bottom: 12px; }
+.ans-node.group > .ans-flow { margin-top: 4px; }
+.ans-arrow { display: flex; flex-direction: column; align-items: center; padding: 6px 0; color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+.ans-arrow::before { content: ""; width: 1px; height: 22px; background: var(--ans-muted); }
+.ans-arrow::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--ans-muted); border-bottom: 1.5px solid var(--ans-muted); transform: rotate(45deg); margin-top: -7px; }
+.ans-arrow .ans-arrow-label { order: 3; margin-top: 4px; }
+.ans-flow > .ans-node + .ans-node,
+.ans-flow > .ans-node + .ans-node-row,
+.ans-flow > .ans-node-row + .ans-node,
+.ans-flow > .ans-node-row + .ans-node-row { margin-top: 12px; }
+.ans-node.bar { padding: 12px 16px; }
+.ans-node.bar .ans-node-title { font-size: var(--ans-text-node-sub); font-weight: 500; }
+/* 小さい図（Flow の size "small"）。ChatGPT の「推奨インフラ構成」を重ねて測った値（2026-12-01） */
+.ans-flow.small .ans-node { padding: 13px 16px; }
+.ans-flow.small .ans-node-icon { margin-bottom: 14px; }
+.ans-flow.small .ans-arrow { padding: 10px 0 8px; }
+.ans-flow.small .ans-arrow::before { height: 12px; }
+.ans-flow.small .ans-node-icon svg { width: 20px; height: 20px; }
+.ans-flow.small .ans-node-title { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-flow.small .ans-node-sub { font-size: var(--ans-text-footnote); margin-top: 6px; }
+.ans-flow.small .ans-node.group > .ans-node-title { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-flow.small .ans-node.group > .ans-node-title svg { width: 20px; height: 20px; }
+.ans-flow.small .ans-node.bar .ans-node-title { font-size: var(--ans-text-subhead); font-weight: 400; }
+.ans-flow.small .ans-arrow { font-size: var(--ans-text-footnote); }
+.ans-node-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+@media (max-width: 520px) { .ans-node-row { grid-auto-flow: row; } }
+
+/* ---------- コード・ファイル ---------- */
+.ans-code { background: var(--ans-code); border-radius: var(--ans-radius-xl); padding: 16px 16px 18px; }
+.ans-code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: var(--ans-text-footnote); font-weight: 500; }
+.ans-code pre { margin: 0; font-family: var(--ans-mono); font-size: var(--ans-text-code); line-height: 1.45; color: var(--ans-muted); white-space: pre; overflow-x: auto; }
+.ans-icon-btn { appearance: none; background: none; border: 0; color: var(--ans-fg); padding: 4px; border-radius: var(--ans-radius-2xs); cursor: pointer; display: inline-grid; place-items: center; }
+.ans-icon-btn:hover { background: var(--ans-inner); }
+.ans-file { background: var(--ans-card); border-radius: var(--ans-radius-xl); padding: 18px 18px; }
+.ans-file-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; }
+.ans-file-icon { color: var(--ans-fg); display: grid; place-items: center; }
+.ans-file .ans-title { font-size: var(--ans-text-body); }
+.ans-file .ans-small { color: var(--ans-muted); margin-top: 2px; }
+.ans-file .ans-btn { margin-top: 16px; width: 100%; }
+
+/* ---------- ボタン・選択 ---------- */
+.ans-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: var(--ans-radius-pill); font: inherit; font-size: var(--ans-text-body); font-weight: 500; cursor: pointer; border: 1px solid transparent; background: var(--ans-btn-bg); color: var(--ans-btn-fg); }
+.ans-btn.secondary { background: transparent; color: var(--ans-fg); border-color: var(--ans-border); }
+.ans-btn:active { transform: translateY(1px); }
+.ans-choices { display: grid; gap: 10px; }
+.ans-choice { appearance: none; text-align: left; width: 100%; font: inherit; color: var(--ans-fg); background: transparent; border: 1px solid var(--ans-border); border-radius: var(--ans-radius-md); padding: 12px 14px; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ans-choice[aria-checked="true"] { border-color: var(--ans-fg); background: var(--ans-inner); }
+.ans-choice-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ans-muted); margin-top: 2px; display: grid; place-items: center; }
+.ans-choice[aria-checked="true"] .ans-choice-dot { border-color: var(--ans-fg); }
+.ans-choice[aria-checked="true"] .ans-choice-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ans-fg); }
+.ans-choice-label { font-size: var(--ans-text-body); font-weight: 600; line-height: 1.4; }
+.ans-choice-desc { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+.ans-ask > * + * { margin-top: 14px; }
+.ans-ask .ans-q { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-ask .ans-hint { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 4px; }
+
+/* ---------- お知らせ（注意など） ---------- */
+.ans-note { border-radius: var(--ans-radius-md); padding: 14px 16px; background: var(--ans-card); display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ans-note-icon { margin-top: 2px; }
+.ans-note.warning .ans-note-icon { color: var(--ans-amber); }
+.ans-note.danger .ans-note-icon { color: var(--ans-red); }
+.ans-note.info .ans-note-icon { color: var(--ans-blue); }
+.ans-note.success .ans-note-icon { color: var(--ans-green); }
+.ans-note-title { font-weight: 600; font-size: var(--ans-text-body); }
+.ans-note-text { font-size: var(--ans-text-body); line-height: 1.42; }
+.ans-note-title + .ans-note-text { margin-top: 2px; }
+
+/* ---------- 並べるカード（題と一言） ---------- */
+.ans-grid { display: grid; grid-template-columns: repeat(var(--ans-cols, 2), minmax(0, 1fr)); gap: 24px 16px; }
+@media (max-width: 520px) { .ans-grid { grid-template-columns: minmax(0, 1fr); } }
+.ans-tile .ans-eyebrow { margin-bottom: 6px; }
+.ans-tile-visual { border-radius: var(--ans-radius-xl); background: var(--ans-card); border: 1px solid var(--ans-border); aspect-ratio: 16 / 10; display: grid; place-items: center; margin-bottom: 14px; color: var(--ans-muted); overflow: hidden; }
+.ans-tile-visual img { width: 100%; height: 100%; object-fit: cover; }
+.ans-tile .ans-title { font-size: var(--ans-text-title2); font-weight: 600; }
+.ans-tile .ans-small { color: var(--ans-muted); margin-top: 4px; font-size: var(--ans-text-body); }
+
+.ans-divider { border: 0; border-top: 1px solid var(--ans-line); margin: 8px 0; }
+
+/* ---------- 折りたたみ（詳しく・検証ログ） ---------- */
+.ans-details { border-top: 1px solid var(--ans-line); padding-top: 14px; }
+.ans-details summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-details summary::-webkit-details-marker { display: none; }
+.ans-details summary::after { content: "＋"; font-size: var(--ans-text-callout); }
+.ans-details[open] summary::after { content: "－"; }
+.ans-details pre { margin: 12px 0 0; font-family: var(--ans-mono); font-size: var(--ans-text-footnote); line-height: 1.5; color: var(--ans-muted); white-space: pre-wrap; background: var(--ans-code); border-radius: var(--ans-radius-md); padding: 14px 16px; }
+
+/* ---------------------------------------------------------------- 見出しのタブ（2026-12-01 あずまの希望）
+ * 「すべて」＋各見出し。丸いチップを横に並べ、はみ出したら横にスクロール。選んだタブは白地に黒い文字。
+ * <div class="ans-tabs" role="tablist"><button class="ans-tab" role="tab" aria-selected="true">すべて</button>…</div>
+ */
+.ans [hidden] { display: none !important; }
+.ans-tabs {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 12px 0; margin: 0;
+}
+.ans-tabs::-webkit-scrollbar { display: none; }
+.ans-tab {
+  flex: none; appearance: none; cursor: pointer; font: inherit; font-size: var(--ans-text-subhead); line-height: 1;
+  height: 36px; padding: 0 16px; border-radius: var(--ans-radius-pill);
+  border: 1px solid var(--ans-border); background: transparent; color: var(--ans-muted);
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.ans-tab:hover { color: var(--ans-fg); border-color: var(--ans-chip); }
+.ans-tab[aria-selected="true"] { background: var(--ans-btn-bg); color: var(--ans-btn-fg); border-color: var(--ans-btn-bg); }
+.ans-tab:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- 追加の Component（2026-12-01）
+ * グラフ・タイムライン・ToDo・数字カード・キーと値・前後の画像。手本は shadcn の Chart・Trace・Checkbox・Card・Item・Aspect Ratio。
+ */
+.ans .num { font-variant-numeric: tabular-nums; }
+
+/* グラフ（dataviz：線は 2px、棒は 24px まで・上の端だけ 4px の丸み、目盛りと線は控えめ、色の付いた文字は使わない） */
+.ans-chart { margin: 0; }
+.ans-chart + .ans-chart { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--ans-line); }
+.ans-chart-title { font-size: var(--ans-text-body); font-weight: 600; line-height: 1.4; }
+.ans-chart .ans-legend { margin-top: 8px; }
+.ans-chart-plot { position: relative; margin-top: 12px; }
+.ans-chart-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ans-chart-grid { stroke: var(--ans-line); stroke-width: 1; }
+.ans-chart-base { stroke: var(--ans-border); stroke-width: 1; }
+.ans-chart-cross { stroke: var(--ans-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.ans-chart-tick { fill: var(--ans-muted); font-size: var(--ans-text-footnote); font-family: var(--ans-font); font-variant-numeric: tabular-nums; }
+.ans-chart-label { fill: var(--ans-fg); font-size: var(--ans-text-footnote); font-family: var(--ans-font); }
+.ans-chart-ring { stroke: var(--ans-bg); stroke-width: 2; }
+.ans-chart-tip {
+  position: absolute; top: 0; transform: translateX(-50%); pointer-events: none; z-index: 2;
+  min-width: 140px; padding: 8px 10px; border-radius: var(--ans-radius-sm);
+  background: var(--ans-card); border: 1px solid var(--ans-border); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  font-size: var(--ans-text-footnote);
+}
+.ans-chart-tip-title { color: var(--ans-muted); margin-bottom: 4px; }
+.ans-chart-tip-row { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
+.ans-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ans-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.ans-legend-value { color: var(--ans-fg); }
+.ans-chart-note { margin-top: 10px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-chart-table { margin-top: 10px; }
+.ans-chart-table .ans-table { margin-top: 8px; }
+.ans-table .num, .ans-table th.num { text-align: right; }
+.ans-hbars { display: grid; gap: 10px; margin-top: 12px; }
+.ans-hbar { display: grid; grid-template-columns: minmax(80px, 28%) 1fr auto; gap: 12px; align-items: center; font-size: var(--ans-text-subhead); }
+.ans-hbar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ans-hbar-track { display: block; height: 16px; }
+.ans-hbar-fill { display: block; height: 100%; background: var(--ans-series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.ans-hbar-value { color: var(--ans-muted); }
+.ans-share { margin-top: 12px; display: grid; gap: 10px; }
+.ans-share-bar { display: flex; gap: 2px; height: 28px; }
+.ans-share-bar > span { display: block; min-width: 4px; border-radius: 4px; }
+
+/* タイムライン（日時が先。縦の線に点） */
+.ans-timeline { list-style: none; margin: 0; padding: 0; }
+.ans-tl-item { position: relative; padding: 0 0 22px 28px; }
+.ans-tl-item::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: -2px; width: 1px; background: var(--ans-border); }
+.ans-tl-item:last-child { padding-bottom: 0; }
+.ans-tl-item:last-child::before { display: none; }
+.ans-tl-dot { position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--ans-muted); box-shadow: 0 0 0 3px var(--ans-bg); }
+.ans-tl-item.now .ans-tl-dot { background: var(--ans-green); }
+.ans-tl-item.next .ans-tl-dot { background: transparent; border: 1.5px solid var(--ans-muted); }
+.ans-tl-time { font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-tl-title { font-size: var(--ans-text-body); font-weight: 600; margin-top: 2px; }
+.ans-tl-item.next .ans-tl-title { color: var(--ans-muted); font-weight: 500; }
+.ans-tl-body { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+
+/* ToDo（相手が1つずつ済ませる。押すと印が付く。この画面の中だけ） */
+.ans-todo { border: 1px solid var(--ans-border); border-radius: var(--ans-radius-lg); padding: 14px 16px; }
+.ans-todo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.ans-todo-title { font-weight: 600; }
+.ans-todo-count { font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-todo ul { list-style: none; margin: 0; padding: 0; }
+.ans-todo-item { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 8px 0; }
+.ans-todo-item + .ans-todo-item { border-top: 1px solid var(--ans-line); }
+.ans-todo-box {
+  appearance: none; width: 20px; height: 20px; margin-top: 2px; padding: 0; cursor: pointer;
+  display: grid; place-items: center; border-radius: var(--ans-radius-3xs);
+  border: 1.5px solid var(--ans-muted); background: transparent; color: var(--ans-btn-fg);
+}
+.ans-todo-box[aria-checked="true"] { background: var(--ans-fg); border-color: var(--ans-fg); }
+.ans-todo-box:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-todo-label.done { color: var(--ans-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.ans-todo-note { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+
+/* 数字カード（何の数字か → 数字 → 比べる相手と良し悪し。色だけにせず矢印と符号も） */
+.ans-stat { background: var(--ans-card); border-radius: var(--ans-radius-lg); padding: 14px 16px 16px; }
+.ans-stat-label { font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-stat-value { font-size: var(--ans-text-title1); font-weight: 600; line-height: 1.2; margin-top: 4px; letter-spacing: -0.01em; }
+.ans-stat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; font-size: var(--ans-text-footnote); }
+.ans-stat-delta { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.ans-stat-delta.good { color: var(--ans-green); }
+.ans-stat-delta.bad { color: var(--ans-red); }
+.ans-stat-delta.neutral { color: var(--ans-muted); }
+.ans-stat-note { color: var(--ans-muted); }
+
+/* キーと値（1つの物の属性。左に項目名、右に値。線だけで区切る） */
+.ans-kv { margin: 0; }
+.ans-kv-row { display: grid; grid-template-columns: minmax(96px, 32%) 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-kv-row:first-child { border-top: 1px solid var(--ans-line); }
+.ans-kv dt { color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+.ans-kv dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .ans-kv-row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* 前と後の画像（2026-12-01 あずまの希望：重ねて、縦の線を左右にドラッグして比べる。手本は shadcn の Aspect Ratio） */
+.ans-ba { margin: 0; }
+.ans-ba-compare {
+  position: relative; overflow: hidden; border: 1px solid var(--ans-border); border-radius: var(--ans-radius-sm);
+  background: var(--ans-card); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.ans-ba-img { display: block; width: 100%; height: auto; pointer-events: none; }
+.ans-ba-top { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left top; }
+.ans-ba-tag { position: absolute; top: 10px; pointer-events: none; }
+.ans-ba-tag.left { left: 10px; }
+.ans-ba-tag.right { right: 10px; }
+.ans-ba-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ans-fg); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.ans-ba-line:focus-visible { outline: none; }
+.ans-ba-line:focus-visible .ans-ba-handle { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-ba-handle {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 36px; height: 36px; border-radius: var(--ans-radius-pill); display: grid; place-items: center;
+  background: var(--ans-btn-bg); color: var(--ans-btn-fg); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.ans-ba-missing { padding: 40px 16px; text-align: center; color: var(--ans-muted); font-size: var(--ans-text-subhead); border: 1px solid var(--ans-border); border-radius: var(--ans-radius-sm); }
+.ans-ba-caption { margin-top: 10px; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+
+/* 表の「前」などの列を控えめに（Table の dim。2026-12-01 あずまの希望：前を少し小さく薄く） */
+.ans-table th.dim, .ans-table td.dim { color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+
+/* コピーのボタン（押したら分かるマイクロインタラクション。2026-12-01 あずまの希望）
+ * アイコンがコピー → チェックに回りながら替わり、左に「コピーした」がふわっと出る。1.6秒で戻る。動きを減らす設定なら動かさない。
+ */
+.ans-copy {
+  appearance: none; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ans-muted);
+  display: inline-flex; align-items: center; flex-direction: row-reverse; gap: 6px; padding: 4px 6px; border-radius: var(--ans-radius-2xs);
+  transition: color .15s, background-color .15s;
+}
+.ans-copy:hover { color: var(--ans-fg); background: var(--ans-inner); }
+.ans-copy:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-copy:active .ans-copy-icon { transform: scale(0.86); }
+.ans-copy-icon { position: relative; width: 18px; height: 18px; display: inline-block; transition: transform .12s ease-out; }
+.ans-copy-a, .ans-copy-b { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.ans-copy-b { opacity: 0; transform: scale(.4) rotate(-90deg); }
+.ans-copy.done, .ans-copy.done:hover { color: var(--ans-green); }
+.ans-copy.fail, .ans-copy.fail:hover { color: var(--ans-red); }
+.ans-copy.done .ans-copy-a, .ans-copy.fail .ans-copy-a { opacity: 0; transform: scale(.4) rotate(90deg); }
+.ans-copy.done .ans-copy-b, .ans-copy.fail .ans-copy-b { opacity: 1; transform: none; }
+.ans-copy-text { font-size: var(--ans-text-footnote); font-weight: 500; white-space: nowrap; max-width: 0; overflow: hidden; opacity: 0; transform: translateX(6px); transition: max-width .25s ease, opacity .2s ease, transform .25s ease; }
+.ans-copy.done .ans-copy-text, .ans-copy.fail .ans-copy-text { max-width: 12em; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ans-copy-a, .ans-copy-b, .ans-copy-text, .ans-copy-icon { transition: none; }
+}
+
+[data-ans-theme="dark"]{--ink:var(--ans-fg);--muted:var(--ans-muted);--edge:var(--ans-faint);--accent:var(--ans-teal);--danger:var(--ans-red)}
+[data-ans-theme="light"]{--ink:var(--ans-fg);--muted:var(--ans-muted);--edge:var(--ans-faint);--accent:var(--ans-teal);--danger:var(--ans-red)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ans-bg);line-break:strict}
+.rh-top{position:sticky;top:0;z-index:10;background:var(--ans-bg);border-bottom:1px solid var(--ans-line)}
+.rh-top-in{max-width:744px;margin:0 auto;padding:8px 24px;display:flex;gap:8px;align-items:center}
+@media (max-width:520px){.rh-top-in{padding:8px 16px}}
+.ans-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 0}
+.ans-tabs::-webkit-scrollbar{display:none}
+.ans-tab{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--ans-muted);font:inherit;font-size:var(--ans-text-subhead);cursor:pointer;white-space:nowrap}
+.ans-tab[aria-selected="true"]{background:var(--ans-chip);color:var(--ans-fg);font-weight:600}
+.ans-tab:focus-visible,.rh-theme:focus-visible{outline:2px solid var(--ans-fg);outline-offset:2px}
+.rh-theme{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--ans-border);background:transparent;color:var(--ans-fg);cursor:pointer;font-size:16px}
+.ans-page h1.ans-h1{word-break:auto-phrase;text-wrap:balance}
+.rh-meta{margin-top:10px}
+.ans-section h2.ans-h2,.ans-section h3{word-break:auto-phrase;text-wrap:balance}
+.ans-section h3{font-size:var(--ans-text-title3);line-height:1.35;font-weight:700;margin:32px 0 0}
+.ans-body > h3:first-child{margin-top:0}
+.ans-body p,.ans-body li{line-height:1.6}
+.ans-body ul,.ans-body ol{padding-left:1.3em;margin:0}
+.ans-body li+li{margin-top:6px}
+.ans-body a{color:var(--ans-fg);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;overflow-wrap:anywhere}
+.ans-body code{font-family:var(--ans-mono);font-size:.88em;background:var(--ans-chip);padding:1px 5px;border-radius:5px}
+.ans-body pre code{background:none;padding:0}
+.ans-body figure.ans-card{margin:0}
+.ans-body figure.ans-card figcaption{margin-top:12px}
+.ans-body figure.ans-card svg{display:block}
+@media (orientation:portrait){.ans-body figure.ans-card{margin-inline:-16px;border-radius:0}}
+.ans-table td,.ans-table th{font-size:var(--ans-text-callout)}
+.ans-table td strong{white-space:nowrap}
+li.task{list-style:none;margin-left:-1.3em}li.task input{margin-right:8px}
+.ans-details pre{margin-top:12px}
+.rh-one .ans-section{margin-top:32px}
+</style></head><body class="ans"><div class="rh-top"><div class="rh-top-in"><div class="ans-tabs" role="tablist" aria-label="見出し"><button type="button" role="tab" class="ans-tab" data-tab="all">すべて</button><button type="button" role="tab" class="ans-tab" data-tab="0" title="01｜結論">結論</button><button type="button" role="tab" class="ans-tab" data-tab="1" title="02｜前提：あずまの指示の整理">前提</button><button type="button" role="tab" class="ans-tab" data-tab="2" title="03｜全体の流れ">全体の流れ</button><button type="button" role="tab" class="ans-tab" data-tab="3" title="04｜ステップ1・2：紙とインク、段を作る">ステップ1・2</button><button type="button" role="tab" class="ans-tab" data-tab="4" title="05｜ステップ3：役割に段を割り当てる">ステップ3</button><button type="button" role="tab" class="ans-tab" data-tab="5" title="06｜色の数ごとの型（今回の範囲）">色の数ごとの型</button><button type="button" role="tab" class="ans-tab" data-tab="6" title="07｜ダークモード">ダークモード</button><button type="button" role="tab" class="ans-tab" data-tab="7" title="08｜エディタの移植（ブログ記事エディタ → ja-a11y の2ページ）">エディタの移植</button><button type="button" role="tab" class="ans-tab" data-tab="8" title="09｜カラーパネル（Photoshop 風）">カラーパネル</button><button type="button" role="tab" class="ans-tab" data-tab="9" title="10｜段取り">段取り</button><button type="button" role="tab" class="ans-tab" data-tab="10" title="11｜あずまに決めてほしいこと">あずまに決めてほしいこと</button><button type="button" role="tab" class="ans-tab" data-tab="11" title="12｜注意">注意</button></div><button type="button" class="rh-theme" aria-label="テーマを切り替える">☾</button></div></div><main class="ans-page"><header><h1 class="ans-h1">色のエンジンと編集パネル：実装の方向性（案）</h1><p class="ans-caption rh-meta">作成：クラやん（Claude）｜2026-12-06 JST｜状態：方向性の案（まだ作っていない）</p></header><div class="rh-sections"><section class="ans-section" aria-labelledby="s0"><h2 class="ans-h2" id="s0">01｜結論</h2><p class="ans-intro">作るものは3つで、①色のエンジン → ②エディタの移植 → ③カラーパネルの順に進める。今回の範囲は「文字は黒、ダークは白」の型だけ。色地に白抜きの型とデュオトーンは、あとで同じエンジンに足す。</p><div class="ans-body"><ul>
+<li><strong>① 色のエンジン</strong>：パレットの色から、白と黒の組・各色の12段・部品ごとの色を数式で決める。JavaScript 1本にして、ブラウザ（パネル）とビルド（Node）の両方で同じものを使う</li>
+<li><strong>② エディタの移植</strong>：ブログ記事エディタの編集機能（選択・グリッド・ベースライン・履歴・お気に入り・CSS 書き出しなど）を、ja-a11y の仕様書（human.html）と部品の見本（components.html）に入れる。3つのページが同じ部品を読むように、エディタを共有の部品に切り出す</li>
+<li><strong>③ カラーパネル</strong>：エディタのパネルに「カラー」タブを足す。最初はプリセット（6つのパレット × 色の数 × 白黒のプリセット）、次に役割ごとの上書き、そのあとカスタム色とカラーピッカー</li>
+<li>決めてほしいことは6つ（11）。どれも既定の案を書いたので、返事が無くても①は作り始められる</li>
+</ul></div></section><section class="ans-section" aria-labelledby="s1"><h2 class="ans-h2" id="s1">02｜前提：あずまの指示の整理</h2><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>指示</th>
+<th>この案での扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>既存のパレットの作り方と、Apple 系の状態の色（緑・黄・赤）はいったん忘れる</td>
+<td>ja-a11y の今の6プリセットの計算と固定の状態の色は使わず、エンジンで作り直す</td>
+</tr>
+<tr>
+<td>地と文字（白と黒）を先に決める。#000 か #111 か、#FFF かクリームか</td>
+<td>ステップ1「紙とインク」を最初に置き、白黒の組を独自のプリセットにする（03）</td>
+</tr>
+<tr>
+<td>パレットの白・黒は除外し、白と黒を主にする</td>
+<td>パレットの白っぽい色・黒っぽい色は「その他の色」に入れない。紙とインクは独自に作る（パレットの色をほんの少し混ぜる案はある）</td>
+</tr>
+<tr>
+<td>背景はパレットの1色を薄めた色。どのパレットでも良い薄さになる式で</td>
+<td>「白に対するコントラスト比」で薄さを決める。混ぜる割合で決めないので、どのパレットでも同じ明るさに見える（04）</td>
+</tr>
+<tr>
+<td>主の2色から薄い色を何段も作り、部品に合う濃さを選ぶ</td>
+<td>各色を12段にして、部品ごとの目標のコントラストで段を選ぶ（04・05）</td>
+</tr>
+<tr>
+<td>モノトーン・白黒＋1色・＋2色・＋3色</td>
+<td>色の数ごとの型を作る（06）。その他の色は3色まで</td>
+</tr>
+<tr>
+<td>文字を黒以外にする型・デュオトーン</td>
+<td>今回は作らない。あとで同じエンジンに「型」として足す</td>
+</tr>
+<tr>
+<td>ブログ記事エディタの機能をそのまま移植し、パネルでカラーパレット・カスタム色・カラーピッカーを扱う</td>
+<td>② と ③（08・09）</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="ans-section" aria-labelledby="s2"><h2 class="ans-h2" id="s2">03｜全体の流れ</h2><div class="ans-body"><h3>図：パレットから部品の色までの流れ（VIS-plan-pipeline）</h3><ul>
+<li>表現型: flow（左から右）</li>
+<li>意図・視覚的な意味: 先に紙とインクを決め、それを地にして段を作り、段から部品の色を選ぶ。最後に数値で確かめる</li>
+</ul><figure class="ans-card"><svg aria-label="パレットから部品の色までの流れ" height="196" role="img" style="font-family:inherit;width:100%;height:auto" viewbox="0 0 800 196" width="800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"></path></marker></defs><text font-size="15" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="32">パレットから部品の色まで（左から右へ）</text><rect height="92" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="136" x="24" y="56"></rect><text font-size="14" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="36" y="84">入力</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="36" y="108">パレット・色の数</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="36" y="126">紙とインクの選択</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="161" x2="175" y1="102" y2="102"></line><rect height="92" rx="10" style="fill:var(--accent,#075056);fill-opacity:.10;stroke:var(--accent,#075056);stroke-width:2" width="136" x="176" y="56"></rect><text font-size="14" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="188" y="84">紙とインク</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="188" y="108">白（地）と黒（文字）</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="188" y="126">ダークも同じ組から</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="313" x2="327" y1="102" y2="102"></line><rect height="92" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="136" x="328" y="56"></rect><text font-size="14" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="340" y="84">12段</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="340" y="108">中立1本＋各色</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="340" y="126">紙との比で明るさ</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="465" x2="479" y1="102" y2="102"></line><rect height="92" rx="10" style="fill:var(--accent,#075056);fill-opacity:.10;stroke:var(--accent,#075056);stroke-width:2" width="136" x="480" y="56"></rect><text font-size="14" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="492" y="84">役割</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="492" y="108">部品ごとに段を選ぶ</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="492" y="126">目標の比に最も近い段</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="617" x2="631" y1="102" y2="102"></line><rect height="92" rx="10" style="fill:none;stroke:var(--edge,#6F7E84);stroke-width:1.25" width="136" x="632" y="56"></rect><text font-size="14" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="644" y="84">確かめる</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="644" y="108">WCAG・APCA・面積</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="644" y="126">割れたら段を動かす</text><text font-size="11.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="180">色付きの箱（紙とインク・役割）が、あずまの決めごとが入るところ</text></svg><figcaption class="ans-caption">VIS-plan-pipeline</figcaption></figure><ol>
+<li><strong>入力</strong>：パレット（6つのプリセット、あとでカスタム）、色の数（0〜3）、紙とインクのプリセット、背景を色で薄めるか</li>
+<li><strong>紙とインク</strong>：白（地）と黒（文字）を決める。ダークは同じ組から作る</li>
+<li><strong>段</strong>：中立（灰）1本と、その他の色それぞれを12段にする。段の明るさは「紙に対するコントラスト」で決める</li>
+<li><strong>役割の割り当て</strong>：部品ごとの役割（背景・面・枠・文字・塗り・印…）に、どの色のどの段を使うかを式で選ぶ</li>
+<li><strong>確かめる</strong>：WCAG 2 の比と APCA の値、面積の割合を計算して表にする。基準を割ったら段を動かす</li>
+</ol></div></section><section class="ans-section" aria-labelledby="s3"><h2 class="ans-h2" id="s3">04｜ステップ1・2：紙とインク、段を作る</h2><div class="ans-body"><h3>紙とインク（白と黒）のプリセット</h3><h3>図：白と黒の候補（VIS-plan-paper-ink）</h3><ul>
+<li>表現型: swatch（候補を並べる）</li>
+<li>意図・視覚的な意味: 純白・純黒から少し和らげた組まで、同じ物差し（コントラスト比と OKLCH の明るさ）で比べる</li>
+</ul><figure class="ans-card"><svg aria-label="白と黒の候補の比較" height="262" role="img" style="font-family:inherit;width:100%;height:auto" viewbox="0 0 800 262" width="800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"></path></marker></defs><text font-size="15" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="32">白と黒の候補（同じ物差しで比べる）</text><rect height="120" rx="12" style="fill:#FFFFFF;stroke:var(--edge,#6F7E84);stroke-width:1" width="176" x="24" y="52"></rect><text font-size="26" font-weight="700" style="fill:#000000" x="40" y="96">本文 Aa</text><text font-size="12" style="fill:#000000" x="40" y="124">#FFFFFF ／ #000000</text><text font-size="12" font-weight="600" style="fill:#000000" x="40" y="152">比 21.0</text><text font-size="13" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="196">純</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="214">L 1.000 ／ 0.000</text><rect height="120" rx="12" style="fill:#FBFAF7;stroke:var(--edge,#6F7E84);stroke-width:1" width="176" x="214" y="52"></rect><text font-size="26" font-weight="700" style="fill:#111111" x="230" y="96">本文 Aa</text><text font-size="12" style="fill:#111111" x="230" y="124">#FBFAF7 ／ #111111</text><text font-size="12" font-weight="600" style="fill:#111111" x="230" y="152">比 18.1</text><text font-size="13" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="214" y="196">紙</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="214" y="214">L 0.985 ／ 0.178</text><rect height="120" rx="12" style="fill:#F7F7F5;stroke:var(--edge,#6F7E84);stroke-width:1" width="176" x="404" y="52"></rect><text font-size="26" font-weight="700" style="fill:#161616" x="420" y="96">本文 Aa</text><text font-size="12" style="fill:#161616" x="420" y="124">#F7F7F5 ／ #161616</text><text font-size="12" font-weight="600" style="fill:#161616" x="420" y="152">比 16.9</text><text font-size="13" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="404" y="196">静</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="404" y="214">L 0.976 ／ 0.200</text><rect height="120" rx="12" style="fill:#121212;stroke:var(--edge,#6F7E84);stroke-width:1" width="176" x="594" y="52"></rect><text font-size="26" font-weight="700" style="fill:#E6E6E6" x="610" y="96">本文 Aa</text><text font-size="12" style="fill:#E6E6E6" x="610" y="124">#121212 ／ #E6E6E6</text><text font-size="12" font-weight="600" style="fill:#E6E6E6" x="610" y="152">比 15.0</text><text font-size="13" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="start" x="594" y="196">ダーク（案）</text><text font-size="11" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="594" y="214">L 0.182 ／ 0.925</text><text font-size="11.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="246">L は OKLCH の明るさ（0＝黒、1＝白）。ダークの文字は少し落とした白（にじみを抑える）</text></svg><figcaption class="ans-caption">VIS-plan-paper-ink</figcaption></figure><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>プリセット案</th>
+<th>白（地）</th>
+<th>黒（文字）</th>
+<th>比</th>
+<th>性格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>純</td>
+<td>#FFFFFF（L 1.000）</td>
+<td>#000000（L 0.000）</td>
+<td>21.0</td>
+<td>スイスの強い対比。ポスター的。長文では強すぎる場合がある</td>
+</tr>
+<tr>
+<td>紙</td>
+<td>#FBFAF7（L 0.985、わずかに暖かい）</td>
+<td>#111111（L 0.178）</td>
+<td>18.1</td>
+<td>紙に黒インクの読み心地。既定の候補</td>
+</tr>
+<tr>
+<td>静</td>
+<td>#F7F7F5（L 0.976）</td>
+<td>#161616（L 0.200）</td>
+<td>16.9</td>
+<td>さらに柔らかい。長時間読む画面向け</td>
+</tr>
+<tr>
+<td>パレット寄せ</td>
+<td>白に主の色を少し（彩度 C≦0.01）</td>
+<td>黒に主の色を少し</td>
+<td>計算</td>
+<td>パレットの気配が全体に出る</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>白と黒は OKLCH（明るさ L・彩度 C・色相 H）で作る。L を決め、C は 0〜0.012（色を混ぜるときだけ）、H は暖かい白なら約90°、パレット寄せなら主の色の色相</li>
+<li>本文の比の帯：ライトは 15〜21:1、APCA でおよそ Lc 95〜106 を目安にする</li>
+<li>ダーク：地は濃い灰（Material の #121212 は L 0.182）、文字は白を少し落とした色。APCA の作者が試している Lc −85〜−90 を本文の上限の目安にする（白文字のにじみを抑える）</li>
+<li>APCA の作者の「地を 80〜85% の白にして、周りに純白を置く」案は、パネルで試せる選択肢にする</li>
+</ul><h3>12段を作る</h3><h3>図：12段と役割（VIS-plan-ramp-roles）</h3><ul>
+<li>表現型: scale + mapping（段の帯と、役割への矢印）</li>
+<li>意図・視覚的な意味: 1色を12段にし、部品の役割ごとに「紙とのコントラスト」で段を選ぶ。元の色はいちばん近い段にそのまま置く</li>
+</ul><figure class="ans-card"><svg aria-label="1色を12段にして役割に割り当てる図" height="260" role="img" style="font-family:inherit;width:100%;height:auto" viewbox="0 0 800 260" width="800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted,#53626A)"></path></marker></defs><text font-size="13.5" font-weight="600" style="fill:var(--ink,#16232A)" text-anchor="start" x="24" y="32">Deep Sea Green #075056 を、紙 #FBFAF7 に対する比で12段にした試作</text><rect height="64" rx="8" style="fill:#EEF6F7;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="24" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="52" y="136">1</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="52" y="152">1.05</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="52" y="168">#EEF6F7</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="52" x2="52" y1="178" y2="196"></line><text font-size="11.5" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="52" y="212">地</text><rect height="64" rx="8" style="fill:#E6F1F3;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="86" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="114" y="136">2</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="114" y="152">1.10</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="114" y="168">#E6F1F3</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="114" x2="114" y1="178" y2="196"></line><text font-size="11.5" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="114" y="212">面</text><rect height="64" rx="8" style="fill:#D9EBED;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="148" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="176" y="136">3</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="176" y="152">1.18</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="176" y="168">#D9EBED</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="176" x2="176" y1="178" y2="196"></line><text font-size="11.5" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="176" y="212">強い面</text><rect height="64" rx="8" style="fill:#CDE3E6;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="210" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="238" y="136">4</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="238" y="152">1.28</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="238" y="168">#CDE3E6</text><rect height="64" rx="8" style="fill:#B9D8DB;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="272" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="300" y="136">5</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="300" y="152">1.45</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="300" y="168">#B9D8DB</text><rect height="64" rx="8" style="fill:#A3CACE;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="334" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="362" y="136">6</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="362" y="152">1.69</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="362" y="168">#A3CACE</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="362" x2="362" y1="178" y2="196"></line><text font-size="11.5" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="362" y="212">区切り線</text><rect height="64" rx="8" style="fill:#82B4BA;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="396" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="424" y="136">7</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="424" y="152">2.19</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="424" y="168">#82B4BA</text><rect height="64" rx="8" style="fill:#609BA1;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="458" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="486" y="136">8</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="486" y="152">3.00</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="486" y="168">#609BA1</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="486" x2="486" y1="178" y2="196"></line><text font-size="11.5" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="486" y="212">輪郭</text><rect height="64" rx="8" style="fill:#3D7B82;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="520" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="548" y="136">9</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="548" y="152">4.62</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="548" y="168">#3D7B82</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="548" x2="548" y1="178" y2="196"></line><text font-size="11.5" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="548" y="212">塗り</text><rect height="64" rx="8" style="fill:#2C6B72;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="582" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="610" y="136">10</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="610" y="152">5.83</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="610" y="168">#2C6B72</text><rect height="64" rx="8" style="fill:#075056;stroke:var(--accent,#075056);stroke-width:2.5" width="56" x="644" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="672" y="136">11</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="672" y="152">8.78</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="672" y="168">#075056</text><line marker-end="url(#ah)" style="stroke:var(--muted,#53626A);stroke-width:1.25" x1="672" x2="672" y1="178" y2="196"></line><text font-size="11.5" font-weight="600" style="fill:var(--accent,#075056)" text-anchor="middle" x="672" y="212">文字</text><rect height="64" rx="8" style="fill:#013438;stroke:var(--edge,#6F7E84);stroke-width:0.75" width="56" x="706" y="52"></rect><text font-size="12" font-weight="700" style="fill:var(--ink,#16232A)" text-anchor="middle" x="734" y="136">12</text><text font-size="10.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="middle" x="734" y="152">12.98</text><text font-size="9.5" style="fill:var(--muted,#53626A)" text-anchor="middle" x="734" y="168">#013438</text><text font-size="11.5" font-weight="400" style="fill:var(--muted,#53626A)" text-anchor="start" x="24" y="244">上の数字は紙との比。太枠が元の色（11段目に置く）。下は役割の初期値（05 の表）</text></svg><figcaption class="ans-caption">VIS-plan-ramp-roles</figcaption></figure><ul>
+<li><strong>段の明るさ</strong>：段 k の紙に対する目標の比 r_k を先に決め、その比になる OKLCH の L を二分探索で解く（Leonardo・Ström と同じ考え方）。初期値の案：r = 1.05, 1.10, 1.18, 1.28, 1.45, 1.70, 2.2, 3.0, 4.6, 5.8, 8.0, 13</li>
+<li><strong>彩度</strong>：真ん中の段で最大、両端で小さくする山形の式。表示できる範囲を超えたら、表示できる最大値まで落とす</li>
+<li><strong>色相</strong>：明るい段ほどわずかにずらす（Ström の +5° の補正を参考に、後で目で調整）</li>
+<li><strong>元の色の扱い</strong>：パレットの元の色は、比がいちばん近い段にそのまま置く（その段を「キーの段」と呼ぶ）。パレットの色が崩れない</li>
+<li><strong>試作の結果（上の図）</strong>：Deep Sea Green（#075056）は紙との比が 8.8 なので11段目に入る。暗い色は「文字」の段に、明るい色（Blaze Orange など）は「塗り」より薄い段に入る。だから「主ボタンの塗り＝キーの段」と決め打ちせず、05 の役割の表で段を選び直す</li>
+<li><strong>中立（灰）の段</strong>：同じ式で彩度をほぼ0にする。主の色を少し混ぜるかはプリセットで選ぶ</li>
+<li><strong>背景をパレットの色で薄める式</strong>：背景＝主の色の1段目（白との比 1.04〜1.06、彩度は C≦0.02 に抑える）。比で決めるので、どのパレットでも同じくらいの薄さに見える。オフにすると紙の白をそのまま使う</li>
+</ul></div></section><section class="ans-section" aria-labelledby="s4"><h2 class="ans-h2" id="s4">05｜ステップ3：役割に段を割り当てる</h2><div class="ans-body"><h3>役割の表（今回の型：文字は黒）</h3><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>役割</th>
+<th>使う系列</th>
+<th>段（初期値）</th>
+<th>目標の比（基準の地に対して）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ページの地</td>
+<td>紙、または主の1段目</td>
+<td>1</td>
+<td>白との比 1.00〜1.06</td>
+</tr>
+<tr>
+<td>面（カード・見本）</td>
+<td>中立</td>
+<td>2</td>
+<td>1.08〜1.15</td>
+</tr>
+<tr>
+<td>強い面（コード・選択中）</td>
+<td>中立</td>
+<td>3</td>
+<td>1.15〜1.25</td>
+</tr>
+<tr>
+<td>細い区切り線</td>
+<td>中立</td>
+<td>6</td>
+<td>1.4〜1.8（飾り）</td>
+</tr>
+<tr>
+<td>入力欄の枠・部品の輪郭</td>
+<td>中立</td>
+<td>8</td>
+<td>3.0 以上</td>
+</tr>
+<tr>
+<td>本文</td>
+<td>インク</td>
+<td>—</td>
+<td>15 以上（ライト）、Lc −85〜−90（ダーク）</td>
+</tr>
+<tr>
+<td>補足の文字</td>
+<td>中立</td>
+<td>11</td>
+<td>4.5 以上（目標 6〜7）</td>
+</tr>
+<tr>
+<td>リンク・主の文字</td>
+<td>主</td>
+<td>11</td>
+<td>4.5 以上</td>
+</tr>
+<tr>
+<td>主ボタンの塗り</td>
+<td>主</td>
+<td>9（またはキーの段）</td>
+<td>地に対して 3.0 以上</td>
+</tr>
+<tr>
+<td>主ボタンの文字</td>
+<td>白かインク</td>
+<td>—</td>
+<td>塗りに対して 4.5 以上（輝度で白黒を切り替え）</td>
+</tr>
+<tr>
+<td>主の薄い面（チップ・選択）</td>
+<td>主</td>
+<td>3 と 11 の組</td>
+<td>面 1.15〜1.3、文字 4.5 以上</td>
+</tr>
+<tr>
+<td>印（1か所）</td>
+<td>印</td>
+<td>キーの段</td>
+<td>地に対して 3.0 以上</td>
+</tr>
+<tr>
+<td>副・第4（区分・グラフ）</td>
+<td>副・第4</td>
+<td>9 と 3</td>
+<td>塗り 3.0 以上、面と文字の組は主と同じ</td>
+</tr>
+<tr>
+<td>フォーカス</td>
+<td>主</td>
+<td>8〜9</td>
+<td>地と面の両方に 3.0 以上</td>
+</tr>
+</tbody>
+</table></div><h3>段の選び方（式）</h3><ul>
+<li>役割ごとに「目標の比」と「下限・上限」を持たせ、候補の段のうち目標にいちばん近く、下限・上限に入るものを選ぶ：s* = argmin |r(s) − r目標|（r下限 ≦ r(s) ≦ r上限）</li>
+<li>どの段も入らないときは、いちばん近い段の明るさだけを動かした色を作り、パネルに「調整した」と印を出す</li>
+<li>白文字か黒文字か：塗りの輝度が切り替え点より暗ければ白、明るければインク。両方の比を計算して、4.5 以上のうち比の高い方を選ぶ</li>
+</ul><h3>どの色を主・印にするか（自動の初期値）</h3><ul>
+<li>Itten の「面積は明るさの逆数」を使う：その他の色をキーの段の明るさ（OKLCH の L）で並べ、暗い色ほど面積の大きい役割（主：塗り・リンク）に、明るい色ほど小さい役割（印：1か所）にする</li>
+<li>明るさが近いときは、彩度の高い方を印にする</li>
+<li>あずまが手で入れ替えられる（パネルで「主」「印」を選び直す）</li>
+</ul><h3>面積の予算（スイス × 60-30-10 の読み替え）</h3><ul>
+<li>中立（紙・面・文字）で画面の9割以上、その他の色の合計で1割以下を目安にする</li>
+<li>印は1画面に1か所</li>
+<li>エディタで画面の中の色の面積を測り、予算を超えたら警告を出す（強制はしない）</li>
+</ul><h3>ケースバイケースの決め方</h3><ul>
+<li>部品を「大きい面」「小さい印」「文字」の3種に分ける。大きい面ほど薄い段（1〜3）、文字は濃い段（11〜12）、塗りと印はキーの段（9 前後）</li>
+<li>同じ色を、意味の違う部品に使わない（Apple の「1つの色に複数の意味を持たせない」）</li>
+</ul></div></section><section class="ans-section" aria-labelledby="s5"><h2 class="ans-h2" id="s5">06｜色の数ごとの型（今回の範囲）</h2><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>型</th>
+<th>使う系列</th>
+<th>主な役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>モノトーン</td>
+<td>紙・インク・中立</td>
+<td>すべて中立。強調は太さ・大きさ・位置で（スイスの考え）</td>
+</tr>
+<tr>
+<td>白黒＋1色</td>
+<td>＋主</td>
+<td>主＝リンク・主ボタン・フォーカス・選択。印も主で兼ねる</td>
+</tr>
+<tr>
+<td>白黒＋2色</td>
+<td>＋主・印</td>
+<td>主は上と同じ。印は1か所だけ（題の上の帯・今いる場所）</td>
+</tr>
+<tr>
+<td>白黒＋3色</td>
+<td>＋主・印・副</td>
+<td>副は区分・グラフ・タグの2つ目。主と同じ使い方はしない</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>色の数を増やしても、主と印は変わらない（増えた色が下に足される）</li>
+<li>背景を色で薄める設定は、どの型でも使える（主の1段目）</li>
+</ul></div></section><section class="ans-section" aria-labelledby="s6"><h2 class="ans-h2" id="s6">07｜ダークモード</h2><div class="ans-body"><ul>
+<li>紙とインクを入れ替え、地は濃い灰、文字は少し落とした白にする</li>
+<li>段は暗い地に対するコントラストで作り直す（段の向きが逆になる）。彩度は少し落とす</li>
+<li>本文は上限（Lc −85〜−90 の目安）を超えないようにする</li>
+<li>役割の表と選び方の式は、ライトと同じものを使う</li>
+</ul></div></section><section class="ans-section" aria-labelledby="s7"><h2 class="ans-h2" id="s7">08｜エディタの移植（ブログ記事エディタ → ja-a11y の2ページ）</h2><div class="ans-body"><ul>
+<li><strong>移すもの</strong>：ツールバー（閲覧・選択・列グリッド・ベースライン・モジュール行・取り消し・やり直し・パネル・はみ出しチェック・ショートカット一覧）、パネル（プロパティ・スウォッチ・レイアウト・ライブラリ・履歴）、選ぶ範囲（その要素・同じタグ・同じクラス・親クラス＋タグ・自由なセレクタ）、お気に入りと CSS の書き出し、指とマウスの操作の決まり（10px でドラッグ、44px のボタンなど）</li>
+<li><strong>作り方の案</strong>：ブログ記事エディタの JavaScript と CSS を共有の部品（例：<code>templates/_shared/editor/</code>）に切り出す。正本はそこ1か所にして、3つのページ（ブログ記事エディタ・ja-a11y の仕様書・部品の見本）にはビルドで埋め込む。1つ直せば3つとも直る</li>
+<li><strong>ページごとの違い</strong>：仕様書は本文（読み物）が中心、見本は部品が中心。どちらにも「スウォッチ」を残し、カラーパネルに置き換えていく</li>
+<li><strong>共通 UI との関係</strong>：ai-brains の「GUI 編集モード」（管理者だけが本番のサイトを直すもの）とは別物。こちらはカタログの見本で自由に試す道具</li>
+</ul></div></section><section class="ans-section" aria-labelledby="s8"><h2 class="ans-h2" id="s8">09｜カラーパネル（Photoshop 風）</h2><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>段階</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. プリセット</td>
+<td>パレット6つ × 色の数（0〜3）× 紙とインクのプリセット × 背景を色で薄めるか。選ぶとページ全体の色がその場で変わる</td>
+</tr>
+<tr>
+<td>2. 見える化</td>
+<td>各系列の12段の帯、役割ごとの色・段の番号・比（WCAG と APCA）のバッジ、面積の割合</td>
+</tr>
+<tr>
+<td>3. 上書き</td>
+<td>役割ごとに別の段を選ぶ。主と印の入れ替え。上書きは履歴とお気に入りに入る</td>
+</tr>
+<tr>
+<td>4. カスタム色</td>
+<td>HEX の入力、ブラウザのカラーピッカー（input type=color）、OKLCH の3本のスライダー。対応ブラウザではスポイト（EyeDropper API）</td>
+</tr>
+<tr>
+<td>5. 画像から色（任意）</td>
+<td>画像を読み込んで代表色を抜き、パレットにする（Material と同じ「量子化」の考え）</td>
+</tr>
+<tr>
+<td>書き出し</td>
+<td>tokens.css・Tailwind の theme・JSON（AI 用）。ja-a11y の tokens をこれで置き換える</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="ans-section" aria-labelledby="s9"><h2 class="ans-h2" id="s9">10｜段取り</h2><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>段</th>
+<th>やること</th>
+<th>確かめ方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>色のエンジン（紙とインク・12段・役割の選択・比と APCA の計算）</td>
+<td>6パレット × 4型 × ライト・ダークの表を出し、全部の役割が基準に入るか</td>
+</tr>
+<tr>
+<td>B</td>
+<td>エディタを共有の部品に切り出し、ブログ記事エディタがこれまでどおり動くこと</td>
+<td>ブログ記事エディタの既存の確認（はみ出し・指の操作）を全部やり直す</td>
+</tr>
+<tr>
+<td>C</td>
+<td>ja-a11y の仕様書と見本にエディタを入れる</td>
+<td>2ページで選択・グリッド・履歴・書き出しが動く</td>
+</tr>
+<tr>
+<td>D</td>
+<td>カラータブ（段階1〜3）</td>
+<td>切り替えてページ全体の色が変わる、上書きが履歴に入る、axe 違反0</td>
+</tr>
+<tr>
+<td>E</td>
+<td>カスタム色とピッカー（段階4）、画像から色（段階5、任意）</td>
+<td>任意の色を入れても、役割が基準に入るか、入らないときに印が出るか</td>
+</tr>
+<tr>
+<td>F</td>
+<td>ja-a11y の色を置き換え、状態の色の扱いを決め直す</td>
+<td>仕様書の規則（IR-06 など）を新しい色の原理に合わせて直す</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="ans-section" aria-labelledby="s10"><h2 class="ans-h2" id="s10">11｜あずまに決めてほしいこと</h2><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>#</th>
+<th>質問</th>
+<th>クラやんの案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>紙とインクのプリセットはどれを入れる？既定は？</td>
+<td>純・紙・静・パレット寄せの4つ。既定は「紙」（#FBFAF7 と #111）</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>段の数</td>
+<td>12段（Radix と同じ。役割の表がそのまま使える）</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>背景をパレットの色で薄めるのを既定にする？</td>
+<td>既定はオン、薄さは白との比 1.05</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>エディタの共有の方法</td>
+<td>共有の部品に切り出し、各ページへはビルドで埋め込む</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>コントラストの基準</td>
+<td>WCAG 2 の AA を下限、APCA を目安（ダークの上限など）</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>画像から色を抜く機能は今回いる？</td>
+<td>段階5に回す（まずプリセットとピッカー）</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="ans-section" aria-labelledby="s11"><h2 class="ans-h2" id="s11">12｜注意</h2><div class="ans-body"><ul>
+<li>APCA は WCAG 3 の草案で使われている方法で、まだ正式な基準ではない。下限は WCAG 2 で守る</li>
+<li>OKLCH では表示できない色（範囲の外）が出るので、彩度を落として範囲に戻す処理が要る</li>
+<li>ブログ記事エディタは約13万字の1ファイル。切り出しで壊さないよう、B の段で既存の確認を全部やり直す</li>
+<li>「文字を黒以外にする型」「デュオトーン」は今回作らないが、役割の表と選び方の式はそのまま使える形にしておく</li>
+</ul></div></section></div></main><script>
+(function(){
+  var root=document.documentElement;
+  function sys(){return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  var saved=null;try{saved=localStorage.getItem('rh-theme')}catch(e){}
+  root.setAttribute('data-ans-theme',saved||sys());
+  var tb=document.querySelector('.rh-theme');
+  function label(){var d=root.getAttribute('data-ans-theme')==='dark';tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'ライトにする':'ダークにする')}
+  label();
+  tb.addEventListener('click',function(){var n=root.getAttribute('data-ans-theme')==='dark'?'light':'dark';root.setAttribute('data-ans-theme',n);try{localStorage.setItem('rh-theme',n)}catch(e){}label()});
+  var bar=document.querySelector('.ans-tabs'),body=document.querySelector('.rh-sections'),secs=[].slice.call(body.children);
+  var tabs=[].slice.call(bar.querySelectorAll('.ans-tab')),cur=0;
+  function show(i){cur=Math.max(0,Math.min(tabs.length-1,i));var id=tabs[cur].getAttribute('data-tab');
+    tabs.forEach(function(b,k){b.setAttribute('aria-selected',String(k===cur));b.tabIndex=k===cur?0:-1});
+    secs.forEach(function(s,k){s.hidden=id!=='all'&&String(k)!==id});
+    body.classList.toggle('rh-one',id!=='all');tabs[cur].scrollIntoView({block:'nearest',inline:'nearest'});}
+  bar.addEventListener('click',function(e){var b=e.target.closest('.ans-tab');if(b){show(tabs.indexOf(b));window.scrollTo({top:0})}});
+  document.addEventListener('keydown',function(e){var t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+    if(e.key==='ArrowRight'){show(cur+1);if(t.classList&&t.classList.contains('ans-tab'))tabs[cur].focus()}
+    else if(e.key==='ArrowLeft'){show(cur-1);if(t.classList&&t.classList.contains('ans-tab'))tabs[cur].focus()}});
+  var sx=0,sy=0,ok=false;
+  document.addEventListener('touchstart',function(e){var t=e.touches[0];ok=!e.target.closest('.ans-table-wrap,pre,.ans-tabs,figure')&&t.clientX>20&&t.clientX<innerWidth-20;sx=t.clientX;sy=t.clientY},{passive:true});
+  document.addEventListener('touchend',function(e){if(!ok)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&!(getSelection()+'')){show(cur+(dx<0?1:-1));window.scrollTo({top:0})}},{passive:true});
+  show(0);
+})();
+</script></body></html>
