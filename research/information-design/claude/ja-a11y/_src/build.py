@@ -19,20 +19,27 @@ esc = html.escape
 def color_block(mode):
     return "\n".join(f"  --ja-{k}: {v[mode]};" for k, v in tok["color"].items())
 def nonc():
-    f, s = tok["font"], tok["size"]
-    lines = [f"  --ja-font-sans: {f['family-sans']};", f"  --ja-font-mono: {f['family-mono']};"]
+    f, z = tok["font"], tok["size"]
+    L = [f"  --ja-font-sans: {f['family-sans']};", f"  --ja-font-display: {f['family-display']};", f"  --ja-font-mono: {f['family-mono']};"]
+    for k, v in tok["palette"].items():
+        if not k.startswith("$"): L.append(f"  --ja-palette-{k}: {v};")
     for k, v in f.items():
         if k.startswith("family"): continue
-        val = v["value"] if isinstance(v, dict) else v
-        lines.append(f"  --ja-{k.replace('size-','font-size-')}: {val};")
-    for k, v in s.items():
-        val = v["value"] if isinstance(v, dict) else v
-        lines.append(f"  --ja-{k}: {val};")
+        if isinstance(v, dict):
+            L.append(f"  --ja-{k.replace('size-', 'text-')}: {v['value']};")
+            if "line" in v: L.append(f"  --ja-{k.replace('size-', 'leading-')}: {v['line']};")
+        else:
+            L.append(f"  --ja-{k}: {v};")
+    for k, v in z.items():
+        if isinstance(v, dict):
+            L.append(f"  --ja-{k}: {v['value']};")
+        else:
+            L.append(f"  --ja-{k}: {v};")
     for k, v in tok["space"].items():
-        lines.append(f"  --ja-space-{k}: {v};")
+        L.append(f"  --ja-space-{k}: {v};")
     m = tok["motion"]
-    lines += [f"  --ja-duration-fast: {m['duration-fast']};", f"  --ja-duration-base: {m['duration-base']};", f"  --ja-easing-out: {m['easing-out']};"]
-    return "\n".join(lines)
+    L += [f"  --ja-duration-fast: {m['duration-fast']};", f"  --ja-duration-base: {m['duration-base']};", f"  --ja-easing-out: {m['easing-out']};"]
+    return "\n".join(L)
 
 tokens_css = f"""/* ja-a11y tokens.css — tokens.json から自動生成。手で直さない。
    モード：OS の設定（prefers-color-scheme / prefers-contrast）に従う。
@@ -78,6 +85,7 @@ open(os.path.join(OUT, "tokens.css"), "w", encoding="utf-8").write(tokens_css)
 
 # ---------------- tailwind-theme.css ----------------
 tw = """/* ja-a11y tailwind-theme.css — Tailwind CSS v4 用。tokens.json から自動生成。
+   文字は5段階（text-note / body / lead / heading / display）。縦の寸法は spacing-b（14px）の倍数で組む。
    使い方（Next.js の app/globals.css）：
      @import "./ja-a11y/tokens.css";
      @import "./ja-a11y/base.css";
@@ -92,8 +100,8 @@ tw = """/* ja-a11y tailwind-theme.css — Tailwind CSS v4 用。tokens.json か�
   --card-foreground: var(--ja-ink);
   --popover: var(--ja-bg);
   --popover-foreground: var(--ja-ink);
-  --primary: var(--ja-accent);
-  --primary-foreground: var(--ja-on-accent);
+  --primary: var(--ja-primary);
+  --primary-foreground: var(--ja-on-primary);
   --secondary: var(--ja-surface);
   --secondary-foreground: var(--ja-ink);
   --muted: var(--ja-surface);
@@ -105,7 +113,7 @@ tw = """/* ja-a11y tailwind-theme.css — Tailwind CSS v4 用。tokens.json か�
   --border: var(--ja-border-subtle);
   --input: var(--ja-border-control);
   --ring: var(--ja-focus);
-  --radius: var(--ja-radius-md);
+  --radius: var(--ja-radius-inner);
 }
 
 @theme inline {
@@ -124,20 +132,21 @@ tw += """  --color-background: var(--background);
   --color-muted-foreground: var(--muted-foreground);
   --font-sans: var(--ja-font-sans);
   --font-mono: var(--ja-font-mono);
-  --text-xs: 0.75rem;   --text-xs--line-height: 1.5;
-  --text-sm: 0.875rem;  --text-sm--line-height: 1.6;
-  --text-base: 1rem;    --text-base--line-height: 1.7;
-  --text-md: 1.0625rem; --text-md--line-height: 1.7;
-  --text-lg: 1.25rem;   --text-lg--line-height: 1.5;
-  --text-xl: 1.5rem;    --text-xl--line-height: 1.4;
-  --text-2xl: 2rem;     --text-2xl--line-height: 1.4;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --font-display: var(--ja-font-display);
+  --text-note: 0.8125rem;   --text-note--line-height: 1.3125rem;
+  --text-body: 1rem;        --text-body--line-height: 1.75rem;   --text-body--letter-spacing: 0.01em;
+  --text-lead: 1.25rem;     --text-lead--line-height: 1.75rem;
+  --text-heading: 1.875rem; --text-heading--line-height: 2.625rem; --text-heading--letter-spacing: -0.01em;
+  --text-display: clamp(2.5rem, 6.6vw, 5.25rem); --text-display--line-height: 1.08; --text-display--letter-spacing: -0.02em;
+  --radius-inner: 12px;
+  --radius-card: 20px;
+  --spacing-b: 0.875rem;
+  --spacing-B: 1.75rem;
+  --spacing-control: 2.625rem;
   --spacing-target-min: 1.5rem;
   --spacing-target-touch: 2.75rem;
-  --spacing-field: 3rem;
-  --container-prose: 40em;
+  --container-prose: 35em;
+  --container-page: 744px;
 }
 
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -167,25 +176,50 @@ def svg(w, h, label, body):
 b = [t(24, 32, "元資料 → 規則の群れ → 実装の部品", 15, 600)]
 cols = [(24, "元資料"), (290, "規則の群れ"), (556, "実装")]
 for x, h in cols: b.append(t(x, 62, h, 11.5, 600, MUTED))
-srcs = [("Apple", "HIG 3ページ・Style Guide・日本語版の実例"), ("日本の公的資料", "公用文作成の考え方・JLReq・デジタル庁"), ("W3C", "WCAG 2.2（2.5.8 ほか）")]
+srcs = [("Apple", "HIG 3ページ・Style Guide・日本語版の実例"), ("日本の公的資料", "公用文作成の考え方・JLReq・デジタル庁"), ("W3C", "WCAG 2.2（2.5.8 ほか）"), ("あずまの基準", "スイスデザイン・報告書 HTML")]
 for i, (a, c) in enumerate(srcs):
-    y = 76 + i * 86; b += [rect(24, y, 230, 64), t(36, y + 26, a, 13, 600), t(36, y + 46, c, 11, 400, MUTED)]
-fams = [("JW", "日本語の UI 文", 30), ("IN", "誰も置いていかない言葉", 8), ("JT", "日本語の文字組み", 14), ("AX", "アクセシビリティ", 27)]
+    y = 76 + i * 72; b += [rect(24, y, 230, 64), t(36, y + 26, a, 13, 600), t(36, y + 46, c, 11, 400, MUTED)]
+from collections import Counter
+cnt = Counter(f for _, f, *_ in RULES)
+fams = [("JW", "日本語の UI 文", cnt["writing"]), ("IN", "誰も置いていかない言葉", cnt["inclusion"]), ("JT", "文字組み（スイス）", cnt["typography"]), ("AX", "アクセシビリティ", cnt["a11y"]), ("IR", "情報と見た目（報告書）", cnt["report"])]
 for i, (k, n, c) in enumerate(fams):
-    y = 76 + i * 64; b += [rect(290, y, 230, 50, hot=True), t(302, y + 22, f"{k}｜{n}", 13, 600), t(302, y + 40, f"{c} 個の規則", 11, 400, MUTED)]
+    y = 76 + i * 56; b += [rect(290, y, 230, 46, hot=True), t(302, y + 20, f"{k}｜{n}", 13, 600), t(302, y + 37, f"{c} 個の規則", 11, 400, MUTED)]
 outs = [("tokens.json / .css", "色・文字・大きさ・動き"), ("base.css", "文字組みとフォーカスの土台"), ("部品の仕様 10", "React ＋ Tailwind ＋ shadcn"), ("components.html", "触れる見本")]
 for i, (a, c) in enumerate(outs):
     y = 76 + i * 64; b += [rect(556, y, 200, 50), t(568, y + 22, a, 13, 600), t(568, y + 40, c, 11, 400, MUTED)]
-for i in range(3):
-    for j in range(4):
-        if (i, j) in [(0, 0), (0, 1), (0, 3), (1, 0), (1, 2), (1, 3), (2, 2), (2, 3)]:
-            b.append(line(254, 108 + i * 86, 288, 101 + j * 64))
+for i, j in [(0, 0), (0, 1), (0, 3), (1, 0), (1, 2), (1, 3), (2, 2), (2, 3), (3, 2), (3, 4)]:
+    b.append(line(254, 108 + i * 72, 288, 99 + j * 56))
 for j, ks in enumerate([[2, 3], [1], [0, 1, 2], [0, 1, 2]]):
     pass
-links = [(0, 2), (1, 2), (2, 0), (2, 1), (3, 0), (3, 1), (3, 2)]
-for j, k in links: b.append(line(520, 101 + j * 64, 554, 101 + k * 64))
-b.append(t(24, 352, "線＝その元資料・規則が、どの部品の根拠になっているか。spec.json は4つの群れをすべて持つ", 11.5, 400, MUTED))
-SVG_MAP = svg(780, 370, "元資料から規則の群れ、実装の部品へのつながり", b)
+links = [(0, 2), (1, 2), (2, 0), (2, 1), (3, 0), (3, 1), (3, 2), (4, 0), (4, 2), (4, 3)]
+for j, k in links: b.append(line(520, 99 + j * 56, 554, 101 + k * 64))
+b.append(t(24, 372, "線＝その元資料・規則が、どの部品の根拠になっているか。spec.json は4つの群れをすべて持つ", 11.5, 400, MUTED))
+SVG_MAP = svg(780, 390, "元資料から規則の群れ、実装の部品へのつながり", b)
+
+# layers
+b = [t(24, 32, "重ね方：下の層が「なぜ」と下限、上の層が見た目を上書きする", 15, 600)]
+lay = [("3", "情報と見た目：報告書 HTML", "1列（744px）・番号つきの見出し・区切り線・カードは意味のある所だけ・色の役割", True),
+       ("2", "文字組み：スイスデザイン", "5段階（13/16/20/30/題）・行送り14pxの倍数・左揃え・1系統の書体・Primary Base の色", True),
+       ("1", "土台：Norman × Apple の考え", "伝わる言葉（JW・IN）・アクセシビリティの下限（AX）・日本語の組版の要件（JLReq・公用文）", False)]
+for i, (n, h, d, hot) in enumerate(lay):
+    y = 56 + i * 78; b += [rect(24, y, 600, 62, hot=hot), t(40, y + 26, f"{n}  {h}", 13.5, 600), t(40, y + 47, d, 11.5, 400, MUTED)]
+b += [rect(640, 56, 136, 218, col=DANGER), t(652, 82, "破らない下限", 12.5, 600), t(652, 106, "コントラスト", 11.5, 400, MUTED), t(652, 126, "4.5:1・3:1", 11.5, 400, MUTED), t(652, 154, "押せる範囲", 11.5, 400, MUTED), t(652, 174, "24px・指は44px", 11.5, 400, MUTED), t(652, 202, "フォーカス・拡大", 11.5, 400, MUTED), t(652, 222, "200%・320px", 11.5, 400, MUTED), t(652, 250, "どの層も守る", 11.5, 600, DANGER)]
+b.append(t(24, 302, "ぶつかったら：上の層の見た目を使い、下限は両方満たす形にする（例：ボタンは見た目42px＋押せる範囲44px）", 11.5, 400, MUTED))
+SVG_LAYERS = svg(800, 318, "重ね方の図：土台の Norman と Apple、その上にスイスデザインの文字組み、その上に報告書の情報と見た目", b)
+
+# palette
+b = [t(24, 32, "色：パレット「Primary Base」と役割", 15, 600)]
+pal = [("Mirage", "#16232A", "文字（ライト）／地（ダーク）"), ("Wild Sand", "#E4EEF0", "面（ライト）／文字（ダーク）"), ("Deep Sea Green", "#075056", "主：リンク・主ボタン・フォーカス"), ("Blaze Orange", "#FF5B04", "印：1画面に1か所だけ")]
+for i, (n, h, r) in enumerate(pal):
+    x = 24 + i * 190
+    b += [f'<rect x="{x}" y="52" width="176" height="84" rx="12" style="fill:{h};stroke:var(--edge,#c7c7cc);stroke-width:1"/>', t(x, 160, n, 12.5, 600), t(x, 178, h, 11.5, 400, MUTED), t(x, 196, r, 11, 400, MUTED)]
+st = [("完了", "#2F7D3A"), ("注意", "#8A5A00"), ("失敗・削除", "#B3261E")]
+b.append(t(24, 232, "状態の色（文字と形と組で使う）", 12, 600))
+for i, (n, h) in enumerate(st):
+    x = 24 + i * 150
+    b += [f'<rect x="{x}" y="244" width="20" height="20" rx="6" style="fill:{h}"/>', t(x + 28, 259, f"{n} {h}", 11.5, 400, INK)]
+b.append(t(24, 296, "橙は白地で3.1:1。文字・面の上・フォーカスには使わず、地の上の小さな印にだけ使う", 11.5, 400, MUTED))
+SVG_PALETTE = svg(800, 312, "色のパレット Primary Base の4色と、状態の色", b)
 
 # message anatomy
 b = [t(24, 32, "エラーの文は「何が起きたか」→「どうすればよいか」", 15, 600)]
@@ -281,6 +315,9 @@ rep = {
     "{{SVG_MESSAGE}}": svgblock(SVG_MESSAGE, "VIS-jaa-message"),
     "{{SVG_FIELD}}": svgblock(SVG_FIELD, "VIS-jaa-field"),
     "{{SVG_TARGET}}": svgblock(SVG_TARGET, "VIS-jaa-target"),
+    "{{SVG_LAYERS}}": svgblock(SVG_LAYERS, "VIS-jaa-layers"),
+    "{{SVG_PALETTE}}": svgblock(SVG_PALETTE, "VIS-jaa-palette"),
+    "{{T_RULES_IR}}": rules_table("report"),
     "{{T_RULES_JW}}": rules_table("writing"), "{{T_RULES_IN}}": rules_table("inclusion"),
     "{{T_RULES_JT}}": rules_table("typography"), "{{T_RULES_AX}}": rules_table("a11y"),
     "{{T_COPY}}": T_COPY, "{{T_TERMS}}": T_TERMS, "{{T_APPLE_JA}}": T_APPLE, "{{T_DECISIONS}}": T_DEC,
@@ -312,7 +349,7 @@ json.dump(spec, open(os.path.join(OUT, "spec.json"), "w", encoding="utf-8"), ens
 # ---------------- human.html ----------------
 body = re.sub(r'^---\n.*?\n---\n', '', src, flags=re.S)
 figs = {}
-for key, s, cap in [("MAP", SVG_MAP, "VIS-jaa-map"), ("MESSAGE", SVG_MESSAGE, "VIS-jaa-message"), ("FIELD", SVG_FIELD, "VIS-jaa-field"), ("TARGET", SVG_TARGET, "VIS-jaa-target")]:
+for key, s, cap in [("LAYERS", SVG_LAYERS, "VIS-jaa-layers"), ("PALETTE", SVG_PALETTE, "VIS-jaa-palette"), ("MAP", SVG_MAP, "VIS-jaa-map"), ("MESSAGE", SVG_MESSAGE, "VIS-jaa-message"), ("FIELD", SVG_FIELD, "VIS-jaa-field"), ("TARGET", SVG_TARGET, "VIS-jaa-target")]:
     blk = svgblock(s, cap)
     body = body.replace(blk, f"@@FIG_{key}@@")
     figs[key] = f'<figure class="vis">{s}<figcaption>{cap}</figcaption></figure>'
@@ -332,19 +369,8 @@ out = re.sub(r'(?<![="\'>/])(https?://[^\s<）"]+)', lambda m: f'<a href="{m.gro
 banner = '<p class="cta"><a href="components.html">部品の見本を開く（components.html）→</a></p>'
 out = out.replace("</h1>", "</h1>" + banner, 1)
 css = open(os.path.join(HERE, "page.css"), encoding="utf-8").read()
-css += """
-:root{--danger:#c4161c}@media(prefers-color-scheme:dark){:root{--danger:#ff6b6b}}
-.cta{margin:16px 0 8px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--accent);color:#fff;font-weight:650}
-@media(prefers-color-scheme:dark){.cta a{color:#0b1220}}
-td strong{white-space:nowrap}
-h1,h2,h3{word-break:auto-phrase}
-body{line-break:strict}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (orientation:portrait){figure.vis{margin-inline:-20px}}
-@media (orientation:landscape) and (min-width:1000px){figure.vis{margin-inline:-6em}}
-"""
 title = "日本語の UI 文 × アクセシビリティ｜実装の準備仕様｜クラやん"
-doc = f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{css}</style></head><body><a class="skip" href="#main" style="position:absolute;left:-999px">本文へ移動</a><main id="main">{out}</main></body></html>'
+doc = f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{css}</style></head><body><main id="main">{out}</main></body></html>'
 open(os.path.join(OUT, "human.html"), "w", encoding="utf-8").write(doc)
 
 # ---------------- components.html ----------------

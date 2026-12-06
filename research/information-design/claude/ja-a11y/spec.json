@@ -85,6 +85,34 @@
       "note": "Apple の Developer アカウントでのログインが要るので未読"
     },
     {
+      "id": "SW1",
+      "title": "スキル swiss-design（あずまの claude.ai スキル、2026-12-06）",
+      "url": "https://claude.ai/customize/skills",
+      "kind": "あずまの基準",
+      "note": "15原則・グリッドと行送りの決め方・抑えた色。原則の出典は Müller-Brockmann・Ruder・Hofmann など（スキルの references/principles.md）"
+    },
+    {
+      "id": "SW2",
+      "title": "design-catalog「ブログ記事エディタ」（スイスデザインで組んだ型、2026-12-06）",
+      "url": "https://github.com/azmok/design-catalog/blob/main/templates/blog-article-editor/spec.json",
+      "kind": "あずまの基準",
+      "note": "文字の5段階（13/16/20/30/題）、本文16px・行送り28px、縦は14pxの倍数、本文の行長35em、色のパレット「Primary Base」"
+    },
+    {
+      "id": "RP1",
+      "title": "ai-brains「Intelligent Report v1」（共通の報告書の設計、あずま承認、2026-12-06）",
+      "url": "https://github.com/azmok/ai-brains/blob/main/skills/report-html/intelligent-report.md",
+      "kind": "あずまの基準",
+      "note": "1列（最大744px）、番号つきの見出し、区切り線でまとめる、カードは意味のある所だけ、色の役割"
+    },
+    {
+      "id": "RP2",
+      "title": "ai-brains「answer-style」（報告の見た目の正本、answer.css）",
+      "url": "https://github.com/azmok/ai-brains/blob/main/skills/answer-style/SKILL.md",
+      "kind": "あずまの基準",
+      "note": "見出し→前置き→中身の形、1項目の形、表は線だけ、ボタンは丸、カードの角丸"
+    },
+    {
       "id": "K1",
       "title": "文化審議会「公用文作成の考え方」（建議、2022-01-07）",
       "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf",
@@ -615,48 +643,54 @@
       "id": "JT-02",
       "family": "typography",
       "level": "must",
-      "rule": "本文は16px（1rem）以上。補助の文字は14pxまで、注記の最小は12px",
+      "rule": "文字の大きさは5段階だけ：注13px・本文16px・リードと小見出し20px・見出し30px・題40〜84px（画面の幅で変わる）。13pxより小さくしない。入力欄とエラー文は本文と同じ16px",
       "sources": [
+        "SW2",
+        "SW1",
         "K4",
         "H1"
       ],
-      "basis": "adapt",
-      "check": "計算後の font-size が12px未満の要素を探す"
+      "basis": "src",
+      "check": "計算後の font-size が5つの値以外の要素を探す"
     },
     {
       "id": "JT-03",
       "family": "typography",
       "level": "must",
-      "rule": "本文の行の高さは1.7（下限1.5）。見出しは1.4。行の高さを1.5倍、段落の間を2倍、字間を0.12倍に広げても崩れない",
+      "rule": "行送りは14pxの倍数で決める：本文16/28px（1.75倍）、小見出し20/28px、見出し30/42px、注13/21px、題は文字の1.08倍を14pxの倍数に切り上げ。行送りを1.5倍、段落の間を2倍、字間を0.12倍に広げても崩れない",
       "sources": [
+        "SW2",
+        "SW1",
         "K3b",
-        "W2",
-        "K2"
+        "W2"
       ],
       "basis": "src",
-      "check": "WCAG 1.4.12 の値をブックマークレットで当てて確かめる"
+      "check": "行送りが14の倍数（注は7の倍数）か。WCAG 1.4.12 の値を当てて確かめる"
     },
     {
       "id": "JT-04",
       "family": "typography",
       "level": "should",
-      "rule": "本文の1行は40字くらいまで（max-inline-size: 40em）",
+      "rule": "本文の1行は35字くらい（max-inline-size: 35em）。JLReq の上限40字の内側",
       "sources": [
+        "SW2",
         "K2"
       ],
-      "basis": "adapt",
+      "basis": "src",
       "check": "本文の幅を em で測る"
     },
     {
       "id": "JT-05",
       "family": "typography",
       "level": "must",
-      "rule": "本文はベタ組み（字間0、palt なし）。見出しと短いラベルだけ詰める（palt と −0.01em）",
+      "rule": "本文は palt なしで字間0.01em。見出しは palt と −0.01em（題は −0.02em）。太さは400と700の2つ（リードだけ500、題だけ900）",
       "sources": [
+        "SW2",
+        "SW1",
         "K2"
       ],
-      "basis": "adapt",
-      "check": "本文に palt と letter-spacing が当たっていないか"
+      "basis": "src",
+      "check": "本文に palt が当たっていないか、太さの種類"
     },
     {
       "id": "JT-06",
@@ -747,10 +781,36 @@
       "id": "JT-14",
       "family": "typography",
       "level": "must",
-      "rule": "書体は端末の日本語書体（ヒラギノ角ゴ、Noto Sans JP、游ゴシック UI）を優先する。Web フォントを読むなら font-display: swap とサブセットにする",
-      "sources": [],
-      "basis": "judge",
-      "check": "読み込み中に文字が消えないか"
+      "rule": "書体は1つの系統：和文は Noto Sans JP（無ければヒラギノ角ゴ・游ゴシック UI）、欧文の大きな題だけ Inter Tight。違いは大きさ・太さ・位置で出す。Web フォントを読むなら font-display: swap とサブセットにする",
+      "sources": [
+        "SW1",
+        "SW2"
+      ],
+      "basis": "src",
+      "check": "使っている font-family の数"
+    },
+    {
+      "id": "JT-15",
+      "family": "typography",
+      "level": "must",
+      "rule": "縦の寸法（行送り・margin・padding・gap・部品の高さ）は14pxの倍数にする。注とキャプションのまわりだけ7pxの倍数",
+      "sources": [
+        "SW1",
+        "SW2"
+      ],
+      "basis": "src",
+      "check": "開発者ツールで縦の寸法を測る"
+    },
+    {
+      "id": "JT-16",
+      "family": "typography",
+      "level": "must",
+      "rule": "文章は左揃え・右なりゆき。中央揃えと両端揃えの文章を作らない（空の状態の案内も左揃え）",
+      "sources": [
+        "SW1"
+      ],
+      "basis": "src",
+      "check": "text-align: center／justify を検索する"
     },
     {
       "id": "AX-01",
@@ -792,7 +852,7 @@
       "id": "AX-04",
       "family": "a11y",
       "level": "must",
-      "rule": "押せる大きさは最小24×24px（WCAG 2.5.8、AA）。主に指で使う部品は44×44px（HIG の iOS の既定）。24pxより小さくするなら、中心に置いた直径24pxの円がほかの部品と重ならない間隔を空ける",
+      "rule": "押せる大きさは最小24×24px（WCAG 2.5.8、AA）。主に指で使う部品は44×44px（HIG の iOS の既定）。縦を14pxの倍数にそろえるため、ボタンの見た目は42pxにし、押せる範囲を上下1pxずつ広げて44pxにする（JT-15 と両立させる）。24pxより小さくするなら、中心に置いた直径24pxの円がほかの部品と重ならない間隔を空ける",
       "sources": [
         "W1",
         "H1"
@@ -1063,6 +1123,104 @@
       ],
       "basis": "src",
       "check": "—"
+    },
+    {
+      "id": "IR-01",
+      "family": "report",
+      "level": "must",
+      "rule": "1列で組む。中身の幅は最大744px、外の余白は PC 24px・スマホ 16px（最も近い14の倍数ではなく、報告書の値をそのまま使う）。上から読むだけで全部分かる",
+      "sources": [
+        "RP1",
+        "RP2"
+      ],
+      "basis": "src",
+      "check": "横に並んだ箱の山がないか"
+    },
+    {
+      "id": "IR-02",
+      "family": "report",
+      "level": "must",
+      "rule": "見出しは番号つき（「1. 〜」）。見出しのすぐ後に一言の前置き、そのあと中身",
+      "sources": [
+        "RP1",
+        "RP2"
+      ],
+      "basis": "src",
+      "check": "h2 に番号があるか"
+    },
+    {
+      "id": "IR-03",
+      "family": "report",
+      "level": "must",
+      "rule": "まとまりは余白と区切り線で示す。カード（箱）は、見本・ダイアログ・コード・状態・確認欄のような意味のあるひとまとまりにだけ使う。件数のカードを並べない",
+      "sources": [
+        "RP1",
+        "RP2",
+        "SW1"
+      ],
+      "basis": "src",
+      "check": "全部が箱に入っていないか"
+    },
+    {
+      "id": "IR-04",
+      "family": "report",
+      "level": "should",
+      "rule": "1項目の形をそろえる：太字の名前 → 薄い色の一言 → 本文1〜3行 → リンク",
+      "sources": [
+        "RP2"
+      ],
+      "basis": "src",
+      "check": "一覧の項目の形が同じか"
+    },
+    {
+      "id": "IR-05",
+      "family": "report",
+      "level": "must",
+      "rule": "表は横線だけで組む（縦線と塗りの縞を使わない）。比べる表は「前」の列を控えめにする",
+      "sources": [
+        "RP2",
+        "RP1"
+      ],
+      "basis": "src",
+      "check": "表の罫線"
+    },
+    {
+      "id": "IR-06",
+      "family": "report",
+      "level": "must",
+      "rule": "色の役割は4つだけ：地と文字（白・Mirage）、主（Deep Sea Green：リンク・主ボタン・フォーカス）、印（Blaze Orange：1画面に1か所。文字には使わない）、状態（緑＝完了、黄＝注意、赤＝失敗・削除。案内は主の色）。状態の色は必ず文字と形と組にする",
+      "sources": [
+        "SW2",
+        "SW1",
+        "RP1"
+      ],
+      "basis": "adapt",
+      "check": "色の使い道を一覧にする"
+    },
+    {
+      "id": "IR-07",
+      "family": "report",
+      "level": "must",
+      "rule": "強い影・グラデーション・広い色の塗りを使わない。角の丸みはカード20px・中の箱と入力欄12px・ボタンは丸（999px）の3つだけ",
+      "sources": [
+        "RP2",
+        "RP1",
+        "SW1"
+      ],
+      "basis": "src",
+      "check": "box-shadow と border-radius の値を一覧にする"
+    },
+    {
+      "id": "IR-08",
+      "family": "report",
+      "level": "should",
+      "rule": "余白の段階：見出し→前置き 14px、前置き→中身 14〜28px、一覧の1項目は上下 14px＋区切り線、セクションの間 56px",
+      "sources": [
+        "RP2",
+        "SW2"
+      ],
+      "basis": "adapt",
+      "check": "縦の余白を測る"
     }
   ],
   "copy_dictionary": [
@@ -1584,20 +1742,6 @@
       "default": "サ変名詞で止める（保存、削除、送信）",
       "why": "Apple の日本語 UI のボタン（完了、キャンセル、削除）に近く、短い。文に近い「保存する」は使わない",
       "rule": "JW-06"
-    },
-    {
-      "id": "D5",
-      "topic": "本文の文字の大きさ",
-      "default": "16px",
-      "why": "DADS の下限。あずまの好み（14〜16px で詰めた表示）の上端。15px にするなら補助の文字を14pxより下げない",
-      "rule": "JT-02"
-    },
-    {
-      "id": "D6",
-      "topic": "本文の詰め（palt）",
-      "default": "本文はベタ組み、見出しだけ palt",
-      "why": "JLReq の既定。あずまの今の CSS は全体に palt を当てているので、本文にも当てたいなら言ってもらう",
-      "rule": "JT-05"
     }
   ],
   "components": {
@@ -1617,8 +1761,8 @@
         "JW-18",
         "JW-20"
       ],
-      "tokens": "高さ md=44px（2.75rem）、sm=32px（2rem、押せる範囲は24px以上）。角丸 8px。文字 16px／600",
-      "tailwind": "inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-4 rounded-md font-semibold text-base leading-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)] aria-disabled:opacity-60 aria-disabled:cursor-not-allowed",
+      "tokens": "見た目の高さ md=42px（押せる範囲は44px）、sm=28px（押せる範囲は24px以上）。丸いボタン（999px）。文字 16px／700",
+      "tailwind": "relative inline-flex items-center justify-center gap-2 h-[42px] min-w-[42px] px-5 rounded-full font-bold text-base leading-7 before:absolute before:-inset-y-px before:inset-x-0 before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)] aria-disabled:opacity-60 aria-disabled:cursor-not-allowed",
       "states": [
         "通常",
         "マウスを重ねた",
@@ -1653,8 +1797,8 @@
         "AX-10",
         "JW-15"
       ],
-      "tokens": "高さ 48px（3rem）、枠 1px（地と3:1以上の --ja-border-control）、角丸 8px、文字 16px（iOS で入力時に拡大されない）",
-      "tailwind": "block w-full min-h-12 px-3 rounded-md border border-[var(--ja-border-control)] bg-[var(--ja-bg)] text-base aria-invalid:border-[var(--ja-danger)] aria-invalid:border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)]",
+      "tokens": "高さ 42px（14の3倍）、枠 1px（地と3:1以上の --ja-border-control）、角丸 12px、文字 16px（iOS で入力時に拡大されない）",
+      "tailwind": "block w-full h-[42px] px-3.5 rounded-xl border border-[var(--ja-border-control)] bg-[var(--ja-bg)] text-base aria-invalid:border-[var(--ja-danger)] aria-invalid:border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)]",
       "states": [
         "空",
         "入力中",
@@ -1684,7 +1828,7 @@
         "AX-09"
       ],
       "tokens": "左に4pxの帯（--ja-danger）＋アイコン。地は --ja-danger-surface",
-      "tailwind": "rounded-lg border-l-4 border-[var(--ja-danger)] bg-[var(--ja-danger-surface)] p-4",
+      "tailwind": "rounded-xl border-l-4 border-[var(--ja-danger)] bg-[var(--ja-danger-surface)] px-4 py-3.5",
       "states": [
         "非表示",
         "表示（エラー1つ以上）"
@@ -1711,8 +1855,8 @@
         "JW-03",
         "JW-19"
       ],
-      "tokens": "幅は最大 28rem。ボタンは右寄せで「キャンセル」「削除」の順（削除は赤）",
-      "tailwind": "rounded-xl bg-[var(--ja-bg)] p-6 shadow-xl border border-[var(--ja-border-subtle)] max-w-md w-[calc(100%-2rem)] backdrop:bg-black/40",
+      "tokens": "幅は最大 28rem、角丸 20px、影は使わず枠線。ボタンは右寄せで「キャンセル」「削除」の順（削除は赤）",
+      "tailwind": "rounded-[20px] bg-[var(--ja-bg)] p-7 border border-[var(--ja-border-subtle)] max-w-md w-[calc(100%-2rem)] backdrop:bg-black/40",
       "states": [
         "閉じている",
         "開いている",
@@ -1741,7 +1885,7 @@
         "JW-03"
       ],
       "tokens": "画面の下・中央。動きは「動きを減らす」でフェードだけ（AX-18）",
-      "tailwind": "fixed inset-x-0 bottom-4 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-lg px-4 py-3 bg-[var(--ja-ink)] text-[var(--ja-bg)] shadow-lg motion-safe:animate-[toast-in_200ms_ease-out] motion-reduce:animate-[fade-in_150ms]",
+      "tailwind": "fixed inset-x-0 bottom-4 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-full px-5 py-2 bg-[var(--ja-ink)] text-[var(--ja-bg)] motion-safe:animate-[toast-in_200ms_ease-out] motion-reduce:animate-[fade-in_150ms]",
       "states": [
         "非表示",
         "表示",
@@ -1767,8 +1911,8 @@
       "copy": [
         "JW-09"
       ],
-      "tokens": "つまみの部品は 51×31px（iOS 相当）、押せる範囲は行全体で 44px 以上。地の色はオン＝--ja-accent、オフ＝--ja-border-control（地と3:1以上）",
-      "tailwind": "relative inline-flex h-[31px] w-[51px] shrink-0 rounded-full border-2 border-transparent bg-[var(--ja-border-control)] aria-checked:bg-[var(--ja-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)]",
+      "tokens": "つまみの部品は 51×31px（iOS 相当）、押せる範囲は行全体で 44px 以上。地の色はオン＝--ja-primary、オフ＝--ja-border-control（地と3:1以上）",
+      "tailwind": "relative inline-flex h-[31px] w-[51px] shrink-0 rounded-full border-2 border-transparent bg-[var(--ja-border-control)] aria-checked:bg-[var(--ja-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ja-focus)]",
       "states": [
         "オフ",
         "オン",
@@ -1794,8 +1938,8 @@
         "JW-03",
         "JW-10"
       ],
-      "tokens": "左に4pxの帯＋アイコン。地は種類ごとの -surface、文字は --ja-ink（色の付いた文字にしない）",
-      "tailwind": "flex gap-3 rounded-lg border-l-4 p-4 text-[var(--ja-ink)]",
+      "tokens": "左に4pxの帯＋アイコン。地は種類ごとの -surface、文字は --ja-ink（色の付いた文字にしない）。案内（info）の帯は主の色",
+      "tailwind": "flex gap-3 rounded-xl border-l-4 px-4 py-3.5 text-[var(--ja-ink)]",
       "states": [
         "info",
         "warning",
@@ -1821,8 +1965,8 @@
         "JW-06",
         "JW-25"
       ],
-      "tokens": "中央寄せ。絵は 96px まで。説明は2行まで",
-      "tailwind": "grid place-items-center gap-3 py-12 text-center",
+      "tokens": "左揃え（JT-16）。絵は 56px まで。説明は2行まで",
+      "tailwind": "grid justify-items-start gap-3.5 py-14 text-left",
       "states": [
         "初めて（何もない）",
         "検索で0件（条件を変える案内）"
@@ -1843,8 +1987,8 @@
       "copy": [
         "JW-26"
       ],
-      "tokens": "色 --ja-accent、下線の太さ 1px、位置 0.2em 下",
-      "tailwind": "text-[var(--ja-accent)] underline underline-offset-[0.2em] decoration-1 hover:decoration-2",
+      "tokens": "色 --ja-primary、下線の太さ 1px、位置 0.2em 下",
+      "tailwind": "text-[var(--ja-primary)] underline underline-offset-[0.2em] decoration-1 hover:decoration-2",
       "states": [
         "通常",
         "訪問済み（区別するなら）",
@@ -1884,190 +2028,210 @@
       "bg": "bg",
       "kind": "text",
       "use": "本文",
-      "light": 16.83,
-      "dark": 16.9,
+      "light": 16.06,
+      "dark": 13.6,
       "light-more": 21.0,
-      "dark-more": 21.0
+      "dark-more": 18.15
     },
     {
       "fg": "ink",
       "bg": "surface",
       "kind": "text",
       "use": "面の上の本文",
-      "light": 15.46,
-      "dark": 15.1,
-      "light-more": 18.78,
-      "dark-more": 17.38
+      "light": 13.6,
+      "dark": 11.08,
+      "light-more": 17.79,
+      "dark-more": 16.06
     },
     {
       "fg": "ink-muted",
       "bg": "bg",
       "kind": "text",
       "use": "補足の文字",
-      "light": 6.63,
-      "dark": 7.78,
-      "light-more": 11.3,
-      "dark-more": 14.23
+      "light": 6.32,
+      "dark": 7.15,
+      "light-more": 11.54,
+      "dark-more": 12.74
     },
     {
       "fg": "ink-muted",
       "bg": "surface",
       "kind": "text",
       "use": "面の上の補足",
-      "light": 6.09,
-      "dark": 6.95,
-      "light-more": 10.1,
-      "dark-more": 11.77
+      "light": 5.35,
+      "dark": 5.83,
+      "light-more": 9.77,
+      "dark-more": 11.27
     },
     {
-      "fg": "accent",
+      "fg": "primary",
       "bg": "bg",
       "kind": "text",
       "use": "リンクの文字",
-      "light": 5.38,
-      "dark": 6.52,
-      "light-more": 7.65,
-      "dark-more": 10.59
+      "light": 9.17,
+      "dark": 6.53,
+      "light-more": 12.67,
+      "dark-more": 10.7
     },
     {
-      "fg": "on-accent",
-      "bg": "accent",
+      "fg": "primary",
+      "bg": "surface",
+      "kind": "text",
+      "use": "面の上のリンク",
+      "light": 7.76,
+      "dark": 5.33,
+      "light-more": 10.73,
+      "dark-more": 9.46
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary",
       "kind": "text",
       "use": "主ボタンの文字",
-      "light": 5.38,
-      "dark": 6.63,
-      "light-more": 7.65,
-      "dark-more": 10.59
+      "light": 9.17,
+      "dark": 6.53,
+      "light-more": 12.67,
+      "dark-more": 12.38
     },
     {
       "fg": "on-danger",
       "bg": "danger",
       "kind": "text",
       "use": "削除ボタンの文字",
-      "light": 6.04,
-      "dark": 7.09,
-      "light-more": 8.16,
-      "dark-more": 10.34
-    },
-    {
-      "fg": "danger",
-      "bg": "bg",
-      "kind": "text",
-      "use": "エラー文の文字（使うなら）",
-      "light": 6.04,
-      "dark": 6.63,
-      "light-more": 8.16,
-      "dark-more": 10.34
+      "light": 6.54,
+      "dark": 7.03,
+      "light-more": 9.12,
+      "dark-more": 12.29
     },
     {
       "fg": "ink",
       "bg": "danger-surface",
       "kind": "text",
-      "use": "エラーの面の文字",
-      "light": 14.73,
-      "dark": 14.02,
-      "light-more": 17.27,
-      "dark-more": 17.87
+      "use": "失敗の面の文字",
+      "light": 13.69,
+      "dark": 12.17,
+      "light-more": 16.5,
+      "dark-more": 17.57
     },
     {
       "fg": "ink",
       "bg": "warning-surface",
       "kind": "text",
       "use": "注意の面の文字",
-      "light": 15.36,
-      "dark": 12.21,
-      "light-more": 18.38,
-      "dark-more": 16.05
+      "light": 14.52,
+      "dark": 10.73,
+      "light-more": 18.01,
+      "dark-more": 15.46
     },
     {
       "fg": "ink",
       "bg": "success-surface",
       "kind": "text",
       "use": "完了の面の文字",
-      "light": 14.82,
-      "dark": 13.08,
-      "light-more": 17.49,
-      "dark-more": 16.74
+      "light": 14.0,
+      "dark": 10.48,
+      "light-more": 17.1,
+      "dark-more": 16.01
     },
     {
       "fg": "ink",
       "bg": "info-surface",
       "kind": "text",
       "use": "案内の面の文字",
-      "light": 14.77,
-      "dark": 13.86,
-      "light-more": 17.39,
-      "dark-more": 17.48
+      "light": 13.65,
+      "dark": 10.32,
+      "light-more": 16.57,
+      "dark-more": 15.83
     },
     {
       "fg": "border-control",
       "bg": "bg",
       "kind": "ui",
       "use": "入力欄の枠",
-      "light": 3.67,
-      "dark": 4.5,
-      "light-more": 8.8,
-      "dark-more": 10.18
+      "light": 4.21,
+      "dark": 4.94,
+      "light-more": 8.77,
+      "dark-more": 9.12
     },
     {
       "fg": "border-control",
       "bg": "surface",
       "kind": "ui",
       "use": "面の上の入力欄の枠",
-      "light": 3.37,
-      "dark": 4.02,
-      "light-more": 7.87,
-      "dark-more": 8.42
+      "light": 3.56,
+      "dark": 4.03,
+      "light-more": 7.43,
+      "dark-more": 8.07
     },
     {
       "fg": "focus",
       "bg": "bg",
       "kind": "ui",
       "use": "フォーカスの線",
-      "light": 5.38,
-      "dark": 8.73,
-      "light-more": 7.65,
-      "dark-more": 13.09
+      "light": 9.17,
+      "dark": 6.53,
+      "light-more": 12.67,
+      "dark-more": 10.7
+    },
+    {
+      "fg": "focus",
+      "bg": "surface",
+      "kind": "ui",
+      "use": "面の上のフォーカスの線",
+      "light": 7.76,
+      "dark": 5.33,
+      "light-more": 10.73,
+      "dark-more": 9.46
+    },
+    {
+      "fg": "primary",
+      "bg": "bg",
+      "kind": "ui",
+      "use": "スイッチ（オン）の地",
+      "light": 9.17,
+      "dark": 6.53,
+      "light-more": 12.67,
+      "dark-more": 10.7
     },
     {
       "fg": "accent",
       "bg": "bg",
       "kind": "ui",
-      "use": "スイッチ（オン）の地",
-      "light": 5.38,
-      "dark": 6.52,
-      "light-more": 7.65,
-      "dark-more": 10.59
+      "use": "印（地の上だけで使う）",
+      "light": 3.11,
+      "dark": 5.16,
+      "light-more": 4.82,
+      "dark-more": 8.04
     },
     {
       "fg": "danger",
       "bg": "bg",
       "kind": "ui",
-      "use": "エラーの枠・アイコン",
-      "light": 6.04,
-      "dark": 6.63,
-      "light-more": 8.16,
-      "dark-more": 10.34
+      "use": "失敗の枠・アイコン",
+      "light": 6.54,
+      "dark": 7.03,
+      "light-more": 9.12,
+      "dark-more": 10.62
     },
     {
       "fg": "warning",
       "bg": "bg",
       "kind": "ui",
       "use": "注意のアイコン",
-      "light": 5.1,
-      "dark": 10.28,
-      "light-more": 7.27,
-      "dark-more": 14.75
+      "light": 5.93,
+      "dark": 8.97,
+      "light-more": 8.48,
+      "dark-more": 12.75
     },
     {
       "fg": "success",
       "bg": "bg",
       "kind": "ui",
       "use": "完了のアイコン",
-      "light": 5.08,
-      "dark": 8.31,
-      "light-more": 7.58,
-      "dark-more": 13.19
+      "light": 5.1,
+      "dark": 7.76,
+      "light-more": 7.8,
+      "dark-more": 11.79
     }
   ]
 }
