@@ -1,0 +1,186 @@
+{
+  "version": "1.0.0",
+  "status": "approved-design-reference",
+  "approved_on": "2026-12-06",
+  "author": "Gやん / ChatGPT",
+  "scope": "全AI共通の作業報告HTML（調査資料への一般化は別途判断）",
+  "human_reference": "index.html",
+  "operational_authority": "https://github.com/azmok/ai-brains/blob/main/common/reporting.md",
+  "implementation": "azmok/ai-brains/tools/report",
+  "purpose": "報告を読み、理解し、比較し、判断して、次の行動を決められるようにする",
+  "content_order": [
+    "題・作成者・日付・実際の状態",
+    "結論1〜2文（未確認・失敗も）",
+    "あずまがやること（番号、理由、なければやることなし）",
+    "1. やったこと（番号）",
+    "注意（失敗・リスク・未確認を常時明示）",
+    "2. まだやってないこと（必要時）",
+    "3. 確認（必要時、1〜2問、選択肢と根拠、返事コピー）",
+    "検証記録（詳細は折りたたみ）"
+  ],
+  "principles": [
+    {
+      "id": "purpose",
+      "rule": "結論と受信者の行動を先に設計する"
+    },
+    {
+      "id": "mental-model",
+      "rule": "関係を見せて概念モデルを作る。矢印は実際の関係に対応させる"
+    },
+    {
+      "id": "visual-hierarchy",
+      "rule": "重要度を文字サイズ・ウェイト・余白・位置で表す。1画面の主役は1つ"
+    },
+    {
+      "id": "economy",
+      "rule": "不要な反復や装飾は除き、重要な条件や根拠は消さない"
+    },
+    {
+      "id": "context",
+      "rule": "必要な補足を使用地点に置く。詳細は段階的に開示する"
+    },
+    {
+      "id": "agency",
+      "rule": "選択肢と理由、操作の結果、失敗時の代替手段を示す"
+    },
+    {
+      "id": "accessibility",
+      "rule": "色・動きだけで意味を示さず文字・形・状態を併用。キーボードとタッチ、狭い画面、ライト・ダーク、動きの軽減設定に配慮する"
+    }
+  ],
+  "visual_tokens": {
+    "dark": {
+      "bg": "#000",
+      "fg": "#f5f5f5",
+      "muted": "#afafaf",
+      "line": "#262626",
+      "border": "#333",
+      "surface": "#171717",
+      "inner": "#222",
+      "accent": "#a5a3ff",
+      "teal": "#73c9b5",
+      "green": "#82c98d",
+      "amber": "#efbd75",
+      "red": "#ff9d96",
+      "blue": "#91b6f9"
+    },
+    "light": {
+      "bg": "#fff",
+      "fg": "#101113",
+      "muted": "#626367",
+      "line": "#e8e8ea",
+      "border": "#dcdde0",
+      "surface": "#f6f6f7",
+      "inner": "#ededf0",
+      "accent": "#514cba",
+      "teal": "#17796c",
+      "green": "#237b3c",
+      "amber": "#986009",
+      "red": "#b72d25",
+      "blue": "#205eb4"
+    },
+    "type_px": {
+      "title": 28,
+      "heading": 22,
+      "body": 17,
+      "caption": 15,
+      "small": 13,
+      "metric": 34
+    },
+    "space_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      44
+    ],
+    "radius_px": [
+      10,
+      14,
+      20,
+      999
+    ],
+    "width": {
+      "outer_max_px": 744,
+      "mobile_gutter_px": 16,
+      "desktop_gutter_px": 24
+    },
+    "visual_rules": [
+      "1列の読み物。区切り線と余白で構造を表す",
+      "カードは意味のある一まとまりの図・操作・進捗のみ。件数カードを上に並べない",
+      "色は意味のある強調、状態、図の区別に限定。既存ナビのトークンと操作を保護",
+      "データ・グラフ・ラベル・凡例・出典・単位の整合。例示は例示と明記"
+    ]
+  },
+  "patterns": [
+    {
+      "id": "report-compare",
+      "when": "同一対象の変更前後・同じ比較軸",
+      "visual": "同じ尺度で前・後を並べ、全体比較を初期表示。切替は前/後/比較",
+      "interaction": "選んだ表示だけ変える。内容と尺度は不変",
+      "implementation": "Table（比較モード）または BeforeAfter（実画像）",
+      "avoid": "関係のない二項目・根拠のない優劣"
+    },
+    {
+      "id": "report-explore-flow",
+      "when": "構成・データの流れ・各要素の役割",
+      "visual": "ラベル付きノード、矢印、役割と境界を明示",
+      "interaction": "ノードを操作して補足説明を表示。要素名・主要関係は常時表示",
+      "implementation": "Panel + Flow + Node（詳細付き）",
+      "avoid": "根拠のない通信経路、必須情報を隠す"
+    },
+    {
+      "id": "report-metric",
+      "when": "測定結果の大きさ・傾向",
+      "visual": "結論となる値＋比較基準＋必要時グラフ・正確な数値表",
+      "interaction": "数値表を開ける、グラフの点を確認できる",
+      "implementation": "Chart / Table",
+      "avoid": "件数カードの羅列、無根拠な改善率"
+    },
+    {
+      "id": "report-progress",
+      "when": "実際の検証・作業状態",
+      "visual": "完了と全体、各項目の状態・証拠、必要なら進捗バー",
+      "interaction": "補足の記録だけ折りたたむ",
+      "implementation": "Progress + Check",
+      "avoid": "未確認を完了、進捗を品質点とみなす"
+    },
+    {
+      "id": "report-decision",
+      "when": "本人の判断が必要",
+      "visual": "質問、同じ物差しで比較、推奨理由・不利益",
+      "interaction": "選択状態→返事生成・コピー。自動実行しない",
+      "implementation": "Ask + Button / @CopyToClipboard",
+      "avoid": "AIができる作業を依頼、勝手な確定"
+    },
+    {
+      "id": "report-disclosure",
+      "when": "詳細ログ・技術的補足",
+      "visual": "要旨は常時表示、詳細は開閉",
+      "interaction": "開閉が状態とラベルで分かる",
+      "implementation": "既存の検証欄、グラフ数値表、Nodeの詳細",
+      "avoid": "リスク・未確認・重要条件を隠す"
+    }
+  ],
+  "navigation_protected": {
+    "initial": "すべて",
+    "tab_source": "本文見出し自動生成",
+    "touch": "左=次、右=前、端で停止、60px以上・700ms以下・横/縦比1.6以上、左右20pxの端と横スクロール領域・入力を除外",
+    "desktop": "左クリック=前、右クリック=次、Ctrl+右クリック=メニュー、矢印キー、文字選択・ダブルクリック・入力などを除外",
+    "help": "端末別案内と?ボタンを維持",
+    "production_source": "ai-brains/tools/report/src/main.tsx と coach.tsx は変更しない"
+  },
+  "acceptance": [
+    "すべて/各見出しと左右スワイプを保つ",
+    "最初に結論と必要な行動が分かる",
+    "表示を切り替えても事実・数値が変わらない",
+    "操作の状態を文字と形で理解できる",
+    "未確認・注意を常時明示",
+    "320px〜PC幅で本文がはみ出さない（表は必要なら横スクロール）",
+    "ライト・ダーク、キーボード、タッチ、Reduced Motion",
+    "HTML単体で動作、外部AI API不要、秘密を含まない"
+  ],
+  "reference_note": "index.html はあずまが承認した架空の報告書デザイン試作。実際の成果や測定値ではない。正式な報告生成ツールの実装状況は ai-brains の仕様とコードを参照。"
+}
