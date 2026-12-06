@@ -1062,7 +1062,7 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
     const gl=gr.left+(parseFloat(gs.paddingLeft)||0),gw=gr.width-(parseFloat(gs.paddingLeft)||0)-(parseFloat(gs.paddingRight)||0);
     const pr=prose.getBoundingClientRect(),rail=document.querySelector('.rail');
     const railLeft=rail&amp;&amp;getComputedStyle(rail).position==='sticky'&amp;&amp;rail.getBoundingClientRect().right&lt;=pr.left+1;
-    const tp=[...prose.querySelectorAll('section&gt;p')].find(p=&gt;p.offsetWidth),fs=parseFloat(getComputedStyle(prose).fontSize)||16,mm=+getComputedStyle(grid).getPropertyValue('--m')||35;
+    const tp=[...prose.querySelectorAll('section&gt;p:not(.lead)')].find(p=&gt;p.offsetWidth),fs=parseFloat(getComputedStyle(prose).fontSize)||16,mm=+getComputedStyle(grid).getPropertyValue('--m')||35;
     const tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:mm*fs);
     const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
     const target=Math.max(tw,vw*mwp/100);
@@ -1213,7 +1213,7 @@ function typePanel(){
  const L=S.lay,v=window.swissTypeMetrics,pr=document.querySelector('.prose');
  for(const b of $('ly-type').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===L.type&amp;&amp;(!b.dataset.m||+b.dataset.m===L.m)));
  $('ly-grid-sync').checked=L.gridSync;
- if(v&amp;&amp;pr){const st=getComputedStyle(pr),fs=parseFloat(st.fontSize)||v.fs,lh=parseFloat(st.lineHeight)||v.L,ls=parseFloat(st.letterSpacing)||0;
+ if(v&amp;&amp;pr){const st=getComputedStyle([...pr.querySelectorAll('section&gt;p:not(.lead)')].find(p=&gt;p.offsetWidth)||pr),fs=parseFloat(st.fontSize)||v.fs,lh=parseFloat(st.lineHeight)||v.L,ls=parseFloat(st.letterSpacing)||0;
  $('ly-type-info').textContent='本文 '+fs.toFixed(2)+'px / 行高 '+lh.toFixed(2)+'px（'+(lh/fs).toFixed(3)+'em） / 字間 '+(ls/fs).toFixed(4)+'em ・半行 '+S.pg.B+'px';}
 }
 window.swissTypeGrid=v=&gt;{if(S.lay.gridSync){S.pg.B=v.q;S.pg.off=Math.min(S.pg.off,v.q-1);$('snaplbl').textContent='スナップ（B='+v.q+'px）';syncNums()}typePanel()};
@@ -1229,8 +1229,8 @@ function applyLay(){
   if(window.parent!==window)parent.postMessage({type:'sgcs-type-layout',layout:{...L}},'*');
 }
 function layInfo(){
-  const pr=document.querySelector('.prose'),fs=parseFloat(getComputedStyle(pr).fontSize)||16,ls=parseFloat(getComputedStyle(pr).letterSpacing)||0;
-  const tp=[...pr.querySelectorAll('section&gt;p')].find(p=&gt;p.offsetWidth),px=Math.round(tp?tp.getBoundingClientRect().width:Math.min(pr.getBoundingClientRect().width,S.lay.m*fs)),chars=Math.round(px/(fs+ls));
+  const pr=document.querySelector('.prose'),tp=[...pr.querySelectorAll('section&gt;p:not(.lead)')].find(p=&gt;p.offsetWidth),st=getComputedStyle(tp||pr),fs=parseFloat(st.fontSize)||16,ls=parseFloat(st.letterSpacing)||0;
+  const px=Math.round(tp?tp.getBoundingClientRect().width:Math.min(pr.getBoundingClientRect().width,S.lay.m*fs)),chars=Math.round(px/(fs+ls));
   const capped=px&lt;S.lay.m*fs-2;$('ly-mi').textContent=`いまの本文: ${px}px・和文で1行 約${chars}字`+(capped?`。${S.lay.m}em は画面${innerWidth&gt;1100?'（右端の段）':''}の幅を超えるので、ここで止まっている`:'')+'（目安 20〜40字、ちょうどいいのは 30〜35字）';
   {const pr2=document.querySelector('.prose'),g=k=&gt;parseFloat(pr2.style.getPropertyValue(k))||0,vw=document.documentElement.clientWidth,fw=g('--fw'),mw=g('--mw'),tw=g('--tw');
    const pc=x=&gt;Math.round(x/vw*100);
@@ -1526,7 +1526,7 @@ function applyRules(){
   edStyle.textContent=rulesCSS(true);gfSyncRules();
   const ks=Object.keys(rules);
   $('elist').innerHTML=ks.length?ks.map(s=&gt;`&lt;li&gt;&lt;span class=&quot;nm mono&quot;&gt;${esc(s)}&lt;small&gt;${esc(Object.entries(rules[s]).map(([p,v])=&gt;p+': '+v).join('; '))}&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;act&quot;&gt;&lt;button class=&quot;sb&quot; data-a=&quot;sel&quot; data-s=&quot;${esc(s)}&quot;&gt;選ぶ&lt;/button&gt;&lt;button class=&quot;sb&quot; data-a=&quot;del&quot; data-s=&quot;${esc(s)}&quot;&gt;削除&lt;/button&gt;&lt;/span&gt;&lt;/li&gt;`).join(''):'&lt;li&gt;&lt;span class=&quot;nm&quot;&gt;&lt;small&gt;まだない&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;';
-  snapLater();drawHL();if(xsrc==='cur')showCode();
+  layInfo();typePanel();snapLater();drawHL();if(xsrc==='cur')showCode();
 }
 let hlq=0;
 function drawHL(){if(hlq)return;hlq=requestAnimationFrame(()=&gt;{hlq=0;
@@ -2111,7 +2111,7 @@ function swissTypeCompute(vw,available,m=35,mode='balanced'){
  if(legacy){fs=clamp(14.5+1.5*(vw-360)/408,14.5,16);ls=.01+.02*(16/fs-1);const cpl=Math.min(available,m*fs)/fs;L=2*Math.round(fs*(1.55+.25*clamp((cpl-20)/16))/2)}
  else{fs=Math.round(4*((mode==='readable'?16:14+2*t)+2*desk))/4;ls=.01*clamp((A-350)/210);const N=Math.min(available,m*fs)/(fs*(1+ls)),extra=2*clamp((m-35)/5)*clamp((N-30)/9);L=2*Math.round(((mode==='readable'?26+2*t:22+6*t)+4*desk+extra)/2)}
  const q=L/2,measure=Math.min(available,m*fs);
- return {fs,ls,L,q,measure,cpl:measure/(fs*(1+ls)),h2:legacy?42:Math.max(36,Math.round(42/q)*q),h3:legacy?28:Math.max(24,Math.round(28/q)*q)};
+ return {fs,ls,L,q,measure,cpl:measure/(fs*(1+ls)),h2:legacy?42:Math.max(Math.ceil(36/q),Math.round(42/q))*q,h3:legacy?28:Math.max(Math.ceil(24/q),Math.round(28/q))*q};
 }
 (function(){const de=document.documentElement;let tm;
 function swissType(){
