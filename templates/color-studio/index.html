@@ -282,6 +282,8 @@ thead th{font-family:var(--lat);font-weight:700;box-shadow:inset 0 -2px 0 var(--
 tbody th{font-weight:700}
 tfoot td,tfoot th{color:var(--mute);box-shadow:none;font-size:var(--fz13)}
 td.n,th.n{text-align:right;white-space:nowrap}
+/* 表の文字は語のまとまりで折る（1文字ずつ縦に並ばないように）。見出しの行は折らない。入り切らないときは表ごと横スクロール（クラやん 2026-12-08） */
+.tbl th,.tbl td{word-break:keep-all;word-break:auto-phrase;line-break:strict}.tbl thead th{white-space:nowrap}.tbl td.n{white-space:normal}
 col.hl{background:color-mix(in srgb,var(--gr) 7%,transparent)}
 /* sidenotes: float into columns 10–12 */
 .note{float:right;clear:right;width:calc(50% - var(--G)/2);margin:0 calc(-50% - var(--G)/2) var(--b) 0;font:400 var(--fz13)/21px var(--jp);color:var(--mute);position:relative}
@@ -1138,8 +1140,11 @@ function pgRender(){
 }
 function snapSections(){
   const els=[...document.querySelectorAll('body&gt;header,body&gt;main,body&gt;section,body&gt;footer,.prose h2,.prose h3'+(S.lay.gridSync&amp;&amp;S.lay.type!=='legacy'?',.prose section&gt;p':''))];
+  /* 吸着をやり直すあいだ画面が動かないように（クラやん 2026-12-08）：画面の上から3割の所の要素の位置を覚えて戻す。ブラウザのスクロール固定（overflow-anchor）はこの間だけ止める */
+  const de=document.documentElement,at=document.elementFromPoint(innerWidth/2,innerHeight*.3),an=at&amp;&amp;!inUI(at)?{el:at,y:at.getBoundingClientRect().top}:null;de.style.overflowAnchor='none';
   for(const e of els)e.style.marginTop='';
   if(S.pg.snap){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem&gt;.5&amp;&amp;B-rem&gt;.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;e.style.marginTop=r2(m+B-rem)+'px'}}}
+  if(an&amp;&amp;an.el.isConnected){const d=an.el.getBoundingClientRect().top-an.y;if(Math.abs(d)&gt;.5)scrollBy(0,d)}requestAnimationFrame(()=&gt;{de.style.overflowAnchor=''});
   pgRender();drawHL();
 }
 const snapLater=()=&gt;{clearTimeout(snapLater.k);snapLater.k=setTimeout(snapSections,90)};
