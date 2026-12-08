@@ -210,3 +210,11 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 
 - 記事（srcdoc）の中に `<script id="table-fit">` を入れた。`.tbl` と `.noe-table` の表で、列の中身（見出しの行と colspan のセルは除く）が全部 5 文字以下なら、その列は折らずに一番長い文字の幅にする。中身は `templates/table-fit/table-fit.js` と同じ。直すときは3か所（元・記事エディター・この srcdoc）をそろえる。
 - 確かめたこと（Chromium・Playwright、390・1280）：記事エディターの「段」「生年」の列が1行のまま、Color Studio の記事の中でも同じ12個のセルに付く、JS 例外0。
+
+## Google Fonts の一覧が取れない — クラやん（2026-12-08）
+
+- 症状：記事の「Google Fonts」で「Googleの公開カタログを取得」を押すと「取得できなかった：Failed to fetch」。
+- 原因：`https://fonts.google.com/metadata/fonts` は `Access-Control-Allow-Origin` を返さないので、ブラウザのページからは CORS で必ず断られる（curl では取れる）。書体本体（fonts.googleapis.com の CSS・fonts.gstatic.com）は CORS 可で、読み込み・保存は前から動いていた。
+- 直し方：公開の一覧は Fontsource の API（`https://api.fontsource.org/v1/fonts`、CORS 可・キー不要）から取る。`type` が `google` の書体だけ（アイコンは除く）を、いつもの Google Fonts の一覧の形にして読み込む。書体本体はこれまでどおり Google Fonts から。Fontsource が取れないときだけ Google の公開カタログを試す。公式 Developer API（キー入力）と JSON の読み込みはそのまま。
+- 確かめたこと（Chromium・Playwright）：一覧の取得 → 1987 書体。Dela Gothic One を選んでプレビュー → 本文に適用（116 要素、`document.fonts.check` で読み込み済み、見た目も変わる）→ 再読み込み後もウェイト本体は IndexedDB から戻る。JS 例外0。
+- キーや秘密の値は要らない。公式 API を使いたいときだけ、あずまが Google Cloud で Web Fonts Developer API のキーを作る（AI ではできない：あずまの Google アカウントが要る）。
