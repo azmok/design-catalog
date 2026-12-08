@@ -4,6 +4,7 @@
 
 1. 全プロジェクト共通のルールは ai-brains（`azmok/ai-brains`。クラウドでは `../ai-brains`）の `CLAUDE.md` から読む。読めないときは黙って進めず、あずまに伝える
 2. このリポジトリの仕様は `spec/ai/SPEC.md` を読む
+3. 共通の入口は `node scripts/ai-learning.mjs`（`sync`＝教訓と引き継ぎ・`report <報告.oui>`＝報告の HTML・`now`＝日本時間・`record`＝ミスの記録）。noe-shiftica と同じ中身
 
 ## 必ずやること
 
