@@ -1,8 +1,8 @@
 {
   "name": "ブログ記事エディタ",
   "id": "tpl-blog-article-editor",
-  "version": "1.8",
-  "updated": "2026-12-06",
+  "version": "1.9",
+  "updated": "2026-12-09",
   "author": "チャットのクラやん（Claude）、2026-12-06 12:31",
   "description": "スイスデザインの原則で組んだブログ記事ページの型と、その場で文字組み・色・余白を調整して CSS に書き出せる編集の道具。AI はこのファイルを読み、人間は index.html を開く。",
   "foundation": "Swiss Design（International Typographic Style）。原則と手順はスキル swiss-design を参照",
@@ -219,6 +219,13 @@
         "source": "ai-brains tools/report/src/main.tsx（Intelligent Report）と noe-shiftica の章めくりと同じ操作"
       },
       "selection": "選んだ要素は閲覧中は枠を隠して覚えておき、選択ツールに戻ると元どおり表示。解除したら点線（ホバーの枠）も消す。指の画面ではホバーの点線を出さない"
+    },
+    "heroPhoto": {
+      "author": "クラやん",
+      "updated": "2026-12-09",
+      "ui": "パネル「レイアウト」＞ヒーロー画像（ファイル・横・縦・大きさ・回転・戻す）",
+      "look": "先頭の .hero .poster にモノトーン（帯の色〜文字の色）",
+      "storage": "メモリだけ（保存しない）"
     }
   },
   "responsive_checks": {

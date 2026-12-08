@@ -75,6 +75,7 @@ html{font-size:var(--fs,16px)}
 .hero hgroup p{margin:var(--B) 0 0;max-width:34em;font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";color:rgba(255,255,255,.88)}
 .poster{grid-column:10/-1;grid-row:2/4;align-self:stretch;min-height:280px}
 .poster svg{width:100%;height:100%;display:block}
+#hp-file{display:block;width:100%;font-size:12px;margin:0 0 8px}
 .hmeta{grid-column:1/10;display:flex;flex-wrap:wrap;gap:var(--b) calc(var(--G)*2);margin:0;font:500 var(--fz13)/21px var(--lat)}
 .hmeta div{display:grid;grid-template-rows:auto auto;align-content:start;gap:0}
 .hmeta dt{opacity:.65}
@@ -902,6 +903,14 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
         <div class="g2" style="margin-top:8px"><span class="lbl">揃え</span><div class="sg" id="ly-al" style="justify-self:end"><button data-v="right">右へ広げる</button><button data-v="center">中央</button></div></div>
         <p class="msg" style="margin-top:0">図・画像・動画・コード・表を、縦向きでも横向きでも「画面の幅の％」にする。本文より狭くはならず、右端は近い段の端にそろえる。PC では左の目次と右端の段の間で止まる。iPad やスマホでは、図は 100% で画面の端から端まで、コードと表はページの余白の内側まで。図は画面の高さ（上下の余白は B=28px 単位）にも収める。</p>
       </details>
+      <details class="grp" open><summary>ヒーロー画像<span class="sp"></span><button class="sb" id="hp-reset" type="button">戻す</button></summary>
+        <input id="hp-file" type="file" accept="image/*" aria-label="ヒーロー画像を読み込む">
+        <div class="g2"><label class="fld"><span class="fl" data-scrub="hp-x">横</span><input id="hp-x" inputmode="decimal" autocomplete="off"><em>%</em></label>
+          <label class="fld"><span class="fl" data-scrub="hp-y">縦</span><input id="hp-y" inputmode="decimal" autocomplete="off"><em>%</em></label></div>
+        <div class="g2" style="margin-top:8px"><label class="fld"><span class="fl" data-scrub="hp-s">大きさ</span><input id="hp-s" inputmode="decimal" autocomplete="off"><em>%</em></label>
+          <label class="fld"><span class="fl" data-scrub="hp-r">回転</span><input id="hp-r" inputmode="decimal" autocomplete="off"><em>°</em></label></div>
+        <p class="msg" id="hp-msg">読み込んだ画像を、先頭のポスターの位置にモノトーン（帯の色〜文字の色）で出す。画像は保存しない（開き直すと元の図に戻る）。「戻す」で調整を戻し、もう一度押すと画像を外す。</p>
+      </details>
       <p class="msg" id="ly-now"></p>
     </div>
 
@@ -1221,6 +1230,24 @@ function buildLay(){
   $('ly-wp').onclick=e=>{const b=e.target.closest('button');if(b){lay('mw',+b.dataset.v,'メディア幅');syncNums()}};
   addEventListener('resize',()=>{clearTimeout(layInfo.k);layInfo.k=setTimeout(layInfo,120)});
 }
+/* ヒーロー画像（クラやん 2026-12-09）：Color Studio のポスターで画像を読み込んだ時と同じく、モノトーンにしてポスターの位置に置き、横・縦・大きさ・回転を調整する。画像はメモリだけに持つ */
+const HP={src:'',x:0,y:0,s:100,r:0},HP0={x:0,y:0,s:100,r:0};
+function heroPhoto(){const fig=document.querySelector('.hero .poster');if(!fig)return;if(!heroPhoto.orig)heroPhoto.orig=fig.innerHTML;
+  if(!HP.src){fig.innerHTML=heroPhoto.orig;return}
+  const hero=fig.closest('.hero'),cs=getComputedStyle(hero),rgb=c=>(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(v=>(+v/255).toFixed(3));
+  const lo=rgb(cs.backgroundColor),hi=rgb(cs.color),fn=['R','G','B'].map((k,i)=>`<feFunc${k} type="table" tableValues="${lo[i]} ${hi[i]}"/>`).join('');
+  const href=HP.src.replace(/"/g,'%22');
+  fig.innerHTML=`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><filter id="hp-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>${fn}</feComponentTransfer></filter></defs>`+
+    `<g transform="translate(${150+HP.x*3} ${200+HP.y*4}) rotate(${HP.r}) scale(${HP.s/100})"><image href="${href}" x="-150" y="-200" width="300" height="400" preserveAspectRatio="xMidYMid meet" filter="url(#hp-mono)"/></g></svg>`}
+function buildHeroPhoto(){const on=()=>!!HP.src,set=k=>v=>{HP[k]=Math.round(v);heroPhoto()};
+  reg('hp-x',{label:'ヒーロー画像の横',min:-100,max:100,step:1,on,get:()=>HP.x,set:set('x')});
+  reg('hp-y',{label:'ヒーロー画像の縦',min:-100,max:100,step:1,on,get:()=>HP.y,set:set('y')});
+  reg('hp-s',{label:'ヒーロー画像の大きさ',min:10,max:400,step:1,on,get:()=>HP.s,set:set('s')});
+  reg('hp-r',{label:'ヒーロー画像の回転',min:-180,max:180,step:1,on,get:()=>HP.r,set:set('r')});
+  $('hp-file').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f||!/^image\//.test(f.type)){$('hp-msg').textContent='画像のファイルを選んで。';return}
+    const rd=new FileReader();rd.onload=()=>{if(typeof rd.result!=='string')return;HP.src=rd.result;Object.assign(HP,HP0);heroPhoto();syncNums();$('hp-msg').textContent=`読み込んだ：${f.name}（保存はしない）`};rd.readAsDataURL(f)};
+  $('hp-reset').onclick=e=>{e.preventDefault();if(e.shiftKey||!HP.src||(HP.x===0&&HP.y===0&&HP.s===100&&HP.r===0)){HP.src='';$('hp-file').value='';$('hp-msg').textContent='元の図に戻した。'}Object.assign(HP,HP0);heroPhoto();syncNums()};
+  new MutationObserver(()=>{if(HP.src){clearTimeout(heroPhoto.k);heroPhoto.k=setTimeout(heroPhoto,60)}}).observe(document.documentElement,{attributes:true,attributeFilter:['style','data-theme','class']})}
 const okLay=l=>l&&typeof l==='object';
 function readLay(l){if(!okLay(l))return;for(const k of Object.keys(DEF.lay))if(typeof l[k]===typeof DEF.lay[k])S.lay[k]=l[k];if(!['right','center'].includes(S.lay.al))S.lay.al='right';S.lay.type=['balanced','readable','legacy'].includes(l.type)?l.type:'balanced';S.lay.gridSync=typeof l.gridSync==='boolean'?l.gridSync:true}
 
@@ -1762,7 +1789,7 @@ async function capabilities(){
 }
 
 /* ---------- boot ---------- */
-buildPG();buildColors();buildSelColor();buildProps();buildLay();buildDock();buildHist();buildExport();buildFavs();
+buildPG();buildColors();buildSelColor();buildProps();buildLay();buildHeroPhoto();buildDock();buildHist();buildExport();buildFavs();
 initUI();initBars();addGrips();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');
 HS=[{lb:'開始',t:Date.now(),s:snapAll()}];hi=0;renderHist();showCode();
 new ResizeObserver(()=>{clearTimeout(pgRender.k);pgRender.k=setTimeout(()=>{pgRender();drawHL()},80)}).observe(document.body);

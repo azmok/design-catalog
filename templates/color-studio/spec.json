@@ -1,9 +1,9 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.9",
+  "version": "2.10",
   "status": "experimental",
-  "updated": "2026-12-06",
+  "updated": "2026-12-09",
   "author": "Gやん",
   "sourceEditor": {
     "path": "templates/blog-article-editor/index.html",
@@ -218,7 +218,13 @@
     "ui": "Configuration > Poster / Surface",
     "placement": "top of studio preview and top of article (before .hero)",
     "message": "sgcs-poster {svg, surface}",
-    "storage": "localStorage sgcs-poster-v1; photos in memory only"
+    "storage": "localStorage sgcs-poster-v1; photos in memory only",
+    "heroPhoto": {
+      "type": "hero-photo",
+      "when": "Article Editor で Noe Shiftica の記事を選ぶと自動で切り替え、見本の記事に戻すと前の型へ",
+      "image": "data/noe-hero/<slug>.jpg を noe-posts に data URL で埋め込む（tools/noe_posts.py heroes）",
+      "look": "モノトーン（型の文字の色〜地の色）。記事の上のカラーのヒーロー画像は出さない"
+    }
   },
   "typeGridPresets": {
     "version": "1.0",
@@ -291,5 +297,18 @@
     "gridSyncDefault": true,
     "manualOverrides": "existing editor CSS rules take precedence",
     "lab": "../type-grid-lab/index.html"
+  },
+  "articleShell": {
+    "author": "クラやん",
+    "updated": "2026-12-09",
+    "brand": "Noe Shiftica Journal",
+    "hidden": [
+      ".site nav",
+      ".site search",
+      ".hero .crumb",
+      ".hero .sample"
+    ],
+    "toc": "本番の HeadingAnchorBehavior と同じ：smooth scrollIntoView(block:start)・data-heading-active・pushState（srcdoc で失敗したら飛ばす）",
+    "tool": "tools/article_doc.py extract|pack"
   }
 }

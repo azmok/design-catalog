@@ -7,12 +7,17 @@
 2. python tools/noe_posts.py <記事の JSON> <画像の JSON>
    → data/noe-posts.json（AI 用：変換済みの HTML と目次）を書き、index.html の
      <script type="application/json" id="noe-posts"> を作り直す。
+3. python tools/noe_posts.py heroes
+   → 各記事のヒーロー画像を取り、白黒の JPEG（横 1200px まで）にして data/noe-hero/<slug>.jpg に置き、
+     index.html に data URL で埋め込み直す（ポスターの型「記事のヒーロー画像」がモノトーンで使う。ネットが無くても出る）。
+     1 のあとに流す。画像が既にあれば取り直さない（取り直すときは消してから）。
 本番の Noe Shiftica には何も書き込まない（読むだけ）。
 """
 import json, os, re, sys, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDIO = os.path.join(HERE, '..', 'index.html')
 OUT = os.path.join(HERE, '..', 'data', 'noe-posts.json')
+HERO_DIR = os.path.join(HERE, '..', 'data', 'noe-hero')
 esc = lambda s: html.escape(str(s), quote=True)
 
 def text_node(n):
@@ -104,14 +109,41 @@ def main():
     posts = [convert(r, media) for r in rows]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({'source': 'noe-shiftica-db posts (Neon, read only)', 'fetched': sys.argv[3] if len(sys.argv) > 3 else '', 'posts': posts}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    data = json.dumps(posts, ensure_ascii=False).replace('</', '<\\/')
+    embed(posts)
+    for p in posts: print(p['id'], p['published'], len(p['html']), 'chars', len(p['toc']), 'sections', p['title'][:30])
+
+def with_heroes(posts):
+    """data/noe-hero/<slug>.jpg があれば hero.data に data URL を足した写しを返す（JSON の正本には入れない）"""
+    import base64
+    out = []
+    for p in posts:
+        q = json.loads(json.dumps(p)); f = os.path.join(HERO_DIR, f"{p['slug']}.jpg")
+        if os.path.exists(f): q['hero']['data'] = 'data:image/jpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
+        out.append(q)
+    return out
+
+def embed(posts):
+    data = json.dumps(with_heroes(posts), ensure_ascii=False).replace('</', '<\\/')
     s = open(STUDIO, encoding='utf-8').read()
     block = f'<script type="application/json" id="noe-posts">{data}</script>'
     if 'id="noe-posts"' in s: s = re.sub(r'<script type="application/json" id="noe-posts">.*?</script>', lambda m: block, s, count=1, flags=re.S)
     else:
         anchor = '<script id="sgcs-kits">'; assert s.count(anchor) == 1; s = s.replace(anchor, block + anchor, 1)
     open(STUDIO, 'w', encoding='utf-8').write(s)
-    for p in posts: print(p['id'], p['published'], len(p['html']), 'chars', len(p['toc']), 'sections', p['title'][:30])
+
+def heroes():
+    import io, urllib.request
+    from PIL import Image
+    posts = json.load(open(OUT, encoding='utf-8'))['posts']
+    os.makedirs(HERO_DIR, exist_ok=True)
+    for p in posts:
+        url, f = (p.get('hero') or {}).get('url') or '', os.path.join(HERO_DIR, f"{p['slug']}.jpg")
+        if not url.startswith('https://') or os.path.exists(f): continue
+        im = Image.open(io.BytesIO(urllib.request.urlopen(url, timeout=60).read())).convert('L')
+        if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
+        im.save(f, 'JPEG', quality=78, optimize=True, progressive=True)
+        print(p['slug'], im.size, os.path.getsize(f), 'bytes')
+    embed(posts)
 
 if __name__ == '__main__':
-    main()
+    heroes() if sys.argv[1:2] == ['heroes'] else main()
