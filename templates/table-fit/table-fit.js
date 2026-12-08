@@ -100,6 +100,10 @@
       let width, wrap = column.wrap !== false;
 
       if (device === "mobile") {
+        if (!lengths.length) {
+          width = headerWidth + padding;
+          wrap = true;
+        } else {
         const shortLimit = column.shortChars == null ? opts.mobileShortChars : column.shortChars;
         const mixedLimit = column.mixedChars == null ? opts.mobileMixedChars : column.mixedChars;
         if (maxChars <= shortLimit) {
@@ -112,6 +116,7 @@
           width = Math.min(maxContentWidth, opts.mobileMaxWidth - padding) + padding;
           wrap = column.wrap !== false;
         }
+        }
       } else {
         const min = column.minWidth == null ? preset.min : column.minWidth;
         const max = column.maxWidth == null
@@ -121,9 +126,9 @@
         const contentTarget = Math.max(avgWidth * 1.3, p90Width, headerWidth) + padding;
         width = Math.max(min, Math.min(max, contentTarget));
         width = Math.max(width, Math.min(headerFloor, max));
-        if (column.width != null) width = column.width;
         wrap = column.wrap !== false;
       }
+      if (column.width != null) width = column.width;
       if (column.mobileWidth != null && device === "mobile") width = column.mobileWidth;
       if (column.minWidth != null) width = Math.max(width, column.minWidth);
       if (column.maxWidth != null) width = Math.min(width, column.maxWidth);
@@ -199,8 +204,10 @@
         let logicalIndex = 0;
         Array.from(row.cells).forEach(cell => {
           if (logicalIndex === index && (cell.colSpan || 1) === 1) {
-            cell.classList.toggle("tl-wrap", column.wrap);
-            cell.classList.toggle("tl-nowrap", !column.wrap);
+            const isHeader = row.parentElement && row.parentElement.tagName === "THEAD";
+            const shouldWrap = isHeader || column.wrap;
+            cell.classList.toggle("tl-wrap", shouldWrap);
+            cell.classList.toggle("tl-nowrap", !shouldWrap);
           }
           logicalIndex += Math.max(1, cell.colSpan || 1);
         });
