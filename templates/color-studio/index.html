@@ -806,7 +806,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
   @media (hover:none){.ib[data-tip]::after{display:none!important}}
 .ib[data-tip]:hover::after{display:none}
   .opt{top:8px;left:8px;right:8px;transform:none;max-width:none;width:auto}
-  .dock{left:64px!important;right:8px!important;top:auto!important;bottom:8px;width:auto;max-height:52svh}
+  .dock{left:8px!important;right:64px!important;top:auto!important;bottom:8px;width:auto;max-height:52svh}
   .dh{cursor:default}
   .ib{width:40px;height:40px}
   .fld,.tin,.sb{height:34px}
@@ -1667,22 +1667,24 @@ function dragBar(el,o){
   const end=e=&gt;{if(!st||e.pointerId!==st.id)return;const was=st.on;st=null;if(was){el.classList.remove('drag');supUntil=performance.now()+600;o.end()}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
+/* 上の端：Color Studio に埋め込んだときは外の見出し（Color／Article）の下まで。そこに隠れて触れなくならないように */
+const topSafe=()=&gt;(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sgcs-outer-top'))||0)+4;
 function flipRail(){const r=rail.getBoundingClientRect();rail.classList.toggle('flip',r.left+r.width/2&gt;innerWidth/2)}
-function clampRail(){if(!rail.classList.contains('placed'))return;const r=rail.getBoundingClientRect();rail.style.left=Math.round(Math.min(Math.max(4,r.left),Math.max(4,innerWidth-r.width-4)))+'px';rail.style.top=Math.round(Math.min(Math.max(4,r.top),Math.max(4,innerHeight-r.height-4)))+'px';flipRail()}
+function clampRail(){if(!rail.classList.contains('placed'))return;const r=rail.getBoundingClientRect();rail.style.left=Math.round(Math.min(Math.max(4,r.left),Math.max(4,innerWidth-r.width-4)))+'px';rail.style.top=Math.round(Math.min(Math.max(topSafe(),r.top),Math.max(topSafe(),innerHeight-r.height-4)))+'px';flipRail()}
 /* not placed: pin the rail in px so a change of the page height (toolbars showing or hiding) does not slide it under the finger */
 function pinRail(force){
   if(rail.classList.contains('placed'))return clampRail();
-  /* 既定の位置は左下（クラやん 2026-12-08。どの端末でも縦長）。動かしたら placed になり、その位置を覚える */
-  const r=rail.getBoundingClientRect();rail.classList.add('pin');rail.style.left='12px';rail.style.top=Math.max(4,Math.round(innerHeight-r.height-12))+'px';rail.style.right=rail.style.bottom='auto';pinW=innerWidth;flipRail()
+  /* 既定の位置は右下（クラやん 2026-12-08。どの端末でも縦長）。動かしたら placed になり、その位置を覚える */
+  const r=rail.getBoundingClientRect();rail.classList.add('pin');rail.style.left=Math.max(4,Math.round(innerWidth-r.width-12))+'px';rail.style.top=Math.max(topSafe(),Math.round(innerHeight-r.height-12))+'px';rail.style.right=rail.style.bottom='auto';pinW=innerWidth;flipRail()
 }
 function railTouch(){rail.style.touchAction=rail.scrollHeight&gt;rail.clientHeight+1?'pan-y':'none'}
 function resetBars(){rail.classList.remove('placed','flip');rail.style.left=rail.style.top=rail.style.bottom=rail.style.right='';dock.style.left=dock.style.top=dock.style.right=dock.style.width=dock.style.height='';dock.classList.remove('sized');pinRail(true);saveUI();toast('ツールバーとパネルを元の位置に戻した')}
 function initBars(){
   dragBar(rail,{enabled:()=&gt;true,
     start(){const r=rail.getBoundingClientRect();rail.classList.add('placed');rail.classList.remove('pin');rail.style.left=r.left+'px';rail.style.top=r.top+'px';rail.style.bottom=rail.style.right='auto'},
-    move(l,t){rail.style.left=l+'px';rail.style.top=t+'px';flipRail()},end:saveUI});
+    move(l,t){rail.style.left=l+'px';rail.style.top=Math.max(topSafe(),t)+'px';flipRail()},end:saveUI});
   dragBar(dock,{area:t=&gt;!!t.closest('.dh'),enabled:()=&gt;!small(),vis:40,
-    start(){dock.style.right='auto'},move(l,t){dock.style.left=l+'px';dock.style.top=t+'px'},end:saveUI});
+    start(){dock.style.right='auto'},move(l,t){dock.style.left=l+'px';dock.style.top=Math.max(topSafe(),t)+'px'},end:saveUI});
   rail.addEventListener('dblclick',e=&gt;{if(!e.target.closest('button'))resetBars()});
   $('barsreset').onclick=()=&gt;{resetBars();$('helpbox').hidden=true};
   addEventListener('resize',()=&gt;{pinRail();railTouch()});
