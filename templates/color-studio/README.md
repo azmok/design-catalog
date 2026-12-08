@@ -1,4 +1,4 @@
-# COLOR / STUDIO — SGCS v2.9
+# COLOR / STUDIO — SGCS v2.10
 
 Gやん・2026-12-06。独立したブラウザアプリ。Working Copy で Pull し、`index.html` を Textastic のプレビューまたはブラウザで開く。HTML 1ファイル（ブログエディターも内包）。色の生成に外部 API は使わない。元のブログの Google Fonts はネット接続時のみ。
 
@@ -218,3 +218,13 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 - 直し方：公開の一覧は Fontsource の API（`https://api.fontsource.org/v1/fonts`、CORS 可・キー不要）から取る。`type` が `google` の書体だけ（アイコンは除く）を、いつもの Google Fonts の一覧の形にして読み込む。書体本体はこれまでどおり Google Fonts から。Fontsource が取れないときだけ Google の公開カタログを試す。公式 Developer API のキー入力欄と「公式 JSON を読み込む」は、要らなくなったので消した（あずま 2026-12-09）。
 - 確かめたこと（Chromium・Playwright）：一覧の取得 → 1987 書体。Dela Gothic One を選んでプレビュー → 本文に適用（116 要素、`document.fonts.check` で読み込み済み、見た目も変わる）→ 再読み込み後もウェイト本体は IndexedDB から戻る。JS 例外0。
 - キーや秘密の値は要らない。
+
+## ヒーロー画像はポスターの位置にモノトーンで・Noe Shiftica の見た目 — クラやん（2026-12-09）
+
+- ポスターの型に「記事のヒーロー画像（モノトーン）」（`hero-photo`、poster-kit v1.2）を足した。Article Editor で Noe Shiftica の記事を選ぶと自動でこの型に切り替わり、Color Studio の Live composition と記事の先頭のポスターの位置に、ヒーロー画像をモノトーン（型の文字の色〜地の色）で出す。横・縦・大きさ・回転・文字の色は、ほかの型と同じ「記事の先頭の絵」の調整で動く。見本の記事に戻すと、切り替える前の型に戻る。
+- 記事の上に出していたカラーのヒーロー画像（`figure.noe-hero`）は消した。
+- ヒーロー画像は `data/noe-hero/<slug>.jpg`（白黒・幅1200以下・JPEG 78）に置き、`index.html` の `noe-posts` に data URL で埋め込む（文字の色の自動判定とオフラインのため）。作り直しは `python3 tools/noe_posts.py heroes`。`data/noe-posts.json` 自体は変えない。
+- 記事（srcdoc）は常に Noe Shiftica の見た目：見出しのロゴは「Noe Shiftica Journal」（目次の下・フッターも）。サイトのナビ（記事・見出し・グリッド・色・見本帳）、記事内を検索、パンくず、「本番には書き戻さない」などの注記は出さない（見本の記事でも）。
+- 目次と記事内の `#` のリンクは、本番（noe-shiftica の `HeadingAnchorBehavior`）と同じく、なめらかにその見出しへ送り、見出しに `data-heading-active` を付ける。URL の `#` も書き換えを試す（srcdoc の中では書き換えられないことがあり、そのときは黙って飛ばす）。ページめくりの表示のときは、これまでどおりそのページへめくってから送る。
+- srcdoc の取り出しと戻しは `python3 tools/article_doc.py extract <out.html>` / `pack <in.html>`（往復で1バイトも変わらないことを確認）。
+- 確かめたこと（Chromium・Playwright、1280×900）：Noe の記事を選ぶ → 型が hero-photo になりサムネイルも選ばれる、モノトーンで先頭の右に出る、大きさ 70・縦 -15 で動く、見本に戻す → swiss-grid に戻る。ナビ・検索・パンくず・注記の display が none、目次の3つめを押す → 見出しが画面の上（30px）へ、`data-heading-active` 付き。JS 例外0。iPad の Safari 実機は未確認。

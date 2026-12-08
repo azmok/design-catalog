@@ -1,7 +1,7 @@
-/* Poster Kit v1 — 配色トークンで色が変わるポスター8種（クラやん・2026-12-06）
+/* Poster Kit v1 — 配色トークンで色が変わるポスター9種（クラやん・2026-12-06）
  * 依存：TextureKit（texture.js）。立体タイルだけ three.js（window.THREE があれば使う。なければ SVG で描く）。
  *
- *   const svg = await PosterKit.render('swiss-grid', tokens, { photo: { person, building }, texture: 'film' });
+ *   const svg = await PosterKit.render('swiss-grid', tokens, { photo: { person, building, hero }, texture: 'film' });
  *   el.innerHTML = svg;                 // 600×840 の SVG（文字列）
  *
  * tokens は Color Studio の generate() の結果（background・foreground・primary・secondary・tertiary・fourth・muted など）。
@@ -391,6 +391,23 @@
     return frame(p, b, g);
   }
 
+  /* ---------- 9. 記事のヒーロー画像（モノトーン。クラやん 2026-12-09） ----------
+   * 写真は o.photo.hero（記事のヒーロー画像の data URL か URL）。無いときは仮の建物。
+   * 文字色（ink）と紙（paper）の2色に置き換える。横長の画像も切らずに入れる（xMidYMid meet）。
+   * bare（記事の先頭）は地を透かすので、画像の外はページの地になる。 */
+  async function heroPhoto(g, o) {
+    const p = 'pk' + (++uid), c = palette(g), src = (o.photo && o.photo.hero) || svgURL(buildingSVG());
+    const lo = rgb(c.ink).map(v => v / 255), hi = rgb(c.paper).map(v => v / 255);
+    let b = `<defs><filter id="${p}-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
+      ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${lo[i].toFixed(3)} ${hi[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
+    b += text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
+    b += text(30, 128, 'JOURNAL · HERO IMAGE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 });
+    b += `<image href="${src}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
+    b += text(30, 800, 'MONOTONE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 }) + text(570, 800, '12/26', { size: 13, weight: 700, fill: c.ink, family: MONO, anchor: 'end' });
+    b += grainLayer(p, 'film', 0.35);
+    return frame(p, b, g);
+  }
+
   const TYPES = {
     'swiss-grid':  { label: 'スイス：罫線の方眼と大きな文字', render: swissGrid },
     'swiss-arcs':  { label: 'スイス：半円のモジュール', render: swissArcs },
@@ -399,10 +416,11 @@
     'glass':       { label: 'すりガラスのタイル', render: glass },
     'reeded':      { label: '縦縞ガラスのグラデーション', render: reeded },
     'collage':     { label: '網点の人物コラージュ', render: collage, photo: 'person' },
-    'duotone':     { label: '2色刷りの人物と大きい字', render: duotone, photo: 'person' }
+    'duotone':     { label: '2色刷りの人物と大きい字', render: duotone, photo: 'person' },
+    'hero-photo':  { label: '記事のヒーロー画像（モノトーン）', render: heroPhoto, photo: 'hero' }
   };
   // 地を透かせる型（自分の地の色を持たない型）。bare のときだけ透かす
-  const CLEAR = { 'swiss-grid': 1, 'swiss-arcs': 1, 'swiss-photo': 1, duotone: 1 };
+  const CLEAR = { 'swiss-grid': 1, 'swiss-arcs': 1, 'swiss-photo': 1, duotone: 1, 'hero-photo': 1 };
   /* opts.bare：文字と飾りを描かない（記事の先頭・図版用）。地を透かせる型は地の色・パターン・ノイズも描かない（opts.clear:false で地を残す） */
   async function render(type, tokens, opts = {}) {
     const t = TYPES[type] || TYPES['swiss-grid'];
@@ -415,5 +433,5 @@
     if (bare && CLEAR[type]) return c.paper;
     return { glass: mix(c.paper, '#FFFFFF', 0.5), reeded: mix(c.accent, '#000000', 0.55), collage: mix(c.paper, '#BDBDBD', 0.45), tiles: mix(c.paper, '#FFFFFF', 0.6) }[type] || c.paper;
   }
-  root.PosterKit = { version: '1.1', W, H, TYPES, render, field, CLEAR, halftone, placeholders: { building: () => svgURL(buildingSVG()), person: () => svgURL(personSVG()) } };
+  root.PosterKit = { version: '1.2', W, H, TYPES, render, field, CLEAR, halftone, placeholders: { building: () => svgURL(buildingSVG()), person: () => svgURL(personSVG()) } };
 })(typeof window !== 'undefined' ? window : globalThis);
