@@ -269,5 +269,5 @@
     };
   }
   root.TableLayout = { calculate, apply, fit, auto, version: "2.0.0" };
-  root.TableFit = root.TableFit || root.TableLayout;
+  root.TableFit = root.TableLayout;
 })(typeof window !== "undefined" ? window : globalThis);
