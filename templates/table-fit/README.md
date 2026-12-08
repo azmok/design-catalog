@@ -1,9 +1,35 @@
-# table-fit
+# table-fit / TableLayout
 
-表の短い列を折らないための小さな JS（クラやん 2026-12-08）。
+レスポンシブ Table のカラム幅を自動計算する、依存ライブラリなしのブラウザ用 JavaScript。
 
-- 決まり：列の中身（見出しの行と colspan のセルは除く）が全部 5 文字以下なら、その列のセルに `tf-short`（`white-space:nowrap`）を付ける。その列は一番長い文字の幅になる。ほかの列はブラウザに任せる。
-- 理由：スマホで「済み」「12/08」「作業0」のような短いセルが1文字ずつ折れて読めなかった。あずまの方針は「シンプルに。不具合が出たらそのとき考える」。
-- 使い方：`TableFit.auto(document, { selector: '.tbl table' })`。境目は `{ maxChars: 5 }` で変えられる。表の文字が変わったら数え直す。
-- 使っている所：`templates/blog-article-editor/index.html` と `templates/color-studio/index.html` の記事（srcdoc）に、`<script id="table-fit">` としてコピーで入っている。ここを変えたら両方も同じに直す。ai-brains の報告 HTML（`tools/report` の Table）は同じ決まりを React の中で書いている。
-- 試して捨てた案（記録）：列ごとに語のまとまりを詰めて行数を数え、枠に収まる幅を探す仕組み。動いたが重く、あずまがシンプルな方を選んだ。
+- 設計ルール：design-systems/information-design/components/table/README.md
+- AI 用仕様：design-systems/information-design/components/table/spec.md
+- 実装の正本：このディレクトリの table-fit.js
+
+## 使い方
+
+    <div class="table-scroll" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>名前</th><th>説明</th></tr></thead>
+        <tbody><!-- rows --></tbody>
+      </table>
+    </div>
+    <script src="./table-fit.js"></script>
+    <script>
+      TableLayout.auto(document, {
+        selector: ".table-scroll table",
+        columns: [
+          { type: "id" },
+          { type: "text", wrap: false },
+          { type: "longText", wrap: true }
+        ]
+      });
+    </script>
+
+## 方針
+
+- Mobile：短い列は詰め、短文と長文の混在列は5文字幅で長文を折り返す。横スクロール可。
+- Tablet / Desktop：列の性質・実測幅・平均・90パーセンタイルを考慮し、余剰幅を長文列へ優先配分。
+- 表の意味構造は維持し、JS はレイアウトだけを補助する。
+
+既存コードとの互換性のため TableFit.auto() / TableFit.fit() も利用できる。
