@@ -6,8 +6,12 @@
 
 AI 用の仕様（`spec/ai/SPEC.md`・`schema/`）と内容が食い違った場合は、AI 用が正しい。
 
-## ページの型と道具
+## アプリ・部品・ページの型
 
-`templates/` に、カタログの考え方で組んだページの型と編集の道具を置く。1つのフォルダに `index.html`（開いて使う）・`README.md`（説明）・`spec.json`（AI 用）。
+1つのフォルダに `index.html`（開いて使う）・`README.md`（説明）・`spec.json`（AI 用）。分け方の設計は `modular-apps.html`（AI 用は `spec/ai/modular-apps.md`）。
 
-- `templates/blog-article-editor/` — ブログ記事エディタ（スイスデザインのブログ記事の型＋文字組み・色・余白の編集と CSS 書き出し）
+- `apps/article-editor/` — 記事エディター（スイスデザインのブログ記事の型＋文字組み・色・余白の編集と CSS 書き出し。単体で動く正本）
+- `apps/color-studio/` — Color Studio（配色・ポスター・ノイズ。単体で動く）
+- `apps/editorial-studio/` — Editorial Studio（上の2つの統合版。`python scripts/build_apps.py` で組み立てる）
+- `plugins/` — 部品（`poster-kit`・`texture-kit`・`table-fit`）。アプリに埋め込まれて動く
+- `templates/` — ページの型（`intelligent-report`・`type-grid-lab`）

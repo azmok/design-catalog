@@ -1,18 +1,21 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.12",
+  "version": "3.0",
   "status": "experimental",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "author": "Gやん",
   "sourceEditor": {
     "path": "templates/blog-article-editor/index.html",
     "blob": "1d14506039788a29403d3aef07ad8efb0a0f929f",
-    "mode": "embedded source snapshot with token bridge; original unchanged"
+    "mode": "embedded source snapshot with token bridge; original unchanged",
+    "note": "2026-12-10 から Color Studio は記事エディターを持たない。記事エディターの正本は apps/article-editor、統合版は apps/editorial-studio"
   },
   "files": {
     "page": "index.html",
-    "human": "README.md"
+    "human": "README.md",
+    "path": "apps/color-studio/",
+    "was": "templates/color-studio/"
   },
   "config": {
     "familyCount": [
@@ -104,8 +107,7 @@
     }
   },
   "views": [
-    "Color Studio",
-    "Article Editor"
+    "Color Studio"
   ],
   "editor": {
     "preserved": "original editor markup, page paging, layout, inspector, grid, numerical grips, swatches, local library and undo/redo",
@@ -211,10 +213,10 @@
   "poster": {
     "author": "クラやん",
     "kits": [
-      "templates/texture-kit/texture.js",
-      "templates/poster-kit/poster.js"
+      "plugins/texture-kit/texture.js",
+      "plugins/poster-kit/poster.js"
     ],
-    "embed": "templates/color-studio/tools/embed_kits.py",
+    "embed": "python scripts/build_apps.py（<script data-plugin=\"texture-kit|poster-kit\"> の印）",
     "ui": "Configuration > Poster / Surface",
     "placement": "top of studio preview and top of article (before .hero)",
     "message": "sgcs-poster {svg, surface}",
@@ -223,13 +225,15 @@
       "type": "hero-photo",
       "when": "Article Editor で Noe Shiftica の記事を選ぶと自動で切り替え、見本の記事に戻すと前の型へ",
       "image": "data/noe-hero/<slug>.jpg を noe-posts に data URL で埋め込む（tools/noe_posts.py heroes）",
-      "look": "プライマリーの濃淡のモノトーン（段の一番濃い段〜一番淡い段。scale(primary) を明るさで並べた両端）。記事の上のカラーのヒーロー画像は出さない"
+      "look": "プライマリーの濃淡のモノトーン（段の一番濃い段〜一番淡い段。scale(primary) を明るさで並べた両端）。記事の上のカラーのヒーロー画像は出さない",
+      "movedTo": "apps/editorial-studio（記事を選ぶ所と noe-posts は統合版だけ。型「hero-photo」は poster-kit にあり単体でも選べる）"
     },
     "heroAdjust": {
       "updated": "2026-12-09",
       "x_y": "px（範囲 横 ±800・縦 ±600）。幅1000px以上の PC の配置ではそのまま、狭い画面では 幅/1000 倍に縮める",
       "migration": "前の % は P.heroUnit が無いとき 横×12.8・縦×5 で px に置き換える（PC 1280px 基準）",
-      "input": "横・縦・大きさ・回転にスライダーと数値の入力欄（キーボード入力・矢印キー・空欄は元に戻す・範囲外は端に止める）"
+      "input": "横・縦・大きさ・回転にスライダーと数値の入力欄（キーボード入力・矢印キー・空欄は元に戻す・範囲外は端に止める）",
+      "movedTo": "apps/editorial-studio/src/host-link.js（値は sgcs-poster-v1 の hero・heroUnit・prevType に ColorStudio.setPosterExtra で残す）"
     }
   },
   "typeGridPresets": {
@@ -261,7 +265,7 @@
       "tracking": "em",
       "grid": "half line"
     },
-    "formula": "templates/blog-article-editor/index.html#swiss-type",
+    "formula": "apps/article-editor/index.html#swiss-type",
     "anchors": [
       {
         "viewport": 320,
@@ -302,7 +306,7 @@
     ],
     "gridSyncDefault": true,
     "manualOverrides": "existing editor CSS rules take precedence",
-    "lab": "../type-grid-lab/index.html"
+    "lab": "../../templates/type-grid-lab/index.html"
   },
   "articleShell": {
     "author": "クラやん",
@@ -315,8 +319,66 @@
       ".hero .sample"
     ],
     "toc": "本番の HeadingAnchorBehavior と同じ：smooth scrollIntoView(block:start)・data-heading-active・pushState（srcdoc で失敗したら飛ばす）",
-    "tool": "tools/article_doc.py extract|pack",
+    "tool": "（消した）記事エディターの正本は apps/article-editor、組み立ては scripts/build_apps.py",
     "fullscreen": "全画面でもページめくりの章の見出しの列とページ送りを出す。--sgcs-outer-top と --tabs-top は 0（2026-12-09）",
-    "dockOnPhone": "スマホでもプロパティのパネルを移動・四隅で大きさ変え。最初は画面の下、動かすと moved で位置と大きさを覚える（2026-12-09）"
+    "dockOnPhone": "スマホでもプロパティのパネルを移動・四隅で大きさ変え。最初は画面の下、動かすと moved で位置と大きさを覚える（2026-12-09）",
+    "movedTo": "apps/article-editor・apps/editorial-studio"
+  },
+  "module": {
+    "kind": "app",
+    "standalone": true,
+    "source_of_truth": "apps/color-studio/index.html",
+    "design": "spec/ai/modular-apps.md#4",
+    "author": "クラやん（Claude Code）・2026-12-10",
+    "plugins": {
+      "texture-kit": {
+        "from": "plugins/texture-kit/texture.js",
+        "marker": "<script data-plugin=\"texture-kit\">"
+      },
+      "poster-kit": {
+        "from": "plugins/poster-kit/poster.js",
+        "marker": "<script data-plugin=\"poster-kit\">"
+      }
+    },
+    "used_by": [
+      "apps/editorial-studio（差し込み口に host-link を入れる）"
+    ],
+    "api": {
+      "global": "window.ColorStudio",
+      "version": "1.0",
+      "events": {
+        "palette": "fn(tokens, dark, {commit}) 配色が変わった（描き直すたび。commit は確定の操作）",
+        "poster": "fn({svg, bare, fig, field, surface, config}, {force}) ポスター・ノイズ・背景が変わった",
+        "chrome": "fn(hidden) 道具を隠した・出した"
+      },
+      "methods": {
+        "on": "(name, fn)",
+        "getState": "() → {tokens, dark, poster}",
+        "addView": "({id, label, el, onShow, tab, splitLabel}) → {show(), active} 上のナビに画面を足す。Split の ON/OFF は画面ごとに覚える",
+        "setHistoryTarget": "(fn() → {canUndo, canRedo, undo(), redo()} | null) 取り消し・やり直しを今の画面の履歴へ。呼ぶとボタンの状態も直す",
+        "setChromeHidden": "(bool)",
+        "getPosterExtra": "(key)",
+        "setPosterExtra": "(key, value) sgcs-poster-v1 に足す値（Color Studio の値の名前は使えない）",
+        "setPhoto": "(kind, dataURL | null)",
+        "setPosterType": "(type)"
+      },
+      "properties": {
+        "version": "\"1.0\""
+      }
+    },
+    "slots": {
+      "header-actions": "上の道具バー（Reset CSS）",
+      "config-top": "設定パネルの一番上（Split の下）",
+      "poster-extra": "ポスターの型の下",
+      "preview-actions": "プレビューの見出しの右",
+      "views": "画面の本体（足した画面）"
+    },
+    "css_slots": "/*<host-css:N>*/ 統合版の CSS の塊を、元の規則の順番の位置に戻す印（単体では何もしない）",
+    "storage_keys_unchanged": [
+      "sgcs-studio-v2",
+      "sgcs-poster-v1",
+      "sgcs-custom-presets-v1",
+      "sgcs-panel-geom-v1"
+    ]
   }
 }

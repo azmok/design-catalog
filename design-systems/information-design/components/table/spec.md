@@ -5,7 +5,7 @@ A semantic, responsive HTML table whose column widths adapt to content and viewp
 
 ## Source of truth
 - Design rules: design-systems/information-design/components/table/README.md
-- Runtime implementation: templates/table-fit/table-fit.js
+- Runtime implementation: plugins/table-fit/table-fit.js
 - Keep the human rules and this specification synchronized.
 
 ## Required behavior

@@ -32,7 +32,7 @@ Object.assign(el.style, TextureKit.surface({ bg: '#E9E4DA', noise: 'film', noise
 
 ## 粒が本当に出ているかの確認
 
-`python templates/texture-kit/tools/check_noise.py` で、各ノイズを描いて粒のある画素の割合を数える。範囲の外なら止まる。
+`python plugins/texture-kit/tools/check_noise.py` で、各ノイズを描いて粒のある画素の割合を数える。範囲の外なら止まる。
 2026-12-06：粗い粒とほこりが、透明度の式の誤り（しきい値の前に値が小さすぎた）で何も描かれていなかった。直して、この確認を足した。紙の繊維も黒い粒がほとんど出ていなかったので、値の中心（turbulence は約0.29）を合わせた。
 
 ## 確かめたこと

@@ -94,7 +94,7 @@
     {
       "id": "SW2",
       "title": "design-catalog「ブログ記事エディタ」（スイスデザインで組んだ型、2026-12-06）",
-      "url": "https://github.com/azmok/design-catalog/blob/main/templates/blog-article-editor/spec.json",
+      "url": "https://github.com/azmok/design-catalog/blob/main/apps/article-editor/spec.json",
       "kind": "あずまの基準",
       "note": "文字の5段階（13/16/20/30/題）、本文16px・行送り28px、縦は14pxの倍数、本文の行長35em、色のパレット「Primary Base」"
     },

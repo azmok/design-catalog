@@ -11,7 +11,7 @@
     "human": "README.md"
   },
   "depends": [
-    "templates/texture-kit/texture.js",
+    "plugins/texture-kit/texture.js",
     "three.js r128 (optional, tiles only, cdnjs)"
   ],
   "size": {

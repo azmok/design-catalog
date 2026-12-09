@@ -3,7 +3,7 @@
 
 各ノイズを canvas に描いて、粒のある画素の割合（coverage）と最大の濃さを数える。
 0% のノイズがあれば止まる（2026-12-06、粗い粒とほこりが式の誤りで何も描かれていなかった再発防止）。
-使い方：python templates/texture-kit/tools/check_noise.py   （要 playwright と Chrome/Chromium。CHROME で場所を指定できる）
+使い方：python plugins/texture-kit/tools/check_noise.py   （要 playwright と Chrome/Chromium。CHROME で場所を指定できる）
 """
 import json, os, sys
 from playwright.sync_api import sync_playwright

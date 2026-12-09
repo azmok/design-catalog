@@ -84,7 +84,7 @@ origin: クラやん版（../ai.md）の弱点3つを補う追加調査。親フ
 ```json
 {
   "id": "VIS-jaa-palette",
-  "palette": "Primary Base（design-catalog templates/blog-article-editor）",
+  "palette": "Primary Base（design-catalog apps/article-editor）",
   "colors": [
     {"name": "Mirage", "hex": "#16232A", "role": "文字（ライト）・地（ダーク）"},
     {"name": "Wild Sand", "hex": "#E4EEF0", "role": "面（ライト）・文字（ダーク）"},

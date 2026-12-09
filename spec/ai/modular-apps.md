@@ -14,6 +14,9 @@
 | Color Studio | `color-studio` のまま。記事エディター無しの単体アプリにする |
 | 単体の記事エディターの見た目 | 既定で **Noe Shiftica Journal**（見本の Raster Journal はやめる） |
 | 単体版と写しで作りが違う機能 | **全部残して新しい方に**。写しの新しい作りを正本に入れ、単体にだけあるヒーロー画像の読み込み欄も残す |
+| 表の部品（実装のとき 2026-12-10） | 記事の中の手写しの短い TableFit をやめ、正本 `plugins/table-fit/table-fit.js`（TableLayout 2.0）を埋め込む |
+| 差し込み口の追加（実装のとき 2026-12-10） | 記事エディターに `on('history')`・`setPalette(p)`（と `setColors` の `commit`）。Color Studio に `on('palette')` の `commit`・`setChromeHidden`・ポスターの保存に足す値（`getPosterExtra`／`setPosterExtra`）・`setPhoto`／`setPosterType`・足した画面ごとの Split。下の 3・4 の表に入れた |
+| 「記事で編集 →」の場所（実装のとき 2026-12-10） | 今の場所のまま（プレビューの見出しの右）。差し込み口は `export-extra` でなく `preview-actions`。再適用と接続の状態は記事の画面（`views`）の中のまま |
 
 ## 1. できあがりの形
 
@@ -92,10 +95,12 @@ scripts/
 | `ArticleEditor.setLayout(layout)` | 入る | 文字組みを外から合わせる | `sgcs-type-layout` の受け取り |
 | `ArticleEditor.addStateField(name, {save, restore})` | 入る | 履歴・お気に入り・設定の保存に項目を足す | `sgcs`・`sgcsDark` を状態に入れている所 |
 | `ArticleEditor.addExportCSS(fn)` | 入る | CSS の書き出しに足す | `/* SGCS generated palette */` |
-| `ArticleEditor.setColors({key: hex}, {silent})` | 入る | 色をまとめて入れる（`silent` なら `color` を出さない） | `studioBusy` で止めている所 |
+| `ArticleEditor.setColors({key: hex}, {silent, commit})` | 入る | 色をまとめて入れる（`silent` なら `color` を出さない。`commit` に名前を入れると履歴に残す） | `studioBusy` で止めている所 |
+| `ArticleEditor.setPalette(p \| null)` | 入る | 選んだ要素の色の段に使う外の配色（2026-12-10 追加） | `studioPalette` を読んでいた所 |
+| `ArticleEditor.on('history', fn({canUndo, canRedo, label}))` | 出る | 履歴が変わった（2026-12-10 追加） | `sgcs-hist` |
 | `ArticleEditor.loadArticle(post \| null)` | 入る | 記事を差し替える（`null` で見本に戻す）。形は今の `sgcsShowArticle` の引数 | `sgcsShowArticle` |
 | `ArticleEditor.resetStyles()` | 入る | 記事の CSS を最初に戻す | `sgcs-reset-styles` |
-| `ArticleEditor.undo()` / `redo()` / `canUndo()` | 入る | 履歴 | `sgcs-hist-cmd` |
+| `ArticleEditor.undo()` / `redo()` / `canUndo()` / `canRedo()` / `historyState()` | 入る | 履歴 | `sgcs-hist-cmd` |
 | `ArticleEditor.setChromeHidden(bool)` | 入る | 道具を隠す・出す | `sgcs-chrome` |
 | `ArticleEditor.on('chrome-toggle', fn())` | 出る | 2回タップされた（単体では自分で隠す。`embedded` では親に任せる） | `sgcs-toggle-chrome` |
 | `ArticleEditor.ready` | — | 起動が済んだら `true`。`on('ready')` も | `sgcs-ready` |
@@ -107,12 +112,15 @@ scripts/
 
 | 名前 | 向き | 中身 |
 | --- | --- | --- |
-| `ColorStudio.on('palette', fn(tokens, dark))` | 出る | 配色が変わった（今の `generated`・`S.dark`） |
-| `ColorStudio.on('poster', fn(msg))` | 出る | ポスター・ノイズ・背景が変わった（今の `posterMsg()` の中身） |
+| `ColorStudio.on('palette', fn(tokens, dark, {commit}))` | 出る | 配色が変わった（今の `generated`・`S.dark`。`commit` は確定の操作。2026-12-10 追加） |
+| `ColorStudio.on('poster', fn(msg, {force}))` | 出る | ポスター・ノイズ・背景が変わった（`{svg, bare, fig, field, surface, config}`。記事の先頭の絵の `hero`・`heroBg` はつなぎが足す） |
 | `ColorStudio.getState()` | 入る | `{tokens, dark, poster}` |
-| `ColorStudio.addView({id, label, el, onShow})` | 入る | 上のナビに画面を足す（Article Editor の画面） |
-| `ColorStudio.setHistoryTarget(fn)` | 入る | 元に戻す・やり直しを、今の画面に合わせて回す（記事の画面なら記事の履歴へ） |
+| `ColorStudio.addView({id, label, el, onShow, tab, splitLabel})` | 入る | 上のナビに画面を足す（Article Editor の画面）。`{show(), active}` を返す。Split の ON/OFF は画面ごとに覚える（2026-12-10 追加） |
+| `ColorStudio.setHistoryTarget(fn)` | 入る | 元に戻す・やり直しを、今の画面に合わせて回す（記事の画面なら記事の履歴へ）。`fn()` は `{canUndo, canRedo, undo(), redo()}` か `null`。呼ぶとボタンの状態も直す |
 | `ColorStudio.on('chrome', fn(hidden))` | 出る | 道具を隠した・出した |
+| `ColorStudio.setChromeHidden(bool)` | 入る | 道具を隠す・出す（記事で2回タップされたとき。2026-12-10 追加） |
+| `ColorStudio.getPosterExtra(k)` / `setPosterExtra(k, v)` | 入る | ポスターの保存 `sgcs-poster-v1` に足す値（記事の先頭の絵の `hero`・`heroUnit`・`prevType`）。知らない値も消さずに残す（2026-12-10 追加） |
+| `ColorStudio.setPhoto(kind, src \| null)` / `setPosterType(type)` | 入る | ポスターの写真（`hero` など）と型を外から変える（別の記事でプレビュー。2026-12-10 追加） |
 
 画面の差し込み口（HTML の印。単体では空のまま）：
 
@@ -121,8 +129,10 @@ scripts/
 | `<div data-slot="header-actions">` | 上の道具バー | Reset CSS（記事の CSS を戻す） |
 | `<div data-slot="config-top">` | 設定パネルの一番上 | 別の記事でプレビュー（`article-source`）、端末で見る（`device-set`） |
 | `<div data-slot="poster-extra">` | ポスターの設定の中 | 記事の先頭の絵（`hero-set`） |
-| `<div data-slot="export-extra">` | 書き出しの所 | 記事に当てる（`apply-article`）・再適用（`reapply`）・接続の状態（`article-state`） |
+| `<div data-slot="preview-actions">` | プレビューの見出しの右 | 記事で編集 →（`apply-article`）。再適用（`reapply`）と接続の状態（`article-state`）は記事の画面（`views`）の中のまま（2026-12-10 あずま「今の場所のまま」） |
 | `<div data-slot="views">` | 画面の本体 | 記事の画面（`article-host`・`frame-box`・`device-trio`） |
+
+CSS の差し込み口：Color Studio の `<style>` の中の `/*<host-css:N>*/`。統合版の CSS（`host-link.css` の塊 N）を、元の規則の順番の位置に戻すための印（実装のとき 2026-12-10。後ろにまとめて足すと、規則の順番で見た目が変わったため）。
 
 ## 5. 何をどこへ動かすか
 

@@ -1,6 +1,27 @@
-# ブログ記事エディタ
+# 記事エディター（article-editor）
 
-> 書いた人：チャットのクラやん（Claude）・2026-12-06 12:31
+> 書いた人：チャットのクラやん（Claude）・2026-12-06 12:31。2026-12-10 にクラやん（Claude Code）が `templates/blog-article-editor/` から `apps/article-editor/` へ移し、モジュール（単体でも Editorial Studio の中でも動く）にした
+
+## モジュールとしての使い方（2026-12-10）
+
+- これが記事エディターの**正本**。ここだけを直す。Editorial Studio（`apps/editorial-studio/`）は `python scripts/build_apps.py` でこれを組み込んで作る（手で写さない）。
+- 単体で開くと Noe Shiftica Journal の見た目で動く。ヒーロー画像の読み込み欄あり。
+- 表の部品は `plugins/table-fit/table-fit.js`（TableLayout 2.0）を、`<script data-plugin="table-fit">` の印の所へ組み立ての道具が埋める。印の中は手で直さない。
+- 外からつなぐ口：設定 `window.ARTICLE_EDITOR_CONFIG`（起動前に置く）と差し込み口 `window.ArticleEditor`（api 1.0）。形は `spec.json` の `module`。設計は `spec/ai/modular-apps.md` の 3。
+
+| 設定 | 単体の既定 | 意味 |
+| --- | --- | --- |
+| `embedded` | `false` | 親の画面の中で動く（2回タップで自分では隠さず、親に任せる） |
+| `outerTop` | `0` | 親の見出しの高さ（px） |
+| `heroPhotoPanel` | `true` | ヒーロー画像の読み込み欄を出す |
+| `startPanels` | `"open"` | 起動時にドックとオプションを開く |
+
+| 差し込み口 | 中身 |
+| --- | --- |
+| `on('color' / 'layout' / 'history' / 'chrome-toggle' / 'ready', fn)` | 色・文字組み・履歴が変わった、2回タップされた、起動が済んだ |
+| `setLayout`・`setColors(c,{silent,commit})`・`setPalette`・`loadArticle`・`resetStyles` | 外から文字組み・色・記事を入れる、CSS を戻す |
+| `addStateField`・`addExportCSS` | 履歴・お気に入り・設定の保存と CSS の書き出しに項目を足す |
+| `undo`・`redo`・`canUndo`・`canRedo`・`historyState`・`setChromeHidden` | 履歴と道具の出し入れ |
 
 スイスデザインの原則で組んだブログ記事ページの型と、文字組み・色・余白をその場で調整して CSS に書き出せる編集の道具。
 
@@ -58,7 +79,7 @@ claude.ai 以外で開いたときは、お気に入りはブラウザ内に保�
 
 レイアウト → Typography / 文字組み。Balanced 35（既定）、Wide 40、Readable 35（スマホ16px）、従来方式（旧自動式）を切替。35/40em は上限であり、スマホでは利用可能幅まで縮む。Balanced の代表値は 320px=14/22、390px=14.5/24、820px=16/28、1180px=16/28、1440px=18/32。Wide 40 の820pxは16/30・640px。スマホでは字間0emを基本とし、広い画面では .01em へ。H2/H3のサイズは30/20pxのまま、行高を半行単位に丸める。半行グリッド連動は既定ON、手動B入力で解除。グリッドの表示ON/OFF自体は保持。本文の個別CSS編集は優先。プリセットは既存のレイアウト状態に保存され、お気に入り・履歴・JSONに含む。CSS書き出しは段階的なフォールバックとし、ZIPの swiss-type.js を併用すると厳密な式になる。
 
-実験用の独立アプリ: [Type / Grid Lab](../type-grid-lab/index.html)。数式は実験に基づく候補であり普遍的な可読性の最適値ではない。
+実験用の独立アプリ: [Type / Grid Lab](../../templates/type-grid-lab/index.html)。数式は実験に基づく候補であり普遍的な可読性の最適値ではない。
 
 ## 数値・パネル・色・表示の切り替え — クラやん（2026-12-07）
 
@@ -82,7 +103,7 @@ claude.ai 以外で開いたときは、お気に入りはブラウザ内に保�
 - iPad・スマホ（〜1100px）では、本文と目次の入れ物を margin 左右 auto で中央に置く。入れ物を選んで margin 左右を auto にすれば中央寄せになる。PC は今の12段（左に目次、本文6段）のまま。
 - 詳細（details）を開け閉めすると画面が少しずつ上へずれた：吸着のやり直し（snapSections）でブラウザのスクロール固定が働いていた。やり直す間は止めて、画面の上から3割の要素の位置を保つ（2026-12-08）。
 - 表：語のまとまりで折る（`word-break:auto-phrase`、Safari は keep-all）。見出しの行は折らない。入り切らないときは表ごと横スクロール。「使う場面」が1文字ずつ縦に並んでいた（2026-12-08）。
-- 表の短い列は折らない（`<script id="table-fit">`、元は `templates/table-fit/table-fit.js`）：列の中身（見出しの行と colspan のセルは除く）が全部 5 文字以下なら、その列のセルに `tf-short`（`white-space:nowrap`）を付けて、一番長い文字の幅にする。ほかの列はブラウザに任せる。表の文字が変わったら数え直す。あずまの方針「シンプルに。不具合が出たらそのとき考える」（2026-12-08）。table-fit.js を変えたら、この中のコピーと Color Studio の記事（srcdoc）の中のコピーも同じに直す。
+- 表の短い列は折らない（`<script id="table-fit">`、元は `templates/table-fit/table-fit.js`。2026-12-10 から `plugins/table-fit/` の TableLayout 2.0 を組み立ての道具が埋める）：列の中身（見出しの行と colspan のセルは除く）が全部 5 文字以下なら、その列のセルに `tf-short`（`white-space:nowrap`）を付けて、一番長い文字の幅にする。ほかの列はブラウザに任せる。表の文字が変わったら数え直す。あずまの方針「シンプルに。不具合が出たらそのとき考える」（2026-12-08）。table-fit.js を変えたら、この中のコピーと Color Studio の記事（srcdoc）の中のコピーも同じに直す。
 
 ## ヒーロー画像を読み込む — クラやん（2026-12-09）
 

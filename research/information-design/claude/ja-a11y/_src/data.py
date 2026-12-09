@@ -12,7 +12,7 @@ SOURCES = [
     ("J3", "Apple Developer Forums スレッド 109260", "https://developer.apple.com/forums/thread/109260", "二次（開発者の書き込み）", "iOS の日本語スタイルガイドは公開されていない、という回答"),
     ("J4", "Apple の翻訳用語集（Glossaries）", "https://developer.apple.com/download/all/?q=glossaries", "一次", "Apple の Developer アカウントでのログインが要るので未読"),
     ("SW1", "スキル swiss-design（あずまの claude.ai スキル、2026-12-06）", "https://claude.ai/customize/skills", "あずまの基準", "15原則・グリッドと行送りの決め方・抑えた色。原則の出典は Müller-Brockmann・Ruder・Hofmann など（スキルの references/principles.md）"),
-    ("SW2", "design-catalog「ブログ記事エディタ」（スイスデザインで組んだ型、2026-12-06）", "https://github.com/azmok/design-catalog/blob/main/templates/blog-article-editor/spec.json", "あずまの基準", "文字の5段階（13/16/20/30/題）、本文16px・行送り28px、縦は14pxの倍数、本文の行長35em、色のパレット「Primary Base」"),
+    ("SW2", "design-catalog「ブログ記事エディタ」（スイスデザインで組んだ型、2026-12-06）", "https://github.com/azmok/design-catalog/blob/main/apps/article-editor/spec.json", "あずまの基準", "文字の5段階（13/16/20/30/題）、本文16px・行送り28px、縦は14pxの倍数、本文の行長35em、色のパレット「Primary Base」"),
     ("RP1", "ai-brains「Intelligent Report v1」（共通の報告書の設計、あずま承認、2026-12-06）", "https://github.com/azmok/ai-brains/blob/main/skills/report-html/intelligent-report.md", "あずまの基準", "1列（最大744px）、番号つきの見出し、区切り線でまとめる、カードは意味のある所だけ、色の役割"),
     ("RP2", "ai-brains「answer-style」（報告の見た目の正本、answer.css）", "https://github.com/azmok/ai-brains/blob/main/skills/answer-style/SKILL.md", "あずまの基準", "見出し→前置き→中身の形、1項目の形、表は線だけ、ボタンは丸、カードの角丸"),
     ("K1", "文化審議会「公用文作成の考え方」（建議、2022-01-07）", "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf", "一次", "表記・数字・記号・用語・文体・読み手への配慮を読んだ"),

@@ -1,0 +1,120 @@
+{
+  "id": "app-editorial-studio",
+  "name": "Editorial Studio",
+  "version": "1.0",
+  "status": "active",
+  "updated": "2026-12-10",
+  "author": "クラやん（Claude Code）・2026-12-10。設計はチャットのクラやん（spec/ai/modular-apps.md）",
+  "description": "Color Studio と記事エディターの統合版。index.html は scripts/build_apps.py が組み立てる生成物（手で直さない）",
+  "files": {
+    "page": "index.html",
+    "human": "README.md",
+    "generated": true,
+    "src": [
+      "src/host-link.js",
+      "src/host-link.html",
+      "src/host-link.css",
+      "src/editor-link.js",
+      "src/editor-link.css"
+    ],
+    "data": [
+      "data/noe-posts.json",
+      "data/noe-hero/"
+    ],
+    "tools": [
+      "tools/noe_posts.py"
+    ]
+  },
+  "module": {
+    "kind": "integrated",
+    "build": "python scripts/build_apps.py（--check で比べるだけ）",
+    "design": "spec/ai/modular-apps.md",
+    "parts": {
+      "host": {
+        "app": "apps/color-studio",
+        "api": "window.ColorStudio 1.0",
+        "slots": {
+          "header-actions": "Reset CSS（#reset）",
+          "config-top": "別の記事でプレビュー（#article-source）・端末で見る（#device-set）",
+          "poster-extra": "記事の先頭の絵（#hero-set）",
+          "preview-actions": "記事で編集 →（#apply-article）",
+          "views": "記事の画面（.article-host・#article-frame・#device-trio）"
+        },
+        "css": "host-link.css の塊 N を Color Studio の /*<host-css:N>*/ に（規則の順番を元のままにする）",
+        "view": {
+          "id": "article",
+          "label": "Article Editor"
+        }
+      },
+      "editor": {
+        "app": "apps/article-editor",
+        "api": "window.ArticleEditor 1.0",
+        "where": "iframe#article-frame の srcdoc（& < > \" だけ文字参照）",
+        "config": {
+          "embedded": true,
+          "outerTop": 58,
+          "heroPhotoPanel": false,
+          "startPanels": "closed"
+        },
+        "added": "head の最初に window.ARTICLE_EDITOR_CONFIG、body の最後に editor-link.css・editor-link.js"
+      },
+      "data": {
+        "noe-posts": "<script type=\"application/json\" id=\"noe-posts\">（data/noe-posts.json の posts に noe-hero の data URL を hero.data として足したもの）"
+      }
+    },
+    "messages": {
+      "parent_to_editor": [
+        "sgcs-palette",
+        "sgcs-reset-styles",
+        "sgcs-poster",
+        "sgcs-hero",
+        "sgcs-article",
+        "sgcs-type-layout",
+        "sgcs-hist-cmd",
+        "sgcs-chrome"
+      ],
+      "editor_to_parent": [
+        "sgcs-ready",
+        "sgcs-applied",
+        "sgcs-override",
+        "sgcs-reset-done",
+        "sgcs-type-layout",
+        "sgcs-hist",
+        "sgcs-toggle-chrome"
+      ],
+      "note": "言葉はつなぎ（host-link・editor-link）の中だけ。名前は前のまま"
+    },
+    "storage_keys_unchanged": [
+      "sgcs-studio-v2",
+      "sgcs-poster-v1",
+      "sgcs-custom-presets-v1",
+      "sgcs-article-source-v1",
+      "sgcs-device-v1",
+      "sgcs-panel-geom-v1",
+      "sgcs-font-*",
+      "swiss-blog-ui-v1",
+      "swiss-blog-favs-v1"
+    ]
+  },
+  "replaces": {
+    "path": "templates/color-studio/index.html",
+    "commit": "6d1af42",
+    "note": "同じに動く（比べた項目は README の「確かめたこと」と prompts/modular-apps-phase-1.md の一覧）"
+  },
+  "differences_from_before": [
+    "表の組み方は plugins/table-fit の TableLayout 2.0（前は記事の中の手写しの短い TableFit。あずま承認 2026-12-10）",
+    "記事エディターの道具を隠すクラス名 sgcs-chrome-hidden → chrome-hidden"
+  ],
+  "verification": {
+    "date": "2026-12-10",
+    "browser": "Chromium（Playwright）",
+    "widths": [
+      1280,
+      390
+    ],
+    "js_errors": 0,
+    "unverified": [
+      "iPad・iPhone の Safari"
+    ]
+  }
+}
