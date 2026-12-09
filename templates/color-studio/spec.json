@@ -1,7 +1,7 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.11",
+  "version": "2.12",
   "status": "experimental",
   "updated": "2026-12-09",
   "author": "Gやん",
@@ -315,6 +315,8 @@
       ".hero .sample"
     ],
     "toc": "本番の HeadingAnchorBehavior と同じ：smooth scrollIntoView(block:start)・data-heading-active・pushState（srcdoc で失敗したら飛ばす）",
-    "tool": "tools/article_doc.py extract|pack"
+    "tool": "tools/article_doc.py extract|pack",
+    "fullscreen": "全画面でもページめくりの章の見出しの列とページ送りを出す。--sgcs-outer-top と --tabs-top は 0（2026-12-09）",
+    "dockOnPhone": "スマホでもプロパティのパネルを移動・四隅で大きさ変え。最初は画面の下、動かすと moved で位置と大きさを覚える（2026-12-09）"
   }
 }
