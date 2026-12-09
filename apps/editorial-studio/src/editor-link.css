@@ -1,0 +1,5 @@
+/* Editorial Studio のつなぎ（記事エディター側の CSS）。クラやん 2026-12-10。build_apps.py が記事の最後に足す。
+   1. 配色（--sgcs-*。editor-link.js が入れる）を、記事エディターの中立の名前（--button など）にも渡す
+   2. ポスターを記事の図として出すときの形 */
+:root{--on-band:var(--sgcs-on-band);--hero-accent:var(--sgcs-hero-accent);--secondary:var(--sgcs-secondary);--tertiary:var(--sgcs-tertiary);--fourth:var(--sgcs-fourth);--button:var(--sgcs-button);--on-button:var(--sgcs-on-button);--on-ui:var(--sgcs-on-ui);--on-soft:var(--sgcs-on-soft);--muted-on-soft:var(--sgcs-muted-on-soft);--link-on-soft:var(--sgcs-link-on-soft);}
+.sgcs-poster{margin:0 auto;padding:clamp(16px,4vw,48px) 0;width:min(100%,calc((100svh - 120px)*600/840))}.sgcs-poster svg{display:block;width:100%;height:auto;box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 34px rgba(0,0,0,.06)}@media (orientation:portrait){.sgcs-poster{width:100%;padding:0 0 16px}}
