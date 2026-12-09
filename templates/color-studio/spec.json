@@ -1,7 +1,7 @@
 {
   "id": "tpl-color-studio",
   "name": "Color Studio / SGCS",
-  "version": "2.10",
+  "version": "2.11",
   "status": "experimental",
   "updated": "2026-12-09",
   "author": "Gやん",
@@ -223,7 +223,13 @@
       "type": "hero-photo",
       "when": "Article Editor で Noe Shiftica の記事を選ぶと自動で切り替え、見本の記事に戻すと前の型へ",
       "image": "data/noe-hero/<slug>.jpg を noe-posts に data URL で埋め込む（tools/noe_posts.py heroes）",
-      "look": "モノトーン（型の文字の色〜地の色）。記事の上のカラーのヒーロー画像は出さない"
+      "look": "プライマリーの濃淡のモノトーン（段の一番濃い段〜一番淡い段。scale(primary) を明るさで並べた両端）。記事の上のカラーのヒーロー画像は出さない"
+    },
+    "heroAdjust": {
+      "updated": "2026-12-09",
+      "x_y": "px（範囲 横 ±800・縦 ±600）。幅1000px以上の PC の配置ではそのまま、狭い画面では 幅/1000 倍に縮める",
+      "migration": "前の % は P.heroUnit が無いとき 横×12.8・縦×5 で px に置き換える（PC 1280px 基準）",
+      "input": "横・縦・大きさ・回転にスライダーと数値の入力欄（キーボード入力・矢印キー・空欄は元に戻す・範囲外は端に止める）"
     }
   },
   "typeGridPresets": {

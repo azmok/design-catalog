@@ -1,4 +1,4 @@
-/* Poster Kit v1 — 配色トークンで色が変わるポスター9種（クラやん・2026-12-06）
+/* Poster Kit v1.3 — 配色トークンで色が変わるポスター9種（クラやん・2026-12-06）
  * 依存：TextureKit（texture.js）。立体タイルだけ three.js（window.THREE があれば使う。なければ SVG で描く）。
  *
  *   const svg = await PosterKit.render('swiss-grid', tokens, { photo: { person, building, hero }, texture: 'film' });
@@ -393,11 +393,13 @@
 
   /* ---------- 9. 記事のヒーロー画像（モノトーン。クラやん 2026-12-09） ----------
    * 写真は o.photo.hero（記事のヒーロー画像の data URL か URL）。無いときは仮の建物。
-   * 文字色（ink）と紙（paper）の2色に置き換える。横長の画像も切らずに入れる（xMidYMid meet）。
+   * プライマリーの一番濃い段〜一番淡い段の2色に置き換える（o.mono）。横長の画像も切らずに入れる（xMidYMid meet）。
    * bare（記事の先頭）は地を透かすので、画像の外はページの地になる。 */
   async function heroPhoto(g, o) {
     const p = 'pk' + (++uid), c = palette(g), src = (o.photo && o.photo.hero) || svgURL(buildingSVG());
-    const lo = rgb(c.ink).map(v => v / 255), hi = rgb(c.paper).map(v => v / 255);
+    /* プライマリーの濃淡のモノトーン（あずま 2026-12-09）：o.mono＝[一番濃い段, 一番淡い段]。無ければプライマリーを黒・白へ寄せて作る */
+    const ok = h => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h), m = Array.isArray(o.mono) && ok(o.mono[0]) && ok(o.mono[1]) ? o.mono : [mix(c.accent, '#000000', 0.72), mix(c.accent, '#ffffff', 0.9)];
+    const lo = rgb(m[0]).map(v => v / 255), hi = rgb(m[1]).map(v => v / 255);
     let b = `<defs><filter id="${p}-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
       ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${lo[i].toFixed(3)} ${hi[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
     b += text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
