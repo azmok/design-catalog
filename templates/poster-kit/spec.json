@@ -1,7 +1,7 @@
 {
   "id": "tpl-poster-kit",
   "name": "Poster Kit",
-  "version": "1.2",
+  "version": "1.3",
   "status": "experimental",
   "updated": "2026-12-09",
   "author": "クラやん",
@@ -42,7 +42,7 @@
     "reeded": "heavily blurred blobs displaced by a 24px sawtooth map (fluted glass)",
     "collage": "canvas halftone portrait, vivid card, knockout giant word, torn edge, dust",
     "duotone": "grayscale photo mapped to dark-accent / accent / paper",
-    "hero-photo": "article hero image (photo.hero) mapped to two colours ink->paper (monotone), fitted without cropping (meet); transparent ground when bare"
+    "hero-photo": "article hero image (photo.hero) mapped to the primary darkest->lightest step (options.mono; fallback: primary mixed toward black/white), fitted without cropping (meet); transparent ground when bare"
   },
   "options": {
     "pattern": [
