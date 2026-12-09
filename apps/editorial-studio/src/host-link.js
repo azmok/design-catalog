@@ -1,0 +1,89 @@
+/* Editorial Studio のつなぎ（Color Studio 側）。クラやん 2026-12-10。設計：spec/ai/modular-apps.md の 4。
+   Color Studio の差し込み口（window.ColorStudio）だけを使う。記事エディター（#article-frame と「3台同時」の枠）とは sgcs-* の言葉でやり取りする。
+   画面の部品は host-link.html（Color Studio の data-slot に入る）、見た目は host-link.css。中身は元の Color Studio（main 6d1af42）の記事まわりをそのまま移したもの。 */
+(()=>{'use strict';
+const CS=window.ColorStudio,$=id=>document.getElementById(id);
+if(!CS||!$('article-frame'))return;
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const frameWin=()=>$('article-frame').contentWindow;
+let ready=false,lastBridge='',chromeHidden=false;
+let {tokens,dark,poster}=CS.getState();
+
+// 記事の画面（上のナビの Article Editor）
+const view=CS.addView({id:'article',label:'Article Editor',tab:'Article<span class="tab-long"> Editor</span>',el:document.querySelector('.article-host'),splitLabel:'記事',
+ onShow(){if(!ready)bridge();setTimeout(()=>{if(view.active)postArticle({type:'sgcs-hist-cmd',cmd:'state'})},0)}});
+
+// 配色とポスター：Color Studio → 記事
+function postArticle(msg){for(const w of [frameWin(),...trioFrames().map(f=>f.contentWindow)])if(w)try{w.postMessage(msg,'*')}catch{}}
+CS.on('palette',(t,d,{commit})=>{tokens=t;dark=d;const key=JSON.stringify([t,d]);if(!commit&&key===lastBridge)return;lastBridge=key;postArticle({type:'sgcs-palette',tokens:t,dark:d,commit})});
+CS.on('poster',(m,{force})=>{poster=m;syncHeroUI();if(ready||force)postArticle(posterMsg(m))});
+// 今の配色とポスターを記事に当て直す（元の bridge(true)）
+function bridge(){const st=CS.getState();({tokens,dark,poster}=st);if(tokens){lastBridge=JSON.stringify([tokens,dark]);postArticle({type:'sgcs-palette',tokens,dark,commit:true})}postArticle(posterMsg(poster))}
+CS.on('chrome',h=>{chromeHidden=h;const ai=document.querySelector('.article-info');if(ai)ai.inert=h;frameWin()?.postMessage({type:'sgcs-chrome',hidden:h},'*')});
+
+// 道具バーとボタン、記事エディターからの知らせ
+$('reset').onclick=()=>{if(!ready){$('article-state').textContent='記事の接続を確認して再試行';return}frameWin().postMessage({type:'sgcs-reset-styles',tokens,dark},'*')};
+$('apply-article').onclick=()=>{view.show();bridge()};$('reapply').onclick=()=>bridge();$('article-frame').onload=()=>{lastBridge='';bridge()};
+window.addEventListener('message',e=>{if(e.source!==frameWin())return;if(e.data?.type==='sgcs-ready'){ready=true;$('article-state').textContent='エディター接続済み';lastBridge='';bridge();CS.setChromeHidden(chromeHidden)}else if(e.data?.type==='sgcs-toggle-chrome'){CS.setChromeHidden(!chromeHidden)}else if(e.data?.type==='sgcs-reset-done'){$('article-state').textContent='記事CSSをリセット · テーマと配色は維持'}else if(e.data?.type==='sgcs-applied'){$('article-state').textContent='配色連携済み'}else if(e.data?.type==='sgcs-override'){$('article-state').textContent='記事側で調整中 · Studioの再適用で戻す'}});
+
+// 記事の先頭の絵：型ごとの初期値（置き方・横・縦・大きさ・回転・題の色）。あずまの調整は、ポスターの保存（sgcs-poster-v1）の hero[型] に覚える（ColorStudio.setPosterExtra）
+// 横・縦は px（あずま 2026-12-09）。幅1000px以上の PC の配置ではそのままの px、狭い画面では幅に合わせて縮める。前の % は PC 1280px で 横1%＝12.8px・縦1%＝5px として置き換えた
+const HERO_DEF={"swiss-grid":{"mode":"cover","x":0,"y":0,"s":100,"r":0,"tone":"auto","nmode":"cover"},"swiss-arcs":{"mode":"place","x":-77,"y":0,"s":160,"r":0,"tone":"auto","nmode":"place"},"swiss-photo":{"mode":"place","x":-51,"y":0,"s":150,"r":0,"tone":"auto","nmode":"place"},"tiles":{"mode":"place","x":-102,"y":0,"s":150,"r":0,"tone":"auto","nmode":"place"},"glass":{"mode":"cover","x":358,"y":50,"s":100,"r":0,"tone":"auto","nmode":"cover"},"reeded":{"mode":"cover","x":0,"y":-475,"s":100,"r":0,"tone":"auto","nmode":"cover"},"collage":{"mode":"place","x":-26,"y":0,"s":115,"r":0,"tone":"auto","nmode":"place"},"duotone":{"mode":"place","x":-77,"y":0,"s":140,"r":0,"tone":"auto","nmode":"place"},"hero-photo":{"mode":"place","x":0,"y":0,"s":100,"r":0,"tone":"auto","nmode":"place"}};
+let HERO=(()=>{const h=CS.getPosterExtra('hero');return h&&typeof h==='object'?h:{}})();
+if(CS.getPosterExtra('heroUnit')!=='px'){for(const v of Object.values(HERO))if(v&&typeof v==='object'){if(Number.isFinite(+v.x))v.x=Math.round(v.x*12.8);if(Number.isFinite(+v.y))v.y=Math.round(v.y*5)}CS.setPosterExtra('hero',HERO);CS.setPosterExtra('heroUnit','px')}
+const ptype=()=>poster?.config?.type||'swiss-grid';
+const heroOf=t=>{const d=HERO_DEF[t]||HERO_DEF['swiss-grid'],v={...d,...(HERO&&typeof HERO[t]==='object'?HERO[t]:{})};for(const k of ['x','y','s','r'])if(!Number.isFinite(+v[k]))v[k]=d[k];if(!['cover','place'].includes(v.mode))v.mode=d.mode;if(!['auto','dark','light'].includes(v.tone))v.tone=d.tone;return v};
+const heroMsg=(t=ptype())=>({...heroOf(t),def:HERO_DEF[t]||HERO_DEF['swiss-grid']});
+function heroBgOf(c){if(!window.TextureKit||!window.PosterKit||!tokens||!c||!PosterKit.CLEAR[c.type])return null;const nz=c.noise&&!['default','none'].includes(c.noise)?c.noise:null,pat=c.pattern||null;if(!nz&&!pat)return null;
+ const st=TextureKit.surface({bg:tokens.background,noise:nz,noiseOpacity:.22,pattern:pat,color:tokens.foreground,patternAlpha:.32,size:12});return st.backgroundImage&&st.backgroundImage!=='none'?{image:st.backgroundImage,size:st.backgroundSize||''}:null}
+const posterMsg=m=>({type:'sgcs-poster',svg:m.svg,bare:m.bare,fig:m.fig,hero:heroMsg(m.config.type),heroBg:heroBgOf(m.config),field:m.field,surface:m.surface});
+function syncHeroUI(){if(!$('hero-set'))return;const t=ptype(),h=heroOf(t);$('hero-type').textContent=window.PosterKit?.TYPES[t]?.label||'';
+ for(const r of document.querySelectorAll('#hero-set input[type=radio]'))r.checked=(r.name==='hero-mode'?h.mode:h.tone)===r.value;
+ for(const k of ['x','y','s','r']){const el=$('hero-'+k),n=$('hero-'+k+'-num');if(document.activeElement!==el)el.value=h[k];if(document.activeElement!==n)n.value=h[k]}}
+const heroNum=(k,raw)=>{const el=$('hero-'+k),v=Math.round(parseFloat(raw));if(!Number.isFinite(v))return null;return Math.min(+el.max,Math.max(+el.min,v))};
+function setHero(k,v){const t=ptype();HERO[t]={...heroOf(t),[k]:v};CS.setPosterExtra('hero',HERO);syncHeroUI();postArticle({type:'sgcs-hero',hero:heroMsg()})}
+$('hero-set').addEventListener('input',e=>{const t=e.target;if(t.dataset.heroNum){const v=heroNum(t.dataset.heroNum,t.value);if(v!=null)setHero(t.dataset.heroNum,v)}else if(t.dataset.hero)setHero(t.dataset.hero,+t.value);else if(t.name==='hero-mode')setHero('mode',t.value);else if(t.name==='hero-tone')setHero('tone',t.value)});
+$('hero-set').addEventListener('change',e=>{const t=e.target;if(t.dataset.heroNum){const k=t.dataset.heroNum,v=heroNum(k,t.value);if(v!=null)setHero(k,v);t.value=heroOf(ptype())[k];return}if(t.name==='hero-mode')setHero('mode',t.value);else if(t.name==='hero-tone')setHero('tone',t.value)});
+$('hero-reset').addEventListener('click',()=>{delete HERO[ptype()];CS.setPosterExtra('hero',HERO);syncHeroUI();postArticle({type:'sgcs-hero',hero:heroMsg()})});
+
+// 別の記事でプレビュー：Noe Shiftica の記事（noe-posts）を記事エディターに出す
+const NOE_POSTS=(()=>{try{return JSON.parse(document.getElementById('noe-posts')?.textContent||'[]')}catch{return []}})(),ART_KEY='sgcs-article-source-v1';
+let articleSource='';try{articleSource=localStorage.getItem(ART_KEY)||''}catch{}if(articleSource&&!NOE_POSTS.some(p=>String(p.id)===articleSource))articleSource='';
+$('article-source').innerHTML='<legend>別の記事でプレビュー<small>記事エディタで表示</small></legend>'+[{id:'',title:'見本記事（ブログのためのスイスデザイン）',published:'元のまま'},...NOE_POSTS].map(p=>`<label><input type="radio" name="article-source" value="${esc(String(p.id))}"${String(p.id)===articleSource?' checked':''}><span>${esc(p.title)}<small>${p.id?'Noe Shiftica · '+esc(p.published):esc(p.published)}</small></span></label>`).join('');
+function sendArticle(){postArticle({type:'sgcs-article',post:NOE_POSTS.find(p=>String(p.id)===articleSource)||null})}
+// 記事のヒーロー画像（クラやん 2026-12-09）：Noe の記事を選ぶと、その画像をポスターの型「記事のヒーロー画像」に入れて切り替える（モノトーン・調整は記事の先頭の絵と同じ）。見本記事に戻すと前の型に戻す
+function heroPhotoFor(id,switchType){const post=NOE_POSTS.find(p=>String(p.id)===id),src=post&&post.hero&&post.hero.data,ok=typeof src==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src);
+ CS.setPhoto('hero',ok?src:null);
+ if(switchType&&window.PosterKit){const t=ptype();if(ok&&t!=='hero-photo'){CS.setPosterExtra('prevType',t);CS.setPosterType('hero-photo')}else if(!ok&&t==='hero-photo'){const pv=CS.getPosterExtra('prevType');CS.setPosterType(typeof pv==='string'&&PosterKit.TYPES[pv]&&pv!=='hero-photo'?pv:'swiss-grid');CS.setPosterExtra('prevType','')}poster=CS.getState().poster;syncHeroUI()}}
+heroPhotoFor(articleSource,false);
+$('article-source').addEventListener('change',e=>{if(e.target.name!=='article-source')return;articleSource=e.target.value;try{localStorage.setItem(ART_KEY,articleSource)}catch{}heroPhotoFor(articleSource,true);sendArticle()});
+window.addEventListener('message',e=>{if(e.source===frameWin()&&e.data?.type==='sgcs-ready')setTimeout(sendArticle,60)});
+
+// 端末で見る：スマホ・iPad・PC は編集用の枠をその幅で縮小表示、3台同時は見るだけの枠を3つ並べる
+const DEVICES={phone:{w:390,h:664,label:'スマホ'},tablet:{w:820,h:1106,label:'iPad'},pc:{w:1440,h:790,label:'PC'}},DEV_KEY='sgcs-device-v1';
+let device='full';try{device=localStorage.getItem(DEV_KEY)||'full'}catch{}if(!['full','phone','tablet','pc','trio'].includes(device))device='full';
+function trioFrames(){return [...document.querySelectorAll('#device-trio iframe')]}
+window.addEventListener('message',e=>{if(e.source===frameWin()&&e.data?.type==='sgcs-type-layout')for(const fr of trioFrames())fr.contentWindow?.postMessage(e.data,'*')});
+function sendAllTo(w){const st=CS.getState();if(!w||!st.tokens)return;try{const layout=frameWin()?.swissTypeState?.();if(layout)w.postMessage({type:'sgcs-type-layout',layout},'*')}catch{}w.postMessage({type:'sgcs-palette',tokens:st.tokens,dark:st.dark,commit:false},'*');w.postMessage(posterMsg(st.poster),'*');w.postMessage({type:'sgcs-article',post:NOE_POSTS.find(p=>String(p.id)===articleSource)||null},'*');w.postMessage({type:'sgcs-chrome',hidden:true},'*')}
+function buildTrio(){const box=$('device-trio');if(box.querySelector('iframe'))return;const src=$('article-frame').getAttribute('srcdoc');
+ box.innerHTML=['phone','tablet','pc'].map(k=>`<div class="device-pane" data-k="${k}"><small></small><div class="vp"><iframe title="${DEVICES[k].label}の表示（見るだけ）" width="${DEVICES[k].w}" height="${DEVICES[k].h}"></iframe></div></div>`).join('');
+ for(const f of box.querySelectorAll('iframe'))f.srcdoc=src}
+function layoutDevices(){const host=document.querySelector('.article-host');if(!host)return;host.dataset.device=device;if(document.body.dataset.view!=='studio'&&host.clientWidth>40){host.style.setProperty('--park-w',host.offsetWidth+'px');host.style.setProperty('--park-h',host.offsetHeight+'px')}const fr=$('article-frame'),box=$('frame-box'),trio=$('device-trio');
+ if(device==='trio'&&host.clientWidth>40){buildTrio();trio.hidden=false;const W=trio.clientWidth-32-32,H=trio.clientHeight-80-24,ks=['phone','tablet','pc'],ratio=ks.reduce((a,k)=>a+DEVICES[k].w/DEVICES[k].h,0),dh=Math.max(120,Math.min(H,W/ratio));
+  for(const pane of trio.querySelectorAll('.device-pane')){const d=DEVICES[pane.dataset.k],k=dh/d.h,vp=pane.querySelector('.vp'),f=pane.querySelector('iframe');vp.style.width=Math.round(d.w*k)+'px';vp.style.height=Math.round(dh)+'px';f.style.width=d.w+'px';f.style.height=d.h+'px';f.style.transform=`scale(${k})`;pane.querySelector('small').textContent=`${d.label} ${d.w}×${d.h}・${Math.round(k*100)}%`}}
+ else if(device!=='trio'){trio.hidden=true;trio.innerHTML=''}
+ if(DEVICES[device]&&box.clientWidth>40){const d=DEVICES[device],k=Math.max(.1,Math.min(1,(box.clientWidth-32)/d.w,(box.clientHeight-80)/d.h));fr.style.width=d.w+'px';fr.style.height=d.h+'px';fr.style.transform=`scale(${k})`;fr.style.marginRight=`${d.w*(k-1)}px`;fr.style.marginBottom=`${d.h*(k-1)}px`}
+ else if(!DEVICES[device]){for(const p of ['width','height','transform','marginRight','marginBottom'])fr.style[p]=''}
+ for(const r of document.querySelectorAll('#device-set input'))r.checked=r.value===device}
+$('device-set').addEventListener('change',e=>{if(e.target.name!=='device')return;device=e.target.value;try{localStorage.setItem(DEV_KEY,device)}catch{}if(device!=='trio'&&!view.active)view.show();layoutDevices()});
+window.addEventListener('message',e=>{if(e.data?.type!=='sgcs-ready')return;const f=trioFrames().find(x=>x.contentWindow===e.source);if(f)setTimeout(()=>sendAllTo(f.contentWindow),60)});
+{let t,lastView=document.body.dataset.view;const relay=()=>{clearTimeout(t);t=setTimeout(layoutDevices,60)};addEventListener('resize',relay);new MutationObserver(()=>{const v=document.body.dataset.view;if(v===lastView)return;lastView=v;const host=document.querySelector('.article-host');if(host)host.inert=v==='studio';layoutDevices()}).observe(document.body,{attributes:true,attributeFilter:['data-view','data-config']});document.querySelector('.article-host').inert=lastView==='studio';if(window.ResizeObserver)new ResizeObserver(relay).observe(document.querySelector('.article-host'))}
+layoutDevices();
+syncHeroUI();
+
+// 見出しの取り消し・やり直し（クラやん 2026-12-07）：Color Studio の画面では配色の履歴、記事の画面では記事エディタの履歴（数値の変更も含む）を動かす
+let articleHist={canUndo:false,canRedo:false};
+const histTarget=()=>view.active?{canUndo:articleHist.canUndo,canRedo:articleHist.canRedo,undo:()=>postArticle({type:'sgcs-hist-cmd',cmd:'undo'}),redo:()=>postArticle({type:'sgcs-hist-cmd',cmd:'redo'})}:null;
+CS.setHistoryTarget(histTarget);
+addEventListener('message',e=>{if(e.source!==frameWin()||e.data?.type!=='sgcs-hist')return;articleHist={canUndo:!!e.data.canUndo,canRedo:!!e.data.canRedo};CS.setHistoryTarget(histTarget)});
+})();

@@ -1,15 +1,17 @@
 {
-  "name": "ブログ記事エディタ",
+  "name": "記事エディター",
   "id": "tpl-blog-article-editor",
-  "version": "1.9",
-  "updated": "2026-12-09",
+  "version": "2.0",
+  "updated": "2026-12-10",
   "author": "チャットのクラやん（Claude）、2026-12-06 12:31",
   "description": "スイスデザインの原則で組んだブログ記事ページの型と、その場で文字組み・色・余白を調整して CSS に書き出せる編集の道具。AI はこのファイルを読み、人間は index.html を開く。",
   "foundation": "Swiss Design（International Typographic Style）。原則と手順はスキル swiss-design を参照",
   "files": {
     "page": "index.html",
     "human_doc": "README.md",
-    "published": "https://claude.ai/artifact/PEHYjzexQrY3NxrwUS2a5U"
+    "published": "https://claude.ai/artifact/PEHYjzexQrY3NxrwUS2a5U",
+    "path": "apps/article-editor/",
+    "was": "templates/blog-article-editor/"
   },
   "grid": {
     "baseline_px": 28,
@@ -345,7 +347,7 @@
       "tracking": "em",
       "grid": "half line"
     },
-    "formula": "templates/blog-article-editor/index.html#swiss-type",
+    "formula": "apps/article-editor/index.html#swiss-type",
     "anchors": [
       {
         "viewport": 320,
@@ -386,6 +388,84 @@
     ],
     "gridSyncDefault": true,
     "manualOverrides": "existing editor CSS rules take precedence",
-    "lab": "../type-grid-lab/index.html"
+    "lab": "../../templates/type-grid-lab/index.html"
+  },
+  "module": {
+    "kind": "app",
+    "standalone": true,
+    "source_of_truth": "apps/article-editor/index.html",
+    "design": "spec/ai/modular-apps.md#3",
+    "author": "クラやん（Claude Code）・2026-12-10",
+    "plugins": {
+      "table-fit": {
+        "from": "plugins/table-fit/table-fit.js",
+        "marker": "<script data-plugin=\"table-fit\">",
+        "filled_by": "python scripts/build_apps.py"
+      }
+    },
+    "used_by": [
+      "apps/editorial-studio（iframe の srcdoc。設定は embedded:true, outerTop:58, heroPhotoPanel:false, startPanels:\"closed\"）"
+    ],
+    "config": {
+      "global": "window.ARTICLE_EDITOR_CONFIG（起動前に置く）",
+      "embedded": {
+        "default": false,
+        "means": "親の画面の中で動く。2回タップで自分では隠さず chrome-toggle を出す"
+      },
+      "outerTop": {
+        "default": 0,
+        "means": "親の見出しの高さ px（CSS --outer-top）"
+      },
+      "heroPhotoPanel": {
+        "default": true,
+        "means": "ヒーロー画像の読み込み欄を出す"
+      },
+      "startPanels": {
+        "default": "open",
+        "enum": [
+          "open",
+          "closed"
+        ],
+        "means": "起動時にドックとオプションを開くか"
+      }
+    },
+    "api": {
+      "global": "window.ArticleEditor",
+      "version": "1.0",
+      "events": {
+        "color": "fn(key, hex, {manual}) スウォッチの色が変わった",
+        "layout": "fn(layout) 文字組みが変わった",
+        "history": "fn({canUndo, canRedo, label}) 履歴が変わった",
+        "chrome-toggle": "fn() 2回タップされた",
+        "ready": "fn() 起動が済んだ（済んだあとに足しても呼ばれる）"
+      },
+      "methods": {
+        "on": "(name, fn)",
+        "setLayout": "(layout)",
+        "addStateField": "(name, {save, restore(value, state), json})",
+        "addExportCSS": "(fn(state) → string[] | null)",
+        "setColors": "({key: hex}, {silent, commit})",
+        "setPalette": "(palette | null) 選んだ要素の色の段に使う外の配色",
+        "loadArticle": "(post | null)",
+        "resetStyles": "()",
+        "undo": "()",
+        "redo": "()",
+        "canUndo": "()",
+        "canRedo": "()",
+        "historyState": "()",
+        "setChromeHidden": "(bool)"
+      },
+      "properties": {
+        "api": "\"1.0\"",
+        "config": "今の設定",
+        "ready": "起動が済んだら true"
+      }
+    },
+    "storage_keys_unchanged": [
+      "swiss-blog-ui-v1",
+      "swiss-blog-favs-v1",
+      "sgcs-font-*（書体の保存。名前は前のまま）"
+    ],
+    "neutral_names": "統合版の名前（sgcs・Color Studio・studio）は書かない。CSS 変数は --on-band・--button・--outer-top など。統合版のつなぎが --sgcs-* から渡す"
   }
 }

@@ -1,0 +1,39 @@
+# Editorial Studio（editorial-studio）
+
+> 書いた人：クラやん（Claude Code）・2026-12-10。設計：`spec/ai/modular-apps.md`（チャットのクラやん）
+
+Color Studio（配色）と記事エディターを1つにした統合版。前の `templates/color-studio/index.html`（main `6d1af42`）と同じに動く。
+
+- 開く：`index.html`（ブラウザで開くだけ。1ファイル）。
+- **`index.html` は生成物。手で直さない。** 直すのは正本と、このフォルダの `src/`・`data/`。直したら `python scripts/build_apps.py` を流す（`--check` で組み立て忘れが分かる）。
+
+## 何でできているか
+
+| 部品 | 置き場所 | 役目 |
+| --- | --- | --- |
+| Color Studio | `apps/color-studio/index.html` | 本体。差し込み口 `window.ColorStudio` と `data-slot` を持つ |
+| 記事エディター | `apps/article-editor/index.html` | iframe（`#article-frame`）の srcdoc に入る。設定 `{embedded:true, outerTop:58, heroPhotoPanel:false, startPanels:"closed"}` |
+| つなぎ（Color Studio 側） | `src/host-link.js`・`.html`・`.css` | 記事の画面のタブ・端末で見る・別の記事でプレビュー・記事の先頭の絵・Reset CSS・再適用。`.html` の部品は Color Studio の `data-slot` に、`.css` の塊は CSS の印 `/*<host-css:N>*/` の所に入る |
+| つなぎ（記事エディター側） | `src/editor-link.js`・`.css` | 配色を記事に塗る（`--sgcs-*`）・ポスターと記事の先頭の絵・履歴や道具の出し入れの受け渡し |
+| Noe の記事 | `data/noe-posts.json`・`data/noe-hero/*.jpg` | 「別の記事でプレビュー」。組み立てのとき画像を data URL にして埋め込む |
+| プラグイン | `plugins/poster-kit`・`texture-kit`・`table-fit` | 各アプリの正本に埋め込まれて入る |
+
+```
+apps/color-studio/index.html ──┐
+src/host-link.html・.css・.js ─┼─ scripts/build_apps.py ─→ apps/editorial-studio/index.html
+data/noe-posts.json＋noe-hero ─┤
+apps/article-editor/index.html ┴─（＋設定＋editor-link）→ #article-frame の srcdoc
+```
+
+- 親と記事のあいだの言葉（`sgcs-palette`・`sgcs-poster` など `sgcs-*`）は、つなぎの中だけにある。名前は前のまま。
+- 保存のキー（`sgcs-*`・`swiss-blog-*`）は前のまま。前の Color Studio の設定がそのまま使える。
+
+## Noe の記事を取り直す
+
+`python apps/editorial-studio/tools/noe_posts.py <記事の JSON> <画像の JSON>` → `python apps/editorial-studio/tools/noe_posts.py heroes` → `python scripts/build_apps.py`（くわしくは道具の先頭の説明）。
+
+## 確かめたこと（2026-12-10・Chromium）
+
+- 前の Color Studio（main `6d1af42`）と、幅 1280px・390px の 9 場面（Studio・設定・Split・記事・記事の設定・記事の Split・スマホ・3台同時・戻る）で、外側の全要素の位置と見た目が一致。画面の写真も記事の画面まで画素で一致（違いは表の組み方：TableLayout 2.0 にしたため）。
+- 配色を変える・Split を画面ごとに覚える・記事で手で色を変えて再適用・取り消しとやり直し（両方の画面）・Reset CSS・ポスターの型・記事の先頭の絵・別の記事でプレビュー・お気に入りと書き出しに配色が入る・ページめくりの全画面・書体ライブラリ・2回タップ・パネルの移動：前と同じ結果。JS の例外 0。
+- iPad・iPhone の Safari：未確認。

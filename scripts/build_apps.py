@@ -1,0 +1,154 @@
+# -*- coding: utf-8 -*-
+"""アプリの組み立ての道具（クラやん・2026-12-10）。設計：spec/ai/modular-apps.md の 2。
+
+正本はいつも「ふつうに開けて動く HTML」。プラグインは、正本の中の印の間をこの道具が埋める。
+  <script data-plugin="名前">/*<plugin:名前>*/ …ここを埋める… /*</plugin:名前>*/</script>
+
+  python scripts/build_apps.py          1. 各アプリの印を plugins/ の正本で埋め直す
+                                        2. apps/editorial-studio/index.html を組み立てる
+  python scripts/build_apps.py --check  書き換えずに比べる。違いがあれば 1 で終わる
+
+印の中と apps/editorial-studio/index.html は手で直さない（流すと消える）。
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+
+PLUGIN_FILES = {
+    'table-fit': 'plugins/table-fit/table-fit.js',
+    'texture-kit': 'plugins/texture-kit/texture.js',
+    'poster-kit': 'plugins/poster-kit/poster.js',
+}
+# どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
+APPS = {
+    'apps/article-editor/index.html': ['table-fit'],
+    'apps/color-studio/index.html': ['texture-kit', 'poster-kit'],
+}
+
+def read(rel):
+    with open(P(rel), encoding='utf-8') as f:
+        return f.read()
+
+def plugin_code(name):
+    code = read(PLUGIN_FILES[name])
+    if '</script' in code.lower():
+        sys.exit(f'{name} に </script が入っているので埋め込めない')
+    return code
+
+def marker_re(name):
+    n = re.escape(name)
+    return re.compile(r'<script data-plugin="' + n + r'">/\*<plugin:' + n + r'>\*/.*?/\*</plugin:' + n + r'>\*/</script>', re.S)
+
+def fill(s, rel, names):
+    found = set(re.findall(r'<script data-plugin="([^"]+)">', s))
+    extra = found - set(names)
+    if extra:
+        sys.exit(f'{rel}: 知らないプラグインの印がある：{sorted(extra)}')
+    for name in names:
+        rx = marker_re(name)
+        if len(rx.findall(s)) != 1:
+            sys.exit(f'{rel}: プラグイン {name} の印がちょうど1つではない')
+        block = f'<script data-plugin="{name}">/*<plugin:{name}>*/\n{plugin_code(name)}\n/*</plugin:{name}>*/</script>'
+        s = rx.sub(lambda m: block, s, count=1)
+    return s
+
+# Editorial Studio：Color Studio＋記事エディター（iframe の srcdoc）＋つなぎ。設計：spec/ai/modular-apps.md の 2〜4
+ED = 'apps/editorial-studio'
+EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed'}
+
+def noe_posts_json():
+    """data/noe-posts.json の記事に、data/noe-hero/<slug>.jpg を data URL（hero.data）で足して、埋め込める JSON にする"""
+    import base64
+    posts = json.loads(read(f'{ED}/data/noe-posts.json'))['posts']
+    for q in posts:
+        f = P(ED, 'data', 'noe-hero', q['slug'] + '.jpg')
+        if os.path.exists(f):
+            with open(f, 'rb') as fh:
+                q['hero']['data'] = 'data:image/jpeg;base64,' + base64.b64encode(fh.read()).decode()
+    return json.dumps(posts, ensure_ascii=False).replace('</', '<\\/')
+
+def once(s, needle, what):
+    if s.count(needle) != 1:
+        sys.exit(f'{what}：{needle!r} がちょうど1つではない')
+    return s.index(needle)
+
+def script_ok(code, what):
+    if '</script' in code.lower():
+        sys.exit(f'{what} に </script が入っているので埋め込めない')
+    return code
+
+def article_doc(editor):
+    """記事エディターの正本に、統合版の設定（head の最初）とつなぎ（最後）を足す"""
+    cfg = '<script>window.ARTICLE_EDITOR_CONFIG=' + json.dumps(EDITOR_CONFIG, separators=(',', ':')) + '</script>'
+    i = once(editor, '<head>', '記事エディター') + len('<head>')
+    doc = editor[:i] + '\n' + cfg + editor[i:]
+    tail = ('<style id="editor-link-css">' + read(f'{ED}/src/editor-link.css') + '</style>\n'
+            '<script id="editor-link">' + script_ok(read(f'{ED}/src/editor-link.js'), 'editor-link.js') + '</script>\n')
+    j = once(doc, '</body>', '記事エディター')
+    return doc[:j] + tail + doc[j:]
+
+def srcdoc(doc):
+    """iframe の srcdoc に入れるため、& < > " だけを文字参照にする（前の写しと同じ形）"""
+    return doc.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+def build_editorial(apps):
+    """apps/editorial-studio/index.html を組み立てる"""
+    studio = apps['apps/color-studio/index.html']
+    doc = srcdoc(article_doc(apps['apps/article-editor/index.html']))
+    # 1. 画面の部品を Color Studio の差し込み口へ
+    parts = dict(re.findall(r'<template data-for="([\w-]+)">(.*?)</template>', read(f'{ED}/src/host-link.html'), re.S))
+    slots = re.findall(r'<div data-slot="([\w-]+)"></div>', studio)
+    if sorted(parts) != sorted(slots) or len(set(slots)) != len(slots):
+        sys.exit(f'差し込み口が合わない：Color Studio {sorted(slots)} / host-link.html {sorted(parts)}')
+    for name, html_part in parts.items():
+        if name == 'views':
+            once(html_part, '{{article-editor}}', 'host-link.html')
+            html_part = html_part.replace('{{article-editor}}', doc)
+        studio = studio.replace(f'<div data-slot="{name}"></div>', f'<div data-slot="{name}">{html_part}</div>', 1)
+    # 2. 見た目：host-link.css の塊を、Color Studio の CSS の印 /*<host-css:N>*/ の所へ（規則の順番を元のままに）
+    chunks = dict(re.findall(r'/\*<host-css:(\d+)>\*/\n?(.*?)\n?/\*</host-css:\1>\*/', read(f'{ED}/src/host-link.css'), re.S))
+    marks = re.findall(r'/\*<host-css:(\d+)>\*/', studio)
+    if sorted(marks) != sorted(chunks) or len(set(marks)) != len(marks):
+        sys.exit(f'CSS の印が合わない：Color Studio {sorted(marks)} / host-link.css {sorted(chunks)}')
+    for n, t in chunks.items():
+        studio = studio.replace(f'/*<host-css:{n}>*/', t, 1)
+    # 3. 記事のデータとつなぎ：最後
+    tail = ('<script type="application/json" id="noe-posts">' + noe_posts_json() + '</script>'
+            '<script id="host-link">' + script_ok(read(f'{ED}/src/host-link.js'), 'host-link.js') + '</script>\n')
+    j = studio.rindex('</body>')
+    studio = studio[:j] + tail + studio[j:]
+    # 4. 生成物の注記
+    note = ('\n<!-- 生成物：scripts/build_apps.py が作る。直さない（流すと消える）。正本は apps/color-studio/index.html・'
+            'apps/article-editor/index.html・apps/editorial-studio/src/・apps/editorial-studio/data/ -->')
+    if not studio.lower().startswith('<!doctype html>'):
+        sys.exit('Color Studio が <!doctype html> で始まっていない')
+    k = len('<!doctype html>')
+    return studio[:k] + note + studio[k:]
+
+def main():
+    check = '--check' in sys.argv[1:]
+    out = {}
+    for rel, names in APPS.items():
+        out[rel] = fill(read(rel), rel, names)
+    ed = build_editorial(out)
+    if ed is not None:
+        out['apps/editorial-studio/index.html'] = ed
+    bad = []
+    for rel, s in out.items():
+        cur = read(rel) if os.path.exists(P(rel)) else None
+        if cur == s:
+            print('同じ', rel)
+            continue
+        if check:
+            bad.append(rel)
+            print('違う', rel)
+        else:
+            with open(P(rel), 'w', encoding='utf-8', newline='') as f:
+                f.write(s)
+            print('書いた', rel, len(s.encode('utf-8')), 'bytes')
+    if bad:
+        sys.exit('組み立て直しが要る（python scripts/build_apps.py を流す）：' + ', '.join(bad))
+
+if __name__ == '__main__':
+    main()

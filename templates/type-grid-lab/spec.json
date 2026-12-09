@@ -36,7 +36,7 @@
       "tracking": "em",
       "grid": "half line"
     },
-    "formula": "templates/blog-article-editor/index.html#swiss-type",
+    "formula": "apps/article-editor/index.html#swiss-type",
     "anchors": [
       {
         "viewport": 320,

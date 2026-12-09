@@ -1,4 +1,15 @@
-# COLOR / STUDIO — SGCS v2.12
+# COLOR / STUDIO — SGCS v3.0
+
+## 単体の Color Studio と差し込み口（クラやん・2026-12-10）
+
+- 2026-12-10 に `templates/color-studio/` から `apps/color-studio/` へ移し、**記事エディターを持たない単体の配色アプリ**にした。記事エディターと組み合わせた統合版は Editorial Studio（`apps/editorial-studio/`、`python scripts/build_apps.py` で組み立てる）。下の v2.x の記録は、統合していたころのもの（書き換えない）。
+- 残したもの：配色の画面・プリセット・ピッカー・チェック・書き出し、ポスター（Live composition・サムネイル）、ノイズ・背景、写真の読み込み、Split（Studio の画面）、2回タップで道具を出し入れ、パネルの移動。
+- 抜いたもの（Editorial Studio のつなぎ `apps/editorial-studio/src/host-link.*` へ）：Article Editor のタブと記事の画面、端末で見る、別の記事でプレビュー（`noe-posts`）、記事の先頭の絵の調整、記事に当てる・再適用・Reset CSS。
+- ポスター・ノイズの部品は `plugins/poster-kit/`・`plugins/texture-kit/` が正本。`<script data-plugin="…">` の印の所へ `python scripts/build_apps.py` が埋める（前の `embed_kits.py` の代わり）。
+- 差し込み口 `window.ColorStudio`（api 1.0）：`on('palette', fn(tokens, dark, {commit}))`・`on('poster', fn(msg, {force}))`・`on('chrome', fn(hidden))`・`getState()`・`addView({id, label, el, onShow, tab, splitLabel})`（Split の ON/OFF は画面ごとに覚える）・`setHistoryTarget(fn)`・`setChromeHidden(bool)`・`getPosterExtra(k)`／`setPosterExtra(k, v)`（ポスターの保存 `sgcs-poster-v1` に足す値。知らない値も消さずに残す）・`setPhoto(kind, src)`・`setPosterType(type)`。
+- 画面の差し込み口（単体では空）：`<div data-slot="header-actions | config-top | poster-extra | preview-actions | views">`。CSS の差し込み口：`/*<host-css:N>*/`（統合版の CSS を元の順番の位置に戻すための印）。形は `spec.json` の `module`、設計は `spec/ai/modular-apps.md` の 4。
+- 保存のキー（`sgcs-studio-v2`・`sgcs-poster-v1`・`sgcs-custom-presets-v1`・`sgcs-panel-geom-v1` など）は変えていない。
+
 
 Gやん・2026-12-06。独立したブラウザアプリ。Working Copy で Pull し、`index.html` を Textastic のプレビューまたはブラウザで開く。HTML 1ファイル（ブログエディターも内包）。色の生成に外部 API は使わない。元のブログの Google Fonts はネット接続時のみ。
 
@@ -9,7 +20,7 @@ Gやん・2026-12-06。独立したブラウザアプリ。Working Copy で Pull
 - Single：有彩色は1ファミリー。Secondary / Tertiary / Fourth の役割を選び10段階から割り当てる。手動割り当ては戦略変更でも維持し、個別に Auto に戻せる。補色戦略と異色 Duotone は選べない。
 - Triple は選択不可。Neutral / 有彩色文字・背景 / Tonal / Duotone の構成、ライト・ダーク、適合度ランキング、9色ペアのコントラスト、CSS/JSON出力を実装。
 - Color Studio / Article Editor を切り替える。Splitは両モード共通の設定パネル最上部の表示オプション。記事側の編集機能はクラやんの原版を内包し、文字組み・レイアウト・グリッド・選択とプロパティ・ドラッグ・履歴・お気に入り・ページめくりを残した。記事側の色を手動で変更した場合は「Studio配色を再適用」で生成色に戻す。Studioと記事の編集履歴は別。
-- 元のブログエディターは `templates/blog-article-editor/index.html` の blob `1d14506039788a29403d3aef07ad8efb0a0f929f` を参照。元ファイルと研究報告書は変更なし。
+- 元のブログエディターは `templates/blog-article-editor/index.html`（今は `apps/article-editor/`）の blob `1d14506039788a29403d3aef07ad8efb0a0f929f` を参照。元ファイルと研究報告書は変更なし。
 
 ## 数式と検証範囲
 
@@ -116,7 +127,7 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 - 縦向きの画面では横幅いっぱい、横向きでは画面の高さに収まる幅にする。
 - 立体タイルだけ three.js r128 を cdnjs から読む。読めないときは SVG で描いて、その旨を出す。
 - 写真は画面の中だけで使い、保存しない（再読み込みで仮の写真に戻る）。設定は localStorage `sgcs-poster-v1`。
-- 2つの部品の正本は `templates/texture-kit/texture.js` と `templates/poster-kit/poster.js`。直したら `python templates/color-studio/tools/embed_kits.py` で埋め込み直す。
+- 2つの部品の正本は `templates/texture-kit/texture.js` と `templates/poster-kit/poster.js`。直したら `python templates/color-studio/tools/embed_kits.py` で埋め込み直す（2026-12-10 から `python scripts/build_apps.py`。正本は `plugins/`）。
 - 検証：Chrome（WebGL）でプレビュー・設定・記事・390px を表示。JS 例外0、axe 違反0（Studio・記事）、横のはみ出しなし。iPad 実機は未確認。
 
 ### 2026-12-06 22:00 サイドパネルでサムネイルから選ぶ形に変更（クラやん）
@@ -181,7 +192,7 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 
 レイアウト → Typography / 文字組み。Balanced 35（既定）、Wide 40、Readable 35（スマホ16px）、従来方式（旧自動式）を切替。35/40em は上限であり、スマホでは利用可能幅まで縮む。Balanced の代表値は 320px=14/22、390px=14.5/24、820px=16/28、1180px=16/28、1440px=18/32。Wide 40 の820pxは16/30・640px。スマホでは字間0emを基本とし、広い画面では .01em へ。H2/H3のサイズは30/20pxのまま、行高を半行単位に丸める。半行グリッド連動は既定ON、手動B入力で解除。グリッドの表示ON/OFF自体は保持。本文の個別CSS編集は優先。プリセットは既存のレイアウト状態に保存され、お気に入り・履歴・JSONに含む。CSS書き出しは段階的なフォールバックとし、ZIPの swiss-type.js を併用すると厳密な式になる。
 
-実験用の独立アプリ: [Type / Grid Lab](../type-grid-lab/index.html)。数式は実験に基づく候補であり普遍的な可読性の最適値ではない。
+実験用の独立アプリ: [Type / Grid Lab](../../templates/type-grid-lab/index.html)。数式は実験に基づく候補であり普遍的な可読性の最適値ではない。
 
 3端末同時プレビューにも主編集フレームのレイアウト状態を送信する。
 - 全画面（ダブルタップ／タッチ端末のダブルクリック）のあいだは、記事エディタの列グリッド・ベースライン・モジュール行（#pg）と選択の枠（#hl・#ovhl）を隠す。グリッドのオン・オフの設定そのものは変えないので、全画面を抜けると元に戻る（2026-12-07）。
@@ -226,7 +237,7 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 - ヒーロー画像は `data/noe-hero/<slug>.jpg`（白黒・幅1200以下・JPEG 78）に置き、`index.html` の `noe-posts` に data URL で埋め込む（文字の色の自動判定とオフラインのため）。作り直しは `python3 tools/noe_posts.py heroes`。`data/noe-posts.json` 自体は変えない。
 - 記事（srcdoc）は常に Noe Shiftica の見た目：見出しのロゴは「Noe Shiftica Journal」（目次の下・フッターも）。サイトのナビ（記事・見出し・グリッド・色・見本帳）、記事内を検索、パンくず、「本番には書き戻さない」などの注記は出さない（見本の記事でも）。
 - 目次と記事内の `#` のリンクは、本番（noe-shiftica の `HeadingAnchorBehavior`）と同じく、なめらかにその見出しへ送り、見出しに `data-heading-active` を付ける。URL の `#` も書き換えを試す（srcdoc の中では書き換えられないことがあり、そのときは黙って飛ばす）。ページめくりの表示のときは、これまでどおりそのページへめくってから送る。
-- srcdoc の取り出しと戻しは `python3 tools/article_doc.py extract <out.html>` / `pack <in.html>`（往復で1バイトも変わらないことを確認）。
+- srcdoc の取り出しと戻しは `python3 tools/article_doc.py extract <out.html>` / `pack <in.html>`（往復で1バイトも変わらないことを確認）。2026-12-10 にこの道具は消した：記事エディターの正本は `apps/article-editor/`、統合版は `scripts/build_apps.py` が組み立てる。
 - 確かめたこと（Chromium・Playwright、1280×900）：Noe の記事を選ぶ → 型が hero-photo になりサムネイルも選ばれる、モノトーンで先頭の右に出る、大きさ 70・縦 -15 で動く、見本に戻す → swiss-grid に戻る。ナビ・検索・パンくず・注記の display が none、目次の3つめを押す → 見出しが画面の上（30px）へ、`data-heading-active` 付き。JS 例外0。iPad の Safari 実機は未確認。
 
 ## 記事の先頭の絵を px で・入力欄・ヒーロー画像はプライマリーの濃淡 — クラやん（2026-12-09）

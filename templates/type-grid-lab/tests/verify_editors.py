@@ -46,7 +46,7 @@ def main():
             page.route('https://**/*',lambda r:r.abort())
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
-            page.goto(base+'/templates/blog-article-editor/index.html')
+            page.goto(base+'/apps/article-editor/index.html')
             page.wait_for_function("()=>!!window.swissTypeMetrics")
             for width,f,l35,l40,w35,w40 in [(390,14.5,24,24,350,350),(820,16,28,30,560,640),(1180,16,28,30,560,640),(1440,18,32,34,630,720)]:
                 page.set_viewport_size({'width':width,'height':900})
@@ -68,7 +68,7 @@ def main():
             assert read(page.main_frame)['m']==35
             # The full outer app, including the embedded editor and the device relay.
             page.set_viewport_size({'width':1440,'height':900})
-            page.goto(base+'/templates/color-studio/index.html')
+            page.goto(base+'/apps/editorial-studio/index.html')
             page.wait_for_function("()=>!!document.querySelector('#article-frame')?.contentWindow?.swissTypeMetrics")
             frame=page.locator('#article-frame').element_handle().content_frame()
             set_profile(frame,40)

@@ -86,7 +86,7 @@ Table は、データの意味と文字量を読み取り、端末幅に応じ�
 
 ## スクリプト
 
-実装の正本は templates/table-fit/table-fit.js。ブラウザで読み込むと window.TableLayout が利用できる。
+実装の正本は plugins/table-fit/table-fit.js。ブラウザで読み込むと window.TableLayout が利用できる。
 
 - TableLayout.calculate(table, options): 幅計算結果を返す
 - TableLayout.apply(table, layout): 計算結果を table に適用

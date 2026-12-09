@@ -33,7 +33,7 @@
       "owner": "チャットのクラやん",
       "date": "2026-12-06",
       "detail": "スイスデザインのブログ記事の型と、文字組み・色・余白の編集＋CSS 書き出しの道具。index.html・README.md・spec.json",
-      "ref": "templates/blog-article-editor/"
+      "ref": "apps/article-editor/"
     },
     {
       "id": "p1-info",
