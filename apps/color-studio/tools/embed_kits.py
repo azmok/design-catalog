@@ -8,7 +8,7 @@ index.html の <script id="sgcs-kits"> の中身だけを書き換える（無�
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDIO = os.path.join(HERE, '..', 'index.html')
-KITS = [os.path.join(HERE, '..', '..', 'texture-kit', 'texture.js'), os.path.join(HERE, '..', '..', 'poster-kit', 'poster.js')]
+KITS = [os.path.join(HERE, '..', '..', '..', 'plugins', 'texture-kit', 'texture.js'), os.path.join(HERE, '..', '..', '..', 'plugins', 'poster-kit', 'poster.js')]
 
 def main():
     s = open(STUDIO, encoding='utf-8').read()
