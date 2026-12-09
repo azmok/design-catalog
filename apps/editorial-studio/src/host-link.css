@@ -1,0 +1,102 @@
+/* Editorial Studio のつなぎ（Color Studio 側）の見た目（クラやん 2026-12-10）。元は Color Studio の <style> の中。
+   規則の順番で見た目が決まるので、塊ごとに Color Studio の CSS の印 /*<host-css:N>*/ の所へ scripts/build_apps.py が戻す */
+/*<host-css:1>*/
+.article-source{border:0;border-bottom:1px solid #8883;margin:0 0 6px;padding:8px 0 12px;min-width:0}
+.article-source legend{font-size:13px;font-weight:700;display:flex;gap:8px;align-items:baseline;margin-bottom:6px}
+.article-source legend small{font-weight:400;opacity:.7}
+.article-source label{display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;gap:8px;align-items:start;font-size:13px;line-height:1.4;margin:6px 0;cursor:pointer;min-height:32px}
+.article-source input{margin:2px 0 0;width:18px;height:18px}
+.article-source label small{display:block;opacity:.65;font-size:11px}
+.frame-box{flex:1;min-height:0;display:flex;position:relative;overflow:hidden}
+.frame-box>iframe{flex:1}
+.article-host[data-device=phone] .frame-box,.article-host[data-device=tablet] .frame-box,.article-host[data-device=pc] .frame-box{align-items:flex-start;justify-content:center;padding:64px 16px 0}
+.article-host[data-device=phone] .frame-box>iframe,.article-host[data-device=tablet] .frame-box>iframe,.article-host[data-device=pc] .frame-box>iframe{flex:none;transform-origin:0 0;box-shadow:0 0 0 1px #8885,0 18px 40px #0002;border-radius:4px}
+.article-host[data-device=trio] .frame-box{display:none}
+.device-trio{flex:1;min-height:0;display:flex;gap:16px;align-items:flex-start;justify-content:center;padding:64px 16px 16px;overflow:auto}
+.device-trio[hidden]{display:none}
+.device-pane{flex:none;display:grid;gap:6px;align-content:start}
+.device-pane small{font-size:11px;opacity:.75;text-align:center}
+.device-pane .vp{position:relative;overflow:hidden;box-shadow:0 0 0 1px #8885,0 18px 40px #0002;border-radius:4px;background:#fff}
+.device-pane iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.device-set{border:0;border-bottom:1px solid #8883;margin:0 0 6px;padding:8px 0 12px;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.device-set legend{font-size:13px;font-weight:700;display:flex;gap:8px;align-items:baseline;margin-bottom:6px;width:100%}
+.device-set legend small{font-weight:400;opacity:.7}
+.device-set label{position:relative;display:inline-flex!important;margin:0;cursor:pointer}
+.device-set input{position:absolute;opacity:0;width:1px;height:1px}
+.device-set span{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #8886;border-radius:999px;font-size:13px}
+.device-set input:checked+span{background:currentColor}
+.device-set input:checked+span{background:var(--fg,#111);color:var(--bg,#fff);border-color:transparent}
+.device-set input:focus-visible+span{outline:3px solid #2858C8;outline-offset:2px}
+.hero-set{border:0;margin:12px 0 4px;padding:10px 0 4px;border-top:1px solid #8883;min-width:0;display:grid;gap:8px}
+.hero-set legend{font-size:13px;font-weight:650;display:flex;gap:8px;align-items:baseline;padding:0}
+.hero-set legend small{font-weight:400;opacity:.7}
+.hero-seg{display:flex;flex-wrap:wrap;gap:6px}
+.hero-seg label{position:relative;display:inline-flex;cursor:pointer}
+.hero-seg input{position:absolute;opacity:0;width:1px;height:1px}
+.hero-seg span{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #8886;border-radius:999px;font-size:13px}
+.hero-seg input:checked+span{background:var(--fg,#111);color:var(--bg,#fff);border-color:transparent}
+.hero-seg input:focus-visible+span{outline:3px solid #2858C8;outline-offset:2px}
+.hero-sub{font-size:12px;opacity:.75}
+.hero-range{grid-template-columns:1fr auto}
+.hero-range input{grid-column:1/-1}
+.hero-range output{font-variant-numeric:tabular-nums;font-size:12px}
+.hero-range{align-items:center}
+.hero-num{display:inline-flex;align-items:center;gap:4px}
+.hero-num input{width:72px;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;text-align:right;padding:3px 6px;border:1px solid #8886;border-radius:6px;background:transparent;color:inherit}
+.hero-num em{font-style:normal;font-size:12px;opacity:.7;min-width:1.4em}
+#hero-reset{min-height:40px}
+@media (orientation:landscape){body[data-view=article][data-config=open]:not(.panel-free) .article-host:not([data-device=full]){padding-right:min(436px,calc(100vw - 300px))}}
+@media (orientation:portrait){body[data-view=article]:has(.article-host:not([data-device=full])) .controls-panel{top:auto;left:8px;right:8px;width:auto;height:min(46dvh,560px)}body[data-view=article][data-config=closed]:has(.article-host:not([data-device=full])) .controls-panel{transform:translateY(16px)}body[data-view=article][data-config=open]:not(.panel-free) .article-host:not([data-device=full]){padding-bottom:calc(min(46dvh,560px) + 16px)}}
+/*</host-css:1>*/
+/*<host-css:2>*/
+.article-host{display:none;height:calc(100dvh - var(--header));position:sticky;top:var(--header);background:var(--panel);flex-direction:column}
+.article-info{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 14px;border-bottom:1px solid var(--line);font-size:12px}
+.article-info{display:none!important}
+.article-host iframe{width:100%;flex:1;min-height:0;border:0;background:white}
+body[data-view=article] .workspace{display:block;max-width:none}
+/*</host-css:2>*/
+/*<host-css:3>*/
+body[data-view=article] .controls-panel,body[data-view=article] .preview-panel{display:none}
+/*</host-css:3>*/
+/*<host-css:4>*/
+body[data-view=article] .article-host,body[data-view=split] .article-host{display:flex}
+body[data-view=studio] .article-host{display:flex;position:fixed;left:0;top:0;width:var(--park-w,100vw);height:var(--park-h,100dvh);visibility:hidden;pointer-events:none;z-index:-1}
+/*</host-css:4>*/
+/*<host-css:5>*/
+.article-host{position:relative;top:0;height:calc(100dvh - var(--header))}
+/*</host-css:5>*/
+/*<host-css:6>*/
+.article-info button{min-height:32px;font-size:11px;padding:4px 8px}
+/*</host-css:6>*/
+/*<host-css:7>*/
+.article-info small{display:none}
+/*</host-css:7>*/
+/*<host-css:8>*/
+body[data-view=article] .workspace{display:block;max-width:none;min-height:100dvh;margin:0}
+/*</host-css:8>*/
+/*<host-css:9>*/
+.article-host{position:relative;top:0;height:100dvh;min-width:0;background:transparent}
+.article-host iframe{height:100%;width:100%;flex:1;background:transparent}
+.article-info{position:absolute;z-index:4;left:8px;bottom:8px;max-width:calc(100% - 16px);border:1px solid var(--glass-border);border-radius:10px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:3px 7px;gap:6px}
+.article-info small{display:none}
+.article-info #article-state{font-size:10px}
+.article-info button{min-height:30px;background:transparent;border:0;font-size:11px}
+/*</host-css:9>*/
+/*<host-css:10>*/
+body[data-view=article] .controls-panel{display:block;position:fixed;z-index:25;right:8px;top:calc(var(--header) + 8px);bottom:8px;width:min(420px,calc(100vw - 16px));padding:14px 16px;border:1px solid var(--glass-border);border-radius:16px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:var(--glass-shadow);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;visibility:visible;opacity:1;transform:translateX(0);transition:transform .18s ease,opacity .18s ease,visibility .18s}
+/*</host-css:10>*/
+/*<host-css:11>*/
+body[data-view=split][data-config=open] .article-host{grid-column:1;grid-row:1}
+/*</host-css:11>*/
+/*<host-css:12>*/
+.article-info{max-width:calc(100% - 16px);bottom:60px}
+/*</host-css:12>*/
+/*<host-css:13>*/
+.article-info{background:var(--panel)}
+/*</host-css:13>*/
+/*<host-css:14>*/
+.article-info{transition:opacity .18s ease,transform .18s ease,visibility .18s}
+/*</host-css:14>*/
+/*<host-css:15>*/
+.chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}
+/*</host-css:15>*/

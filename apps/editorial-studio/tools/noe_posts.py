@@ -1,21 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Noe Shiftica の記事を Color Studio の「別の記事でプレビュー」用にまとめて埋め込む（クラやん・2026-12-06）。
+"""Noe Shiftica の記事を Editorial Studio の「別の記事でプレビュー」用にまとめる（クラやん・2026-12-06。2026-12-10 に color-studio から移した）。
 
 1. 記事を DB（Neon の noe-shiftica-db、posts テーブル）から読む。AI が MCP の run_sql で
    id・title・slug・description・published_at・hero_url・hero_alt・categories・content（Lexical の JSON 文字列）を取り、
    JSON の配列にして保存する。画像は media テーブルから id・url・alt・width・height を取り、別の JSON にする。
 2. python tools/noe_posts.py <記事の JSON> <画像の JSON>
-   → data/noe-posts.json（AI 用：変換済みの HTML と目次）を書き、index.html の
-     <script type="application/json" id="noe-posts"> を作り直す。
+   → data/noe-posts.json（AI 用：変換済みの HTML と目次）を書く。
+     埋め込み（<script type="application/json" id="noe-posts">）は python scripts/build_apps.py が作る。
 3. python tools/noe_posts.py heroes
    → 各記事のヒーロー画像を取り、白黒の JPEG（横 1200px まで）にして data/noe-hero/<slug>.jpg に置き、
-     index.html に data URL で埋め込み直す（ポスターの型「記事のヒーロー画像」がモノトーンで使う。ネットが無くても出る）。
+     python scripts/build_apps.py が data URL で埋め込む（ポスターの型「記事のヒーロー画像」がモノトーンで使う。ネットが無くても出る）。
      1 のあとに流す。画像が既にあれば取り直さない（取り直すときは消してから）。
 本番の Noe Shiftica には何も書き込まない（読むだけ）。
 """
 import json, os, re, sys, html
 HERE = os.path.dirname(os.path.abspath(__file__))
-STUDIO = os.path.join(HERE, '..', 'index.html')
 OUT = os.path.join(HERE, '..', 'data', 'noe-posts.json')
 HERO_DIR = os.path.join(HERE, '..', 'data', 'noe-hero')
 esc = lambda s: html.escape(str(s), quote=True)
@@ -112,24 +111,9 @@ def main():
     embed(posts)
     for p in posts: print(p['id'], p['published'], len(p['html']), 'chars', len(p['toc']), 'sections', p['title'][:30])
 
-def with_heroes(posts):
-    """data/noe-hero/<slug>.jpg があれば hero.data に data URL を足した写しを返す（JSON の正本には入れない）"""
-    import base64
-    out = []
-    for p in posts:
-        q = json.loads(json.dumps(p)); f = os.path.join(HERO_DIR, f"{p['slug']}.jpg")
-        if os.path.exists(f): q['hero']['data'] = 'data:image/jpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
-        out.append(q)
-    return out
-
 def embed(posts):
-    data = json.dumps(with_heroes(posts), ensure_ascii=False).replace('</', '<\\/')
-    s = open(STUDIO, encoding='utf-8').read()
-    block = f'<script type="application/json" id="noe-posts">{data}</script>'
-    if 'id="noe-posts"' in s: s = re.sub(r'<script type="application/json" id="noe-posts">.*?</script>', lambda m: block, s, count=1, flags=re.S)
-    else:
-        anchor = '<script id="sgcs-kits">'; assert s.count(anchor) == 1; s = s.replace(anchor, block + anchor, 1)
-    open(STUDIO, 'w', encoding='utf-8').write(s)
+    """埋め込みは組み立ての道具が data/ から作る（build_apps.py の noe_posts_json）"""
+    print('次に python scripts/build_apps.py を流すと、Editorial Studio に埋め込み直す')
 
 def heroes():
     import io, urllib.request
