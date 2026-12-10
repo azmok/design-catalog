@@ -1,0 +1,55 @@
+{
+  "id": "tpl-table-fit",
+  "name": "Table Fit (TableLayout)",
+  "version": "2.0",
+  "status": "experimental",
+  "updated": "2026-12-10",
+  "author": "クラやん",
+  "files": {
+    "code": "table-fit.js",
+    "human": "README.md"
+  },
+  "depends": [],
+  "rules_source": {
+    "human": "design-systems/information-design/components/table/README.md",
+    "ai": "design-systems/information-design/components/table/spec.md"
+  },
+  "api": {
+    "auto": "auto(scope, {selector, columns, ...options}) -> {refit(), destroy()}。表ごとに計算して当て、表の中身の変化・親の大きさ・画面の大きさの変化で当て直す",
+    "fit": "fit(table, options) -> layout。1回だけ計算して当てる",
+    "calculate": "calculate(table, options) -> {device, viewportWidth, availableWidth, tableWidth, columns:[{width, wrap, ...}]}。DOM は変えない",
+    "apply": "apply(table, layout) -> layout。colgroup の幅と .tl-wrap／.tl-nowrap を付ける",
+    "version": "TableLayout.version === \"2.0.0\"",
+    "alias": "TableFit は TableLayout と同じもの（前の TableFit.auto()／TableFit.fit() の呼び方のため）"
+  },
+  "options": {
+    "selector": "auto の対象（既定 \"table\"）",
+    "columns": "列ごとの設定の配列：{type: id|number|date|status|text|longText, wrap, minWidth, maxWidth, shortChars, mixedChars, cellPadding}",
+    "mobileBreakpoint": 640,
+    "tabletBreakpoint": 1024,
+    "mobileShortChars": 5,
+    "mobileMixedChars": 5,
+    "mobileMaxWidth": 280,
+    "tabletMaxWidth": 420,
+    "desktopMaxWidth": 560,
+    "cellPadding": 24,
+    "extraWidth": "true で余った幅を長文の列へ優先して配る",
+    "viewportWidth": "画面の幅を上書きする（試験用）"
+  },
+  "rules": [
+    "表はスマホでも表のまま。カードに積まない。横スクロールは可（あずま 2026-12-08）",
+    "スマホ：列の中身が全部5文字以下なら、その列は折らずに一番長い文字の幅にする",
+    "スマホ：短い文と長い文が混ざる列は5文字の幅で長い文を折る",
+    "タブレット・PC：列の性質・実測の幅・平均・90パーセンタイルで幅を決め、余りを長文の列へ配る",
+    "表の意味（table の HTML）はそのまま。JS は見た目の幅だけを手伝う",
+    "コードに </script を入れない（build_apps.py が埋め込めなくなる）"
+  ],
+  "used_by": [
+    "apps/article-editor/index.html（<script data-plugin=\"table-fit\"> の印。python scripts/build_apps.py が埋める）",
+    "apps/editorial-studio/index.html（記事エディターの写しを通して）"
+  ],
+  "not_yet": [
+    "ai-brains の報告の道具（tools/report の components.tsx）の表は別の作り。この決まりにそろえるのは残っているタスク"
+  ],
+  "verification": "Chrome：埋め込んだ Editorial Studio を前の Color Studio と 9画面 × 幅 1280・390 で比べて画面の作りの違い 0（2026-12-10、design-catalog #35）。表だけの自動の試験は無い。iPad/Safari unverified"
+}
