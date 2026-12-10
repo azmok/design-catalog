@@ -1,7 +1,7 @@
 # 作業漏れの穴をふさぐ（Claude Code 向けの指示）
 
 > 2026-12-10 17:25 クラやん（チャット）が書いた。点検の報告 https://claude.ai/artifact/JVMGKWFom6pHLMZZxazHRR で見つけた6つ。あずまの指示「CLI に回して」。
-> design-catalog は 2026-12-10 に公開になった。ai-brains は非公開のまま。
+> design-catalog は 2026-12-10 に公開になった。ai-brains は非公開のまま（あずま 17:19）。
 
 ## 0. 最初に読む
 
@@ -28,7 +28,7 @@
 1 と 2 がマージされたら、あずまに次を頼む（AI の権限ではリポジトリの設定を読めず、変えられない。2026-12-10 に確かめた：403）。
 
 - design-catalog → Settings → Rules → Rulesets → New branch ruleset。対象は既定のブランチ（main）。「Require status checks to pass」に `receipt` と `build-check` を足す。
-- ai-brains は非公開なので、無料のプランでは必須にできない（公開するか GitHub Pro のとき）。tasks の「あずま待ち」に残す。
+- ai-brains は非公開のままにする（あずま 2026-12-10 17:19）。無料のプランでは非公開のリポジトリに必須のチェックを付けられないので、ai-brains の受け取りチェックは赤が付くだけ。だから 2 の中身の確かめを強くするのが大事。
 
 ## 3. やらないこと・迷ったら聞く
 
