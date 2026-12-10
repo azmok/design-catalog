@@ -12,8 +12,10 @@ jobs:
   build-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
       - name: 組み立て忘れが無いか（build_apps.py --check）
         run: uv run --no-project --python 3.12 python scripts/build_apps.py --check
       - name: データの検証（validate.py）
