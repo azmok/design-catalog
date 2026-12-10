@@ -96,6 +96,13 @@ body[data-view=split][data-config=open] .article-host{grid-column:1;grid-row:1}
 /*</host-css:13>*/
 /*<host-css:14>*/
 .article-info{transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.header-tools [data-slot="header-actions"]{display:flex;gap:inherit}
+.header-tools button[hidden]{display:none}
+.header-tools [aria-pressed="true"],.header-tools #config-toggle[aria-expanded="true"]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--glass-border)}
+#article-toolbar-toggle svg,#article-properties-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
+@media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
+@media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}
 /*</host-css:14>*/
 /*<host-css:15>*/
 .chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}

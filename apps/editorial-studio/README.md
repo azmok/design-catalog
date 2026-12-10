@@ -28,6 +28,16 @@ apps/article-editor/index.html ┴─（＋設定＋editor-link）→ #article-f
 - 親と記事のあいだの言葉（`sgcs-palette`・`sgcs-poster` など `sgcs-*`）は、つなぎの中だけにある。名前は前のまま。
 - 保存のキー（`sgcs-*`・`swiss-blog-*`）は前のまま。前の Color Studio の設定がそのまま使える。
 
+## ポスターと編集パネル
+
+- マージン・パディング・図の上下の余白は 1px 刻み。
+- Color Studio と Article Editor は、文字・飾り・ノイズを含む同じポスターを表示する。
+- 「アップロード画像のみ」は元の色と縦横比で画像全体を表示する。サムネイル直下の「プレーン画像」でファイルを選ぶとこの型に切り替わり、画像は開いている間だけ使う。人物と建物のアップロードも同じ場所にある。
+
+- 「記事の先頭の絵」で横・縦位置を 1px 刻みで調整し、大きさを最大 500% にできる。表紙の調整は Article Editor の Undo／Redo で戻せる。
+- ポスターノイズは「なし」または名前付きの6種類から選ぶ。保存済みの「いつもの」は「細かい粒」になる。「2色刷りの人物と大きい字」は表紙の人物にもノイズがかかる。
+- 最上部のナビにサイドパネル、ツールバー、プロパティパネルの表示切り替えがある。ツールバーとプロパティパネルのアイコンは Article Editor の編集画面に表示する。
+
 ## Noe の記事を取り直す
 
 `python apps/editorial-studio/tools/noe_posts.py <記事の JSON> <画像の JSON>` → `python apps/editorial-studio/tools/noe_posts.py heroes` → `python scripts/build_apps.py`（くわしくは道具の先頭の説明）。

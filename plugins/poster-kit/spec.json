@@ -20,7 +20,7 @@
     "format": "SVG string"
   },
   "api": {
-    "render": "async render(type, tokens, {photo:{person, building, hero}, pattern, noise, three}) -> svg string",
+    "render": "async render(type, tokens, {photo:{person, building, hero, plain}, pattern, noise, three}) -> svg string",
     "halftone": "async halftone(src, {w, h, cell, angle, color, gamma, contrast}) -> PNG data URL",
     "placeholders": "placeholders.building() / placeholders.person() -> SVG data URL"
   },
@@ -42,7 +42,8 @@
     "reeded": "heavily blurred blobs displaced by a 24px sawtooth map (fluted glass)",
     "collage": "canvas halftone portrait, vivid card, knockout giant word, torn edge, dust",
     "duotone": "grayscale photo mapped to dark-accent / accent / paper",
-    "hero-photo": "article hero image (photo.hero) mapped to the primary darkest->lightest step (options.mono; fallback: primary mixed toward black/white), fitted without cropping (meet); transparent ground when bare"
+    "hero-photo": "article hero image (photo.hero) mapped to the primary darkest->lightest step (options.mono; fallback: primary mixed toward black/white), fitted without cropping (meet); transparent ground when bare",
+    "plain-photo": "photo.plain as the only art, fitted without cropping, with original color and transparency"
   },
   "options": {
     "pattern": [
@@ -64,7 +65,7 @@
       "dust"
     ],
     "bare": "true で文字と飾りを描かない（記事の先頭・図版用）",
-    "clear": "bare のとき、地を持たない型（swiss-grid・swiss-arcs・swiss-photo・duotone・hero-photo）の地を透かす。false で残す"
+    "clear": "bare のとき、地を持たない型（swiss-grid・swiss-arcs・swiss-photo・duotone・hero-photo）の地を透かす。duotone は人物画像に選んだノイズを合成する。false で地を残す"
   },
   "rules": [
     "compositions and copy are original; reference posters are style references only",

@@ -26,13 +26,14 @@ figure{margin:0}figure>div{box-shadow:0 1px 2px #0002,0 12px 30px #0001;backgrou
 figcaption{font-size:13px;margin-top:8px;color:var(--muted)}figcaption b{color:var(--ink);font-weight:600}
 :focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
-<header><h1>Poster Kit</h1><p>配色トークンで色が変わるポスター8種 · 写真は差し替えできる · クラやん 2026-12-06</p></header>
+<header><h1>Poster Kit</h1><p>配色トークンで色が変わるポスター10種 · 写真は差し替えできる · クラやん 2026-12-06</p></header>
 <div class="bar">
   <label>配色<select id="pal"></select></label>
   <label>背景のパターン<select id="pat"><option value="">なし</option><option value="dots">ドット方眼</option><option value="grid">方眼</option><option value="ruled">罫線</option><option value="columns">段の線</option><option value="cross">十字</option><option value="hatch">斜線</option></select></label>
   <label>ノイズ<select id="noise"><option value="default">いつもの</option><option value="none">なし</option><option value="film">細かい粒</option><option value="grain">中くらいの粒</option><option value="riso">粗い粒</option><option value="paper">紙の繊維</option><option value="dust">ほこり</option></select></label>
   <label>人物の写真<input type="file" id="person" accept="image/*"></label>
   <label>建物の写真<input type="file" id="building" accept="image/*"></label>
+  <label>アップロード画像のみ<input type="file" id="plain" accept="image/*"></label>
 </div>
 <p style="margin:0 max(4vw,16px) 16px;font-size:12px;color:var(--muted)">写真を入れないときは仮の写真（SVG で描いた胸像と外壁）を使う。写真はこのページの中だけで使い、どこにも送らない。立体タイルは three.js（ネットがあるとき）、ないときは SVG で描く。</p>
 <main class="wall" id="wall" aria-live="polite"></main>
@@ -54,7 +55,7 @@ figcaption{font-size:13px;margin-top:8px;color:var(--muted)}figcaption b{color:v
   $('pal').innerHTML = Object.keys(PALS).map(k => `<option>${k}</option>`).join('');
   const photo = {};
   const read = f => new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ng; r.readAsDataURL(f); });
-  ['person', 'building'].forEach(k => $(k).addEventListener('change', async e => { const f = e.target.files[0]; if (f) { photo[k] = await read(f); draw(); } }));
+  ['person', 'building', 'plain'].forEach(k => $(k).addEventListener('change', async e => { const f = e.target.files[0]; if (f) { photo[k] = await read(f); draw(); } }));
   let n = 0;
   async function draw() {
     const id = ++n, g = PALS[$('pal').value], opts = { photo, pattern: $('pat').value || null, noise: $('noise').value };

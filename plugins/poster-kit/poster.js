@@ -1,7 +1,7 @@
-/* Poster Kit v1.3 — 配色トークンで色が変わるポスター9種（クラやん・2026-12-06）
+/* Poster Kit v1.3 — 配色トークンで色が変わるポスター10種（クラやん・2026-12-06）
  * 依存：TextureKit（texture.js）。立体タイルだけ three.js（window.THREE があれば使う。なければ SVG で描く）。
  *
- *   const svg = await PosterKit.render('swiss-grid', tokens, { photo: { person, building, hero }, texture: 'film' });
+ *   const svg = await PosterKit.render('swiss-grid', tokens, { photo: { person, building, hero, plain }, texture: 'film' });
  *   el.innerHTML = svg;                 // 600×840 の SVG（文字列）
  *
  * tokens は Color Studio の generate() の結果（background・foreground・primary・secondary・tertiary・fourth・muted など）。
@@ -42,7 +42,11 @@
       lines.map((l, i) => `<tspan x="${x}" dy="${i ? size * lh : 0}"${fit ? fitAttr : ''}>${esc(l)}</tspan>`).join('') + `</text>`;
   }
   const deco = s => CUR.bare ? '' : s; // 飾り（ロゴ・ピル・矢印・記号など）。bare（文字と飾りなし）では描かない
-  const grainLayer = (p, kind = 'film', op = 1) => { const k = CUR.noise === 'none' || CUR.clear ? 0 : 1; return k ? `<rect width="${W}" height="${H}" filter="url(#${p}-${kind})" opacity="${op}" style="pointer-events:none"/>` : ''; };
+  const noiseLayer = (p, kind, opacity = 1) =>
+    `<rect width="${W}" height="${H}" filter="url(#${p}-${kind})" opacity="${opacity}" style="pointer-events:none"/>`;
+  const grainLayer = (p, kind = 'film', opacity = 1) =>
+    !CUR.clear && (!CUR.noise || CUR.noise === 'default') ? noiseLayer(p, kind, opacity) : '';
+  const selectedNoise = () => Object.hasOwn(TK().NOISE, CUR.noise) ? CUR.noise : null;
   // 背景のパターン（地の上・中身の下）。dots・grid・ruled・columns・cross・hatch
   function patternLayer(p, kind, ink) {
     if (!kind || kind === 'none') return '';
@@ -57,10 +61,10 @@
     };
     return cells[kind] ? `<defs>${cells[kind]}</defs><rect width="${W}" height="${H}" fill="url(#${id})"/>` : '';
   }
-  const frame = (p, body, g, { grain = 0.12, bg } = {}) =>
+  const frame = (p, body, g, { grain = 0.12, bg, compositeNoise } = {}) =>
     `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="ポスター" style="display:block;width:100%;height:auto;overflow:hidden">` +
-    TK().defs(p, { grain }) + (CUR.clear ? '' : `<rect width="${W}" height="${H}" fill="${bg || palette(g).paper}"/>` + patternLayer(p, CUR.pattern, palette(g).ink)) + body +
-    (!CUR.clear && CUR.noise && !['none', 'default'].includes(CUR.noise) ? `<rect width="${W}" height="${H}" filter="url(#${p}-${CUR.noise})" style="pointer-events:none"/>` : '') + `</svg>`;
+    TK().defs(p, { grain, compositeNoise }) + (CUR.clear ? '' : `<rect width="${W}" height="${H}" fill="${bg || palette(g).paper}"/>` + patternLayer(p, CUR.pattern, palette(g).ink)) + body +
+    (!CUR.clear && selectedNoise() ? noiseLayer(p, CUR.noise) : '') + `</svg>`;
 
   /* ---------- 仮の写真 ---------- */
   // 建物：左へ遠ざかる打ち放しの外壁（射影で正しく縮む柱と床）
@@ -276,9 +280,8 @@
     }
     return `<defs><filter id="SHADOW" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="TOPLIGHT" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.06"/></linearGradient></defs>` + out.join('');
   }
-  async function tiles(g, o) {
+  function tiles(g, o, shot) {
     const p = 'pk' + (++uid), c = palette(g);
-    const shot = o.three === false ? null : await tilesImage(c);
     let b = shot ? `<image href="${shot}" width="${W}" height="${H}" preserveAspectRatio="none"/>` : tilesSVG(c);
     const lab = onColor(c.paper, c.vivid, c.ink);
     b += text(40, 34, 'KYOTO', { size: 7.5, fill: lab, ls: 1.5 }) + text(190, 34, 'STUDIO', { size: 7.5, fill: lab, ls: 1.5 }) + text(320, 34, '“ Contrast-first colour ”', { size: 11, fill: lab, weight: 500 }) + text(530, 34, 'STEPS', { size: 7.5, fill: lab, ls: 1.5 });
@@ -342,9 +345,12 @@
   }
 
   /* ---------- 7. Halftone Collage（網点の人物とスキャンの質感） ---------- */
-  async function collage(g, o) {
-    const p = 'pk' + (++uid), c = palette(g), src = (o.photo && o.photo.person) || svgURL(personSVG());
-    const dots = await halftone(src, { w: 600, h: 720, cell: 6.2, color: '#0E0E0E' }).catch(() => null);
+  function loadHalftone(g, o) {
+    const src = o.photo?.person || svgURL(personSVG());
+    return halftone(src, { w: 600, h: 720, cell: 6.2, color: '#0E0E0E' }).catch(() => null);
+  }
+  function collage(g, o, dots) {
+    const p = 'pk' + (++uid), c = palette(g);
     const card = c.vivid, paper = mix(c.paper, '#BDBDBD', 0.45);
     let b = '';
     b += `<rect width="${W}" height="${H}" filter="url(#${p}-paper)" opacity="0.9"/>`;
@@ -371,7 +377,7 @@
   }
 
   /* ---------- 8. Duotone（2色刷りの人物と大きい字） ---------- */
-  async function duotone(g, o) {
+  function duotone(g, o) {
     const p = 'pk' + (++uid), c = palette(g), src = (o.photo && o.photo.person) || svgURL(personSVG());
     const tone = c.accent, letter = c.second, dk = rgb(mix(tone, '#000000', 0.55)).map(v => v / 255), rr = rgb(tone).map(v => v / 255), pp = rgb(c.paper).map(v => v / 255);
     let b = `<defs><filter id="${p}-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
@@ -382,20 +388,23 @@
     b += text(570, 52, 'ISSUE', { size: 22, weight: 800, fill: tone, anchor: 'end' }) + text(570, 78, '12/26', { size: 22, weight: 800, fill: tone, anchor: 'end' });
     b += text(28, 330, 'TO\nNE', { size: 210, weight: 800, fill: letter, lh: 0.84, ls: -6 });
     b += text(30, 760, '1', { size: 210, weight: 800, fill: letter }) + text(330, 760, '2', { size: 210, weight: 800, fill: letter });
-    b += `<image href="${src}" x="120" y="150" width="420" height="504" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-duo)"/>`;
+    // 表紙用の透過版でも、人物の透明度を保ったまま画像にノイズを重ねる。
+    const compositeNoise = CUR.clear && selectedNoise();
+    const portrait = `<image href="${src}" x="120" y="150" width="420" height="504" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-duo)"/>`;
+    b += compositeNoise ? `<g filter="url(#${p}-${compositeNoise})">${portrait}</g>` : portrait;
     b += `<path d="M150 560 L470 560 L560 760 L60 760 Z" fill="${tone}" opacity="0.0"/>`;
     b += deco(`<rect x="456" y="610" width="114" height="116" fill="${tone}"/>`) + text(466, 632, 'COLOUR STUDIO\n— SGCS V3\nKYOTO\n12 STEPS', { size: 8.4, weight: 700, fill: onColor(tone), lh: 1.3 });
     b += text(30, 796, 'PARTNERS', { size: 6, weight: 700, fill: tone, ls: 0.8 });
     ['design-catalog', 'color studio', 'texture kit', 'poster kit'].forEach((t, i) => { b += text(30 + i * 120, 818, t, { size: 12, weight: 800, fill: c.ink }); });
     b += grainLayer(p, 'film', 0.6);
-    return frame(p, b, g);
+    return frame(p, b, g, { compositeNoise });
   }
 
   /* ---------- 9. 記事のヒーロー画像（モノトーン。クラやん 2026-12-09） ----------
    * 写真は o.photo.hero（記事のヒーロー画像の data URL か URL）。無いときは仮の建物。
    * プライマリーの一番濃い段〜一番淡い段の2色に置き換える（o.mono）。横長の画像も切らずに入れる（xMidYMid meet）。
    * bare（記事の先頭）は地を透かすので、画像の外はページの地になる。 */
-  async function heroPhoto(g, o) {
+  function heroPhoto(g, o) {
     const p = 'pk' + (++uid), c = palette(g), src = (o.photo && o.photo.hero) || svgURL(buildingSVG());
     /* プライマリーの濃淡のモノトーン（あずま 2026-12-09）：o.mono＝[一番濃い段, 一番淡い段]。無ければプライマリーを黒・白へ寄せて作る */
     const ok = h => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h), m = Array.isArray(o.mono) && ok(o.mono[0]) && ok(o.mono[1]) ? o.mono : [mix(c.accent, '#000000', 0.72), mix(c.accent, '#ffffff', 0.9)];
@@ -410,24 +419,34 @@
     return frame(p, b, g);
   }
 
+  function plainPhoto(g, o) {
+    const src = o.photo?.plain;
+    const image = src ? `<image href="${esc(src)}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet"/>` : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="アップロード画像のみ" style="display:block;width:100%;height:auto">${image}</svg>`;
+  }
+
   const TYPES = {
     'swiss-grid':  { label: 'スイス：罫線の方眼と大きな文字', render: swissGrid },
     'swiss-arcs':  { label: 'スイス：半円のモジュール', render: swissArcs },
     'swiss-photo': { label: 'スイス：写真と色の面（建物）', render: swissPhoto, photo: 'building' },
-    'tiles':       { label: '立体タイルと影（three.js）', render: tiles },
+    'tiles':       { label: '立体タイルと影（three.js）', render: tiles, prepare: (g, o) => o.three === false ? null : tilesImage(palette(g)) },
     'glass':       { label: 'すりガラスのタイル', render: glass },
     'reeded':      { label: '縦縞ガラスのグラデーション', render: reeded },
-    'collage':     { label: '網点の人物コラージュ', render: collage, photo: 'person' },
+    'collage':     { label: '網点の人物コラージュ', render: collage, photo: 'person', prepare: loadHalftone },
     'duotone':     { label: '2色刷りの人物と大きい字', render: duotone, photo: 'person' },
-    'hero-photo':  { label: '記事のヒーロー画像（モノトーン）', render: heroPhoto, photo: 'hero' }
+    'hero-photo':  { label: '記事のヒーロー画像（モノトーン）', render: heroPhoto, photo: 'hero' },
+    'plain-photo': { label: 'アップロード画像のみ', render: plainPhoto, photo: 'plain' }
   };
   // 地を透かせる型（自分の地の色を持たない型）。bare のときだけ透かす
   const CLEAR = { 'swiss-grid': 1, 'swiss-arcs': 1, 'swiss-photo': 1, duotone: 1, 'hero-photo': 1 };
-  /* opts.bare：文字と飾りを描かない（記事の先頭・図版用）。地を透かせる型は地の色・パターン・ノイズも描かない（opts.clear:false で地を残す） */
+  /* opts.bare：文字と飾りを描かない（記事の先頭・図版用）。地を透かせる型は地の色・パターン・背景のノイズを描かない（opts.clear:false で地を残す） */
   async function render(type, tokens, opts = {}) {
     const t = TYPES[type] || TYPES['swiss-grid'];
-    CUR = { ...(opts || {}) }; CUR.clear = !!(CUR.bare && CUR.clear !== false && CLEAR[TYPES[type] ? type : 'swiss-grid']);
-    try { return await t.render(tokens || {}, CUR); } finally { CUR = {}; }
+    const g = tokens || {}, o = { ...opts };
+    const prepared = t.prepare ? await t.prepare(g, o) : undefined;
+    // 描画中だけ設定を共有する。画像の読み込みで他の型の描画をまたがない。
+    CUR = o; CUR.clear = !!(o.bare && o.clear !== false && CLEAR[TYPES[type] ? type : 'swiss-grid']);
+    try { return t.render(g, o, prepared); } finally { CUR = {}; }
   }
   // 型ごとの、絵の主な地の色（題の色を選ぶ目安。透かす型はページの地）
   function field(type, tokens = {}, { bare = false } = {}) {

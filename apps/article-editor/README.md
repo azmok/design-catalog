@@ -7,7 +7,7 @@
 - これが記事エディターの**正本**。ここだけを直す。Editorial Studio（`apps/editorial-studio/`）は `python scripts/build_apps.py` でこれを組み込んで作る（手で写さない）。
 - 単体で開くと Noe Shiftica Journal の見た目で動く。ヒーロー画像の読み込み欄あり。
 - 表の部品は `plugins/table-fit/table-fit.js`（TableLayout 2.0）を、`<script data-plugin="table-fit">` の印の所へ組み立ての道具が埋める。印の中は手で直さない。
-- 外からつなぐ口：設定 `window.ARTICLE_EDITOR_CONFIG`（起動前に置く）と差し込み口 `window.ArticleEditor`（api 1.0）。形は `spec.json` の `module`。設計は `spec/ai/modular-apps.md` の 3。
+- 外からつなぐ口：設定 `window.ARTICLE_EDITOR_CONFIG`（起動前に置く）と差し込み口 `window.ArticleEditor`（api 1.1）。形は `spec.json` の `module`。設計は `spec/ai/modular-apps.md` の 3。
 
 | 設定 | 単体の既定 | 意味 |
 | --- | --- | --- |
@@ -20,8 +20,9 @@
 | --- | --- |
 | `on('color' / 'layout' / 'history' / 'chrome-toggle' / 'ready', fn)` | 色・文字組み・履歴が変わった、2回タップされた、起動が済んだ |
 | `setLayout`・`setColors(c,{silent,commit})`・`setPalette`・`loadArticle`・`resetStyles` | 外から文字組み・色・記事を入れる、CSS を戻す |
-| `addStateField`・`addExportCSS` | 履歴・お気に入り・設定の保存と CSS の書き出しに項目を足す |
-| `undo`・`redo`・`canUndo`・`canRedo`・`historyState`・`setChromeHidden` | 履歴と道具の出し入れ |
+| `addStateField`・`addExportCSS` | 履歴・お気に入り・設定の保存と CSS の書き出しに項目を足す。`historyOnly: true` は履歴専用 |
+| `commit`・`undo`・`redo`・`canUndo`・`canRedo`・`historyState` | 編集履歴 |
+| `panelState`・`togglePanel`・`setChromeHidden` | ツールバーとプロパティパネルの表示を読み取り、切り替える |
 
 スイスデザインの原則で組んだブログ記事ページの型と、文字組み・色・余白をその場で調整して CSS に書き出せる編集の道具。
 
@@ -84,7 +85,7 @@ claude.ai 以外で開いたときは、お気に入りはブラウザ内に保�
 ## 数値・パネル・色・表示の切り替え — クラやん（2026-12-07）
 
 - 数値の欄：ラベル・⇕・欄そのもの（フォーカスしていないとき）を上下にスワイプ／ドラッグ、またはホイールで連続して変わる（Photoshop の数値ドラッグのように、速く動かすほど大きく）。表示は動かすたび、ページへの反映は1フレームに1回。Shift で10倍。タップで入力。
-- 刻み：px は 0.1（文字の大きさ・padding・ページのグリッドの B とオフセット）、margin は 0.001px、行送りは em で 0.0001、字間 0.001em。スナップ（½・1）が入っているあいだは B の倍数に吸着するので、細かく動かすときはスナップを「なし」に。
+- 刻み：マージン・パディング・図の上下の余白は 1px。文字の大きさ（px）とページグリッドの B・オフセットは 0.1px、行送りは 0.0001em、字間は 0.001em。行送りはスナップ（½・1）でページグリッドの倍数にも合わせられる。
 - 行送りは em で表示・保存（`line-height: 1.4328em`）。右上の「2B」はベースラインの単位 B（ページのグリッドの B px）の何倍か。行送りが B の倍数なら緑、外れていたら赤。
 - margin に `auto` を入れられる（左右 auto で中央寄せ）。auto のあいだは欄に auto と出る。
 - 取り消し：ページのグリッドの数値（B・オフセット・行 L・間隔 g・濃さ）も履歴に残る。取り消し・やり直しの絵を曲がった矢印に替え、使えないときは薄く。

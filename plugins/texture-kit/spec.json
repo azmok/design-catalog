@@ -15,7 +15,7 @@
     "noiseSVG": "noiseSVG(kind, {opacity, tone:'dark'|'light', seed, tile}) -> svg string",
     "noiseURL": "data URI of noiseSVG",
     "patternLayer": "patternLayer(kind, {color, alpha, size}) -> {image, size, mask?}",
-    "defs": "defs(prefix, {grain}) -> <defs> with filters #prefix-film, -filmlight, -grain, -riso, -paper, -dust, -mottle, -shadow and pattern -dots",
+    "defs": "defs(prefix, {grain, compositeNoise}) -> <defs> with filters #prefix-film, -filmlight, -grain, -riso, -paper, -dust, -mottle, -shadow and pattern -dots. compositeNoise names the filter that composites onto SourceGraphic and preserves its alpha.",
     "luma": "relative luminance of #RRGGBB"
   },
   "noise": {

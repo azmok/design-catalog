@@ -11,7 +11,8 @@ let {tokens,dark,poster}=CS.getState();
 
 // 記事の画面（上のナビの Article Editor）
 const view=CS.addView({id:'article',label:'Article Editor',tab:'Article<span class="tab-long"> Editor</span>',el:document.querySelector('.article-host'),splitLabel:'記事',
- onShow(){if(!ready)bridge();setTimeout(()=>{if(view.active)postArticle({type:'sgcs-hist-cmd',cmd:'state'})},0)}});
+ onShow(){syncPanelButtons();if(!ready)bridge();setTimeout(()=>{if(view.active)postArticle({type:'sgcs-hist-cmd',cmd:'state'})},0)}});
+$('studio-tab').addEventListener('click',syncPanelButtons);
 
 // 配色とポスター：Color Studio → 記事
 function postArticle(msg){for(const w of [frameWin(),...trioFrames().map(f=>f.contentWindow)])if(w)try{w.postMessage(msg,'*')}catch{}}
@@ -21,30 +22,80 @@ CS.on('poster',(m,{force})=>{poster=m;syncHeroUI();if(ready||force)postArticle(p
 function bridge(){const st=CS.getState();({tokens,dark,poster}=st);if(tokens){lastBridge=JSON.stringify([tokens,dark]);postArticle({type:'sgcs-palette',tokens,dark,commit:true})}postArticle(posterMsg(poster))}
 CS.on('chrome',h=>{chromeHidden=h;const ai=document.querySelector('.article-info');if(ai)ai.inert=h;frameWin()?.postMessage({type:'sgcs-chrome',hidden:h},'*')});
 
+// 最上部のナビから各パネルを個別に開閉する。
+const configToggle=$('config-toggle'),headerActions=document.querySelector('[data-slot="header-actions"]');
+configToggle.classList.remove('floating-config');
+configToggle.setAttribute('aria-label','サイドパネル');
+configToggle.title='サイドパネル';
+headerActions.prepend(configToggle);
+const panelButtons={toolbar:$('article-toolbar-toggle'),properties:$('article-properties-toggle')};
+function syncPanelButtons(){
+ for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
+}
+for(const [panel,button] of Object.entries(panelButtons)){
+ button.onclick=()=>frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
+}
+addEventListener('message',e=>{
+ if(e.source!==frameWin()||e.data?.type!=='sgcs-panels')return;
+ for(const [panel,button] of Object.entries(panelButtons))button.setAttribute('aria-pressed',String(!!e.data[panel]));
+});
+
 // 道具バーとボタン、記事エディターからの知らせ
 $('reset').onclick=()=>{if(!ready){$('article-state').textContent='記事の接続を確認して再試行';return}frameWin().postMessage({type:'sgcs-reset-styles',tokens,dark},'*')};
 $('apply-article').onclick=()=>{view.show();bridge()};$('reapply').onclick=()=>bridge();$('article-frame').onload=()=>{lastBridge='';bridge()};
 window.addEventListener('message',e=>{if(e.source!==frameWin())return;if(e.data?.type==='sgcs-ready'){ready=true;$('article-state').textContent='エディター接続済み';lastBridge='';bridge();CS.setChromeHidden(chromeHidden)}else if(e.data?.type==='sgcs-toggle-chrome'){CS.setChromeHidden(!chromeHidden)}else if(e.data?.type==='sgcs-reset-done'){$('article-state').textContent='記事CSSをリセット · テーマと配色は維持'}else if(e.data?.type==='sgcs-applied'){$('article-state').textContent='配色連携済み'}else if(e.data?.type==='sgcs-override'){$('article-state').textContent='記事側で調整中 · Studioの再適用で戻す'}});
 
 // 記事の先頭の絵：型ごとの初期値（置き方・横・縦・大きさ・回転・題の色）。あずまの調整は、ポスターの保存（sgcs-poster-v1）の hero[型] に覚える（ColorStudio.setPosterExtra）
-// 横・縦は px（あずま 2026-12-09）。幅1000px以上の PC の配置ではそのままの px、狭い画面では幅に合わせて縮める。前の % は PC 1280px で 横1%＝12.8px・縦1%＝5px として置き換えた
-const HERO_DEF={"swiss-grid":{"mode":"cover","x":0,"y":0,"s":100,"r":0,"tone":"auto","nmode":"cover"},"swiss-arcs":{"mode":"place","x":-77,"y":0,"s":160,"r":0,"tone":"auto","nmode":"place"},"swiss-photo":{"mode":"place","x":-51,"y":0,"s":150,"r":0,"tone":"auto","nmode":"place"},"tiles":{"mode":"place","x":-102,"y":0,"s":150,"r":0,"tone":"auto","nmode":"place"},"glass":{"mode":"cover","x":358,"y":50,"s":100,"r":0,"tone":"auto","nmode":"cover"},"reeded":{"mode":"cover","x":0,"y":-475,"s":100,"r":0,"tone":"auto","nmode":"cover"},"collage":{"mode":"place","x":-26,"y":0,"s":115,"r":0,"tone":"auto","nmode":"place"},"duotone":{"mode":"place","x":-77,"y":0,"s":140,"r":0,"tone":"auto","nmode":"place"},"hero-photo":{"mode":"place","x":0,"y":0,"s":100,"r":0,"tone":"auto","nmode":"place"}};
+// 横・縦は px。前の % は PC 1280px で横1%＝12.8px・縦1%＝5px として置き換える。
+const HERO_DEF={"swiss-grid":{"mode":"cover","x":0,"y":0,"s":100,"r":0,"tone":"auto","nmode":"cover"},"swiss-arcs":{"mode":"place","x":-77,"y":0,"s":160,"r":0,"tone":"auto","nmode":"place"},"swiss-photo":{"mode":"place","x":-51,"y":0,"s":150,"r":0,"tone":"auto","nmode":"place"},"tiles":{"mode":"place","x":-102,"y":0,"s":150,"r":0,"tone":"auto","nmode":"place"},"glass":{"mode":"cover","x":358,"y":50,"s":100,"r":0,"tone":"auto","nmode":"cover"},"reeded":{"mode":"cover","x":0,"y":-475,"s":100,"r":0,"tone":"auto","nmode":"cover"},"collage":{"mode":"place","x":-26,"y":0,"s":115,"r":0,"tone":"auto","nmode":"place"},"duotone":{"mode":"place","x":-77,"y":0,"s":140,"r":0,"tone":"auto","nmode":"place"},"hero-photo":{"mode":"place","x":0,"y":0,"s":100,"r":0,"tone":"auto","nmode":"place"},"plain-photo":{"mode":"place","x":0,"y":0,"s":100,"r":0,"tone":"auto","nmode":"place"}};
 let HERO=(()=>{const h=CS.getPosterExtra('hero');return h&&typeof h==='object'?h:{}})();
 if(CS.getPosterExtra('heroUnit')!=='px'){for(const v of Object.values(HERO))if(v&&typeof v==='object'){if(Number.isFinite(+v.x))v.x=Math.round(v.x*12.8);if(Number.isFinite(+v.y))v.y=Math.round(v.y*5)}CS.setPosterExtra('hero',HERO);CS.setPosterExtra('heroUnit','px')}
 const ptype=()=>poster?.config?.type||'swiss-grid';
 const heroOf=t=>{const d=HERO_DEF[t]||HERO_DEF['swiss-grid'],v={...d,...(HERO&&typeof HERO[t]==='object'?HERO[t]:{})};for(const k of ['x','y','s','r'])if(!Number.isFinite(+v[k]))v[k]=d[k];if(!['cover','place'].includes(v.mode))v.mode=d.mode;if(!['auto','dark','light'].includes(v.tone))v.tone=d.tone;return v};
-const heroMsg=(t=ptype())=>({...heroOf(t),def:HERO_DEF[t]||HERO_DEF['swiss-grid']});
-function heroBgOf(c){if(!window.TextureKit||!window.PosterKit||!tokens||!c||!PosterKit.CLEAR[c.type])return null;const nz=c.noise&&!['default','none'].includes(c.noise)?c.noise:null,pat=c.pattern||null;if(!nz&&!pat)return null;
- const st=TextureKit.surface({bg:tokens.background,noise:nz,noiseOpacity:.22,pattern:pat,color:tokens.foreground,patternAlpha:.32,size:12});return st.backgroundImage&&st.backgroundImage!=='none'?{image:st.backgroundImage,size:st.backgroundSize||''}:null}
-const posterMsg=m=>({type:'sgcs-poster',svg:m.svg,bare:m.bare,fig:m.fig,hero:heroMsg(m.config.type),heroBg:heroBgOf(m.config),field:m.field,surface:m.surface});
-function syncHeroUI(){if(!$('hero-set'))return;const t=ptype(),h=heroOf(t);$('hero-type').textContent=window.PosterKit?.TYPES[t]?.label||'';
+for(const type of Object.keys(HERO_DEF))if(Object.hasOwn(HERO,type))HERO[type]=heroOf(type);
+const posterMsg=m=>({type:'sgcs-poster',svg:m.svg,posterType:m.config.type,heroDefault:HERO_DEF[m.config.type]||HERO_DEF['swiss-grid'],heroSettings:HERO,surface:m.surface});
+const heroLabels={x:'横位置',y:'縦位置',s:'大きさ',r:'回転',mode:'置き方',tone:'題の色'};
+function syncHeroUI(force=false){
+ const t=ptype(),h=heroOf(t);
+ $('hero-type').textContent=window.PosterKit?.TYPES[t]?.label||'';
  for(const r of document.querySelectorAll('#hero-set input[type=radio]'))r.checked=(r.name==='hero-mode'?h.mode:h.tone)===r.value;
- for(const k of ['x','y','s','r']){const el=$('hero-'+k),n=$('hero-'+k+'-num');if(document.activeElement!==el)el.value=h[k];if(document.activeElement!==n)n.value=h[k]}}
+ for(const k of ['x','y','s','r']){
+  const el=$('hero-'+k),n=$('hero-'+k+'-num');
+  if(force||document.activeElement!==el)el.value=h[k];
+  if(force||document.activeElement!==n)n.value=h[k];
+ }
+}
 const heroNum=(k,raw)=>{const el=$('hero-'+k),v=Math.round(parseFloat(raw));if(!Number.isFinite(v))return null;return Math.min(+el.max,Math.max(+el.min,v))};
-function setHero(k,v){const t=ptype();HERO[t]={...heroOf(t),[k]:v};CS.setPosterExtra('hero',HERO);syncHeroUI();postArticle({type:'sgcs-hero',hero:heroMsg()})}
-$('hero-set').addEventListener('input',e=>{const t=e.target;if(t.dataset.heroNum){const v=heroNum(t.dataset.heroNum,t.value);if(v!=null)setHero(t.dataset.heroNum,v)}else if(t.dataset.hero)setHero(t.dataset.hero,+t.value);else if(t.name==='hero-mode')setHero('mode',t.value);else if(t.name==='hero-tone')setHero('tone',t.value)});
-$('hero-set').addEventListener('change',e=>{const t=e.target;if(t.dataset.heroNum){const k=t.dataset.heroNum,v=heroNum(k,t.value);if(v!=null)setHero(k,v);t.value=heroOf(ptype())[k];return}if(t.name==='hero-mode')setHero('mode',t.value);else if(t.name==='hero-tone')setHero('tone',t.value)});
-$('hero-reset').addEventListener('click',()=>{delete HERO[ptype()];CS.setPosterExtra('hero',HERO);syncHeroUI();postArticle({type:'sgcs-hero',hero:heroMsg()})});
+function sendHero(label=''){postArticle({type:'sgcs-hero',settings:HERO,label})}
+function editHero(e){
+ const t=e.target,number=t.dataset.heroNum||t.dataset.hero;
+ const k=number||{ 'hero-mode':'mode','hero-tone':'tone' }[t.name];
+ if(!k)return;
+ const type=ptype(),h=heroOf(type),v=number?heroNum(k,t.value):t.value;
+ if(v!==null&&v!==h[k]){
+  HERO[type]={...h,[k]:v};
+  CS.setPosterExtra('hero',HERO);
+ }
+ const commit=e.type==='change';
+ syncHeroUI(commit);
+ sendHero(commit?'ポスター画像の'+heroLabels[k]:'');
+}
+$('hero-set').addEventListener('input',editHero);
+$('hero-set').addEventListener('change',editHero);
+$('hero-reset').addEventListener('click',()=>{
+ if(!Object.hasOwn(HERO,ptype()))return;
+ delete HERO[ptype()];
+ CS.setPosterExtra('hero',HERO);
+ syncHeroUI(true);
+ sendHero('ポスター画像を初期値に戻す');
+});
+addEventListener('message',e=>{
+ if(e.source!==frameWin()||e.data?.type!=='sgcs-hero-restored')return;
+ HERO=e.data.settings;
+ CS.setPosterExtra('hero',HERO);
+ syncHeroUI(true);
+ for(const fr of trioFrames())fr.contentWindow?.postMessage({type:'sgcs-hero',settings:HERO},'*');
+});
 
 // 別の記事でプレビュー：Noe Shiftica の記事（noe-posts）を記事エディターに出す
 const NOE_POSTS=(()=>{try{return JSON.parse(document.getElementById('noe-posts')?.textContent||'[]')}catch{return []}})(),ART_KEY='sgcs-article-source-v1';
@@ -74,7 +125,7 @@ function layoutDevices(){const host=document.querySelector('.article-host');if(!
  else if(device!=='trio'){trio.hidden=true;trio.innerHTML=''}
  if(DEVICES[device]&&box.clientWidth>40){const d=DEVICES[device],k=Math.max(.1,Math.min(1,(box.clientWidth-32)/d.w,(box.clientHeight-80)/d.h));fr.style.width=d.w+'px';fr.style.height=d.h+'px';fr.style.transform=`scale(${k})`;fr.style.marginRight=`${d.w*(k-1)}px`;fr.style.marginBottom=`${d.h*(k-1)}px`}
  else if(!DEVICES[device]){for(const p of ['width','height','transform','marginRight','marginBottom'])fr.style[p]=''}
- for(const r of document.querySelectorAll('#device-set input'))r.checked=r.value===device}
+ for(const r of document.querySelectorAll('#device-set input'))r.checked=r.value===device;syncPanelButtons()}
 $('device-set').addEventListener('change',e=>{if(e.target.name!=='device')return;device=e.target.value;try{localStorage.setItem(DEV_KEY,device)}catch{}if(device!=='trio'&&!view.active)view.show();layoutDevices()});
 window.addEventListener('message',e=>{if(e.data?.type!=='sgcs-ready')return;const f=trioFrames().find(x=>x.contentWindow===e.source);if(f)setTimeout(()=>sendAllTo(f.contentWindow),60)});
 {let t,lastView=document.body.dataset.view;const relay=()=>{clearTimeout(t);t=setTimeout(layoutDevices,60)};addEventListener('resize',relay);new MutationObserver(()=>{const v=document.body.dataset.view;if(v===lastView)return;lastView=v;const host=document.querySelector('.article-host');if(host)host.inert=v==='studio';layoutDevices()}).observe(document.body,{attributes:true,attributeFilter:['data-view','data-config']});document.querySelector('.article-host').inert=lastView==='studio';if(window.ResizeObserver)new ResizeObserver(relay).observe(document.querySelector('.article-host'))}
@@ -83,7 +134,7 @@ syncHeroUI();
 
 // 見出しの取り消し・やり直し（クラやん 2026-12-07）：Color Studio の画面では配色の履歴、記事の画面では記事エディタの履歴（数値の変更も含む）を動かす
 let articleHist={canUndo:false,canRedo:false};
-const histTarget=()=>view.active?{canUndo:articleHist.canUndo,canRedo:articleHist.canRedo,undo:()=>postArticle({type:'sgcs-hist-cmd',cmd:'undo'}),redo:()=>postArticle({type:'sgcs-hist-cmd',cmd:'redo'})}:null;
+const histTarget=()=>view.active?{canUndo:articleHist.canUndo,canRedo:articleHist.canRedo,undo:()=>frameWin()?.postMessage({type:'sgcs-hist-cmd',cmd:'undo'},'*'),redo:()=>frameWin()?.postMessage({type:'sgcs-hist-cmd',cmd:'redo'},'*')}:null;
 CS.setHistoryTarget(histTarget);
 addEventListener('message',e=>{if(e.source!==frameWin()||e.data?.type!=='sgcs-hist')return;articleHist={canUndo:!!e.data.canUndo,canRedo:!!e.data.canRedo};CS.setHistoryTarget(histTarget)});
 })();

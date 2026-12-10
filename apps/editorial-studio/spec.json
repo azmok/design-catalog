@@ -34,7 +34,7 @@
         "app": "apps/color-studio",
         "api": "window.ColorStudio 1.0",
         "slots": {
-          "header-actions": "Reset CSS（#reset）",
+          "header-actions": "サイドパネル・ツールバー・プロパティパネルの表示切り替え、Reset CSS（#reset）",
           "config-top": "別の記事でプレビュー（#article-source）・端末で見る（#device-set）",
           "poster-extra": "記事の先頭の絵（#hero-set）",
           "preview-actions": "記事で編集 →（#apply-article）",
@@ -48,7 +48,7 @@
       },
       "editor": {
         "app": "apps/article-editor",
-        "api": "window.ArticleEditor 1.0",
+        "api": "window.ArticleEditor 1.1",
         "where": "iframe#article-frame の srcdoc（& < > \" だけ文字参照）",
         "config": {
           "embedded": true,
@@ -71,6 +71,7 @@
         "sgcs-article",
         "sgcs-type-layout",
         "sgcs-hist-cmd",
+        "sgcs-panel-toggle",
         "sgcs-chrome"
       ],
       "editor_to_parent": [
@@ -80,6 +81,8 @@
         "sgcs-reset-done",
         "sgcs-type-layout",
         "sgcs-hist",
+        "sgcs-panels",
+        "sgcs-hero-restored",
         "sgcs-toggle-chrome"
       ],
       "note": "言葉はつなぎ（host-link・editor-link）の中だけ。名前は前のまま"
@@ -95,6 +98,14 @@
       "swiss-blog-ui-v1",
       "swiss-blog-favs-v1"
     ]
+  },
+  "poster_editing": {
+    "position_step_px": 1,
+    "max_scale_percent": 500,
+    "legacy_noise_default": "film",
+    "hero_transforms_use_article_history": true,
+    "editor_artwork": "Color Studio の完成 SVG を表紙と図版に共有",
+    "plain_upload": "plain-photo。セッション中のみ利用し、元の色と比率で画像全体を表示する"
   },
   "replaces": {
     "path": "templates/color-studio/index.html",
