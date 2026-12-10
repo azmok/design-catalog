@@ -1,5 +1,5 @@
 /* TableLayout — content-aware responsive table widths
- * Canonicai implementation for design-systems/information-design/components/table.
+ * Canonical implementation for design-systems/information-design/components/table.
  * Browser-only enhancement; semantic HTML table remains the source of truth.
  */
 (function (root) {
