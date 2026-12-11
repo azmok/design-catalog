@@ -82,7 +82,8 @@ body[data-view=split][data-config=open] .workspace{display:grid;grid-template-co
 .preview-panel{touch-action:manipulation}.app-header,.floating-config{transition:opacity .18s ease,transform .18s ease,visibility .18s}.article-info{transition:opacity .18s ease,transform .18s ease,visibility .18s}
 .header-tools [data-slot="header-actions"]{display:flex;gap:inherit}
 .header-tools button[hidden]{display:none}
-.header-tools [aria-pressed="true"],.header-tools #config-toggle[aria-expanded="true"]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--glass-border)}
+/* 開いているときの印は3つとも同じ（地の色＋文字色の枠線）。サイドパネルだけ薄かったのをそろえた（あずま 2026-12-11） */
+.header-tools [aria-pressed="true"],.header-tools #config-toggle[aria-expanded="true"]{background:var(--soft);border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
 #article-toolbar-toggle svg,#article-properties-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
 @media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
