@@ -32,15 +32,8 @@ const panelButtons={toolbar:$('article-toolbar-toggle'),properties:$('article-pr
 function syncPanelButtons(){
  for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
 }
-for(const [panel,button] of Object.entries(panelButtons)){
- button.onclick=()=>{
-  const splitSideBySide=document.body.dataset.view==='split'&&!matchMedia('(max-width:760px)').matches;
-  if(!splitSideBySide&&button.getAttribute('aria-pressed')==='false'&&configToggle.getAttribute('aria-expanded')==='true'){
-   configToggle.click();
-  }
-  frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
- };
-}
+// 各アイコンは、いつでも自分のパネルだけを開閉する。ほかのパネル（サイドパネル含む）は閉じない（あずま 2026-12-11）
+for(const [panel,button] of Object.entries(panelButtons))button.onclick=()=>frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
 addEventListener('message',e=>{
  if(e.source!==frameWin()||e.data?.type!=='sgcs-panels')return;
  for(const [panel,button] of Object.entries(panelButtons))button.setAttribute('aria-pressed',String(!!e.data[panel]));
@@ -71,7 +64,13 @@ function syncHeroUI(force=false){
   if(force||document.activeElement!==n)n.value=h[k];
  }
 }
-const heroNum=(k,raw)=>{const el=$('hero-'+k),v=Math.round(parseFloat(raw));if(!Number.isFinite(v))return null;return Math.min(+el.max,Math.max(+el.min,v))};
+// 横・縦・大きさは 0.5 刻み、回転は 1 刻み（スライダーの step に合わせて丸める。あずま 2026-12-11）
+function heroNum(k,raw){
+ const v=parseFloat(raw);
+ if(!Number.isFinite(v))return null;
+ const el=$('hero-'+k),min=+el.min,max=+el.max,step=+el.step||1;
+ return +(min+Math.round((Math.min(max,Math.max(min,v))-min)/step)*step).toFixed(2);
+}
 function sendHero(label=''){postArticle({type:'sgcs-hero',settings:HERO,label})}
 function editHero(e){
  const t=e.target,number=t.dataset.heroNum||t.dataset.hero;
@@ -88,6 +87,36 @@ function editHero(e){
 }
 $('hero-set').addEventListener('input',editHero);
 $('hero-set').addEventListener('change',editHero);
+// 横・縦・大きさのスライダーは、トラックの幅に関係なく、ドラッグ 1px を 1 ステップ（0.5）にする。
+for(const slider of [$('hero-x'),$('hero-y'),$('hero-s')]){
+ const step=+slider.step;
+ // タッチのとき、押した位置へ値が飛ぶのを止める。
+ slider.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+ let drag=null;
+ slider.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  e.preventDefault();
+  slider.focus({preventScroll:true});
+  slider.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,offset:0,value:slider.valueAsNumber};
+ });
+ const move=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const offset=Math.round(e.clientX-drag.x),previous=slider.valueAsNumber;
+  slider.valueAsNumber=previous+(offset-drag.offset)*step;
+  drag.offset=offset;
+  if(slider.valueAsNumber!==previous)slider.dispatchEvent(new Event('input',{bubbles:true}));
+ };
+ slider.addEventListener('pointermove',move);
+ const finish=e=>{
+  if(drag?.id!==e.pointerId)return;
+  if(e.type==='pointerup')move(e);
+  const changed=slider.valueAsNumber!==drag.value;
+  drag=null;
+  if(changed)slider.dispatchEvent(new Event('change',{bubbles:true}));
+ };
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])slider.addEventListener(ev,finish);
+}
 $('hero-reset').addEventListener('click',()=>{
  if(!Object.hasOwn(HERO,ptype()))return;
  delete HERO[ptype()];

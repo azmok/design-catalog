@@ -533,11 +533,16 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
   }
 
   /* ---------- 8. Duotone（2色刷りの人物と大きい字） ---------- */
+  /* 写真を白黒にして「濃い色→Primary→地」の3段に置き換えるフィルター。duotone とアップロード画像のみ（plain-photo）で共有（クラやん 2026-12-11） */
+  function duoFilter(p, c) {
+    const tone = c.accent, dk = rgb(mix(tone, '#000000', 0.55)).map(v => v / 255), rr = rgb(tone).map(v => v / 255), pp = rgb(c.paper).map(v => v / 255);
+    return `<defs><filter id="${p}-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
+      ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${dk[i].toFixed(3)} ${rr[i].toFixed(3)} ${pp[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
+  }
   function duotone(g, o) {
     const p = 'pk' + (++uid), c = palette(g), src = (o.photo && o.photo.person) || svgURL(personSVG());
-    const tone = c.accent, letter = c.second, dk = rgb(mix(tone, '#000000', 0.55)).map(v => v / 255), rr = rgb(tone).map(v => v / 255), pp = rgb(c.paper).map(v => v / 255);
-    let b = `<defs><filter id="${p}-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
-      ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${dk[i].toFixed(3)} ${rr[i].toFixed(3)} ${pp[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
+    const tone = c.accent, letter = c.second;
+    let b = duoFilter(p, c);
     b += deco(`<rect x="30" y="30" width="96" height="96" fill="${tone}"/>`) + text(40, 58, 'CCCC\nSSSS\n////\n1212', { size: 15, weight: 800, fill: onColor(tone), lh: 1.05, ls: 1 });
     b += text(142, 52, 'COLOUR STUDIO\nOF TODAY', { size: 22, weight: 800, fill: tone, lh: 1.05 });
     b += text(142, 106, 'DIRECTION · CONTRAST FIRST', { size: 8, weight: 700, fill: tone, ls: 0.6 });
@@ -576,8 +581,9 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
   }
 
   function plainPhoto(g, o) {
-    const src = o.photo?.plain;
-    const image = src ? `<image href="${esc(src)}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet"/>` : '';
+    /* 2色刷りの人物と大きい字と同じ「濃い色→Primary→地」のモノトーン。縦横比と透明度は保つ（あずま 2026-12-11） */
+    const src = o.photo?.plain, p = 'pk' + (++uid);
+    const image = src ? duoFilter(p, palette(g)) + `<image href="${esc(src)}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-duo)"/>` : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="アップロード画像のみ" style="display:block;width:100%;height:auto">${image}</svg>`;
   }
 
