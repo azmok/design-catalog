@@ -86,6 +86,33 @@ function editHero(e){
 }
 $('hero-set').addEventListener('input',editHero);
 $('hero-set').addEventListener('change',editHero);
+// 位置の範囲がスライダー幅より広くても、ドラッグの距離をそのまま px として使う。
+for(const slider of [$('hero-x'),$('hero-y')]){
+ let drag=null;
+ slider.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  e.preventDefault();
+  slider.focus({preventScroll:true});
+  slider.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,offset:0,value:slider.valueAsNumber};
+ });
+ const move=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const offset=Math.round(e.clientX-drag.x),previous=slider.valueAsNumber;
+  slider.valueAsNumber=previous+offset-drag.offset;
+  drag.offset=offset;
+  if(slider.valueAsNumber!==previous)slider.dispatchEvent(new Event('input',{bubbles:true}));
+ };
+ slider.addEventListener('pointermove',move);
+ const finish=e=>{
+  if(drag?.id!==e.pointerId)return;
+  if(e.type==='pointerup')move(e);
+  const changed=slider.valueAsNumber!==drag.value;
+  drag=null;
+  if(changed)slider.dispatchEvent(new Event('change',{bubbles:true}));
+ };
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])slider.addEventListener(event,finish);
+}
 $('hero-reset').addEventListener('click',()=>{
  if(!Object.hasOwn(HERO,ptype()))return;
  delete HERO[ptype()];
