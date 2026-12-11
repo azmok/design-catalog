@@ -404,23 +404,16 @@
    * 写真は o.photo.hero（記事のヒーロー画像の data URL か URL）。無いときは仮の建物。
    * プライマリーの一番濃い段〜一番淡い段の2色に置き換える（o.mono）。横長の画像も切らずに入れる（xMidYMid meet）。
    * bare（記事の先頭）は地を透かすので、画像の外はページの地になる。 */
-  function monoPhoto(p, src, primary, mono) {
-    const isHex = h => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h);
-    const colors = Array.isArray(mono) && isHex(mono[0]) && isHex(mono[1])
-      ? mono : [mix(primary, '#000000', 0.72), mix(primary, '#ffffff', 0.9)];
-    const [lo, hi] = colors.slice(0, 2).map(h => rgb(h).map(v => (v / 255).toFixed(3)));
-    const transfer = ['R', 'G', 'B'].map((ch, i) =>
-      `<feFunc${ch} type="table" tableValues="${lo[i]} ${hi[i]}"/>`
-    ).join('');
-    return `<defs><filter id="${p}-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>${transfer}</feComponentTransfer></filter></defs>` +
-      `<image href="${esc(src)}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
-  }
-
   function heroPhoto(g, o) {
-    const p = 'pk' + (++uid), c = palette(g), src = o.photo?.hero || svgURL(buildingSVG());
-    let b = text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
+    const p = 'pk' + (++uid), c = palette(g), src = (o.photo && o.photo.hero) || svgURL(buildingSVG());
+    /* プライマリーの濃淡のモノトーン（あずま 2026-12-09）：o.mono＝[一番濃い段, 一番淡い段]。無ければプライマリーを黒・白へ寄せて作る */
+    const ok = h => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h), m = Array.isArray(o.mono) && ok(o.mono[0]) && ok(o.mono[1]) ? o.mono : [mix(c.accent, '#000000', 0.72), mix(c.accent, '#ffffff', 0.9)];
+    const lo = rgb(m[0]).map(v => v / 255), hi = rgb(m[1]).map(v => v / 255);
+    let b = `<defs><filter id="${p}-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
+      ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${lo[i].toFixed(3)} ${hi[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
+    b += text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
     b += text(30, 128, 'JOURNAL · HERO IMAGE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 });
-    b += monoPhoto(p, src, c.accent, o.mono);
+    b += `<image href="${src}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
     b += text(30, 800, 'MONOTONE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 }) + text(570, 800, '12/26', { size: 13, weight: 700, fill: c.ink, family: MONO, anchor: 'end' });
     b += grainLayer(p, 'film', 0.35);
     return frame(p, b, g);
@@ -428,7 +421,7 @@
 
   function plainPhoto(g, o) {
     const src = o.photo?.plain;
-    const image = src ? monoPhoto('pk' + (++uid), src, palette(g).accent, o.mono) : '';
+    const image = src ? `<image href="${esc(src)}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet"/>` : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="アップロード画像のみ" style="display:block;width:100%;height:auto">${image}</svg>`;
   }
 

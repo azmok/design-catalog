@@ -43,7 +43,7 @@
     "collage": "canvas halftone portrait, vivid card, knockout giant word, torn edge, dust",
     "duotone": "grayscale photo mapped to dark-accent / accent / paper",
     "hero-photo": "article hero image (photo.hero) mapped to the primary darkest->lightest step (options.mono; fallback: primary mixed toward black/white), fitted without cropping (meet); transparent ground when bare",
-    "plain-photo": "photo.plain as the only art, mapped to the primary darkest-to-lightest steps (options.mono), fitted without cropping and with original transparency"
+    "plain-photo": "photo.plain as the only art, fitted without cropping, with original color and transparency"
   },
   "options": {
     "pattern": [

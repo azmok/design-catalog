@@ -560,23 +560,16 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
    * 写真は o.photo.hero（記事のヒーロー画像の data URL か URL）。無いときは仮の建物。
    * プライマリーの一番濃い段〜一番淡い段の2色に置き換える（o.mono）。横長の画像も切らずに入れる（xMidYMid meet）。
    * bare（記事の先頭）は地を透かすので、画像の外はページの地になる。 */
-  function monoPhoto(p, src, primary, mono) {
-    const isHex = h => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h);
-    const colors = Array.isArray(mono) && isHex(mono[0]) && isHex(mono[1])
-      ? mono : [mix(primary, '#000000', 0.72), mix(primary, '#ffffff', 0.9)];
-    const [lo, hi] = colors.slice(0, 2).map(h => rgb(h).map(v => (v / 255).toFixed(3)));
-    const transfer = ['R', 'G', 'B'].map((ch, i) =>
-      `<feFunc${ch} type="table" tableValues="${lo[i]} ${hi[i]}"/>`
-    ).join('');
-    return `<defs><filter id="${p}-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>${transfer}</feComponentTransfer></filter></defs>` +
-      `<image href="${esc(src)}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
-  }
-
   function heroPhoto(g, o) {
-    const p = 'pk' + (++uid), c = palette(g), src = o.photo?.hero || svgURL(buildingSVG());
-    let b = text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
+    const p = 'pk' + (++uid), c = palette(g), src = (o.photo && o.photo.hero) || svgURL(buildingSVG());
+    /* プライマリーの濃淡のモノトーン（あずま 2026-12-09）：o.mono＝[一番濃い段, 一番淡い段]。無ければプライマリーを黒・白へ寄せて作る */
+    const ok = h => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h), m = Array.isArray(o.mono) && ok(o.mono[0]) && ok(o.mono[1]) ? o.mono : [mix(c.accent, '#000000', 0.72), mix(c.accent, '#ffffff', 0.9)];
+    const lo = rgb(m[0]).map(v => v / 255), hi = rgb(m[1]).map(v => v / 255);
+    let b = `<defs><filter id="${p}-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
+      ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${lo[i].toFixed(3)} ${hi[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
+    b += text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
     b += text(30, 128, 'JOURNAL · HERO IMAGE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 });
-    b += monoPhoto(p, src, c.accent, o.mono);
+    b += `<image href="${src}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
     b += text(30, 800, 'MONOTONE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 }) + text(570, 800, '12/26', { size: 13, weight: 700, fill: c.ink, family: MONO, anchor: 'end' });
     b += grainLayer(p, 'film', 0.35);
     return frame(p, b, g);
@@ -584,7 +577,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
 
   function plainPhoto(g, o) {
     const src = o.photo?.plain;
-    const image = src ? monoPhoto('pk' + (++uid), src, palette(g).accent, o.mono) : '';
+    const image = src ? `<image href="${esc(src)}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet"/>` : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="アップロード画像のみ" style="display:block;width:100%;height:auto">${image}</svg>`;
   }
 
@@ -864,7 +857,7 @@ function surfaceStyle(){if(!generated||!window.TextureKit)return {image:'',size:
 // ページの背景：クラやんのノイズ・パターン（上）と、Gやんの96種のテクスチャ（下）を重ねる
 function syncTexNote(){const n=$('surface-tex-note');if(!n)return;const id=sgVisual(S.visual).texture;n.hidden=id<0;if(id<0){n.textContent='';return}const name=$('texture-select')?.querySelector(`option[value="${id}"]`)?.textContent||'';n.innerHTML=`下の「Texture / Noise — 96 presets」の <b>${esc(name)}</b> も、ページの背景に重なっている。<button type="button" id="surface-tex-off">なしにする</button>`}
 function applyLiveBg(){syncTexNote();const a=surfaceStyle(),b=typeof sgTexBg==='object'?sgTexBg:{image:'',size:''},im=[a.image,b.image].filter(Boolean),sz=[a.image&&a.size,b.image&&b.size].filter(Boolean),live=$('live');live.style.backgroundImage=im.join(', ')||'none';live.style.backgroundSize=sz.join(', ')||'auto';return {image:im.join(', '),size:sz.join(', ')}}
-// ヒーロー画像とアップロード画像のモノトーンに、プライマリーの一番濃い段と一番淡い段を使う。
+// 記事のヒーロー画像はプライマリーの濃淡のモノトーン（あずま 2026-12-09）：段（紙との比で12段）の一番濃い段と一番淡い段
 const heroMono=()=>{try{const st=scale(generated.primary).filter(h=>/^#[0-9a-f]{6}$/i.test(h)).sort((a,b)=>lab(a)[0]-lab(b)[0]);return st.length>1?[st[0],st[st.length-1]]:null}catch{return null}};
 const posterOpts=()=>({photo:{...PHOTO},pattern:P.pattern||null,noise:P.noise,mono:heroMono()});
 async function updatePoster(force){
@@ -937,23 +930,23 @@ $('photo-reset').addEventListener('click',()=>{
 
 
 // サイドパネル：縦にまっすぐ動かしたときはスクロール、斜め・横に動かし始めたらパネルごと移動。四隅のつまみで形を変える（クラやん 2026-12-07）
-// 動かした位置と大きさは覚える。つまみを2回タップ（ダブルクリック）で元の位置に戻す。横並びなどで配置が固定されるときは動かさない
+// 動かした位置と大きさは覚える。つまみを2回タップ（ダブルクリック）で元の位置に戻す。Split view のときは動かさない
 {const panel=$('configuration'),KEY='sgcs-panel-geom-v1',B=document.body,MINW=260,MINH=220;
- const docked=()=>B.dataset.view==='split'||(B.dataset.view==='studio'&&B.dataset.studioSplit==='on'&&B.dataset.config==='open');
+ const splitOn=()=>B.dataset.view==='split'||(B.dataset.view==='studio'&&B.dataset.studioSplit==='on'&&B.dataset.config==='open');
  let geom=null;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&['x','y','w','h'].every(k=>Number.isFinite(v[k])))geom=v}catch{}
  /* 画面の外へはみ出して置ける（プロパティのパネルと同じ）。つかめるように、縦横とも 64px は画面に残す */
- const KEEP=64,clampG=g=>{const W=innerWidth,H=innerHeight,top=parseFloat(getComputedStyle(B).getPropertyValue('--header'))||0,w=Math.min(Math.max(g.w,Math.min(MINW,W-16)),Math.max(W*2,800)),h=Math.min(Math.max(g.h,Math.min(MINH,H-16)),Math.max(H*2,800));return {w,h,x:Math.min(Math.max(g.x,KEEP-w),W-KEEP),y:Math.min(Math.max(g.y,top),Math.max(top,H-KEEP))}};
+ const KEEP=64,clampG=g=>{const W=innerWidth,H=innerHeight,w=Math.min(Math.max(g.w,Math.min(MINW,W-16)),Math.max(W*2,800)),h=Math.min(Math.max(g.h,Math.min(MINH,H-16)),Math.max(H*2,800));return {w,h,x:Math.min(Math.max(g.x,KEEP-w),W-KEEP),y:Math.min(Math.max(g.y,0),H-KEEP)}};
  const grips=['nw','ne','sw','se'].map(c=>{const d=document.createElement('div');d.className='panel-grip';d.dataset.corner=c;d.setAttribute('aria-hidden','true');d.hidden=true;B.append(d);return d});
- function placeGrips(){const show=B.dataset.config==='open'&&!docked()&&!B.classList.contains('chrome-hidden');const r=panel.getBoundingClientRect();
+ function placeGrips(){const show=B.dataset.config==='open'&&!splitOn()&&!B.classList.contains('chrome-hidden');const r=panel.getBoundingClientRect();
   for(const g of grips){g.hidden=!show||!r.width;if(g.hidden)continue;const c=g.dataset.corner;g.style.left=((c[1]==='w'?r.left:r.right)-16)+'px';g.style.top=((c[0]==='n'?r.top:r.bottom)-16)+'px'}}
- function apply(g,save){if(!g||docked()){for(const k of ['left','top','width','height','right','bottom'])panel.style[k]='';B.classList.remove('panel-free')}
+ function apply(g,save){if(!g||splitOn()){for(const k of ['left','top','width','height','right','bottom'])panel.style[k]='';B.classList.remove('panel-free')}
   else{const c=clampG(g);Object.assign(panel.style,{left:c.x+'px',top:c.y+'px',width:c.w+'px',height:c.h+'px',right:'auto',bottom:'auto'});B.classList.add('panel-free');if(save){geom=c;try{localStorage.setItem(KEY,JSON.stringify(c))}catch{}}}
   placeGrips()}
  function reset(){geom=null;try{localStorage.removeItem(KEY)}catch{}apply(null)}
  let swallow=0;addEventListener('click',e=>{if(swallow&&Date.now()<swallow&&panel.contains(e.target)){e.preventDefault();e.stopPropagation()}swallow=0},true);
  // 移動：縦にまっすぐ以外で動かし始めたら
  let st=null;
- panel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||docked()||e.button>0||e.target.closest('input,select,textarea,[contenteditable],summary'))return;const r=panel.getBoundingClientRect();st={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode:'wait'}});
+ panel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||splitOn()||e.button>0||e.target.closest('input,select,textarea,[contenteditable],summary'))return;const r=panel.getBoundingClientRect();st={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode:'wait'}});
  panel.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
   if(st.mode==='wait'){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)>=Math.abs(dy)*.9){st.mode='drag';try{panel.setPointerCapture(e.pointerId)}catch{}B.classList.add('panel-dragging')}else{st=null;return}}
   e.preventDefault();apply({x:st.r.left+dx,y:st.r.top+dy,w:st.r.width,h:st.r.height},false)});
@@ -961,7 +954,7 @@ $('photo-reset').addEventListener('click',()=>{
  panel.addEventListener('pointerup',endDrag);
  // タッチ：パネルの状態を idle → wait → dragging / scrolling で持つ。斜め・横と決まったら touchmove を止め、パネルのスクロールもロック
  let ts=null;const setState=v=>{panel.dataset.state=v};setState('idle');
- panel.addEventListener('touchstart',e=>{if(docked()||e.touches.length!==1||e.target.closest('input,select,textarea,[contenteditable],summary')){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,r:panel.getBoundingClientRect(),top:panel.scrollTop,mode:'wait'};setState('wait')},{passive:true});
+ panel.addEventListener('touchstart',e=>{if(splitOn()||e.touches.length!==1||e.target.closest('input,select,textarea,[contenteditable],summary')){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,r:panel.getBoundingClientRect(),top:panel.scrollTop,mode:'wait'};setState('wait')},{passive:true});
  panel.addEventListener('touchmove',e=>{if(!ts)return;if(e.touches.length!==1){if(ts.mode==='drag'&&e.cancelable)e.preventDefault();return}const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
   if(ts.mode==='wait'){if(Math.hypot(dx,dy)<10)return
    if(Math.abs(dx)>=Math.abs(dy)*.9){ts.mode='drag';setState('dragging');B.classList.add('panel-dragging');panel.scrollTop=ts.top}else{ts.mode='scroll';setState('scrolling');return}}
@@ -977,7 +970,7 @@ $('photo-reset').addEventListener('click',()=>{
   const end=e=>{if(!gs||e.pointerId!==gs.id)return;g.classList.remove('on');B.classList.remove('panel-dragging');
    if(gs.moved){const r=panel.getBoundingClientRect();apply({x:r.left,y:r.top,w:r.width,h:r.height},true)}else{const now=Date.now();if(now-lastTap<350){reset();lastTap=0}else lastTap=now}gs=null};
   g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);g.addEventListener('dblclick',reset)}
- let mk='';new MutationObserver(()=>{const k=[B.dataset.config,B.dataset.view,B.dataset.studioSplit,B.classList.contains('chrome-hidden')].join();if(k===mk)return;mk=k;apply(geom)}).observe(B,{attributes:true,attributeFilter:['data-config','data-view','data-studio-split','class']});
+ let mk='';new MutationObserver(()=>{const k=[B.dataset.config,B.dataset.view,B.dataset.studioSplit,B.classList.contains('chrome-hidden')].join();if(k===mk)return;mk=k;apply(splitOn()?null:geom)}).observe(B,{attributes:true,attributeFilter:['data-config','data-view','data-studio-split','class']});
  addEventListener('resize',()=>apply(geom));panel.addEventListener('transitionend',placeGrips);if(window.ResizeObserver)new ResizeObserver(placeGrips).observe(panel);
  apply(geom)}
 

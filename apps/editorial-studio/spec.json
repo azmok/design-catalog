@@ -48,7 +48,7 @@
       },
       "editor": {
         "app": "apps/article-editor",
-        "api": "window.ArticleEditor 1.2",
+        "api": "window.ArticleEditor 1.1",
         "where": "iframe#article-frame の srcdoc（& < > \" だけ文字参照）",
         "config": {
           "embedded": true,
@@ -72,7 +72,6 @@
         "sgcs-type-layout",
         "sgcs-hist-cmd",
         "sgcs-panel-toggle",
-        "sgcs-panel-obstruction",
         "sgcs-chrome"
       ],
       "editor_to_parent": [
@@ -103,11 +102,10 @@
   "poster_editing": {
     "position_step_px": 1,
     "max_scale_percent": 500,
-    "scale_step_percent": 0.5,
     "legacy_noise_default": "film",
     "hero_transforms_use_article_history": true,
     "editor_artwork": "Color Studio の完成 SVG を表紙と図版に共有",
-    "plain_upload": "plain-photo。セッション中のみ利用し、プライマリーカラーのモノトーンで画像全体を表示し、縦横比と透明度を保つ"
+    "plain_upload": "plain-photo。セッション中のみ利用し、元の色と比率で画像全体を表示する"
   },
   "replaces": {
     "path": "templates/color-studio/index.html",

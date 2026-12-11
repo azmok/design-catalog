@@ -431,7 +431,7 @@
     },
     "api": {
       "global": "window.ArticleEditor",
-      "version": "1.2",
+      "version": "1.1",
       "events": {
         "color": "fn(key, hex, {manual}) スウォッチの色が変わった",
         "layout": "fn(layout) 文字組みが変わった",
@@ -458,11 +458,10 @@
         "historyState": "()",
         "panelState": "() → {toolbar, properties}",
         "togglePanel": "(toolbar | properties)",
-        "setPanelObstruction": "({left, top, right, bottom} | null) 埋め込み先が覆う範囲を iframe 内の px で渡す",
         "setChromeHidden": "(bool)"
       },
       "properties": {
-        "api": "\"1.2\"",
+        "api": "\"1.1\"",
         "config": "今の設定",
         "ready": "起動が済んだら true"
       }

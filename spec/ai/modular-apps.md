@@ -105,7 +105,7 @@ scripts/
 | `ArticleEditor.on('chrome-toggle', fn())` | 出る | 2回タップされた（単体では自分で隠す。`embedded` では親に任せる） | `sgcs-toggle-chrome` |
 | `ArticleEditor.ready` | — | 起動が済んだら `true`。`on('ready')` も | `sgcs-ready` |
 
-- 差し込み口の形と版は `apps/article-editor/spec.json` に書く。1.1 では `panelState`・`togglePanel`・`on('panels')`、ページの更新を通知する `on('page')`、履歴を追加する `commit`、履歴専用の状態を登録する `historyOnly` を使う。 1.2 の `setPanelObstruction` は、埋め込み先が覆う範囲を渡す。
+- 差し込み口の形と版は `apps/article-editor/spec.json` に書く。1.1 では `panelState`・`togglePanel`・`on('panels')`、ページの更新を通知する `on('page')`、履歴を追加する `commit`、履歴専用の状態を登録する `historyOnly` を使う。
 - `postMessage` の言葉（`sgcs-*`）は、Editorial Studio のつなぎ（`editor-link.js`・`host-link.js`）の中だけに残す。名前は今のままでよい（変えると Color Studio の今の保存データとずれる危険がある）。
 
 ## 4. Color Studio の差し込み口（`window.ColorStudio`）
