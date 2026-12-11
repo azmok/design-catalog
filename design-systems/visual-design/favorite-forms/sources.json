@@ -1,0 +1,17 @@
+[
+  {"id": "wave-cube-grid", "url": "https://tympanus.net/codrops/2026/07/09/building-an-interactive-wave-propagation-cube-grid-with-three-js/", "forms": ["glass-tiles", "pixel-figure", "extruded"], "from": "Raindrop（あずまのブックマーク）", "capture_status": "pending"},
+  {"id": "liquid-glass-grid", "url": "https://tympanus.net/codrops/2026/09/08/building-an-infinite-liquid-glass-grid-with-three-js-webgpu-and-tsl/", "forms": ["glass-tiles"], "from": "form-motion-library/sources.json", "capture_status": "pending"},
+  {"id": "wavy-shader", "url": "https://tympanus.net/codrops/2025/10/25/dissecting-a-wavy-shader-sine-refraction-and-serendipity/", "forms": ["reeded"], "from": "Web", "capture_status": "pending"},
+  {"id": "css-worlds", "url": "https://tympanus.net/codrops/2025/11/10/crafting-generative-css-worlds/", "forms": ["extruded"], "from": "Web", "capture_status": "pending"},
+  {"id": "isometric-grids", "url": "https://tympanus.net/codrops/2016/05/25/isometric-and-3d-grids/", "forms": ["extruded", "tile-outline"], "from": "Web", "capture_status": "pending"},
+  {"id": "shape-morph", "url": "https://tympanus.net/codrops/2017/09/19/organic-shape-morph-ideas", "forms": ["blob", "arc-module"], "from": "Web", "capture_status": "pending"},
+  {"id": "clip-path-shapes", "url": "https://tympanus.net/codrops/2017/06/28/organic-shape-animations-with-svg-clippath/", "forms": ["blob", "shape-mask"], "from": "Web", "capture_status": "pending"},
+  {"id": "dot-grid-shader", "url": "https://tympanus.net/codrops/2024/10/31/how-to-code-a-subtle-shader-background-effect-with-react-three-fiber/", "forms": ["dot-matrix"], "from": "Web", "capture_status": "pending"},
+  {"id": "kinetic-type", "url": "https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/", "forms": ["giant-type", "type-interleave"], "from": "form-motion-library/sources.json", "capture_status": "pending"},
+  {"id": "circle-text", "url": "https://tympanus.net/codrops/2025/02/03/building-an-on-scroll-3d-circle-text-animation-with-three-js-and-shaders/", "forms": ["edge-text"], "from": "form-motion-library/sources.json", "capture_status": "pending"},
+  {"id": "glass-tile-wave-framer", "url": "https://www.framer.com/marketplace/components/glass-tile-wave-grid/", "forms": ["glass-tiles", "extruded"], "from": "Web", "capture_status": "pending"},
+  {"id": "glass-tiles-21st", "url": "https://21st.dev/@ham7a311/components/glass-tiles", "forms": ["glass-tiles"], "from": "Web", "capture_status": "pending"},
+  {"id": "fluted-glass-paper", "url": "https://shaders.paper.design/fluted-glass", "forms": ["reeded"], "from": "Web", "capture_status": "pending"},
+  {"id": "qqquad", "url": "https://fffuel.co/qqquad", "forms": ["arc-module", "color-field"], "from": "Web", "capture_status": "pending"},
+  {"id": "halftone", "url": "https://blog.maximeheckel.com/posts/shades-of-halftone/", "forms": ["duotone"], "from": "Web", "capture_status": "pending"}
+]

@@ -19,6 +19,7 @@ python scripts/validate.py
 ## Design Systems
 
 - [Swiss Design / Web Editorial（ブログ）](design-systems/visual-design/swiss-design/applications/editorial/blog/README.md)：共通設計仕様、CSS、レイアウト処理、独立再現デモ、検証結果。
+- [Favorite Forms（あずまの好きな抽象図形）](design-systems/visual-design/favorite-forms/README.md)：スイスの形と今の形（ガラス・押し出しと影・ブロブ・2色刷り）の部品18種と参照画像10枚。部品は [`plugins/form-kit/`](plugins/form-kit/)、見本は [`plugins/form-kit/index.html`](plugins/form-kit/index.html)。
 
 ## Type / Grid Lab
 

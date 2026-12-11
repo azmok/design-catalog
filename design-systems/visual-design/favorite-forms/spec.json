@@ -1,0 +1,492 @@
+{
+  "id": "favorite-forms",
+  "name": "Favorite Forms（あずまの好きな抽象図形）",
+  "version": "0.1.0",
+  "generated_from": "plugins/form-kit/form-kit.js（手で直さない。tools/export-spec.mjs で書き出す）",
+  "code": {
+    "plugin": "plugins/form-kit/form-kit.js",
+    "page": "plugins/form-kit/index.html",
+    "global": "window.FormKit",
+    "render": "FormKit.render(id, {tokens, seed, image, ...}) -> SVG string",
+    "animate": "FormKit.animate(svgEl, \"wave\"|\"morph\") -> stop()"
+  },
+  "tokens": {
+    "keys": [
+      "paper",
+      "ink",
+      "primary",
+      "secondary",
+      "glowA",
+      "glowB"
+    ],
+    "presets": {
+      "editorial": {
+        "paper": "#FFFFFF",
+        "ink": "#111111",
+        "primary": "#FF5B04",
+        "secondary": "#075056",
+        "glowA": "#FF9A5C",
+        "glowB": "#2F8F89"
+      },
+      "swiss": {
+        "paper": "#F3F1EC",
+        "ink": "#111111",
+        "primary": "#E5402A",
+        "secondary": "#1F2A7A",
+        "glowA": "#F08A6E",
+        "glowB": "#5866C8"
+      },
+      "violet-glass": {
+        "paper": "#F7F7FA",
+        "ink": "#1F2A33",
+        "primary": "#7B5CFF",
+        "secondary": "#4C6FFF",
+        "glowA": "#B98CFF",
+        "glowB": "#4F74FF"
+      },
+      "orange-block": {
+        "paper": "#EFEDE9",
+        "ink": "#2A2A2A",
+        "primary": "#F0892A",
+        "secondary": "#FFFFFF",
+        "glowA": "#FFB066",
+        "glowB": "#F0892A"
+      },
+      "duo-blue-red": {
+        "paper": "#F4F1EA",
+        "ink": "#2E3192",
+        "primary": "#F0573F",
+        "secondary": "#3C3FA0",
+        "glowA": "#F48A78",
+        "glowB": "#5A5DC0"
+      }
+    }
+  },
+  "layers": {
+    "geometry": "形",
+    "line": "線",
+    "material": "材質と光",
+    "photo": "写真",
+    "type": "文字"
+  },
+  "relations": {
+    "poster": "plugins/poster-kit の型（できあがった構図）",
+    "fm": "design-systems/visual-design/form-motion-library の components[].id",
+    "codrops": "作り方・動き方の元になる記事"
+  },
+  "forms": [
+    {
+      "id": "arc-module",
+      "name": "半円のモジュール",
+      "layer": "geometry",
+      "classic": true,
+      "refs": [
+        "F09"
+      ],
+      "poster": "swiss-arcs",
+      "fm": "arc",
+      "motion": "morph",
+      "codrops": [
+        "https://tympanus.net/codrops/2017/09/19/organic-shape-morph-ideas"
+      ]
+    },
+    {
+      "id": "color-field",
+      "name": "グリッドに吸い付く色の面",
+      "layer": "geometry",
+      "classic": true,
+      "refs": [
+        "F08",
+        "F10"
+      ],
+      "poster": "swiss-grid",
+      "fm": "blocks",
+      "motion": null,
+      "codrops": []
+    },
+    {
+      "id": "blob",
+      "name": "有機的な形（ブロブ）",
+      "layer": "geometry",
+      "classic": false,
+      "refs": [
+        "F03",
+        "F04"
+      ],
+      "poster": "collage",
+      "fm": "morph",
+      "motion": "morph",
+      "codrops": [
+        "https://tympanus.net/codrops/2017/06/28/organic-shape-animations-with-svg-clippath/",
+        "https://tympanus.net/codrops/2017/05/23/on-scroll-morphing-background-shapes/"
+      ]
+    },
+    {
+      "id": "hatch",
+      "name": "斜線で塗った形",
+      "layer": "geometry",
+      "classic": true,
+      "refs": [
+        "F04"
+      ],
+      "poster": null,
+      "fm": "hatch",
+      "motion": null,
+      "codrops": []
+    },
+    {
+      "id": "marks",
+      "name": "記号（プラス・トンボ・山形・照準）",
+      "layer": "geometry",
+      "classic": true,
+      "refs": [
+        "F07",
+        "F08"
+      ],
+      "poster": "swiss-photo",
+      "fm": null,
+      "motion": null,
+      "codrops": []
+    },
+    {
+      "id": "module-grid",
+      "name": "見えるモジュールの線と罫",
+      "layer": "line",
+      "classic": true,
+      "refs": [
+        "F10"
+      ],
+      "poster": "swiss-grid",
+      "fm": "lines",
+      "motion": null,
+      "codrops": []
+    },
+    {
+      "id": "dot-matrix",
+      "name": "点の行列",
+      "layer": "line",
+      "classic": true,
+      "refs": [
+        "F07",
+        "F08"
+      ],
+      "poster": "swiss-photo",
+      "fm": null,
+      "motion": null,
+      "codrops": [
+        "https://tympanus.net/codrops/2024/10/31/how-to-code-a-subtle-shader-background-effect-with-react-three-fiber/"
+      ]
+    },
+    {
+      "id": "tile-outline",
+      "name": "枠だけのタイル方眼",
+      "layer": "line",
+      "classic": false,
+      "refs": [
+        "F06"
+      ],
+      "poster": null,
+      "fm": "tiles",
+      "motion": null,
+      "codrops": []
+    },
+    {
+      "id": "glass-tiles",
+      "name": "すりガラスのタイルと奥の光",
+      "layer": "material",
+      "classic": false,
+      "refs": [
+        "F01",
+        "F06"
+      ],
+      "poster": "glass",
+      "fm": "tiles",
+      "motion": "wave",
+      "codrops": [
+        "https://tympanus.net/codrops/2026/09/08/building-an-infinite-liquid-glass-grid-with-three-js-webgpu-and-tsl/",
+        "https://tympanus.net/codrops/2026/07/09/building-an-interactive-wave-propagation-cube-grid-with-three-js/"
+      ]
+    },
+    {
+      "id": "pixel-figure",
+      "name": "光るマスで描く形",
+      "layer": "material",
+      "classic": false,
+      "refs": [
+        "F06"
+      ],
+      "poster": "glass",
+      "fm": "tiles",
+      "motion": "wave",
+      "codrops": [
+        "https://tympanus.net/codrops/2026/07/09/building-an-interactive-wave-propagation-cube-grid-with-three-js/"
+      ]
+    },
+    {
+      "id": "reeded",
+      "name": "縦縞ガラス（リーデッド）",
+      "layer": "material",
+      "classic": false,
+      "refs": [
+        "F05"
+      ],
+      "poster": "reeded",
+      "fm": null,
+      "motion": null,
+      "codrops": [
+        "https://tympanus.net/codrops/2025/10/25/dissecting-a-wavy-shader-sine-refraction-and-serendipity/"
+      ]
+    },
+    {
+      "id": "extruded",
+      "name": "押し出したブロックと柔らかい影",
+      "layer": "material",
+      "classic": false,
+      "refs": [
+        "F07"
+      ],
+      "poster": "tiles",
+      "fm": "wave",
+      "motion": "wave",
+      "codrops": [
+        "https://tympanus.net/codrops/2026/07/09/building-an-interactive-wave-propagation-cube-grid-with-three-js/",
+        "https://tympanus.net/codrops/2025/11/10/crafting-generative-css-worlds/",
+        "https://tympanus.net/codrops/2016/05/25/isometric-and-3d-grids/"
+      ]
+    },
+    {
+      "id": "overlap",
+      "name": "半透明の面の重なり",
+      "layer": "material",
+      "classic": false,
+      "refs": [
+        "F04"
+      ],
+      "poster": "collage",
+      "fm": "blocks",
+      "motion": null,
+      "codrops": []
+    },
+    {
+      "id": "duotone",
+      "name": "2色刷りの写真",
+      "layer": "photo",
+      "classic": true,
+      "refs": [
+        "F02",
+        "F03"
+      ],
+      "poster": "duotone",
+      "fm": null,
+      "motion": null,
+      "codrops": [
+        "https://tympanus.net/codrops/?p=95318"
+      ]
+    },
+    {
+      "id": "shape-mask",
+      "name": "形の中だけ色を乗せた写真",
+      "layer": "photo",
+      "classic": false,
+      "refs": [
+        "F03"
+      ],
+      "poster": "collage",
+      "fm": null,
+      "motion": "morph",
+      "codrops": [
+        "https://tympanus.net/codrops/2017/06/28/organic-shape-animations-with-svg-clippath/"
+      ]
+    },
+    {
+      "id": "type-interleave",
+      "name": "文字と形の前後の差し込み",
+      "layer": "photo",
+      "classic": false,
+      "refs": [
+        "F02"
+      ],
+      "poster": "duotone",
+      "fm": "crop",
+      "motion": null,
+      "codrops": [
+        "https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/"
+      ]
+    },
+    {
+      "id": "giant-type",
+      "name": "はみ出す大きな字",
+      "layer": "type",
+      "classic": true,
+      "refs": [
+        "F09",
+        "F05",
+        "F02"
+      ],
+      "poster": "swiss-arcs",
+      "fm": "crop",
+      "motion": null,
+      "codrops": [
+        "https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/"
+      ]
+    },
+    {
+      "id": "edge-text",
+      "name": "縁に沿った縦の字",
+      "layer": "type",
+      "classic": true,
+      "refs": [
+        "F03",
+        "F04"
+      ],
+      "poster": null,
+      "fm": null,
+      "motion": null,
+      "codrops": [
+        "https://tympanus.net/codrops/2025/02/03/building-an-on-scroll-3d-circle-text-animation-with-three-js-and-shaders/"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "F01",
+      "title": "Modern Branding（ブランドのテンプレート）",
+      "credit": "不明（テンプレート。画像内の名前は仮の文字）",
+      "source": null,
+      "forms": [
+        "glass-tiles",
+        "giant-type"
+      ],
+      "notes": "白い地に角丸タイルの方眼。下中央から紫→青の光がにじみ、タイルの中だけ色が透けて、隙間は白く残る。右上の縦のタブも同じグラデーション。白いピル型のラベルを縦に3つ。",
+      "image": "references/F01.jpg"
+    },
+    {
+      "id": "F02",
+      "title": "Centre du Théâtre d’Aujourd’hui — Saison 17/18",
+      "credit": "Gauthier（デザイン）・Christian Blais（写真）",
+      "source": "https://theadcc.ca/?p=160366",
+      "forms": [
+        "type-interleave",
+        "duotone",
+        "giant-type",
+        "color-field"
+      ],
+      "notes": "人物を青の2色刷りで切り抜き、赤橙の巨大な文字を人物の奥と手前に通す。右下と左上に青の正方形の情報ブロック。色は2色だけ。",
+      "image": "references/F02.jpg"
+    },
+    {
+      "id": "F03",
+      "title": "ZEKA DESIGN — Music 01",
+      "credit": "ZEKA Design（画像内の表記：zekagraphic.com・@zeka_design。未確認）",
+      "source": null,
+      "forms": [
+        "blob",
+        "shape-mask",
+        "duotone",
+        "edge-text"
+      ],
+      "notes": "紫のブロブを2〜3枚重ね、人物は紫の2色刷り。黄色の円と、ブロブの形の中だけ黄色が乗った服。左右の縁に縦の URL、四隅にラベルと番号。",
+      "image": "references/F03.jpg"
+    },
+    {
+      "id": "F04",
+      "title": "ZEKA DESIGN — Color 04",
+      "credit": "ZEKA Design（画像内の表記：zekagraphic.com・@zeka_design。未確認）",
+      "source": null,
+      "forms": [
+        "blob",
+        "hatch",
+        "overlap",
+        "edge-text"
+      ],
+      "notes": "白黒の人物の後ろに赤のブロブ。水色の半透明の長方形が人物に重なり、乗算で色が混ざる。赤の縞の円と小さな赤い円。",
+      "image": "references/F04.jpg"
+    },
+    {
+      "id": "F05",
+      "title": "Refine Your Daily Pulse（Web のヒーロー）",
+      "credit": "不明",
+      "source": null,
+      "forms": [
+        "reeded",
+        "giant-type"
+      ],
+      "notes": "青と紫のにじんだ色の上に縦縞ガラス。細い大文字のグロテスクを左上に大きく、下に角丸のナビ。",
+      "image": "references/F05.jpg"
+    },
+    {
+      "id": "F06",
+      "title": "Senses — HR の LP",
+      "credit": "不明",
+      "source": null,
+      "forms": [
+        "tile-outline",
+        "pixel-figure",
+        "glass-tiles"
+      ],
+      "notes": "背景いっぱいに枠だけの角丸タイル。右側の一部のマスだけが紫→青に光り、十字のような形を作る。光は中心ほど濃い。",
+      "image": "references/F06.jpg"
+    },
+    {
+      "id": "F07",
+      "title": "KEY CHAIN — Visual recognition system",
+      "credit": "不明（画像内に GUANGZHOU・TIANHE・COMPASS の文字）",
+      "source": null,
+      "forms": [
+        "extruded",
+        "dot-matrix",
+        "marks",
+        "module-grid"
+      ],
+      "notes": "方眼の上でブロックが押し出され、左上からの光で柔らかい影が落ちる。地は斜めの境目でオレンジと白。点の行列・山形の矢印・照準の箱・細い罫。",
+      "image": "references/F07.jpg"
+    },
+    {
+      "id": "F08",
+      "title": "Swiss grid — Zürich",
+      "credit": "不明",
+      "source": null,
+      "forms": [
+        "color-field",
+        "giant-type",
+        "marks",
+        "dot-matrix",
+        "duotone"
+      ],
+      "notes": "太く詰めたグロテスクの2行、右に赤い面、中央に白黒の建物写真。太いプラスと点の行列、下に罫で区切った3段の情報。",
+      "image": "references/F08.jpg"
+    },
+    {
+      "id": "F09",
+      "title": "Swiss Design — Simplicity",
+      "credit": "不明",
+      "source": null,
+      "forms": [
+        "arc-module",
+        "giant-type"
+      ],
+      "notes": "半円・D 形・しずく形を2行のモジュールで並べる。下に画面幅いっぱいの細い大きな字。色は朱1色と生成り。",
+      "image": "references/F09.jpg"
+    },
+    {
+      "id": "F10",
+      "title": "typografie schweizer — a3 poster grid system",
+      "credit": "Stephen Kelman（stephenkelman.co.uk）",
+      "source": "https://www.behance.net/stephenkelman",
+      "forms": [
+        "module-grid",
+        "color-field"
+      ],
+      "notes": "赤い細線でモジュールの枠と行送りの罫を見せ、それ自体を飾りにする。赤い面がモジュールの数マスを埋める。小文字の大きな字。",
+      "image": "references/F10.jpg"
+    }
+  ],
+  "rules": [
+    "形・色・材質を分ける：形は FormKit の部品、色はトークン、面のざらつきは plugins/texture-kit を重ねる",
+    "1つの画面で「新しい形」（classic:false）は1〜2種まで。残りはクラシックの形と余白で組む",
+    "飾りの SVG は aria-hidden。意味のある文字は SVG の外の HTML に書く",
+    "動き（wave・morph）は prefers-reduced-motion で止まる。情報の読み取りを邪魔する位置に置かない",
+    "参照画像は縮小版と出典だけを置く。構図や文字をそのまま写さない",
+    "写真の部品は、あずまが用意した写真を使う。実在の人物の写真を Web から拾って入れない"
+  ]
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form Kit — 好きな抽象図形のライブラリ</title>
+<style>
+  :root { --paper:#FFFFFF; --ink:#111111; --muted:#5B6466; --line:#D5DADA; --accent:#FF5B04; --surface:#F2F5F5; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 "Inter", "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", Arial, sans-serif; letter-spacing: -0.005em; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: grid; grid-template-columns: 1fr; gap: 10px; border-top: 6px solid var(--ink); padding-top: 18px; }
+  .kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(30px, 5.4vw, 54px); line-height: 1.02; letter-spacing: -0.035em; margin: 0; font-weight: 700; }
+  .lead { max-width: 44em; margin: 0; color: #2b2f30; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 22px 0 8px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); z-index: 5; }
+  @media (min-width: 900px) { .bar { position: sticky; top: 0; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); } }
+  .bar .label { font-size: 12px; color: var(--muted); margin-right: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  button, .file { font: inherit; font-size: 13px; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; min-height: 32px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .file input { display: none; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  h2 { font-size: 22px; letter-spacing: -0.02em; margin: 40px 0 6px; }
+  h2 small { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 8px; letter-spacing: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 28px 20px; margin-top: 16px; }
+  .card { border-top: 1px solid var(--ink); padding-top: 10px; min-width: 0; }
+  .card .stage { background: var(--surface); aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; }
+  .card .stage svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .card h3 { font-size: 16px; margin: 10px 0 2px; letter-spacing: -0.01em; }
+  .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .tag { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
+  .tag.new { border-color: var(--accent); color: var(--accent); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 13px; margin: 8px 0; }
+  dt { color: var(--muted); word-break: keep-all; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd a { color: var(--ink); }
+  .refs { display: flex; gap: 6px; margin-top: 6px; }
+  .refs img { width: 44px; height: 56px; object-fit: cover; border: 1px solid var(--line); cursor: zoom-in; }
+  .actions { display: flex; gap: 6px; margin-top: 8px; }
+  .actions button { font-size: 12px; min-height: 30px; padding: 2px 10px; }
+  .refgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px 20px; margin-top: 16px; }
+  .ref { border-top: 1px solid var(--ink); padding-top: 10px; }
+  .ref img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface); cursor: zoom-in; }
+  .ref h3 { font-size: 15px; margin: 8px 0 2px; }
+  .ref p { font-size: 13px; margin: 6px 0; }
+  .note { font-size: 12px; color: var(--muted); border-left: 3px solid var(--accent); padding: 4px 10px; margin: 24px 0 0; max-width: 52em; }
+  dialog { border: 0; padding: 0; max-width: min(92vw, 720px); background: transparent; }
+  dialog img { max-width: 100%; max-height: 88vh; display: block; }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+  @media (max-width: 640px) { .wrap { padding: 18px 14px 48px; } body { font-size: 14px; } }
+</style>
+</head>
+<body data-ref-base="../../design-systems/visual-design/favorite-forms/references/">
+<div class="wrap">
+  <header>
+    <div class="kicker">design-catalog / plugins / form-kit · v<span id="ver"></span></div>
+    <h1>Form Kit<br>好きな抽象図形</h1>
+    <p class="lead">スイスの基本の形（半円・面・罫・点）に、影・ガラス・押し出し・2色刷り・ブロブといった今の形を足した部品集。配色を選ぶと全部の色が変わる。動きのある形は、ポインターやタッチで Codrops の記事の動き方をします。</p>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="表示の切り替え">
+    <span class="label">配色</span><div class="chips" id="presets"></div>
+    <span class="label">層</span><div class="chips" id="layers"></div>
+    <label class="file">写真を入れる<input type="file" id="photo" accept="image/*"></label>
+    <button id="motion" aria-pressed="true">動き</button>
+  </div>
+
+  <h2>部品 <small id="count"></small></h2>
+  <div class="grid" id="forms"></div>
+
+  <h2>参照画像と分析 <small>F01–F10（あずまのお気に入り）</small></h2>
+  <div class="refgrid" id="refs"></div>
+  <p class="note">参照画像は縮小版。権利は各作者にあり、出典が分かるものは書いた。部品の形と構図は参照の写しではなく、このカタログ用に組み直したもの。写真は「写真を入れる」で選んだ画像をこのページの中だけで使い、どこにも送らない。</p>
+</div>
+<dialog id="zoom"><img alt=""></dialog>
+
+<script src="form-kit.js"></script>
+<script>
+(function () {
+  const K = window.FormKit, $ = (s) => document.querySelector(s);
+  const REF = document.body.dataset.refBase;
+  const LAYERS = { all: 'すべて', geometry: '形', line: '線', material: '材質と光', photo: '写真', type: '文字' };
+  let preset = 'editorial', layer = 'all', photo = null, motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seeds = {}, stops = new Map();
+  $('#ver').textContent = K.version;
+  $('#motion').setAttribute('aria-pressed', String(motion));
+
+  for (const [name, t] of Object.entries(K.PRESETS)) {
+    const b = document.createElement('button');
+    b.innerHTML = `<span class="sw" style="background:${t.primary}"></span>${name}`;
+    b.setAttribute('aria-pressed', String(name === preset));
+    b.onclick = () => { preset = name; document.querySelectorAll('#presets button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); };
+    $('#presets').append(b);
+  }
+  for (const [k, v] of Object.entries(LAYERS)) {
+    const b = document.createElement('button');
+    b.textContent = v; b.setAttribute('aria-pressed', String(k === layer));
+    b.onclick = () => { layer = k; document.querySelectorAll('#layers button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); };
+    $('#layers').append(b);
+  }
+  $('#motion').onclick = (e) => { motion = !motion; e.currentTarget.setAttribute('aria-pressed', String(motion)); draw(); };
+  $('#photo').onchange = (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader(); r.onload = () => { photo = r.result; draw(); }; r.readAsDataURL(file);
+  };
+  const zoom = $('#zoom');
+  zoom.onclick = () => zoom.close();
+  const openZoom = (src, alt) => { zoom.querySelector('img').src = src; zoom.querySelector('img').alt = alt; zoom.showModal(); };
+  // リンクの文字は記事の名前の部分（URL の最後）だけにする
+  const host = (u) => { try { const x = new URL(u); return (x.pathname.replace(/\/$/, '').split('/').pop() || x.search).replace(/-/g, ' '); } catch (e) { return u; } };
+
+  function opts(d) {
+    const o = { tokens: K.PRESETS[preset] };
+    if (seeds[d.id] != null) o.seed = seeds[d.id];
+    if (photo && d.layer === 'photo') o.image = photo;
+    return o;
+  }
+  function mount(card, d) {
+    const stage = card.querySelector('.stage');
+    if (stops.has(d.id)) { stops.get(d.id)(); stops.delete(d.id); }
+    stage.innerHTML = K.render(d.id, opts(d));
+    const s = stage.querySelector('svg');
+    s.removeAttribute('width'); s.removeAttribute('height');
+    if (motion && d.motion) stops.set(d.id, K.animate(s, d.motion));
+  }
+  function draw() {
+    stops.forEach((stop) => stop()); stops.clear();
+    const list = K.FORMS.filter((d) => layer === 'all' || d.layer === layer);
+    $('#count').textContent = `${list.length} 種`;
+    const box = $('#forms'); box.innerHTML = '';
+    for (const d of list) {
+      const card = document.createElement('article'); card.className = 'card';
+      const cd = d.codrops.map((u) => `<a href="${u}" target="_blank" rel="noopener">${host(u)}</a>`).join('<br>') || '—';
+      card.innerHTML = `<div class="stage"></div><h3>${d.name}</h3>
+        <div class="meta"><span>${d.id}</span><span class="tag">${LAYERS[d.layer]}</span>${d.classic ? '<span class="tag">クラシック</span>' : '<span class="tag new">新しい形</span>'}${d.motion ? `<span class="tag">動き：${d.motion}</span>` : ''}</div>
+        <dl><dt>Poster Kit</dt><dd>${d.poster || '—'}</dd><dt>FORM/MOTION</dt><dd>${d.fm || '—'}</dd><dt>Codrops</dt><dd>${cd}</dd></dl>
+        <div class="refs">${d.refs.map((r) => `<img src="${REF}${r}.jpg" alt="参照 ${r}" title="${r}" loading="lazy" data-ref="${r}">`).join('')}</div>
+        <div class="actions"><button data-act="seed">形を変える</button><button data-act="copy">SVG をコピー</button></div>`;
+      card.querySelectorAll('.refs img').forEach((im) => im.onclick = () => openZoom(im.src, im.alt));
+      card.querySelector('[data-act=seed]').onclick = () => { seeds[d.id] = Math.floor(Math.random() * 9999) + 1; mount(card, d); };
+      card.querySelector('[data-act=copy]').onclick = async (e) => {
+        try { await navigator.clipboard.writeText(K.render(d.id, opts(d))); e.target.textContent = 'コピーした'; }
+        catch (err) { e.target.textContent = 'コピーできない'; }
+        setTimeout(() => (e.target.textContent = 'SVG をコピー'), 1400);
+      };
+      box.append(card); mount(card, d);
+    }
+  }
+  function drawRefs() {
+    const box = $('#refs');
+    for (const r of K.REFS) {
+      const el = document.createElement('article'); el.className = 'ref';
+      el.innerHTML = `<img src="${REF}${r.id}.jpg" alt="${r.id} ${r.title}" loading="lazy"><h3>${r.id}　${r.title}</h3>
+        <div class="meta"><span>${r.credit}</span>${r.source ? `<a href="${r.source}" target="_blank" rel="noopener">出典</a>` : ''}</div>
+        <p>${r.notes}</p><div class="meta">${r.forms.map((f) => `<span class="tag">${f}</span>`).join('')}</div>`;
+      el.querySelector('img').onclick = (e) => openZoom(e.target.src, e.target.alt);
+      box.append(el);
+    }
+  }
+  draw(); drawRefs();
+})();
+</script>
+</body>
+</html>

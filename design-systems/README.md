@@ -13,6 +13,7 @@
 既存の実装・ディレクトリがある場合は、先に調べて再利用する。
 
 - [Visual Design / Swiss Design](visual-design/swiss-design/README.md)
+- [Visual Design / Favorite Forms（あずまの好きな抽象図形）](visual-design/favorite-forms/README.md)：部品は `plugins/form-kit/`
 - [Information Design / Table Component](information-design/components/table/README.md)
 - Information Design は独立した設計領域。Visual Design と重なるため、情報伝達に関わる視覚原則は横断的に参照する。用途・媒体は思想の下の応用として扱う。
 
