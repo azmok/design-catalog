@@ -1,7 +1,7 @@
-# 写し：正本は ai-brains の .github/workflows/pr-receipt.yml の版 86f12c0（ai-brains #86）。直すときは正本を先に直し、ここに写して版を書き換える。
+# 写し：正本は ai-brains の .github/workflows/pr-receipt.yml の 2026-12-11 版（作らない理由は、あずまの言葉を引いたものだけ通す）。直すときは正本を先に直し、ここに写して版を書き換える。
 # 忘れ止め v1 の L5（projects/ai-brains/requirements/forget-guard-v1.md）。
 # フックの無い環境でも、PR 本文の「報告:」「引き継ぎ:」が無いか中身が足りなければ落ちる。正本は ai-brains の .github/workflows/pr-receipt.yml。
-# - 報告: https://claude.ai/artifact/… の URL か、「作らない理由」を含む文
+# - 報告: https://claude.ai/artifact/… の URL か、あずまの言葉を引いた『作らない理由：あずま「…」』（AI が自分で決めた理由では省かない。あずま 2026-12-11）
 # - 引き継ぎ: ai-brains と、コミット（16進7字以上）か PR 番号（#数字）
 # 試験：node --test tools/hooks/test/pr-receipt.test.mjs（この run の中身をそのまま流す）
 name: pr-receipt
@@ -35,8 +35,8 @@ jobs:
           miss=""
           if [ -z "$rep" ]; then
             miss="$miss 報告:"
-          elif ! printf '%s\n' "$rep" | grep -Eq 'https://claude\.ai/artifact/[A-Za-z0-9_-]+|作らない理由'; then
-            miss="$miss 報告:の中身（Artifact の URL か「作らない理由」）"
+          elif ! printf '%s\n' "$rep" | grep -Eq 'https://claude\.ai/artifact/[A-Za-z0-9_-]+|作らない理由[:：][[:space:]]*あずま[[:space:]]*「[^」]+」'; then
+            miss="$miss 報告:の中身（Artifact の URL か、作らない理由：あずま「…」）"
           fi
           if [ -z "$hand" ]; then
             miss="$miss 引き継ぎ:"
@@ -45,7 +45,7 @@ jobs:
           fi
           if [ -n "$miss" ]; then
             echo "::error::PR 本文に次が足りない:$miss"
-            echo "書き方：『報告: https://claude.ai/artifact/… か、作らない理由：…』『引き継ぎ: ai-brains <コミット 7字以上か #PR 番号>』（.github/pull_request_template.md）"
+            echo "書き方：『報告: https://claude.ai/artifact/… か、作らない理由：あずま「報告いらん」』（省けるのは、あずまが言ったときだけ）『引き継ぎ: ai-brains <コミット 7字以上か #PR 番号>』（.github/pull_request_template.md）"
             exit 1
           fi
           echo "報告と引き継ぎの行あり（中身も足りている）"
