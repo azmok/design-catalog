@@ -30,20 +30,18 @@ configToggle.title='サイドパネル';
 headerActions.prepend(configToggle);
 const panelButtons={toolbar:$('article-toolbar-toggle'),properties:$('article-properties-toggle')};
 function syncPanelButtons(){
- for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
+ const enabled=view.active&&device!=='trio';
+ const buttons=Object.values(panelButtons);
+ for(const button of buttons)button.hidden=!enabled;
+ document.body.dataset.panelLayout=enabled&&buttons.some(button=>button.getAttribute('aria-pressed')==='true')?'docked':'floating';
 }
 for(const [panel,button] of Object.entries(panelButtons)){
- button.onclick=()=>{
-  const splitSideBySide=document.body.dataset.view==='split'&&!matchMedia('(max-width:760px)').matches;
-  if(!splitSideBySide&&button.getAttribute('aria-pressed')==='false'&&configToggle.getAttribute('aria-expanded')==='true'){
-   configToggle.click();
-  }
-  frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
- };
+ button.onclick=()=>frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
 }
 addEventListener('message',e=>{
  if(e.source!==frameWin()||e.data?.type!=='sgcs-panels')return;
  for(const [panel,button] of Object.entries(panelButtons))button.setAttribute('aria-pressed',String(!!e.data[panel]));
+ syncPanelButtons();
 });
 
 // 道具バーとボタン、記事エディターからの知らせ

@@ -85,7 +85,30 @@ body[data-view=split][data-config=open] .workspace{display:grid;grid-template-co
 #article-toolbar-toggle svg,#article-properties-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
 @media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
-@media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}.chrome-hidden .app-header,.chrome-hidden .floating-config,body.chrome-hidden[data-view] .controls-panel{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
+@media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}
+/* 同時に開いた操作パネルは、記事の操作領域と並べる。 */
+body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,390px);
+ grid-template-rows:minmax(0,1fr);height:100dvh;min-height:0;gap:0;align-items:stretch
+}
+body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>[data-slot=views]{
+ grid-area:1/1;min-width:0;min-height:0
+}
+body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace .article-host{
+ height:100%;padding:0
+}
+body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>#configuration{
+ grid-area:1/2;position:relative;inset:auto;width:auto;height:auto;min-height:0;
+ margin:calc(var(--header) + 8px) 8px 8px;align-self:stretch
+}
+@media(max-width:760px){
+ body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) min(39dvh,380px)
+ }
+ body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>#configuration{
+  grid-area:2/1;margin:0 8px 8px
+ }
+}.chrome-hidden .app-header,.chrome-hidden .floating-config,body.chrome-hidden[data-view] .controls-panel{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
 .split-option{padding:0 48px 12px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}.split-option button{width:100%;min-height:44px;display:flex;gap:8px;align-items:center;text-align:left;background:var(--glass-strong);border-color:var(--glass-border)}.split-option button span{flex:1}.split-option button[aria-pressed=true]{border-color:var(--fg)}.split-option>small{display:block;font-size:11px;margin-top:5px}.preset-save,.preset-files{display:flex;gap:6px}.preset-save input{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:6px;background:var(--glass-strong);color:var(--fg);padding:8px;font:inherit}.preset-save button,.preset-files button{min-height:42px}.preset-files button{flex:1}.custom-list{display:grid;gap:6px;max-height:265px;overflow:auto;margin:9px 0}.custom-row{display:flex;gap:4px}.custom-load{display:grid;gap:4px;flex:1;min-width:0;text-align:left;background:var(--glass-strong);padding:8px}.custom-load b{overflow-wrap:anywhere}.custom-load small{font-size:11px}.custom-strip{display:flex;height:16px;overflow:hidden;border:1px solid var(--line);border-radius:3px}.custom-strip i{flex:1}.custom-row>button:last-child{min-width:38px;background:transparent;font-size:18px}.preset-library details p{font-size:12px}.preset-library #custom-status{min-height:18px;overflow-wrap:anywhere}
 /* Studio split mirrors the article workspace without changing the active preview. */
 @media(min-width:761px){
@@ -729,7 +752,7 @@ html.editing body :not(.ui):not(.ui *){cursor:crosshair!important}
 .ui input,.ui select{font:inherit;color:inherit}
 
 /* rail */
-.trail{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:98;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;max-height:calc(100dvh - 16px);overflow-y:auto;scrollbar-width:none}
+.trail{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:98;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;max-height:calc(100dvh - var(--outer-top,0px) - 16px);overflow-y:auto;scrollbar-width:none}
 .trail hr{width:24px;height:1px;border:0;background:var(--g-sep);margin:4px auto}
 .trail.placed{transform:none!important}
 .ib{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;cursor:pointer;position:relative}
@@ -3430,7 +3453,12 @@ sgcsTapGesture(document,()=>setChromeHidden(!chromeHidden),()=>!$('picker-dialog
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chromeHidden)setChromeHidden(false)},true);
 // 画面（view）：Color Studio の画面のほかに、差し込み口 addView で足した画面。Split の ON/OFF は画面ごとに覚える
 const VIEWS={},splitEnabled={studio:false};
-function syncSplit(){const extra=currentView!=='studio',enabled=!!splitEnabled[currentView];document.body.dataset.view=extra&&enabled?'split':currentView;document.body.dataset.studioSplit=splitEnabled.studio?'on':'off';$('split-toggle').setAttribute('aria-pressed',String(enabled));$('split-label').textContent=enabled?'ON':'OFF';$('split-hint').textContent=matchMedia('(max-width:760px)').matches?'狭い画面では設定を重ねて表示。':(VIEWS[currentView]?.splitLabel||'プレビュー')+'と設定を横並びに表示。'}
+function syncSplitHint(){
+ const narrow=matchMedia('(max-width:760px)').matches;
+ const hint=narrow?(document.body.dataset.panelLayout==='docked'?'狭い画面では設定を記事の下に表示。':'狭い画面では設定を重ねて表示。'):(VIEWS[currentView]?.splitLabel||'プレビュー')+'と設定を横並びに表示。';
+ $('split-hint').textContent=hint;
+}
+function syncSplit(){const extra=currentView!=='studio',enabled=!!splitEnabled[currentView];document.body.dataset.view=extra&&enabled?'split':currentView;document.body.dataset.studioSplit=splitEnabled.studio?'on':'off';$('split-toggle').setAttribute('aria-pressed',String(enabled));$('split-label').textContent=enabled?'ON':'OFF';syncSplitHint()}
 function switchView(v){if(v!=='studio'&&!VIEWS[v])return;if(currentView!==v)setConfig(!!splitEnabled[v]);currentView=v;syncSplit();for(const b of document.querySelectorAll('[data-view-tab]'))b.setAttribute('aria-pressed',String(b.dataset.viewTab===v));syncHistUI();VIEWS[v]?.onShow?.()}
 $('split-toggle').onclick=()=>{splitEnabled[currentView]=!splitEnabled[currentView];syncSplit();setConfig(true)};
 window.addEventListener('resize',syncSplit);
@@ -3608,23 +3636,26 @@ $('photo-reset').addEventListener('click',()=>{
 
 
 // サイドパネル：縦にまっすぐ動かしたときはスクロール、斜め・横に動かし始めたらパネルごと移動。四隅のつまみで形を変える（クラやん 2026-12-07）
-// 動かした位置と大きさは覚える。つまみを2回タップ（ダブルクリック）で元の位置に戻す。Split view のときは動かさない
+// 動かした位置と大きさは覚える。つまみを2回タップ（ダブルクリック）で元の位置に戻す。横並びなどで配置が固定されるときは動かさない
 {const panel=$('configuration'),KEY='sgcs-panel-geom-v1',B=document.body,MINW=260,MINH=220;
- const splitOn=()=>B.dataset.view==='split'||(B.dataset.view==='studio'&&B.dataset.studioSplit==='on'&&B.dataset.config==='open');
+ const docked=()=>B.dataset.view==='split'||(B.dataset.config==='open'&&(
+  B.dataset.panelLayout==='docked'&&!B.classList.contains('chrome-hidden')||
+  B.dataset.view==='studio'&&B.dataset.studioSplit==='on'
+ ));
  let geom=null;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&['x','y','w','h'].every(k=>Number.isFinite(v[k])))geom=v}catch{}
  /* 画面の外へはみ出して置ける（プロパティのパネルと同じ）。つかめるように、縦横とも 64px は画面に残す */
  const KEEP=64,clampG=g=>{const W=innerWidth,H=innerHeight,w=Math.min(Math.max(g.w,Math.min(MINW,W-16)),Math.max(W*2,800)),h=Math.min(Math.max(g.h,Math.min(MINH,H-16)),Math.max(H*2,800));return {w,h,x:Math.min(Math.max(g.x,KEEP-w),W-KEEP),y:Math.min(Math.max(g.y,0),H-KEEP)}};
  const grips=['nw','ne','sw','se'].map(c=>{const d=document.createElement('div');d.className='panel-grip';d.dataset.corner=c;d.setAttribute('aria-hidden','true');d.hidden=true;B.append(d);return d});
- function placeGrips(){const show=B.dataset.config==='open'&&!splitOn()&&!B.classList.contains('chrome-hidden');const r=panel.getBoundingClientRect();
+ function placeGrips(){const show=B.dataset.config==='open'&&!docked()&&!B.classList.contains('chrome-hidden');const r=panel.getBoundingClientRect();
   for(const g of grips){g.hidden=!show||!r.width;if(g.hidden)continue;const c=g.dataset.corner;g.style.left=((c[1]==='w'?r.left:r.right)-16)+'px';g.style.top=((c[0]==='n'?r.top:r.bottom)-16)+'px'}}
- function apply(g,save){if(!g||splitOn()){for(const k of ['left','top','width','height','right','bottom'])panel.style[k]='';B.classList.remove('panel-free')}
+ function apply(g,save){if(!g||docked()){for(const k of ['left','top','width','height','right','bottom'])panel.style[k]='';B.classList.remove('panel-free')}
   else{const c=clampG(g);Object.assign(panel.style,{left:c.x+'px',top:c.y+'px',width:c.w+'px',height:c.h+'px',right:'auto',bottom:'auto'});B.classList.add('panel-free');if(save){geom=c;try{localStorage.setItem(KEY,JSON.stringify(c))}catch{}}}
   placeGrips()}
  function reset(){geom=null;try{localStorage.removeItem(KEY)}catch{}apply(null)}
  let swallow=0;addEventListener('click',e=>{if(swallow&&Date.now()<swallow&&panel.contains(e.target)){e.preventDefault();e.stopPropagation()}swallow=0},true);
  // 移動：縦にまっすぐ以外で動かし始めたら
  let st=null;
- panel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||splitOn()||e.button>0||e.target.closest('input,select,textarea,[contenteditable],summary'))return;const r=panel.getBoundingClientRect();st={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode:'wait'}});
+ panel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||docked()||e.button>0||e.target.closest('input,select,textarea,[contenteditable],summary'))return;const r=panel.getBoundingClientRect();st={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode:'wait'}});
  panel.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
   if(st.mode==='wait'){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)>=Math.abs(dy)*.9){st.mode='drag';try{panel.setPointerCapture(e.pointerId)}catch{}B.classList.add('panel-dragging')}else{st=null;return}}
   e.preventDefault();apply({x:st.r.left+dx,y:st.r.top+dy,w:st.r.width,h:st.r.height},false)});
@@ -3632,7 +3663,7 @@ $('photo-reset').addEventListener('click',()=>{
  panel.addEventListener('pointerup',endDrag);
  // タッチ：パネルの状態を idle → wait → dragging / scrolling で持つ。斜め・横と決まったら touchmove を止め、パネルのスクロールもロック
  let ts=null;const setState=v=>{panel.dataset.state=v};setState('idle');
- panel.addEventListener('touchstart',e=>{if(splitOn()||e.touches.length!==1||e.target.closest('input,select,textarea,[contenteditable],summary')){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,r:panel.getBoundingClientRect(),top:panel.scrollTop,mode:'wait'};setState('wait')},{passive:true});
+ panel.addEventListener('touchstart',e=>{if(docked()||e.touches.length!==1||e.target.closest('input,select,textarea,[contenteditable],summary')){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,r:panel.getBoundingClientRect(),top:panel.scrollTop,mode:'wait'};setState('wait')},{passive:true});
  panel.addEventListener('touchmove',e=>{if(!ts)return;if(e.touches.length!==1){if(ts.mode==='drag'&&e.cancelable)e.preventDefault();return}const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
   if(ts.mode==='wait'){if(Math.hypot(dx,dy)<10)return
    if(Math.abs(dx)>=Math.abs(dy)*.9){ts.mode='drag';setState('dragging');B.classList.add('panel-dragging');panel.scrollTop=ts.top}else{ts.mode='scroll';setState('scrolling');return}}
@@ -3648,8 +3679,8 @@ $('photo-reset').addEventListener('click',()=>{
   const end=e=>{if(!gs||e.pointerId!==gs.id)return;g.classList.remove('on');B.classList.remove('panel-dragging');
    if(gs.moved){const r=panel.getBoundingClientRect();apply({x:r.left,y:r.top,w:r.width,h:r.height},true)}else{const now=Date.now();if(now-lastTap<350){reset();lastTap=0}else lastTap=now}gs=null};
   g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);g.addEventListener('dblclick',reset)}
- let mk='';new MutationObserver(()=>{const k=[B.dataset.config,B.dataset.view,B.dataset.studioSplit,B.classList.contains('chrome-hidden')].join();if(k===mk)return;mk=k;apply(splitOn()?null:geom)}).observe(B,{attributes:true,attributeFilter:['data-config','data-view','data-studio-split','class']});
- addEventListener('resize',()=>apply(geom));panel.addEventListener('transitionend',placeGrips);if(window.ResizeObserver)new ResizeObserver(placeGrips).observe(panel);
+ let mk='';new MutationObserver(()=>{const k=[B.dataset.config,B.dataset.view,B.dataset.studioSplit,B.dataset.panelLayout,B.classList.contains('chrome-hidden')].join();if(k===mk)return;mk=k;apply(docked()?null:geom);syncSplitHint()}).observe(B,{attributes:true,attributeFilter:['data-config','data-view','data-studio-split','data-panel-layout','class']});
+ addEventListener('resize',()=>{apply(geom);syncSplitHint()});panel.addEventListener('transitionend',placeGrips);if(window.ResizeObserver)new ResizeObserver(placeGrips).observe(panel);
  apply(geom)}
 
 // 見出しの取り消し・やり直し（クラやん 2026-12-07）：Color Studio の画面では配色の履歴、記事の画面では記事エディタの履歴（数値の変更も含む）を動かす
@@ -3705,20 +3736,18 @@ configToggle.title='サイドパネル';
 headerActions.prepend(configToggle);
 const panelButtons={toolbar:$('article-toolbar-toggle'),properties:$('article-properties-toggle')};
 function syncPanelButtons(){
- for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
+ const enabled=view.active&&device!=='trio';
+ const buttons=Object.values(panelButtons);
+ for(const button of buttons)button.hidden=!enabled;
+ document.body.dataset.panelLayout=enabled&&buttons.some(button=>button.getAttribute('aria-pressed')==='true')?'docked':'floating';
 }
 for(const [panel,button] of Object.entries(panelButtons)){
- button.onclick=()=>{
-  const splitSideBySide=document.body.dataset.view==='split'&&!matchMedia('(max-width:760px)').matches;
-  if(!splitSideBySide&&button.getAttribute('aria-pressed')==='false'&&configToggle.getAttribute('aria-expanded')==='true'){
-   configToggle.click();
-  }
-  frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
- };
+ button.onclick=()=>frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
 }
 addEventListener('message',e=>{
  if(e.source!==frameWin()||e.data?.type!=='sgcs-panels')return;
  for(const [panel,button] of Object.entries(panelButtons))button.setAttribute('aria-pressed',String(!!e.data[panel]));
+ syncPanelButtons();
 });
 
 // 道具バーとボタン、記事エディターからの知らせ

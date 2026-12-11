@@ -752,7 +752,12 @@ sgcsTapGesture(document,()=>setChromeHidden(!chromeHidden),()=>!$('picker-dialog
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chromeHidden)setChromeHidden(false)},true);
 // 画面（view）：Color Studio の画面のほかに、差し込み口 addView で足した画面。Split の ON/OFF は画面ごとに覚える
 const VIEWS={},splitEnabled={studio:false};
-function syncSplit(){const extra=currentView!=='studio',enabled=!!splitEnabled[currentView];document.body.dataset.view=extra&&enabled?'split':currentView;document.body.dataset.studioSplit=splitEnabled.studio?'on':'off';$('split-toggle').setAttribute('aria-pressed',String(enabled));$('split-label').textContent=enabled?'ON':'OFF';$('split-hint').textContent=matchMedia('(max-width:760px)').matches?'狭い画面では設定を重ねて表示。':(VIEWS[currentView]?.splitLabel||'プレビュー')+'と設定を横並びに表示。'}
+function syncSplitHint(){
+ const narrow=matchMedia('(max-width:760px)').matches;
+ const hint=narrow?(document.body.dataset.panelLayout==='docked'?'狭い画面では設定を記事の下に表示。':'狭い画面では設定を重ねて表示。'):(VIEWS[currentView]?.splitLabel||'プレビュー')+'と設定を横並びに表示。';
+ $('split-hint').textContent=hint;
+}
+function syncSplit(){const extra=currentView!=='studio',enabled=!!splitEnabled[currentView];document.body.dataset.view=extra&&enabled?'split':currentView;document.body.dataset.studioSplit=splitEnabled.studio?'on':'off';$('split-toggle').setAttribute('aria-pressed',String(enabled));$('split-label').textContent=enabled?'ON':'OFF';syncSplitHint()}
 function switchView(v){if(v!=='studio'&&!VIEWS[v])return;if(currentView!==v)setConfig(!!splitEnabled[v]);currentView=v;syncSplit();for(const b of document.querySelectorAll('[data-view-tab]'))b.setAttribute('aria-pressed',String(b.dataset.viewTab===v));syncHistUI();VIEWS[v]?.onShow?.()}
 $('split-toggle').onclick=()=>{splitEnabled[currentView]=!splitEnabled[currentView];syncSplit();setConfig(true)};
 window.addEventListener('resize',syncSplit);
@@ -930,23 +935,26 @@ $('photo-reset').addEventListener('click',()=>{
 
 
 // サイドパネル：縦にまっすぐ動かしたときはスクロール、斜め・横に動かし始めたらパネルごと移動。四隅のつまみで形を変える（クラやん 2026-12-07）
-// 動かした位置と大きさは覚える。つまみを2回タップ（ダブルクリック）で元の位置に戻す。Split view のときは動かさない
+// 動かした位置と大きさは覚える。つまみを2回タップ（ダブルクリック）で元の位置に戻す。横並びなどで配置が固定されるときは動かさない
 {const panel=$('configuration'),KEY='sgcs-panel-geom-v1',B=document.body,MINW=260,MINH=220;
- const splitOn=()=>B.dataset.view==='split'||(B.dataset.view==='studio'&&B.dataset.studioSplit==='on'&&B.dataset.config==='open');
+ const docked=()=>B.dataset.view==='split'||(B.dataset.config==='open'&&(
+  B.dataset.panelLayout==='docked'&&!B.classList.contains('chrome-hidden')||
+  B.dataset.view==='studio'&&B.dataset.studioSplit==='on'
+ ));
  let geom=null;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&['x','y','w','h'].every(k=>Number.isFinite(v[k])))geom=v}catch{}
  /* 画面の外へはみ出して置ける（プロパティのパネルと同じ）。つかめるように、縦横とも 64px は画面に残す */
  const KEEP=64,clampG=g=>{const W=innerWidth,H=innerHeight,w=Math.min(Math.max(g.w,Math.min(MINW,W-16)),Math.max(W*2,800)),h=Math.min(Math.max(g.h,Math.min(MINH,H-16)),Math.max(H*2,800));return {w,h,x:Math.min(Math.max(g.x,KEEP-w),W-KEEP),y:Math.min(Math.max(g.y,0),H-KEEP)}};
  const grips=['nw','ne','sw','se'].map(c=>{const d=document.createElement('div');d.className='panel-grip';d.dataset.corner=c;d.setAttribute('aria-hidden','true');d.hidden=true;B.append(d);return d});
- function placeGrips(){const show=B.dataset.config==='open'&&!splitOn()&&!B.classList.contains('chrome-hidden');const r=panel.getBoundingClientRect();
+ function placeGrips(){const show=B.dataset.config==='open'&&!docked()&&!B.classList.contains('chrome-hidden');const r=panel.getBoundingClientRect();
   for(const g of grips){g.hidden=!show||!r.width;if(g.hidden)continue;const c=g.dataset.corner;g.style.left=((c[1]==='w'?r.left:r.right)-16)+'px';g.style.top=((c[0]==='n'?r.top:r.bottom)-16)+'px'}}
- function apply(g,save){if(!g||splitOn()){for(const k of ['left','top','width','height','right','bottom'])panel.style[k]='';B.classList.remove('panel-free')}
+ function apply(g,save){if(!g||docked()){for(const k of ['left','top','width','height','right','bottom'])panel.style[k]='';B.classList.remove('panel-free')}
   else{const c=clampG(g);Object.assign(panel.style,{left:c.x+'px',top:c.y+'px',width:c.w+'px',height:c.h+'px',right:'auto',bottom:'auto'});B.classList.add('panel-free');if(save){geom=c;try{localStorage.setItem(KEY,JSON.stringify(c))}catch{}}}
   placeGrips()}
  function reset(){geom=null;try{localStorage.removeItem(KEY)}catch{}apply(null)}
  let swallow=0;addEventListener('click',e=>{if(swallow&&Date.now()<swallow&&panel.contains(e.target)){e.preventDefault();e.stopPropagation()}swallow=0},true);
  // 移動：縦にまっすぐ以外で動かし始めたら
  let st=null;
- panel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||splitOn()||e.button>0||e.target.closest('input,select,textarea,[contenteditable],summary'))return;const r=panel.getBoundingClientRect();st={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode:'wait'}});
+ panel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||docked()||e.button>0||e.target.closest('input,select,textarea,[contenteditable],summary'))return;const r=panel.getBoundingClientRect();st={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode:'wait'}});
  panel.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
   if(st.mode==='wait'){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)>=Math.abs(dy)*.9){st.mode='drag';try{panel.setPointerCapture(e.pointerId)}catch{}B.classList.add('panel-dragging')}else{st=null;return}}
   e.preventDefault();apply({x:st.r.left+dx,y:st.r.top+dy,w:st.r.width,h:st.r.height},false)});
@@ -954,7 +962,7 @@ $('photo-reset').addEventListener('click',()=>{
  panel.addEventListener('pointerup',endDrag);
  // タッチ：パネルの状態を idle → wait → dragging / scrolling で持つ。斜め・横と決まったら touchmove を止め、パネルのスクロールもロック
  let ts=null;const setState=v=>{panel.dataset.state=v};setState('idle');
- panel.addEventListener('touchstart',e=>{if(splitOn()||e.touches.length!==1||e.target.closest('input,select,textarea,[contenteditable],summary')){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,r:panel.getBoundingClientRect(),top:panel.scrollTop,mode:'wait'};setState('wait')},{passive:true});
+ panel.addEventListener('touchstart',e=>{if(docked()||e.touches.length!==1||e.target.closest('input,select,textarea,[contenteditable],summary')){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,r:panel.getBoundingClientRect(),top:panel.scrollTop,mode:'wait'};setState('wait')},{passive:true});
  panel.addEventListener('touchmove',e=>{if(!ts)return;if(e.touches.length!==1){if(ts.mode==='drag'&&e.cancelable)e.preventDefault();return}const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
   if(ts.mode==='wait'){if(Math.hypot(dx,dy)<10)return
    if(Math.abs(dx)>=Math.abs(dy)*.9){ts.mode='drag';setState('dragging');B.classList.add('panel-dragging');panel.scrollTop=ts.top}else{ts.mode='scroll';setState('scrolling');return}}
@@ -970,8 +978,8 @@ $('photo-reset').addEventListener('click',()=>{
   const end=e=>{if(!gs||e.pointerId!==gs.id)return;g.classList.remove('on');B.classList.remove('panel-dragging');
    if(gs.moved){const r=panel.getBoundingClientRect();apply({x:r.left,y:r.top,w:r.width,h:r.height},true)}else{const now=Date.now();if(now-lastTap<350){reset();lastTap=0}else lastTap=now}gs=null};
   g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);g.addEventListener('dblclick',reset)}
- let mk='';new MutationObserver(()=>{const k=[B.dataset.config,B.dataset.view,B.dataset.studioSplit,B.classList.contains('chrome-hidden')].join();if(k===mk)return;mk=k;apply(splitOn()?null:geom)}).observe(B,{attributes:true,attributeFilter:['data-config','data-view','data-studio-split','class']});
- addEventListener('resize',()=>apply(geom));panel.addEventListener('transitionend',placeGrips);if(window.ResizeObserver)new ResizeObserver(placeGrips).observe(panel);
+ let mk='';new MutationObserver(()=>{const k=[B.dataset.config,B.dataset.view,B.dataset.studioSplit,B.dataset.panelLayout,B.classList.contains('chrome-hidden')].join();if(k===mk)return;mk=k;apply(docked()?null:geom);syncSplitHint()}).observe(B,{attributes:true,attributeFilter:['data-config','data-view','data-studio-split','data-panel-layout','class']});
+ addEventListener('resize',()=>{apply(geom);syncSplitHint()});panel.addEventListener('transitionend',placeGrips);if(window.ResizeObserver)new ResizeObserver(placeGrips).observe(panel);
  apply(geom)}
 
 // 見出しの取り消し・やり直し（クラやん 2026-12-07）：Color Studio の画面では配色の履歴、記事の画面では記事エディタの履歴（数値の変更も含む）を動かす
