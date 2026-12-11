@@ -97,6 +97,7 @@ body[data-view=split][data-config=open] .article-host{grid-column:1;grid-row:1}
 /*</host-css:13>*/
 /*<host-css:14>*/
 .article-info{transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.app-header{z-index:32}
 .header-tools [data-slot="header-actions"]{display:flex;gap:inherit}
 .header-tools button[hidden]{display:none}
 .header-tools [aria-pressed="true"],.header-tools #config-toggle[aria-expanded="true"]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--glass-border)}
@@ -104,27 +105,11 @@ body[data-view=split][data-config=open] .article-host{grid-column:1;grid-row:1}
 html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
 @media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
 @media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}
-/* 同時に開いた操作パネルは、記事の操作領域と並べる。 */
-body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,390px);
- grid-template-rows:minmax(0,1fr);height:100dvh;min-height:0;gap:0;align-items:stretch
-}
-body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>[data-slot=views]{
- grid-area:1/1;min-width:0;min-height:0
-}
-body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace .article-host{
- height:100%;padding:0
-}
-body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>#configuration{
- grid-area:1/2;position:relative;inset:auto;width:auto;height:auto;min-height:0;
- margin:calc(var(--header) + 8px) 8px 8px;align-self:stretch
-}
+/* 幅の狭い画面でも、浮かせたサイドパネルの外に記事の道具を置けるようにする。 */
+body[data-view=article][data-article-panels] #configuration{max-width:56vw}
 @media(max-width:760px){
- body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace{
-  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) min(39dvh,380px)
- }
- body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>#configuration{
-  grid-area:2/1;margin:0 8px 8px
+ body:is([data-view=article],[data-view=split])[data-article-panels] #configuration{
+  max-width:calc(100vw - 16px);max-height:min(48dvh,520px)
  }
 }
 /*</host-css:14>*/

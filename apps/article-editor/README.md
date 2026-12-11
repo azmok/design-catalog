@@ -7,7 +7,7 @@
 - これが記事エディターの**正本**。ここだけを直す。Editorial Studio（`apps/editorial-studio/`）は `python scripts/build_apps.py` でこれを組み込んで作る（手で写さない）。
 - 単体で開くと Noe Shiftica Journal の見た目で動く。ヒーロー画像の読み込み欄あり。
 - 表の部品は `plugins/table-fit/table-fit.js`（TableLayout 2.0）を、`<script data-plugin="table-fit">` の印の所へ組み立ての道具が埋める。印の中は手で直さない。
-- 外からつなぐ口：設定 `window.ARTICLE_EDITOR_CONFIG`（起動前に置く）と差し込み口 `window.ArticleEditor`（api 1.1）。形は `spec.json` の `module`。設計は `spec/ai/modular-apps.md` の 3。
+- 外からつなぐ口：設定 `window.ARTICLE_EDITOR_CONFIG`（起動前に置く）と差し込み口 `window.ArticleEditor`（api 1.2）。形は `spec.json` の `module`。設計は `spec/ai/modular-apps.md` の 3。
 
 | 設定 | 単体の既定 | 意味 |
 | --- | --- | --- |
@@ -23,6 +23,7 @@
 | `addStateField`・`addExportCSS` | 履歴・お気に入り・設定の保存と CSS の書き出しに項目を足す。`historyOnly: true` は履歴専用 |
 | `commit`・`undo`・`redo`・`canUndo`・`canRedo`・`historyState` | 編集履歴 |
 | `panelState`・`togglePanel`・`setChromeHidden` | ツールバーとプロパティパネルの表示を読み取り、切り替える |
+| `setPanelObstruction` | 埋め込み先のパネルが覆う範囲を受け取り、記事の操作パネルを一時的に避けて配置する |
 
 スイスデザインの原則で組んだブログ記事ページの型と、文字組み・色・余白をその場で調整して CSS に書き出せる編集の道具。
 

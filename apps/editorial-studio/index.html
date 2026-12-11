@@ -80,6 +80,7 @@ body[data-view=split][data-config=open] .workspace{display:grid;grid-template-co
 @media(prefers-reduced-motion:reduce){.controls-panel{transition:none}}
 .study-block{max-width:1260px;margin:24px auto;border-top:1px solid var(--line);padding:18px 0}.study-block h2{font-size:clamp(22px,3vw,32px);margin-top:5px}.pattern-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}.pattern-card{padding:6px;text-align:left;background:var(--panel);border:1px solid var(--line);display:grid;gap:7px}.pattern-card svg{width:100%;height:auto;display:block;border:1px solid #8883}.pattern-card small{padding:2px 4px;font-size:11px}.pattern-card[aria-pressed=true]{border-color:var(--fg)}.area-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0 6px}.area-title b{font-size:14px}.area-bar,.historic-bar{display:flex;width:100%;height:30px;border:1px solid #8886;border-radius:4px;overflow:hidden}.area-bar i,.historic-bar i{height:100%;display:block}.area-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px 12px;margin-top:8px}.area-legend>div{display:flex;gap:7px;align-items:center;font-size:12px}.area-legend i{width:19px;height:19px;border:1px solid #8885;border-radius:3px;flex:none}.area-legend span{flex:1}.area-legend b{font-variant-numeric:tabular-nums}.area-legend small{font-size:10px}.area-note{margin-top:12px}.study-details{padding-top:10px;border-top:1px solid var(--line)}.study-details a{color:var(--fg)}.study-details p{max-width:70ch}#area-config .area-legend{grid-template-columns:1fr 1fr}#area-config .area-title small{font-size:10px}#area-config .area-bar{height:22px}#area-config .area-legend>div{font-size:11px}#area-config .area-note{font-size:11px}@media(max-width:420px){.pattern-gallery{grid-template-columns:1fr 1fr}.area-legend{grid-template-columns:1fr 1fr}}
 .preview-panel{touch-action:manipulation}.app-header,.floating-config{transition:opacity .18s ease,transform .18s ease,visibility .18s}.article-info{transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.app-header{z-index:32}
 .header-tools [data-slot="header-actions"]{display:flex;gap:inherit}
 .header-tools button[hidden]{display:none}
 .header-tools [aria-pressed="true"],.header-tools #config-toggle[aria-expanded="true"]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--glass-border)}
@@ -87,27 +88,11 @@ body[data-view=split][data-config=open] .workspace{display:grid;grid-template-co
 html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
 @media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
 @media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}
-/* 同時に開いた操作パネルは、記事の操作領域と並べる。 */
-body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,390px);
- grid-template-rows:minmax(0,1fr);height:100dvh;min-height:0;gap:0;align-items:stretch
-}
-body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>[data-slot=views]{
- grid-area:1/1;min-width:0;min-height:0
-}
-body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace .article-host{
- height:100%;padding:0
-}
-body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>#configuration{
- grid-area:1/2;position:relative;inset:auto;width:auto;height:auto;min-height:0;
- margin:calc(var(--header) + 8px) 8px 8px;align-self:stretch
-}
+/* 幅の狭い画面でも、浮かせたサイドパネルの外に記事の道具を置けるようにする。 */
+body[data-view=article][data-article-panels] #configuration{max-width:56vw}
 @media(max-width:760px){
- body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace{
-  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) min(39dvh,380px)
- }
- body[data-panel-layout=docked][data-config=open]:not(.chrome-hidden) .workspace>#configuration{
-  grid-area:2/1;margin:0 8px 8px
+ body:is([data-view=article],[data-view=split])[data-article-panels] #configuration{
+  max-width:calc(100vw - 16px);max-height:min(48dvh,520px)
  }
 }.chrome-hidden .app-header,.chrome-hidden .floating-config,body.chrome-hidden[data-view] .controls-panel{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
 .split-option{padding:0 48px 12px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}.split-option button{width:100%;min-height:44px;display:flex;gap:8px;align-items:center;text-align:left;background:var(--glass-strong);border-color:var(--glass-border)}.split-option button span{flex:1}.split-option button[aria-pressed=true]{border-color:var(--fg)}.split-option>small{display:block;font-size:11px;margin-top:5px}.preset-save,.preset-files{display:flex;gap:6px}.preset-save input{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:6px;background:var(--glass-strong);color:var(--fg);padding:8px;font:inherit}.preset-save button,.preset-files button{min-height:42px}.preset-files button{flex:1}.custom-list{display:grid;gap:6px;max-height:265px;overflow:auto;margin:9px 0}.custom-row{display:flex;gap:4px}.custom-load{display:grid;gap:4px;flex:1;min-width:0;text-align:left;background:var(--glass-strong);padding:8px}.custom-load b{overflow-wrap:anywhere}.custom-load small{font-size:11px}.custom-strip{display:flex;height:16px;overflow:hidden;border:1px solid var(--line);border-radius:3px}.custom-strip i{flex:1}.custom-row>button:last-child{min-width:38px;background:transparent;font-size:18px}.preset-library details p{font-size:12px}.preset-library #custom-status{min-height:18px;overflow-wrap:anywhere}
@@ -1837,7 +1822,63 @@ function pinRail(force){
   /* 既定の位置は右下（クラやん 2026-12-08。どの端末でも縦長）。動かしたら placed になり、その位置を覚える */
   const r=rail.getBoundingClientRect();rail.classList.add('pin');rail.style.left=Math.max(4,Math.round(innerWidth-r.width-12))+'px';rail.style.top=Math.max(topSafe(),Math.round(innerHeight-r.height-12))+'px';rail.style.right=rail.style.bottom='auto';pinW=innerWidth;flipRail()
 }
-function railTouch(){rail.style.touchAction=rail.scrollHeight&gt;rail.clientHeight+1?'pan-y':'none'}
+function railTouch(){
+ const action=rail.scrollHeight&gt;rail.clientHeight+1?'pan-y':'none';
+ if(rail.style.touchAction!==action)rail.style.touchAction=action;
+}
+// 埋め込み先のパネルとの重なりを避ける。調整位置は一時的なスタイルだけに置く。
+const panelPlacement=document.createElement('style');
+document.head.append(panelPlacement);
+let panelObstruction=null,panelPlacementRaf=0;
+const overlap=(a,b)=&gt;a.left&lt;b.right&amp;&amp;a.right&gt;b.left&amp;&amp;a.top&lt;b.bottom&amp;&amp;a.bottom&gt;b.top;
+function availablePanelAreas(area,obstacle){
+ if(!overlap(area,obstacle))return [area];
+ return [
+  {...area,right:obstacle.left}, {...area,left:obstacle.right},
+  {...area,bottom:obstacle.top}, {...area,top:obstacle.bottom}
+ ].filter(r=&gt;r.left&lt;r.right&amp;&amp;r.top&lt;r.bottom);
+}
+function fitPanel(element,areas,minWidth,minHeight){
+ if(element.hidden||!areas.length)return null;
+ const rect=element.getBoundingClientRect();
+ if(areas.some(a=&gt;rect.left&gt;=a.left&amp;&amp;rect.right&lt;=a.right&amp;&amp;rect.top&gt;=a.top&amp;&amp;rect.bottom&lt;=a.bottom))return {rect,css:''};
+ const size=a=&gt;({width:a.right-a.left,height:a.bottom-a.top});
+ const fitting=areas.filter(a=&gt;size(a).width&gt;=minWidth&amp;&amp;size(a).height&gt;=minHeight);
+ let best=null;
+ for(const area of fitting.length?fitting:areas){
+  const available=size(area),w=Math.min(available.width,rect.width),h=Math.min(available.height,rect.height);
+  const left=Math.min(Math.max(rect.left,area.left),area.right-w);
+  const top=Math.min(Math.max(rect.top,area.top),area.bottom-h);
+  const score=(1-w/rect.width+1-h/rect.height+.01)*innerHeight+Math.hypot(left-rect.left,top-rect.top);
+  if(!best||score&lt;best.score)best={left,top,right:left+w,bottom:top+h,w,h,score};
+ }
+ return {rect:best,css:`#${element.id}{left:${best.left}px!important;top:${best.top}px!important;right:auto!important;bottom:auto!important;transform:none!important;width:${best.w}px!important;max-height:${best.h}px!important}`};
+}
+function schedulePanelPlacement(){
+ if(panelPlacementRaf)return;
+ panelPlacementRaf=requestAnimationFrame(()=&gt;{
+  panelPlacementRaf=0;
+  panelPlacement.textContent='';
+  if(panelObstruction){
+   const viewport={left:8,top:topSafe(),right:innerWidth-8,bottom:innerHeight-8};
+   const areas=availablePanelAreas(viewport,panelObstruction);
+   const tool=fitPanel(rail,areas,40,85);
+   const dockAreas=tool?areas.flatMap(a=&gt;availablePanelAreas(a,tool.rect)):areas;
+   const props=fitPanel(dock,dockAreas.length?dockAreas:areas,150,90);
+   panelPlacement.textContent=(tool?.css||'')+(props?.css||'');
+  }
+  railTouch();
+ });
+}
+function setPanelObstruction(rect){
+ panelObstruction=rect&amp;&amp;['left','top','right','bottom'].every(k=&gt;Number.isFinite(rect[k]))?rect:null;
+ schedulePanelPlacement();
+}
+if(AE_CFG.embedded){
+ const placementObserver=new MutationObserver(()=&gt;{if(panelObstruction)schedulePanelPlacement()});
+ for(const el of [rail,dock])placementObserver.observe(el,{attributes:true,attributeFilter:['hidden','style']});
+ addEventListener('resize',schedulePanelPlacement);
+}
 function resetBars(){rail.classList.remove('placed','flip');rail.style.left=rail.style.top=rail.style.bottom=rail.style.right='';dock.style.left=dock.style.top=dock.style.right=dock.style.bottom=dock.style.width=dock.style.height='';dock.classList.remove('sized','moved');pinRail(true);saveUI();toast('ツールバーとパネルを元の位置に戻した')}
 function initBars(){
   dragBar(rail,{enabled:()=&gt;true,
@@ -2141,9 +2182,9 @@ function loadArticle(p){const hero=document.querySelector('header.hero'),art=doc
 
 
 
-/* 差し込み口 window.ArticleEditor（api 1.1。形は apps/article-editor/spec.json の api） */
+/* 差し込み口 window.ArticleEditor（api 1.2。形は apps/article-editor/spec.json の api） */
 window.ArticleEditor=Object.freeze({
-  api:'1.1',config:AE_CFG,
+  api:'1.2',config:AE_CFG,
   get ready(){return aeReady},
   on(n,f){if(typeof f!=='function')return this;if(!aeOn.has(n))aeOn.set(n,[]);aeOn.get(n).push(f);if(n==='ready'&amp;&amp;aeReady)f();return this},
   setLayout(l){if(!okLay(l))return;readLay(l);applyLay();syncNums()},
@@ -2158,7 +2199,7 @@ window.ArticleEditor=Object.freeze({
   undo(){flushLive();restore(hi-1)},redo(){flushLive();restore(hi+1)},
   canUndo:()=&gt;hi&gt;0,canRedo:()=&gt;hi&lt;HS.length-1,
   historyState:()=&gt;({canUndo:hi&gt;0,canRedo:hi&lt;HS.length-1,label:HS[hi]?.lb||''}),
-  panelState,togglePanel,
+  panelState,togglePanel,setPanelObstruction,
   setChromeHidden(b){setChromeHidden(!!b)}
 });
 aeReady=true;aeEmit('ready');
@@ -2721,7 +2762,9 @@ AE.addStateField('posterHero',{
 const sendPanels=()=&gt;parent.postMessage({type:'sgcs-panels',...AE.panelState()},'*');
 AE.on('panels',sendPanels);
 addEventListener('message',e=&gt;{
- if(e.source===parent&amp;&amp;e.data?.type==='sgcs-panel-toggle')AE.togglePanel(e.data.panel);
+ if(e.source!==parent)return;
+ if(e.data?.type==='sgcs-panel-toggle')AE.togglePanel(e.data.panel);
+ if(e.data?.type==='sgcs-panel-obstruction')AE.setPanelObstruction(e.data.rect);
 });
 AE.addExportCSS(st=&gt;validStudio(st.sgcs)?['', '/* SGCS generated palette */',studioCss(st.sgcs,st.sgcsDark)]:null);
 AE.on('color',(k,h)=&gt;studioManual(k,h));
@@ -3461,12 +3504,7 @@ sgcsTapGesture(document,()=>setChromeHidden(!chromeHidden),()=>!$('picker-dialog
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chromeHidden)setChromeHidden(false)},true);
 // 画面（view）：Color Studio の画面のほかに、差し込み口 addView で足した画面。Split の ON/OFF は画面ごとに覚える
 const VIEWS={},splitEnabled={studio:false};
-function syncSplitHint(){
- const narrow=matchMedia('(max-width:760px)').matches;
- const hint=narrow?(document.body.dataset.panelLayout==='docked'?'狭い画面では設定を記事の下に表示。':'狭い画面では設定を重ねて表示。'):(VIEWS[currentView]?.splitLabel||'プレビュー')+'と設定を横並びに表示。';
- $('split-hint').textContent=hint;
-}
-function syncSplit(){const extra=currentView!=='studio',enabled=!!splitEnabled[currentView];document.body.dataset.view=extra&&enabled?'split':currentView;document.body.dataset.studioSplit=splitEnabled.studio?'on':'off';$('split-toggle').setAttribute('aria-pressed',String(enabled));$('split-label').textContent=enabled?'ON':'OFF';syncSplitHint()}
+function syncSplit(){const extra=currentView!=='studio',enabled=!!splitEnabled[currentView];document.body.dataset.view=extra&&enabled?'split':currentView;document.body.dataset.studioSplit=splitEnabled.studio?'on':'off';$('split-toggle').setAttribute('aria-pressed',String(enabled));$('split-label').textContent=enabled?'ON':'OFF';$('split-hint').textContent=matchMedia('(max-width:760px)').matches?'狭い画面では設定を重ねて表示。':(VIEWS[currentView]?.splitLabel||'プレビュー')+'と設定を横並びに表示。'}
 function switchView(v){if(v!=='studio'&&!VIEWS[v])return;if(currentView!==v)setConfig(!!splitEnabled[v]);currentView=v;syncSplit();for(const b of document.querySelectorAll('[data-view-tab]'))b.setAttribute('aria-pressed',String(b.dataset.viewTab===v));syncHistUI();VIEWS[v]?.onShow?.()}
 $('split-toggle').onclick=()=>{splitEnabled[currentView]=!splitEnabled[currentView];syncSplit();setConfig(true)};
 window.addEventListener('resize',syncSplit);
@@ -3646,13 +3684,10 @@ $('photo-reset').addEventListener('click',()=>{
 // サイドパネル：縦にまっすぐ動かしたときはスクロール、斜め・横に動かし始めたらパネルごと移動。四隅のつまみで形を変える（クラやん 2026-12-07）
 // 動かした位置と大きさは覚える。つまみを2回タップ（ダブルクリック）で元の位置に戻す。横並びなどで配置が固定されるときは動かさない
 {const panel=$('configuration'),KEY='sgcs-panel-geom-v1',B=document.body,MINW=260,MINH=220;
- const docked=()=>B.dataset.view==='split'||(B.dataset.config==='open'&&(
-  B.dataset.panelLayout==='docked'&&!B.classList.contains('chrome-hidden')||
-  B.dataset.view==='studio'&&B.dataset.studioSplit==='on'
- ));
+ const docked=()=>B.dataset.view==='split'||(B.dataset.view==='studio'&&B.dataset.studioSplit==='on'&&B.dataset.config==='open');
  let geom=null;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&['x','y','w','h'].every(k=>Number.isFinite(v[k])))geom=v}catch{}
  /* 画面の外へはみ出して置ける（プロパティのパネルと同じ）。つかめるように、縦横とも 64px は画面に残す */
- const KEEP=64,clampG=g=>{const W=innerWidth,H=innerHeight,w=Math.min(Math.max(g.w,Math.min(MINW,W-16)),Math.max(W*2,800)),h=Math.min(Math.max(g.h,Math.min(MINH,H-16)),Math.max(H*2,800));return {w,h,x:Math.min(Math.max(g.x,KEEP-w),W-KEEP),y:Math.min(Math.max(g.y,0),H-KEEP)}};
+ const KEEP=64,clampG=g=>{const W=innerWidth,H=innerHeight,top=parseFloat(getComputedStyle(B).getPropertyValue('--header'))||0,w=Math.min(Math.max(g.w,Math.min(MINW,W-16)),Math.max(W*2,800)),h=Math.min(Math.max(g.h,Math.min(MINH,H-16)),Math.max(H*2,800));return {w,h,x:Math.min(Math.max(g.x,KEEP-w),W-KEEP),y:Math.min(Math.max(g.y,top),Math.max(top,H-KEEP))}};
  const grips=['nw','ne','sw','se'].map(c=>{const d=document.createElement('div');d.className='panel-grip';d.dataset.corner=c;d.setAttribute('aria-hidden','true');d.hidden=true;B.append(d);return d});
  function placeGrips(){const show=B.dataset.config==='open'&&!docked()&&!B.classList.contains('chrome-hidden');const r=panel.getBoundingClientRect();
   for(const g of grips){g.hidden=!show||!r.width;if(g.hidden)continue;const c=g.dataset.corner;g.style.left=((c[1]==='w'?r.left:r.right)-16)+'px';g.style.top=((c[0]==='n'?r.top:r.bottom)-16)+'px'}}
@@ -3687,8 +3722,8 @@ $('photo-reset').addEventListener('click',()=>{
   const end=e=>{if(!gs||e.pointerId!==gs.id)return;g.classList.remove('on');B.classList.remove('panel-dragging');
    if(gs.moved){const r=panel.getBoundingClientRect();apply({x:r.left,y:r.top,w:r.width,h:r.height},true)}else{const now=Date.now();if(now-lastTap<350){reset();lastTap=0}else lastTap=now}gs=null};
   g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);g.addEventListener('dblclick',reset)}
- let mk='';new MutationObserver(()=>{const k=[B.dataset.config,B.dataset.view,B.dataset.studioSplit,B.dataset.panelLayout,B.classList.contains('chrome-hidden')].join();if(k===mk)return;mk=k;apply(docked()?null:geom);syncSplitHint()}).observe(B,{attributes:true,attributeFilter:['data-config','data-view','data-studio-split','data-panel-layout','class']});
- addEventListener('resize',()=>{apply(geom);syncSplitHint()});panel.addEventListener('transitionend',placeGrips);if(window.ResizeObserver)new ResizeObserver(placeGrips).observe(panel);
+ let mk='';new MutationObserver(()=>{const k=[B.dataset.config,B.dataset.view,B.dataset.studioSplit,B.classList.contains('chrome-hidden')].join();if(k===mk)return;mk=k;apply(geom)}).observe(B,{attributes:true,attributeFilter:['data-config','data-view','data-studio-split','class']});
+ addEventListener('resize',()=>apply(geom));panel.addEventListener('transitionend',placeGrips);if(window.ResizeObserver)new ResizeObserver(placeGrips).observe(panel);
  apply(geom)}
 
 // 見出しの取り消し・やり直し（クラやん 2026-12-07）：Color Studio の画面では配色の履歴、記事の画面では記事エディタの履歴（数値の変更も含む）を動かす
@@ -3747,7 +3782,8 @@ function syncPanelButtons(){
  const enabled=view.active&&device!=='trio';
  const buttons=Object.values(panelButtons);
  for(const button of buttons)button.hidden=!enabled;
- document.body.dataset.panelLayout=enabled&&buttons.some(button=>button.getAttribute('aria-pressed')==='true')?'docked':'floating';
+ document.body.toggleAttribute('data-article-panels',enabled&&buttons.some(button=>button.getAttribute('aria-pressed')==='true'));
+ schedulePanelObstruction();
 }
 for(const [panel,button] of Object.entries(panelButtons)){
  button.onclick=()=>frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
@@ -3758,10 +3794,44 @@ addEventListener('message',e=>{
  syncPanelButtons();
 });
 
+// iframe の表示倍率を補正して、サイドパネルが覆う範囲を記事エディターへ渡す。
+const configuration=$('configuration'),articleFrame=$('article-frame');
+let obstructionRaf=0,lastObstruction='';
+function schedulePanelObstruction(){
+ if(!obstructionRaf)obstructionRaf=requestAnimationFrame(sendPanelObstruction);
+}
+function sendPanelObstruction(){
+ obstructionRaf=0;
+ if(!ready)return;
+ let rect=null;
+ if(view.active&&device!=='trio'&&!chromeHidden&&document.body.dataset.config==='open'){
+  const f=articleFrame.getBoundingClientRect(),p=configuration.getBoundingClientRect();
+  const l=Math.max(f.left,p.left-6,0),t=Math.max(f.top,p.top-6,0);
+  const r=Math.min(f.right,p.right+6,innerWidth),b=Math.min(f.bottom,p.bottom+6,innerHeight);
+  if(r>l&&b>t){
+   const sx=articleFrame.clientWidth/f.width,sy=articleFrame.clientHeight/f.height;
+   rect={left:Math.floor((l-f.left)*sx),top:Math.floor((t-f.top)*sy),right:Math.ceil((r-f.left)*sx),bottom:Math.ceil((b-f.top)*sy)};
+  }
+ }
+ const key=JSON.stringify(rect);
+ if(key===lastObstruction)return;
+ lastObstruction=key;
+ frameWin()?.postMessage({type:'sgcs-panel-obstruction',rect},'*');
+}
+const obstructionSize=new ResizeObserver(schedulePanelObstruction);
+obstructionSize.observe(configuration);
+obstructionSize.observe(articleFrame);
+const obstructionState=new MutationObserver(schedulePanelObstruction);
+obstructionState.observe(configuration,{attributes:true,attributeFilter:['style']});
+obstructionState.observe(document.body,{attributes:true,attributeFilter:['data-view','data-config','class']});
+for(const el of [configuration,articleFrame])el.addEventListener('transitionend',schedulePanelObstruction);
+addEventListener('resize',schedulePanelObstruction);
+addEventListener('scroll',schedulePanelObstruction,{passive:true});
+
 // 道具バーとボタン、記事エディターからの知らせ
 $('reset').onclick=()=>{if(!ready){$('article-state').textContent='記事の接続を確認して再試行';return}frameWin().postMessage({type:'sgcs-reset-styles',tokens,dark},'*')};
 $('apply-article').onclick=()=>{view.show();bridge()};$('reapply').onclick=()=>bridge();$('article-frame').onload=()=>{lastBridge='';bridge()};
-window.addEventListener('message',e=>{if(e.source!==frameWin())return;if(e.data?.type==='sgcs-ready'){ready=true;$('article-state').textContent='エディター接続済み';lastBridge='';bridge();CS.setChromeHidden(chromeHidden)}else if(e.data?.type==='sgcs-toggle-chrome'){CS.setChromeHidden(!chromeHidden)}else if(e.data?.type==='sgcs-reset-done'){$('article-state').textContent='記事CSSをリセット · テーマと配色は維持'}else if(e.data?.type==='sgcs-applied'){$('article-state').textContent='配色連携済み'}else if(e.data?.type==='sgcs-override'){$('article-state').textContent='記事側で調整中 · Studioの再適用で戻す'}});
+window.addEventListener('message',e=>{if(e.source!==frameWin())return;if(e.data?.type==='sgcs-ready'){ready=true;lastObstruction='';schedulePanelObstruction();$('article-state').textContent='エディター接続済み';lastBridge='';bridge();CS.setChromeHidden(chromeHidden)}else if(e.data?.type==='sgcs-toggle-chrome'){CS.setChromeHidden(!chromeHidden)}else if(e.data?.type==='sgcs-reset-done'){$('article-state').textContent='記事CSSをリセット · テーマと配色は維持'}else if(e.data?.type==='sgcs-applied'){$('article-state').textContent='配色連携済み'}else if(e.data?.type==='sgcs-override'){$('article-state').textContent='記事側で調整中 · Studioの再適用で戻す'}});
 
 // 記事の先頭の絵：型ごとの初期値（置き方・横・縦・大きさ・回転・題の色）。あずまの調整は、ポスターの保存（sgcs-poster-v1）の hero[型] に覚える（ColorStudio.setPosterExtra）
 // 横・縦は px。前の % は PC 1280px で横1%＝12.8px・縦1%＝5px として置き換える。

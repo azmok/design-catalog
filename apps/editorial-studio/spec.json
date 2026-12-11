@@ -48,7 +48,7 @@
       },
       "editor": {
         "app": "apps/article-editor",
-        "api": "window.ArticleEditor 1.1",
+        "api": "window.ArticleEditor 1.2",
         "where": "iframe#article-frame の srcdoc（& < > \" だけ文字参照）",
         "config": {
           "embedded": true,
@@ -72,6 +72,7 @@
         "sgcs-type-layout",
         "sgcs-hist-cmd",
         "sgcs-panel-toggle",
+        "sgcs-panel-obstruction",
         "sgcs-chrome"
       ],
       "editor_to_parent": [

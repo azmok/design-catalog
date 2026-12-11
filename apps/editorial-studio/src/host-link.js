@@ -33,7 +33,8 @@ function syncPanelButtons(){
  const enabled=view.active&&device!=='trio';
  const buttons=Object.values(panelButtons);
  for(const button of buttons)button.hidden=!enabled;
- document.body.dataset.panelLayout=enabled&&buttons.some(button=>button.getAttribute('aria-pressed')==='true')?'docked':'floating';
+ document.body.toggleAttribute('data-article-panels',enabled&&buttons.some(button=>button.getAttribute('aria-pressed')==='true'));
+ schedulePanelObstruction();
 }
 for(const [panel,button] of Object.entries(panelButtons)){
  button.onclick=()=>frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
@@ -44,10 +45,44 @@ addEventListener('message',e=>{
  syncPanelButtons();
 });
 
+// iframe の表示倍率を補正して、サイドパネルが覆う範囲を記事エディターへ渡す。
+const configuration=$('configuration'),articleFrame=$('article-frame');
+let obstructionRaf=0,lastObstruction='';
+function schedulePanelObstruction(){
+ if(!obstructionRaf)obstructionRaf=requestAnimationFrame(sendPanelObstruction);
+}
+function sendPanelObstruction(){
+ obstructionRaf=0;
+ if(!ready)return;
+ let rect=null;
+ if(view.active&&device!=='trio'&&!chromeHidden&&document.body.dataset.config==='open'){
+  const f=articleFrame.getBoundingClientRect(),p=configuration.getBoundingClientRect();
+  const l=Math.max(f.left,p.left-6,0),t=Math.max(f.top,p.top-6,0);
+  const r=Math.min(f.right,p.right+6,innerWidth),b=Math.min(f.bottom,p.bottom+6,innerHeight);
+  if(r>l&&b>t){
+   const sx=articleFrame.clientWidth/f.width,sy=articleFrame.clientHeight/f.height;
+   rect={left:Math.floor((l-f.left)*sx),top:Math.floor((t-f.top)*sy),right:Math.ceil((r-f.left)*sx),bottom:Math.ceil((b-f.top)*sy)};
+  }
+ }
+ const key=JSON.stringify(rect);
+ if(key===lastObstruction)return;
+ lastObstruction=key;
+ frameWin()?.postMessage({type:'sgcs-panel-obstruction',rect},'*');
+}
+const obstructionSize=new ResizeObserver(schedulePanelObstruction);
+obstructionSize.observe(configuration);
+obstructionSize.observe(articleFrame);
+const obstructionState=new MutationObserver(schedulePanelObstruction);
+obstructionState.observe(configuration,{attributes:true,attributeFilter:['style']});
+obstructionState.observe(document.body,{attributes:true,attributeFilter:['data-view','data-config','class']});
+for(const el of [configuration,articleFrame])el.addEventListener('transitionend',schedulePanelObstruction);
+addEventListener('resize',schedulePanelObstruction);
+addEventListener('scroll',schedulePanelObstruction,{passive:true});
+
 // 道具バーとボタン、記事エディターからの知らせ
 $('reset').onclick=()=>{if(!ready){$('article-state').textContent='記事の接続を確認して再試行';return}frameWin().postMessage({type:'sgcs-reset-styles',tokens,dark},'*')};
 $('apply-article').onclick=()=>{view.show();bridge()};$('reapply').onclick=()=>bridge();$('article-frame').onload=()=>{lastBridge='';bridge()};
-window.addEventListener('message',e=>{if(e.source!==frameWin())return;if(e.data?.type==='sgcs-ready'){ready=true;$('article-state').textContent='エディター接続済み';lastBridge='';bridge();CS.setChromeHidden(chromeHidden)}else if(e.data?.type==='sgcs-toggle-chrome'){CS.setChromeHidden(!chromeHidden)}else if(e.data?.type==='sgcs-reset-done'){$('article-state').textContent='記事CSSをリセット · テーマと配色は維持'}else if(e.data?.type==='sgcs-applied'){$('article-state').textContent='配色連携済み'}else if(e.data?.type==='sgcs-override'){$('article-state').textContent='記事側で調整中 · Studioの再適用で戻す'}});
+window.addEventListener('message',e=>{if(e.source!==frameWin())return;if(e.data?.type==='sgcs-ready'){ready=true;lastObstruction='';schedulePanelObstruction();$('article-state').textContent='エディター接続済み';lastBridge='';bridge();CS.setChromeHidden(chromeHidden)}else if(e.data?.type==='sgcs-toggle-chrome'){CS.setChromeHidden(!chromeHidden)}else if(e.data?.type==='sgcs-reset-done'){$('article-state').textContent='記事CSSをリセット · テーマと配色は維持'}else if(e.data?.type==='sgcs-applied'){$('article-state').textContent='配色連携済み'}else if(e.data?.type==='sgcs-override'){$('article-state').textContent='記事側で調整中 · Studioの再適用で戻す'}});
 
 // 記事の先頭の絵：型ごとの初期値（置き方・横・縦・大きさ・回転・題の色）。あずまの調整は、ポスターの保存（sgcs-poster-v1）の hero[型] に覚える（ColorStudio.setPosterExtra）
 // 横・縦は px。前の % は PC 1280px で横1%＝12.8px・縦1%＝5px として置き換える。

@@ -229,7 +229,9 @@ AE.addStateField('posterHero',{
 const sendPanels=()=>parent.postMessage({type:'sgcs-panels',...AE.panelState()},'*');
 AE.on('panels',sendPanels);
 addEventListener('message',e=>{
- if(e.source===parent&&e.data?.type==='sgcs-panel-toggle')AE.togglePanel(e.data.panel);
+ if(e.source!==parent)return;
+ if(e.data?.type==='sgcs-panel-toggle')AE.togglePanel(e.data.panel);
+ if(e.data?.type==='sgcs-panel-obstruction')AE.setPanelObstruction(e.data.rect);
 });
 AE.addExportCSS(st=>validStudio(st.sgcs)?['', '/* SGCS generated palette */',studioCss(st.sgcs,st.sgcsDark)]:null);
 AE.on('color',(k,h)=>studioManual(k,h));
