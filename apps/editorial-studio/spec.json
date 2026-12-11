@@ -102,6 +102,7 @@
   "poster_editing": {
     "position_step_px": 1,
     "max_scale_percent": 500,
+    "scale_step_percent": 0.5,
     "legacy_noise_default": "film",
     "hero_transforms_use_article_history": true,
     "editor_artwork": "Color Studio の完成 SVG を表紙と図版に共有",

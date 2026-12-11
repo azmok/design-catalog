@@ -69,7 +69,12 @@ function syncHeroUI(force=false){
   if(force||document.activeElement!==n)n.value=h[k];
  }
 }
-const heroNum=(k,raw)=>{const el=$('hero-'+k),v=Math.round(parseFloat(raw));if(!Number.isFinite(v))return null;return Math.min(+el.max,Math.max(+el.min,v))};
+function heroNum(k,raw){
+ const v=parseFloat(raw);
+ if(!Number.isFinite(v))return null;
+ const input=$('hero-'+k),min=+input.min,max=+input.max,step=+input.step;
+ return min+Math.round((Math.min(max,Math.max(min,v))-min)/step)*step;
+}
 function sendHero(label=''){postArticle({type:'sgcs-hero',settings:HERO,label})}
 function editHero(e){
  const t=e.target,number=t.dataset.heroNum||t.dataset.hero;
@@ -86,8 +91,11 @@ function editHero(e){
 }
 $('hero-set').addEventListener('input',editHero);
 $('hero-set').addEventListener('change',editHero);
-// 位置の範囲がスライダー幅より広くても、ドラッグの距離をそのまま px として使う。
-for(const slider of [$('hero-x'),$('hero-y')]){
+// トラックの幅に関係なく、ドラッグした 1px をスライダーの 1 ステップにする。
+for(const slider of [$('hero-x'),$('hero-y'),$('hero-s')]){
+ const step=+slider.step;
+ // タッチ時にブラウザが押した位置へ値を飛ばす動作も止める。
+ slider.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
  let drag=null;
  slider.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0)return;
@@ -99,7 +107,7 @@ for(const slider of [$('hero-x'),$('hero-y')]){
  const move=e=>{
   if(drag?.id!==e.pointerId)return;
   const offset=Math.round(e.clientX-drag.x),previous=slider.valueAsNumber;
-  slider.valueAsNumber=previous+offset-drag.offset;
+  slider.valueAsNumber=previous+(offset-drag.offset)*step;
   drag.offset=offset;
   if(slider.valueAsNumber!==previous)slider.dispatchEvent(new Event('input',{bubbles:true}));
  };

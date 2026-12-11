@@ -39,7 +39,7 @@
 .hero-sub{font-size:12px;opacity:.75}
 .hero-range{grid-template-columns:1fr auto}
 .hero-range input{grid-column:1/-1}
-#hero-x,#hero-y{touch-action:none;cursor:ew-resize}
+#hero-x,#hero-y,#hero-s{touch-action:none;cursor:ew-resize}
 .hero-range output{font-variant-numeric:tabular-nums;font-size:12px}
 .hero-range{align-items:center}
 .hero-num{display:inline-flex;align-items:center;gap:4px}
