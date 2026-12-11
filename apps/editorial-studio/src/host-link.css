@@ -37,6 +37,7 @@
 .hero-seg input:checked+span{background:var(--fg,#111);color:var(--bg,#fff);border-color:transparent}
 .hero-seg input:focus-visible+span{outline:3px solid #2858C8;outline-offset:2px}
 .hero-sub{font-size:12px;opacity:.75}
+#hero-x,#hero-y,#hero-s{touch-action:none;cursor:ew-resize}
 .hero-range{grid-template-columns:1fr auto}
 .hero-range input{grid-column:1/-1}
 .hero-range output{font-variant-numeric:tabular-nums;font-size:12px}
