@@ -1,0 +1,25 @@
+# 決定事項 — 2026-12-12
+
+## あずまの決定
+- LP とブログ一覧をリデザイン。旧パレットは破棄し、Editorial Studio の現在好んでいる配色・文字組み・余白を継承。
+- Hero は A案 Modular Wave（Three.js）を採用。
+- パララックスと Plastic Human のようなスクロールで大きく変化する演出を一部のセクションに導入。全セクションに強い演出を入れない。
+- 共同作業拠点は design-catalog の projects/noe-shiftica-redesign。会話は ZIP で保存する方針。
+- 本番コードへの反映はこの段階では行わない。
+
+## 設計案（未確定の詳細）
+- Paper #FFFFFF / Ink #000000 / Primary #37308E / Secondary #F7D700 / Tertiary #FCEDA5 / Fourth #888CEB（添付スクショ由来。ローカル個別設定の完全復元は未確認）。
+- 12/4カラム、本文35em、行送り基準の余白。Editorial Studio の現行トークンを優先。
+- LP は白地・紫の造形・黄色の視線誘導。Journal は軽量な編集レイアウト。
+- Hero → Philosophy → Works → Services → Process → Pricing → Journal → FAQ → Contact は提案構成。Pricing/FAQ は静的優先。
+- Three.js/R3F 継続、GSAP ScrollTrigger・Lenis は追加候補、Framer Motion は局所UI。モバイル負荷と reduced motion を考慮。
+
+## 参照
+- [Editorial Studio](../../../apps/editorial-studio/)
+- [Article Editor](../../../apps/article-editor/)
+- [Color Studio](../../../apps/color-studio/)
+- [Codrops Wave Grid](https://tympanus.net/codrops/2026/07/09/building-an-interactive-wave-propagation-cube-grid-with-three-js/)
+- [Plastic Human](https://plastichuman.org/)
+- [Autopilot](https://launch.joinautopilot.com/)
+- [Lenis](https://lenis.dev/)
+- [GSAP](https://gsap.com/)
