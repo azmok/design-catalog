@@ -25,3 +25,10 @@
 - `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`。アプリの `<script data-plugin="…">` の印へ `build_apps.py` が埋める
 - `templates/` — ページの型：`intelligent-report`・`type-grid-lab`
 - `prompts/` — チャットのクラやんが書いた、Claude Code 向けの作業の指示
+
+## Editing Guardrails
+- Scope strictly to the explicitly requested files and functions.
+- Change budget: do not refactor, rename, reformat, or touch unrelated code, imports, or comments.
+- If a fix requires modifying files outside the requested scope or changing public types/APIs, stop and ask before editing.
+- Never delete-and-rewrite whole blocks when a minimal patch is possible.
+- Before finishing, check `git diff` to confirm no duplicated code or unintended edits exist.
