@@ -33,7 +33,13 @@ function syncPanelButtons(){
  for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
 }
 for(const [panel,button] of Object.entries(panelButtons)){
- button.onclick=()=>frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
+ button.onclick=()=>{
+  const splitSideBySide=document.body.dataset.view==='split'&&!matchMedia('(max-width:760px)').matches;
+  if(!splitSideBySide&&button.getAttribute('aria-pressed')==='false'&&configToggle.getAttribute('aria-expanded')==='true'){
+   configToggle.click();
+  }
+  frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
+ };
 }
 addEventListener('message',e=>{
  if(e.source!==frameWin()||e.data?.type!=='sgcs-panels')return;

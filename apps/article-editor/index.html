@@ -693,7 +693,7 @@ html.editing body :not(.ui):not(.ui *){cursor:crosshair!important}
 /* dock */
 .dock{position:fixed;z-index:96;top:70px;right:12px;width:min(344px,calc(100vw - 24px));max-height:calc(100svh - 84px);display:flex;flex-direction:column;border-radius:14px;overflow:hidden}
 .dock[hidden]{display:none}.sc-ramp{display:grid;grid-template-columns:58px repeat(9,minmax(0,1fr));gap:3px;align-items:center;margin:4px 0}.sc-ramp span{font-size:11px;color:var(--g-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc-ramp button,.sc-row button{aspect-ratio:1;border:1px solid #8885;border-radius:5px;padding:0;cursor:pointer;min-width:0}.sc-ramp button[aria-pressed=true],.sc-row button[aria-pressed=true]{outline:2px solid var(--ui);outline-offset:1px}.sc-row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:4px}#sel-color.off .sc-ramp button,#sel-color.off .sc-row button{opacity:.35;cursor:not-allowed}html.sc-picking,html.sc-picking *{cursor:crosshair!important}.dock.sized{max-height:none}.dock.sized .dbody{flex:1 1 auto;min-height:0}.dbody{touch-action:pan-y}.dock.drag{transition:none}.dgrip{position:absolute;z-index:3;width:22px;height:22px;touch-action:none;color:var(--g-mute);cursor:nwse-resize}.dgrip[data-c=ne],.dgrip[data-c=sw]{cursor:nesw-resize}.dgrip[data-c=nw]{left:0;top:0}.dgrip[data-c=ne]{right:0;top:0}.dgrip[data-c=sw]{left:0;bottom:0}.dgrip[data-c=se]{right:0;bottom:0}.dgrip::after{content:"";position:absolute;width:9px;height:9px;border:0 solid currentColor;opacity:.6}.dgrip.on::after,.dgrip:hover::after{opacity:1;color:var(--ui)}.dgrip[data-c=nw]::after{left:4px;top:4px;border-left-width:2px;border-top-width:2px;border-top-left-radius:5px}.dgrip[data-c=ne]::after{right:4px;top:4px;border-right-width:2px;border-top-width:2px;border-top-right-radius:5px}.dgrip[data-c=sw]::after{left:4px;bottom:4px;border-left-width:2px;border-bottom-width:2px;border-bottom-left-radius:5px}.dgrip[data-c=se]::after{right:4px;bottom:4px;border-right-width:2px;border-bottom-width:2px;border-bottom-right-radius:5px}@media (max-width:700px),(max-height:500px){.dgrip{width:30px;height:30px}}.dtabs{scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 0,#000 100%,transparent 100%)}.dtabs.more-r{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)}.dtabs.more-l{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 100%)}.dtabs.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}.dtabs button{flex:0 0 auto}
-.dh{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 6px 0 12px;cursor:grab;touch-action:none;user-select:none;border-bottom:1px solid var(--g-sep)}
+.dh{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 34px 0 12px;cursor:grab;touch-action:none;user-select:none;border-bottom:1px solid var(--g-sep)}
 .dh.drag{cursor:grabbing}
 .dh b{flex:1;font-size:12px;color:var(--g-mute);font-weight:600}
 .dh .grip{width:18px;height:10px;background:radial-gradient(circle,var(--g-mute) 1px,transparent 1.5px) 0 0/6px 5px;opacity:.6}
@@ -703,7 +703,6 @@ html.editing body :not(.ui):not(.ui *){cursor:crosshair!important}
 .dtabs button{flex:1 0 auto;border:0;background:transparent;padding:6px 4px 8px;font-size:12px;font-weight:600;color:var(--g-mute);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 .dtabs button[aria-selected=true]{color:var(--g-ink);border-bottom-color:var(--ui)}
 .dbody{overflow:auto;padding:10px 12px 14px;flex:1;overscroll-behavior:contain}
-.dock.min .dtabs,.dock.min .dbody{display:none}
 .pn[hidden]{display:none}
 .grp{border-bottom:1px solid var(--g-sep);padding-block:10px}
 .grp:last-child{border-bottom:0}
@@ -827,7 +826,6 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
 
 <aside class="ui glass dock" id="dock" aria-label="パネル">
   <div class="dh" id="dh"><span class="grip"></span><b id="dtitle">プロパティ</b>
-    <button class="ib" id="dmin" aria-label="折りたたむ" title="折りたたむ"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
     <button class="ib" id="dclose" aria-label="閉じる" title="閉じる（Tab）"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
   <div class="dtabs" role="tablist" id="dtabs">
     <button role="tab" data-t="props">プロパティ</button><button role="tab" data-t="swatch">スウォッチ</button><button role="tab" data-t="lay">レイアウト</button><button role="tab" data-t="lib">ライブラリ</button><button role="tab" data-t="hist">履歴</button><button role="tab" data-t="fonts">Fonts</button>
@@ -1643,7 +1641,7 @@ document.addEventListener('click',e=>{if(!PGV.on)return;const a=e.target.closest
 /* ---------- dock ---------- */
 const dock=$('dock'),UK='swiss-blog-ui-v1';let dtab='props';
 const TT={props:'プロパティ',swatch:'スウォッチ',lay:'レイアウト',lib:'ライブラリ',hist:'履歴',fonts:'Fonts'};
-function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,dw:dock.classList.contains('sized')?dock.style.width:'',dhh:dock.classList.contains('sized')?dock.style.height:'',open:!dock.hidden,mv:dock.classList.contains('moved'),min:dock.classList.contains('min'),tab:dtab,opt:!$('opt').hidden,view:S.view,pg:S.pg,lay:S.lay}))}catch(e){}}
+function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,dw:dock.classList.contains('sized')?dock.style.width:'',dhh:dock.classList.contains('sized')?dock.style.height:'',open:!dock.hidden,mv:dock.classList.contains('moved'),tab:dtab,opt:!$('opt').hidden,view:S.view,pg:S.pg,lay:S.lay}))}catch(e){}}
 const panelState=()=>({toolbar:!$('rail').hidden,properties:!dock.hidden});
 function showDock(on){
   dock.hidden=!on;$('tg-dock')?.setAttribute('aria-pressed',on);
@@ -1656,18 +1654,17 @@ function togglePanel(panel){
   if(!rail.hidden)pinRail(true);
   aeEmit('panels',panelState());
 }
-function setTab(t){dtab=t;for(const b of $('dtabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const p of dock.querySelectorAll('.pn'))p.hidden=p.dataset.p!==t;$('dtitle').textContent=TT[t];dock.classList.remove('min');saveUI()}
+function setTab(t){dtab=t;for(const b of $('dtabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const p of dock.querySelectorAll('.pn'))p.hidden=p.dataset.p!==t;$('dtitle').textContent=TT[t];saveUI()}
 /* スマホでは最初は画面の下に置く。動かす・大きさを変えると、その位置と大きさで置く（moved。あずま 2026-12-09） */
 function unsheet(){if(dock.classList.contains('moved'))return;const r=dock.getBoundingClientRect();dock.classList.add('moved');Object.assign(dock.style,{left:Math.round(r.left)+'px',top:Math.round(r.top)+'px',right:'auto',bottom:'auto',width:Math.round(r.width)+'px'})}
 function clampDock(){if(!dock.style.left||dock.hidden||(small()&&!dock.classList.contains('moved')))return;const r=dock.getBoundingClientRect();dock.style.left=Math.round(Math.min(Math.max(0,r.left),Math.max(0,innerWidth-r.width)))+'px';dock.style.top=Math.round(Math.min(Math.max(0,r.top),Math.max(0,innerHeight-40)))+'px'}
 function toggleChrome(){const show=dock.hidden;showDock(show);$('opt').hidden=!show;saveUI()}
 function buildDock(){
   $('dtabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
-  $('dclose').onclick=()=>showDock(false);$('dmin').onclick=()=>{dock.classList.toggle('min');saveUI()};
+  $('dclose').onclick=()=>showDock(false);
   if($('tg-dock'))$('tg-dock').onclick=toggleChrome;
   for(const b of $('rail').querySelectorAll('[data-tool]'))b.onclick=()=>b.dataset.tool==='browse'?eyeClick():setTool(b.dataset.tool);
   $('tg-help').onclick=()=>{$('helpbox').hidden=!$('helpbox').hidden};$('tg-ovf').onclick=overflowCheck;$('helpclose').onclick=()=>{$('helpbox').hidden=true};
-  $('dh').addEventListener('dblclick',e=>{if(!e.target.closest('button')){dock.classList.toggle('min');saveUI()}});
   addEventListener('resize',()=>{clampDock();clampRail();drawHL();snapLater()});
 }
 /* ---------- bars: tap = click, swipe anywhere on a bar = move it ---------- */
@@ -1769,7 +1766,6 @@ function initUI(){
   readLay(s.lay);if(s.lay&&typeof s.lay.gridSync!=='boolean'&&s.pg&&s.pg.B!==14)S.lay.gridSync=false;if(s.view==='paged'||s.view==='scroll')S.view=s.view;
   if(s.rx&&s.ry){rail.classList.add('placed');rail.style.left=s.rx;rail.style.top=s.ry;rail.style.bottom='auto';rail.style.right='auto';requestAnimationFrame(clampRail)}
   const mv=!small()||s.mv===true;if(s.x&&s.y&&mv){dock.style.left=s.x;dock.style.top=s.y;dock.style.right='auto';if(s.mv){dock.classList.add('moved');dock.style.bottom='auto';if(!s.dw)dock.style.width=''}}if(s.dw&&s.dhh&&mv){dock.classList.add('sized');dock.style.width=s.dw;dock.style.height=s.dhh}initDockMove();
-  if(s.min)dock.classList.add('min');
   setTab(TT[s.tab]?s.tab:'props');
   showDock(typeof s.open==='boolean'?s.open:innerWidth>1100);
   $('opt').hidden=typeof s.opt==='boolean'?!s.opt:small();
