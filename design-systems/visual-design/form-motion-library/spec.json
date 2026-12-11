@@ -1,0 +1,101 @@
+{
+  "version": "0.1.0",
+  "status": "foundation; original reference images and interactive prototypes distributed separately in private local ZIP",
+  "palette": {
+    "paper": "#FFFFFF",
+    "ink": "#000000",
+    "primary": "#37308E",
+    "secondary": "#F7D700",
+    "tertiary": "#FCEDA5",
+    "fourth": "#888CEB"
+  },
+  "dimensions": [
+    "geometry",
+    "material",
+    "composition",
+    "typography",
+    "motion"
+  ],
+  "components": [
+    {
+      "id": "arc",
+      "name": "Modular Arc",
+      "renderer": "SVG",
+      "ref": "R02"
+    },
+    {
+      "id": "blocks",
+      "name": "Offset Color Fields",
+      "renderer": "SVG",
+      "ref": "R01/R03"
+    },
+    {
+      "id": "lines",
+      "name": "Line Field",
+      "renderer": "SVG",
+      "ref": "R03"
+    },
+    {
+      "id": "hatch",
+      "name": "Hatched Fragments",
+      "renderer": "SVG",
+      "ref": "R07"
+    },
+    {
+      "id": "crop",
+      "name": "Cropped Type",
+      "renderer": "SVG",
+      "ref": "R06"
+    },
+    {
+      "id": "extrude",
+      "name": "Extruded Type",
+      "renderer": "SVG/CSS/Three.js",
+      "ref": "R08"
+    },
+    {
+      "id": "tiles",
+      "name": "Luminous Tile Field",
+      "renderer": "SVG/WebGL",
+      "ref": "R04/R05"
+    },
+    {
+      "id": "wave",
+      "name": "Modular Wave",
+      "renderer": "Three.js InstancedMesh",
+      "ref": "wave"
+    },
+    {
+      "id": "morph",
+      "name": "Shape Morph",
+      "renderer": "SVG/GSAP",
+      "ref": "R02"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbital Lines",
+      "renderer": "SVG/Three.js",
+      "ref": "circle-text"
+    },
+    {
+      "id": "trail",
+      "name": "Kinetic Ghost",
+      "renderer": "Canvas/GSAP",
+      "ref": "ghost"
+    },
+    {
+      "id": "depth",
+      "name": "Parallax Planes",
+      "renderer": "CSS/GSAP",
+      "ref": "parallax"
+    }
+  ],
+  "rules": [
+    "Separate geometry from color and material",
+    "Use the existing editorial tokens by default; yellow only as focal accent",
+    "Use semantic HTML for meaningful text, decorative visuals aria-hidden",
+    "Respect prefers-reduced-motion and native touch scroll",
+    "Use dramatic scroll scenes selectively; avoid obscuring information",
+    "Store third-party images privately unless rights-cleared"
+  ]
+}

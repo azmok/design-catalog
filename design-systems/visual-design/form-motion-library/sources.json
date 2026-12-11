@@ -1,0 +1,72 @@
+[
+  {
+    "id": "wave",
+    "url": "https://tympanus.net/codrops/2026/07/09/building-an-interactive-wave-propagation-cube-grid-with-three-js/",
+    "capture_status": "pending"
+  },
+  {
+    "id": "glass",
+    "url": "https://tympanus.net/codrops/2026/09/08/building-an-infinite-liquid-glass-grid-with-three-js-webgpu-and-tsl/",
+    "capture_status": "pending"
+  },
+  {
+    "id": "kinetic",
+    "url": "https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/",
+    "capture_status": "pending"
+  },
+  {
+    "id": "ghost",
+    "url": "https://tympanus.net/codrops/2026/10/13/scroll-driven-ghost-trails/",
+    "capture_status": "pending"
+  },
+  {
+    "id": "parallax",
+    "url": "https://tympanus.net/codrops/2025/06/11/building-an-infinite-parallax-grid-with-gsap-and-seamless-tiling/",
+    "capture_status": "pending"
+  },
+  {
+    "id": "circle-text",
+    "url": "https://tympanus.net/codrops/2025/02/03/building-an-on-scroll-3d-circle-text-animation-with-three-js-and-shaders/",
+    "capture_status": "pending"
+  },
+  {
+    "id": "plastic-human",
+    "url": "https://plastichuman.org/",
+    "capture_status": "pending"
+  },
+  {
+    "id": "autopilot",
+    "url": "https://launch.joinautopilot.com/",
+    "capture_status": "pending"
+  },
+  {
+    "id": "atlas",
+    "url": "https://vaonis.com/pages/product/atlas",
+    "capture_status": "pending"
+  },
+  {
+    "id": "rikoutaku",
+    "url": "https://www.rikoutaku.work/about",
+    "capture_status": "pending"
+  },
+  {
+    "id": "stamps",
+    "url": "https://marijanapav.com/stamps",
+    "capture_status": "pending"
+  },
+  {
+    "id": "malvah",
+    "url": "https://www.malvah.co/studio",
+    "capture_status": "pending"
+  },
+  {
+    "id": "horeca",
+    "url": "https://www.horeca-social.com/en",
+    "capture_status": "pending"
+  },
+  {
+    "id": "animmaster",
+    "url": "https://animmasterlib.dev/scroll",
+    "capture_status": "pending"
+  }
+]
