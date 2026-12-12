@@ -1,35 +1,36 @@
 {
   "title": "Flow Studio",
   "group": "Noe Shiftica / Research & Development",
-  "version": "v0.2 lab",
-  "updated": "2026-12-13 00:13 JST",
+  "version": "v0.3 lab",
+  "updated": "2026-12-13 00:24 JST",
   "description": "混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。",
-  "headline": "GPU文字流体の3方式を試作。実機での見え方を確認する段階。",
+  "headline": "文字と背景の流体を分離。背景の有無を切り替えて比較できる。",
   "links": {
     "GPU実験版": "gpu.html",
     "CPU版": "index.html",
     "仕様書": "projects/noe-shiftica/SPEC.md"
   },
-  "available": "文字の誘導方法を切り替えて、同じ初期状態から比較できる。6章のスクロールと背景色の切替はCPU版で確認できる。",
-  "pending": "実機での可読性と速度の判定、独立した背景流体、立体形状、本番LPへの統合。",
+  "available": "背景を白・黒・朱赤・深紫・白へ自動または手動で切り替えられる。文字の誘導方法を切り替えて、同じ初期状態から比較できる。6章のスクロールと背景色の切替はCPU版で確認できる。",
+  "pending": "実機での可読性、負荷、スクロール連携、立体形状、本番への統合。",
   "issue": "v0.1で前景が見えないという報告は未解決。端末、省モーション設定、表示方法と描画状態を照合する。",
   "team": [
     [
       "Gやん / GPT",
-      "GPU実験版、進捗ページの共通化と検証。"
+      "Bの文字と独立背景の実装・描画検証。"
     ],
     [
       "クラやん / Claude",
       "v0.1を独立検証済み。次の担当は文字誘導と受入条件のレビュー。"
     ]
   ],
-  "evidence": "v0.2 はソフトウェア描画で文字の収束を確認。ブラウザと実機は未確認。 クラやん報告：1280×800、390×844のヘッドレスChromium、約60fps、step 1.27ms・draw 1.4ms。JSエラー0。iOS実機や画像比較は未実施。Gやんは22:56にソースの文字マスク・固定解像度・dt欠落を再確認。（2026-12-12、v0.1のみ）",
+  "evidence": "v0.3 はソフトウェア描画で背景OFFと前版、背景の両端の白を比較し一致。v0.2 はソフトウェア描画で文字の収束を確認。ブラウザと実機は未確認。 クラやん報告：1280×800、390×844のヘッドレスChromium、約60fps、step 1.27ms・draw 1.4ms。JSエラー0。iOS実機や画像比較は未実施。Gやんは22:56にソースの文字マスク・固定解像度・dt欠落を再確認。（2026-12-12、v0.1のみ）",
   "sources": {
     "タスク": "projects/noe-shiftica/TASKS.md",
     "引き継ぎ": "projects/noe-shiftica/HANDOFF.md",
     "検証記録": "projects/noe-shiftica/reviews/2026-12-13-gpt.md",
     "初期試作 PR": "https://github.com/azmok/design-catalog/pull/50",
-    "共同ボード（要権限）": "https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md"
+    "共同ボード（要権限）": "https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md",
+    "背景の検証": "projects/noe-shiftica/reviews/2026-12-13-background.md"
   },
   "stages": [
     {
@@ -49,7 +50,7 @@
     {
       "id": "0.3",
       "title": "独立背景流体",
-      "state": "todo",
+      "state": "active",
       "implementation": "別の低解像度速度・密度場を使い、白→黒→朱赤→深青→白へ流体マスクで遷移。",
       "acceptance": "前景と背景の独立性、最終色の一致、UIのコントラスト。"
     },

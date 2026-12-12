@@ -8,7 +8,7 @@ const source=readFileSync(new URL('./gpu.html',import.meta.url),'utf8');
 const scripts=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 function start(reduced=false){
   const elements={}, events={}, buttons=[0,1,2].map(()=>({setAttribute(){}}));
-  const get=id=>elements[id]??={dataset:{},value:'NOE SHIFTICA',textContent:'',
+  const get=id=>elements[id]??={dataset:{},setAttribute(k,v){this[k]=String(v)},value:'NOE SHIFTICA',textContent:'',
     addEventListener:(name,fn)=>events[name]=fn,getContext:()=>null};
   const env={
     document:{documentElement:get('root'),getElementById:get,querySelector:get,
@@ -57,4 +57,18 @@ test('fixed step caps catch-up, manual control can go backwards, pause stops tic
   const before=runInNewContext('time',env);
   env.frame(6000);
   assert.equal(runInNewContext('time',env),before);
+});
+test('scrubbing the background and hiding it preserve foreground convergence',()=>{
+  const {env,get}=start();
+  runInNewContext('engine={paint(){},size:"test"};setGoal(.74)',env);
+  for(const value of [400,200,0]){
+    get('phase').oninput({target:{value}});
+    assert.equal(get('phaseValue').textContent,value/4+'%');
+    assert.equal(get('cycle')['aria-pressed'],'false');
+  }
+  get('layers').onclick();
+  assert.equal(get('phase').disabled,true);
+  get('layers').onclick();
+  assert.equal(get('phase').disabled,false);
+  assert.equal(get('value').textContent,'74%');
 });

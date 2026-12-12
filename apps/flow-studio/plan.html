@@ -70,13 +70,14 @@ main{overflow-wrap:anywhere}
 .swatches{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
 </style>
 <main><header><div class="eyebrow">Noe Shiftica / Research &amp; Development</div><h1>Flow Studio</h1>
-<div class="hero"><p>混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。</p><strong>v0.2 lab</strong></div>
-<p class="meta">2026-12-13 00:13 JST 時点の記録 · 手動更新</p></header>
+<div class="hero"><p>混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。</p><strong>v0.3 lab</strong></div>
+<p class="meta">2026-12-13 00:24 JST 時点の記録 · 手動更新</p></header>
 <nav class="nav"><a href="gpu.html">GPU実験版</a><a href="index.html">CPU版</a><a href="projects/noe-shiftica/SPEC.md">仕様書</a>
 <a href="#roadmap">実装計画</a><a href="#agents">担当</a><a href="#issues">次の作業</a></nav>
-<section><div class="eyebrow">01 / STATUS</div><h2>GPU文字流体の3方式を試作。実機での見え方を確認する段階。</h2>
+<section><div class="eyebrow">01 / STATUS</div><h2>文字と背景の流体を分離。背景の有無を切り替えて比較できる。</h2>
 <div class="bar" aria-hidden="true">
 <span class="done"></span>
+<span class="active"></span>
 <span class="active"></span>
 <span class="todo"></span>
 <span class="todo"></span>
@@ -85,16 +86,15 @@ main{overflow-wrap:anywhere}
 <span class="todo"></span>
 <span class="todo"></span>
 <span class="todo"></span>
-<span class="todo"></span>
 </div><p><strong>1 / 10 工程が完了</strong></p>
-<div class="grid"><div><h3>現在できること</h3><p>文字の誘導方法を切り替えて、同じ初期状態から比較できる。6章のスクロールと背景色の切替はCPU版で確認できる。</p></div>
-<div><h3>残っていること</h3><p>実機での可読性と速度の判定、独立した背景流体、立体形状、本番LPへの統合。</p></div></div>
+<div class="grid"><div><h3>現在できること</h3><p>背景を白・黒・朱赤・深紫・白へ自動または手動で切り替えられる。文字の誘導方法を切り替えて、同じ初期状態から比較できる。6章のスクロールと背景色の切替はCPU版で確認できる。</p></div>
+<div><h3>残っていること</h3><p>実機での可読性、負荷、スクロール連携、立体形状、本番への統合。</p></div></div>
 <aside class="issue"><strong>要確認</strong><p>v0.1で前景が見えないという報告は未解決。端末、省モーション設定、表示方法と描画状態を照合する。</p></aside>
 </section><section id="agents"><div class="eyebrow">02 / TEAM</div><h2>担当と確認結果</h2><div class="grid">
-<div class="agent"><h3>Gやん / GPT</h3><p>GPU実験版、進捗ページの共通化と検証。</p></div>
+<div class="agent"><h3>Gやん / GPT</h3><p>Bの文字と独立背景の実装・描画検証。</p></div>
 <div class="agent"><h3>クラやん / Claude</h3><p>v0.1を独立検証済み。次の担当は文字誘導と受入条件のレビュー。</p></div>
 </div>
-<details><summary>検証の根拠</summary><p>v0.2 はソフトウェア描画で文字の収束を確認。ブラウザと実機は未確認。 クラやん報告：1280×800、390×844のヘッドレスChromium、約60fps、step 1.27ms・draw 1.4ms。JSエラー0。iOS実機や画像比較は未実施。Gやんは22:56にソースの文字マスク・固定解像度・dt欠落を再確認。（2026-12-12、v0.1のみ）</p></details>
+<details><summary>検証の根拠</summary><p>v0.3 はソフトウェア描画で背景OFFと前版、背景の両端の白を比較し一致。v0.2 はソフトウェア描画で文字の収束を確認。ブラウザと実機は未確認。 クラやん報告：1280×800、390×844のヘッドレスChromium、約60fps、step 1.27ms・draw 1.4ms。JSエラー0。iOS実機や画像比較は未実施。Gやんは22:56にソースの文字マスク・固定解像度・dt欠落を再確認。（2026-12-12、v0.1のみ）</p></details>
 </section><section id="roadmap"><div class="eyebrow">03 / ROADMAP</div><h2>工程と完了条件</h2>
 <details class="stage">
 <summary><span class="number">0.1</span><span class="stage-title">試作と独立レビュー
@@ -106,9 +106,9 @@ main{overflow-wrap:anywhere}
 <span class="label activeText">進行中</span></span></summary>
 <div class="detail"><p><b>実装　</b>WebGL2の速度場と色素場を分離。Aは速度誘導、Bは密度制御を追加、Cは保持時に輪郭も補助。実験版で比較できる。</p>
 <p><b>受入条件　</b>前景が見えること、文字の自然な収束と可読性、A/B/C切替、逆方向・リサイズ・context loss・静的フォールバック。</p></div></details>
-<details class="stage">
+<details class="stage" open>
 <summary><span class="number">0.3</span><span class="stage-title">独立背景流体
-<span class="label todoText">未着手</span></span></summary>
+<span class="label activeText">進行中</span></span></summary>
 <div class="detail"><p><b>実装　</b>別の低解像度速度・密度場を使い、白→黒→朱赤→深青→白へ流体マスクで遷移。</p>
 <p><b>受入条件　</b>前景と背景の独立性、最終色の一致、UIのコントラスト。</p></div></details>
 <details class="stage">
@@ -156,4 +156,4 @@ main{overflow-wrap:anywhere}
 <div><i style="background:#f4f2ee"></i>06 CONTACT</div>
 </div><div class="flow"><b>背景流体</b> ＋ <b>図形・粒子</b> ＋ <b>赤紫の文字流体</b> ＋ <b>DOM本文</b> → 合成</div><p>背景色は暫定。視覚基準は絵コンテ05。原寸画像は未共有。</p></section>
 <section id="issues"><h2>次の作業</h2><p>実機で前景を確認し、絵コンテ原寸と照合する。文字の収束と可読性を比べて採用方式を決める。</p>
-<div class="flow"><a href="projects/noe-shiftica/TASKS.md">タスク</a><a href="projects/noe-shiftica/HANDOFF.md">引き継ぎ</a><a href="projects/noe-shiftica/reviews/2026-12-13-gpt.md">検証記録</a><a href="https://github.com/azmok/design-catalog/pull/50">初期試作 PR</a><a href="https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md">共同ボード（要権限）</a></div></section></main></html>
+<div class="flow"><a href="projects/noe-shiftica/TASKS.md">タスク</a><a href="projects/noe-shiftica/HANDOFF.md">引き継ぎ</a><a href="projects/noe-shiftica/reviews/2026-12-13-gpt.md">検証記録</a><a href="https://github.com/azmok/design-catalog/pull/50">初期試作 PR</a><a href="https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md">共同ボード（要権限）</a><a href="projects/noe-shiftica/reviews/2026-12-13-background.md">背景の検証</a></div></section></main></html>
