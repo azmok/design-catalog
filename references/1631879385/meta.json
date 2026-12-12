@@ -1,0 +1,289 @@
+{
+  "raindrop_id": 1631879385,
+  "url": "https://muuuuu.org/",
+  "captured_at": "2026-12-12 22:43",
+  "views": {
+    "desktop": {
+      "title": "Webデザインギャラリー・参考サイト集・アワード｜MUUUUU.ORG",
+      "h1": {
+        "font_family": "YakuHanJP, \"LINE Seed JP Core\", \"LINE Seed JP Full\", sans-serif",
+        "font_size": "28px",
+        "font_weight": "400",
+        "line_height": "28px",
+        "letter_spacing": "normal",
+        "text": "MUUUUU.ORG"
+      },
+      "h2": {
+        "font_family": "YakuHanJP, \"LINE Seed JP Core\", \"LINE Seed JP Full\", sans-serif",
+        "font_size": "300px",
+        "font_weight": "500",
+        "line_height": "330px",
+        "letter_spacing": "normal",
+        "text": "SITE OF THE DAY"
+      },
+      "p": {
+        "font_family": "sans-serif",
+        "font_size": "14px",
+        "font_weight": "400",
+        "line_height": "22.4px",
+        "letter_spacing": "normal",
+        "text": "ページを完全に読み込めませんでした。"
+      },
+      "body_background": "rgb(237, 237, 235)",
+      "body_color": "rgb(38, 38, 38)",
+      "text_background": "rgb(255, 255, 255)",
+      "page_height": 18752,
+      "headings": [
+        "h1: MUUUUU.ORG",
+        "h2: SITE OF THE DAY",
+        "h2: SITE OF THE DAY",
+        "h2: 全てのサイト一覧",
+        "h3: Dazzle Debt Fund",
+        "h3: YSM Group",
+        "h3: giftee for Business 10周年",
+        "h3: Evolve",
+        "h3: CIELIA",
+        "h3: Music Collaboration & File Sharing Platform | FinalFinal",
+        "h3: Apekon | Digital Product Strategy & Engineering",
+        "h3: あさぎーにょ オフィシャルサイト",
+        "h3: 中村研究室 ❘ 金沢大学 医療保険学域 薬学類 薬物送達科学",
+        "h3: OTTO — Vase U (III)",
+        "h3: MIO DAIKANYAMA",
+        "h3: FDD by Logram",
+        "h3: 経営のための創造社",
+        "h3: Annnimate",
+        "h3: VUILD",
+        "h3: 三幸学園 採用サイト",
+        "h3: JAFCO",
+        "h3: 古賀ロジスティクス株式会社",
+        "h3: RE:SHAPE",
+        "h3: ROSCA株式会社",
+        "h3: OSPLY",
+        "h3: 株式会社サイバーエージェント DXコンサルティング本部",
+        "h3: KIRINK｜キリンク",
+        "h3: BCG Building Design",
+        "h3: Novaform",
+        "h3: Squared Media",
+        "h3: Belgrade Arbor",
+        "h3: Pier Gorelli",
+        "h3: TIB Digital",
+        "h3: Fratelli Simonetti",
+        "h3: eラーニングのプロシーズ",
+        "h3: Möbius",
+        "h3: Kopetzki",
+        "h3: SYBIOSME",
+        "h3: ESR Bespoke",
+        "h3: Carnilove"
+      ],
+      "nav_links": [
+        "プロ",
+        "日本語",
+        "English",
+        "中文(简体)",
+        "Youtube",
+        "X",
+        "運営会社",
+        "MUUUUU.ORG",
+        "Wix Studio",
+        "掲載基準のご紹介",
+        "掲載制作会社一覧",
+        "カテゴリ一覧",
+        "各種ご申請",
+        "広告掲載枠について",
+        "運営者の想い",
+        "カテゴリ",
+        "掲載基準",
+        "各種申請",
+        "メニュー一覧",
+        "ページ 2",
+        "ページ 3",
+        "ページ 4",
+        "ページ 5",
+        "ページ 6",
+        "ページ 7",
+        "ページ 8",
+        "ページ 9",
+        "ページ 10",
+        "ページ 11",
+        "ページ 12"
+      ],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 9976,
+        "frames": 26,
+        "truncated": false,
+        "same_frames": 0.04,
+        "stitched_height": 18752
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 18752,
+          "blank_ratio": 0.193,
+          "same_frames": 0.04,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 18752,
+          "blank_ratio": 0.187
+        },
+        "reduced": {
+          "source_height": 9976,
+          "blank_ratio": 0.19
+        }
+      },
+      "expected_height": 18752,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.19（候補の最小 0.19）。外した候補：reduced: 高さが足りない（9976/18752px）",
+        "px": {
+          "width": 720,
+          "height": 9376
+        },
+        "kb": 467,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "Webデザインギャラリー・参考サイト集・アワード｜MUUUUU.ORG",
+      "h1": {
+        "font_family": "YakuHanJP, \"LINE Seed JP Mobile FV\", \"LINE Seed JP Mobile FV Dynamic\", \"LINE Seed JP Full\", sans-serif",
+        "font_size": "24.9912px",
+        "font_weight": "400",
+        "line_height": "24.9912px",
+        "letter_spacing": "normal",
+        "text": "MUUUUU.ORG"
+      },
+      "h2": {
+        "font_family": "YakuHanJP, \"LINE Seed JP Core\", \"LINE Seed JP Full\", sans-serif",
+        "font_size": "312.39px",
+        "font_weight": "500",
+        "line_height": "343.629px",
+        "letter_spacing": "normal",
+        "text": "SITE OF THE DAY"
+      },
+      "p": {
+        "font_family": "sans-serif",
+        "font_size": "12.4956px",
+        "font_weight": "400",
+        "line_height": "19.993px",
+        "letter_spacing": "normal",
+        "text": "ページを完全に読み込めませんでした。"
+      },
+      "body_background": "rgb(237, 237, 235)",
+      "body_color": "rgb(38, 38, 38)",
+      "text_background": "rgb(255, 255, 255)",
+      "page_height": 73521,
+      "headings": [
+        "h1: MUUUUU.ORG",
+        "h2: SITE OF THE DAY",
+        "h2: SITE OF THE DAY",
+        "h2: 全てのサイト一覧",
+        "h3: Dazzle Debt Fund",
+        "h3: YSM Group",
+        "h3: giftee for Business 10周年",
+        "h3: Evolve",
+        "h3: CIELIA",
+        "h3: Music Collaboration & File Sharing Platform | FinalFinal",
+        "h3: Apekon | Digital Product Strategy & Engineering",
+        "h3: あさぎーにょ オフィシャルサイト",
+        "h3: 中村研究室 ❘ 金沢大学 医療保険学域 薬学類 薬物送達科学",
+        "h3: OTTO — Vase U (III)",
+        "h3: MIO DAIKANYAMA",
+        "h3: FDD by Logram",
+        "h3: 経営のための創造社",
+        "h3: Annnimate",
+        "h3: VUILD",
+        "h3: 三幸学園 採用サイト",
+        "h3: JAFCO",
+        "h3: 古賀ロジスティクス株式会社",
+        "h3: RE:SHAPE",
+        "h3: ROSCA株式会社",
+        "h3: OSPLY",
+        "h3: 株式会社サイバーエージェント DXコンサルティング本部",
+        "h3: KIRINK｜キリンク",
+        "h3: BCG Building Design",
+        "h3: Novaform",
+        "h3: Squared Media",
+        "h3: Belgrade Arbor",
+        "h3: Pier Gorelli",
+        "h3: TIB Digital",
+        "h3: Fratelli Simonetti",
+        "h3: eラーニングのプロシーズ",
+        "h3: Möbius",
+        "h3: Kopetzki",
+        "h3: SYBIOSME",
+        "h3: ESR Bespoke",
+        "h3: Carnilove"
+      ],
+      "nav_links": [
+        "プロ",
+        "日本語",
+        "English",
+        "中文(简体)",
+        "Youtube",
+        "X",
+        "運営会社",
+        "MUUUUU.ORG",
+        "Wix Studio",
+        "掲載基準のご紹介",
+        "掲載制作会社一覧",
+        "カテゴリ一覧",
+        "各種ご申請",
+        "広告掲載枠について",
+        "運営者の想い",
+        "カテゴリ",
+        "掲載基準",
+        "各種申請",
+        "メニュー一覧",
+        "ページ 2",
+        "ページ 3",
+        "ページ 4",
+        "ページ 5",
+        "ページ 6",
+        "Next",
+        "End",
+        "全カテゴリから探す(6,299)",
+        "教育サービス(226)",
+        "福祉・介護(102)",
+        "人材・HRサービス(62)"
+      ],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 37176,
+        "frames": 50,
+        "truncated": false,
+        "same_frames": 0.02,
+        "stitched_height": 37176
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 37176,
+          "blank_ratio": 0.126,
+          "same_frames": 0.02,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 16383,
+          "blank_ratio": 0.124
+        },
+        "reduced": {
+          "source_height": 16383,
+          "blank_ratio": 0.124
+        }
+      },
+      "expected_height": 16383,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.12（候補の最小 0.12）",
+        "px": {
+          "width": 390,
+          "height": 16383
+        },
+        "kb": 453,
+        "cropped_at": null
+      }
+    }
+  }
+}

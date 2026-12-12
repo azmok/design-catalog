@@ -1,0 +1,151 @@
+{
+  "raindrop_id": 1652558022,
+  "url": "https://bascule.co.jp/",
+  "captured_at": "2026-12-12 23:13",
+  "views": {
+    "desktop": {
+      "title": "株式会社バスキュール｜Bascule Inc. - Project Design Studio",
+      "h1": {
+        "font_family": "游ゴシック, YuGothic, \"ヒラギノ角ゴ Pro\", \"Hiragino Kaku Gothic Pro\", メイリオ, Meiryo, sans-serif",
+        "font_size": "0px",
+        "font_weight": "700",
+        "line_height": "normal",
+        "letter_spacing": "normal",
+        "text": ""
+      },
+      "h2": {
+        "font_family": "AvenirNextLTPro-Bold",
+        "font_size": "40px",
+        "font_weight": "400",
+        "line_height": "normal",
+        "letter_spacing": "2.6px",
+        "text": "FEATURED PROJECT"
+      },
+      "p": {
+        "font_family": "游ゴシック, YuGothic, \"ヒラギノ角ゴ Pro\", \"Hiragino Kaku Gothic Pro\", メイリオ, Meiryo, sans-serif",
+        "font_size": "17px",
+        "font_weight": "500",
+        "line_height": "normal",
+        "letter_spacing": "1px",
+        "text": "新しいつながりをデザインし、既存の枠組みを超えた未来のスタンダードをつくる\nプロジェクトデザインの事例です"
+      },
+      "body_background": "rgba(0, 0, 0, 0)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": null,
+      "page_height": 8911,
+      "headings": [
+        "h2: FEATURED PROJECT",
+        "h3: PLAY WITH YOU"
+      ],
+      "nav_links": [],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 8911,
+        "frames": 12,
+        "truncated": false,
+        "same_frames": 0.1,
+        "stitched_height": 8911
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 8911,
+          "blank_ratio": 0.179,
+          "same_frames": 0.1,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 8911,
+          "blank_ratio": 0.179
+        },
+        "reduced": {
+          "source_height": 8911,
+          "blank_ratio": 0.181
+        }
+      },
+      "expected_height": 8911,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.18（候補の最小 0.18）。外した候補：stitched: ほかの候補とほぼ同じ（0.18）なので継ぎ目の無い方を使う",
+        "px": {
+          "width": 720,
+          "height": 4455
+        },
+        "kb": 306,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "株式会社バスキュール｜Bascule Inc. - Project Design Studio",
+      "h1": {
+        "font_family": "游ゴシック, YuGothic, \"ヒラギノ角ゴ Pro\", \"Hiragino Kaku Gothic Pro\", メイリオ, Meiryo, sans-serif",
+        "font_size": "0px",
+        "font_weight": "700",
+        "line_height": "normal",
+        "letter_spacing": "normal",
+        "text": ""
+      },
+      "h2": {
+        "font_family": "AvenirNextLTPro-Bold",
+        "font_size": "40px",
+        "font_weight": "400",
+        "line_height": "normal",
+        "letter_spacing": "2.6px",
+        "text": "FEATURED PROJECT"
+      },
+      "p": {
+        "font_family": "游ゴシック, YuGothic, \"ヒラギノ角ゴ Pro\", \"Hiragino Kaku Gothic Pro\", メイリオ, Meiryo, sans-serif",
+        "font_size": "17px",
+        "font_weight": "500",
+        "line_height": "normal",
+        "letter_spacing": "1px",
+        "text": "新しいつながりをデザインし、既存の枠組みを超えた未来のスタンダードをつくる\nプロジェクトデザインの事例です"
+      },
+      "body_background": "rgba(0, 0, 0, 0)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": null,
+      "page_height": 7312,
+      "headings": [
+        "h2: FEATURED PROJECT",
+        "h3: PLAY WITH YOU"
+      ],
+      "nav_links": [],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 7312,
+        "frames": 9,
+        "truncated": false,
+        "same_frames": 0.14,
+        "stitched_height": 5732
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 5732,
+          "blank_ratio": 0.162,
+          "same_frames": 0.14,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 7312,
+          "blank_ratio": 0.239
+        },
+        "reduced": {
+          "source_height": 7312,
+          "blank_ratio": 0.244
+        }
+      },
+      "expected_height": 7312,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.24（候補の最小 0.24）。外した候補：stitched: ほかの候補より短い（5732/7312px）",
+        "px": {
+          "width": 390,
+          "height": 7312
+        },
+        "kb": 160,
+        "cropped_at": null
+      }
+    }
+  }
+}

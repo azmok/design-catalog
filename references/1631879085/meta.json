@@ -1,0 +1,223 @@
+{
+  "raindrop_id": 1631879085,
+  "url": "https://tsukaji-kenchiku.com/",
+  "captured_at": "2026-12-12 22:29",
+  "views": {
+    "desktop": {
+      "title": "高知市・南国市のリフォーム・注文住宅なら職人大工衆「塚地建築」",
+      "h1": {
+        "font_family": "見出ゴMB1",
+        "font_size": "22.5px",
+        "font_weight": "400",
+        "line_height": "22.5px",
+        "letter_spacing": "normal",
+        "text": "リフォーム / 注文住宅 / 店舗改修 / オーダー家具なら"
+      },
+      "h2": {
+        "font_family": "\"秀英にじみ角ゴシック銀 B\"",
+        "font_size": "30px",
+        "font_weight": "400",
+        "line_height": "48px",
+        "letter_spacing": "normal",
+        "text": "この道、28年。"
+      },
+      "p": {
+        "font_family": "A1明朝",
+        "font_size": "468px",
+        "font_weight": "400",
+        "line_height": "468px",
+        "letter_spacing": "-60.84px",
+        "text": "直す"
+      },
+      "body_background": "rgb(255, 255, 255)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(255, 255, 255)",
+      "page_height": 5707,
+      "headings": [
+        "h1: リフォーム / 注文住宅 / 店舗改修 / オーダー家具なら",
+        "h1: 高知市・南国市の",
+        "h1: 職人大工衆",
+        "h1: 「塚地建築」",
+        "h2: この道、28年。",
+        "h2: こだわり抜いたのは、",
+        "h2: 「⼤⼯の顔が⾒える家づくり」",
+        "h3: 塚地建築の家づくり",
+        "h2: （事業内容）",
+        "h3: リフォーム・リノベーション",
+        "h3: 注文住宅",
+        "h3: 店舗改修",
+        "h3: オーダーメイド家具",
+        "h2: 事例集",
+        "h3: 高知市O様邸 新築工事",
+        "h3: 香美市S様邸 新築工事",
+        "h3: 佐川町N様邸 新築工事",
+        "h2: リフォームを相談する",
+        "h2: 注文住宅を相談する",
+        "h2: 電話で問い合わせする"
+      ],
+      "nav_links": [
+        "リフォームを相談する",
+        "注文住宅を相談する",
+        "call",
+        "call_end 088-864-0733",
+        "ホーム",
+        "塚地建築の家づくり",
+        "お知らせ",
+        "事例集",
+        "リフォーム・リノベーション",
+        "注文住宅",
+        "店舗改修",
+        "オーダーメイド家具",
+        "リフォームを相談する mail_outline",
+        "注文住宅を相談する mail_outline",
+        "お問い合わせ全般 mail_outline",
+        "会社情報",
+        "プライバシーポリシー"
+      ],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 5707,
+        "frames": 8,
+        "truncated": false,
+        "same_frames": 0.17,
+        "stitched_height": 5707
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 5707,
+          "blank_ratio": 0.285,
+          "same_frames": 0.17,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 5707,
+          "blank_ratio": 0.216
+        },
+        "reduced": {
+          "source_height": 5707,
+          "blank_ratio": 0.216
+        }
+      },
+      "expected_height": 5707,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.22（候補の最小 0.22）",
+        "px": {
+          "width": 720,
+          "height": 2853
+        },
+        "kb": 127,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "高知市・南国市のリフォーム・注文住宅なら職人大工衆「塚地建築」",
+      "h1": {
+        "font_family": "見出ゴMB1",
+        "font_size": "9.75px",
+        "font_weight": "400",
+        "line_height": "9.75px",
+        "letter_spacing": "normal",
+        "text": "リフォーム / 注文住宅 / 店舗改修 / オーダー家具なら"
+      },
+      "h2": {
+        "font_family": "\"秀英にじみ角ゴシック銀 B\"",
+        "font_size": "22px",
+        "font_weight": "400",
+        "line_height": "35.2px",
+        "letter_spacing": "normal",
+        "text": "この道、28年。"
+      },
+      "p": {
+        "font_family": "A1明朝",
+        "font_size": "117px",
+        "font_weight": "400",
+        "line_height": "117px",
+        "letter_spacing": "-15.21px",
+        "text": "直す"
+      },
+      "body_background": "rgb(255, 255, 255)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(255, 255, 255)",
+      "page_height": 6354,
+      "headings": [
+        "h1: リフォーム / 注文住宅 / 店舗改修 / オーダー家具なら",
+        "h1: 高知市・南国市の",
+        "h1: 職人大工衆",
+        "h1: 「塚地建築」",
+        "h2: この道、28年。",
+        "h2: こだわり抜いたのは、",
+        "h2: 「⼤⼯の顔が⾒える家づくり」",
+        "h3: 塚地建築の家づくり",
+        "h2: （事業内容）",
+        "h3: リフォーム・リノベーション",
+        "h3: 注文住宅",
+        "h3: 店舗改修",
+        "h3: オーダーメイド家具",
+        "h2: 事例集",
+        "h3: 高知市O様邸 新築工事",
+        "h3: 香美市S様邸 新築工事",
+        "h3: 佐川町N様邸 新築工事",
+        "h2: リフォームを相談する",
+        "h2: 注文住宅を相談する",
+        "h2: 電話で問い合わせする"
+      ],
+      "nav_links": [
+        "リフォームを相談する",
+        "注文住宅を相談する",
+        "call",
+        "call_end 088-864-0733",
+        "ホーム",
+        "塚地建築の家づくり",
+        "お知らせ",
+        "事例集",
+        "リフォーム・リノベーション",
+        "注文住宅",
+        "店舗改修",
+        "オーダーメイド家具",
+        "リフォームを相談する mail_outline",
+        "注文住宅を相談する mail_outline",
+        "お問い合わせ全般 mail_outline",
+        "会社情報",
+        "プライバシーポリシー"
+      ],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 6354,
+        "frames": 10,
+        "truncated": false,
+        "same_frames": 0.12,
+        "stitched_height": 6354
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 6354,
+          "blank_ratio": 0.288,
+          "same_frames": 0.12,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 6354,
+          "blank_ratio": 0.237
+        },
+        "reduced": {
+          "source_height": 6354,
+          "blank_ratio": 0.237
+        }
+      },
+      "expected_height": 6354,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.24（候補の最小 0.24）",
+        "px": {
+          "width": 390,
+          "height": 6354
+        },
+        "kb": 182,
+        "cropped_at": null
+      }
+    }
+  }
+}

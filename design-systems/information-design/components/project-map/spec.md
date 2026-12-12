@@ -1,0 +1,6 @@
+# Project Map — AI contract
+status: user-preferred-reference; source: two user-provided ChatGPT screenshots, 2026-12-12. No claim of measured usability or exact internal UI tokens.
+Input: asOf, projects[{id,title,role,past,now,next,status}], relations[{from,to,meaning}], focalProject. Use confirmed facts and explicit plans; missing data = unknown. No fabricated progress percentage. 
+Render two independent views: (1) parallel three-stage timelines with aligned markers, one project per block; (2) directed dependency map, shared infrastructure above, implementation focal node, destination below, supporting assets laterally connected. Use solid past and dashed future connectors only when appropriate; a blocked/waiting state gets explicit text, not a false active indicator. Name and short role per node. Preserve semantic reading order and accessible text equivalent. 
+Reference visual: ../../../visual-design/chat-native-maps/README.md. Template: ../../../../templates/project-map/index.html.
+Acceptance: first glance identifies current work; PAST/NOW/NEXT distinguishable without color; labels do not clip or break arbitrarily; relationships readable without guessing; 320/390/768/1280px, both themes, zoom and screen reader reading order checked where possible. Use actual screenshot review; mark untested. 

@@ -1,0 +1,351 @@
+[
+  {
+    "id": "info-ui-003",
+    "name": "矢印つきのリンクボタン",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "element",
+    "summary": "別のページへ進むリンクに「→」を付け、押すと移動することを見た目で示す。",
+    "when": "詳しいページ・一覧への移動",
+    "why": "文字だけでは、押せるのか、押すとどこへ行くのかが分かりにくい。",
+    "avoid": "送信や削除など、その場で何かが起きる操作に使うこと（矢印は移動の印）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": true,
+      "intent": "act"
+    },
+    "references": [
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "カードの右下に黒い四角の矢印"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "View More と丸い矢印"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "緑の四角の中の矢印"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "Learn more → / See pricing →"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "一覧をみる → / 塚地建築の家づくり →"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ui-004",
+    "name": "主と副のボタンの組",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "component",
+    "summary": "2つの行動を並べるとき、主のほうを塗り、副のほうを枠だけにして、重さの差を見せる。",
+    "when": "一番してほしい行動と、ほかの選び方が1つあるとき",
+    "why": "同じ見た目で並べると、どちらを押せばいいか迷う。",
+    "avoid": "3つ以上並べること。主と副の差が無いのに色だけ変えること。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": true,
+      "intent": "act"
+    },
+    "related": [
+      {
+        "id": "info-ui-003",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "紫で塗った Talk with us と、白い Start for free"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "VIEW PROJECTS と CONTACT の2つ"
+      },
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "JOIN US と CONTACT をどちらも枠だけにして同じ重さにした例"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ui-005",
+    "name": "タブ",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "component",
+    "summary": "同じ場所に入る中身を、上か横の見出しで切り替えて見せる。",
+    "when": "同じ形の中身が数種類あり、一度に1つ見れば足りるとき",
+    "why": "全部を並べると長くなり、比べたいものが離れてしまう。",
+    "avoid": "全部を見比べる必要があるとき（表にする）。タブが7つを超えるとき。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": true,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-ia-001",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "See what you can build.：DOCX editor / Agent editor / Notion-like editor / Simple editor"
+      },
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "多摩美を知る：テーマのタブで下の格子を切り替える"
+      },
+      {
+        "url": "https://marijanapav.com/stamps",
+        "capture": "references/1787370724/desktop.webp",
+        "note": "右端の縦のタブ（TYPOGRAPHIC・TEXTURED・WOODLINE・DETAILS）で分類を切り替える"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ui-006",
+    "name": "カード",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "component",
+    "summary": "画像・札・題・日付を1枚の枠にまとめ、枠全体を詳しいページへのリンクにする。",
+    "when": "記事・事例・作品・人を並べるとき",
+    "why": "画像・題・日付がばらばらに置かれると、どれが一組か分からない。",
+    "avoid": "カードの中に複数のリンクやボタンを詰めること（押せる所が分からなくなる）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "media"
+      ],
+      "interactive": true,
+      "intent": "act"
+    },
+    "related": [
+      {
+        "id": "info-content-010",
+        "relation": "alternative"
+      },
+      {
+        "id": "info-ui-002",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "画像・対象と分類の札・題・日付"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "札・写真・題・日付"
+      },
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "写真の上に題を重ねる"
+      },
+      {
+        "url": "https://muuuuu.org/",
+        "capture": "references/1631879385/desktop.webp",
+        "note": "スクショ・サイト名・日付・制作会社"
+      },
+      {
+        "url": "https://whatever.co/team/",
+        "capture": "references/1652558078/desktop.webp",
+        "note": "人物：写真・拠点・役職・名前"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ui-007",
+    "name": "横に流れるカードの列",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "component",
+    "summary": "カードを横1列に並べ、横のスクロールか前後のボタンで送る。次のカードを少し見せて、続きがあることを示す。",
+    "when": "縦の長さを抑えたいトップのピックアップ・イベント",
+    "why": "全部を格子にするとページが長くなり、下のセクションまで届かない。",
+    "avoid": "全部見てほしいもの・大事なもの（送らないと見られない）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "media"
+      ],
+      "interactive": true,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-layout-003",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "ピックアップとイベント・展示：前後のボタン。スマホでは 1.3 枚見せる"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "info-ui-008",
+    "name": "表示の設定（明暗・動き）",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "element",
+    "summary": "明るい／暗い表示や、動きを止めるかどうかを、読み手がヘッダーで切り替えられるようにする。",
+    "when": "暗い場所で読む人・動きが苦手な人がいる、演出の多いサイト",
+    "why": "決まった表示しか選べないと、読みにくい人や、動きで気分が悪くなる人が困る。",
+    "avoid": "選んだ設定を覚えておかないこと（ページごとに戻る）。",
+    "facets": {
+      "page_type": [
+        "portfolio",
+        "corporate"
+      ],
+      "interactive": true,
+      "intent": "act"
+    },
+    "references": [
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "ヘッダーに明暗の切り替えの丸いボタン"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "Motion（動きの停止）と Light / Dark"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ui-009",
+    "name": "言語の切り替え",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "element",
+    "summary": "言語の名前（Ja / En、日本語 / English）を並べ、今の言語を濃くして切り替える。",
+    "when": "2つ以上の言語で読まれるサイト",
+    "why": "見つからないと、読めない言語のページから離れてしまう。",
+    "avoid": "国旗だけで表すこと（国と言語は一致しない）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp"
+      ],
+      "interactive": true,
+      "intent": "act"
+    },
+    "references": [
+      {
+        "url": "https://ium.jp/projects/203/",
+        "capture": "references/1631878784/desktop.webp",
+        "note": "ヘッダーの右に Ja / En"
+      },
+      {
+        "url": "https://whatever.co/team/",
+        "capture": "references/1652558078/desktop.webp",
+        "note": "左の帯に縦書きで JA / EN / ZH"
+      },
+      {
+        "url": "https://muuuuu.org/",
+        "capture": "references/1631879385/desktop.webp",
+        "note": "上の細い帯に 日本語 / English / 中文"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "左上に EN の枠"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ui-010",
+    "name": "先頭へ戻る",
+    "pillar": "info",
+    "branch": "UI 要素",
+    "granularity": "element",
+    "summary": "長いページの最後か画面の隅に、ページの先頭へ戻るボタンを置く。",
+    "when": "何画面分もある長いページ",
+    "why": "長いページの下からヘッダーのメニューまで戻るのが手間になる。",
+    "avoid": "短いページ（要らない）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp"
+      ],
+      "interactive": true,
+      "intent": "act"
+    },
+    "references": [
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "フッターの右に Top ↑"
+      },
+      {
+        "url": "https://whatever.co/team/",
+        "capture": "references/1652558078/desktop.webp",
+        "note": "フッターの右に縦書きの Page Top"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "フッターに BACK TO TOP"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "フッターのリンクの最後に TOP ↑"
+      }
+    ],
+    "status": "review"
+  }
+]

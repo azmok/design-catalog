@@ -18,3 +18,5 @@
 - Information Design は独立した設計領域。Visual Design と重なるため、情報伝達に関わる視覚原則は横断的に参照する。用途・媒体は思想の下の応用として扱う。
 
 数値は媒体別 profile の仕様を正本とし、汎用の思想と混同しない。
+- [Information Design / Project Map](information-design/components/project-map/README.md)：過去・現在・次の予定と依存関係。
+- [Visual Design / Chat-native Maps](visual-design/chat-native-maps/README.md)：ユーザーが好むチャット内図解の静的表現。

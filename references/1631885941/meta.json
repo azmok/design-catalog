@@ -1,0 +1,117 @@
+{
+  "raindrop_id": 1631885941,
+  "url": "https://subtract-ds.com/service",
+  "captured_at": "2026-12-12 22:27",
+  "views": {
+    "desktop": {
+      "title": "サービス一覧｜パッケージデザイン・ブランディング・Web制作｜Subtract Design Studio",
+      "h1": null,
+      "h2": null,
+      "p": {
+        "font_family": "\"Plus Jakarta Sans\"",
+        "font_size": "22px",
+        "font_weight": "600",
+        "line_height": "33px",
+        "letter_spacing": "1.1px",
+        "text": "Service"
+      },
+      "body_background": "rgb(245, 245, 245)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(245, 245, 245)",
+      "page_height": 3831,
+      "headings": [],
+      "nav_links": [],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 3831,
+        "frames": 6,
+        "truncated": false,
+        "same_frames": 0.5,
+        "stitched_height": 3831
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 3831,
+          "blank_ratio": 0.751,
+          "same_frames": 0.5,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 3831,
+          "blank_ratio": 0.467
+        },
+        "reduced": {
+          "source_height": 3831,
+          "blank_ratio": 0.496
+        }
+      },
+      "expected_height": 3831,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.47（候補の最小 0.47）。外した候補：stitched: コマの50%が同じ絵",
+        "px": {
+          "width": 720,
+          "height": 1915
+        },
+        "kb": 47,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "サービス一覧｜パッケージデザイン・ブランディング・Web制作｜Subtract Design Studio",
+      "h1": null,
+      "h2": null,
+      "p": {
+        "font_family": "\"Plus Jakarta Sans\"",
+        "font_size": "28px",
+        "font_weight": "600",
+        "line_height": "42px",
+        "letter_spacing": "1.4px",
+        "text": "Service"
+      },
+      "body_background": "rgb(245, 245, 245)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(245, 245, 245)",
+      "page_height": 4890,
+      "headings": [],
+      "nav_links": [],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 4890,
+        "frames": 8,
+        "truncated": false,
+        "same_frames": 0.17,
+        "stitched_height": 4890
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 4890,
+          "blank_ratio": 0.417,
+          "same_frames": 0.17,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 4890,
+          "blank_ratio": 0.247
+        },
+        "reduced": {
+          "source_height": 4890,
+          "blank_ratio": 0.242
+        }
+      },
+      "expected_height": 4890,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.25（候補の最小 0.24）",
+        "px": {
+          "width": 390,
+          "height": 4890
+        },
+        "kb": 92,
+        "cropped_at": null
+      }
+    }
+  }
+}

@@ -79,3 +79,5 @@
 ## 7. 再利用可能なデザインシステム
 
 `design-systems/` はカタログの項目データ・研究・編集ツールとは別に実行可能な媒体別デザイン仕様を保存する。分類は設計領域 → 思想・様式 → 応用領域 → 媒体。Swissブログは `design-systems/visual-design/swiss-design/applications/editorial/blog/` を参照する。既存のスキーマ・taxonomyのタグ定義は変更しない。
+
+複数プロジェクトの進捗・関係図では [Project Map](../../design-systems/information-design/components/project-map/spec.md) を参照する。視覚仕様は [Chat-native Maps](../../design-systems/visual-design/chat-native-maps/README.md)。既存の報告・媒体別仕様を維持し、実測のないUI値を公式値とみなさない。
