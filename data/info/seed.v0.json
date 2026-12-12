@@ -45,7 +45,18 @@
       "modifier": false,
       "form": "single"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "経験施工現場数 累計5,000件以上を大きく"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "39.2k GitHub stars・5.3k Discord members・172.6M NPM downloads/mth を何の数字かと並べる"
+      }
+    ],
     "implementation": {
       "report_component": "Grid([Stat(...)])",
       "shadcn": "Card"
@@ -240,7 +251,18 @@
       "modifier": false,
       "form": "set"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "Clients：番号つきの24件の一覧"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "4つの事業を線で区切った行と矢印"
+      }
+    ],
     "implementation": {
       "report_component": "Rows([Media])",
       "shadcn": "Item"
@@ -267,7 +289,18 @@
       "modifier": false,
       "form": "single"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "PROFILE：BASED IN・PRACTICE・TOOLS・RECOGNITION を区切り線で並べる"
+      },
+      {
+        "url": "https://ium.jp/projects/203/",
+        "capture": "references/1631878784/desktop.webp",
+        "note": "題・Completed・番号・種類・担当・クライアントの束"
+      }
+    ],
     "implementation": {
       "report_component": "KeyValue",
       "shadcn": "Item・Table"
@@ -294,7 +327,18 @@
       "modifier": false,
       "form": "set"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "2×2 の入口のカード（英語の小ラベル＋日本語の見出し）"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "Scale：太字の題＋説明を 3×2 に"
+      }
+    ],
     "implementation": {
       "report_component": "Grid([Tile])",
       "shadcn": "Card"
@@ -321,7 +365,28 @@
       "modifier": false,
       "form": "single"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "対象と分類の札、お知らせの「重要」"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "事例の「注文住宅」"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "機能カードの Free forever / Paid"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "案件のカードの #新興ブランドの拡大"
+      }
+    ],
     "implementation": {
       "report_component": "Tag",
       "shadcn": "Badge"
@@ -375,7 +440,18 @@
       "modifier": false,
       "form": "sequence"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://subtract-ds.com/service",
+        "capture": "references/1631885941/desktop.webp",
+        "note": "サービスの流れ：番号つきの6段を3列×2行に"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "HOW I THINK：Observe → Reframe → Create → Grow の4段"
+      }
+    ],
     "implementation": {
       "report_component": "Steps",
       "shadcn": "Item"
@@ -490,7 +566,18 @@
       "modifier": false,
       "form": "compare"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "Awards：番号・作品・賞・内容・年。線は見出しの下だけ"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "Build vs Buy：行＝やること、列＝Your team / Tiptap、チェックと札"
+      }
+    ],
     "implementation": {
       "report_component": "Table",
       "shadcn": "Table・Data Table"
@@ -551,7 +638,18 @@
       "modifier": false,
       "form": "compare"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "Deployment：Fastest start / Extra security / Most control の3枚"
+      },
+      {
+        "url": "https://subtract-ds.com/service",
+        "capture": "references/1631885941/desktop.webp",
+        "note": "2種類のご依頼方法：通常依頼とパートナーシップの2枚"
+      }
+    ],
     "implementation": {
       "report_component": "Table＋Tag、最後に Ask",
       "shadcn": "Table＋Badge"
@@ -719,7 +817,18 @@
       "modifier": false,
       "form": "set"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://ium.jp/projects/203/",
+        "capture": "references/1631878784/desktop.webp",
+        "note": "案件の画像を同じ幅で縦に積む"
+      },
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "Gallery：大きさの違う写真を左右にずらして置く"
+      }
+    ],
     "implementation": {
       "report_component": "Grid([Tile(..., image)])",
       "shadcn": "Carousel・Aspect Ratio"
@@ -746,7 +855,18 @@
       "modifier": false,
       "form": "single"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "ヒーローの横いっぱいの動画"
+      },
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "理念の枠に続く動画"
+      }
+    ],
     "implementation": {
       "report_component": "Links",
       "shadcn": "Aspect Ratio"
@@ -773,7 +893,13 @@
       "modifier": false,
       "form": "place"
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "手描きの地図に店の番号、下に番号つきの店の一覧"
+      }
+    ],
     "implementation": {
       "report_component": "Links"
     },
@@ -905,13 +1031,35 @@
       "interactive": true,
       "modifier": true
     },
-    "references": [],
+    "references": [
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "FAQ の11の質問。＋で開き、「Open all」で全部開く"
+      },
+      {
+        "url": "https://subtract-ds.com/service",
+        "capture": "references/1631885941/desktop.webp",
+        "note": "提案できること16項目を2列の開閉式の一覧に"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/mobile.webp",
+        "note": "スマホのフッターのサイトの地図。＋で下の階層を開く"
+      }
+    ],
     "implementation": {
       "report_component": "# verification:",
       "shadcn": "Collapsible・Accordion"
     },
     "legacy_no": 35,
-    "status": "draft"
+    "status": "draft",
+    "variants": [
+      {
+        "name": "開閉式の一覧（アコーディオン）",
+        "note": "Web では、同じ形の項目（質問・サービス）を並べて1つずつ開く形で使う。FAQ（info-section-009）の中身"
+      }
+    ]
   },
   {
     "id": "info-ia-001",

@@ -1,7 +1,7 @@
 {
   "raindrop_id": 1652558078,
   "url": "https://whatever.co/team/",
-  "captured_at": "2026-12-12 22:36",
+  "captured_at": "2026-12-12 23:11",
   "views": {
     "desktop": {
       "title": "Team ― Whatever Co.",
@@ -43,18 +43,18 @@
         },
         "reduced": {
           "source_height": 8960,
-          "blank_ratio": 0.271
+          "blank_ratio": 0.272
         }
       },
       "expected_height": 8960,
       "chosen": {
-        "candidate": "stitched",
-        "reason": "空白の帯 0.23（候補の最小 0.23）",
+        "candidate": "full",
+        "reason": "空白の帯 0.27（候補の最小 0.27）。外した候補：stitched: ほかの候補とほぼ同じ（0.23）なので継ぎ目の無い方を使う",
         "px": {
           "width": 720,
           "height": 4480
         },
-        "kb": 186,
+        "kb": 257,
         "cropped_at": null
       }
     },
@@ -88,7 +88,7 @@
       "candidates": {
         "stitched": {
           "source_height": 10430,
-          "blank_ratio": 0.182,
+          "blank_ratio": 0.179,
           "same_frames": 0.08,
           "truncated": false
         },
@@ -104,7 +104,7 @@
       "expected_height": 10430,
       "chosen": {
         "candidate": "full",
-        "reason": "空白の帯 0.21（候補の最小 0.18）",
+        "reason": "空白の帯 0.21（候補の最小 0.21）。外した候補：stitched: ほかの候補とほぼ同じ（0.18）なので継ぎ目の無い方を使う",
         "px": {
           "width": 390,
           "height": 10430

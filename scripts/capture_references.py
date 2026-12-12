@@ -295,19 +295,29 @@ def choose(cands: dict, expected: int) -> tuple[str, str]:
     """A. 候補から1枚選ぶ。返り値は（候補の名前, 理由）。
     1) 高さがページの高さ（上限で切った高さ）の7割に満たないものは外す（中の箱しか撮れていない）
     2) 繋いだもの（stitched）は、コマの半分以上が同じ絵なら外す（貼り付いた要素が全部を覆っている）
-    3) 残りから、ほぼ1色の帯（撮れていない部分の目安）が一番少ないものを選ぶ
-       差が 0.03 以内なら、継ぎ目の無い順（full → reduced → expanded → stitched）を優先する"""
+    3) 繋いだもの（stitched）は、ほかの候補で一番高いものの 95% に満たなければ外す（途中で送りが止まった）
+    4) 残りから、ほぼ1色の帯（撮れていない部分の目安）が一番少ないものを選ぶ
+       差が 0.03 以内なら、継ぎ目の無い順（full → reduced → expanded → stitched）を優先する
+       stitched は貼り付いた要素が何度も写ったり、演出の途中の絵が混ざったりしやすい（Whatever）ので、
+       ほかの候補より 0.10 以上少ないときだけ選ぶ"""
     order = ["full", "reduced", "expanded", "stitched"]
     ok, why_out = {}, []
+    others = max((c["source_height"] for k, c in cands.items() if k != "stitched"), default=0)
     for k, c in cands.items():
         if c["source_height"] < expected * 0.7:
             why_out.append(f"{k}: 高さが足りない（{c['source_height']}/{expected}px）")
         elif k == "stitched" and c.get("same_frames", 0) >= 0.5:
             why_out.append(f"{k}: コマの{int(c['same_frames'] * 100)}%が同じ絵")
+        elif k == "stitched" and c["source_height"] < others * 0.95:
+            why_out.append(f"{k}: ほかの候補より短い（{c['source_height']}/{others}px）")
         else:
             ok[k] = c
     if not ok:
         ok = cands; why_out.append("使える候補が無いので全部から選んだ（要確認）")
+    rest = [c["blank_ratio"] for k, c in ok.items() if k != "stitched"]
+    if "stitched" in ok and rest and ok["stitched"]["blank_ratio"] > min(rest) - 0.10:
+        why_out.append(f"stitched: ほかの候補とほぼ同じ（{ok['stitched']['blank_ratio']:.2f}）なので継ぎ目の無い方を使う")
+        ok = {k: c for k, c in ok.items() if k != "stitched"}
     best = min(c["blank_ratio"] for c in ok.values())
     pick = next(k for k in order if k in ok and ok[k]["blank_ratio"] <= best + 0.03)
     reason = f"空白の帯 {ok[pick]['blank_ratio']:.2f}（候補の最小 {best:.2f}）"

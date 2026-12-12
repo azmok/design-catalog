@@ -8,7 +8,8 @@
 2026-12-12 の不具合（繋ぐときに隠したヘッダーと貼り付きの列を戻さず、全体のキャプチャから消えた）を
 二度と出さないための試験。ネットにはつながず、手元の試し用のページ（下の FIXTURES）を撮る。
 
-1. choose() の選び方：高さが足りない候補・同じ絵ばかりの stitched を外す、差が小さければ full を優先する
+1. choose() の選び方：高さが足りない候補・同じ絵ばかりの stitched・ほかより短い stitched を外す、
+   差が小さければ full を優先する（stitched はほかより 0.10 以上良いときだけ）
 2. ページ全体がスクロールするページ（固定ヘッダー・貼り付く横の列・スクロールで出てくる箱）を
    デスクトップとスマホの幅で撮り、どの候補（stitched・full・reduced）にも3つとも写っているか
 3. 中の箱がスクロールするページ（PARTY のような作り）で、expanded が撮られ、下の端まで写り、
@@ -19,6 +20,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.dont_write_bytecode = True  # scripts/__pycache__ を作らない（リポジトリに入れないため）
 spec = importlib.util.spec_from_file_location("capture_references", HERE / "capture_references.py")
 cr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cr)
@@ -83,6 +85,16 @@ def test_choose() -> None:
     pick, _ = cr.choose({"stitched": {**base, "same_frames": 0.0, "blank_ratio": 0.05},
                          "full": {**base, "blank_ratio": 0.40}}, 4000)
     check(pick == "stitched", f"choose: 空白がはっきり少ない方を選ぶ（選んだ {pick}）")
+    pick, _ = cr.choose({"stitched": {**base, "same_frames": 0.1, "blank_ratio": 0.229},
+                         "full": {**base, "blank_ratio": 0.271}}, 4000)
+    check(pick == "full", f"choose: stitched の差が 0.10 未満なら full（Whatever の値。選んだ {pick}）")
+    pick, _ = cr.choose({"stitched": {"source_height": 5732, "same_frames": 0.14, "blank_ratio": 0.10},
+                         "full": {"source_height": 7312, "blank_ratio": 0.234}}, 7312)
+    check(pick == "full", f"choose: full より短い stitched を外す（Bascule の高さ。選んだ {pick}）")
+    pick, _ = cr.choose({"stitched": {"source_height": 48690, "same_frames": 0.21, "blank_ratio": 0.388},
+                         "full": {"source_height": 900, "blank_ratio": 0.625},
+                         "expanded": {"source_height": 32766, "blank_ratio": 0.77}}, 32766)
+    check(pick == "stitched", f"choose: 中の箱のページは stitched（PARTY の値。選んだ {pick}）")
 
 
 def look(img: Image.Image, vp: dict, x, y: int, want: tuple) -> tuple:

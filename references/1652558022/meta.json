@@ -1,7 +1,7 @@
 {
   "raindrop_id": 1652558022,
   "url": "https://bascule.co.jp/",
-  "captured_at": "2026-12-12 22:37",
+  "captured_at": "2026-12-12 23:13",
   "views": {
     "desktop": {
       "title": "株式会社バスキュール｜Bascule Inc. - Project Design Studio",
@@ -60,18 +60,18 @@
         },
         "reduced": {
           "source_height": 8911,
-          "blank_ratio": 0.179
+          "blank_ratio": 0.181
         }
       },
       "expected_height": 8911,
       "chosen": {
         "candidate": "full",
-        "reason": "空白の帯 0.18（候補の最小 0.18）",
+        "reason": "空白の帯 0.18（候補の最小 0.18）。外した候補：stitched: ほかの候補とほぼ同じ（0.18）なので継ぎ目の無い方を使う",
         "px": {
           "width": 720,
           "height": 4455
         },
-        "kb": 328,
+        "kb": 306,
         "cropped_at": null
       }
     },
@@ -122,13 +122,13 @@
       "candidates": {
         "stitched": {
           "source_height": 5732,
-          "blank_ratio": 0.173,
+          "blank_ratio": 0.162,
           "same_frames": 0.14,
           "truncated": false
         },
         "full": {
           "source_height": 7312,
-          "blank_ratio": 0.234
+          "blank_ratio": 0.239
         },
         "reduced": {
           "source_height": 7312,
@@ -137,13 +137,13 @@
       },
       "expected_height": 7312,
       "chosen": {
-        "candidate": "stitched",
-        "reason": "空白の帯 0.17（候補の最小 0.17）",
+        "candidate": "full",
+        "reason": "空白の帯 0.24（候補の最小 0.24）。外した候補：stitched: ほかの候補より短い（5732/7312px）",
         "px": {
           "width": 390,
-          "height": 5732
+          "height": 7312
         },
-        "kb": 136,
+        "kb": 160,
         "cropped_at": null
       }
     }
