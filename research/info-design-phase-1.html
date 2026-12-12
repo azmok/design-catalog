@@ -1,0 +1,1395 @@
+<!doctype html><html lang="ja" data-ans-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>情報デザインの柱 フェーズ1：実例15件の読み取りと Pattern｜クラやん</title><style>/*
+ * answer-style — ChatGPT の回答画面のような、静かで読みやすい見た目。
+ * 2026-12-01 クラやん（クラウド）。あずまが見せてくれた ChatGPT の画面（iPad、2倍の画面）を画素で測って写した。
+ * 使い方は同じフォルダの SKILL.md。どの HTML でも、このファイルを読み込んで ans- のクラスを使えばよい。
+ *
+ * 測った値（2倍の画面 → CSS px は半分）：
+ *   背景 #000 / 本文 #fff / 薄い文字 #afafaf / 区切り線 #1e1e1e（1px）
+ *   塗りのカード #1c1c1c / コードの箱 #212121 / カードの中の箱 #242424 / 小さなチップ #414141
+ *   本文の幅 約 696px
+ *   文字の大きさ（2026-12-01 に重ね合わせで測り直し。iPhone・iPad の標準の段階と同じ）：
+ *     大見出し 28px / 見出し 22px / 図の箱の題 23px / 項目の題・本文 17px / 表 16px / 補足 15px / 小さい文字 13px
+ *   項目の上下の余白 約 24px / 角の丸み：大きいカード 20px・中の箱 12px・番号の枠 10px
+ */
+
+:root,
+[data-ans-theme="dark"] {
+  --ans-bg: #000000;
+  --ans-fg: #ffffff;
+  --ans-muted: #afafaf;
+  --ans-faint: #8a8a8a;
+  --ans-line: #1e1e1e;
+  --ans-border: #2a2a2a;
+  --ans-card: #1c1c1c;
+  --ans-code: #212121;
+  --ans-inner: #242424;
+  --ans-chip: #414141;
+  --ans-btn-bg: #ffffff;
+  --ans-btn-fg: #0d0d0d;
+  --ans-green: #5ab463;
+  --ans-green-bg: #0b2412;
+  --ans-green-fg: #7cc283;
+  --ans-amber: #e0a44a;
+  --ans-amber-bg: #2a1d08;
+  --ans-red: #ef6b6b;
+  --ans-red-bg: #2c1010;
+  --ans-blue: #6aa6ff;
+  --ans-blue-bg: #0d1a2e;
+  --ans-accent: #8b8cf6;      /* 図の強調の枠（紫） */
+  --ans-accent-bg: #1e1e2e;
+  --ans-teal: #4f9e8f;        /* 図の強調の枠（緑青） */
+  --ans-teal-bg: #1b2624;
+  /* グラフの色（dataviz スキルの検証済みの順番。黒の背景で全部の検査を通過。2026-12-01） */
+  --ans-series-1: #338ced;
+  --ans-series-2: #e76624;
+  --ans-series-3: #00a888;
+  --ans-series-4: #d28e05;
+  color-scheme: dark;
+}
+
+[data-ans-theme="light"] {
+  --ans-bg: #ffffff;
+  --ans-fg: #0d0d0d;
+  --ans-muted: #5d5d5d;
+  --ans-faint: #8f8f8f;
+  --ans-line: #ececec;
+  --ans-border: #e3e3e3;
+  --ans-card: #f4f4f4;
+  --ans-code: #f7f7f7;
+  --ans-inner: #ebebeb;
+  --ans-chip: #e3e3e3;
+  --ans-btn-bg: #0d0d0d;
+  --ans-btn-fg: #ffffff;
+  --ans-green: #2f9a3e;
+  --ans-green-bg: #e6f4e8;
+  --ans-green-fg: #237a31;
+  --ans-amber: #a86400;
+  --ans-amber-bg: #fbf0dc;
+  --ans-red: #c7372f;
+  --ans-red-bg: #fbe7e5;
+  --ans-blue: #1f6fe0;
+  --ans-blue-bg: #e6f0fd;
+  --ans-accent: #5b5bd6;
+  --ans-accent-bg: #efeffd;
+  --ans-teal: #2c7a6c;
+  --ans-teal-bg: #e7f3f1;
+  /* グラフの色（白では 2〜4 が 3:1 未満なので、グラフには必ず「数字で見る」の表を付ける） */
+  --ans-series-1: #257de0;
+  --ans-series-2: #f47230;
+  --ans-series-3: #00b894;
+  --ans-series-4: #f2a600;
+  color-scheme: light;
+}
+
+/* ---------- 大きさと角の丸みのトークン（2026-12-01。shadcn と同じ「決まった値に名前を付けて、それだけ使う」考え方）
+ * 値は ChatGPT の画面を測ったもの。変えるときはここだけ直す。部品の中に新しい数字を書かない。
+ */
+:root {
+  /* 文字の大きさ（iPhone・iPad の標準の段階） */
+  --ans-text-title1: 28px;   /* 大見出し */
+  --ans-text-title2: 22px;   /* 見出し */
+  --ans-text-title3: 20px;   /* 小見出し・大きい番号 */
+  --ans-text-body: 17px;     /* 本文・項目の題 */
+  --ans-text-callout: 16px;  /* 表 */
+  --ans-text-subhead: 15px;  /* 補足 */
+  --ans-text-code: 14px;     /* コード */
+  --ans-text-footnote: 13px; /* 小さい文字・札 */
+  /* 大きい図・手順の番号だけの大きさ（ChatGPT の図を測った値） */
+  --ans-text-node: 23px;     /* 大きい図の箱の題 */
+  --ans-text-step-num: 21px; /* 手順の番号 */
+  --ans-text-group: 19px;    /* 大きい図のまとまりの題 */
+  --ans-text-node-sub: 18px; /* 大きい図の補足・帯 */
+  /* 角の丸み */
+  --ans-radius-xl: 20px;     /* 大きいカード */
+  --ans-radius-lg: 16px;     /* 図の箱 */
+  --ans-radius-md: 14px;     /* 注意・選択肢・折りたたみの中 */
+  --ans-radius-sm: 12px;     /* 中の箱・コード */
+  --ans-radius-xs: 10px;     /* 番号の枠 */
+  --ans-radius-2xs: 8px;     /* アイコンのボタン */
+  --ans-radius-3xs: 6px;     /* 文中のコード */
+  --ans-radius-pill: 999px;  /* ボタン・タブ・札 */
+}
+
+/* ---------- 土台 ---------- */
+.ans {
+  --ans-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --ans-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  background: var(--ans-bg);
+  color: var(--ans-fg);
+  font-family: var(--ans-font);
+  font-size: var(--ans-text-body);
+  line-height: 1.42;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.ans *, .ans *::before, .ans *::after { box-sizing: border-box; }
+.ans-page { max-width: 744px; margin: 0 auto; padding: 32px 24px 96px; }
+@media (max-width: 520px) { .ans-page { padding: 24px 16px 72px; } }
+
+.ans a { color: inherit; }
+.ans a.ans-btn { color: var(--ans-btn-fg); }
+.ans a.ans-btn.secondary { color: var(--ans-fg); }
+.ans code {
+  font-family: var(--ans-mono);
+  font-size: 0.875em;
+  background: var(--ans-inner);
+  border-radius: var(--ans-radius-3xs);
+  padding: 0.1em 0.38em;
+}
+.ans strong { font-weight: 600; }
+
+/* ---------- 文字の大きさ ---------- */
+.ans-h1 { font-size: var(--ans-text-title1); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.ans-lead { font-size: var(--ans-text-body); line-height: 1.5; margin: 12px 0 0; }
+.ans-h2 { font-size: var(--ans-text-title2); line-height: 1.3; font-weight: 700; letter-spacing: -0.005em; margin: 0; }
+.ans-title { font-size: var(--ans-text-body); line-height: 1.4; font-weight: 600; margin: 0; }
+.ans-text { font-size: var(--ans-text-body); line-height: 1.42; margin: 0; }
+.ans-small { font-size: var(--ans-text-subhead); line-height: 1.45; }
+.ans-caption { font-size: var(--ans-text-footnote); line-height: 1.45; color: var(--ans-muted); }
+.ans-muted { color: var(--ans-muted); }
+.ans-eyebrow { font-size: var(--ans-text-footnote); line-height: 1.4; color: var(--ans-muted); letter-spacing: 0.03em; text-transform: uppercase; }
+
+/* ---------- 並び ---------- */
+.ans-stack > * + * { margin-top: 12px; }
+.ans-section { margin-top: 44px; }
+.ans-section:first-child { margin-top: 32px; }
+.ans-section > .ans-h2 + .ans-intro { margin-top: 10px; }
+.ans-section > .ans-h2 + .ans-body,
+.ans-section > .ans-intro + .ans-body { margin-top: 18px; }
+.ans-intro { font-size: var(--ans-text-body); line-height: 1.42; margin: 0; }
+.ans-body > * + * { margin-top: 16px; }
+
+/* ---------- 箇条書き ---------- */
+.ans-bullets { margin: 0; padding-left: 1.25em; }
+.ans-bullets li { line-height: 1.42; padding-left: 0.2em; }
+.ans-bullets li + li { margin-top: 8px; }
+.ans-bullets li::marker { color: var(--ans-fg); }
+
+/* ---------- 項目のリスト（区切り線で分ける） ---------- */
+.ans-rows > .ans-row { padding: 24px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-rows > .ans-row:first-child { padding-top: 4px; }
+.ans-rows > .ans-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+
+/* 左に絵、右に説明（絵が無ければ説明だけ） */
+.ans-media { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 18px; align-items: start; }
+.ans-media.no-image { grid-template-columns: minmax(0, 1fr); }
+.ans-media-img { width: 156px; aspect-ratio: 156 / 116; border-radius: var(--ans-radius-lg); overflow: hidden; background: var(--ans-card); border: 1px solid var(--ans-border); }
+.ans-media-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 画像を題の下に大きく（サイトのスクショなど。2026-12-01） */
+.ans-media.below { display: block; }
+.ans-media-shot { margin-top: 12px; aspect-ratio: 16 / 9; border-radius: var(--ans-radius-lg); overflow: hidden; background: var(--ans-card); border: 1px solid var(--ans-border); }
+.ans-media-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.ans-media-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ans-media .ans-sub { margin-top: 4px; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-media .ans-desc { margin-top: 8px; }
+.ans-media .ans-links { margin-top: 8px; }
+@media (max-width: 520px) {
+  .ans-media { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .ans-media-img { width: 96px; border-radius: var(--ans-radius-sm); }
+}
+
+/* リンク（点線の下線＋↗） */
+.ans-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--ans-text-body); }
+.ans-link { text-decoration: none; border-bottom: 1px dotted currentColor; padding-bottom: 1px; }
+.ans-link::after { content: " ↗"; font-size: 0.85em; }
+.ans-links .ans-dot { color: var(--ans-muted); }
+
+/* 小さな札 */
+.ans-tag { display: inline-flex; align-items: center; gap: 4px; font-size: var(--ans-text-footnote); line-height: 1; padding: 6px 8px; border-radius: var(--ans-radius-3xs); background: var(--ans-chip); color: var(--ans-fg); font-weight: 500; white-space: nowrap; }
+.ans-tag.green { background: var(--ans-green-bg); color: var(--ans-green-fg); }
+.ans-tag.amber { background: var(--ans-amber-bg); color: var(--ans-amber); }
+.ans-tag.red { background: var(--ans-red-bg); color: var(--ans-red); }
+.ans-tag.blue { background: var(--ans-blue-bg); color: var(--ans-blue); }
+.ans-tag.quiet { background: transparent; padding: 0; color: var(--ans-muted); font-weight: 400; }
+
+/* ---------- 表（横線だけ） ---------- */
+.ans-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ans-table { width: 100%; border-collapse: collapse; font-size: var(--ans-text-callout); line-height: 1.45; }
+.ans-table th { text-align: left; font-weight: 600; padding: 0 16px 12px 0; border-bottom: 1px solid var(--ans-line); white-space: nowrap; }
+.ans-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--ans-line); vertical-align: top; }
+.ans-table tr:last-child td { border-bottom: 0; }
+.ans-table th:last-child, .ans-table td:last-child { padding-right: 0; }
+
+/* 評価（★ か 棒） */
+.ans-rating { display: inline-flex; gap: 2px; letter-spacing: 1px; white-space: nowrap; }
+.ans-rating.bar { gap: 3px; align-items: center; }
+.ans-rating.bar i { display: inline-block; width: 6px; height: 14px; border-radius: 2px; background: var(--ans-muted); }
+.ans-rating.bar i.off { background: var(--ans-inner); }
+
+/* ---------- 番号つきの手順（枠の数字＋題＋説明） ---------- */
+.ans-steps > .ans-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-steps > .ans-step:first-child { padding-top: 4px; }
+.ans-steps > .ans-step:last-child { border-bottom: 0; padding-bottom: 4px; }
+.ans-step-num { width: 40px; height: 40px; border-radius: var(--ans-radius-xs); border: 1px solid var(--ans-border); display: grid; place-items: center; font-size: var(--ans-text-step-num); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ans-step .ans-title { margin-top: 2px; }
+.ans-step .ans-small { margin-top: 4px; color: var(--ans-muted); }
+/* 縦の線でつなぐ形（カードの中の手順） */
+.ans-steps.linked > .ans-step { border-bottom: 0; padding: 0; position: relative; }
+.ans-steps.linked > .ans-step + .ans-step { margin-top: 30px; }
+.ans-steps.linked > .ans-step + .ans-step::before { content: ""; position: absolute; left: 20px; top: -24px; height: 18px; border-left: 1px solid var(--ans-border); }
+
+/* ---------- 課題の一覧（大きいグレーの番号） ---------- */
+.ans-issue { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ans-issue-num { font-size: var(--ans-text-title3); line-height: 1.35; color: var(--ans-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ans-issue .ans-small { margin-top: 6px; }
+.ans-issue .ans-tagline { margin-top: 6px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+
+/* ---------- カード ---------- */
+.ans-card { background: var(--ans-card); border-radius: var(--ans-radius-xl); padding: 20px 20px; }
+.ans-card.outline { background: transparent; border: 1px solid var(--ans-border); }
+.ans-card-head { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--ans-line); }
+.ans-card-head .ans-h1 { font-size: var(--ans-text-title1); margin-top: 6px; }
+.ans-card-head .ans-sub { margin-top: 10px; color: var(--ans-muted); font-size: var(--ans-text-body); }
+.ans-inner { background: var(--ans-inner); border-radius: var(--ans-radius-sm); padding: 14px 16px; }
+
+/* 進み具合 */
+.ans-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.ans-progress-head .ans-title { font-size: var(--ans-text-body); }
+.ans-check { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: var(--ans-text-body); line-height: 1.4; }
+.ans-check-mark { width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.ans-check-mark.done { background: var(--ans-green); color: #000; }
+.ans-check-mark.doing { background: transparent; border: 2px solid var(--ans-amber); }
+.ans-check-mark.blocked { background: var(--ans-red); color: #000; }
+.ans-check-mark.todo { background: var(--ans-faint); opacity: 0.75; }
+.ans-check-mark svg { width: 13px; height: 13px; }
+.ans-check-label { flex: 1; min-width: 0; }
+.ans-check.todo .ans-check-label { color: var(--ans-muted); }
+.ans-check-status { font-size: var(--ans-text-footnote); color: var(--ans-muted); white-space: nowrap; }
+
+/* ---------- 図（箱を線でつなぐ） ---------- */
+.ans-flow { display: flex; flex-direction: column; align-items: stretch; }
+.ans-node { border: 1px solid var(--ans-border); background: var(--ans-inner); border-radius: var(--ans-radius-lg); padding: 14px 16px; text-align: center; }
+.ans-node.plain { background: var(--ans-card); }
+.ans-node.accent { border: 2px solid var(--ans-accent); background: var(--ans-accent-bg); }
+.ans-node.teal { border: 2px solid var(--ans-teal); background: var(--ans-teal-bg); }
+.ans-node.group { text-align: left; background: transparent; }
+.ans-node-icon { display: grid; place-items: center; margin-bottom: 8px; color: var(--ans-fg); }
+.ans-node-title { font-size: var(--ans-text-node); font-weight: 700; line-height: 1.3; }
+.ans-node-sub { font-size: var(--ans-text-node-sub); color: var(--ans-muted); margin-top: 4px; }
+.ans-node.group > .ans-node-title { font-size: var(--ans-text-group); margin-bottom: 12px; }
+.ans-node.group > .ans-flow { margin-top: 4px; }
+.ans-arrow { display: flex; flex-direction: column; align-items: center; padding: 6px 0; color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+.ans-arrow::before { content: ""; width: 1px; height: 22px; background: var(--ans-muted); }
+.ans-arrow::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--ans-muted); border-bottom: 1.5px solid var(--ans-muted); transform: rotate(45deg); margin-top: -7px; }
+.ans-arrow .ans-arrow-label { order: 3; margin-top: 4px; }
+.ans-flow > .ans-node + .ans-node,
+.ans-flow > .ans-node + .ans-node-row,
+.ans-flow > .ans-node-row + .ans-node,
+.ans-flow > .ans-node-row + .ans-node-row { margin-top: 12px; }
+.ans-node.bar { padding: 12px 16px; }
+.ans-node.bar .ans-node-title { font-size: var(--ans-text-node-sub); font-weight: 500; }
+/* 小さい図（Flow の size "small"）。ChatGPT の「推奨インフラ構成」を重ねて測った値（2026-12-01） */
+.ans-flow.small .ans-node { padding: 13px 16px; }
+.ans-flow.small .ans-node-icon { margin-bottom: 14px; }
+.ans-flow.small .ans-arrow { padding: 10px 0 8px; }
+.ans-flow.small .ans-arrow::before { height: 12px; }
+.ans-flow.small .ans-node-icon svg { width: 20px; height: 20px; }
+.ans-flow.small .ans-node-title { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-flow.small .ans-node-sub { font-size: var(--ans-text-footnote); margin-top: 6px; }
+.ans-flow.small .ans-node.group > .ans-node-title { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-flow.small .ans-node.group > .ans-node-title svg { width: 20px; height: 20px; }
+.ans-flow.small .ans-node.bar .ans-node-title { font-size: var(--ans-text-subhead); font-weight: 400; }
+.ans-flow.small .ans-arrow { font-size: var(--ans-text-footnote); }
+.ans-node-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+@media (max-width: 520px) { .ans-node-row { grid-auto-flow: row; } }
+
+/* ---------- コード・ファイル ---------- */
+.ans-code { background: var(--ans-code); border-radius: var(--ans-radius-xl); padding: 16px 16px 18px; }
+.ans-code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: var(--ans-text-footnote); font-weight: 500; }
+.ans-code pre { margin: 0; font-family: var(--ans-mono); font-size: var(--ans-text-code); line-height: 1.45; color: var(--ans-muted); white-space: pre; overflow-x: auto; }
+.ans-icon-btn { appearance: none; background: none; border: 0; color: var(--ans-fg); padding: 4px; border-radius: var(--ans-radius-2xs); cursor: pointer; display: inline-grid; place-items: center; }
+.ans-icon-btn:hover { background: var(--ans-inner); }
+.ans-file { background: var(--ans-card); border-radius: var(--ans-radius-xl); padding: 18px 18px; }
+.ans-file-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; }
+.ans-file-icon { color: var(--ans-fg); display: grid; place-items: center; }
+.ans-file .ans-title { font-size: var(--ans-text-body); }
+.ans-file .ans-small { color: var(--ans-muted); margin-top: 2px; }
+.ans-file .ans-btn { margin-top: 16px; width: 100%; }
+
+/* ---------- ボタン・選択 ---------- */
+.ans-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: var(--ans-radius-pill); font: inherit; font-size: var(--ans-text-body); font-weight: 500; cursor: pointer; border: 1px solid transparent; background: var(--ans-btn-bg); color: var(--ans-btn-fg); }
+.ans-btn.secondary { background: transparent; color: var(--ans-fg); border-color: var(--ans-border); }
+.ans-btn:active { transform: translateY(1px); }
+.ans-choices { display: grid; gap: 10px; }
+.ans-choice { appearance: none; text-align: left; width: 100%; font: inherit; color: var(--ans-fg); background: transparent; border: 1px solid var(--ans-border); border-radius: var(--ans-radius-md); padding: 12px 14px; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ans-choice[aria-checked="true"] { border-color: var(--ans-fg); background: var(--ans-inner); }
+.ans-choice-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ans-muted); margin-top: 2px; display: grid; place-items: center; }
+.ans-choice[aria-checked="true"] .ans-choice-dot { border-color: var(--ans-fg); }
+.ans-choice[aria-checked="true"] .ans-choice-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ans-fg); }
+.ans-choice-label { font-size: var(--ans-text-body); font-weight: 600; line-height: 1.4; }
+.ans-choice-desc { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+.ans-ask > * + * { margin-top: 14px; }
+.ans-ask .ans-q { font-size: var(--ans-text-body); font-weight: 600; }
+.ans-ask .ans-hint { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 4px; }
+
+/* ---------- お知らせ（注意など） ---------- */
+.ans-note { border-radius: var(--ans-radius-md); padding: 14px 16px; background: var(--ans-card); display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ans-note-icon { margin-top: 2px; }
+.ans-note.warning .ans-note-icon { color: var(--ans-amber); }
+.ans-note.danger .ans-note-icon { color: var(--ans-red); }
+.ans-note.info .ans-note-icon { color: var(--ans-blue); }
+.ans-note.success .ans-note-icon { color: var(--ans-green); }
+.ans-note-title { font-weight: 600; font-size: var(--ans-text-body); }
+.ans-note-text { font-size: var(--ans-text-body); line-height: 1.42; }
+.ans-note-title + .ans-note-text { margin-top: 2px; }
+
+/* ---------- 並べるカード（題と一言） ---------- */
+.ans-grid { display: grid; grid-template-columns: repeat(var(--ans-cols, 2), minmax(0, 1fr)); gap: 24px 16px; }
+@media (max-width: 520px) { .ans-grid { grid-template-columns: minmax(0, 1fr); } }
+.ans-tile .ans-eyebrow { margin-bottom: 6px; }
+.ans-tile-visual { border-radius: var(--ans-radius-xl); background: var(--ans-card); border: 1px solid var(--ans-border); aspect-ratio: 16 / 10; display: grid; place-items: center; margin-bottom: 14px; color: var(--ans-muted); overflow: hidden; }
+.ans-tile-visual img { width: 100%; height: 100%; object-fit: cover; }
+.ans-tile .ans-title { font-size: var(--ans-text-title2); font-weight: 600; }
+.ans-tile .ans-small { color: var(--ans-muted); margin-top: 4px; font-size: var(--ans-text-body); }
+
+.ans-divider { border: 0; border-top: 1px solid var(--ans-line); margin: 8px 0; }
+
+/* ---------- 折りたたみ（詳しく・検証ログ） ---------- */
+.ans-details { border-top: 1px solid var(--ans-line); padding-top: 14px; }
+.ans-details summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-details summary::-webkit-details-marker { display: none; }
+.ans-details summary::after { content: "＋"; font-size: var(--ans-text-callout); }
+.ans-details[open] summary::after { content: "－"; }
+.ans-details pre { margin: 12px 0 0; font-family: var(--ans-mono); font-size: var(--ans-text-footnote); line-height: 1.5; color: var(--ans-muted); white-space: pre-wrap; background: var(--ans-code); border-radius: var(--ans-radius-md); padding: 14px 16px; }
+
+/* ---------------------------------------------------------------- 見出しのタブ（2026-12-01 あずまの希望）
+ * 「すべて」＋各見出し。丸いチップを横に並べ、はみ出したら横にスクロール。選んだタブは白地に黒い文字。
+ * <div class="ans-tabs" role="tablist"><button class="ans-tab" role="tab" aria-selected="true">すべて</button>…</div>
+ */
+.ans [hidden] { display: none !important; }
+.ans-tabs {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 12px 0; margin: 0;
+}
+.ans-tabs::-webkit-scrollbar { display: none; }
+.ans-tab {
+  flex: none; appearance: none; cursor: pointer; font: inherit; font-size: var(--ans-text-subhead); line-height: 1;
+  height: 36px; padding: 0 16px; border-radius: var(--ans-radius-pill);
+  border: 1px solid var(--ans-border); background: transparent; color: var(--ans-muted);
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.ans-tab:hover { color: var(--ans-fg); border-color: var(--ans-chip); }
+.ans-tab[aria-selected="true"] { background: var(--ans-btn-bg); color: var(--ans-btn-fg); border-color: var(--ans-btn-bg); }
+.ans-tab:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- 追加の Component（2026-12-01）
+ * グラフ・タイムライン・ToDo・数字カード・キーと値・前後の画像。手本は shadcn の Chart・Trace・Checkbox・Card・Item・Aspect Ratio。
+ */
+.ans .num { font-variant-numeric: tabular-nums; }
+
+/* グラフ（dataviz：線は 2px、棒は 24px まで・上の端だけ 4px の丸み、目盛りと線は控えめ、色の付いた文字は使わない） */
+.ans-chart { margin: 0; }
+.ans-chart + .ans-chart { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--ans-line); }
+.ans-chart-title { font-size: var(--ans-text-body); font-weight: 600; line-height: 1.4; }
+.ans-chart .ans-legend { margin-top: 8px; }
+.ans-chart-plot { position: relative; margin-top: 12px; }
+.ans-chart-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ans-chart-grid { stroke: var(--ans-line); stroke-width: 1; }
+.ans-chart-base { stroke: var(--ans-border); stroke-width: 1; }
+.ans-chart-cross { stroke: var(--ans-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.ans-chart-tick { fill: var(--ans-muted); font-size: var(--ans-text-footnote); font-family: var(--ans-font); font-variant-numeric: tabular-nums; }
+.ans-chart-label { fill: var(--ans-fg); font-size: var(--ans-text-footnote); font-family: var(--ans-font); }
+.ans-chart-ring { stroke: var(--ans-bg); stroke-width: 2; }
+.ans-chart-tip {
+  position: absolute; top: 0; transform: translateX(-50%); pointer-events: none; z-index: 2;
+  min-width: 140px; padding: 8px 10px; border-radius: var(--ans-radius-sm);
+  background: var(--ans-card); border: 1px solid var(--ans-border); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  font-size: var(--ans-text-footnote);
+}
+.ans-chart-tip-title { color: var(--ans-muted); margin-bottom: 4px; }
+.ans-chart-tip-row { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
+.ans-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ans-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.ans-legend-value { color: var(--ans-fg); }
+.ans-chart-note { margin-top: 10px; font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-chart-table { margin-top: 10px; }
+.ans-chart-table .ans-table { margin-top: 8px; }
+.ans-table .num, .ans-table th.num { text-align: right; }
+.ans-hbars { display: grid; gap: 10px; margin-top: 12px; }
+.ans-hbar { display: grid; grid-template-columns: minmax(80px, 28%) 1fr auto; gap: 12px; align-items: center; font-size: var(--ans-text-subhead); }
+.ans-hbar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ans-hbar-track { display: block; height: 16px; }
+.ans-hbar-fill { display: block; height: 100%; background: var(--ans-series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.ans-hbar-value { color: var(--ans-muted); }
+.ans-share { margin-top: 12px; display: grid; gap: 10px; }
+.ans-share-bar { display: flex; gap: 2px; height: 28px; }
+.ans-share-bar > span { display: block; min-width: 4px; border-radius: 4px; }
+
+/* タイムライン（日時が先。縦の線に点） */
+.ans-timeline { list-style: none; margin: 0; padding: 0; }
+.ans-tl-item { position: relative; padding: 0 0 22px 28px; }
+.ans-tl-item::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: -2px; width: 1px; background: var(--ans-border); }
+.ans-tl-item:last-child { padding-bottom: 0; }
+.ans-tl-item:last-child::before { display: none; }
+.ans-tl-dot { position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--ans-muted); box-shadow: 0 0 0 3px var(--ans-bg); }
+.ans-tl-item.now .ans-tl-dot { background: var(--ans-green); }
+.ans-tl-item.next .ans-tl-dot { background: transparent; border: 1.5px solid var(--ans-muted); }
+.ans-tl-time { font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-tl-title { font-size: var(--ans-text-body); font-weight: 600; margin-top: 2px; }
+.ans-tl-item.next .ans-tl-title { color: var(--ans-muted); font-weight: 500; }
+.ans-tl-body { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+
+/* ToDo（相手が1つずつ済ませる。押すと印が付く。この画面の中だけ） */
+.ans-todo { border: 1px solid var(--ans-border); border-radius: var(--ans-radius-lg); padding: 14px 16px; }
+.ans-todo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.ans-todo-title { font-weight: 600; }
+.ans-todo-count { font-size: var(--ans-text-footnote); color: var(--ans-muted); }
+.ans-todo ul { list-style: none; margin: 0; padding: 0; }
+.ans-todo-item { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 8px 0; }
+.ans-todo-item + .ans-todo-item { border-top: 1px solid var(--ans-line); }
+.ans-todo-box {
+  appearance: none; width: 20px; height: 20px; margin-top: 2px; padding: 0; cursor: pointer;
+  display: grid; place-items: center; border-radius: var(--ans-radius-3xs);
+  border: 1.5px solid var(--ans-muted); background: transparent; color: var(--ans-btn-fg);
+}
+.ans-todo-box[aria-checked="true"] { background: var(--ans-fg); border-color: var(--ans-fg); }
+.ans-todo-box:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-todo-label.done { color: var(--ans-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.ans-todo-note { font-size: var(--ans-text-subhead); color: var(--ans-muted); margin-top: 2px; }
+
+/* 数字カード（何の数字か → 数字 → 比べる相手と良し悪し。色だけにせず矢印と符号も） */
+.ans-stat { background: var(--ans-card); border-radius: var(--ans-radius-lg); padding: 14px 16px 16px; }
+.ans-stat-label { font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+.ans-stat-value { font-size: var(--ans-text-title1); font-weight: 600; line-height: 1.2; margin-top: 4px; letter-spacing: -0.01em; }
+.ans-stat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; font-size: var(--ans-text-footnote); }
+.ans-stat-delta { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.ans-stat-delta.good { color: var(--ans-green); }
+.ans-stat-delta.bad { color: var(--ans-red); }
+.ans-stat-delta.neutral { color: var(--ans-muted); }
+.ans-stat-note { color: var(--ans-muted); }
+
+/* キーと値（1つの物の属性。左に項目名、右に値。線だけで区切る） */
+.ans-kv { margin: 0; }
+.ans-kv-row { display: grid; grid-template-columns: minmax(96px, 32%) 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ans-line); }
+.ans-kv-row:first-child { border-top: 1px solid var(--ans-line); }
+.ans-kv dt { color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+.ans-kv dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .ans-kv-row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* 前と後の画像（2026-12-01 あずまの希望：重ねて、縦の線を左右にドラッグして比べる。手本は shadcn の Aspect Ratio） */
+.ans-ba { margin: 0; }
+.ans-ba-compare {
+  position: relative; overflow: hidden; border: 1px solid var(--ans-border); border-radius: var(--ans-radius-sm);
+  background: var(--ans-card); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.ans-ba-img { display: block; width: 100%; height: auto; pointer-events: none; }
+.ans-ba-top { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left top; }
+.ans-ba-tag { position: absolute; top: 10px; pointer-events: none; }
+.ans-ba-tag.left { left: 10px; }
+.ans-ba-tag.right { right: 10px; }
+.ans-ba-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ans-fg); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.ans-ba-line:focus-visible { outline: none; }
+.ans-ba-line:focus-visible .ans-ba-handle { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-ba-handle {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 36px; height: 36px; border-radius: var(--ans-radius-pill); display: grid; place-items: center;
+  background: var(--ans-btn-bg); color: var(--ans-btn-fg); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.ans-ba-missing { padding: 40px 16px; text-align: center; color: var(--ans-muted); font-size: var(--ans-text-subhead); border: 1px solid var(--ans-border); border-radius: var(--ans-radius-sm); }
+.ans-ba-caption { margin-top: 10px; font-size: var(--ans-text-subhead); color: var(--ans-muted); }
+
+/* 表の「前」などの列を控えめに（Table の dim。2026-12-01 あずまの希望：前を少し小さく薄く） */
+.ans-table th.dim, .ans-table td.dim { color: var(--ans-muted); font-size: var(--ans-text-subhead); }
+
+/* コピーのボタン（押したら分かるマイクロインタラクション。2026-12-01 あずまの希望）
+ * アイコンがコピー → チェックに回りながら替わり、左に「コピーした」がふわっと出る。1.6秒で戻る。動きを減らす設定なら動かさない。
+ */
+.ans-copy {
+  appearance: none; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ans-muted);
+  display: inline-flex; align-items: center; flex-direction: row-reverse; gap: 6px; padding: 4px 6px; border-radius: var(--ans-radius-2xs);
+  transition: color .15s, background-color .15s;
+}
+.ans-copy:hover { color: var(--ans-fg); background: var(--ans-inner); }
+.ans-copy:focus-visible { outline: 2px solid var(--ans-accent); outline-offset: 2px; }
+.ans-copy:active .ans-copy-icon { transform: scale(0.86); }
+.ans-copy-icon { position: relative; width: 18px; height: 18px; display: inline-block; transition: transform .12s ease-out; }
+.ans-copy-a, .ans-copy-b { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.ans-copy-b { opacity: 0; transform: scale(.4) rotate(-90deg); }
+.ans-copy.done, .ans-copy.done:hover { color: var(--ans-green); }
+.ans-copy.fail, .ans-copy.fail:hover { color: var(--ans-red); }
+.ans-copy.done .ans-copy-a, .ans-copy.fail .ans-copy-a { opacity: 0; transform: scale(.4) rotate(90deg); }
+.ans-copy.done .ans-copy-b, .ans-copy.fail .ans-copy-b { opacity: 1; transform: none; }
+.ans-copy-text { font-size: var(--ans-text-footnote); font-weight: 500; white-space: nowrap; max-width: 0; overflow: hidden; opacity: 0; transform: translateX(6px); transition: max-width .25s ease, opacity .2s ease, transform .25s ease; }
+.ans-copy.done .ans-copy-text, .ans-copy.fail .ans-copy-text { max-width: 12em; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ans-copy-a, .ans-copy-b, .ans-copy-text, .ans-copy-icon { transition: none; }
+}
+
+[data-ans-theme="dark"]{--ink:var(--ans-fg);--muted:var(--ans-muted);--edge:var(--ans-faint);--accent:var(--ans-teal);--danger:var(--ans-red)}
+[data-ans-theme="light"]{--ink:var(--ans-fg);--muted:var(--ans-muted);--edge:var(--ans-faint);--accent:var(--ans-teal);--danger:var(--ans-red)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ans-bg);line-break:strict}
+.rh-top{position:sticky;top:0;z-index:10;background:var(--ans-bg);border-bottom:1px solid var(--ans-line)}
+.rh-top-in{max-width:744px;margin:0 auto;padding:8px 24px;display:flex;gap:8px;align-items:center}
+@media (max-width:520px){.rh-top-in{padding:8px 16px}}
+.ans-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 0}
+.ans-tabs::-webkit-scrollbar{display:none}
+.ans-tab{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--ans-muted);font:inherit;font-size:var(--ans-text-subhead);cursor:pointer;white-space:nowrap}
+.ans-tab[aria-selected="true"]{background:var(--ans-chip);color:var(--ans-fg);font-weight:600}
+.ans-tab:focus-visible,.rh-theme:focus-visible{outline:2px solid var(--ans-fg);outline-offset:2px}
+.rh-theme{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--ans-border);background:transparent;color:var(--ans-fg);cursor:pointer;font-size:16px}
+.ans-page h1.ans-h1{word-break:auto-phrase;text-wrap:balance}
+.rh-meta{margin-top:10px}
+.ans-section h2.ans-h2,.ans-section h3{word-break:auto-phrase;text-wrap:balance}
+.ans-section h3{font-size:var(--ans-text-title3);line-height:1.35;font-weight:700;margin:32px 0 0}
+.ans-body > h3:first-child{margin-top:0}
+.ans-body p,.ans-body li{line-height:1.6}
+.ans-body ul,.ans-body ol{padding-left:1.3em;margin:0}
+.ans-body li+li{margin-top:6px}
+.ans-body a{color:var(--ans-fg);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;overflow-wrap:anywhere}
+.ans-body code{font-family:var(--ans-mono);font-size:.88em;background:var(--ans-chip);padding:1px 5px;border-radius:5px}
+.ans-body pre code{background:none;padding:0}
+.ans-body figure.ans-card{margin:0}
+.ans-body figure.ans-card figcaption{margin-top:12px}
+.ans-body figure.ans-card svg{display:block}
+@media (orientation:portrait){.ans-body figure.ans-card{margin-inline:-16px;border-radius:0}}
+.ans-table td,.ans-table th{font-size:var(--ans-text-callout)}
+.ans-table td strong{white-space:nowrap}
+li.task{list-style:none;margin-left:-1.3em}li.task input{margin-right:8px}
+.ans-details pre{margin-top:12px}
+.rh-one .ans-section{margin-top:32px}
+</style></head><body class="ans"><div class="rh-top"><div class="rh-top-in"><div class="ans-tabs" role="tablist" aria-label="見出し"><button type="button" role="tab" class="ans-tab" data-tab="all">すべて</button><button type="button" role="tab" class="ans-tab" data-tab="0" title="1. 結論">1. 結論</button><button type="button" role="tab" class="ans-tab" data-tab="1" title="2. 撮り方">2. 撮り方</button><button type="button" role="tab" class="ans-tab" data-tab="2" title="3. 作った Pattern">3. 作った Pattern</button><button type="button" role="tab" class="ans-tab" data-tab="3" title="4. 既存の36件に付けた実例">4. 既存の36件に付けた実</button><button type="button" role="tab" class="ans-tab" data-tab="4" title="5. 実例ごとの読み取り">5. 実例ごとの読み取り</button><button type="button" role="tab" class="ans-tab" data-tab="5" title="6. ほかの柱へのメモ">6. ほかの柱へのメモ</button><button type="button" role="tab" class="ans-tab" data-tab="6" title="7. Pattern にしなかったもの">7. Pattern にしな</button><button type="button" role="tab" class="ans-tab" data-tab="7" title="8. まだのこと">8. まだのこと</button></div><button type="button" class="rh-theme" aria-label="テーマを切り替える">☾</button></div></div><main class="ans-page"><header><h1 class="ans-h1">情報デザインの柱 フェーズ1：実例15件の読み取りと Pattern</h1><p class="ans-caption rh-meta">書いた人：クラやん（Claude Code・クラウド）／2026-12-12。指示は <code>prompts/info-design-phase-1.md</code>。この Markdown が AI 用の正本で、人間用の <code>research/info-design-phase-1.html</code> は <code>scripts/research_html.py</code> で同じ中身から作った。</p></header><div class="rh-sections"><section class="ans-section" aria-labelledby="s0"><h2 class="ans-h2" id="s0">1. 結論</h2><p class="ans-intro">Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）で撮って読み、情報デザインの4つの枝（構造・レイアウト・セクション・UI 要素）に Pattern を35件足した。31件は2サイト以上に実例がある（<code>review</code>）、4件は1サイトだけだがよく使われる定番（<code>draft</code>）。既存の36件のうち12件に Web の実例を付け、36件すべての <code>summary</code>・<code>why</code> を埋めた。<code>stable</code> にするのは、あずまが見て OK を出してから。</p><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>枝</th>
+<th>ファイル</th>
+<th>件数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>構造（IA）</td>
+<td><code>data/info/ia.v0.json</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>レイアウト</td>
+<td><code>data/info/layout.v0.json</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>セクション</td>
+<td><code>data/info/section.v0.json</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td>UI 要素</td>
+<td><code>data/info/ui.v0.json</code></td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="ans-section" aria-labelledby="s1"><h2 class="ans-h2" id="s1">2. 撮り方</h2><p class="ans-intro">最近のサイトは、スクロールで出てくる演出・画面に貼り付く要素・中の箱だけがスクロールする作りが多く、ページ全体のキャプチャが欠けやすい。そこで1つの幅につき4つの候補を撮り、一番欠けの少ない1枚を自動で選んだ（あずまの決定 2026-12-12：回避策 A＋B＋C、リポジトリに置くのは選ばれた1枚だけ）。道具は <code>scripts/capture_references.py</code>、選んだ候補と理由は各 <code>references/&lt;id&gt;/meta.json</code> の <code>views.&lt;幅&gt;.chosen</code> にある。</p><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>候補</th>
+<th>撮り方</th>
+<th>向いているページ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stitched</td>
+<td>1画面ずつ撮りながら下まで送り、位置に合わせて繋ぐ</td>
+<td>スクロールで中身が出てくるページ</td>
+</tr>
+<tr>
+<td>full</td>
+<td>下まで送ったあと上に戻し、ページ全体を1枚で撮る</td>
+<td>ふつうのページ（継ぎ目が無い）</td>
+</tr>
+<tr>
+<td>expanded</td>
+<td>中の箱の高さの制限と貼り付けを外して、ページ全体を撮る</td>
+<td>中の箱だけがスクロールするページ</td>
+</tr>
+<tr>
+<td>reduced</td>
+<td>ブラウザに「動きを減らす」を出させて撮る</td>
+<td>動きを減らす設定に対応したページ</td>
+</tr>
+</tbody>
+</table></div><p>選び方：</p><ol>
+<li>高さがページの高さの7割に満たない候補を外す（中の箱しか撮れていない）</li>
+<li>stitched は、コマの半分以上が同じ絵なら外す（貼り付いた大きな要素が全部を覆っている）。ほかの候補より短いときも外す</li>
+<li>残りから、ほぼ1色の横の帯（撮れていない部分の目安）が一番少ないものを選ぶ。差が 0.03 以内なら継ぎ目の無い順（full → reduced → expanded → stitched）。stitched は、貼り付いた要素が何度も写ったり演出の途中の絵が混ざったりしやすいので、ほかより 0.10 以上少ないときだけ選ぶ</li>
+</ol><p>撮り方を変えたら <code>uv run scripts/test_capture_references.py</code> を流す。手元の試し用のページ（固定のヘッダー・貼り付く横の列・スクロールで出る箱・中の箱）を4つの撮り方で撮り、どの候補にも写っているかを色で確かめる。2026-12-12 に、繋ぐために隠したヘッダーを戻さず全体のキャプチャから消える不具合を出したため、それを止める試験にした（その処理を外すと4件落ちることを確かめた）。</p><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>Raindrop id</th>
+<th>ページ</th>
+<th>デスクトップ</th>
+<th>スマホ</th>
+<th>高さ（デスクトップ / スマホ）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1955017955</td>
+<td>Rikoutaku（About）</td>
+<td>stitched</td>
+<td>stitched</td>
+<td>8920px / 7198px</td>
+</tr>
+<tr>
+<td>1787370724</td>
+<td>Marijana Pavlinić（Digital Stamp Collection）</td>
+<td>full</td>
+<td>full</td>
+<td>900px / 844px</td>
+</tr>
+<tr>
+<td>1668360679</td>
+<td>Malvah（Studio）</td>
+<td>full</td>
+<td>full</td>
+<td>13271px / 11013px</td>
+</tr>
+<tr>
+<td>1631885941</td>
+<td>Subtract Design Studio（Service）</td>
+<td>full</td>
+<td>full</td>
+<td>3831px / 4890px</td>
+</tr>
+<tr>
+<td>1631882354</td>
+<td>多摩美術大学（トップ）</td>
+<td>full</td>
+<td>full</td>
+<td>10862px / 7595px</td>
+</tr>
+<tr>
+<td>1631879085</td>
+<td>塚地建築（トップ）</td>
+<td>full</td>
+<td>full</td>
+<td>5707px / 6354px</td>
+</tr>
+<tr>
+<td>1631878784</td>
+<td>ium（実績の詳細）</td>
+<td>full</td>
+<td>full</td>
+<td>4821px / 3500px</td>
+</tr>
+<tr>
+<td>1631874701</td>
+<td>DESIGN STUDIO K（About）</td>
+<td>stitched</td>
+<td>stitched</td>
+<td>2965px / 2980px</td>
+</tr>
+<tr>
+<td>1652558156</td>
+<td>PARTY（トップ）</td>
+<td>stitched</td>
+<td>stitched</td>
+<td>32766px（切った） / 16383px（切った）</td>
+</tr>
+<tr>
+<td>1652558078</td>
+<td>Whatever（Team）</td>
+<td>full</td>
+<td>full</td>
+<td>8960px / 10430px</td>
+</tr>
+<tr>
+<td>1652558022</td>
+<td>Bascule（トップ）</td>
+<td>full</td>
+<td>full</td>
+<td>8911px / 7312px</td>
+</tr>
+<tr>
+<td>1631887314</td>
+<td>Tiptap（トップ）</td>
+<td>full</td>
+<td>full</td>
+<td>10627px / 13599px</td>
+</tr>
+<tr>
+<td>1631866353</td>
+<td>県庁通り商店街（トップ）</td>
+<td>full</td>
+<td>full</td>
+<td>8939px / 9420px</td>
+</tr>
+<tr>
+<td>1631865529</td>
+<td>MUSCAT GROUP（トップ）</td>
+<td>stitched</td>
+<td>stitched</td>
+<td>8568px / 10024px</td>
+</tr>
+<tr>
+<td>1631879385</td>
+<td>MUUUUU.ORG（トップ）</td>
+<td>full</td>
+<td>full</td>
+<td>18752px / 16383px</td>
+</tr>
+</tbody>
+</table></div><p>撮り方の限界（画像を読むときの注意）：</p><ul>
+<li>MUSCAT GROUP：Project の区間は、見出しを留めたまま中身だけが入れ替わる。stitched では同じカードが何度も写る</li>
+<li>県庁通り商店街：About のあとに大きな空白がある。白い面が広がる演出の途中と思われる</li>
+<li>Tiptap：「See what you can build.」の見本のエディターは、中身が後から読み込まれるため白いまま</li>
+<li>Bascule：スマホでも PC の組み方のまま右がはみ出して写る。サイトの作りか、スマホのまね方の問題かは不明</li>
+<li>Malvah：最初の画面は「Enter Site」を押して入る入口。押さずに撮ったので、入ったあとのヘッダーは写っていない</li>
+<li>PARTY（両方）と MUUUUU.ORG（スマホ）：WebP の高さの上限で切った。切った位置は <code>chosen.cropped_at</code></li>
+<li>開くメニューの中身（開いた見た目）は、どのサイトも撮っていない。nav のリンクの文字だけ <code>meta.json</code> の <code>nav_links</code> に残した</li>
+</ul></div></section><section class="ans-section" aria-labelledby="s2"><h2 class="ans-h2" id="s2">3. 作った Pattern</h2><p class="ans-intro"><code>review</code>＝2サイト以上に実例がある。<code>draft</code>＝1サイトだけだが、よく使われる定番。似たものは新しい項目にせず <code>variants</code> にまとめた（ヒーローの4つの形、CTA の3つの形、フッターの4つの形など）。</p><div class="ans-body"><h3>構造（IA）</h3><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>id</th>
+<th>名前</th>
+<th>状態</th>
+<th>実例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>info-ia-002</td>
+<td>開くメニュー</td>
+<td>review</td>
+<td>塚地建築・多摩美術大学・Whatever・DESIGN STUDIO K・Tiptap</td>
+</tr>
+<tr>
+<td>info-ia-003</td>
+<td>ヘッダーの文字のリンク</td>
+<td>review</td>
+<td>Bascule・ium・県庁通り商店街・Tiptap</td>
+</tr>
+<tr>
+<td>info-ia-004</td>
+<td>パンくず</td>
+<td>review</td>
+<td>DESIGN STUDIO K・Marijana Pavlinić</td>
+</tr>
+<tr>
+<td>info-ia-005</td>
+<td>一覧へのリンク（もっと見る）</td>
+<td>review</td>
+<td>多摩美術大学・塚地建築・県庁通り商店街・MUSCAT GROUP・Rikoutaku</td>
+</tr>
+<tr>
+<td>info-ia-006</td>
+<td>次に見るもの（関連リンク）</td>
+<td>review</td>
+<td>DESIGN STUDIO K・ium</td>
+</tr>
+<tr>
+<td>info-ia-007</td>
+<td>訪問者別の入口</td>
+<td>draft</td>
+<td>多摩美術大学</td>
+</tr>
+<tr>
+<td>info-ia-008</td>
+<td>下の階層への入口（ハブ）</td>
+<td>draft</td>
+<td>DESIGN STUDIO K</td>
+</tr>
+</tbody>
+</table></div><h3>レイアウト</h3><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>id</th>
+<th>名前</th>
+<th>状態</th>
+<th>実例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>info-layout-001</td>
+<td>ラベル左・中身右</td>
+<td>review</td>
+<td>Malvah・県庁通り商店街・Rikoutaku・Tiptap・ium</td>
+</tr>
+<tr>
+<td>info-layout-002</td>
+<td>貼り付く横の列</td>
+<td>review</td>
+<td>ium・MUSCAT GROUP・Rikoutaku</td>
+</tr>
+<tr>
+<td>info-layout-003</td>
+<td>列数を変える格子</td>
+<td>review</td>
+<td>Whatever・Tiptap・MUUUUU.ORG・DESIGN STUDIO K</td>
+</tr>
+<tr>
+<td>info-layout-004</td>
+<td>中央の1列</td>
+<td>review</td>
+<td>Bascule・Subtract Design Studio・DESIGN STUDIO K</td>
+</tr>
+<tr>
+<td>info-layout-005</td>
+<td>余白で区切る</td>
+<td>review</td>
+<td>Rikoutaku・Subtract Design Studio・Bascule・DESIGN STUDIO K</td>
+</tr>
+<tr>
+<td>info-layout-006</td>
+<td>線で区切る</td>
+<td>review</td>
+<td>塚地建築・県庁通り商店街・Malvah・Tiptap</td>
+</tr>
+<tr>
+<td>info-layout-007</td>
+<td>面の色で区切る</td>
+<td>review</td>
+<td>Tiptap・MUSCAT GROUP・Malvah</td>
+</tr>
+<tr>
+<td>info-layout-008</td>
+<td>画面の端の帯</td>
+<td>review</td>
+<td>Whatever・県庁通り商店街・MUUUUU.ORG・多摩美術大学</td>
+</tr>
+</tbody>
+</table></div><h3>セクション</h3><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>id</th>
+<th>名前</th>
+<th>状態</th>
+<th>実例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>info-section-001</td>
+<td>セクションの頭</td>
+<td>review</td>
+<td>Rikoutaku・DESIGN STUDIO K・MUSCAT GROUP・県庁通り商店街・Tiptap</td>
+</tr>
+<tr>
+<td>info-section-002</td>
+<td>ヒーロー</td>
+<td>review</td>
+<td>Bascule・塚地建築・MUSCAT GROUP・Rikoutaku・PARTY・Tiptap・多摩美術大学・県庁通り商店街</td>
+</tr>
+<tr>
+<td>info-section-003</td>
+<td>ステートメント</td>
+<td>review</td>
+<td>Rikoutaku・Malvah・Tiptap</td>
+</tr>
+<tr>
+<td>info-section-004</td>
+<td>作品・事例の一覧</td>
+<td>review</td>
+<td>Bascule・PARTY・塚地建築・Rikoutaku・MUSCAT GROUP</td>
+</tr>
+<tr>
+<td>info-section-005</td>
+<td>お知らせの一覧</td>
+<td>review</td>
+<td>塚地建築・県庁通り商店街・多摩美術大学・MUSCAT GROUP・DESIGN STUDIO K</td>
+</tr>
+<tr>
+<td>info-section-006</td>
+<td>メンバー</td>
+<td>review</td>
+<td>Whatever・Malvah・塚地建築</td>
+</tr>
+<tr>
+<td>info-section-007</td>
+<td>サービスの一覧</td>
+<td>review</td>
+<td>Malvah・塚地建築・Subtract Design Studio・Tiptap</td>
+</tr>
+<tr>
+<td>info-section-008</td>
+<td>実績・信頼の証拠</td>
+<td>review</td>
+<td>Tiptap・Malvah・塚地建築</td>
+</tr>
+<tr>
+<td>info-section-009</td>
+<td>FAQ</td>
+<td>draft</td>
+<td>Tiptap</td>
+</tr>
+<tr>
+<td>info-section-010</td>
+<td>行動への誘い（CTA）</td>
+<td>review</td>
+<td>Bascule・Tiptap・Rikoutaku・DESIGN STUDIO K・MUSCAT GROUP・塚地建築</td>
+</tr>
+<tr>
+<td>info-section-011</td>
+<td>フッター</td>
+<td>review</td>
+<td>Tiptap・DESIGN STUDIO K・多摩美術大学・Malvah・県庁通り商店街・Bascule</td>
+</tr>
+<tr>
+<td>info-section-012</td>
+<td>所在地・アクセス</td>
+<td>review</td>
+<td>県庁通り商店街・多摩美術大学・DESIGN STUDIO K・塚地建築</td>
+</tr>
+</tbody>
+</table></div><h3>UI 要素</h3><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>id</th>
+<th>名前</th>
+<th>状態</th>
+<th>実例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>info-ui-003</td>
+<td>矢印つきのリンクボタン</td>
+<td>review</td>
+<td>DESIGN STUDIO K・県庁通り商店街・MUSCAT GROUP・Tiptap・塚地建築</td>
+</tr>
+<tr>
+<td>info-ui-004</td>
+<td>主と副のボタンの組</td>
+<td>review</td>
+<td>Tiptap・Rikoutaku・Bascule</td>
+</tr>
+<tr>
+<td>info-ui-005</td>
+<td>タブ</td>
+<td>review</td>
+<td>Tiptap・多摩美術大学・Marijana Pavlinić</td>
+</tr>
+<tr>
+<td>info-ui-006</td>
+<td>カード</td>
+<td>review</td>
+<td>多摩美術大学・塚地建築・Bascule・MUUUUU.ORG・Whatever</td>
+</tr>
+<tr>
+<td>info-ui-007</td>
+<td>横に流れるカードの列</td>
+<td>draft</td>
+<td>多摩美術大学</td>
+</tr>
+<tr>
+<td>info-ui-008</td>
+<td>表示の設定（明暗・動き）</td>
+<td>review</td>
+<td>Rikoutaku・DESIGN STUDIO K</td>
+</tr>
+<tr>
+<td>info-ui-009</td>
+<td>言語の切り替え</td>
+<td>review</td>
+<td>ium・Whatever・MUUUUU.ORG・MUSCAT GROUP</td>
+</tr>
+<tr>
+<td>info-ui-010</td>
+<td>先頭へ戻る</td>
+<td>review</td>
+<td>DESIGN STUDIO K・Whatever・Rikoutaku・県庁通り商店街</td>
+</tr>
+</tbody>
+</table></div><p><code>spec/ai/taxonomy.json</code> には、次のまとまりを足した：レイアウトに「線での区切り」「面の色での区切り」「画面の端」、セクションに「セクションの頭」「ステートメント」「作品・事例」「お知らせ」「メンバー」「実績・信頼」「アクセス」。枝（4つ）と固定語彙（スキーマ）は変えていない。</p></div></section><section class="ans-section" aria-labelledby="s3"><h2 class="ans-h2" id="s3">4. 既存の36件に付けた実例</h2><p class="ans-intro">既存の36件は、AI の報告のために作った Pattern（<code>page_type: report</code>）。Web の実例でも中身の形が同じものには <code>references</code> を付けた。<code>info-content-031 折りたたみ</code> には、Web で多い形として <code>variants</code> に「開閉式の一覧（アコーディオン）」を足した。</p><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>id</th>
+<th>名前</th>
+<th>実例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>info-content-002</td>
+<td>数字カード</td>
+<td>塚地建築・Tiptap</td>
+</tr>
+<tr>
+<td>info-content-008</td>
+<td>項目の一覧</td>
+<td>Malvah・塚地建築</td>
+</tr>
+<tr>
+<td>info-content-009</td>
+<td>キーと値</td>
+<td>Rikoutaku・ium</td>
+</tr>
+<tr>
+<td>info-content-010</td>
+<td>タイル</td>
+<td>DESIGN STUDIO K・Tiptap</td>
+</tr>
+<tr>
+<td>info-ui-002</td>
+<td>札</td>
+<td>多摩美術大学・塚地建築・Tiptap・MUSCAT GROUP</td>
+</tr>
+<tr>
+<td>info-content-012</td>
+<td>手順</td>
+<td>Subtract Design Studio・Rikoutaku</td>
+</tr>
+<tr>
+<td>info-content-016</td>
+<td>表</td>
+<td>Malvah・Tiptap</td>
+</tr>
+<tr>
+<td>info-content-018</td>
+<td>選択肢の比較</td>
+<td>Tiptap・Subtract Design Studio</td>
+</tr>
+<tr>
+<td>info-content-024</td>
+<td>複数画像</td>
+<td>ium・Malvah</td>
+</tr>
+<tr>
+<td>info-content-025</td>
+<td>動画</td>
+<td>Bascule・多摩美術大学</td>
+</tr>
+<tr>
+<td>info-content-026</td>
+<td>地図</td>
+<td>県庁通り商店街</td>
+</tr>
+<tr>
+<td>info-content-031</td>
+<td>折りたたみ</td>
+<td>Tiptap・Subtract Design Studio・DESIGN STUDIO K</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="ans-section" aria-labelledby="s4"><h2 class="ans-h2" id="s4">5. 実例ごとの読み取り</h2><p class="ans-intro">上から順に、撮り方・ページの構成・レイアウト・スマホ・ナビゲーション・当てはまる Pattern・ほかの柱へのメモ。分からないことは「不明」と書いた。MUUUUU.ORG はギャラリーなので、Pattern の根拠には使っていない。</p><div class="ans-body"><h3>1955017955 Rikoutaku（About）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも stitched（スクロールで出てくる演出と、スクロールに合わせて切り替わる「HOW I THINK」が全体キャプチャでは空白になるため）</li>
+<li>ページの構成（上から）：
+  1. ヘッダー：左にロゴ、右に「表示の切り替え（明暗）」「CONNECT ↗」「MENU ＝」の丸いボタン
+  2. ヒーロー：上に4つの情報の行（(About)・職種・拠点・制作年）→ 画面幅いっぱいの名前（ワードマーク）→ 名前に重なる顔写真 → 左下にあいさつ、右に一文と下向き矢印のボタン
+  3. (01) INTRODUCTION：大きな一文（ステートメント。スクロールで文字の色が付いていく）→ 左に英語の小見出し、右に本文と2つのボタン（VIEW PROJECTS・CONTACT）
+  4. (02) HOW I THINK：4段の考え方（Observe → Reframe → Create → Grow）。左に「01 / 04 — Observe」・見出し・本文・札、右に4つの言葉の縦の並びで今の段を濃くする。スクロールに合わせて切り替わる（ピン留め）
+  5. 大きな一文（中央揃え、2行目だけアクセント色）
+  6. (03) THINKING INTO MAKING：巨大な見出し「Ideas, in practice.」＋右に小さい説明 → 作品のカード2枚（画像・番号と分野・年・題・説明・矢印ボタン）→ 中央に ALL PROJECTS のボタン
+  7. (04) PROFILE：左に大きな見出しと本文、右にキーと値（BASED IN・PRACTICE・TOOLS・RECOGNITION）を区切り線で並べる
+  8. (CONTACT)：右に小さい誘いの文 → 巨大な「Let's create together.」（2行目をアクセント色）→ 左にメール、右に LET'S TALK ボタン
+  9. フッター：左にロゴ、右に Home・About me・Projects・BACK TO TOP・著作権表示</li>
+<li>レイアウト：</li>
+<li>12列相当のグリッド。セクションの頭に「番号・英語のラベル・日本語のラベル」の1行（左・中・右）を必ず置き、そこから下が中身</li>
+<li>左に小さい見出し／右に中身、の2列が基本。セクションのあいだは大きな余白（線は使わない）。プロフィールの表だけ区切り線</li>
+<li>スマホ：情報の行は2行×2に、2列は1列に積む。HOW I THINK はピン留めをやめて4段を縦に並べる。ボタンは横いっぱいに近い幅で縦に積む</li>
+<li>ナビゲーション：右上の MENU ボタンで開くメニュー（中身は 01 Home・02 About me・03 Projects・04 Connect。開いた見た目はスクショに無いので不明）。フッターにも同じリンクと「先頭へ戻る」</li>
+<li>当てはまる Pattern：キーと値（info-content-009）、札（info-ui-002）、手順の型（info-content-012 に近いが、これは考え方の段階）</li>
+<li>文字組みのメモ：Inter＋Noto Sans JP。名前は 320px・字間 −7.5%。ラベルは 11px の大文字で字間を開く。アクセントは青1色（一部の言葉だけ）</li>
+</ul><h3>1787370724 Marijana Pavlinić / Digital Stamp Collection</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full（1画面で完結する作り。スクロールが無いので、どの撮り方でも同じ）</li>
+<li>ページの構成：左に題（The weight of paper）と説明文、その下に「切手を選んで詳しく見る」の手書き風の案内。右に方眼の台紙と切手、右端に分類のタブ（TYPOGRAPHIC・TEXTURED・WOODLINE・DETAILS）。台紙の上に organize・shuffle の切り替え。下に小さいフッター</li>
+<li>レイアウト：左に文・右に作品の2列。画面の高さに収める（スクロールしない「アプリ型」）</li>
+<li>ナビゲーション：右端の縦のタブで分類を切り替える。パンくず（marijanapav / digital stamp collection）</li>
+<li>当てはまる Pattern：タブ（UI 要素）。説明と作品を並べる2列</li>
+<li>文字組みのメモ：Libertinus Serif 16px の本文。台紙の下の情報は等幅の小さい大文字</li>
+</ul><h3>1668360679 Malvah（Studio）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full（繋いだものは、画面に貼り付いたオープニングの絵が全コマを覆ったため外れた）</li>
+<li>ページの構成（上から）：
+  1. オープニング：文字の玉（Malvah Studio の繰り返し）。左端にロゴ、右端に「01 / 02 / 03」
+  2. 写真を左右にずらして置き、そのあいだに大きな一文（In a continuous state of creative evolution.）
+  3. 4列の情報の行：左に Since 2018、中2列に本文、右に CT_SA©2024
+  4. 巨大なロゴ（M と S の組み）→ 横長の写真 → 一文
+  5. Our offering：左の列にラベル、右3列にサービスの番号つき一覧（Brand Identity・Digital Design・Motion）
+  6. 3D の作品の映像（横いっぱい）
+  7. Small team, big vision.：メンバーを「(1)名前 _ 役職」で大きな文字の段落にして続ける
+  8. Clients：右半分に番号つき一覧（24件）、区切り線は見出しの下だけ
+  9. Gallery：大きさの違う写真を左右にずらして置く
+  10. Awards (46)：番号・作品・賞・内容・年の表（区切り線は見出しの下だけ）
+  11. 横いっぱいの写真
+  12. フッター：SNS のリンク・住所と時刻・連絡の誘いとメール → Play reel → 巨大な Malvah.Studio</li>
+<li>レイアウト：4列のグリッド。左の列をラベル専用にして、中身は右の列に入れる。画像はグリッドの端に寄せて左右交互（非対称）。色の面（黒 → 明るい灰 → 青みの灰）でセクションの大きな区切りを作る</li>
+<li>ナビゲーション：Home・Work・Studio・Words・Contact（nav の中身から）。オープニングは中央の「Enter Site」を押して入る入口の画面で、押さずに撮ったため、入ったあとのヘッダーの見た目は不明。右端の 01 / 02 / 03 はページ内の位置の目印に見えるが、働きは不明</li>
+<li>当てはまる Pattern：表（info-content-016）、項目の一覧（info-content-008）</li>
+<li>文字組みのメモ：NeueHaasGroteskText。大きな一文は 88px、本文は 12px 前後と、大小の差がとても大きい。文字は細め、色は黒地に灰</li>
+</ul><h3>1652558156 PARTY</h3><ul>
+<li>撮り方：デスクトップ・スマホとも stitched。ページの中の箱（画面に貼り付いた箱）がスクロールする作りで、全体キャプチャは1画面分しか撮れない。箱の高さは約75,000px あり、上限（デスクトップは約32,000px）までで切った</li>
+<li>ページの構成（上から）：
+  1. 大きなロゴ（PARTY）と右上のメニューのボタン（点4つ）
+  2. 作品の一覧：作品ごとに「大きな英語の題・分野の札（縦に並ぶ大文字）・画像・日本語の一言」をくり返す
+  3. 体験の4分類（BRAND・SPATIAL・SERVICE・ARTS &amp; ENTERTAINMENT EXPERIENCE）。スクロールに合わせて、ドット絵になった写真と題が拡大・分解する（スクロールアニメ）。各分類の中に作品の題が並ぶ</li>
+<li>レイアウト：1列。題と画像を重ねる。セクションの区切りは演出そのもの</li>
+<li>ナビゲーション：右上の点4つのボタン（開いた中身は不明）。ヘッダーの a タグは0個</li>
+<li>当てはまる Pattern：作品の一覧（カードではなく、題・画像・一言を大きく重ねた1列）</li>
+<li>文字組みのメモ：TT Norms Pro の大文字、日本語は見出ゴ MB31。英語の題を画像に重ねる</li>
+<li>ほかの柱へのメモ：4分類の見せ方はスクロールアニメ（モーションの柱）の典型例</li>
+</ul><h3>1631885941 Subtract Design Studio（Service）</h3><ul>
+<li>ページの構成（上から）：
+  1. 左上にページ名（Service）、右に2行のリード文（メッセージをより明快に。…）
+  2. 2種類のご依頼方法：2枚のカード（アイコン・題・説明）を横に並べる（通常依頼・パートナーシップ）
+  3. 提案できること：16項目を2列に並べた開閉式の一覧（アイコン・名前・＋）。下に「上記にないものも歓迎」の一文
+  4. サービスの流れ：6段の手順を3列×2行に並べる（番号・題・説明）
+  5. Contact：枠の中に小さい見出し・下線つきのリンク「お問合わせはこちらから」・説明文
+  6. 「戻る」（上向きの矢印）と著作権表示</li>
+<li>レイアウト：本文は中央寄りの狭い幅（画面の約2/3）にまとめ、ページ名だけ左端に出す。セクションの区切りは余白と小見出しだけ</li>
+<li>スマホ：ページ名をリード文の上に積み、2列のカードと一覧は1列にする</li>
+<li>ナビゲーション：ヘッダーは左にロゴ（Sub.）、右に丸いメニューのボタン（○）だけ。ナビの中身は開くメニューの中（a タグが取れず、中身は不明。2026-12-12 撮り直しで確認）</li>
+<li>当てはまる Pattern：手順（info-content-012。番号つきの段を格子に並べた形）、タイル（info-content-010）、開閉式の一覧（折りたたみ info-content-031 の UI 版）</li>
+<li>文字組みのメモ：日本語は字間を広めに取ったゴシック。カードは影で浮かせる（ニューモーフィズム風）→ 視覚デザインの柱へ</li>
+</ul><h3>1631882354 多摩美術大学（トップ）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full</li>
+<li>ページの構成（上から）：
+  1. ヒーロー：横いっぱいの学生作品（入れ替わる。スマホは左右の矢印つき）。左下にロゴ、右端に縦書きの Tama Art University。下に一時停止のボタンと作品の説明（作者・題・専攻）
+  2. 大学名と、よく使うリンク8つ（入試実施情報・WEB出願・…・資料請求）を下線つきの文字で横に並べる
+  3. 訪問者別の入口：青い面の「入試情報」（中に選抜の種類のリンク）＋2枚の枠（受験生の方へ・在学生の方へ）
+  4. ピックアップ：見出し＋「すべてを見る」→ 横に流れるカード（画像・対象と分類の札・題・日付）と前後のボタン
+  5. イベント・展示：同じ形の横に流れるカード（日付は期間、会場つき）
+  6. 多摩美を知る：テーマのタブ（おすすめ・持続可能な社会の実現・…）→ 大きさの違うカードを組んだ格子（ベントー型）
+  7. お知らせ：日付・題・札（重要など）・小さい画像の行の一覧＋「すべてを見る」
+  8. 理念：太い枠の中に英語の小見出し・大きな見出し（自由と意力）・本文・ボタン → 枠に続く動画
+  9. フッター（黒地）：左におすすめの大きなボタン6つ（アイコンつき）、中に所在地（キャンパスごとの住所・電話）、右に付属施設・訪問者別・規約等・レファレンス・ソーシャルメディアのリンクの束 → 著作権とロゴ</li>
+<li>レイアウト：12列相当。左右の余白をそろえた1枚の帯の中に、カードの列・一覧・格子を積む。セクションのあいだは細い線と余白</li>
+<li>スマホ：よく使うリンクは縦に1列、訪問者別の入口は縦に積む。カードの列は横に流れるまま（1.3枚くらい見せて続きがあることを示す）</li>
+<li>ナビゲーション：左上に貼り付く2つの四角いボタン（青：メニュー ≡、黒：検索）だけ。ナビの中身は開くメニューの中（開いた見た目は不明）。よく使うリンクの列、訪問者別の入口、フッターのリンクの束が、ページの上のナビ（2026-12-12 撮り直しで確認）</li>
+<li>当てはまる Pattern：札（info-ui-002）、タブ（UI 要素）、項目の一覧（info-content-008）、タイル（info-content-010）、動画（info-content-025）</li>
+<li>文字組みのメモ：Zen Kaku Gothic Antique＋約物を詰める YakuHanJP。見出し 45px 太字、本文 12px。アクセントは青1色（入試情報の面・ボタン）</li>
+</ul><h3>1631879085 塚地建築（トップ）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full。下の「直す／創る」の相談の2枠と電話の帯は、文字が薄いまま写っている（スクロールで濃くなる演出が全体キャプチャでは始まっていない）。中身は読める</li>
+<li>ページの構成（上から）：
+  1. ヒーロー：左右の端に巨大な明朝の「直す」「創る」（2つの事業）、中央に事業の列（リフォーム / 注文住宅 / …）・地域と社名・キャッチ（大工の手仕事で想いをカタチにする。）・写真。斜めの細い線で画面を切る
+  2. お知らせ：日付・題・矢印の3件。横いっぱいの線で区切った行
+  3. 代表のメッセージ：左に見出し（この道、28年。…）と写真、右に縦に長い本文と「塚地建築の家づくり →」
+  4. 横いっぱいの作業場の写真 → 黒地の事業内容：小さいラベル（事業内容）・大きな見出し・本文 → 左に数字（経験施工現場数 累計5,000件以上）、右に4つの事業の行（線で区切り、矢印つき）
+  5. 事例集：見出し＋「一覧をみる →」、3枚のカード（札・写真・題・日付）を線で区切って並べる
+  6. 相談の2枠（直す＝リフォームを相談する／創る＝注文住宅を相談する）と、電話で問い合わせする帯（番号・営業時間）
+  7. フッター：左にロゴ・電話・リンク3列・著作権、右に住所と Google マップへのリンク・事務所の写真</li>
+<li>レイアウト：線（横いっぱいの線・格子の線・斜めの線）で区切るのが特徴。本文は2列（見出しと写真／本文）</li>
+<li>スマホ：ヒーローは「直す」と「創る」を上下に分けて写真を挟む。お知らせは日付と題を2行に。メッセージは写真 → 見出し → 本文の順に積む</li>
+<li>ナビゲーション：ヘッダーは左にロゴ、右に「リフォームを相談する」「注文住宅を相談する」の2つの枠のボタン・電話のボタン・メニューのボタン（≡）。ホーム・塚地建築の家づくり・お知らせ・事例集・事業の4つはメニューの中（開いた見た目は不明。2026-12-12 撮り直しで確認）</li>
+<li>当てはまる Pattern：数字カード（info-content-002。累計5,000件以上）、札（info-ui-002。事例の「注文住宅」）、項目の一覧（info-content-008。事業の行）</li>
+<li>文字組みのメモ：A1明朝の 468px（字間 −13%）、見出ゴMB1、秀英にじみ角ゴシック銀。明朝の巨大な文字と細いゴシックの組み合わせ。アクセントはオリーブ色（職人大工衆）</li>
+</ul><h3>1631878784 ium（実績の詳細 203 HERALBONY × JAL）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full（直したスクリプトで、ヘッダーと左の列が写った）</li>
+<li>ページの構成（上から）：
+  1. ヘッダー：左にロゴ（ium）、右に About / Contact / Recruit / News と言語の切り替え（Ja / En）。文字だけの細い列
+  2. 紹介文：右の列の上に、案件の説明（3段落）だけを置く。見出しは無い
+  3. 本体：左に貼り付く細い列（題 HERALBONY × JAL・Completed・番号 203・種類 Brand Website・担当 Art Direction, Design・クライアントと担当者）、右の広い列に画像を縦に積む（ノート PC の写真・画面の並べ図・スマホの写真・縦長の画面の並べ図・スマホ3台の並べ図）
+  4. スマホの終わり：次の実績（Completed / FUJIFILM PRINT&amp;GIFT / 202）が続く。デスクトップの全体キャプチャには写っていない（読み込みのタイミングで出るのかは不明）</li>
+<li>レイアウト：左 4 割弱の情報の列（貼り付く）＋右 6 割の画像の列。左の列はスクロールしても残る</li>
+<li>スマホ：情報の列を上に、紹介文 → 画像を縦に積む。画像は横いっぱい</li>
+<li>ナビゲーション：ヘッダーの4つと言語。実績の一覧に戻るリンクは写っていない（不明）</li>
+<li>当てはまる Pattern：ラベル左・中身右（info-layout-001）、貼り付く横の列（info-layout-002）、キーと値（info-content-009。題・番号・種類・担当の束）、次に見るもの（info-ia-006。スマホで確認）</li>
+<li>文字組みのメモ：独自の ium-sans（10px、字間 −0.2px）。見出しタグを使わず、大きさの差がほとんど無い小さな文字だけで組む → 文字組みの柱へ</li>
+</ul><h3>1631874701 DESIGN STUDIO K（About）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも stitched。白い余白が多いページなので空白の帯の値は高い（0.62 / 0.54）が、見た目の欠けは無い</li>
+<li>ページの構成（上から）：
+  1. ヘッダー：左にロゴ（DESIGN STUDIO K / Digital Creative Studio）、右に「Motion（動きを止めるボタン）」「Light / Dark の切り替え」「Contact」。その下の右にパンくず（Home / About Us）
+  2. ページの題：小さいラベル（■ About Us）＋線 → 大きな見出し（わたしたちについて）
+  3. リード文（3行）
+  4. 下の階層への入口：2×2 の枠のカード（Concept 企業理念・Company 会社概要・Member メンバー・Access アクセス）。カードは英語の小ラベル＋日本語の見出し＋右下の黒い矢印ボタン
+  5. Recommend：ラベル＋見出し（DESIGN STUDIO K をもっとよく知るコンテンツ）＋枠つきの小さいボタンの列（私たちの強み・サービス・…）
+  6. 2枚の大きな行動の枠（Recruit 採用情報・Contact お問い合わせ。説明文と矢印）
+  7. フッター：左に住所と Google Map、SNS の行の一覧（X / Instagram / Facebook、外部リンクの印）。右にサイトの地図（見出しのリンク＋下の階層の小さいリンク）。著作権・プライバシーポリシー・Top ↑ → 一番下に横いっぱいの巨大なロゴ</li>
+<li>レイアウト：左右に大きめの余白。本文とカードは中央寄りの狭い列、ラベルと線は横いっぱい。セクションのあいだは大きな余白だけで区切る</li>
+<li>スマホ：カードは1列。フッターのサイトの地図は、行の一覧（→ で移動、＋ で下の階層を開く）に変わる</li>
+<li>ナビゲーション：グローバルナビは開くメニューの中（nav の中身：Home / About Us / Works / Our Strengths / Service / News / Recruit / Contact。英語と日本語の2段）。開いた見た目は不明。メニューにはお知らせの新着3件も入っている</li>
+<li>当てはまる Pattern：パンくず、ページの題（ラベル＋大見出し）、下の階層への入口カード（ハブページ）、関連コンテンツのボタンの列、2つの行動の枠（採用・問い合わせ）、サイトの地図つきフッター、巨大ロゴのフッター、トップへ戻る、表示の設定（動きの停止・ライト／ダーク）</li>
+<li>文字組みのメモ：Barlow＋平成角ゴシック。見出しは太字で字間 8%（40px / 3.2px）。英語の小ラベルは ■ つき → 文字組みの柱へ。動きを止めるボタンは動きの柱へ</li>
+</ul><h3>1652558078 Whatever（Team）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full。最初はデスクトップで stitched が選ばれていたが、左上のメニューのボタンが何度も写り、写真が色の演出の途中で写っていた。選び方を直して撮り直した（stitched はほかより 0.10 以上良いときだけ）</li>
+<li>ページの構成（上から）：
+  1. 左上に黒い四角のメニューのボタン（≡）、右上にロゴ（whatever）。左の端に縦書きのページ名（Team）と言語の切り替え（JA / EN / ZH）
+  2. メンバーの格子：デスクトップ 4 列・スマホ 2 列。1 枚は 正方形の写真 → 拠点（TOKYO / TAIPEI / NEW YORK / BERLIN）→ 役職 → 名前。見出しも説明文も無く、いきなり格子が始まる
+  3. フッター（濃い灰色）：ロゴ、問い合わせの一文と Contact us、ニュースレターの登録欄（メールの入力と送信ボタン）、SNS のアイコン、規約・著作権、縦書きの Page Top</li>
+<li>レイアウト：左に細い帯（メニュー・ページ名・言語）を残し、右を格子にする。写真の大きさはそろえ、文字は写真の下に小さく3段</li>
+<li>スマホ：同じ形で 2 列</li>
+<li>ナビゲーション：グローバルナビは開くメニューの中だけ（中身と開いた見た目は不明。READ_JS で header / nav のリンクが取れなかった）</li>
+<li>当てはまる Pattern：人物の格子（写真・拠点・役職・名前のカード）、メニューのボタンだけのヘッダー、縦書きのページ名、ニュースレターの登録欄、トップへ戻る</li>
+<li>文字組みのメモ：Apercu＋Noto Sans JP。本文 15px・太さ 300。名前だけ太くする。写真にかかる虹色のグラデーションは動きの柱へ（マウスを乗せたとき／スクロールで出るときの演出と思われる。条件は不明）</li>
+</ul><h3>1652558022 Bascule（トップ）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full。スマホは最初 stitched（5732px）が選ばれていたが、full（7312px）より短く下が欠けていた。選び方を直して撮り直した</li>
+<li>ページの構成（上から）：
+  1. ヘッダー：左にロゴ、右に ABOUT / WORK / MEMBER / JOIN US / COMPANY / NEWS / CONTACT の文字のリンクと、縦線のあとに SNS のアイコン4つ
+  2. ヒーロー：横いっぱいの動画の上に、大きな英語のコピー（PLAY WITH FUTURE）と小さい副題（Visioning x Prototyping x Bricolage）、下に SCROLL の矢印
+  3. FEATURED PROJECT：見出し＋2行の説明 → 横長の大きなカード（写真の左下に日本語の2行の題と英語の案件名）を 1 列に 10 件縦に積む
+  4. フッター（紺）：大きな英語の見出し（PLAY WITH YOU）・副題・2つの枠のボタン（JOIN US / CONTACT）・プライバシーポリシー・著作権</li>
+<li>レイアウト：中央の 1 列（横幅の約 78%）。カードのあいだは同じ余白。セクションは見出しと余白だけで区切る</li>
+<li>スマホ：スマホ用の組み方になっていない。PC の組み方のまま右がはみ出して写る（ヘッダーのリンクも ABOUT の次で切れる）。サイト側の作りか、撮るときのスマホのまね方の問題かは不明</li>
+<li>ナビゲーション：ヘッダーの文字のリンク7つ＋SNS</li>
+<li>当てはまる Pattern：動画のヒーロー＋大きなコピー、注目の事例を大きなカードで縦に積む（題を写真の上に重ねる）、フッターの行動への誘い（見出し＋2つのボタン）</li>
+<li>文字組みのメモ：見出しは Avenir Next の太字（40px・字間 2.6px）、本文は游ゴシック 17px・字間 1px。写真の上の白い文字は影なしで暗い写真に頼っている → 視覚の柱へ</li>
+</ul><h3>1631887314 Tiptap（トップ）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full。「See what you can build.」の見本のエディターは白いまま写っている（中身が後から読み込まれる作り。動いた中身は不明）</li>
+<li>ページの構成（上から）：
+  1. ヘッダー：角の丸い浮いた帯（ロゴ・Platform ▾・Resources ▾・Enterprise・Docs・Pricing・Discord・GitHub の星の数・Contact sales・Log in・Sign up）。Platform と Resources は開くメニュー（中身は製品ごとの題＋1行の説明）
+  2. ヒーロー（薄紫の面）：左に大見出し・説明・2つのボタン（主：Talk with us、副：Start for free）と小さい注記（No credit card. 30-day trial.）、右に製品の要点4つを積んだカードと認証のバッジ（HIPAA・SOC2・GDPR）→ 顧客のロゴの格子（6×2）
+  3. Industry leaders trust Tiptap：中央の見出し（後半を細い斜体にする）・説明 → 縦線で分けた2列の本文 → 斜体の明朝の一文
+  4. See what you can build.：右にタブ（DOCX editor / Agent editor / Notion-like editor / Simple editor）、下に動く見本の枠 → Start for free
+  5. Tiptap Platform：小さい色つきのラベル＋見出し＋説明 → 機能カードの格子（4×2。札 Free forever / Paid・題・説明・Learn more →）→ 数字の列（39.2k GitHub stars・5.3k Discord members・172.6M NPM downloads/mth）
+  6. Deployment：ラベル＋見出し → 3枚の比較カード（Fastest start / Extra security / Most control）
+  7. Scale（紺から紫の面）：見出し → 3×2 の要点（太字の題＋説明）→ 注記と See pricing →
+  8. Build vs Buy：見出し・説明 → 比べる表（行＝やること、列＝Your team / Tiptap、チェックの印と札 Ongoing / Shared）→ Start for free
+  9. FAQ：左に大きな見出し（Frequently asked questions）と「＋ Open all」、右に開閉式の質問の一覧（11件）
+  10. 最後の行動への誘い（薄紫のグラデーションの面）：見出し・一文・2つのボタン
+  11. フッター：5列のリンク（Product / Company / Docs / Resources / Connect）→ 認証のバッジ4つ → 著作権と規約</li>
+<li>レイアウト：中央寄せの見出しのセクションと、左右2列のセクションを交互に置く。セクションごとに面の色（白・灰・紺・薄紫）を変えて区切る</li>
+<li>スマホ：ヘッダーはロゴ・Discord・GitHub・Sign up・メニューのボタン（⋮⋮）に縮む。ヒーローは中央寄せで縦に積み、カードはその下。ロゴの格子は3列</li>
+<li>ナビゲーション：ヘッダーの開くメニュー（製品の一覧は題＋説明の2段）、セクションのタブ、フッターのサイトの地図</li>
+<li>当てはまる Pattern：浮いたヘッダー、ヒーロー（見出し＋主副2つのボタン＋注記）、顧客のロゴの格子（信頼の証拠）、機能カードの格子（札つき）、数字の列（info-content-002）、比較カード（3つの選択肢）、比べる表（自分たち vs 他）、FAQ の開閉式の一覧（info-content-031）、最後の行動への誘い、サイトの地図つきフッター、タブ</li>
+<li>文字組みのメモ：Yellix（見出し 60px・太さ 600、スマホ 39.6px）。見出しの一部だけ細い斜体にして強弱をつける。数字は大きな細い斜体＋グラデーション → 文字組みの柱へ。面のグラデーションは視覚の柱へ</li>
+</ul><h3>1631866353 県庁通り商店街（トップ）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full。About と「この好きとまれ」のあいだに大きな空白がある（白い面が広がる演出の途中と思われる。本当の見た目は不明）</li>
+<li>ページの構成（上から）：
+  1. ヘッダー：左上に縦組みのロゴ、中央に Home / About / この好きとまれ / News / Faq、右上に Contact。左の端に縦書きの最新のお知らせ（News — 日付 — 題）、右の端に縦書きの日付と Instagram / Facebook
+  2. ヒーロー：大小の写真をずらして置き（コラージュ）、縦書きの大きな手書き風の文字（日々に、ビビビ）と6行のコピー（h1）
+  3. 横いっぱいの通りの動画（または写真）
+  4. About：左にラベル（県庁通り商店街とは）・英語の見出し（About）・本文・View More、右に写真
+  5. この好きとまれ Project：中央のロゴの周りに写真を散らし、縦書きの問いかけ（あなたも商店街の仲間になりませんか？）・説明・View More
+  6. MAP：ラベル＋英語の見出し＋説明 → 手描きの地図（店に番号）→ 番号つきの店の一覧（4列）
+  7. Access：左にラベルと見出しと Google Map、右に白い面の行（JR福島駅からのアクセス / 車でのアクセス：左に題、右に本文）
+  8. News：左にラベル・見出し・View More、右に日付・題・矢印の行の一覧（3件）
+  9. フッター：左に写真、右にリンク（Home … Contact・TOP ↑）と SNS（Facebook / Instagram / 公式LINE）、縦組みのロゴ、プライバシーポリシー・著作権</li>
+<li>レイアウト：各セクションは「左に日本語の小ラベル＋英語の大見出し＋View More、右に中身」でそろえる。地の色は生成り（#F3F0EA）</li>
+<li>スマホ：左右の2列を縦に積む（ラベルと見出し → 中身）。縦書きの端の情報の扱いは画像で確認していない（不明）</li>
+<li>ナビゲーション：ヘッダーの5つ＋Contact、端の縦書きの新着とSNS、フッターのリンク</li>
+<li>当てはまる Pattern：ラベル左・中身右、ラベル＋大見出しのセクションの頭（日本語の小ラベル＋英語の見出し）、お知らせの行の一覧（日付・題・矢印）、番号つきの地図と凡例の一覧、アクセスの行（題と本文の2列）、もっと見る（View More）</li>
+<li>文字組みのメモ：Zen Kaku Gothic New（本文 13px・字間 1.6px）、英語の見出しは Asul（セリフ）。縦書きを多用 → 文字組みの柱へ。写真を散らす配置と広がる面の演出は視覚・動きの柱へ</li>
+</ul><h3>1631865529 MUSCAT GROUP（トップ）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも stitched（full は、スクロールで出てくる中身が写らず空白が多い：0.33 / 0.37）。ただし Project の区間は同じ見出しと同じカードが何度も写る（画面に留めたまま中身だけ入れ替わる区間を、送るたびに撮ったため）。区間の本当の見た目は「見出しは左に留まり、右の白いカードと背景の写真が次々に入れ替わる」と読める</li>
+<li>ページの構成（上から）：
+  1. ヘッダー：左上に Home と EN、右上にロゴとメニューのボタン（緑の四角）。nav のリンクは取れなかった（開くメニューの中と思われる。中身は不明）
+  2. ヒーロー：人物の写真に緑の四角のモザイク、左に英語のコピー（Difference for the Future.）、右に会社の一言の説明、左下に Pick Up（小さい画像と People・View more）、右下に Discover MUSCAT
+  3. We are（黒地）：写真を散らして重ね、中央に大きな緑の見出しと本文と View more
+  4. Approach — Project：左に留まる見出し（Project・説明・View all・小さい目次の印）、右に案件のカード（#札・3行の題・説明・View more）が背景の写真と一緒に入れ替わる
+  5. Approach — People：見出しと View all、右に動く図（ロゴと写真の組み合わせ）
+  6. Business：ラベル＋2行の見出し＋View more → 2つの大きな事業の枠（Brand Produce / Brand Partner）
+  7. News：見出し＋View all → 灰色の行のカード（題・日付・矢印）
+  8. 緑の帯：大きな文字の模様の上に2つの白い枠（IR 投資家向け広報活動 / Recruit 求人情報。説明と View all）
+  9. フッター：左にロゴ・住所・Google Map、右に大きめのリンク（We are / Project / People / Business）と小さいリンク（News / IR / Recruit）、Follow us と SNS、Contact のボタン、著作権</li>
+<li>レイアウト：セクションごとに地（白・黒・写真・緑）を変える。見出しは左上に「■ 小さい英語のラベル＋大きな英語の見出し」</li>
+<li>スマホ：縦に積む。Project の区間は同じく入れ替わる（stitched で同じカードが繰り返し写る）</li>
+<li>ナビゲーション：開くメニュー（中身は不明）、各セクションの View all / View more、フッターのリンク</li>
+<li>当てはまる Pattern：セクションの頭（■ラベル＋英語の大見出し）、留めた見出し＋入れ替わる中身（スクロールで進む区間）、2つの行動の枠（IR・採用）、お知らせの行のカード、もっと見る</li>
+<li>文字組みのメモ：Gill Sans Nova の太字（50px）＋見出ゴ MB31。緑1色のアクセントと四角のモザイク → 視覚の柱へ。入れ替わる区間は動きの柱へ</li>
+</ul><h3>1631879385 MUUUUU.ORG（トップ）</h3><ul>
+<li>撮り方：デスクトップ・スマホとも full。スマホは 37176px のうち上の 16383px で切った。デスクトップもページ送りのあとは空白で、フッターは写っていない（あるかどうかは不明）</li>
+<li>位置づけ：Web デザインのギャラリー。prompts の指示どおり、Pattern の根拠には使わない（ほかのサイトの見本の集まりのため）</li>
+<li>ページの構成（上から）：
+  1. 上の細い帯：サイトの説明の一文、言語（日本語 / English / 中文）、Youtube・X・運営会社
+  2. ヘッダー：ロゴ（Supported by Wix Studio）、右に 掲載基準のご紹介・掲載制作会社一覧・カテゴリー一覧・各種ご申請・広告掲載枠について・運営者の想い。左の端に縦長のカテゴリー一覧のタブ（貼り付く）
+  3. SITE OF THE DAY：巨大な薄い文字の上に、今日のサイトのスクショと CREDIT・CATEGORY の札の列
+  4. 最新のアップデート（日時）→ サイトの格子（4列。スクショ・サイト名・日付・制作会社）→ 広告の枠 → 格子の続き → ページ送り（First / Prev / 番号 / Next / End）</li>
+<li>当てはまる Pattern（参考）：カードの格子、ページ送り、貼り付くタブ</li>
+</ul></div></section><section class="ans-section" aria-labelledby="s5"><h2 class="ans-h2" id="s5">6. ほかの柱へのメモ</h2><p class="ans-intro">情報デザインの柱には入れず、ほかの柱で使うためのメモ。</p><div class="ans-body"><div aria-label="表（横にスクロールできます）" class="ans-table-wrap" role="region" tabindex="0"><table class="ans-table">
+<thead>
+<tr>
+<th>柱</th>
+<th>メモ</th>
+<th>実例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>視覚（文字組み）</td>
+<td>名前やロゴを画面幅いっぱいの大きさにし、字間を詰める（−7.5%〜−13%）</td>
+<td>Rikoutaku・塚地建築</td>
+</tr>
+<tr>
+<td>視覚（文字組み）</td>
+<td>大小の差をとても大きくする（大きな一文 88px と本文 12px）</td>
+<td>Malvah</td>
+</tr>
+<tr>
+<td>視覚（文字組み）</td>
+<td>見出しタグを使わず、ほぼ同じ大きさの小さな文字だけで組む</td>
+<td>ium</td>
+</tr>
+<tr>
+<td>視覚（文字組み）</td>
+<td>日本語の小ラベル＋英語の大見出し、■つきの英語の小ラベル</td>
+<td>県庁通り商店街・DESIGN STUDIO K・MUSCAT GROUP</td>
+</tr>
+<tr>
+<td>視覚（文字組み）</td>
+<td>見出しの一部だけを細い斜体にして強弱をつける。数字は大きな細い斜体</td>
+<td>Tiptap</td>
+</tr>
+<tr>
+<td>視覚（文字組み）</td>
+<td>縦書きを多く使う（ページ名・新着・大学名・コピー）</td>
+<td>県庁通り商店街・Whatever・多摩美術大学</td>
+</tr>
+<tr>
+<td>視覚</td>
+<td>アクセントを1色に絞る（青・緑・オリーブ）</td>
+<td>Rikoutaku・多摩美術大学・MUSCAT GROUP・塚地建築</td>
+</tr>
+<tr>
+<td>視覚</td>
+<td>写真を大小ずらして散らす（コラージュ）</td>
+<td>県庁通り商店街・Malvah・MUSCAT GROUP</td>
+</tr>
+<tr>
+<td>視覚</td>
+<td>面のグラデーション（薄紫・紺から紫）</td>
+<td>Tiptap</td>
+</tr>
+<tr>
+<td>動き</td>
+<td>文字の色がスクロールに合わせて付いていく大きな一文</td>
+<td>Rikoutaku</td>
+</tr>
+<tr>
+<td>動き</td>
+<td>見出しを留めて中身だけ入れ替える区間（ピン留め）</td>
+<td>Rikoutaku・MUSCAT GROUP</td>
+</tr>
+<tr>
+<td>動き</td>
+<td>ドット絵の写真と題がスクロールで拡大・分解する</td>
+<td>PARTY</td>
+</tr>
+<tr>
+<td>動き</td>
+<td>写真に虹色のグラデーションがかかる演出（条件は不明）</td>
+<td>Whatever</td>
+</tr>
+<tr>
+<td>動き</td>
+<td>動きを止めるボタン・一時停止のボタン</td>
+<td>DESIGN STUDIO K・多摩美術大学</td>
+</tr>
+<tr>
+<td>フロー</td>
+<td>入口の画面（Enter Site）を押してから中に入る</td>
+<td>Malvah</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="ans-section" aria-labelledby="s6"><h2 class="ans-h2" id="s6">7. Pattern にしなかったもの</h2><p class="ans-intro">1サイトにしか無く、定番とも言いにくいものはメモに残した：ニュースレターの登録欄（Whatever）、番号つきの手描きの地図と凡例（県庁通り商店街。既存の <code>info-content-026 地図</code> の実例にした）、比べる表の「自分たち vs ほか」（Tiptap。既存の <code>info-content-016 表</code> の実例にした）、文字の玉のオープニング（Malvah）。</p><div class="ans-body"></div></section><section class="ans-section" aria-labelledby="s7"><h2 class="ans-h2" id="s7">8. まだのこと</h2><div class="ans-body"><ol>
+<li>新しい35件を <code>stable</code> にしてよいか、あずまの OK 待ち（スキーマ上は実例が1件以上あれば <code>stable</code> にできる）</li>
+<li>開くメニューを開いた見た目は撮っていない。必要なら、メニューのボタンを押してから撮る候補を足す</li>
+<li>文字組みとレイアウトの実例は、あずまが Raindrop に足したら同じ手順で撮って読む（<code>uv run scripts/capture_references.py &lt;id&gt;</code>。id は <code>REFS</code> に足す）</li>
+</ol></div></section></div></main><script>
+(function(){
+  var root=document.documentElement;
+  function sys(){return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  var saved=null;try{saved=localStorage.getItem('rh-theme')}catch(e){}
+  root.setAttribute('data-ans-theme',saved||sys());
+  var tb=document.querySelector('.rh-theme');
+  function label(){var d=root.getAttribute('data-ans-theme')==='dark';tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'ライトにする':'ダークにする')}
+  label();
+  tb.addEventListener('click',function(){var n=root.getAttribute('data-ans-theme')==='dark'?'light':'dark';root.setAttribute('data-ans-theme',n);try{localStorage.setItem('rh-theme',n)}catch(e){}label()});
+  var bar=document.querySelector('.ans-tabs'),body=document.querySelector('.rh-sections'),secs=[].slice.call(body.children);
+  var tabs=[].slice.call(bar.querySelectorAll('.ans-tab')),cur=0;
+  function show(i){cur=Math.max(0,Math.min(tabs.length-1,i));var id=tabs[cur].getAttribute('data-tab');
+    tabs.forEach(function(b,k){b.setAttribute('aria-selected',String(k===cur));b.tabIndex=k===cur?0:-1});
+    secs.forEach(function(s,k){s.hidden=id!=='all'&&String(k)!==id});
+    body.classList.toggle('rh-one',id!=='all');tabs[cur].scrollIntoView({block:'nearest',inline:'nearest'});}
+  bar.addEventListener('click',function(e){var b=e.target.closest('.ans-tab');if(b){show(tabs.indexOf(b));window.scrollTo({top:0})}});
+  document.addEventListener('keydown',function(e){var t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+    if(e.key==='ArrowRight'){show(cur+1);if(t.classList&&t.classList.contains('ans-tab'))tabs[cur].focus()}
+    else if(e.key==='ArrowLeft'){show(cur-1);if(t.classList&&t.classList.contains('ans-tab'))tabs[cur].focus()}});
+  var sx=0,sy=0,ok=false;
+  document.addEventListener('touchstart',function(e){var t=e.touches[0];ok=!e.target.closest('.ans-table-wrap,pre,.ans-tabs,figure')&&t.clientX>20&&t.clientX<innerWidth-20;sx=t.clientX;sy=t.clientY},{passive:true});
+  document.addEventListener('touchend',function(e){if(!ok)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&!(getSelection()+'')){show(cur+(dx<0?1:-1));window.scrollTo({top:0})}},{passive:true});
+  show(0);
+})();
+</script></body></html>
