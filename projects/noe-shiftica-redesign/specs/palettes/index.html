@@ -30,20 +30,20 @@
   .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; }
   .seg button { border: 0; background: transparent; color: var(--ink); padding: 8px 16px; min-height: 40px; }
   .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .spec { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; height: clamp(260px, 44vh, 440px); }
+  .spec { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 6px; height: clamp(260px, 44vh, 440px); }
   .col { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
   .col i { display: block; transition: flex-grow .4s; }
   .col b { display: block; font-size: 12px; font-weight: 600; padding: 8px 0 0; line-height: 1.25; }
   .col b small { display: block; font-weight: 400; color: var(--mute); }
   .rec { margin: 26px 0 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14px; }
   .rec strong { font-size: 12px; letter-spacing: .02em; }
-  @media (max-width: 640px) { .spec { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; } .col b { font-size: 10px; } .col b small { display: none; } .rec { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .spec { gap: 3px; } .col b { font-size: 10px; } .col b small { display: none; } .rec { grid-template-columns: 1fr; } }
 </style>
 <header class="cover">
   <div class="w">
-    <div class="top"><span>Noe Shiftica Redesign — Color Proposals</span><span>クラやん · 2026-12-12 · 提案（未確定）</span></div>
-    <h1>Five palettes<span>for Noe Shiftica.</span></h1>
-    <p class="lede">Swiss の骨格に、Color Studio の配色の型と Article Editor のパレット、あずまのお気に入り10枚（F01–F10）を重ねて5案にした。どの案も、紙・墨・主色・副色・面の淡色・罫の6色でできていて、Color Studio と Form Kit にそのまま入る。</p>
+    <div class="top"><span id="ptop">Noe Shiftica Redesign — Color Proposals</span><span>クラやん · 2026-12-12 · 提案（未確定）</span></div>
+    <h1><b id="ph1" style="font-weight:inherit">Five palettes</b><span id="ph1s">for Noe Shiftica.</span></h1>
+    <p class="lede" id="plede">Swiss の骨格に、Color Studio の配色の型と Article Editor のパレット、あずまのお気に入り10枚（F01–F10）を重ねて5案にした。どの案も、紙・墨・主色・副色・面の淡色・罫の6色でできていて、Color Studio と Form Kit にそのまま入る。</p>
     <div class="ctrl">
       <div class="seg" role="group" aria-label="明るさ"><button id="tl" aria-pressed="true">Light</button><button id="td" aria-pressed="false">Dark</button></div>
     </div>
@@ -131,15 +131,19 @@
   .choose button.on { background: var(--ink); color: var(--bg); }
   .choose .cp { background: var(--ink); color: var(--bg); }
   .foot { font-size: 12px; color: var(--mute); margin-top: 28px; }
+  .res { margin: 0 0 40px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .res li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .res a { color: var(--mute); overflow-wrap: anywhere; }
   @media (max-width: 600px) { table { font-size: 12px; } }
 </style>
 <section class="end">
   <div class="w">
-    <h2>Compare &amp; choose</h2>
+    <div id="research"></div>
+    <h2 id="pcmp">Compare &amp; choose</h2>
     <div class="tbl"><table id="cmp"></table></div>
     <div class="choose" id="choose" role="group" aria-label="案を選ぶ"></div>
     <div class="choose"><button class="cp" id="copy">選んだ案をコピー</button><span id="msg" class="sample"></span></div>
-    <p class="foot">コントラストは WCAG 2 の比（本文 4.5・大きな字と部品 3.0）。面積の割合は Color Studio の考え方に合わせた目安。見本の LP の文言は仮のもの。参照画像は design-catalog の favorite-forms の縮小版で、権利は各作者にある。配色の正本：projects/noe-shiftica-redesign/specs/palettes/palettes.json。</p>
+    <p class="foot">コントラストは WCAG 2 の比（本文 4.5・大きな字と部品 3.0）。面積の割合は Color Studio の考え方に合わせた目安。見本の LP の文言は仮のもの。参照画像は design-catalog の favorite-forms の縮小版で、権利は各作者にある。配色の正本：projects/noe-shiftica-redesign/specs/palettes/ の palettes.json（5案）と duo-variations.json（Théâtre Duo のバリエーション）。</p>
   </div>
 </section>
 
@@ -155,6 +159,9 @@
   const root = document.documentElement.dataset.theme;
   let mode = root === 'dark' ? 'dark' : 'light', chosen = null;
   const stops = [];
+  if (D.page) { for (const [id, k] of [['ptop', 'top'], ['ph1', 'h1'], ['ph1s', 'h1sub'], ['plede', 'lede'], ['pcmp', 'compare']]) if (D.page[k]) document.getElementById(id).textContent = D.page[k]; }
+  if (D.research) document.getElementById('research').innerHTML = `<h2>Research</h2><ul class="res">${D.research.map((r) => `<li>${esc(r.what)}${r.url ? `<br><a href="${esc(r.url)}">${esc(r.url)}</a>` : ''}</li>`).join('')}</ul>`;
+  document.getElementById('spec').style.setProperty('--n', D.palettes.length);
   const ROLE = [['paper', '紙'], ['ink', '墨'], ['primary', '主色'], ['secondary', '副色'], ['tertiary', '面の淡色'], ['fourth', '罫・補助']];
   const TEXT = { body: '本文も可', large: '大きな字だけ', none: '字に使わない' };
 

@@ -14,4 +14,20 @@
 - AI 用（正本）：[`palettes.json`](palettes.json)。Color Studio のスロット（paper・ink・primary・secondary・tertiary・fourth）と Form Kit のトークンにそのまま入る
 - 作り直し：`python projects/noe-shiftica-redesign/specs/palettes/_src/build.py`（`--check` でずれとコントラストを確かめる。本文 4.5・大きな字 3.0 を下回る案があると止まる）
 
+## Théâtre Duo のバリエーション（6案）— 提案・未確定
+
+2026-12-12 18:58 あずまが 03 Théâtre Duo を選んだ。その型（黒を使わない・色の付いた墨・反対側の強い1色）のまま、リソグラフのインク色と Pinterest のスイス風2色刷りから6案。
+
+| 案 | 雰囲気 | 紙 / 墨 / 主色 |
+|---|---|---|
+| 00 Théâtre Duo（元の案） | 青紫×赤橙 | #F4F1EA / #2B2E83 / #F0573F |
+| 01 Riso Federal（おすすめ） | 青墨×赤、落ち着き | #F4F1EA / #2F4472 / #F15060 |
+| 02 Teal Fluoro | ティール×蛍光ピンク | #F3F1EC / #004F54 / #FF48B0 |
+| 03 Nocturne | 反転：深い青の地にオレンジ（ダークが本命） | #13227A / #F6F1E7 / #FF7A3D |
+| 04 Emerald Coral | エメラルド×コーラル、2分割 | #F4F0E8 / #0B4D3C / #FF6F5E |
+| 05 Bordeaux Cornflower | ボルドー×水色 | #F5F0EA / #5A1F3D / #62A8E5 |
+| 06 Mono Bleu | 青1色の濃淡 | #F4F2EE / #24288A / #5A5FD6 |
+
+- 見本：[`duo.html`](duo.html)・AI 用（正本）：[`duo-variations.json`](duo-variations.json)（調べた出どころは `research`）。`_src/build.py` が2ページとも作る
+
 決まったら `handoff/decisions.md` に1行足し、Color Studio のプリセット（sgcs-presets/v1）と Form Kit の配色に入れる。
