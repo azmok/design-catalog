@@ -4,7 +4,7 @@
 
 ## 1. 結論
 
-Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）で撮って読み、情報デザインの4つの枝（構造・レイアウト・セクション・UI 要素）に Pattern を35件足した。31件は2サイト以上に実例がある（`review`）、4件は1サイトだけだがよく使われる定番（`draft`）。既存の36件のうち12件に Web の実例を付け、36件すべての `summary`・`why` を埋めた。`stable` にするのは、あずまが見て OK を出してから。
+Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）で撮って読み、情報デザインの4つの枝（構造・レイアウト・セクション・UI 要素）に Pattern を35件足した。31件は2サイト以上に実例があり `stable`（あずまの OK 2026-12-12）、4件は1サイトだけだがよく使われる定番（`draft`）。既存の36件のうち12件に Web の実例を付け、36件すべての `summary`・`why` を埋めた。
 
 | 枝 | ファイル | 件数 |
 | --- | --- | --- |
@@ -62,17 +62,17 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 
 ## 3. 作った Pattern
 
-`review`＝2サイト以上に実例がある。`draft`＝1サイトだけだが、よく使われる定番。似たものは新しい項目にせず `variants` にまとめた（ヒーローの4つの形、CTA の3つの形、フッターの4つの形など）。
+`stable`＝2サイト以上に実例がある（はじめは `review` で作り、あずまの OK で `stable` にした。2026-12-12）。`draft`＝1サイトだけだが、よく使われる定番。似たものは新しい項目にせず `variants` にまとめた（ヒーローの4つの形、CTA の3つの形、フッターの4つの形など）。
 
 ### 構造（IA）
 
 | id | 名前 | 状態 | 実例 |
 | --- | --- | --- | --- |
-| info-ia-002 | 開くメニュー | review | 塚地建築・多摩美術大学・Whatever・DESIGN STUDIO K・Tiptap |
-| info-ia-003 | ヘッダーの文字のリンク | review | Bascule・ium・県庁通り商店街・Tiptap |
-| info-ia-004 | パンくず | review | DESIGN STUDIO K・Marijana Pavlinić |
-| info-ia-005 | 一覧へのリンク（もっと見る） | review | 多摩美術大学・塚地建築・県庁通り商店街・MUSCAT GROUP・Rikoutaku |
-| info-ia-006 | 次に見るもの（関連リンク） | review | DESIGN STUDIO K・ium |
+| info-ia-002 | 開くメニュー | stable | 塚地建築・多摩美術大学・Whatever・DESIGN STUDIO K・Tiptap |
+| info-ia-003 | ヘッダーの文字のリンク | stable | Bascule・ium・県庁通り商店街・Tiptap |
+| info-ia-004 | パンくず | stable | DESIGN STUDIO K・Marijana Pavlinić |
+| info-ia-005 | 一覧へのリンク（もっと見る） | stable | 多摩美術大学・塚地建築・県庁通り商店街・MUSCAT GROUP・Rikoutaku |
+| info-ia-006 | 次に見るもの（関連リンク） | stable | DESIGN STUDIO K・ium |
 | info-ia-007 | 訪問者別の入口 | draft | 多摩美術大学 |
 | info-ia-008 | 下の階層への入口（ハブ） | draft | DESIGN STUDIO K |
 
@@ -80,44 +80,44 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 
 | id | 名前 | 状態 | 実例 |
 | --- | --- | --- | --- |
-| info-layout-001 | ラベル左・中身右 | review | Malvah・県庁通り商店街・Rikoutaku・Tiptap・ium |
-| info-layout-002 | 貼り付く横の列 | review | ium・MUSCAT GROUP・Rikoutaku |
-| info-layout-003 | 列数を変える格子 | review | Whatever・Tiptap・MUUUUU.ORG・DESIGN STUDIO K |
-| info-layout-004 | 中央の1列 | review | Bascule・Subtract Design Studio・DESIGN STUDIO K |
-| info-layout-005 | 余白で区切る | review | Rikoutaku・Subtract Design Studio・Bascule・DESIGN STUDIO K |
-| info-layout-006 | 線で区切る | review | 塚地建築・県庁通り商店街・Malvah・Tiptap |
-| info-layout-007 | 面の色で区切る | review | Tiptap・MUSCAT GROUP・Malvah |
-| info-layout-008 | 画面の端の帯 | review | Whatever・県庁通り商店街・MUUUUU.ORG・多摩美術大学 |
+| info-layout-001 | ラベル左・中身右 | stable | Malvah・県庁通り商店街・Rikoutaku・Tiptap・ium |
+| info-layout-002 | 貼り付く横の列 | stable | ium・MUSCAT GROUP・Rikoutaku |
+| info-layout-003 | 列数を変える格子 | stable | Whatever・Tiptap・MUUUUU.ORG・DESIGN STUDIO K |
+| info-layout-004 | 中央の1列 | stable | Bascule・Subtract Design Studio・DESIGN STUDIO K |
+| info-layout-005 | 余白で区切る | stable | Rikoutaku・Subtract Design Studio・Bascule・DESIGN STUDIO K |
+| info-layout-006 | 線で区切る | stable | 塚地建築・県庁通り商店街・Malvah・Tiptap |
+| info-layout-007 | 面の色で区切る | stable | Tiptap・MUSCAT GROUP・Malvah |
+| info-layout-008 | 画面の端の帯 | stable | Whatever・県庁通り商店街・MUUUUU.ORG・多摩美術大学 |
 
 ### セクション
 
 | id | 名前 | 状態 | 実例 |
 | --- | --- | --- | --- |
-| info-section-001 | セクションの頭 | review | Rikoutaku・DESIGN STUDIO K・MUSCAT GROUP・県庁通り商店街・Tiptap |
-| info-section-002 | ヒーロー | review | Bascule・塚地建築・MUSCAT GROUP・Rikoutaku・PARTY・Tiptap・多摩美術大学・県庁通り商店街 |
-| info-section-003 | ステートメント | review | Rikoutaku・Malvah・Tiptap |
-| info-section-004 | 作品・事例の一覧 | review | Bascule・PARTY・塚地建築・Rikoutaku・MUSCAT GROUP |
-| info-section-005 | お知らせの一覧 | review | 塚地建築・県庁通り商店街・多摩美術大学・MUSCAT GROUP・DESIGN STUDIO K |
-| info-section-006 | メンバー | review | Whatever・Malvah・塚地建築 |
-| info-section-007 | サービスの一覧 | review | Malvah・塚地建築・Subtract Design Studio・Tiptap |
-| info-section-008 | 実績・信頼の証拠 | review | Tiptap・Malvah・塚地建築 |
+| info-section-001 | セクションの頭 | stable | Rikoutaku・DESIGN STUDIO K・MUSCAT GROUP・県庁通り商店街・Tiptap |
+| info-section-002 | ヒーロー | stable | Bascule・塚地建築・MUSCAT GROUP・Rikoutaku・PARTY・Tiptap・多摩美術大学・県庁通り商店街 |
+| info-section-003 | ステートメント | stable | Rikoutaku・Malvah・Tiptap |
+| info-section-004 | 作品・事例の一覧 | stable | Bascule・PARTY・塚地建築・Rikoutaku・MUSCAT GROUP |
+| info-section-005 | お知らせの一覧 | stable | 塚地建築・県庁通り商店街・多摩美術大学・MUSCAT GROUP・DESIGN STUDIO K |
+| info-section-006 | メンバー | stable | Whatever・Malvah・塚地建築 |
+| info-section-007 | サービスの一覧 | stable | Malvah・塚地建築・Subtract Design Studio・Tiptap |
+| info-section-008 | 実績・信頼の証拠 | stable | Tiptap・Malvah・塚地建築 |
 | info-section-009 | FAQ | draft | Tiptap |
-| info-section-010 | 行動への誘い（CTA） | review | Bascule・Tiptap・Rikoutaku・DESIGN STUDIO K・MUSCAT GROUP・塚地建築 |
-| info-section-011 | フッター | review | Tiptap・DESIGN STUDIO K・多摩美術大学・Malvah・県庁通り商店街・Bascule |
-| info-section-012 | 所在地・アクセス | review | 県庁通り商店街・多摩美術大学・DESIGN STUDIO K・塚地建築 |
+| info-section-010 | 行動への誘い（CTA） | stable | Bascule・Tiptap・Rikoutaku・DESIGN STUDIO K・MUSCAT GROUP・塚地建築 |
+| info-section-011 | フッター | stable | Tiptap・DESIGN STUDIO K・多摩美術大学・Malvah・県庁通り商店街・Bascule |
+| info-section-012 | 所在地・アクセス | stable | 県庁通り商店街・多摩美術大学・DESIGN STUDIO K・塚地建築 |
 
 ### UI 要素
 
 | id | 名前 | 状態 | 実例 |
 | --- | --- | --- | --- |
-| info-ui-003 | 矢印つきのリンクボタン | review | DESIGN STUDIO K・県庁通り商店街・MUSCAT GROUP・Tiptap・塚地建築 |
-| info-ui-004 | 主と副のボタンの組 | review | Tiptap・Rikoutaku・Bascule |
-| info-ui-005 | タブ | review | Tiptap・多摩美術大学・Marijana Pavlinić |
-| info-ui-006 | カード | review | 多摩美術大学・塚地建築・Bascule・MUUUUU.ORG・Whatever |
+| info-ui-003 | 矢印つきのリンクボタン | stable | DESIGN STUDIO K・県庁通り商店街・MUSCAT GROUP・Tiptap・塚地建築 |
+| info-ui-004 | 主と副のボタンの組 | stable | Tiptap・Rikoutaku・Bascule |
+| info-ui-005 | タブ | stable | Tiptap・多摩美術大学・Marijana Pavlinić |
+| info-ui-006 | カード | stable | 多摩美術大学・塚地建築・Bascule・MUUUUU.ORG・Whatever |
 | info-ui-007 | 横に流れるカードの列 | draft | 多摩美術大学 |
-| info-ui-008 | 表示の設定（明暗・動き） | review | Rikoutaku・DESIGN STUDIO K |
-| info-ui-009 | 言語の切り替え | review | ium・Whatever・MUUUUU.ORG・MUSCAT GROUP |
-| info-ui-010 | 先頭へ戻る | review | DESIGN STUDIO K・Whatever・Rikoutaku・県庁通り商店街 |
+| info-ui-008 | 表示の設定（明暗・動き） | stable | Rikoutaku・DESIGN STUDIO K |
+| info-ui-009 | 言語の切り替え | stable | ium・Whatever・MUUUUU.ORG・MUSCAT GROUP |
+| info-ui-010 | 先頭へ戻る | stable | DESIGN STUDIO K・Whatever・Rikoutaku・県庁通り商店街 |
 
 `spec/ai/taxonomy.json` には、次のまとまりを足した：レイアウトに「線での区切り」「面の色での区切り」「画面の端」、セクションに「セクションの頭」「ステートメント」「作品・事例」「お知らせ」「メンバー」「実績・信頼」「アクセス」。枝（4つ）と固定語彙（スキーマ）は変えていない。
 
@@ -415,6 +415,6 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 
 ## 8. まだのこと
 
-1. 新しい35件を `stable` にしてよいか、あずまの OK 待ち（スキーマ上は実例が1件以上あれば `stable` にできる）
+1. 残りの `draft` 4件（info-ia-007・info-ia-008・info-section-009・info-ui-007）は、2サイト目の実例が見つかったら `stable` にするか、あずまに聞く
 2. 開くメニューを開いた見た目は撮っていない。必要なら、メニューのボタンを押してから撮る候補を足す
 3. 文字組みとレイアウトの実例は、あずまが Raindrop に足したら同じ手順で撮って読む（`uv run scripts/capture_references.py <id>`。id は `REFS` に足す）

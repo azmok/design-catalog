@@ -60,7 +60,7 @@
         "note": "小さい日本語で意味、大きい英語で形（県庁通り商店街）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-002",
@@ -142,7 +142,7 @@
         "note": "作品や写真を順に見せ、一時停止を付ける（多摩美術大学）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-003",
@@ -181,7 +181,7 @@
         "note": "見出しのあとに、斜体の明朝の一文（Built for developers. Ready for regulated industries.）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-004",
@@ -252,7 +252,7 @@
         "note": "代表の数件だけ見せて一覧へ（塚地建築・Rikoutaku）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-005",
@@ -313,7 +313,7 @@
         "note": "開くメニューの中に新着3件（日付・題）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-006",
@@ -370,7 +370,7 @@
         "note": "1人を写真と長文で（塚地建築）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-007",
@@ -424,7 +424,7 @@
         "note": "札（Free forever / Paid）つきの機能カードを 4×2 の格子に"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-008",
@@ -487,7 +487,7 @@
         "note": "累計の件数・利用者数（塚地建築・Tiptap）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-009",
@@ -599,7 +599,7 @@
         "note": "電話で問い合わせる人が多い業種（塚地建築）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-011",
@@ -672,7 +672,7 @@
         "note": "規約と著作権だけ（Bascule）"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-section-012",
@@ -719,6 +719,6 @@
         "note": "フッターの右に住所・Google マップへのリンク・事務所の写真"
       }
     ],
-    "status": "review"
+    "status": "stable"
   }
 ]

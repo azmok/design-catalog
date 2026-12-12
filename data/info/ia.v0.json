@@ -52,7 +52,7 @@
         "note": "PC は文字のリンクを並べ、スマホではロゴ・Sign up・メニューのボタンに縮める"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ia-003",
@@ -102,7 +102,7 @@
         "note": "開くメニューを持つ項目に ▾ を付けて混ぜる。全体を角の丸い浮いた帯に入れる"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ia-004",
@@ -136,7 +136,7 @@
         "note": "左上に marijanapav / digital stamp collection"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ia-005",
@@ -194,7 +194,7 @@
         "note": "作品のカード2枚の下の中央に ALL PROJECTS"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ia-006",
@@ -228,7 +228,7 @@
         "note": "実績の詳細の最後に、次の実績（FUJIFILM PRINT&GIFT / 202）が続く"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ia-007",
