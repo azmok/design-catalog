@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flow Studio / 03 — Two Flows</title>
+<title>Flow Studio / 04 — Scroll Lab</title>
 <script>
 const root=document.documentElement;
 root.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
@@ -51,22 +51,44 @@ button{font-size:13px;padding:6px 9px}.modes button{padding:6px 4px}.actions but
 #phase{width:100%;display:block}
 #stage{overflow:hidden}
 @media(max-width:480px){.backdrop{gap:6px}.backdrop label{order:3;flex-basis:100%}}
+#track{height:195vh;height:195svh}
+#pin{position:sticky;top:0;padding-top:8px;background:var(--paper)}
+#stage{height:clamp(180px,52svh,740px);min-height:0}
+#track.compact{height:auto}
+#meter{height:3px;background:var(--line)}
+#bar{height:100%;background:#f0524b;width:0}
+#pin .row{align-items:center;gap:8px}
+#caption{font-size:13px}
+#info{font-size:11px}
+#results{display:block;float:none;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 0}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px}
+details p{font-size:13px}
+@media(max-height:500px){#stage{height:44svh;min-height:110px}#pin .row{padding:4px 0}}
 </style></head>
 <body><main>
-<header><h1><i></i>Flow Studio</h1><small>03 / TWO FLOWS</small>
+<header><h1><i></i>Flow Studio</h1><small>04 / SCROLL</small>
 <div class="tools"><button id="lang">EN</button><button id="theme" aria-label="テーマ / Theme">☾</button></div></header>
+<div id="track"><div id="pin">
 <div class="row" id="motionNotice" hidden>
-  <span data-en="Reduced motion is on.">省モーション設定がオンです。</span>
-  <button id="motion">このページで再生</button>
+  <span data-en="Reduced motion · Scroll or stay still">省モーション中 · スクロールで操作</span>
+  <button id="motion">静止画に固定</button>
 </div>
 <div id="stage"><canvas hidden aria-hidden="true"></canvas><div id="still" aria-hidden="true">NOE SHIFTICA</div></div>
 <div class="row"><strong id="caption" style="overflow-wrap:anywhere;min-width:0">NOE SHIFTICA</strong><small id="info" role="status">STATIC · JavaScript OFF</small></div>
-<div class="controls">
+<div id="meter"><div id="bar"></div></div>
+<div class="row">
+<button id="follow" aria-pressed="true" data-en="↓ Scroll">↓ スクロール連動</button>
+<small id="progress">0%</small>
+<a href="#settings" data-en="Controls ↓">調整・計測 ↓</a>
+</div></div></div>
+<div class="controls" id="settings">
 <label><span data-en="Text">文字</span><input type="text" id="word" value="NOE SHIFTICA" maxlength="32" autocomplete="off"></label>
 <fieldset><legend data-en="Guidance">誘導方式</legend><div class="modes">
 <button data-mode="0" data-en="A · Flow">A 流れ</button>
 <button data-mode="1" data-en="B · Density" aria-pressed="true">B 密度</button>
-<button data-mode="2" data-en="C · Edge">C 輪郭</button></div></fieldset>
+<button data-mode="2" data-en="C · Edge">C 輪郭</button>
+<button data-mode="3" data-en="A+ · Gather">A+ 集約</button></div></fieldset>
 <label><output id="value" for="amount">0%</output><span data-en="Convergence">収束</span><input id="amount" type="range" min="0" max="100" value="0"></label>
 <div class="actions"><button id="pause">停止</button><button id="reset" data-en="Replay">再生し直す</button></div>
 </div>
@@ -75,6 +97,13 @@ button{font-size:13px;padding:6px 9px}.modes button{padding:6px 4px}.actions but
 <label><output id="phaseValue" for="phase">0%</output><span data-en="White → Black → Red → Indigo → White">白 → 黒 → 朱赤 → 深紫 → 白</span><input id="phase" type="range" min="0" max="400" value="0"></label>
 <button id="cycle" aria-pressed="true" data-en="Auto">自動</button>
 </div>
+<details id="lab"><summary data-en="Compare · 240 steps">比較計測 · 240ステップ</summary>
+<p data-en="Run each test separately. Shape reads the ink. Timing measures frame intervals without readback.">同じ文字・画面サイズで方式を選び、別々に実行。形状は色素を読み取り、負荷は読み取りなしでフレーム間隔を測ります。</p>
+<div class="tools"><button id="quality" data-en="Shape &amp; ink">形状・補正</button>
+<button id="timing" data-en="Frame timing">描画負荷</button>
+<button id="abort" hidden data-en="Cancel">中止</button></div>
+<label id="internal" hidden><input id="baseline" type="checkbox"> <span data-en="A0 · No correction (test only)">A0 · 補正なし（計測専用）</span></label>
+<output id="results" aria-live="polite"></output></details>
 <footer><span id="hint"></span><span><a href="index.html" data-en="CPU version">CPU版</a>　<a href="plan.html" data-en="Plan">進捗</a></span></footer>
 </main>
 <script>
@@ -83,13 +112,21 @@ const $=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const select=(ja,en)=>root.lang==='ja'?ja:en;
 const modes=[...document.querySelectorAll('[data-mode]')];
-let motionAllowed=false;
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).has('diagnostics'))$('internal').hidden=false;
+let motionAllowed=false,stillLocked=false,following=true,lastScroll=-1,settle=0;
+let trial=null,historyRows=[],lastSize='',failed=false;
 let mode=1,paused=false,auto=true,time=0,goal=0,engine=null,reason='',fps=0;
 let layers=true,cycle=true,phase=0,backgroundTime=0;
 let pointer=[0,0,0,0],lastPoint=null;
 function labels(){
   $('motionNotice').hidden=!reduced.matches;
-  $('motion').textContent=motionAllowed?select('静止画に戻す','Return to still'):select('このページで再生','Play on this page');
+  $('motionNotice').querySelector('span').hidden=stillLocked;
+  $('motion').textContent=stillLocked?select('連動に戻す','Enable scroll'):select('静止画に固定','Stay still');
+  $('follow').setAttribute('aria-pressed',following&&!stillLocked&&!failed);
+  $('track').classList.toggle('compact',stillLocked||failed||!following);
+  $('follow').disabled=failed||stillLocked||!!trial;
+  $('quality').disabled=$('timing').disabled=!engine||!!trial;
+  $('abort').hidden=!trial;
   $('lang').textContent=select('EN','日本語');
   $('theme').textContent=root.dataset.theme==='dark'?'☀':'☾';
   for(const el of document.querySelectorAll('[data-en]')){
@@ -100,16 +137,18 @@ function labels(){
   $('hint').textContent=[
     select('A　流れを優先し、収束65%から文字を補う。','A · Flow first, density support above 65%.'),
     select('B　流れに加えてインクの濃さを調整。','B · Flow plus density correction.'),
-    select('C　Bに加え、収束90%以降に輪郭を補助。','C · B plus edge support above 90%.')
+    select('C　Bに加え、収束90%以降に輪郭を補助。','C · B plus edge support above 90%.'),
+    select('A+　色素だけを文字へ運ぶ実験。密度補正なし。','A+ · Dye attraction without density correction.'),
+    select('A0　計測専用の対照','A0 · Test baseline')
   ][mode];
   modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
   $('layers').setAttribute('aria-pressed',layers);
   $('cycle').setAttribute('aria-pressed',cycle);
-  $('phase').disabled=$('cycle').disabled=!engine||!layers;
+  $('phase').disabled=$('cycle').disabled=!!trial||!engine||!layers;
   statusLine();
 }
 function statusLine(){
-  $('info').textContent=engine?'WebGL2 · '+engine.size+' · '+(paused?'Ⅱ':fps?fps+' FPS':'…'):'STATIC · '+reason;
+  $('info').textContent=engine?'WebGL2 · '+engine.size+' · '+(paused?'Ⅱ':following&&!settle?'SCROLL':fps?fps+' FPS':'…'):'STATIC · '+reason;
 }
 $('lang').onclick=()=>{
   root.lang=select('en','ja');
@@ -229,7 +268,32 @@ const passes={
     result=vec4(v,0,1);`,
   dye:`
     vec2 v=vel(uv),q=uv-.5*dt*v*cell;
-    vec2 d=texture(ink,uv-dt*vel(q)*cell).rg*.991;
+    vec2 src=uv-dt*vel(q)*cell;
+    float compression=1.,spreadInk=0.;
+    if(mode==3.){
+      // Gather pigment toward strokes without changing projected velocity.
+      vec2 px=1./vec2(textureSize(field,0));
+      float r=sd(uv);
+      vec2 grad=vec2(sd(uv+vec2(px.x,0))-sd(uv-vec2(px.x,0)),
+                     sd(uv+vec2(0,px.y))-sd(uv-vec2(0,px.y)));
+      float a=smoothstep(.08,.94,amount);
+      src+=px*grad/max(.01,length(grad))*a*clamp((r+3.)*.32,0.,5.);
+      compression+=a*(.18*(1.-smoothstep(-1.,2.,r))-.055*smoothstep(0.,9.,r));
+      spreadInk=a*.68*(1.-smoothstep(-2.,2.,r));
+    }
+    vec2 advected=texture(ink,src).rg*compression;
+    if(spreadInk>0.){
+      vec2 stepUV=2.5/vec2(textureSize(ink,0));
+      vec2 ex=vec2(stepUV.x,0),ey=vec2(0,stepUV.y);
+      vec2 nearby=(texture(ink,src+ex).rg+texture(ink,src-ex).rg+
+                   texture(ink,src+ey).rg+texture(ink,src-ey).rg)*.25;
+      advected=mix(advected,nearby*compression,spreadInk);
+    }
+    if(mode==3.)advected/=max(1.,(advected.r+advected.g)/1.5);
+    vec2 d=advected*.991;
+    float before=texture(ink,uv).r+texture(ink,uv).g;
+    float moved=advected.r+advected.g;
+    float faded=d.r+d.g;
     float wave=.5+.5*sin(uv.x*19.+uv.y*8.+sin(uv.y*18.+t)*2.+t);
     vec2 pigment=vec2(wave,1.-wave);
     if(t<.01){
@@ -239,7 +303,8 @@ const passes={
     }
     d+=(1.-.99*amount)*.105*vec2(spot(center(0.),7.),spot(center(2.1),7.));
     d+=.28*spot(pen.xy,4.)*min(1.,length(pen.zw))*pigment;
-    if(mode>.5 || amount>.65){
+    float added=d.r+d.g;
+    if(mode==1. || mode==2. || (mode==0. && amount>.65)){
       float target=1.-smoothstep(-1.5,1.5,sd(uv));
       float total=d.r+d.g;
       float error=target-total;
@@ -247,7 +312,7 @@ const passes={
       vec2 tint=mix(pigment,d/max(.001,total),smoothstep(.0,.5,total)*.92);
       d+=gain*error*(error>0.?tint:d/max(.001,total));
     }
-    result=vec4(clamp(d,vec2(0.),vec2(2.)),0,1);`,
+    result=vec4(clamp(d,vec2(0.),vec2(2.)),0,1); /* INK_OUTPUT */`,
   stir:`
     vec2 v=.982*vel(uv-vel(uv)*dt*cell);
     for(int i=0;i<4;i++){
@@ -264,7 +329,7 @@ const passes={
   show:`
     vec2 d=texture(ink,uv).rg;
     float total=d.r+d.g;
-    float edge=mode>1.5?.32*smoothstep(.90,1.,amount)*(1.-smoothstep(.5,2.2,abs(sd(uv)))):0.;
+    float edge=mode==2.?.32*smoothstep(.90,1.,amount)*(1.-smoothstep(.5,2.2,abs(sd(uv)))):0.;
     vec3 violet=mix(vec3(.216,.188,.557),vec3(.55,.49,1.),dark);
     vec3 red=vec3(.941,.322,.294);
     vec3 color=mix(violet,red,smoothstep(.12,.88,d.r/max(.001,total)));
@@ -313,7 +378,7 @@ function createEngine(gl,w,h){
   }
   try{
     const vs=shader(gl.VERTEX_SHADER,vertex),programs={};
-    for(const [name,body] of Object.entries(passes)){
+    function compile(name,body){
       const program=gl.createProgram();cleanup.push(()=>gl.deleteProgram(program));
       gl.attachShader(program,vs);
       gl.attachShader(program,shader(gl.FRAGMENT_SHADER,common+body+'}'));
@@ -324,6 +389,7 @@ function createEngine(gl,w,h){
         u[key]=gl.getUniformLocation(program,key);
       programs[name]={program,u};
     }
+    for(const [name,body] of Object.entries(passes))compile(name,body);
     const scale=Math.min(128/Math.min(w,h),320/Math.max(w,h));
     const x=Math.max(1,Math.round(w*scale)),y=Math.max(1,Math.round(h*scale));
     const mult=Math.max(2,Math.min(6,Math.floor(1440/Math.max(x,y))));
@@ -332,7 +398,8 @@ function createEngine(gl,w,h){
     const v=pair(x,y),d=pair(W,H),p=pair(x,y),temp=buffer(x,y);
     const bx=Math.ceil(x/2),by=Math.ceil(y/2);
     const bgV=pair(bx,by),bgD=pair(bx*3,by*3),bgP=pair(bx,by),bgTemp=buffer(bx,by);
-    const field=buffer(W,H,gl.R16F,gl.RED,textField(W,H,$('caption').textContent));
+    const sdf=textField(W,H,$('caption').textContent);
+    const field=buffer(W,H,gl.R16F,gl.RED,sdf);
     const screen={x:w,y:h,fb:null};
     function draw(name,to,sources,background=false){
       const {program,u}=programs[name];
@@ -357,7 +424,36 @@ function createEngine(gl,w,h){
       }
       draw('project',flow[1],{velocity:flow[0],aux:pressure[0]},background);flow.reverse();
     }
-    function step(){
+    // Diagnostics are allocated only on demand. Never read pixels in the timing run.
+    let changes;
+    function prepare(){
+      if(!changes){
+        compile('changes',passes.dye.replace('/* INK_OUTPUT */',`
+          vec4 delta=vec4(abs(moved-before),abs(added-faded),abs(d.r+d.g-added),abs(faded-moved));
+          if(t<.01)delta.xyw=vec3(0.);
+          result=texelFetch(aux,ivec2(gl_FragCoord.xy),0)+delta;`));
+        compile('sampleInk','result=vec4(texture(ink,uv).rg,0.,1.);');
+        changes=[0,1].map(()=>buffer(W,H,gl.RGBA16F,gl.RGBA));
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER,changes[0].fb);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+    function measure(){
+      const pixels=new Float32Array(W*H*4);
+      function read(target){
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target.fb);
+        gl.readPixels(0,0,W,H,gl.RGBA,gl.FLOAT,pixels);
+        if(gl.getError()!==gl.NO_ERROR)throw Error('Readback unavailable');
+      }
+      read(changes[0]);
+      const totals=[0,0,0,0];
+      for(let i=0;i<pixels.length;i++)totals[i%4]+=pixels[i];
+      draw('sampleInk',changes[1],{ink:d[0]});
+      read(changes[1]);
+      return score(sdf,pixels,totals);
+    }
+
+    function step(record=false){
       if(layers){
         draw('stir',bgV[1],{velocity:bgV[0]},true);bgV.reverse();
         projectFlow(bgV,bgP,bgTemp,true);
@@ -366,17 +462,21 @@ function createEngine(gl,w,h){
       draw('curl',temp,{velocity:v[0]});
       draw('force',v[1],{velocity:v[0],aux:temp,field});v.reverse();
       projectFlow(v,p,temp,false);
+      if(record){
+        draw('changes',changes[1],{velocity:v[0],ink:d[0],field,aux:changes[0]});
+        changes.reverse();
+      }
       draw('dye',d[1],{velocity:v[0],ink:d[0],field});d.reverse();
       pointer[2]=pointer[3]=0;time+=1/60;
     }
     function paint(){draw('show',screen,{ink:d[0],field,back:bgD[0]})}
-    function reset(){
+    function reset(record=false){
       for(const target of [...v,...d,...bgV,...bgD]){
         gl.bindFramebuffer(gl.FRAMEBUFFER,target.fb);gl.clear(gl.COLOR_BUFFER_BIT);
       }
-      time=0;pointer=[0,0,0,0];lastPoint=null;step();paint();
+      time=0;pointer=[0,0,0,0];lastPoint=null;step(record);paint();
     }
-    return {step,paint,reset,dispose,size:x+'×'+y+' / '+W+'×'+H};
+    return {step,paint,reset,dispose,prepare,measure,size:x+'×'+y+' / '+W+'×'+H};
   }catch(e){dispose();throw e}
 }
 
@@ -386,12 +486,137 @@ function setGoal(value){
   $('amount').value=Math.round(value*100);
   $('value').textContent=$('amount').value+'%';
 }
+function position(){
+  const track=$('track');
+  if(!track.getBoundingClientRect)return 0;
+  const start=track.getBoundingClientRect().top+scrollY;
+  const span=Math.max(1,start+track.offsetHeight-$('pin').offsetHeight);
+  return Math.min(1,Math.max(0,scrollY/span));
+}
+function syncScroll(p){
+  const backwards=p<lastScroll;
+  lastScroll=p;
+  auto=cycle=false;
+  setGoal(p*p*(3-2*p));setPhase(4*p);
+  $('progress').textContent=Math.round(p*100)+'%';
+  $('bar').style.width=$('progress').textContent;
+  // Allow a short, capped response after a fast jump, then stop rendering.
+  settle=reduced.matches?12:28;
+  if(backwards&&engine)pointer=[.5,.5,-35*(1-p),18*(1-p)];
+  if(p===0&&backwards&&engine)engine.reset();
+}
+function onScroll(){
+  if(!following||stillLocked||failed||paused||trial)return;
+  const p=position();
+  if(!engine&&reduced.matches&&!motionAllowed&&p>0){
+    motionAllowed=true;init();return;
+  }
+  if(!engine||Math.abs(p-lastScroll)<1e-6)return;
+  const sleeping=settle<=0;
+  syncScroll(p);
+  if(sleeping)schedule();
+}
+function manual(){
+  if(!following)return;
+  following=false;settle=0;
+  $('progress').textContent='—';$('bar').style.width='0%';
+  labels();schedule();
+}
+$('follow').onclick=()=>{
+  following=true;paused=false;
+  $('track').classList.toggle('compact',false);
+  window.scrollTo(0,0);
+  if(!engine){motionAllowed=true;init()}
+  else{syncScroll(position());labels();schedule()}
+};
+
+function score(mask,pixels,[transport,injection,correction,decay]){
+  let hits=0,union=0;
+  for(let i=0;i<mask.length;i++){
+    const ink=pixels[4*i]+pixels[4*i+1],inside=mask[i]<0;
+    if(!Number.isFinite(ink))throw Error('Invalid ink');
+    if(inside&&ink>.5)hits++;
+    if(inside||ink>.5)union++;
+  }
+  const sum=transport+injection+correction;
+  if(!Number.isFinite(sum+decay))throw Error('Invalid changes');
+  return {iou:union?hits/union:null,share:sum?correction/sum:null,decay};
+}
+function lockTest(active){
+  for(const el of [...modes,...['amount','pause','reset','phase','cycle','layers','word','motion','baseline'].map($)])
+    el.disabled=active;
+  labels();
+}
+function stopTest(message,restoreFrame=true){
+  if(!trial)return;
+  const restore=mode!==trial.original;
+  mode=trial.original;trial=null;paused=true;auto=cycle=false;
+  if(restoreFrame&&restore&&engine){setGoal(0);setPhase(0);engine.reset()}
+  cancelAnimationFrame(request);
+  historyRows.unshift(message);
+  historyRows.length=Math.min(8,historyRows.length);
+  $('results').textContent=historyRows.join('\n');
+  lockTest(false);
+}
+function runTest(kind){
+  if(!engine||trial)return;
+  manual();
+  const original=mode;
+  if($('baseline').checked)mode=4;
+  trial={kind,original,steps:1,intervals:[],caps:0};
+  paused=auto=cycle=false;
+  setGoal(0);setPhase(0);
+  lockTest(true);
+  $('results').textContent=select('計測中…','Testing…');
+  try{
+    if(kind==='quality')engine.prepare();
+    engine.reset(kind==='quality');
+    schedule();
+  }catch(err){console.error(err);stopTest(select('計測非対応','Test unavailable'))}
+}
+function measureFrame(now){
+  const q=trial,quality=q.kind==='quality';
+  if(!quality&&previous){
+    const ms=now-previous;
+    q.intervals.push(ms);
+    acc+=ms/1000;
+    if(acc>=4/60){q.caps++;acc=4/60}
+  }
+  previous=now;
+  if(quality)acc=1/60;
+  while(acc>=1/60&&q.steps<240){
+    const u=Math.min(1,Math.max(0,(q.steps-24)/192));
+    setGoal(u*u*(3-2*u));setPhase(4*q.steps/239);
+    engine.step(quality);acc-=1/60;q.steps++;
+  }
+  engine.paint();
+  if(q.steps<240){
+    if(quality&&q.steps%30===0)$('results').textContent=q.steps+' / 240';
+    request=requestAnimationFrame(frame);return;
+  }
+  const title=['A','B','C','A+','A0'][mode]+' · '+$('caption').textContent+' · '+engine.size+' · BG '+(layers?'ON':'OFF');
+  if(quality){
+    const r=engine.measure(),pct=x=>x===null?'—':(x*100).toFixed(1)+'%';
+    stopTest(title+'\nIoU '+pct(r.iou)+' · '+select('補正','Correction')+' '+pct(r.share)+' · Σ decay '+Math.round(r.decay));
+  }else{
+    const a=q.intervals.sort((a,b)=>a-b);
+    stopTest(title+'\np95 '+a[Math.ceil(.95*a.length)-1].toFixed(1)+' ms · '+select('4段上限','4-step cap')+' '+q.caps+'/'+a.length);
+  }
+}
+$('quality').onclick=()=>runTest('quality');
+$('timing').onclick=()=>runTest('timing');
+$('abort').onclick=()=>stopTest(select('中止','Canceled'));
+
 function schedule(){
   cancelAnimationFrame(request);previous=acc=frames=epoch=fps=0;
-  if(engine&&!paused&&!document.hidden)request=requestAnimationFrame(frame);
+  if(engine&&!paused&&!document.hidden&&(!following||settle>0))request=requestAnimationFrame(frame);
 }
 function frame(now){
-  if(!engine||paused||document.hidden)return;
+  if(!engine||paused||document.hidden||(following&&settle<=0))return;
+  if(trial){
+    try{measureFrame(now)}catch(err){console.error(err);stopTest(select('計測できません','Test unavailable'))}
+    return;
+  }
   acc+=Math.min((now-(previous||now))/1000,4/60);previous=now;
   while(acc>=1/60){
     if(auto){
@@ -404,6 +629,7 @@ function frame(now){
       if(phase===4){cycle=false;labels()}
     }
     engine.step();acc-=1/60;
+    if(following&&--settle<=0){engine.paint();previous=acc=fps=0;statusLine();return}
   }
   engine.paint();
   epoch||=now;
@@ -417,6 +643,8 @@ function reset(){
   auto=true;cycle=true;backgroundTime=0;setPhase(0);setGoal(0);engine?.reset();schedule();labels();
 }
 function fallback(note){
+  if(trial)stopTest(note,false);
+  failed=note!=='Reduced motion';
   engine?.dispose();engine=null;reason=note;schedule();
   canvas.hidden=true;$('still').hidden=false;
   [...modes,$('layers'),$('amount'),$('pause'),$('reset')].forEach(el=>el.disabled=true);
@@ -424,22 +652,30 @@ function fallback(note){
 }
 function init(){
   clearTimeout(resizeTimer);
+  if(trial)stopTest('Reset',false);
+  failed=false;
+  $('track').classList.toggle('compact',stillLocked||!following);
   const text=$('word').value.trim()||'NOE SHIFTICA';
   $('caption').textContent=$('still').textContent=text;
-  if(reduced.matches&&!motionAllowed)return fallback('Reduced motion');
+  if(stillLocked||(reduced.matches&&!motionAllowed))return fallback('Reduced motion');
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false});
   if(!gl)return fallback('WebGL2 unavailable');
   if(!gl.getExtension('EXT_color_buffer_float')&&!gl.getExtension('EXT_color_buffer_half_float'))
     return fallback('Float framebuffer unavailable');
   engine?.dispose();engine=null;
   const w=$('stage').clientWidth,h=$('stage').clientHeight;
+  lastSize=w+'x'+h;
   const ratio=Math.min(window.devicePixelRatio||1,2,2048/Math.max(w,h));
   canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));
   try{
     engine=createEngine(gl,canvas.width,canvas.height);
     canvas.hidden=false;$('still').hidden=true;
     [...modes,$('layers'),$('amount'),$('pause'),$('reset')].forEach(el=>el.disabled=false);
-    reset();
+    if(following){
+      auto=cycle=false;
+      syncScroll(position());
+      engine.reset();labels();schedule();
+    }else reset();
     if(gl.getError()!==gl.NO_ERROR)throw Error('render');
   }catch(error){console.error(error);fallback('Renderer error')}
 }
@@ -449,26 +685,33 @@ function setPhase(next){
   $('phaseValue').textContent=Math.round(phase*25)+'%';
 }
 $('phase').oninput=e=>{
-  cycle=false;setPhase(Number(e.target.value)/100);labels();engine?.paint();
+  manual();cycle=false;setPhase(Number(e.target.value)/100);labels();engine?.paint();
 };
 $('layers').onclick=()=>{layers=!layers;labels();engine?.paint()};
 $('cycle').onclick=()=>{
-  cycle=!cycle;
+  manual();cycle=!cycle;
   if(cycle){
     backgroundTime=phase>=4?0:2+3*phase;
     paused=false;schedule();
   }
   labels();
 };
-modes.forEach((button,i)=>button.onclick=()=>{mode=i;paused=false;reset()});
-$('pause').onclick=()=>{paused=!paused;lastPoint=null;schedule();labels()};
-$('reset').onclick=()=>{paused=false;reset()};
+modes.forEach((button,i)=>button.onclick=()=>{
+  manual();mode=i;paused=false;reset();
+  $('stage').scrollIntoView?.({block:'nearest'});
+});
+$('pause').onclick=()=>{paused=!paused;if(following&&!paused)syncScroll(position());lastPoint=null;schedule();labels()};
+$('reset').onclick=()=>{manual();paused=false;reset()};
 $('amount').oninput=e=>{
-  auto=false;setGoal(+e.target.value/100);
+  manual();auto=false;setGoal(+e.target.value/100);
   if(paused&&engine){engine.step();engine.paint()}
 };
 canvas.onpointermove=e=>{
-  if(!engine||paused)return;
+  if(!engine||paused||trial||(e.pointerType==='touch'&&following))return;
+  if(following){
+    const idle=!settle;settle=12;
+    if(idle)schedule();
+  }
   const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=1-(e.clientY-r.top)/r.height;
   const speed=d=>Math.max(-70,Math.min(70,d*1300));
   if(lastPoint)pointer=[x,y,speed(x-lastPoint[0]),speed(y-lastPoint[1])];
@@ -479,16 +722,22 @@ canvas.onpointercancel=canvas.onpointerleave=canvas.onpointerup=()=>{
 };
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback('Context lost')});
 canvas.addEventListener('webglcontextrestored',init);
-document.addEventListener('visibilitychange',schedule);
+document.addEventListener('visibilitychange',()=>{if(trial)stopTest('Interrupted');schedule()});
 $('motion').onclick=()=>{
-  motionAllowed=!motionAllowed;
+  stillLocked=!stillLocked;
+  motionAllowed=!stillLocked;
+  following=true;
   paused=false;
   init();
 };
-reduced.addEventListener('change',()=>{motionAllowed=false;init()});
+reduced.addEventListener('change',()=>{motionAllowed=stillLocked=false;following=true;init()});
 function defer(){clearTimeout(resizeTimer);resizeTimer=setTimeout(init,160)}
 $('word').oninput=defer;
 
-addEventListener('resize',defer);
+addEventListener('resize',()=>{
+  if(lastSize!==$('stage').clientWidth+'x'+$('stage').clientHeight)defer();
+});
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('pageshow',onScroll);
 init();
 </script></body></html>

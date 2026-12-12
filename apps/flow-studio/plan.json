@@ -1,29 +1,29 @@
 {
   "title": "Flow Studio",
   "group": "Noe Shiftica / Research & Development",
-  "version": "v0.3 lab",
-  "updated": "2026-12-13 03:47 JST",
+  "version": "v0.4 lab",
+  "updated": "2026-12-13 04:23 JST",
   "description": "混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。",
-  "headline": "文字と背景の流体を分離。背景の有無を切り替えて比較できる。",
+  "headline": "スクロールで文字と背景を操作。初期表示は B・Density。",
   "links": {
     "GPU実験版": "gpu.html",
     "CPU版": "index.html",
     "仕様書": "projects/noe-shiftica/SPEC.md"
   },
-  "available": "背景を白・黒・朱赤・深紫・白へ自動または手動で切り替えられる。文字の誘導方法を切り替えて、同じ初期状態から比較できる。6章のスクロールと背景色の切替はCPU版で確認できる。",
-  "pending": "実機での可読性、負荷、スクロール連携、立体形状、本番への統合。",
-  "issue": "GPU再生は利用者確認済み。CPU版は前景の描画方法を変更。実機のINK値と画面の照合は未確認。",
+  "available": "上下スクロール、静止画固定、A/B/C/A+ の比較、形状と負荷の個別計測。",
+  "pending": "iPhone・Android実機での操作と速度、独立レビュー、6章と立体形状の統合。",
+  "issue": "A+ は一部の線が途切れる。CPU の前景も実機再確認待ち。",
   "team": [
     [
       "Gやん / GPT",
-      "Flowの字形補正、CPUの前景表示と描画比較。"
+      "v0.4 の実装とソフトウェア描画の検証。"
     ],
     [
       "クラやん / Claude",
-      "v0.1を独立検証済み。次の担当は文字誘導と受入条件のレビュー。"
+      "現行 A と比較条件をレビュー済み。v0.4 独立レビュー待ち。"
     ]
   ],
-  "evidence": "v0.3 はソフトウェア描画で背景OFFと前版、背景の両端の白を比較し一致。v0.2 はソフトウェア描画で文字の収束を確認。ブラウザと実機は未確認。 クラやん報告：1280×800、390×844のヘッドレスChromium、約60fps、step 1.27ms・draw 1.4ms。JSエラー0。iOS実機や画像比較は未実施。Gやんは22:56にソースの文字マスク・固定解像度・dt欠落を再確認。（2026-12-12、v0.1のみ）",
+  "evidence": "Node 10件成功。Mesa 390×412 の240ステップ後のIoUはB 97.0%、A 93.6%、A+ 75.1%。実機速度は未測定。",
   "sources": {
     "タスク": "projects/noe-shiftica/TASKS.md",
     "引き継ぎ": "projects/noe-shiftica/HANDOFF.md",
@@ -32,7 +32,8 @@
     "共同ボード（要権限）": "https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md",
     "背景の検証": "projects/noe-shiftica/reviews/2026-12-13-background.md",
     "省モーションの検証": "projects/noe-shiftica/reviews/2026-12-13-motion.md",
-    "前景の確認": "projects/noe-shiftica/reviews/2026-12-13-visibility.md"
+    "前景の確認": "projects/noe-shiftica/reviews/2026-12-13-visibility.md",
+    "スクロール検証": "projects/noe-shiftica/reviews/2026-12-13-scroll.md"
   },
   "stages": [
     {
@@ -59,8 +60,8 @@
     {
       "id": "0.4",
       "title": "スクロール演出",
-      "state": "todo",
-      "implementation": "Scene DirectorとScrollTrigger。Enter/Hold/Exit、スクロール時間と物理時間の分離。",
+      "state": "active",
+      "implementation": "標準スクロールで文字と背景の目標を更新。停止後は描画を休止。6章への適用は未実施。",
       "acceptance": "逆スクロール、途中アクセス、高速ジャンプ、保持中の可読性。"
     },
     {
@@ -142,5 +143,5 @@
     ],
     "note": "背景色は暫定。視覚基準は絵コンテ05。原寸画像は未共有。"
   },
-  "next": "実機で前景を確認し、絵コンテ原寸と照合する。文字の収束と可読性を比べて採用方式を決める。"
+  "next": "Densityのスクロールと逆操作を実機確認し、同じ画面サイズで描画負荷を比較する。"
 }

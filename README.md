@@ -33,7 +33,7 @@ python scripts/validate.py
 |---|---|---|---|---|
 | 2026-12-13 | HTML設計マップ | 7用途から設計・実装・検証へ | [設計マップ](spec/human/html-map.html) | — |
 | 2026-12-13 | Development Plan | 進捗の型と実例 | [見本](templates/development-plan/index.html)・[Flow Studio](apps/flow-studio/plan.html) | — |
-| 2026-12-13 | Flow Studio v0.3 lab | 独立背景と文字流体の誘導3方式 | [GPU実験版](apps/flow-studio/gpu.html) | — |
+| 2026-12-13 | Flow Studio v0.4 lab | スクロール連動と文字流体の比較計測 | [GPU実験版](apps/flow-studio/gpu.html) | — |
 | 2026-12-12 | Project Map | チャット内図解を参考にした時間軸・関係図（架空データ） | [`index.html`](templates/project-map/index.html) | — |
 | 2026-12-12 | Théâtre Duo のバリエーション | Noe Shiftica の配色。決定した 01 Riso Federal と、保存した 02・04・05・06（00 元の案・03 Nocturne も比較用に） | [`duo.html`](projects/noe-shiftica-redesign/specs/palettes/duo.html)（正本 [`duo-variations.json`](projects/noe-shiftica-redesign/specs/palettes/duo-variations.json)） | [開く](https://claude.ai/artifact/BNmyACogN4MnKifhm2MoFJ) |
 | 2026-12-12 | Noe Shiftica 配色の提案（5案） | Zürich Vermilion・Editorial Continuum・Théâtre Duo・Ultramarine Glass・Signal Concrete | [`index.html`](projects/noe-shiftica-redesign/specs/palettes/index.html)（正本 [`palettes.json`](projects/noe-shiftica-redesign/specs/palettes/palettes.json)） | [開く](https://claude.ai/artifact/HtDBr4TdoEgeTLDhAMKuXZ) |
