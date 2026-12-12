@@ -1,0 +1,16 @@
+{
+  "title": "Type Lab",
+  "group": "Sample / 架空の開発例",
+  "version": "v0.2",
+  "updated": "2026-12-13 00:06 JST",
+  "description": "スマートフォンで読みやすい行長を探る。",
+  "headline": "試作が完成。次は端末ごとの比較へ。",
+  "available": "行長と文字サイズを変更できる。",
+  "pending": "実機での読みやすさの評価。",
+  "team": [["設計担当", "比較条件を整理"], ["検証担当", "端末ごとに表示確認"]],
+  "stages": [
+    {"id": "01", "title": "試作", "state": "done", "implementation": "行長の切替", "acceptance": "選択値が本文に反映される"},
+    {"id": "02", "title": "端末比較", "state": "active", "implementation": "同じ本文で比較", "acceptance": "拡大しても読み進められる"}
+  ],
+  "next": "縦向きと横向きで比較する。"
+}

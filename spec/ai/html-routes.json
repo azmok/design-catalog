@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "order": ["依頼と媒体の仕様を確認", "伝えたい内容の形を選ぶ", "配置・文字・余白を設計", "既存の型や部品を使う", "実際の表示と操作を検証"],
+  "common": {
+    "情報構造": "spec/ai/SPEC.md",
+    "視覚原則": "design-systems/visual-design/swiss-design/foundations/README.md",
+    "AI別の手順": "skills/information-visual-design/README.md",
+    "検証項目": "skills/information-visual-design/chatgpt/information-visual-design/references/VALIDATION.md"
+  },
+  "routes": {
+    "plan": {
+      "title": "ひとつの開発計画を追う", "kit": "Development Plan",
+      "when": "工程ごとの担当、完了条件、残る課題を読みたい。",
+      "how": "JSONに工程と確認結果を記入。完了数は状態から計算し、進行中の工程を開く。",
+      "check": "実装と検証を区別し、更新日時と未確認事項を残す。",
+      "files": {"作り方": "templates/development-plan/README.md", "入力例": "templates/development-plan/spec.json", "生成処理": "scripts/html_pages.py", "使用例": "apps/flow-studio/plan.html"}
+    },
+    "map": {
+      "title": "複数の進捗を俯瞰する", "kit": "Project Map",
+      "when": "並行する作業と依存関係をひと目で見たい。",
+      "how": "案件ごとに過去・現在・次をそろえ、依存関係を別の図にする。",
+      "check": "待機中を明記し、ピンチ以外でも詳細を開けるようにする。",
+      "files": {"情報設計": "design-systems/information-design/components/project-map/spec.md", "視覚設計": "design-systems/visual-design/chat-native-maps/README.md", "基本形": "templates/project-map/index.html", "操作例": "project-map.html"}
+    },
+    "report": {
+      "title": "作業結果を報告する", "kit": "Intelligent Report",
+      "when": "完了内容、判断が必要な点、検証結果を共有したい。",
+      "how": "結論を先に置き、比較・根拠を分ける。生成は ai-brains の tools/report を使う。",
+      "check": "見本の架空データを除き、タブとスワイプを維持する。",
+      "files": {"規約": "templates/intelligent-report/spec.json", "見本": "templates/intelligent-report/index.html", "生成の手順": "templates/intelligent-report/README.md"}
+    },
+    "article": {
+      "title": "記事を組む", "kit": "Swiss Editorial",
+      "when": "長文、見出し、写真、表を読みやすく配置したい。",
+      "how": "ブログの組版を基準に、記事エディターで行長と写真の位置を調整する。",
+      "check": "端末幅ごとの改行、見出しの孤立、表の横幅を確認する。",
+      "files": {"組版": "design-systems/visual-design/swiss-design/applications/editorial/blog/style.css", "配置": "design-systems/visual-design/swiss-design/applications/editorial/blog/layout.js", "編集": "apps/article-editor/index.html", "行長比較": "templates/type-grid-lab/index.html"}
+    },
+    "table": {
+      "title": "表で比較する", "kit": "Table Fit",
+      "when": "同じ項目で数値や条件を比較したい。ほかのページにも追加できる。",
+      "how": "意味のある見出しを持つ表を作り、横スクロールを表の内側に限定する。",
+      "check": "短い列が折れず、拡大しても末尾まで読めるか確かめる。",
+      "files": {"ルール": "design-systems/information-design/components/table/spec.md", "使い方": "plugins/table-fit/README.md", "実装": "plugins/table-fit/table-fit.js"}
+    },
+    "visual": {
+      "title": "配色と図形を試す", "kit": "Color Studio",
+      "when": "色、ポスター、形、質感を変えて比較したい。",
+      "how": "必要な部品だけを組み込む。記事と並べる場合は統合版を使う。",
+      "check": "背景色が変わっても読めるか、単体版と統合版の両方で確認する。",
+      "files": {"配色": "apps/color-studio/index.html", "図形": "plugins/form-kit/form-kit.js", "質感": "plugins/texture-kit/texture.js", "ポスター": "plugins/poster-kit/poster.js", "統合版": "apps/editorial-studio/index.html"}
+    },
+    "motion": {
+      "title": "流体の動きを検証する", "kit": "Flow Studio",
+      "when": "文字への収束やスクロール演出を本番への移植前に試したい。",
+      "how": "6章の流れはCPU版、文字の誘導方式はGPU実験版で比べる。",
+      "check": "逆操作、省モーション、描画できない場合の表示と実機での負荷を確認する。",
+      "files": {"仕様": "apps/flow-studio/projects/noe-shiftica/SPEC.md", "CPU版": "apps/flow-studio/index.html", "GPU実験版": "apps/flow-studio/gpu.html", "進捗": "apps/flow-studio/plan.html"}
+    }
+  }
+}

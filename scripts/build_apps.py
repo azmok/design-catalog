@@ -127,8 +127,9 @@ def build_editorial(apps):
     return studio[:k] + note + studio[k:]
 
 def main():
+    from html_pages import pages
     check = '--check' in sys.argv[1:]
-    out = {}
+    out = pages()
     for rel, names in APPS.items():
         out[rel] = fill(read(rel), rel, names)
     ed = build_editorial(out)

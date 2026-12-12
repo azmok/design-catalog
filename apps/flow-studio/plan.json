@@ -1,0 +1,143 @@
+{
+  "title": "Flow Studio",
+  "group": "Noe Shiftica / Research & Development",
+  "version": "v0.2 lab",
+  "updated": "2026-12-13 00:13 JST",
+  "description": "混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。",
+  "headline": "GPU文字流体の3方式を試作。実機での見え方を確認する段階。",
+  "links": {
+    "GPU実験版": "gpu.html",
+    "CPU版": "index.html",
+    "仕様書": "projects/noe-shiftica/SPEC.md"
+  },
+  "available": "文字の誘導方法を切り替えて、同じ初期状態から比較できる。6章のスクロールと背景色の切替はCPU版で確認できる。",
+  "pending": "実機での可読性と速度の判定、独立した背景流体、立体形状、本番LPへの統合。",
+  "issue": "v0.1で前景が見えないという報告は未解決。端末、省モーション設定、表示方法と描画状態を照合する。",
+  "team": [
+    [
+      "Gやん / GPT",
+      "GPU実験版、進捗ページの共通化と検証。"
+    ],
+    [
+      "クラやん / Claude",
+      "v0.1を独立検証済み。次の担当は文字誘導と受入条件のレビュー。"
+    ]
+  ],
+  "evidence": "v0.2 はソフトウェア描画で文字の収束を確認。ブラウザと実機は未確認。 クラやん報告：1280×800、390×844のヘッドレスChromium、約60fps、step 1.27ms・draw 1.4ms。JSエラー0。iOS実機や画像比較は未実施。Gやんは22:56にソースの文字マスク・固定解像度・dt欠落を再確認。（2026-12-12、v0.1のみ）",
+  "sources": {
+    "タスク": "projects/noe-shiftica/TASKS.md",
+    "引き継ぎ": "projects/noe-shiftica/HANDOFF.md",
+    "検証記録": "projects/noe-shiftica/reviews/2026-12-13-gpt.md",
+    "初期試作 PR": "https://github.com/azmok/design-catalog/pull/50",
+    "共同ボード（要権限）": "https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md"
+  },
+  "stages": [
+    {
+      "id": "0.1",
+      "title": "試作と独立レビュー",
+      "state": "done",
+      "implementation": "CPU 112×72の移流・圧力投影・色素と文字マスク、スクロール・波形ワイプ。",
+      "acceptance": "Chromium PC/スマホ幅で章切替、JSエラー0、横はみ出しなし。完成画質・実機は未検証。"
+    },
+    {
+      "id": "0.2",
+      "title": "GPU流体と文字収束",
+      "state": "active",
+      "implementation": "WebGL2の速度場と色素場を分離。Aは速度誘導、Bは密度制御を追加、Cは保持時に輪郭も補助。実験版で比較できる。",
+      "acceptance": "前景が見えること、文字の自然な収束と可読性、A/B/C切替、逆方向・リサイズ・context loss・静的フォールバック。"
+    },
+    {
+      "id": "0.3",
+      "title": "独立背景流体",
+      "state": "todo",
+      "implementation": "別の低解像度速度・密度場を使い、白→黒→朱赤→深青→白へ流体マスクで遷移。",
+      "acceptance": "前景と背景の独立性、最終色の一致、UIのコントラスト。"
+    },
+    {
+      "id": "0.4",
+      "title": "スクロール演出",
+      "state": "todo",
+      "implementation": "Scene DirectorとScrollTrigger。Enter/Hold/Exit、スクロール時間と物理時間の分離。",
+      "acceptance": "逆スクロール、途中アクセス、高速ジャンプ、保持中の可読性。"
+    },
+    {
+      "id": "0.5",
+      "title": "抽象図形への変形",
+      "state": "todo",
+      "implementation": "SDF形状と粒子の目標位置を補間。円・半円・グリッド・矩形。",
+      "acceptance": "セクションごとに意味のある形への連続変形。"
+    },
+    {
+      "id": "0.6",
+      "title": "粒子・立体・視差",
+      "state": "todo",
+      "implementation": "GPU粒子、必要に応じThree.js、流体テクスチャを立体リングに合成。",
+      "acceptance": "奥行き、視差、負荷と画質、2D代替。"
+    },
+    {
+      "id": "0.7",
+      "title": "6セクション統合",
+      "state": "todo",
+      "implementation": "単一CanvasとDOMレイヤー、HeroからContactまで連続した世界を構築。",
+      "acceptance": "本番の本文・実績・CTAとナビゲーションが機能。"
+    },
+    {
+      "id": "0.8",
+      "title": "Flow Studio調整機能",
+      "state": "todo",
+      "implementation": "自由文字、誘導力、乱流、減衰、品質、背景、シーン設定、JSONプリセット。",
+      "acceptance": "パラメータ再現性、保存・読込、絵コンテ比較。"
+    },
+    {
+      "id": "0.9",
+      "title": "端末・品質・アクセシビリティ",
+      "state": "todo",
+      "implementation": "実機計測、品質自動調整、タッチ操作、Reduced Motion、SEO、フォールバック。",
+      "acceptance": "iOS Safari/iPad/PCで検証。60fps目標、必要時30fps代替。"
+    },
+    {
+      "id": "1.0",
+      "title": "公開品質・本番移植",
+      "state": "todo",
+      "implementation": "独立レビュー、視覚承認、回帰検証後にNoe Shifticaへ移植。",
+      "acceptance": "絵コンテとの比較と利用者承認。現行本番はまだ変更しない。"
+    }
+  ],
+  "visual": {
+    "title": "6シーン・2層の流体",
+    "swatches": [
+      [
+        "01 CHAOS",
+        "#f4f2ee"
+      ],
+      [
+        "02 PHILOSOPHY",
+        "#111116"
+      ],
+      [
+        "03 WEB",
+        "#f0524b"
+      ],
+      [
+        "04 AI",
+        "#37308e"
+      ],
+      [
+        "05 WORKS",
+        "#f4f2ee"
+      ],
+      [
+        "06 CONTACT",
+        "#f4f2ee"
+      ]
+    ],
+    "layers": [
+      "背景流体",
+      "図形・粒子",
+      "赤紫の文字流体",
+      "DOM本文"
+    ],
+    "note": "背景色は暫定。視覚基準は絵コンテ05。原寸画像は未共有。"
+  },
+  "next": "実機で前景を確認し、絵コンテ原寸と照合する。文字の収束と可読性を比べて採用方式を決める。"
+}

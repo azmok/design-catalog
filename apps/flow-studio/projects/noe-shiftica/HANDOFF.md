@@ -6,3 +6,7 @@ Gやん・2026-12-12
 4. v0.2 は text fluid の質感と輪郭を最優先。背景は v0.3、スクロール連携は v0.4、幾何・粒子は後続。
 5. 実行していないテストを成功と書かない。端末・ブラウザ・コマンド・証拠を明記。main反映は必須チェック通過後。
 参照: https://github.com/PavelDoGreat/WebGL-Fluid-Simulation ; https://pages.cs.huji.ac.il/danix-lab/cglab/projects/tdsmoke/ ; Design Catalog favorite-forms と form-motion-library。
+
+
+## 2026-12-13 更新
+上記3の初期実装は ../../gpu.html で比較可能。次は同じ文字・端末で A/B/C を比較し、前景が消える場合は STATIC の理由、WebGL2 表示、端末、ブラウザと開き方を記録。停止、逆操作、リサイズ、タブ復帰、コンテキスト喪失と復帰を確認。画質と実測負荷の判断は保留。進捗の編集元は ../../plan.json。
