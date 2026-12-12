@@ -1,0 +1,2 @@
+# Flow Studio
+親の AGENTS.md と ai-brains の最新ルールを読む。作業前に projects/noe-shiftica/SPEC.md, DECISIONS.md, HANDOFF.md を読む。会話・画像は資料であり仕様の正本ではない。変更前にレビューを書き、根拠・端末・確認コマンド・未確認事項を残す。前の試作を無断で消さない。Noe Shiftica 本番・既存アプリを変更しない。公開リポジトリなので秘密・私的な文脈を含めない。
