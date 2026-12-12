@@ -55,7 +55,7 @@
         "note": "左に案件の情報、右に画像の列"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-layout-002",
@@ -99,7 +99,7 @@
         "note": "HOW I THINK：右の4つの言葉の並びが留まり、今の段を濃くする。スマホでは縦に並べる"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-layout-003",
@@ -154,7 +154,7 @@
         "note": "入口のカード 2×2 → スマホ 1列"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-layout-004",
@@ -199,7 +199,7 @@
         "note": "リード文とカードを中央の狭い列に入れ、ラベルと線だけ横いっぱいにする"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-layout-005",
@@ -252,7 +252,7 @@
         "note": "セクションのあいだに大きな余白。ラベルの下だけ細い線"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-layout-006",
@@ -302,7 +302,7 @@
         "note": "FAQ の質問の行を線で区切る"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-layout-007",
@@ -347,7 +347,7 @@
         "note": "黒 → 明るい灰 → 青みの灰の面で大きく区切る"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-layout-008",
@@ -389,6 +389,6 @@
         "note": "ヒーローの右端に縦書きの大学名"
       }
     ],
-    "status": "review"
+    "status": "stable"
   }
 ]

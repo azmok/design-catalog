@@ -41,7 +41,7 @@
       "pillar": "info",
       "status": "done",
       "owner": "Claude Code（クラやん）",
-      "detail": "Raindrop の15件を撮って読み取り（research/info-design-phase-1.md）、構造（IA）7・レイアウト8・セクション12・UI 要素8 の Pattern 35件を作った（31件 review・4件 draft）。既存36件の summary・why を埋め、12件に実例を付けた。stable への昇格はあずまの OK 待ち",
+      "detail": "Raindrop の15件を撮って読み取り（research/info-design-phase-1.md）、構造（IA）7・レイアウト8・セクション12・UI 要素8 の Pattern 35件を作った（31件 stable・4件 draft。stable はあずまの OK 2026-12-12）。既存36件の summary・why を埋め、12件に実例を付けた",
       "ref": "prompts/info-design-phase-1.md"
     },
     {

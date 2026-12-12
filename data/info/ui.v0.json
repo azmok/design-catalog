@@ -46,7 +46,7 @@
         "note": "一覧をみる → / 塚地建築の家づくり →"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ui-004",
@@ -91,7 +91,7 @@
         "note": "JOIN US と CONTACT をどちらも枠だけにして同じ重さにした例"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ui-005",
@@ -136,7 +136,7 @@
         "note": "右端の縦のタブ（TYPOGRAPHIC・TEXTURED・WOODLINE・DETAILS）で分類を切り替える"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ui-006",
@@ -195,7 +195,7 @@
         "note": "人物：写真・拠点・役職・名前"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ui-007",
@@ -260,7 +260,7 @@
         "note": "Motion（動きの停止）と Light / Dark"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ui-009",
@@ -303,7 +303,7 @@
         "note": "左上に EN の枠"
       }
     ],
-    "status": "review"
+    "status": "stable"
   },
   {
     "id": "info-ui-010",
@@ -346,6 +346,6 @@
         "note": "フッターのリンクの最後に TOP ↑"
       }
     ],
-    "status": "review"
+    "status": "stable"
   }
 ]
