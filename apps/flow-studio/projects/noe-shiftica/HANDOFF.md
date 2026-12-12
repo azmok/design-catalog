@@ -1,0 +1,8 @@
+# HANDOFF / Claude・ChatGPT
+Gやん・2026-12-12
+1. ../../index.html を実際に起動し、スクロール・スライダー・逆方向・ポインターを試す。
+2. 最新絵コンテと比較。v0.1の文字の濁り・ぼけ、物理背景がない点、粒子の平面性を独立評価。
+3. 次は WebGL2 の ping-pong solver と SDF/target force を実装する。テクスチャ解像度とアスペクト比、安定性を検証。既存試作を保持し、差分をレビューに残す。
+4. v0.2 は text fluid の質感と輪郭を最優先。背景は v0.3、スクロール連携は v0.4、幾何・粒子は後続。
+5. 実行していないテストを成功と書かない。端末・ブラウザ・コマンド・証拠を明記。main反映は必須チェック通過後。
+参照: https://github.com/PavelDoGreat/WebGL-Fluid-Simulation ; https://pages.cs.huji.ac.il/danix-lab/cglab/projects/tdsmoke/ ; Design Catalog favorite-forms と form-motion-library。
