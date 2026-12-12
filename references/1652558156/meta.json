@@ -1,0 +1,221 @@
+{
+  "raindrop_id": 1652558156,
+  "url": "https://prty.jp/",
+  "captured_at": "2026-12-12 22:32",
+  "views": {
+    "desktop": {
+      "title": "PARTY",
+      "h1": null,
+      "h2": {
+        "font_family": "TTNormsPro-Medium, sans-serif",
+        "font_size": "96px",
+        "font_weight": "500",
+        "line_height": "84.48px",
+        "letter_spacing": "1.07px",
+        "text": "BRAND\nEXPERIENCE"
+      },
+      "p": {
+        "font_family": "a-otf-midashi-go-mb31-pr6n, sans-serif",
+        "font_size": "24px",
+        "font_weight": "600",
+        "line_height": "37.92px",
+        "letter_spacing": "normal",
+        "text": "企業・商品・サービスのブランディング全般を請け負い、戦略策定からプロモーションプラン/各種クリエイティブ開発まで一気通貫で行っています。"
+      },
+      "body_background": "rgb(248, 247, 247)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(248, 247, 247)",
+      "page_height": 900,
+      "headings": [
+        "h2: BRAND EXPERIENCE",
+        "h3: ブランド体験",
+        "h2: PANTENE #HAIRWEGO",
+        "h2: JUMP FESTA",
+        "h2: GREEN NAME",
+        "h2: SPATIAL EXPERIENCE",
+        "h3: 空間体験",
+        "h2: ISPO MUNICH",
+        "h2: TERMINAL 3",
+        "h2: OMOTE 3D SHASHIN KAN",
+        "h2: SERVICE EXPERIENCE",
+        "h3: サービス体験",
+        "h2: ARTSTICKER",
+        "h2: VALENTINE POST",
+        "h2: MINGLE PARTY",
+        "h2: ARTS & ENTERTAINMENT EXPERIENCE",
+        "h3: アート & エンタメ体験",
+        "h2: VIRTUAL DISTORTION",
+        "h2: EXPO 2025 OSAKA",
+        "h2: AMAKUSA DIVE",
+        "h2: ROASTERY TOKYO",
+        "h2: STEAM JOURNEY",
+        "h2: RADWIMPS SHIN SEKAI",
+        "h2: DUCT MIMICRY",
+        "h2: DYNAMAX CAMERA",
+        "h2: META AWICH",
+        "h2: BRAND EXPERIENCE",
+        "h3: ブランド体験",
+        "h2: PANTENE #HAIRWEGO",
+        "h2: JUMP FESTA",
+        "h2: GREEN NAME",
+        "h2: SPATIAL EXPERIENCE",
+        "h3: 空間体験",
+        "h2: ISPO MUNICH",
+        "h2: TERMINAL 3",
+        "h2: OMOTE 3D SHASHIN KAN",
+        "h2: SERVICE EXPERIENCE",
+        "h3: サービス体験",
+        "h2: ARTSTICKER",
+        "h2: VALENTINE POST"
+      ],
+      "nav_links": [],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "element",
+        "scroll_height": 75553,
+        "frames": 60,
+        "truncated": true,
+        "same_frames": 0.21,
+        "stitched_height": 48690
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 48690,
+          "blank_ratio": 0.388,
+          "same_frames": 0.21,
+          "truncated": true
+        },
+        "full": {
+          "source_height": 900,
+          "blank_ratio": 0.625
+        },
+        "expanded": {
+          "source_height": 32766,
+          "blank_ratio": 0.77
+        },
+        "reduced": {
+          "source_height": 32766,
+          "blank_ratio": 0.77
+        }
+      },
+      "expected_height": 32766,
+      "chosen": {
+        "candidate": "stitched",
+        "reason": "空白の帯 0.39（候補の最小 0.39）。外した候補：full: 高さが足りない（900/32766px）",
+        "px": {
+          "width": 720,
+          "height": 16383
+        },
+        "kb": 451,
+        "cropped_at": 32766
+      }
+    },
+    "mobile": {
+      "title": "PARTY",
+      "h1": null,
+      "h2": {
+        "font_family": "TTNormsPro-Medium, sans-serif",
+        "font_size": "42px",
+        "font_weight": "500",
+        "line_height": "39.06px",
+        "letter_spacing": "1px",
+        "text": "BRAND\nEXPERIENCE"
+      },
+      "p": {
+        "font_family": "a-otf-midashi-go-mb31-pr6n, sans-serif",
+        "font_size": "15px",
+        "font_weight": "600",
+        "line_height": "25.95px",
+        "letter_spacing": "0.38px",
+        "text": "企業・商品・サービスのブランディング全般を請け負い、戦略策定からプロモーションプラン/各種クリエイティブ開発まで一気通貫で行っています。"
+      },
+      "body_background": "rgb(248, 247, 247)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(248, 247, 247)",
+      "page_height": 844,
+      "headings": [
+        "h2: BRAND EXPERIENCE",
+        "h3: ブランド体験",
+        "h2: PANTENE #HAIR WEGO",
+        "h2: JUMP FESTA",
+        "h2: GREEN NAME",
+        "h2: SPATIAL EXPERIENCE",
+        "h3: 空間体験",
+        "h2: ISPO MUNICH",
+        "h2: TERMI- NAL 3",
+        "h2: OMOTE 3D SHASHIN KAN",
+        "h2: SERVICE EXPERIENCE",
+        "h3: サービス体験",
+        "h2: ART STICKER",
+        "h2: VALEN- TINE POST",
+        "h2: MINGLE PARTY",
+        "h2: ARTS & ENTERTAINMENT EXPERIENCE",
+        "h3: アート & エンタメ体験",
+        "h2: VIRTUAL DISTOR- TION",
+        "h2: EXPO 2025 OSAKA",
+        "h2: AMAKUSA DIVE",
+        "h2: ROASTERY TOKYO",
+        "h2: STEAM JOURNEY",
+        "h2: RADWIMPS SHIN SEKAI",
+        "h2: DUCT MIMICRY",
+        "h2: DYNAMAX CAMERA",
+        "h2: META AWICH",
+        "h2: BRAND EXPERIENCE",
+        "h3: ブランド体験",
+        "h2: PANTENE #HAIR WEGO",
+        "h2: JUMP FESTA",
+        "h2: GREEN NAME",
+        "h2: SPATIAL EXPERIENCE",
+        "h3: 空間体験",
+        "h2: ISPO MUNICH",
+        "h2: TERMI- NAL 3",
+        "h2: OMOTE 3D SHASHIN KAN",
+        "h2: SERVICE EXPERIENCE",
+        "h3: サービス体験",
+        "h2: ART STICKER",
+        "h2: VALEN- TINE POST"
+      ],
+      "nav_links": [],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "element",
+        "scroll_height": 61079,
+        "frames": 60,
+        "truncated": true,
+        "same_frames": 0.24,
+        "stitched_height": 45660
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 45660,
+          "blank_ratio": 0.434,
+          "same_frames": 0.24,
+          "truncated": true
+        },
+        "full": {
+          "source_height": 844,
+          "blank_ratio": 0.819
+        },
+        "expanded": {
+          "source_height": 16383,
+          "blank_ratio": 0.724
+        },
+        "reduced": {
+          "source_height": 16383,
+          "blank_ratio": 0.724
+        }
+      },
+      "expected_height": 16383,
+      "chosen": {
+        "candidate": "stitched",
+        "reason": "空白の帯 0.43（候補の最小 0.43）。外した候補：full: 高さが足りない（844/16383px）",
+        "px": {
+          "width": 390,
+          "height": 16383
+        },
+        "kb": 490,
+        "cropped_at": 16383
+      }
+    }
+  }
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "info-layout-001",
+    "name": "ラベル左・中身右",
+    "pillar": "info",
+    "branch": "レイアウト",
+    "granularity": "page",
+    "summary": "左の細い列に見出し（ラベル）、右の広い列に本文・一覧・画像を置き、セクションごとに同じ形をくり返す。",
+    "when": "見出しの短いセクションが続くページ（会社・作品集・お知らせ）",
+    "why": "見出しと中身が同じ列に積まれると、見出しで拾い読みしにくい。左の列がそろうと、目が縦に見出しだけを追える。",
+    "avoid": "見出しが長いとき。スマホでは左右をやめて上下に積む。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-layout-004",
+        "relation": "alternative"
+      },
+      {
+        "id": "info-section-001",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "4列のうち左の1列をラベル専用にして、中身は右の3列に入れる"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "左に日本語の小ラベル・英語の大見出し・View More、右に写真や一覧"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "INTRODUCTION と PROFILE：左に英語の小見出し、右に本文やキーと値"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "FAQ：左に大きな見出しと「すべて開く」、右に質問の一覧"
+      },
+      {
+        "url": "https://ium.jp/projects/203/",
+        "capture": "references/1631878784/desktop.webp",
+        "note": "左に案件の情報、右に画像の列"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-layout-002",
+    "name": "貼り付く横の列",
+    "pillar": "info",
+    "branch": "レイアウト",
+    "granularity": "section",
+    "summary": "2列のうち短いほうの列（題・目次・情報）を画面に貼り付け、長い列をスクロールしても見えたままにする。",
+    "when": "長い画像や本文と、その説明（題・担当・目次）を一緒に見せたいとき",
+    "why": "説明が最初にしか無いと、下まで読んだときに何の話か・どこにいるかが分からなくなる。",
+    "avoid": "貼り付く列が画面の高さより長いとき（下が見えない）。スマホでは貼り付けをやめて上に積む。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-layout-001",
+        "relation": "variant-of"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://ium.jp/projects/203/",
+        "capture": "references/1631878784/desktop.webp",
+        "note": "左に題・番号・種類・担当を貼り付け、右に画像を縦に積む"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "Project：左の見出しが留まり、右の案件のカードと背景の写真が入れ替わる"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "HOW I THINK：右の4つの言葉の並びが留まり、今の段を濃くする。スマホでは縦に並べる"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-layout-003",
+    "name": "列数を変える格子",
+    "pillar": "info",
+    "branch": "レイアウト",
+    "granularity": "component",
+    "summary": "同じ形のカードを格子に並べ、画面の幅に合わせて列の数を減らす（PC 4列 → スマホ 2列など）。",
+    "when": "同じ重さの項目がたくさんあるとき（メンバー・作品・機能・ロゴ）",
+    "why": "列の数が固定だと、スマホではカードが小さすぎて読めず、PC では横に間延びする。",
+    "avoid": "順番や大小に意味があるとき（1列の一覧や大きなカードにする）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "media",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-content-010",
+        "relation": "contains"
+      },
+      {
+        "id": "info-ui-006",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://whatever.co/team/",
+        "capture": "references/1652558078/desktop.webp",
+        "note": "メンバーの写真のカード。PC 4列 → スマホ 2列"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "機能カード 4×2、顧客のロゴ 6×2 → スマホ 3列"
+      },
+      {
+        "url": "https://muuuuu.org/",
+        "capture": "references/1631879385/desktop.webp",
+        "note": "サイトのスクショのカード 4列"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/mobile.webp",
+        "note": "入口のカード 2×2 → スマホ 1列"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-layout-004",
+    "name": "中央の1列",
+    "pillar": "info",
+    "branch": "レイアウト",
+    "granularity": "page",
+    "summary": "本文とカードを画面の中央の1列（全体の6〜8割の幅）にまとめ、上から下へ順に読ませる。",
+    "when": "順に読んでほしいページ・項目に大小の差が無いとき",
+    "why": "横に広く並べると、どれから読むか迷い、1行が長くなって読みにくい。",
+    "avoid": "見出しで拾い読みさせたいとき（ラベル左・中身右にする）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "media"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-layout-001",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "大きな事例のカードを中央の1列に10件積む"
+      },
+      {
+        "url": "https://subtract-ds.com/service",
+        "capture": "references/1631885941/desktop.webp",
+        "note": "本文を中央寄りの狭い幅にまとめ、ページ名だけ左端に出す"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "リード文とカードを中央の狭い列に入れ、ラベルと線だけ横いっぱいにする"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-layout-005",
+    "name": "余白で区切る",
+    "pillar": "info",
+    "branch": "レイアウト",
+    "granularity": "page",
+    "summary": "セクションのあいだを、線や色ではなく大きな余白だけで区切る。",
+    "when": "セクションの数が多くなく、見出しがはっきりしているとき",
+    "why": "線や面を多用すると画面がうるさくなり、中身より区切りのほうが目立つ。",
+    "avoid": "似た見た目のセクションが続き、どこで変わったか分からなくなるとき（線か面を使う）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-layout-006",
+        "relation": "alternative"
+      },
+      {
+        "id": "info-layout-007",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "セクションのあいだは大きな余白だけ。区切り線は表の中だけ"
+      },
+      {
+        "url": "https://subtract-ds.com/service",
+        "capture": "references/1631885941/desktop.webp",
+        "note": "小見出しと余白だけで区切る"
+      },
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "見出しと余白だけで区切り、カードのあいだも同じ余白"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "セクションのあいだに大きな余白。ラベルの下だけ細い線"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-layout-006",
+    "name": "線で区切る",
+    "pillar": "info",
+    "branch": "レイアウト",
+    "granularity": "component",
+    "summary": "行やセクションの境に細い線を引き、区切りをはっきり見せる。",
+    "when": "一覧の行（お知らせ・事業・FAQ）や、情報が詰まった表",
+    "why": "行が多いと、余白だけでは隣の行とのまとまりが分かりにくい。",
+    "avoid": "全部に線を引くこと（表の見出しの下だけ、などに絞る）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-layout-005",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "横いっぱいの線でお知らせと事業の行を区切り、斜めの線で画面を切る"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "お知らせの行を上下の線で区切る"
+      },
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "表と一覧は見出しの下だけに線を引く"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "FAQ の質問の行を線で区切る"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-layout-007",
+    "name": "面の色で区切る",
+    "pillar": "info",
+    "branch": "レイアウト",
+    "granularity": "page",
+    "summary": "セクションごとに地の色（白・灰・黒・ブランドの色）を変えて、大きなまとまりを見せる。",
+    "when": "性格の違うセクションが続く長いページ（製品やブランドのトップ）",
+    "why": "長いページでは、余白だけだと今どのまとまりを読んでいるかが分からなくなる。",
+    "avoid": "色を変えすぎて、どれが大事か分からなくなること（2〜3色に絞る）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-layout-005",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "白・灰・紺・薄紫の面を、角を丸めてセクションごとに切り替える"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "白 → 黒 → 写真 → 緑の帯"
+      },
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "黒 → 明るい灰 → 青みの灰の面で大きく区切る"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-layout-008",
+    "name": "画面の端の帯",
+    "pillar": "info",
+    "branch": "レイアウト",
+    "granularity": "page",
+    "summary": "画面の左右の端に細い帯を貼り付け、ページ名・新着・言語・SNS などの補助の情報を縦書きで置く。",
+    "when": "本文の幅を広く使いたいが、補助の情報も常に見せたいとき（作品集・ブランドのサイト）",
+    "why": "補助の情報をヘッダーに詰めるとヘッダーが混む。端に逃がすと本文の邪魔をしない。",
+    "avoid": "大事な情報を置くこと（縦書きの小さい文字は読まれにくい）。スマホ（幅が無い）。",
+    "facets": {
+      "page_type": [
+        "portfolio",
+        "corporate"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "references": [
+      {
+        "url": "https://whatever.co/team/",
+        "capture": "references/1652558078/desktop.webp",
+        "note": "左の帯にメニューのボタン・縦書きの Team・言語の切り替え"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "左端に縦書きの最新のお知らせ、右端に日付と SNS"
+      },
+      {
+        "url": "https://muuuuu.org/",
+        "capture": "references/1631879385/desktop.webp",
+        "note": "左端に縦長のカテゴリー一覧のタブを貼り付ける"
+      },
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/mobile.webp",
+        "note": "ヒーローの右端に縦書きの大学名"
+      }
+    ],
+    "status": "review"
+  }
+]

@@ -1,0 +1,9 @@
+# 入れてはいけないファイル（scripts/check_stray_files.py と同じ並び。2026-12-12）
+__pycache__/
+*.py[co]
+.DS_Store
+Thumbs.db
+node_modules/
+.pytest_cache/
+*.swp
+*~

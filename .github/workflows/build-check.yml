@@ -1,6 +1,7 @@
 # 組み立て忘れとデータの検証を PR で止める（クラやん 2026-12-10。prompts/omission-fixes.md の 1）。
 # - python scripts/build_apps.py --check：apps/ の印の中と apps/editorial-studio/index.html が正本どおりか（標準の Python だけで動く）
 # - python scripts/validate.py：data/ が schema/ に合うか（jsonschema が要る。uv で入れる。pip は使わない）
+# - python scripts/check_stray_files.py：キャッシュ（__pycache__・.pyc）や .DS_Store などが入っていないか（クラやん 2026-12-12）
 name: build-check
 on:
   pull_request:
@@ -20,3 +21,5 @@ jobs:
         run: uv run --no-project --python 3.12 python scripts/build_apps.py --check
       - name: データの検証（validate.py）
         run: uv run --no-project --python 3.12 --with jsonschema python scripts/validate.py
+      - name: 入れてはいけないファイルが無いか（check_stray_files.py）
+        run: python3 scripts/check_stray_files.py

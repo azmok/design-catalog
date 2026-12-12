@@ -1,0 +1,724 @@
+[
+  {
+    "id": "info-section-001",
+    "name": "セクションの頭",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "component",
+    "summary": "各セクションの最初に、小さいラベル（番号・英語・日本語）と大きな見出しを、ページの中で同じ形にして置く。",
+    "when": "セクションが4つ以上あるページ",
+    "why": "見出しの形がそろっていないと、どこからが新しいセクションか分からない。番号やラベルがあると、今どこを読んでいるかが分かる。",
+    "avoid": "全部を大きな見出しにして強弱が無くなること。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "references": [
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "「(01) INTRODUCTION」：番号・英語のラベル・日本語のラベルを左・中・右の1行に"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "■ About Us の小ラベルと横いっぱいの線、その下に大見出し"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "■ Approach の小ラベルと英語の大見出し（Project）"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "日本語の小ラベル（県庁通り商店街とは）と英語の大見出し（About）"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "色つきの小ラベル（Deployment）・大見出し・説明の3段"
+      }
+    ],
+    "variants": [
+      {
+        "name": "番号つきのラベルの行",
+        "note": "番号・英語・日本語を1行に並べる（Rikoutaku）"
+      },
+      {
+        "name": "■つきの小ラベル",
+        "note": "四角の印と英語のラベル（DESIGN STUDIO K・MUSCAT）"
+      },
+      {
+        "name": "日本語のラベル＋英語の見出し",
+        "note": "小さい日本語で意味、大きい英語で形（県庁通り商店街）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-002",
+    "name": "ヒーロー",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "ページの最初の1画面で、何のサイトか・誰かを、大きな言葉と写真や動画で伝える。",
+    "when": "トップページ・ブランドのページの最初",
+    "why": "最初の画面で何のサイトか分からないと、読み手は下まで読まずに離れる。",
+    "avoid": "画像だけで言葉が無いこと（何のサイトか伝わらない）。動く画像の上の文字が読みにくくなること。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "references": [
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "横いっぱいの動画の上に大きな英語のコピーと副題、下に SCROLL の矢印"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "左右の端に巨大な明朝の「直す」「創る」、中央に事業・地域・キャッチ・写真"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "人物の写真に英語のコピーと会社の一言、左下に Pick Up"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "画面幅いっぱいの名前と、重なる顔写真、上に4つの情報の行"
+      },
+      {
+        "url": "https://prty.jp/",
+        "capture": "references/1652558156/desktop.webp",
+        "note": "大きなロゴから作品の一覧が始まる"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "左に見出し・説明・主副のボタン・注記、右に要点のカード、下に顧客のロゴ"
+      },
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "学生の作品の写真を入れ替えて見せ、左下にロゴ、一時停止のボタンと作品の説明"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "大小の写真をずらして置き、縦書きの大きな手書き風の文字と6行のコピー"
+      }
+    ],
+    "variants": [
+      {
+        "name": "大きなコピー＋写真・動画",
+        "note": "Bascule・塚地建築・MUSCAT・県庁通り商店街"
+      },
+      {
+        "name": "画面いっぱいのワードマーク",
+        "note": "名前やロゴそのものを主役にする（Rikoutaku・PARTY）"
+      },
+      {
+        "name": "見出し＋主副のボタン＋証拠",
+        "note": "製品のトップ。始め方と信頼の証拠を最初の画面に入れる（Tiptap）"
+      },
+      {
+        "name": "写真の入れ替え",
+        "note": "作品や写真を順に見せ、一時停止を付ける（多摩美術大学）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-003",
+    "name": "ステートメント",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "考え方や約束を、ページの途中に大きな1〜2文だけで置く。",
+    "when": "会社・ブランドの考え方を印象に残したいとき",
+    "why": "本文の中に埋もれると、一番伝えたい考えが読み飛ばされる。",
+    "avoid": "何度も使うこと（ページに1〜2回まで）。中身の無いキャッチコピーだけにすること。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "references": [
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "大きな一文。2行目だけアクセントの色"
+      },
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "写真のあいだに In a continuous state of creative evolution."
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "見出しのあとに、斜体の明朝の一文（Built for developers. Ready for regulated industries.）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-004",
+    "name": "作品・事例の一覧",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "作品や事例を、画像・題・分野・年の同じ形で並べ、詳しいページへつなぐ。",
+    "when": "作品集・制作会社・工務店などのトップや一覧",
+    "why": "実例が無いと、何ができる会社・人なのかが伝わらない。形がそろっていないと比べにくい。",
+    "avoid": "説明の無い画像だけの並び（何の案件か分からない）。",
+    "facets": {
+      "page_type": [
+        "portfolio",
+        "corporate"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-ui-006",
+        "relation": "contains"
+      },
+      {
+        "id": "info-ia-005",
+        "relation": "next"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "横長の大きなカードを1列に積み、写真の左下に日本語の2行の題と英語の案件名を重ねる"
+      },
+      {
+        "url": "https://prty.jp/",
+        "capture": "references/1652558156/desktop.webp",
+        "note": "大きな英語の題・縦に並ぶ分野の札・画像・日本語の一言をくり返す1列"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "札・写真・題・日付のカード3枚を線で区切って並べる"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "番号と分野・年・題・説明・矢印のカード2枚、下にすべての作品へのボタン"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "#札・3行の題・説明のカードが、背景の写真と一緒に入れ替わる"
+      }
+    ],
+    "variants": [
+      {
+        "name": "大きなカードを1列に",
+        "note": "1件ずつ大きく見せる（Bascule）"
+      },
+      {
+        "name": "題と画像を重ねる1列",
+        "note": "題を画像に重ねて大きく（PARTY）"
+      },
+      {
+        "name": "少数のカード＋すべてへ",
+        "note": "代表の数件だけ見せて一覧へ（塚地建築・Rikoutaku）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-005",
+    "name": "お知らせの一覧",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "日付・題（・札）を1行にして新しい順に並べ、行ごとに詳しいページへつなぐ。",
+    "when": "更新を伝えたいサイトのトップ・お知らせのページ",
+    "why": "日付が無いと、情報が新しいか古いか分からない。形がそろっていないと拾い読みできない。",
+    "avoid": "古いお知らせだけが並ぶこと（更新していないように見える。件数を減らす）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "media"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-ia-005",
+        "relation": "next"
+      },
+      {
+        "id": "info-ui-002",
+        "relation": "contains"
+      },
+      {
+        "id": "info-layout-006",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "日付・題・矢印の行を3件、横いっぱいの線で区切る"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "左に見出しと View More、右に日付・題・矢印の行"
+      },
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "日付・題・札（重要など）・小さい画像の行"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "灰色の面の行のカード（題・日付・矢印）"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "開くメニューの中に新着3件（日付・題）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-006",
+    "name": "メンバー",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "人を、写真・名前・役職（・拠点）の同じ形で並べる。",
+    "when": "チームの紹介・会社案内",
+    "why": "誰がやっているのか分からないと、依頼や応募の前に不安が残る。",
+    "avoid": "写真の大きさや向き・切り抜き方がばらばらなこと。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-layout-003",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://whatever.co/team/",
+        "capture": "references/1652558078/desktop.webp",
+        "note": "正方形の写真・拠点・役職・名前のカードを4列（スマホ2列）"
+      },
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "「(1)名前 _ 役職」を大きな文字の段落にして続ける"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "代表のメッセージ：左に見出しと写真、右に長い本文"
+      }
+    ],
+    "variants": [
+      {
+        "name": "写真の格子",
+        "note": "人数が多いとき（Whatever）"
+      },
+      {
+        "name": "文の段落",
+        "note": "写真を使わず名前と役職を続ける（Malvah）"
+      },
+      {
+        "name": "代表のメッセージ",
+        "note": "1人を写真と長文で（塚地建築）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-007",
+    "name": "サービスの一覧",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "提供するサービスや機能を、番号か札の付いた同じ形で並べ、詳しい説明へつなぐ。",
+    "when": "会社や製品が何をするのかを伝えるとき",
+    "why": "文章の中にサービスを書くと、何種類あるのか、どれが自分に関係するのかが分からない。",
+    "avoid": "10個を超えて全部を同じ重さで並べること（まとめるか、開閉式にする）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "related": [
+      {
+        "id": "info-content-008",
+        "relation": "alternative"
+      },
+      {
+        "id": "info-content-031",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "Our offering：左にラベル、右の3列に番号つきのサービスの一覧"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "黒地に、線で区切った4つの事業の行と矢印"
+      },
+      {
+        "url": "https://subtract-ds.com/service",
+        "capture": "references/1631885941/desktop.webp",
+        "note": "16項目を2列の開閉式の一覧にする"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "札（Free forever / Paid）つきの機能カードを 4×2 の格子に"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-008",
+    "name": "実績・信頼の証拠",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "顧客のロゴ・受賞・数字など、第三者が認めた事実をまとめて見せる。",
+    "when": "依頼や購入の前に、信頼してよいかを判断してもらうとき",
+    "why": "自分で「すごい」と言うだけでは信じてもらえない。他人が認めた事実があると判断できる。",
+    "avoid": "古い・小さすぎる実績を数合わせで並べること。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "decide"
+    },
+    "related": [
+      {
+        "id": "info-content-002",
+        "relation": "contains"
+      },
+      {
+        "id": "info-content-016",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "ヒーローの下に顧客のロゴの格子、認証のバッジ、GitHub の星などの数字"
+      },
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "Clients（番号つきの24件）と Awards (46) の表"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "経験施工現場数 累計5,000件以上を大きな数字で"
+      }
+    ],
+    "variants": [
+      {
+        "name": "ロゴの格子",
+        "note": "顧客の会社名をロゴで（Tiptap）"
+      },
+      {
+        "name": "受賞・顧客の表",
+        "note": "番号・作品・賞・年（Malvah）"
+      },
+      {
+        "name": "大きな数字",
+        "note": "累計の件数・利用者数（塚地建築・Tiptap）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-009",
+    "name": "FAQ",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "よくある質問を開閉式の一覧にまとめ、答えは開いたときだけ見せる。",
+    "when": "申し込み・購入・依頼の前に、同じ質問が多いとき",
+    "why": "質問が解けないまま残ると、問い合わせが増えるか、申し込みをやめてしまう。",
+    "avoid": "質問が3つ以下（本文に書く）。大事な条件を FAQ の中にだけ書くこと。",
+    "facets": {
+      "page_type": [
+        "saas",
+        "corporate",
+        "lp"
+      ],
+      "interactive": true,
+      "intent": "decide"
+    },
+    "related": [
+      {
+        "id": "info-content-031",
+        "relation": "contains"
+      },
+      {
+        "id": "info-layout-001",
+        "relation": "part-of"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "左に大きな見出しと「＋ Open all」、右に11の質問の開閉式の一覧"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "info-section-010",
+    "name": "行動への誘い（CTA）",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "ページの終わりに、次にしてほしいこと（問い合わせ・応募・始める）を大きな言葉とボタンで示す。",
+    "when": "どのページでも、読み終えた人にしてほしいことがあるとき",
+    "why": "何をすればいいかが示されないと、興味を持った人もそこで離れる。",
+    "avoid": "ボタンを3つ以上並べること（どれを押すか迷う）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "act"
+    },
+    "related": [
+      {
+        "id": "info-ui-004",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "紺の面に大きな英語の見出し・副題・枠のボタン2つ（JOIN US / CONTACT）"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "薄紫の面に見出し・一文・主副のボタン"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "巨大な「Let's create together.」と、メールと LET'S TALK のボタン"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "採用情報とお問い合わせの2つの大きな枠（説明と矢印）"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "緑の帯の上に IR と Recruit の2つの白い枠"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "「直す」「創る」の相談の2つの枠と、電話番号・営業時間の帯"
+      }
+    ],
+    "variants": [
+      {
+        "name": "大きな見出し＋ボタン",
+        "note": "Bascule・Tiptap・Rikoutaku"
+      },
+      {
+        "name": "2つの入口の枠",
+        "note": "行き先が2つあるとき、同じ重さの枠を並べる（DESIGN STUDIO K・MUSCAT・塚地建築）"
+      },
+      {
+        "name": "電話の帯",
+        "note": "電話で問い合わせる人が多い業種（塚地建築）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-011",
+    "name": "フッター",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "ページの最後に、全体のリンク・会社の情報・SNS・規約・著作権をまとめる。",
+    "when": "どのサイトでも",
+    "why": "下まで読んだ人に次へ行く道が無いと、上まで戻らないといけない。会社の基本の情報を探す人はフッターを見る。",
+    "avoid": "全部のリンクを同じ大きさで詰め込むこと（列と見出しで分ける）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas",
+        "media"
+      ],
+      "interactive": false,
+      "intent": "act"
+    },
+    "references": [
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "5列のリンク（Product / Company / Docs / Resources / Connect）と認証のバッジ"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "住所・SNS の行・サイトの地図、最後に横いっぱいの巨大なロゴ"
+      },
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "黒地に、おすすめの大きなボタン・キャンパスごとの所在地・リンクの束"
+      },
+      {
+        "url": "https://www.malvah.co/studio",
+        "capture": "references/1668360679/desktop.webp",
+        "note": "SNS・住所と時刻・連絡の誘い、最後に巨大な Malvah.Studio"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "左に写真、右にリンクと SNS と縦組みのロゴ"
+      },
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "行動への誘いの下に、プライバシーポリシーと著作権だけ"
+      }
+    ],
+    "variants": [
+      {
+        "name": "サイトの地図つき",
+        "note": "列ごとに見出しを付けたリンクの束（Tiptap・DESIGN STUDIO K・多摩美術大学）"
+      },
+      {
+        "name": "巨大なロゴで締める",
+        "note": "最後に横いっぱいのロゴ（DESIGN STUDIO K・Malvah）"
+      },
+      {
+        "name": "写真つき",
+        "note": "店や人の写真を添える（県庁通り商店街）"
+      },
+      {
+        "name": "最小",
+        "note": "規約と著作権だけ（Bascule）"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-section-012",
+    "name": "所在地・アクセス",
+    "pillar": "info",
+    "branch": "セクション",
+    "granularity": "section",
+    "summary": "住所・地図・行き方（駅から・車で）を、題と本文の行にまとめる。",
+    "when": "来てほしい場所があるとき（店・学校・事務所）",
+    "why": "住所だけでは、初めての人はどう行けばいいか分からない。",
+    "avoid": "地図の画像だけで、住所を文字で書かないこと（コピーや検索ができない）。",
+    "facets": {
+      "page_type": [
+        "corporate"
+      ],
+      "interactive": false,
+      "intent": "act"
+    },
+    "related": [
+      {
+        "id": "info-content-026",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "左に見出しと Google Map、右に「JR福島駅から」「車で」の行"
+      },
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "フッターにキャンパスごとの住所と電話"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "フッターに住所と Google Map のリンク"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "フッターの右に住所・Google マップへのリンク・事務所の写真"
+      }
+    ],
+    "status": "review"
+  }
+]

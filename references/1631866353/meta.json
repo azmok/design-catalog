@@ -1,0 +1,181 @@
+{
+  "raindrop_id": 1631866353,
+  "url": "https://f-kenchou-st.com/",
+  "captured_at": "2026-12-12 22:41",
+  "views": {
+    "desktop": {
+      "title": "【公式】県庁通り商店街｜福島県福島市の、 ビビビとこころに響く県庁通り商店街",
+      "h1": {
+        "font_family": "\"Zen Kaku Gothic New\", 游ゴシック体, YuGothic, \"游ゴシック Medium\", \"Yu Gothic Medium\", 游ゴシック, \"Yu Gothic\", \"sans-serif\"",
+        "font_size": "13px",
+        "font_weight": "500",
+        "line_height": "23.4px",
+        "letter_spacing": "1.6px",
+        "text": "わたしの日々に。\nあなたの日々に。\nだれかの日々に。\nビビビと\nこころに響く\n県庁通り商店街。"
+      },
+      "h2": {
+        "font_family": "\"Zen Kaku Gothic New\", 游ゴシック体, YuGothic, \"游ゴシック Medium\", \"Yu Gothic Medium\", 游ゴシック, \"Yu Gothic\", \"sans-serif\"",
+        "font_size": "15px",
+        "font_weight": "500",
+        "line_height": "27px",
+        "letter_spacing": "1.6px",
+        "text": "県庁通り商店街とは"
+      },
+      "p": {
+        "font_family": "Asul, \"Zen Kaku Gothic New\", 游ゴシック体, YuGothic, \"游ゴシック Medium\", \"Yu Gothic Medium\", 游ゴシック, \"Yu Gothic\", \"sans-serif\", serif",
+        "font_size": "10px",
+        "font_weight": "500",
+        "line_height": "18px",
+        "letter_spacing": "1.6px",
+        "text": ""
+      },
+      "body_background": "rgb(243, 240, 234)",
+      "body_color": "rgb(42, 42, 42)",
+      "text_background": "rgb(243, 240, 234)",
+      "page_height": 8939,
+      "headings": [
+        "h1: わたしの日々に。 あなたの日々に。 だれかの日々に。 ビビビと こころに響く 県庁通り商店街。",
+        "h2: 県庁通り商店街とは",
+        "h2: 県庁通り商店街マップ",
+        "h2: 県庁通り商店街へのアクセス",
+        "h3: JR福島駅からのアクセス",
+        "h3: 車でのアクセス",
+        "h2: お知らせ",
+        "h3: 11/8 『COMES AROUND 2nd』開催に伴う交通規制のお知らせ",
+        "h3: 福島稲荷神社 例大祭のお知らせ",
+        "h3: 【開催報告】「フェスティバルFUKUSHIMA！納涼！盆踊り」が開催されました。"
+      ],
+      "nav_links": [
+        "Home",
+        "About",
+        "この好きとまれ",
+        "News",
+        "Faq",
+        "Contact"
+      ],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 8939,
+        "frames": 12,
+        "truncated": false,
+        "same_frames": 0.0,
+        "stitched_height": 8939
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 8939,
+          "blank_ratio": 0.389,
+          "same_frames": 0.0,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 8939,
+          "blank_ratio": 0.347
+        },
+        "reduced": {
+          "source_height": 8939,
+          "blank_ratio": 0.348
+        }
+      },
+      "expected_height": 8939,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.35（候補の最小 0.35）",
+        "px": {
+          "width": 720,
+          "height": 4469
+        },
+        "kb": 160,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "【公式】県庁通り商店街｜福島県福島市の、 ビビビとこころに響く県庁通り商店街",
+      "h1": {
+        "font_family": "\"Zen Kaku Gothic New\", 游ゴシック体, YuGothic, \"游ゴシック Medium\", \"Yu Gothic Medium\", 游ゴシック, \"Yu Gothic\", \"sans-serif\"",
+        "font_size": "10.4px",
+        "font_weight": "500",
+        "line_height": "18.72px",
+        "letter_spacing": "1.352px",
+        "text": "わたしの日々に。\nあなたの日々に。\nだれかの日々に。\nビビビと\nこころに響く\n県庁通り商店街。"
+      },
+      "h2": {
+        "font_family": "\"Zen Kaku Gothic New\", 游ゴシック体, YuGothic, \"游ゴシック Medium\", \"Yu Gothic Medium\", 游ゴシック, \"Yu Gothic\", \"sans-serif\"",
+        "font_size": "13.52px",
+        "font_weight": "500",
+        "line_height": "24.336px",
+        "letter_spacing": "1.352px",
+        "text": "県庁通り商店街とは"
+      },
+      "p": {
+        "font_family": "Asul, \"Zen Kaku Gothic New\", 游ゴシック体, YuGothic, \"游ゴシック Medium\", \"Yu Gothic Medium\", 游ゴシック, \"Yu Gothic\", \"sans-serif\", serif",
+        "font_size": "10.4px",
+        "font_weight": "500",
+        "line_height": "18.72px",
+        "letter_spacing": "1.352px",
+        "text": ""
+      },
+      "body_background": "rgb(243, 240, 234)",
+      "body_color": "rgb(42, 42, 42)",
+      "text_background": "rgb(243, 240, 234)",
+      "page_height": 9420,
+      "headings": [
+        "h1: わたしの日々に。 あなたの日々に。 だれかの日々に。 ビビビと こころに響く 県庁通り商店街。",
+        "h2: 県庁通り商店街とは",
+        "h2: 県庁通り商店街マップ",
+        "h2: 県庁通り商店街へのアクセス",
+        "h3: JR福島駅からのアクセス",
+        "h3: 車でのアクセス",
+        "h2: お知らせ",
+        "h3: 11/8 『COMES AROUND 2nd』開催に伴う交通規制のお知らせ",
+        "h3: 福島稲荷神社 例大祭のお知らせ",
+        "h3: 【開催報告】「フェスティバルFUKUSHIMA！納涼！盆踊り」が開催されました。"
+      ],
+      "nav_links": [
+        "Home",
+        "About",
+        "この好きとまれ",
+        "News",
+        "Faq",
+        "Contact"
+      ],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 9420,
+        "frames": 14,
+        "truncated": false,
+        "same_frames": 0.08,
+        "stitched_height": 9420
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 9420,
+          "blank_ratio": 0.477,
+          "same_frames": 0.08,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 9420,
+          "blank_ratio": 0.38
+        },
+        "reduced": {
+          "source_height": 9420,
+          "blank_ratio": 0.391
+        }
+      },
+      "expected_height": 9420,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.38（候補の最小 0.38）",
+        "px": {
+          "width": 390,
+          "height": 9420
+        },
+        "kb": 208,
+        "cropped_at": null
+      }
+    }
+  }
+}

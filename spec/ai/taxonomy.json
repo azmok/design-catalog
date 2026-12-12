@@ -1,7 +1,7 @@
 {
   "description": "カタログの階層（柱 → 枝 → その下のまとまり）の正本。Pattern の手前の抽象度まで。data の branch の値はここの枝の名前と同じにする。",
   "version": "v0",
-  "updated": "2026-12-04",
+  "updated": "2026-12-12",
   "pillars": [
     {
       "id": "info",
@@ -15,12 +15,21 @@
               "name": "サイトマップ"
             },
             {
-              "name": "ページの種類"
+              "name": "ページの種類",
+              "entries": [
+                "info-ia-008"
+              ]
             },
             {
               "name": "ナビゲーション",
               "entries": [
-                "info-ia-001"
+                "info-ia-001",
+                "info-ia-002",
+                "info-ia-003",
+                "info-ia-004",
+                "info-ia-005",
+                "info-ia-006",
+                "info-ia-007"
               ]
             }
           ]
@@ -29,16 +38,45 @@
           "name": "レイアウト",
           "children": [
             {
-              "name": "グリッド"
+              "name": "グリッド",
+              "entries": [
+                "info-layout-003"
+              ]
             },
             {
-              "name": "段組み"
+              "name": "段組み",
+              "entries": [
+                "info-layout-001",
+                "info-layout-002",
+                "info-layout-004"
+              ]
             },
             {
               "name": "視線の流れ"
             },
             {
-              "name": "余白での区切り"
+              "name": "余白での区切り",
+              "entries": [
+                "info-layout-005"
+              ]
+            },
+            {
+              "name": "線での区切り",
+              "entries": [
+                "info-layout-006"
+              ]
+            },
+            {
+              "name": "面の色での区切り",
+              "entries": [
+                "info-layout-007"
+              ]
+            },
+            {
+              "name": "画面の端",
+              "entries": [
+                "info-layout-008"
+              ]
             }
           ]
         },
@@ -46,25 +84,82 @@
           "name": "セクション",
           "children": [
             {
-              "name": "ヒーロー"
+              "name": "セクションの頭",
+              "entries": [
+                "info-section-001"
+              ]
             },
             {
-              "name": "特徴"
+              "name": "ヒーロー",
+              "entries": [
+                "info-section-002"
+              ]
+            },
+            {
+              "name": "ステートメント",
+              "entries": [
+                "info-section-003"
+              ]
+            },
+            {
+              "name": "特徴",
+              "entries": [
+                "info-section-007"
+              ]
+            },
+            {
+              "name": "作品・事例",
+              "entries": [
+                "info-section-004"
+              ]
+            },
+            {
+              "name": "お知らせ",
+              "entries": [
+                "info-section-005"
+              ]
+            },
+            {
+              "name": "メンバー",
+              "entries": [
+                "info-section-006"
+              ]
+            },
+            {
+              "name": "実績・信頼",
+              "entries": [
+                "info-section-008"
+              ]
             },
             {
               "name": "料金"
             },
             {
-              "name": "FAQ"
+              "name": "FAQ",
+              "entries": [
+                "info-section-009"
+              ]
             },
             {
               "name": "お客様の声"
             },
             {
-              "name": "CTA"
+              "name": "CTA",
+              "entries": [
+                "info-section-010"
+              ]
             },
             {
-              "name": "フッター"
+              "name": "アクセス",
+              "entries": [
+                "info-section-012"
+              ]
+            },
+            {
+              "name": "フッター",
+              "entries": [
+                "info-section-011"
+              ]
             }
           ]
         },
@@ -72,16 +167,28 @@
           "name": "UI 要素",
           "children": [
             {
-              "name": "ボタン"
+              "name": "ボタン",
+              "entries": [
+                "info-ui-003",
+                "info-ui-004",
+                "info-ui-010"
+              ]
             },
             {
               "name": "フォーム"
             },
             {
-              "name": "カード"
+              "name": "カード",
+              "entries": [
+                "info-ui-006",
+                "info-ui-007"
+              ]
             },
             {
-              "name": "タブ"
+              "name": "タブ",
+              "entries": [
+                "info-ui-005"
+              ]
             },
             {
               "name": "モーダル"
@@ -95,7 +202,9 @@
             {
               "name": "選択",
               "entries": [
-                "info-ui-001"
+                "info-ui-001",
+                "info-ui-008",
+                "info-ui-009"
               ]
             }
           ]

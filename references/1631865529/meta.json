@@ -1,0 +1,189 @@
+{
+  "raindrop_id": 1631865529,
+  "url": "https://muscatgroup.co.jp/",
+  "captured_at": "2026-12-12 22:42",
+  "views": {
+    "desktop": {
+      "title": "株式会社MUSCAT GROUP (マスカットグループ)",
+      "h1": {
+        "font_family": "GillSansNova-Bold",
+        "font_size": "50px",
+        "font_weight": "700",
+        "line_height": "47px",
+        "letter_spacing": "normal",
+        "text": "Difference\nfor the\nFuture."
+      },
+      "h2": {
+        "font_family": "MFW-MidashiGoPro-MB31, \"ヒラギノ角ゴ ProN W3\", \"Hiragino Kaku Gothic ProN\", 游ゴシック, YuGothic, メイリオ, Meiryo, sans-serif",
+        "font_size": "10px",
+        "font_weight": "400",
+        "line_height": "10px",
+        "letter_spacing": "normal",
+        "text": "Project"
+      },
+      "p": {
+        "font_family": "GillSansNova-Semibold",
+        "font_size": "14px",
+        "font_weight": "600",
+        "line_height": "14px",
+        "letter_spacing": "normal",
+        "text": "Close"
+      },
+      "body_background": "rgb(255, 255, 255)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(255, 255, 255)",
+      "page_height": 8568,
+      "headings": [
+        "h3: Home",
+        "h1: Difference for the Future.",
+        "h3: Pick Up",
+        "h3: We are",
+        "h3: Approach",
+        "h2: Project",
+        "h3: Approach",
+        "h2: Project",
+        "h3: Approach",
+        "h2: People",
+        "h3: Business",
+        "h2: Brand Produce",
+        "h3: ブランドプロデュース",
+        "h2: Brand Partner",
+        "h3: ブランドパートナー",
+        "h2: News",
+        "h3: お知らせ",
+        "h2: IR",
+        "h3: 投資家向け広報活動",
+        "h2: Recruit",
+        "h3: 求人情報"
+      ],
+      "nav_links": [],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 8568,
+        "frames": 12,
+        "truncated": false,
+        "same_frames": 0.1,
+        "stitched_height": 8568
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 8568,
+          "blank_ratio": 0.105,
+          "same_frames": 0.1,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 8568,
+          "blank_ratio": 0.334
+        },
+        "reduced": {
+          "source_height": 8568,
+          "blank_ratio": 0.333
+        }
+      },
+      "expected_height": 8568,
+      "chosen": {
+        "candidate": "stitched",
+        "reason": "空白の帯 0.10（候補の最小 0.10）",
+        "px": {
+          "width": 720,
+          "height": 4284
+        },
+        "kb": 203,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "株式会社MUSCAT GROUP (マスカットグループ)",
+      "h1": {
+        "font_family": "GillSansNova-Bold",
+        "font_size": "43.68px",
+        "font_weight": "700",
+        "line_height": "41.0592px",
+        "letter_spacing": "normal",
+        "text": "Difference\nfor the Future."
+      },
+      "h2": {
+        "font_family": "MFW-MidashiGoPro-MB31, \"ヒラギノ角ゴ ProN W3\", \"Hiragino Kaku Gothic ProN\", 游ゴシック, YuGothic, メイリオ, Meiryo, sans-serif",
+        "font_size": "10px",
+        "font_weight": "400",
+        "line_height": "10px",
+        "letter_spacing": "normal",
+        "text": "Project"
+      },
+      "p": {
+        "font_family": "GillSansNova-Semibold",
+        "font_size": "14.56px",
+        "font_weight": "600",
+        "line_height": "14.56px",
+        "letter_spacing": "normal",
+        "text": "Close"
+      },
+      "body_background": "rgb(255, 255, 255)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(255, 255, 255)",
+      "page_height": 10024,
+      "headings": [
+        "h3: Home",
+        "h1: Difference for the Future.",
+        "h3: Pick Up",
+        "h3: We are",
+        "h3: Approach",
+        "h2: Project",
+        "h3: Approach",
+        "h2: Project",
+        "h3: Approach",
+        "h2: People",
+        "h3: Business",
+        "h2: Brand Produce",
+        "h3: ブランドプロデュース",
+        "h2: Brand Partner",
+        "h3: ブランドパートナー",
+        "h2: News",
+        "h3: お知らせ",
+        "h2: IR",
+        "h3: 投資家向け広報活動",
+        "h2: Recruit",
+        "h3: 求人情報"
+      ],
+      "nav_links": [],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 10024,
+        "frames": 15,
+        "truncated": false,
+        "same_frames": 0.15,
+        "stitched_height": 10024
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 10024,
+          "blank_ratio": 0.222,
+          "same_frames": 0.15,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 10024,
+          "blank_ratio": 0.37
+        },
+        "reduced": {
+          "source_height": 10024,
+          "blank_ratio": 0.375
+        }
+      },
+      "expected_height": 10024,
+      "chosen": {
+        "candidate": "stitched",
+        "reason": "空白の帯 0.22（候補の最小 0.22）",
+        "px": {
+          "width": 390,
+          "height": 10024
+        },
+        "kb": 233,
+        "cropped_at": null
+      }
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "raindrop_id": 1631874701,
+  "url": "https://ds-k.site/about/",
+  "captured_at": "2026-12-12 22:31",
+  "views": {
+    "desktop": {
+      "title": "わたしたちについて｜山形県山形市のブランディング・UI / UX・デザイン会社｜合同会社DESIGN STUDIO K",
+      "h1": {
+        "font_family": "Barlow, heisei-kaku-gothic-std, \"Yu Gothic\", 游ゴシック, YuGothic, 游ゴシック体, \"ヒラギノ角ゴ Pro W3\", \"Hiragino Kaku Gothic Pro\", メイリオ, sans-serif",
+        "font_size": "40px",
+        "font_weight": "700",
+        "line_height": "40px",
+        "letter_spacing": "3.2px",
+        "text": "わたしたちについて"
+      },
+      "h2": {
+        "font_family": "Barlow, heisei-kaku-gothic-std, \"Yu Gothic\", 游ゴシック, YuGothic, 游ゴシック体, \"ヒラギノ角ゴ Pro W3\", \"Hiragino Kaku Gothic Pro\", メイリオ, sans-serif",
+        "font_size": "20px",
+        "font_weight": "700",
+        "line_height": "20px",
+        "letter_spacing": "1.6px",
+        "text": "企業理念"
+      },
+      "p": {
+        "font_family": "Barlow, heisei-kaku-gothic-std, \"Yu Gothic\", 游ゴシック, YuGothic, 游ゴシック体, \"ヒラギノ角ゴ Pro W3\", \"Hiragino Kaku Gothic Pro\", メイリオ, sans-serif",
+        "font_size": "11.6667px",
+        "font_weight": "700",
+        "line_height": "11.6667px",
+        "letter_spacing": "0.933333px",
+        "text": "このページの本文へ移動"
+      },
+      "body_background": "rgb(20, 20, 20)",
+      "body_color": "rgb(20, 20, 20)",
+      "text_background": "rgb(255, 255, 255)",
+      "page_height": 2965,
+      "headings": [
+        "h1: わたしたちについて",
+        "h2: 企業理念",
+        "h2: 会社概要",
+        "h2: メンバー",
+        "h2: アクセス",
+        "h2: DESIGN STUDIO Kをもっとよく知るコンテンツ"
+      ],
+      "nav_links": [
+        "Contact Contact",
+        "Home ホーム",
+        "About Us わたしたちに ついて",
+        "Works 制作実績",
+        "Our Strengths 私たちの強み",
+        "Service サービス",
+        "News お知らせ",
+        "Recruit 採用情報",
+        "Contact お問い合わせ",
+        "2026.12.07 年末年始休業のお知らせ",
+        "2026.10.15 「山形花笠まつり 公式アプリ」が2026年度グッドデザイン賞を受賞いたしました",
+        "2026.07.29 読売新聞に「山形花笠まつり公式アプリ」の取材記事が掲載されました",
+        "ホーム",
+        "わたしたちについて",
+        "企業理念",
+        "会社情報",
+        "メンバー",
+        "アクセス",
+        "私たちの強み",
+        "制作実績",
+        "サービス",
+        "お知らせ",
+        "採用情報",
+        "お問い合わせ",
+        "よくある質問",
+        "制作のご相談",
+        "その他お問い合わせ",
+        "プライバシーポリシー"
+      ],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 2965,
+        "frames": 5,
+        "truncated": false,
+        "same_frames": 0.33,
+        "stitched_height": 2965
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 2965,
+          "blank_ratio": 0.616,
+          "same_frames": 0.33,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 2965,
+          "blank_ratio": 0.824
+        },
+        "reduced": {
+          "source_height": 2965,
+          "blank_ratio": 0.824
+        }
+      },
+      "expected_height": 2965,
+      "chosen": {
+        "candidate": "stitched",
+        "reason": "空白の帯 0.62（候補の最小 0.62）",
+        "px": {
+          "width": 720,
+          "height": 1482
+        },
+        "kb": 24,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "わたしたちについて｜山形県山形市のブランディング・UI / UX・デザイン会社｜合同会社DESIGN STUDIO K",
+      "h1": {
+        "font_family": "Barlow, heisei-kaku-gothic-std, \"Yu Gothic\", 游ゴシック, YuGothic, 游ゴシック体, \"ヒラギノ角ゴ Pro W3\", \"Hiragino Kaku Gothic Pro\", メイリオ, sans-serif",
+        "font_size": "27.7863px",
+        "font_weight": "700",
+        "line_height": "27.7863px",
+        "letter_spacing": "2.2229px",
+        "text": "わたしたちについて"
+      },
+      "h2": {
+        "font_family": "Barlow, heisei-kaku-gothic-std, \"Yu Gothic\", 游ゴシック, YuGothic, 游ゴシック体, \"ヒラギノ角ゴ Pro W3\", \"Hiragino Kaku Gothic Pro\", メイリオ, sans-serif",
+        "font_size": "19.8473px",
+        "font_weight": "700",
+        "line_height": "19.8473px",
+        "letter_spacing": "1.58779px",
+        "text": "企業理念"
+      },
+      "p": {
+        "font_family": "Barlow, heisei-kaku-gothic-std, \"Yu Gothic\", 游ゴシック, YuGothic, 游ゴシック体, \"ヒラギノ角ゴ Pro W3\", \"Hiragino Kaku Gothic Pro\", メイリオ, sans-serif",
+        "font_size": "3.15972px",
+        "font_weight": "700",
+        "line_height": "3.15972px",
+        "letter_spacing": "0.252778px",
+        "text": "このページの本文へ移動"
+      },
+      "body_background": "rgb(20, 20, 20)",
+      "body_color": "rgb(20, 20, 20)",
+      "text_background": "rgb(255, 255, 255)",
+      "page_height": 2980,
+      "headings": [
+        "h1: わたしたちについて",
+        "h2: 企業理念",
+        "h2: 会社概要",
+        "h2: メンバー",
+        "h2: アクセス",
+        "h2: DESIGN STUDIO Kを もっとよく知るコンテンツ"
+      ],
+      "nav_links": [
+        "Contact Contact",
+        "Home ホーム",
+        "About Us わたしたちに ついて",
+        "Works 制作実績",
+        "Our Strengths 私たちの強み",
+        "Service サービス",
+        "News お知らせ",
+        "Recruit 採用情報",
+        "Contact お問い合わせ",
+        "2026.12.07 年末年始休業のお知らせ",
+        "2026.10.15 「山形花笠まつり 公式アプリ」が2026年度グッドデザイン賞を受賞いたしました",
+        "2026.07.29 読売新聞に「山形花笠まつり公式アプリ」の取材記事が掲載されました",
+        "ホーム",
+        "わたしたちについて",
+        "企業理念",
+        "会社情報",
+        "メンバー",
+        "アクセス",
+        "私たちの強み",
+        "制作実績",
+        "サービス",
+        "お知らせ",
+        "採用情報",
+        "お問い合わせ",
+        "よくある質問",
+        "制作のご相談",
+        "その他お問い合わせ",
+        "プライバシーポリシー"
+      ],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 2980,
+        "frames": 5,
+        "truncated": false,
+        "same_frames": 0.33,
+        "stitched_height": 2980
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 2980,
+          "blank_ratio": 0.538,
+          "same_frames": 0.33,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 2980,
+          "blank_ratio": 0.664
+        },
+        "reduced": {
+          "source_height": 2980,
+          "blank_ratio": 0.664
+        }
+      },
+      "expected_height": 2980,
+      "chosen": {
+        "candidate": "stitched",
+        "reason": "空白の帯 0.54（候補の最小 0.54）",
+        "px": {
+          "width": 390,
+          "height": 2980
+        },
+        "kb": 42,
+        "cropped_at": null
+      }
+    }
+  }
+}

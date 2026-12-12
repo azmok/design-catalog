@@ -1,0 +1,295 @@
+[
+  {
+    "id": "info-ia-002",
+    "name": "開くメニュー",
+    "pillar": "info",
+    "branch": "構造（IA）",
+    "granularity": "component",
+    "summary": "ヘッダーにはロゴと「メニュー」のボタンだけを置き、ページの一覧は押して開く面に入れる。主な行動（問い合わせなど）だけはボタンの外にも出す。",
+    "when": "行き先が多くてヘッダーに並べきれない・画面を静かに見せたい・スマホ",
+    "why": "全部のリンクを常に並べると、ヘッダーが混んでロゴや本題が埋もれる。スマホでは横に並べる幅がそもそも無い。",
+    "avoid": "主な行き先が3〜5個で、PC では常に見せたほうが早いとき。開かないと中身が分からないので、一番してほしい行動までメニューの中に隠さない。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": true,
+      "intent": "act"
+    },
+    "related": [
+      {
+        "id": "info-ia-003",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "右に「リフォームを相談する」「注文住宅を相談する」と電話を外に出し、残りの行き先をメニューに入れる"
+      },
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "左上に青いメニューのボタンと黒い検索のボタンだけを貼り付ける"
+      },
+      {
+        "url": "https://whatever.co/team/",
+        "capture": "references/1652558078/desktop.webp",
+        "note": "左上の黒い四角のボタン1つだけ。ページ名と言語は左の帯に置く"
+      },
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "右に表示の設定と Contact だけを出し、行き先はメニューの中（英語と日本語の2段）"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/mobile.webp",
+        "note": "PC は文字のリンクを並べ、スマホではロゴ・Sign up・メニューのボタンに縮める"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ia-003",
+    "name": "ヘッダーの文字のリンク",
+    "pillar": "info",
+    "branch": "構造（IA）",
+    "granularity": "component",
+    "summary": "主な行き先を4〜7個、ヘッダーに文字のリンクで横に並べて常に見せる。",
+    "when": "行き先が少なく、どれも同じくらい大事なとき（会社・作品集のトップ）",
+    "why": "メニューの中に隠すと、何のサイトで何があるのかがひと目で分からない。",
+    "avoid": "8個を超えるとき・スマホ（開くメニューに切り替える）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "saas"
+      ],
+      "interactive": false,
+      "intent": "act"
+    },
+    "related": [
+      {
+        "id": "info-ia-002",
+        "relation": "alternative"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://bascule.co.jp/",
+        "capture": "references/1652558022/desktop.webp",
+        "note": "7つの大文字のリンクのあと、縦線で区切って SNS のアイコンを置く"
+      },
+      {
+        "url": "https://ium.jp/projects/203/",
+        "capture": "references/1631878784/desktop.webp",
+        "note": "右に About / Contact / Recruit / News と言語の切り替え。細い文字だけの列"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "中央に5つ、右端に Contact だけを離して置く"
+      },
+      {
+        "url": "https://tiptap.dev/",
+        "capture": "references/1631887314/desktop.webp",
+        "note": "開くメニューを持つ項目に ▾ を付けて混ぜる。全体を角の丸い浮いた帯に入れる"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ia-004",
+    "name": "パンくず",
+    "pillar": "info",
+    "branch": "構造（IA）",
+    "granularity": "element",
+    "summary": "今いるページがどの階層の下にあるかを、「ホーム / 親 / 今」の1行で示す。",
+    "when": "2階層以上あるサイトの、下のページ",
+    "why": "下のページに検索などで直接来た人は、ここがどこで、上に何があるのかが分からない。",
+    "avoid": "トップページ・1階層だけのサイト（意味がない）。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "docs"
+      ],
+      "interactive": false,
+      "intent": "understand"
+    },
+    "references": [
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "ヘッダーの下の右に Home / About Us。今のページは太字でリンクにしない"
+      },
+      {
+        "url": "https://marijanapav.com/stamps",
+        "capture": "references/1787370724/desktop.webp",
+        "note": "左上に marijanapav / digital stamp collection"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ia-005",
+    "name": "一覧へのリンク（もっと見る）",
+    "pillar": "info",
+    "branch": "構造（IA）",
+    "granularity": "element",
+    "summary": "一覧の新しい数件だけを見せ、見出しの横か一覧の下に「すべてを見る」「View more」を置いて一覧のページへつなぐ。",
+    "when": "トップなどで、お知らせ・事例・作品の一部だけを見せるとき",
+    "why": "全部を載せるとページが長くなり、ほかのセクションまでたどり着けない。リンクが無いと続きがあることに気づかない。",
+    "avoid": "一覧が3件以下で全部見せられるとき。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp"
+      ],
+      "interactive": false,
+      "intent": "act"
+    },
+    "related": [
+      {
+        "id": "info-section-004",
+        "relation": "part-of"
+      },
+      {
+        "id": "info-section-005",
+        "relation": "part-of"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "見出しの右に「すべてを見る」"
+      },
+      {
+        "url": "https://tsukaji-kenchiku.com/",
+        "capture": "references/1631879085/desktop.webp",
+        "note": "事例集の見出しの横に「一覧をみる →」"
+      },
+      {
+        "url": "https://f-kenchou-st.com/",
+        "capture": "references/1631866353/desktop.webp",
+        "note": "左の見出しの下に View More と丸い矢印"
+      },
+      {
+        "url": "https://muscatgroup.co.jp/",
+        "capture": "references/1631865529/desktop.webp",
+        "note": "見出しの下に緑の View all のボタン"
+      },
+      {
+        "url": "https://www.rikoutaku.work/about",
+        "capture": "references/1955017955/desktop.webp",
+        "note": "作品のカード2枚の下の中央に ALL PROJECTS"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ia-006",
+    "name": "次に見るもの（関連リンク）",
+    "pillar": "info",
+    "branch": "構造（IA）",
+    "granularity": "component",
+    "summary": "ページの終わりに、次に読む・見るとよいページへのリンクを並べる。",
+    "when": "詳細のページ（実績・会社案内・記事）の最後",
+    "why": "読み終えた人に次の行き先が無いと、そこで離れてしまう。",
+    "avoid": "関係の薄いリンクを数合わせで並べること。",
+    "facets": {
+      "page_type": [
+        "corporate",
+        "portfolio",
+        "lp",
+        "media"
+      ],
+      "interactive": false,
+      "intent": "act"
+    },
+    "references": [
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "Recommend：「もっとよく知るコンテンツ」を枠つきの小さいボタンの列で"
+      },
+      {
+        "url": "https://ium.jp/projects/203/",
+        "capture": "references/1631878784/mobile.webp",
+        "note": "実績の詳細の最後に、次の実績（FUJIFILM PRINT&GIFT / 202）が続く"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "info-ia-007",
+    "name": "訪問者別の入口",
+    "pillar": "info",
+    "branch": "構造（IA）",
+    "granularity": "section",
+    "summary": "読み手の立場（受験生・在学生・企業など）ごとに、入口のリンクの束を分けて置く。",
+    "when": "立場によって必要なページがはっきり違うサイト（学校・自治体・大きな会社）",
+    "why": "立場の違う人が同じ一覧から探すと、自分に関係のあるページを見つけにくい。",
+    "avoid": "読み手がほぼ1種類のサイト。立場が重なる人が迷う分け方。",
+    "facets": {
+      "page_type": [
+        "corporate"
+      ],
+      "interactive": false,
+      "intent": "act"
+    },
+    "references": [
+      {
+        "url": "https://www.tamabi.ac.jp/",
+        "capture": "references/1631882354/desktop.webp",
+        "note": "青い面の「入試情報」と、「受験生の方へ」「在学生の方へ」の枠。フッターにも訪問者別のリンク"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "info-ia-008",
+    "name": "下の階層への入口（ハブ）",
+    "pillar": "info",
+    "branch": "構造（IA）",
+    "granularity": "section",
+    "summary": "子ページが数個あるページで、それぞれへの入口を同じ形のカードにして格子に並べる。",
+    "when": "会社案内（理念・概要・メンバー・アクセス）のように、子ページがはっきり分かれているとき",
+    "why": "子ページへのリンクがメニューの中にしか無いと、何があるのかを見渡せない。",
+    "avoid": "子ページが1〜2個のとき（本文の中にリンクを置く）。",
+    "facets": {
+      "page_type": [
+        "corporate"
+      ],
+      "interactive": false,
+      "intent": "act"
+    },
+    "related": [
+      {
+        "id": "info-layout-003",
+        "relation": "contains"
+      },
+      {
+        "id": "info-ui-003",
+        "relation": "contains"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://ds-k.site/about/",
+        "capture": "references/1631874701/desktop.webp",
+        "note": "2×2 の枠のカード。英語の小ラベル・日本語の見出し・右下の黒い矢印。スマホは1列"
+      }
+    ],
+    "status": "draft"
+  }
+]
