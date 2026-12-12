@@ -18,6 +18,8 @@
 - 1枚 500KB 以下に縮める。縮めたあとの高さが WebP の上限（16383px）を超えるページは、上から上限までで切る
   （切ったときは meta.json の chosen.cropped_at に元の高さでどこまでかを書く）
 - id を省くと全件。撮れなかったものは最後に一覧で出し、終了コード 1
+- 撮り方を変えたら、撮り直す前に試験を流す：uv run scripts/test_capture_references.py（手元の試し用のページを撮って、
+  ヘッダー・貼り付く列・スクロールで出る箱・中の箱の下の端が、どの候補にも写っているかを確かめる）
 - ブラウザは Playwright の Chromium。環境変数 PW_CHROMIUM で実行ファイルを指定できる
   （Claude Code のクラウドでは /opt/pw-browsers/chromium を自動で使う）
 """
