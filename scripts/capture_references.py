@@ -162,7 +162,13 @@ HIDE_FIXED_JS = """
   if (p !== 'fixed' && p !== 'sticky') continue;
   const r = e.getBoundingClientRect();
   if (r.width * r.height > innerWidth * innerHeight * 0.5) continue;
+  e.setAttribute('data-capture-hidden', '1');
   e.style.setProperty('visibility', 'hidden', 'important'); } }
+"""
+# 繋ぎ終わったら隠したものを戻す（戻さないと、あとの全体キャプチャでヘッダーや貼り付きの列が消える）
+UNHIDE_JS = """
+() => { for (const e of document.querySelectorAll('[data-capture-hidden]')) {
+  e.style.removeProperty('visibility'); e.removeAttribute('data-capture-hidden'); } }
 """
 MAX_FRAMES = 60
 
@@ -315,6 +321,7 @@ def capture_view(browser, url: str, name: str, vp: dict, keep: pathlib.Path | No
         info = page.evaluate(READ_JS)  # 書体と色は、演出のあとの一番上で読む
         # 1. 画面ごとに撮って繋ぐ（ここでページの下まで送られる）
         imgs["stitched"], st = capture_stitched(page, vp)
+        page.evaluate(UNHIDE_JS)
         # 2. 下まで送ったあと、上に戻してページ全体を撮る
         page.evaluate(SET_POS_JS, 0); page.wait_for_timeout(1500)
         imgs["full"] = full_shot(page, vp)
