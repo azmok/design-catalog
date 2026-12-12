@@ -1,7 +1,7 @@
 {
   "raindrop_id": 1668360679,
   "url": "https://www.malvah.co/studio",
-  "captured_at": "2026-12-12 22:17",
+  "captured_at": "2026-12-12 22:26",
   "views": {
     "desktop": {
       "title": "Studio - Malvah",
@@ -79,17 +79,17 @@
       "candidates": {
         "stitched": {
           "source_height": 13271,
-          "blank_ratio": 0.208,
+          "blank_ratio": 0.218,
           "same_frames": 1.0,
           "truncated": false
         },
         "full": {
           "source_height": 13271,
-          "blank_ratio": 0.279
+          "blank_ratio": 0.28
         },
         "reduced": {
           "source_height": 13271,
-          "blank_ratio": 0.275
+          "blank_ratio": 0.276
         }
       },
       "expected_height": 13271,
@@ -100,7 +100,7 @@
           "width": 720,
           "height": 6635
         },
-        "kb": 171,
+        "kb": 170,
         "cropped_at": null
       }
     },
@@ -180,17 +180,17 @@
       "candidates": {
         "stitched": {
           "source_height": 11013,
-          "blank_ratio": 0.422,
+          "blank_ratio": 0.427,
           "same_frames": 1.0,
           "truncated": false
         },
         "full": {
           "source_height": 11013,
-          "blank_ratio": 0.327
+          "blank_ratio": 0.326
         },
         "reduced": {
           "source_height": 11013,
-          "blank_ratio": 0.328
+          "blank_ratio": 0.325
         }
       },
       "expected_height": 11013,
@@ -201,7 +201,7 @@
           "width": 390,
           "height": 11013
         },
-        "kb": 228,
+        "kb": 227,
         "cropped_at": null
       }
     }

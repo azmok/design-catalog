@@ -1,0 +1,231 @@
+{
+  "raindrop_id": 1631887314,
+  "url": "https://tiptap.dev/",
+  "captured_at": "2026-12-12 22:39",
+  "views": {
+    "desktop": {
+      "title": "Tiptap: Rich text editor and document infrastructure",
+      "h1": {
+        "font_family": "Yellixvf, Arial, sans-serif",
+        "font_size": "60px",
+        "font_weight": "600",
+        "line_height": "60px",
+        "letter_spacing": "normal",
+        "text": "Built for innovation, ready for regulation"
+      },
+      "h2": {
+        "font_family": "Yellixvf, Arial, sans-serif",
+        "font_size": "60px",
+        "font_weight": "600",
+        "line_height": "60px",
+        "letter_spacing": "normal",
+        "text": "Industry leaders\ntrust Tiptap"
+      },
+      "p": {
+        "font_family": "Yellixvf, Arial, sans-serif",
+        "font_size": "20px",
+        "font_weight": "400",
+        "line_height": "30px",
+        "letter_spacing": "normal",
+        "text": "The headless, rich text editor and document infrastructure built for teams that "
+      },
+      "body_background": "rgb(245, 245, 244)",
+      "body_color": "rgb(13, 13, 13)",
+      "text_background": "rgb(245, 245, 244)",
+      "page_height": 10627,
+      "headings": [
+        "h1: Built for innovation, ready for regulation",
+        "h2: Industry leaders trust Tiptap",
+        "h2: Every piece of your document stack, solved.",
+        "h3: ... and so much more.",
+        "h2: One product. Three ways to run it.",
+        "h2: Start small. Scale anywhere.",
+        "h3: Some capabilities depend on your plan.",
+        "h2: The editor you build is the editor you’re stuck patching for",
+        "h3: Build it yourself, own all of this:",
+        "h3: Build on Tiptap, and leave most of this to us.",
+        "h2: Start building. Scale anywhere."
+      ],
+      "nav_links": [
+        "home",
+        "AI ToolkitAI editing for documents",
+        "Editor Human editing, open source",
+        "Document layerShared document foundation",
+        "CollaborationReal-time collaboration",
+        "ReviewTrack changes + Comments",
+        "CompareCompare versions and documents",
+        "Page LayoutPaginated, print-ready documents",
+        "ConversionDOCX, PDF, and Markdown",
+        "ComponentsBuilding blocks for your editor",
+        "TemplatesReady-made React editors",
+        "Product updates",
+        "Roadmap",
+        "Developer changelog",
+        "Product guides",
+        "Open source to Platform",
+        "Legal document automation",
+        "Customers",
+        "Experiments",
+        "Insights",
+        "Tiptap vs other editors",
+        "Build vs buy",
+        "ROI calculator",
+        "Enterprise",
+        "Docs",
+        "Pricing",
+        "Contact sales",
+        "Log in",
+        "39,2k",
+        "Sign up"
+      ],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 10627,
+        "frames": 15,
+        "truncated": false,
+        "same_frames": 0.15,
+        "stitched_height": 10627
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 10627,
+          "blank_ratio": 0.341,
+          "same_frames": 0.15,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 10627,
+          "blank_ratio": 0.351
+        },
+        "reduced": {
+          "source_height": 10627,
+          "blank_ratio": 0.351
+        }
+      },
+      "expected_height": 10627,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.35（候補の最小 0.34）",
+        "px": {
+          "width": 720,
+          "height": 5313
+        },
+        "kb": 176,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "Tiptap: Rich text editor and document infrastructure",
+      "h1": {
+        "font_family": "Yellixvf, Arial, sans-serif",
+        "font_size": "39.6px",
+        "font_weight": "600",
+        "line_height": "39.6px",
+        "letter_spacing": "normal",
+        "text": "Built for innovation, ready for regulation"
+      },
+      "h2": {
+        "font_family": "Yellixvf, Arial, sans-serif",
+        "font_size": "39.6px",
+        "font_weight": "600",
+        "line_height": "39.6px",
+        "letter_spacing": "normal",
+        "text": "Industry leaders\ntrust Tiptap"
+      },
+      "p": {
+        "font_family": "Yellixvf, Arial, sans-serif",
+        "font_size": "18px",
+        "font_weight": "400",
+        "line_height": "27px",
+        "letter_spacing": "normal",
+        "text": "The headless, rich text editor and document infrastructure built for teams that "
+      },
+      "body_background": "rgb(245, 245, 244)",
+      "body_color": "rgb(13, 13, 13)",
+      "text_background": "rgb(245, 245, 244)",
+      "page_height": 13599,
+      "headings": [
+        "h1: Built for innovation, ready for regulation",
+        "h2: Industry leaders trust Tiptap",
+        "h2: Every piece of your document stack, solved.",
+        "h3: ... and so much more.",
+        "h2: One product. Three ways to run it.",
+        "h2: Start small. Scale anywhere.",
+        "h3: Some capabilities depend on your plan.",
+        "h2: The editor you build is the editor you’re stuck patching for",
+        "h3: Build it yourself, own all of this:",
+        "h3: Build on Tiptap, and leave most of this to us.",
+        "h2: Start building. Scale anywhere."
+      ],
+      "nav_links": [
+        "home",
+        "AI ToolkitAI editing for documents",
+        "Editor Human editing, open source",
+        "Document layerShared document foundation",
+        "CollaborationReal-time collaboration",
+        "ReviewTrack changes + Comments",
+        "CompareCompare versions and documents",
+        "Page LayoutPaginated, print-ready documents",
+        "ConversionDOCX, PDF, and Markdown",
+        "ComponentsBuilding blocks for your editor",
+        "TemplatesReady-made React editors",
+        "Product updates",
+        "Roadmap",
+        "Developer changelog",
+        "Product guides",
+        "Open source to Platform",
+        "Legal document automation",
+        "Customers",
+        "Experiments",
+        "Insights",
+        "Tiptap vs other editors",
+        "Build vs buy",
+        "ROI calculator",
+        "Enterprise",
+        "Docs",
+        "Pricing",
+        "Contact sales",
+        "Log in",
+        "39,2k",
+        "Sign up"
+      ],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 13599,
+        "frames": 19,
+        "truncated": false,
+        "same_frames": 0.06,
+        "stitched_height": 13599
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 13599,
+          "blank_ratio": 0.3,
+          "same_frames": 0.06,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 13599,
+          "blank_ratio": 0.301
+        },
+        "reduced": {
+          "source_height": 13599,
+          "blank_ratio": 0.301
+        }
+      },
+      "expected_height": 13599,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.30（候補の最小 0.30）",
+        "px": {
+          "width": 390,
+          "height": 13599
+        },
+        "kb": 340,
+        "cropped_at": null
+      }
+    }
+  }
+}

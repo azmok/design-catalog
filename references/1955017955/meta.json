@@ -1,7 +1,7 @@
 {
   "raindrop_id": 1955017955,
   "url": "https://www.rikoutaku.work/about",
-  "captured_at": "2026-12-12 22:15",
+  "captured_at": "2026-12-12 22:24",
   "views": {
     "desktop": {
       "title": "About — Rikoutaku | RI.Studio",
@@ -70,13 +70,13 @@
       "candidates": {
         "stitched": {
           "source_height": 8920,
-          "blank_ratio": 0.287,
+          "blank_ratio": 0.276,
           "same_frames": 0.1,
           "truncated": false
         },
         "full": {
           "source_height": 8920,
-          "blank_ratio": 0.605
+          "blank_ratio": 0.6
         },
         "reduced": {
           "source_height": 8536,
@@ -86,12 +86,12 @@
       "expected_height": 8920,
       "chosen": {
         "candidate": "stitched",
-        "reason": "空白の帯 0.29（候補の最小 0.29）",
+        "reason": "空白の帯 0.28（候補の最小 0.28）",
         "px": {
           "width": 720,
           "height": 4460
         },
-        "kb": 139,
+        "kb": 138,
         "cropped_at": null
       }
     },
@@ -168,7 +168,7 @@
         },
         "full": {
           "source_height": 7198,
-          "blank_ratio": 0.395
+          "blank_ratio": 0.389
         },
         "reduced": {
           "source_height": 7198,
@@ -183,7 +183,7 @@
           "width": 390,
           "height": 7198
         },
-        "kb": 168,
+        "kb": 169,
         "cropped_at": null
       }
     }
