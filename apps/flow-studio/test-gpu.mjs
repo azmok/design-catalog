@@ -95,9 +95,12 @@ test('CPU static mode can start drawing and return to the static chapter',()=>{
   const elements={},events={};
   let draws=0;
   const ctx=new Proxy({
-    createImageData:()=>({data:new Uint8ClampedArray(112*72*4)}),
-    getImageData:()=>({data:new Uint8ClampedArray(112*72*4)}),
-    measureText:()=>({width:80}),drawImage:()=>draws++
+    createImageData:()=>({data:new Uint8ClampedArray(88*168*4)}),
+    getImageData:()=>({data:new Uint8ClampedArray(88*168*4)}),
+    measureText:()=>({width:80}),putImageData(image){
+      assert.ok(image.data.filter((v,i)=>i%4===3&&v>64).length>400);
+      draws++;
+    }
   },{get:(o,k)=>o[k]??(()=>{})});
   const el=()=>({style:{},dataset:{},getContext:()=>ctx});
   const get=id=>elements[id]??=el();
@@ -113,10 +116,12 @@ test('CPU static mode can start drawing and return to the static chapter',()=>{
   get('motion').onclick();env.loop(1600);
   assert.equal(draws,1);
   assert.equal(get('view').style.display,'block');
+  assert.equal(get('ink').style.display,'block');
   assert.equal(get('fallback').style.display,'none');
   get('motion').onclick();env.loop(3000);
   assert.equal(draws,1);
   assert.equal(get('view').style.display,'none');
+  assert.equal(get('ink').style.display,'none');
   assert.doesNotMatch(get('status').textContent,/FPS/);
 });
 

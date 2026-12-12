@@ -98,7 +98,7 @@ function labels(){
   }
   $('pause').textContent=paused?select('再開','Play'):select('停止','Pause');
   $('hint').textContent=[
-    select('A　流れの向きだけを変える。','A · Velocity only.'),
+    select('A　流れを優先し、収束65%から文字を補う。','A · Flow first, density support above 65%.'),
     select('B　流れに加えてインクの濃さを調整。','B · Flow plus density correction.'),
     select('C　Bに加え、収束90%以降に輪郭を補助。','C · B plus edge support above 90%.')
   ][mode];
@@ -239,11 +239,11 @@ const passes={
     }
     d+=(1.-.99*amount)*.105*vec2(spot(center(0.),7.),spot(center(2.1),7.));
     d+=.28*spot(pen.xy,4.)*min(1.,length(pen.zw))*pigment;
-    if(mode>.5){
+    if(mode>.5 || amount>.65){
       float target=1.-smoothstep(-1.5,1.5,sd(uv));
       float total=d.r+d.g;
       float error=target-total;
-      float gain=amount*amount*amount*.32;
+      float gain=mode<.5?.21*smoothstep(.65,.98,amount):amount*amount*amount*.32;
       vec2 tint=mix(pigment,d/max(.001,total),smoothstep(.0,.5,total)*.92);
       d+=gain*error*(error>0.?tint:d/max(.001,total));
     }
