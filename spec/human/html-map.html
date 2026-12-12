@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML設計マップ · Design Catalog</title>
+<style>
+:root{color-scheme:light dark;--ink:#18181b;--paper:#fff;--sub:#626367;--line:#dddde2;--accent:#40379d}
+@media(prefers-color-scheme:dark){:root{--ink:#f6f6f7;--paper:#101012;--sub:#b9b9c2;--line:#36363c;--accent:#bcb7ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}
+main{max-width:832px;margin:auto;padding:36px clamp(16px,4vw,36px) 64px}
+header,summary,a{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-top:3px solid;padding:12px 0;font:700 12px monospace;letter-spacing:.07em}
+header i{display:block;width:15px;height:15px;background:#f0524b;border-radius:50%}
+h1{margin:24px 0 12px;letter-spacing:-.055em;font-size:clamp(30px,6vw,52px);line-height:1.2}
+h2{font-size:18px;margin:36px 0 8px}
+p{margin:0 0 12px}small,b{font-size:13px;color:var(--sub)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:68px;list-style:none;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:22px monospace}
+details[open] summary:after{content:'−'}details[open] summary{color:var(--accent)}
+summary span{flex:1}summary small{font:13px monospace}
+summary b{font-weight:500}section{padding:0 0 22px 28px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}a{color:var(--accent);text-underline-offset:4px;font-size:15px;min-height:44px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ol{padding-left:1.4em}li::marker{color:var(--accent)}
+@media(max-width:580px){summary{display:grid;grid-template-columns:18px 1fr 18px;gap:0 10px;padding:12px 0}summary b{grid-column:2}summary:after{grid-column:3;grid-row:1/3}section{padding-left:0}}
+</style>
+<main><header>DESIGN CATALOG　 /　 HTML <i></i></header>
+<h1>HTML設計マップ</h1>
+<p>何を作る？　用途を選ぶと、設計の手順と使える部品がわかる。</p>
+<h2>用途から選ぶ</h2>
+<details id="plan" open>
+<summary><small>01</small><span>ひとつの開発計画を追う</span><b>Development Plan</b></summary>
+<section><p>工程ごとの担当、完了条件、残る課題を読みたい。</p><p>JSONに工程と確認結果を記入。完了数は状態から計算し、進行中の工程を開く。</p>
+<p><b>確認　</b>実装と検証を区別し、更新日時と未確認事項を残す。</p><nav><a href="../../templates/development-plan/README.md">作り方</a><a href="../../templates/development-plan/spec.json">入力例</a><a href="../../scripts/html_pages.py">生成処理</a><a href="../../apps/flow-studio/plan.html">使用例</a></nav></section></details>
+<details id="map">
+<summary><small>02</small><span>複数の進捗を俯瞰する</span><b>Project Map</b></summary>
+<section><p>並行する作業と依存関係をひと目で見たい。</p><p>案件ごとに過去・現在・次をそろえ、依存関係を別の図にする。</p>
+<p><b>確認　</b>待機中を明記し、ピンチ以外でも詳細を開けるようにする。</p><nav><a href="../../design-systems/information-design/components/project-map/spec.md">情報設計</a><a href="../../design-systems/visual-design/chat-native-maps/README.md">視覚設計</a><a href="../../templates/project-map/index.html">基本形</a><a href="../../project-map.html">操作例</a></nav></section></details>
+<details id="report">
+<summary><small>03</small><span>作業結果を報告する</span><b>Intelligent Report</b></summary>
+<section><p>完了内容、判断が必要な点、検証結果を共有したい。</p><p>結論を先に置き、比較・根拠を分ける。生成は ai-brains の tools/report を使う。</p>
+<p><b>確認　</b>見本の架空データを除き、タブとスワイプを維持する。</p><nav><a href="../../templates/intelligent-report/spec.json">規約</a><a href="../../templates/intelligent-report/index.html">見本</a><a href="../../templates/intelligent-report/README.md">生成の手順</a></nav></section></details>
+<details id="article">
+<summary><small>04</small><span>記事を組む</span><b>Swiss Editorial</b></summary>
+<section><p>長文、見出し、写真、表を読みやすく配置したい。</p><p>ブログの組版を基準に、記事エディターで行長と写真の位置を調整する。</p>
+<p><b>確認　</b>端末幅ごとの改行、見出しの孤立、表の横幅を確認する。</p><nav><a href="../../design-systems/visual-design/swiss-design/applications/editorial/blog/style.css">組版</a><a href="../../design-systems/visual-design/swiss-design/applications/editorial/blog/layout.js">配置</a><a href="../../apps/article-editor/index.html">編集</a><a href="../../templates/type-grid-lab/index.html">行長比較</a></nav></section></details>
+<details id="table">
+<summary><small>05</small><span>表で比較する</span><b>Table Fit</b></summary>
+<section><p>同じ項目で数値や条件を比較したい。ほかのページにも追加できる。</p><p>意味のある見出しを持つ表を作り、横スクロールを表の内側に限定する。</p>
+<p><b>確認　</b>短い列が折れず、拡大しても末尾まで読めるか確かめる。</p><nav><a href="../../design-systems/information-design/components/table/spec.md">ルール</a><a href="../../plugins/table-fit/README.md">使い方</a><a href="../../plugins/table-fit/table-fit.js">実装</a></nav></section></details>
+<details id="visual">
+<summary><small>06</small><span>配色と図形を試す</span><b>Color Studio</b></summary>
+<section><p>色、ポスター、形、質感を変えて比較したい。</p><p>必要な部品だけを組み込む。記事と並べる場合は統合版を使う。</p>
+<p><b>確認　</b>背景色が変わっても読めるか、単体版と統合版の両方で確認する。</p><nav><a href="../../apps/color-studio/index.html">配色</a><a href="../../plugins/form-kit/form-kit.js">図形</a><a href="../../plugins/texture-kit/texture.js">質感</a><a href="../../plugins/poster-kit/poster.js">ポスター</a><a href="../../apps/editorial-studio/index.html">統合版</a></nav></section></details>
+<details id="motion">
+<summary><small>07</small><span>流体の動きを検証する</span><b>Flow Studio</b></summary>
+<section><p>文字への収束やスクロール演出を本番への移植前に試したい。</p><p>6章の流れはCPU版、文字の誘導方式はGPU実験版で比べる。</p>
+<p><b>確認　</b>逆操作、省モーション、描画できない場合の表示と実機での負荷を確認する。</p><nav><a href="../../apps/flow-studio/projects/noe-shiftica/SPEC.md">仕様</a><a href="../../apps/flow-studio/index.html">CPU版</a><a href="../../apps/flow-studio/gpu.html">GPU実験版</a><a href="../../apps/flow-studio/plan.html">進捗</a></nav></section></details>
+<h2>共通の設計手順</h2><ol><li>依頼と媒体の仕様を確認</li><li>伝えたい内容の形を選ぶ</li><li>配置・文字・余白を設計</li><li>既存の型や部品を使う</li><li>実際の表示と操作を検証</li></ol><nav><a href="../../spec/ai/SPEC.md">情報構造</a><a href="../../design-systems/visual-design/swiss-design/foundations/README.md">視覚原則</a><a href="../../skills/information-visual-design/README.md">AI別の手順</a><a href="../../skills/information-visual-design/chatgpt/information-visual-design/references/VALIDATION.md">検証項目</a></nav>
+<p><small>複数の用途が重なるときは、ページの主目的をひとつ選び、表や図形を部品として足す。該当しない場合は共通手順から始める。</small></p>
+</main>
+<script>
+function reveal(){
+ const item=document.getElementById(location.hash.slice(1));
+ if(item instanceof HTMLDetailsElement){item.open=true;item.scrollIntoView()}
+}
+addEventListener('hashchange',reveal);reveal()
+</script></html>

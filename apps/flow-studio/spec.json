@@ -1,37 +1,55 @@
 {
   "id": "flow-studio",
-  "version": "0.1.0",
+  "version": "0.2.0-lab",
   "status": "experimental",
-  "entry": "index.html",
-  "implementation": "standalone HTML / Canvas 2D / CPU fluid",
+  "entry": "gpu.html",
+  "implementation": "Standalone WebGL2, fixed 1/60 s, 4 substeps maximum, SDF text target, independent RG16F velocity and dye",
   "project": "projects/noe-shiftica",
   "controls": [
-    "scroll",
-    "scrub",
+    "text",
+    "A/B/C",
+    "convergence",
     "pointer",
     "pause",
-    "reset",
+    "replay",
     "language",
-    "control-theme"
+    "theme"
   ],
   "layers": [
-    "base",
-    "procedural-background-wipe",
-    "geometry",
+    "paper",
     "text-dye",
+    "optional-hold-edge",
     "DOM"
   ],
   "limitations": [
-    "not WebGL",
-    "not target-force SDF",
-    "not independent physical background fluid",
-    "not production site",
-    "not authenticated editor"
+    "experimental, pending browser and device validation",
+    "no independent physical background",
+    "no production integration"
   ],
   "next": [
-    "WebGL2 ping-pong",
-    "target force and SDF",
-    "separate fluid background",
-    "mobile Safari tests"
-  ]
+    "browser and device validation",
+    "independent review",
+    "separate fluid background"
+  ],
+  "baseline": {
+    "entry": "index.html",
+    "version": "0.1.0",
+    "implementation": "standalone HTML / Canvas 2D / CPU fluid",
+    "controls": [
+      "scroll",
+      "scrub",
+      "pointer",
+      "pause",
+      "reset",
+      "language",
+      "control-theme"
+    ],
+    "layers": [
+      "base",
+      "procedural-background-wipe",
+      "geometry",
+      "text-dye",
+      "DOM"
+    ]
+  }
 }

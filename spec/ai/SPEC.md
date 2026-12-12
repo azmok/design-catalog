@@ -81,3 +81,8 @@
 `design-systems/` はカタログの項目データ・研究・編集ツールとは別に実行可能な媒体別デザイン仕様を保存する。分類は設計領域 → 思想・様式 → 応用領域 → 媒体。Swissブログは `design-systems/visual-design/swiss-design/applications/editorial/blog/` を参照する。既存のスキーマ・taxonomyのタグ定義は変更しない。
 
 複数プロジェクトの進捗・関係図では [Project Map](../../design-systems/information-design/components/project-map/spec.md) を参照する。視覚仕様は [Chat-native Maps](../../design-systems/visual-design/chat-native-maps/README.md)。既存の報告・媒体別仕様を維持し、実測のないUI値を公式値とみなさない。
+
+## 8. HTMLの用途と実装キット
+
+[用途別の選択表](html-routes.json) を正本とし、order と common を確認する。主目的に合う routes の when を選び、how、files、check の順に適用する。例として単一案件なら plan、依存関係なら map、完了報告なら report。表や図形は必要に応じて併用する。該当なしなら共通手順と第3節へ戻る。既存の媒体別仕様とユーザー指定を優先する。
+人間用の [HTML設計マップ](../human/html-map.html) と [開発計画の型](../../templates/development-plan/README.md) は scripts/build_apps.py で再生成し、--check で検証する。
