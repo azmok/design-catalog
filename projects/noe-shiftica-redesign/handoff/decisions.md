@@ -6,6 +6,7 @@
 - パララックスと Plastic Human のようなスクロールで大きく変化する演出を一部のセクションに導入。全セクションに強い演出を入れない。
 - 共同作業拠点は design-catalog の projects/noe-shiftica-redesign。会話は ZIP で保存する方針。
 - 本番コードへの反映はこの段階では行わない。
+- 配色は 03 Théâtre Duo の方向（黒を使わない2色刷り）で進める（2026-12-12 18:58「めちゃいい感じ」）。そのバリエーション6案を `specs/palettes/duo.html` で比較中。旧パレット（#37308E / #F7D700 の案を含む）は使わない（同 18:26）。
 
 ## 設計案（未確定の詳細）
 - Paper #FFFFFF / Ink #000000 / Primary #37308E / Secondary #F7D700 / Tertiary #FCEDA5 / Fourth #888CEB（添付スクショ由来。ローカル個別設定の完全復元は未確認）。

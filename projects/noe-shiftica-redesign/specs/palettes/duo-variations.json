@@ -1,0 +1,122 @@
+{
+  "id": "noe-redesign-duo-variations",
+  "status": "提案（未確定）",
+  "author": "クラやん（チャット）",
+  "date": "2026-12-12",
+  "request": "あずまが 03 Théâtre Duo を選んだ（2026-12-12 18:58「めちゃいい感じ」）。そのバリエーションの配色を、Web・Raindrop・Pinterest を調べて、スイスデザインに合うものをいくつか提案する。",
+  "page": {
+    "top": "Noe Shiftica Redesign — Théâtre Duo Variations",
+    "h1": "Théâtre Duo,",
+    "h1sub": "six more ways.",
+    "lede": "黒を使わず、色の付いた墨（文字も写真も同じ色）と、反対側の強い1色で刷る。この型はそのままに、リソグラフのインクの組み合わせと、Pinterest で集まっているスイス風の2色刷りから6つ選んだ。00 は選んだ元の案。",
+    "compare": "Compare variations"
+  },
+  "research": [
+    { "what": "リソグラフのインク色（2色刷りの定番）。Federal Blue #3D5588・Bright Red #F15060・Teal #00838A・Fluorescent Pink #FF48B0・Orange #FF6C2F・Cornflower #62A8E5・Burgundy #914E72 など。値は印刷所の公開している近似値", "url": "https://shingraduate.mica.edu/lab/node/153" },
+    { "what": "リソグラフのインク色の一覧（Federal Blue・Cornflower・Brick など。PMS と HEX の近似値）", "url": "https://colourcodeprinting.com/" },
+    { "what": "リソグラフのインク色の一覧（Burgundy #914E72・Federal Blue #3D5588 など）", "url": "https://rdrr.io/github/anfederico/risoinks/src/R/color.R" },
+    { "what": "Pinterest のピンを集めたサイト：スイス風のポスターに、深い青の地にオレンジの図形、青と生成り、コーラルとエメラルドの2分割、赤とピンクの2色刷りの写真が並ぶ", "url": "https://design-taste-web.vercel.app/pin/swiss-modernism-geometric-abstraction-contemporary-poster-cultural-57dcb2bd" },
+    { "what": "Pinterest のピンを集めたサイト：コーラルとエメラルドの2分割のポスター、赤とピンクの2色刷りの写真", "url": "https://design-taste-web.vercel.app/pin/duotone-contemporary-minimalist-film-festival-cultural-events-312f4533" },
+    { "what": "Raindrop：配色・2色刷りのブックマークは無かった（color のタグは1件だけで、配色の参考ではない）。参考はお気に入り10枚（favorite-forms の F02・F03・F04）を使った", "url": null }
+  ],
+  "model": {
+    "slots": "palettes.json と同じ（paper・ink・primary・secondary・tertiary・fourth・onPrimary）",
+    "primaryText": "body＝本文も可・large＝大きな字だけ・none＝字に使わない（面と形だけ）",
+    "rule": "Théâtre Duo の型：黒を使わない／墨は色の付いた暗い色で、写真の2色刷りの暗い側も同じ色／主色は墨の反対側の強い色で、大きな字・面・ボタンに使う"
+  },
+  "recommend": "riso-federal",
+  "recommendReason": "元の案と同じ「青い墨×赤」の型のまま、リソグラフの実在のインク（Federal Blue と Bright Red）に寄せた。紫っぽさが抜けて落ち着き、印刷物にしても同じ色が出しやすい。",
+  "palettes": [
+    {
+      "id": "theatre-duo", "no": "00", "name": "Théâtre Duo", "kana": "テアトル・デュオ（元の案）",
+      "concept": "青紫の墨と写真、赤橙の巨大な字。選んだ元の案。比べるために置いた。",
+      "keywords": ["元の案", "青紫×赤橙"], "strategy": "Complementary", "neutral": "Warm", "composition": "duo",
+      "refs": ["F02", "F03"], "from": "palettes.json の 03",
+      "light": { "paper": "#F4F1EA", "ink": "#2B2E83", "primary": "#F0573F", "secondary": "#2E3192", "tertiary": "#D9DAF0", "fourth": "#A9AACF", "onPrimary": "#15174A" },
+      "dark": { "paper": "#15174A", "ink": "#F4F1EA", "primary": "#FF6A50", "secondary": "#A3A6F0", "tertiary": "#262A6E", "fourth": "#4A4E92", "onPrimary": "#15174A" },
+      "ratio": [62, 22, 12, 4], "primaryText": "large",
+      "usage": { "hero": "青紫の2色刷りの写真の奥と手前に、赤橙の大きな字", "links": "青紫＋下線", "buttons": "赤橙の面に濃い青紫の字", "sections": "写真は全部青紫の2色刷り", "journal": "本文は青紫の字" },
+      "formKit": { "forms": ["type-interleave", "duotone", "shape-mask"], "glowA": "#F48A78", "glowB": "#5A5DC0" },
+      "wave": { "bg": "#E8E6F2", "base": "#F4F1EA", "high": "#2E3192" },
+      "caution": "元の案。"
+    },
+    {
+      "id": "riso-federal", "no": "01", "name": "Riso Federal", "kana": "リソ・フェデラル",
+      "concept": "リソグラフの Federal Blue と Bright Red。元の案から紫を抜いた、落ち着いた青い墨と赤。",
+      "keywords": ["リソグラフ", "青墨×赤", "落ち着き"], "strategy": "Complementary", "neutral": "Warm", "composition": "duo",
+      "refs": ["F02", "F08"], "from": "リソグラフのインク Federal Blue #3D5588・Bright Red #F15060。墨は Federal Blue を本文用に暗くした",
+      "light": { "paper": "#F4F1EA", "ink": "#2F4472", "primary": "#F15060", "secondary": "#3D5588", "tertiary": "#DCE1EC", "fourth": "#A9B3C9", "onPrimary": "#10182E" },
+      "dark": { "paper": "#18213A", "ink": "#F4F1EA", "primary": "#FF6B78", "secondary": "#8FA3D1", "tertiary": "#26324F", "fourth": "#46557A", "onPrimary": "#18213A" },
+      "ratio": [62, 22, 12, 4], "primaryText": "large",
+      "usage": { "hero": "青墨の2色刷りの写真に、赤の大きな字を前後に通す", "links": "青墨＋赤の下線", "buttons": "赤の面に濃紺の字", "sections": "Works の写真は青墨の2色刷り", "journal": "生成りの地に青墨の本文" },
+      "formKit": { "forms": ["type-interleave", "duotone", "color-field"], "glowA": "#F48A94", "glowB": "#3D5588" },
+      "wave": { "bg": "#E3E6EE", "base": "#F4F1EA", "high": "#3D5588" },
+      "caution": "赤は大きな字と面だけ（地で 3.1）。"
+    },
+    {
+      "id": "teal-fluoro", "no": "02", "name": "Teal Fluoro", "kana": "ティール・フルオロ",
+      "concept": "深いティールの墨に、蛍光ピンク。リソグラフでいちばん人気の2色を、今の空気に。",
+      "keywords": ["リソグラフ", "ティール×蛍光ピンク", "軽やか"], "strategy": "Complementary", "neutral": "Soft", "composition": "duo",
+      "refs": ["F03", "F04"], "from": "リソグラフのインク Teal #00838A・Fluorescent Pink #FF48B0。墨は Teal を本文用に暗くした",
+      "light": { "paper": "#F3F1EC", "ink": "#004F54", "primary": "#FF48B0", "secondary": "#00838A", "tertiary": "#D3ECEC", "fourth": "#9CC6C7", "onPrimary": "#00292B" },
+      "dark": { "paper": "#06292B", "ink": "#F3F1EC", "primary": "#FF6CC1", "secondary": "#4FC3C9", "tertiary": "#0E3D40", "fourth": "#2C6266", "onPrimary": "#06292B" },
+      "ratio": [64, 20, 10, 6], "primaryText": "none",
+      "usage": { "hero": "ティールの2色刷りの写真を、ピンクのブロブで切り抜く", "links": "ティール＋ピンクの下線", "buttons": "ピンクの面に濃いティールの字", "sections": "ピンクは面と形だけ。字はティール", "journal": "生成りの地にティールの本文" },
+      "formKit": { "forms": ["shape-mask", "blob", "duotone"], "glowA": "#FF8FCB", "glowB": "#00838A" },
+      "wave": { "bg": "#DCEDED", "base": "#F3F1EC", "high": "#00838A" },
+      "caution": "蛍光ピンクは画面では本物の蛍光にならない。字には使わない（地で 2.7）。"
+    },
+    {
+      "id": "nocturne", "no": "03", "name": "Nocturne", "kana": "ノクターン",
+      "concept": "反転した Théâtre Duo。深い青の地に、オレンジの図形と生成りの字。夜の劇場。",
+      "keywords": ["反転", "深い青×オレンジ", "夜"], "strategy": "Complementary", "neutral": "Warm", "composition": "surface（青の地）",
+      "refs": ["F02", "F06"], "from": "Pinterest のスイス風ポスター（深い青の地にオレンジの図形）と、リソグラフの Orange #FF6C2F",
+      "light": { "paper": "#F2EFE8", "ink": "#13227A", "primary": "#FF6C2F", "secondary": "#13227A", "tertiary": "#D6D9EE", "fourth": "#A4A9D2", "onPrimary": "#0C1550" },
+      "dark": { "paper": "#13227A", "ink": "#F6F1E7", "primary": "#FF7A3D", "secondary": "#9AA6F0", "tertiary": "#1D2E92", "fourth": "#3D4CA8", "onPrimary": "#0C1550" },
+      "ratio": [55, 20, 18, 7], "primaryText": "none",
+      "usage": { "hero": "ダークが本命：深い青の地にオレンジの半円と生成りの大きな字", "links": "生成り＋オレンジの下線", "buttons": "オレンジの面に濃紺の字", "sections": "LP はダーク、Journal はライトに切り替える", "journal": "ライト（生成りの地に濃紺の本文）" },
+      "formKit": { "forms": ["arc-module", "giant-type", "dot-matrix"], "glowA": "#FFA070", "glowB": "#FF6C2F" },
+      "wave": { "bg": "#0C1550", "base": "#13227A", "high": "#FF7A3D" },
+      "caution": "ライトではオレンジを字に使わない（地で 2.5）。上の「Dark」で見るのが本命。"
+    },
+    {
+      "id": "emerald-coral", "no": "04", "name": "Emerald Coral", "kana": "エメラルド・コーラル",
+      "concept": "深いエメラルドの墨に、コーラル。2分割のポスターのように、面で大きく分ける。",
+      "keywords": ["エメラルド×コーラル", "2分割", "やわらかい"], "strategy": "Complementary", "neutral": "Warm", "composition": "surface（2分割）",
+      "refs": ["F04", "F09"], "from": "Pinterest のスイス風ポスター（コーラルとエメラルドの2分割）。Editorial Studio の深緑とも近い",
+      "light": { "paper": "#F4F0E8", "ink": "#0B4D3C", "primary": "#FF6F5E", "secondary": "#0B4D3C", "tertiary": "#D5E8DF", "fourth": "#A3C4B6", "onPrimary": "#073428" },
+      "dark": { "paper": "#082F25", "ink": "#F4F0E8", "primary": "#FF8474", "secondary": "#7FCDB2", "tertiary": "#0F3F32", "fourth": "#2E6555", "onPrimary": "#082F25" },
+      "ratio": [58, 22, 14, 6], "primaryText": "none",
+      "usage": { "hero": "画面を斜めかグリッドで2分割、エメラルドとコーラルの面", "links": "エメラルド＋コーラルの下線", "buttons": "コーラルの面に濃いエメラルドの字", "sections": "節ごとにエメラルドの面とコーラルの面を交互に", "journal": "生成りの地にエメラルドの本文" },
+      "formKit": { "forms": ["color-field", "arc-module", "duotone"], "glowA": "#FF9A8C", "glowB": "#0B4D3C" },
+      "wave": { "bg": "#DDEBE4", "base": "#F4F0E8", "high": "#0B4D3C" },
+      "caution": "コーラルは字に使わない（地で 2.4）。"
+    },
+    {
+      "id": "bordeaux-cornflower", "no": "05", "name": "Bordeaux Cornflower", "kana": "ボルドー・コーンフラワー",
+      "concept": "ボルドーの墨に、コーンフラワーの青。暖かい墨に冷たい色を差す、逆の組み合わせ。",
+      "keywords": ["ボルドー×水色", "大人っぽい", "逆の温度"], "strategy": "Complementary", "neutral": "Warm", "composition": "duo",
+      "refs": ["F04", "F03"], "from": "お気に入り F04（赤と水色の重なり）と、リソグラフの Burgundy #914E72・Cornflower #62A8E5",
+      "light": { "paper": "#F5F0EA", "ink": "#5A1F3D", "primary": "#62A8E5", "secondary": "#914E72", "tertiary": "#ECDDE4", "fourth": "#C4A7B5", "onPrimary": "#2E0F1F" },
+      "dark": { "paper": "#2A0E1D", "ink": "#F5F0EA", "primary": "#7DB8EE", "secondary": "#D79BB9", "tertiary": "#3B1729", "fourth": "#5E3449", "onPrimary": "#2A0E1D" },
+      "ratio": [62, 22, 10, 6], "primaryText": "none",
+      "usage": { "hero": "ボルドーの2色刷りの写真に、水色の半透明の面を重ねる", "links": "ボルドー＋水色の下線", "buttons": "水色の面にボルドーの字", "sections": "水色は面と重なりだけ", "journal": "生成りの地にボルドーの本文" },
+      "formKit": { "forms": ["overlap", "duotone", "hatch"], "glowA": "#9CC8EF", "glowB": "#914E72" },
+      "wave": { "bg": "#EFE3E9", "base": "#F5F0EA", "high": "#914E72" },
+      "caution": "水色は字に使わない（地で 2.2）。ボルドーが赤茶に見える画面もある。"
+    },
+    {
+      "id": "mono-bleu", "no": "06", "name": "Mono Bleu", "kana": "モノ・ブルー",
+      "concept": "青1色だけの濃淡。赤を抜いた、いちばん静かな Théâtre Duo。強調は濃さで出す。",
+      "keywords": ["1色", "青の濃淡", "静か"], "strategy": "Swiss", "neutral": "Cool", "composition": "tonal",
+      "refs": ["F10", "F06"], "from": "Pinterest のスイス風ポスター（青と生成り）と、Color Studio の tonal",
+      "light": { "paper": "#F4F2EE", "ink": "#24288A", "primary": "#5A5FD6", "secondary": "#24288A", "tertiary": "#DEDFF5", "fourth": "#ABADE2", "onPrimary": "#FFFFFF" },
+      "dark": { "paper": "#15174A", "ink": "#EEEEFB", "primary": "#8E92F0", "secondary": "#C3C5F7", "tertiary": "#20235E", "fourth": "#3E4290", "onPrimary": "#15174A" },
+      "ratio": [66, 22, 9, 3], "primaryText": "body",
+      "usage": { "hero": "青の濃淡だけの2色刷りの写真と、見えるモジュールの罫", "links": "青", "buttons": "中間の青の面に白の字", "sections": "色の変化は濃さだけ。面の淡色で区切る", "journal": "生成りの地に濃い青の本文" },
+      "formKit": { "forms": ["module-grid", "duotone", "tile-outline"], "glowA": "#ABADE2", "glowB": "#5A5FD6" },
+      "wave": { "bg": "#E4E5F5", "base": "#F4F2EE", "high": "#24288A" },
+      "caution": "強い色が無いぶん、行動ボタンが目立ちにくい。ボタンは大きさと位置で目立たせる。"
+    }
+  ]
+}

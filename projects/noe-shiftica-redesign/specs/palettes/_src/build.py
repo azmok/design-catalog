@@ -1,4 +1,4 @@
-"""palettes.json（正本）から見本の index.html を作る。コントラストが足りない案があれば止まる。
+"""palettes.json・duo-variations.json（正本）から見本の index.html・duo.html を作る。コントラストが足りない案があれば止まる。
   python projects/noe-shiftica-redesign/specs/palettes/_src/build.py          作る
   python projects/noe-shiftica-redesign/specs/palettes/_src/build.py --check  ずれていたら 1 で終わる
 """
@@ -33,23 +33,28 @@ def check(d):
     return errs
 
 
-def main():
-    d = json.loads((ROOT / 'palettes.json').read_text(encoding='utf-8'))
+# 正本の JSON → 作る HTML
+PAGES = [('palettes.json', 'index.html'), ('duo-variations.json', 'duo.html')]
+
+
+def build(src, dst):
+    d = json.loads((ROOT / src).read_text(encoding='utf-8'))
     errs = check(d)
     if errs:
-        print('コントラストが足りない:\n  ' + '\n  '.join(errs))
+        print(f'{src}：コントラストが足りない:\n  ' + '\n  '.join(errs))
         sys.exit(1)
     data = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
     html = (HERE / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/', data)
-    out = ROOT / 'index.html'
+    out = ROOT / dst
     if '--check' in sys.argv:
         if not out.exists() or out.read_text(encoding='utf-8') != html:
-            print('index.html が palettes.json とずれている。build.py を流す')
+            print(f'{dst} が {src} とずれている。build.py を流す')
             sys.exit(1)
-        print('index.html は palettes.json と一致・コントラスト OK')
+        print(f'{dst} は {src} と一致・コントラスト OK')
         return
     out.write_text(html, encoding='utf-8')
     print('作った:', out.relative_to(ROOT.parents[3]), f"（{len(d['palettes'])} 案・コントラスト OK）")
 
 
-main()
+for src, dst in PAGES:
+    build(src, dst)
