@@ -1,7 +1,7 @@
 {
   "id": "favorite-forms",
   "name": "Favorite Forms（あずまの好きな抽象図形）",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generated_from": "plugins/form-kit/form-kit.js（手で直さない。tools/export-spec.mjs で書き出す）",
   "code": {
     "plugin": "plugins/form-kit/form-kit.js",
@@ -59,6 +59,46 @@
         "secondary": "#3C3FA0",
         "glowA": "#F48A78",
         "glowB": "#5A5DC0"
+      },
+      "riso-federal": {
+        "paper": "#F4F1EA",
+        "ink": "#2F4472",
+        "primary": "#F15060",
+        "secondary": "#3D5588",
+        "glowA": "#F48A94",
+        "glowB": "#3D5588"
+      },
+      "teal-fluoro": {
+        "paper": "#F3F1EC",
+        "ink": "#004F54",
+        "primary": "#FF48B0",
+        "secondary": "#00838A",
+        "glowA": "#FF8FCB",
+        "glowB": "#00838A"
+      },
+      "emerald-coral": {
+        "paper": "#F4F0E8",
+        "ink": "#0B4D3C",
+        "primary": "#FF6F5E",
+        "secondary": "#0B4D3C",
+        "glowA": "#FF9A8C",
+        "glowB": "#0B4D3C"
+      },
+      "bordeaux-cornflower": {
+        "paper": "#F5F0EA",
+        "ink": "#5A1F3D",
+        "primary": "#62A8E5",
+        "secondary": "#914E72",
+        "glowA": "#9CC8EF",
+        "glowB": "#914E72"
+      },
+      "mono-bleu": {
+        "paper": "#F4F2EE",
+        "ink": "#24288A",
+        "primary": "#5A5FD6",
+        "secondary": "#24288A",
+        "glowA": "#ABADE2",
+        "glowB": "#5A5FD6"
       }
     }
   },

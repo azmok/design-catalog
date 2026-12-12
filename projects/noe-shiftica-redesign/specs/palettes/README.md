@@ -28,6 +28,8 @@
 | 05 Bordeaux Cornflower | ボルドー×水色 | #F5F0EA / #5A1F3D / #62A8E5 |
 | 06 Mono Bleu | 青1色の濃淡 | #F4F2EE / #24288A / #5A5FD6 |
 
+**決定（2026-12-12 23:05）：サイトの配色は 01 Riso Federal。** 01・02・04・05・06 はプリセットとして保存：Form Kit の配色（`riso-federal` など）と、Color Studio に読み込む [`noe-duo.sgcs-presets.json`](noe-duo.sgcs-presets.json)（Color Studio の「JSON読込」で選ぶ。配色モデルは neutral）。
+
 - 見本：[`duo.html`](duo.html)・AI 用（正本）：[`duo-variations.json`](duo-variations.json)（調べた出どころは `research`）。`_src/build.py` が2ページとも作る
 
 決まったら `handoff/decisions.md` に1行足し、Color Studio のプリセット（sgcs-presets/v1）と Form Kit の配色に入れる。

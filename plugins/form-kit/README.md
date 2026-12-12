@@ -4,7 +4,8 @@
 
 - 設計と分析：[`design-systems/visual-design/favorite-forms/`](../../design-systems/visual-design/favorite-forms/README.md)
 - AI 用：`design-systems/visual-design/favorite-forms/spec.json`（`tools/export-spec.mjs` で form-kit.js から書き出す）
-- 見本：`index.html`（配色5つ・層で絞る・写真の差し替え・動き・SVG のコピー・参照画像）
+- 配色：editorial・swiss・violet-glass・orange-block・duo-blue-red と、Noe Shiftica の riso-federal（サイトの配色）・teal-fluoro・emerald-coral・bordeaux-cornflower・mono-bleu（2026-12-12）
+- 見本：`index.html`（配色10・層で絞る・写真の差し替え・動き・SVG のコピー・参照画像）
 
 ## 使い方
 

@@ -21,6 +21,16 @@ python scripts/validate.py
 - [Swiss Design / Web Editorial（ブログ）](design-systems/visual-design/swiss-design/applications/editorial/blog/README.md)：共通設計仕様、CSS、レイアウト処理、独立再現デモ、検証結果。
 - [Favorite Forms（あずまの好きな抽象図形）](design-systems/visual-design/favorite-forms/README.md)：スイスの形と今の形（ガラス・押し出しと影・ブロブ・2色刷り）の部品18種と参照画像10枚。部品は [`plugins/form-kit/`](plugins/form-kit/)、見本は [`plugins/form-kit/index.html`](plugins/form-kit/index.html)。
 
+## あずま用サンプル（見本）
+
+あずまに見せた見本の置き場所。新しい見本を作ったら、AI がここに1行足す（あずま 2026-12-12）。リポジトリのファイルは GitHub では HTML として表示されないので、見るときは「Claude で開く」か、ファイルを落としてブラウザで開く。
+
+| 日付 | 見本 | 中身 | ファイル | Claude で開く |
+|---|---|---|---|---|
+| 2026-12-12 | Théâtre Duo のバリエーション | Noe Shiftica の配色。決定した 01 Riso Federal と、保存した 02・04・05・06（00 元の案・03 Nocturne も比較用に） | [`duo.html`](projects/noe-shiftica-redesign/specs/palettes/duo.html)（正本 [`duo-variations.json`](projects/noe-shiftica-redesign/specs/palettes/duo-variations.json)） | [開く](https://claude.ai/artifact/BNmyACogN4MnKifhm2MoFJ) |
+| 2026-12-12 | Noe Shiftica 配色の提案（5案） | Zürich Vermilion・Editorial Continuum・Théâtre Duo・Ultramarine Glass・Signal Concrete | [`index.html`](projects/noe-shiftica-redesign/specs/palettes/index.html)（正本 [`palettes.json`](projects/noe-shiftica-redesign/specs/palettes/palettes.json)） | [開く](https://claude.ai/artifact/HtDBr4TdoEgeTLDhAMKuXZ) |
+| 2026-12-12 | Form Kit — 好きな抽象図形 | 部品18種・配色10・参照画像10枚 | [`plugins/form-kit/index.html`](plugins/form-kit/index.html) | [開く](https://claude.ai/artifact/9b8pWJwshRQLHNkfZkud8M) |
+
 ## Type / Grid Lab
 
 - [独立した組版実験アプリ](templates/type-grid-lab/index.html) — 12–22px、em字間・行高、35/40em、カラム・半行・文字グリッド、比較表示。

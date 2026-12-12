@@ -12,7 +12,13 @@
     swiss: { paper: '#F3F1EC', ink: '#111111', primary: '#E5402A', secondary: '#1F2A7A', glowA: '#F08A6E', glowB: '#5866C8' },
     'violet-glass': { paper: '#F7F7FA', ink: '#1F2A33', primary: '#7B5CFF', secondary: '#4C6FFF', glowA: '#B98CFF', glowB: '#4F74FF' },
     'orange-block': { paper: '#EFEDE9', ink: '#2A2A2A', primary: '#F0892A', secondary: '#FFFFFF', glowA: '#FFB066', glowB: '#F0892A' },
-    'duo-blue-red': { paper: '#F4F1EA', ink: '#2E3192', primary: '#F0573F', secondary: '#3C3FA0', glowA: '#F48A78', glowB: '#5A5DC0' }
+    'duo-blue-red': { paper: '#F4F1EA', ink: '#2E3192', primary: '#F0573F', secondary: '#3C3FA0', glowA: '#F48A78', glowB: '#5A5DC0' },
+    // Noe Shiftica リデザインの配色（Théâtre Duo のバリエーション。正本は projects/noe-shiftica-redesign/specs/palettes/duo-variations.json）。riso-federal がサイトの配色（あずま 2026-12-12）
+    'riso-federal': { paper: '#F4F1EA', ink: '#2F4472', primary: '#F15060', secondary: '#3D5588', glowA: '#F48A94', glowB: '#3D5588' },
+    'teal-fluoro': { paper: '#F3F1EC', ink: '#004F54', primary: '#FF48B0', secondary: '#00838A', glowA: '#FF8FCB', glowB: '#00838A' },
+    'emerald-coral': { paper: '#F4F0E8', ink: '#0B4D3C', primary: '#FF6F5E', secondary: '#0B4D3C', glowA: '#FF9A8C', glowB: '#0B4D3C' },
+    'bordeaux-cornflower': { paper: '#F5F0EA', ink: '#5A1F3D', primary: '#62A8E5', secondary: '#914E72', glowA: '#9CC8EF', glowB: '#914E72' },
+    'mono-bleu': { paper: '#F4F2EE', ink: '#24288A', primary: '#5A5FD6', secondary: '#24288A', glowA: '#ABADE2', glowB: '#5A5FD6' }
   };
   const T = (t) => Object.assign({}, PRESETS.editorial, t || {});
   let uidN = 0;
@@ -491,7 +497,7 @@
     return def.render(opts || {});
   }
 
-  const API = { version: '0.1.0', PRESETS, FORMS, REFS, render, animate, duotoneFilter, smoothClosed, blobPoints, rng,
+  const API = { version: '0.2.0', PRESETS, FORMS, REFS, render, animate, duotoneFilter, smoothClosed, blobPoints, rng,
     arcModule, colorField, blob, hatch, marks, moduleGrid, dotMatrix, tileOutline, glassTiles, pixelFigure, reeded, extruded, overlap, duotone, shapeMask, typeInterleave, giantType, edgeText };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.FormKit = API;

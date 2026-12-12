@@ -8,10 +8,11 @@
 - [x] モーション試作の作成（Canvas版操作・390px幅・JS構文は前回確認、WebGL実描画/Safariは未確認）。
 - [x] 会話の ZIP を `handoff/conversations/2026-12-12-swiss-design-in-motion.zip` に登録（あずまが上げた一番上の noe-redesign-chat.zip を移した。IMG_0362.jpeg / IMG_0364.png / IMG_0366.png を含むのを確認。クラやん 2026-12-12）。
 - [x] 配色5案を提案し、あずまが 03 Théâtre Duo の方向を選んだ（クラやん 2026-12-12）。
+- [x] バリエーションからサイトの配色 01 Riso Federal を決定。01・02・04・05・06 を Form Kit の配色と Color Studio のプリセット JSON に保存（クラやん 2026-12-12）。
 - [x] 閲覧用 HTML の画像欠落を解消（ZIP の画像3枚を `conversations/2026-12-12/assets/` に置き、暫定の注記を正式アーカイブへのリンクに変えた。デモは ZIP の中身と同じ（末尾の改行1つだけ違う）。クラやん 2026-12-12）。
 
 ## 次の作業
-- [ ] Théâtre Duo のバリエーション（`specs/palettes/duo.html`、00〜06）から選ぶ（担当：あずま）。決まったら decisions.md・Color Studio のプリセット・Form Kit の配色に入れる。
+- [ ] Color Studio に Noe の配色プリセット5つを読み込む：Color Studio の「JSON読込」で `specs/palettes/noe-duo.sgcs-presets.json` を選ぶ（担当：あずま。プリセットは端末ごとの保存なので、使う端末ごとに1回）。
 - [ ] Modular Wave の実WebGL・iPhone/iPad Safari検証、負荷・タッチ操作・静的フォールバック確認。
 - [ ] Plastic Human の個々のシーンの実ブラウザ分析（本体直接アクセスは前回失敗）。
 - [ ] LP 全体と Journal の独立HTML試作。Editorial Studio の現行設定をエクスポートして反映。

@@ -1,0 +1,150 @@
+{
+  "format": "sgcs-presets/v1",
+  "presets": [
+    {
+      "name": "Noe 01 Riso Federal",
+      "config": {
+        "count": 2,
+        "primary": "#F15060",
+        "secondary": "#3D5588",
+        "strategy": "Complementary",
+        "t": 45,
+        "neutral": "Warm",
+        "neutralCustom": [
+          "#F4F1EA",
+          "#2F4472"
+        ],
+        "mode": "neutral",
+        "dark": false,
+        "pattern": 0,
+        "visual": null,
+        "slots": [
+          8,
+          1,
+          6
+        ],
+        "manual": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "Noe 02 Teal Fluoro",
+      "config": {
+        "count": 2,
+        "primary": "#FF48B0",
+        "secondary": "#00838A",
+        "strategy": "Complementary",
+        "t": 45,
+        "neutral": "Soft",
+        "neutralCustom": [
+          "#F3F1EC",
+          "#004F54"
+        ],
+        "mode": "neutral",
+        "dark": false,
+        "pattern": 0,
+        "visual": null,
+        "slots": [
+          8,
+          1,
+          6
+        ],
+        "manual": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "Noe 04 Emerald Coral",
+      "config": {
+        "count": 2,
+        "primary": "#FF6F5E",
+        "secondary": "#0B4D3C",
+        "strategy": "Complementary",
+        "t": 45,
+        "neutral": "Warm",
+        "neutralCustom": [
+          "#F4F0E8",
+          "#0B4D3C"
+        ],
+        "mode": "neutral",
+        "dark": false,
+        "pattern": 0,
+        "visual": null,
+        "slots": [
+          8,
+          1,
+          6
+        ],
+        "manual": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "Noe 05 Bordeaux Cornflower",
+      "config": {
+        "count": 2,
+        "primary": "#62A8E5",
+        "secondary": "#914E72",
+        "strategy": "Complementary",
+        "t": 45,
+        "neutral": "Warm",
+        "neutralCustom": [
+          "#F5F0EA",
+          "#5A1F3D"
+        ],
+        "mode": "neutral",
+        "dark": false,
+        "pattern": 0,
+        "visual": null,
+        "slots": [
+          8,
+          1,
+          6
+        ],
+        "manual": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "Noe 06 Mono Bleu",
+      "config": {
+        "count": 2,
+        "primary": "#5A5FD6",
+        "secondary": "#24288A",
+        "strategy": "Swiss",
+        "t": 15,
+        "neutral": "Cool",
+        "neutralCustom": [
+          "#F4F2EE",
+          "#24288A"
+        ],
+        "mode": "neutral",
+        "dark": false,
+        "pattern": 0,
+        "visual": null,
+        "slots": [
+          8,
+          1,
+          6
+        ],
+        "manual": [
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  ]
+}
