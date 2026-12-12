@@ -8,3 +8,5 @@ Noe Shiftica の本番は変更しない。汎用エンジンは将来 plugins/f
 - [会話・絵コンテ記録](projects/noe-shiftica/conversations/index.html)
 - [レビュー](projects/noe-shiftica/reviews/2026-12-12-gpt.md)
 初版は CPU 112×72 の速度場・圧力投影・色素移流と文字マスクへの密度補正。WebGL 版でも完成画質でもない。背景は独立した波形ワイプ、図形・粒子・リングは概念描画。
+
+- [開発進捗・AI共同作業](plan.html)
