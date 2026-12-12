@@ -13,7 +13,7 @@ function start(reduced=false){
   const env={
     document:{documentElement:get('root'),getElementById:get,querySelector:get,
       querySelectorAll:q=>q==='[data-mode]'?buttons:[],addEventListener(){}},
-    matchMedia:()=>({matches:reduced,addEventListener(){}}),navigator:{language:'ja'},
+    matchMedia:()=>({matches:reduced,addEventListener:(name,fn)=>events[name]=fn}),navigator:{language:'ja'},
     addEventListener(){},cancelAnimationFrame(){},clearTimeout(){},requestAnimationFrame(){return 1}
   };
   for(const script of scripts)runInNewContext(script,env);
@@ -71,4 +71,65 @@ test('scrubbing the background and hiding it preserve foreground convergence',()
   get('layers').onclick();
   assert.equal(get('phase').disabled,false);
   assert.equal(get('value').textContent,'74%');
+});
+
+test('reduced motion waits for opt-in, survives resize, clears on preference change',()=>{
+  const {get,env,events}=start(true);
+  assert.equal(get('motionNotice').hidden,false);
+  let attempts=0;
+  get('canvas').getContext=()=>{attempts++;return null};
+  get('motion').onclick();
+  assert.equal(attempts,1);
+  assert.match(get('info').textContent,/WebGL2 unavailable/);
+  env.init();
+  assert.equal(attempts,2);
+  get('motion').onclick();
+  assert.match(get('info').textContent,/Reduced motion/);
+  get('motion').onclick();
+  events.change();
+  assert.match(get('info').textContent,/Reduced motion/);
+});
+
+test('CPU static mode can start drawing and return to the static chapter',()=>{
+  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+  const elements={},events={};
+  let draws=0;
+  const ctx=new Proxy({
+    createImageData:()=>({data:new Uint8ClampedArray(112*72*4)}),
+    getImageData:()=>({data:new Uint8ClampedArray(112*72*4)}),
+    measureText:()=>({width:80}),drawImage:()=>draws++
+  },{get:(o,k)=>o[k]??(()=>{})});
+  const el=()=>({style:{},dataset:{},getContext:()=>ctx});
+  const get=id=>elements[id]??=el();
+  const env={document:{cookie:'',documentElement:{scrollHeight:5000},getElementById:get,createElement:el},
+    navigator:{language:'ja'},innerWidth:390,innerHeight:844,devicePixelRatio:3,scrollY:665,
+    performance:{now:()=>0},matchMedia:()=>({matches:true,addEventListener:(k,f)=>events[k]=f}),
+    addEventListener(){},requestAnimationFrame(){}};
+  runInNewContext(html.split('<script>')[1].split('</script>')[0],env);
+  env.loop(1500);
+  assert.equal(draws,0);
+  assert.match(get('status').textContent,/Reduced motion/);
+  assert.equal(get('pause').hidden,true);
+  get('motion').onclick();env.loop(1600);
+  assert.equal(draws,1);
+  assert.equal(get('view').style.display,'block');
+  assert.equal(get('fallback').style.display,'none');
+  get('motion').onclick();env.loop(3000);
+  assert.equal(draws,1);
+  assert.equal(get('view').style.display,'none');
+  assert.doesNotMatch(get('status').textContent,/FPS/);
+});
+
+test('successful renderer enables controls after opt-in and stops on opt-out',()=>{
+  const {env,get,buttons}=start(true);
+  env.window=env;
+  env.createEngine=()=>({reset(){},dispose(){},size:'mock'});
+  get('canvas').getContext=()=>({getExtension:()=>true,NO_ERROR:0,getError:()=>0});
+  get('motion').onclick();
+  assert.ok(buttons.every(b=>!b.disabled));
+  assert.equal(get('canvas').hidden,false);
+  assert.match(get('info').textContent,/WebGL2 · mock/);
+  get('motion').onclick();
+  assert.ok(buttons.every(b=>b.disabled));
+  assert.equal(get('canvas').hidden,true);
 });

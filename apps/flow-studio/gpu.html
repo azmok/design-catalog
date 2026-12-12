@@ -55,6 +55,10 @@ button{font-size:13px;padding:6px 9px}.modes button{padding:6px 4px}.actions but
 <body><main>
 <header><h1><i></i>Flow Studio</h1><small>03 / TWO FLOWS</small>
 <div class="tools"><button id="lang">EN</button><button id="theme" aria-label="テーマ / Theme">☾</button></div></header>
+<div class="row" id="motionNotice" hidden>
+  <span data-en="Reduced motion is on.">省モーション設定がオンです。</span>
+  <button id="motion">このページで再生</button>
+</div>
 <div id="stage"><canvas hidden aria-hidden="true"></canvas><div id="still" aria-hidden="true">NOE SHIFTICA</div></div>
 <div class="row"><strong id="caption" style="overflow-wrap:anywhere;min-width:0">NOE SHIFTICA</strong><small id="info" role="status">STATIC · JavaScript OFF</small></div>
 <div class="controls">
@@ -79,10 +83,13 @@ const $=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const select=(ja,en)=>root.lang==='ja'?ja:en;
 const modes=[...document.querySelectorAll('[data-mode]')];
+let motionAllowed=false;
 let mode=1,paused=false,auto=true,time=0,goal=0,engine=null,reason='',fps=0;
 let layers=true,cycle=true,phase=0,backgroundTime=0;
 let pointer=[0,0,0,0],lastPoint=null;
 function labels(){
+  $('motionNotice').hidden=!reduced.matches;
+  $('motion').textContent=motionAllowed?select('静止画に戻す','Return to still'):select('このページで再生','Play on this page');
   $('lang').textContent=select('EN','日本語');
   $('theme').textContent=root.dataset.theme==='dark'?'☀':'☾';
   for(const el of document.querySelectorAll('[data-en]')){
@@ -419,9 +426,11 @@ function init(){
   clearTimeout(resizeTimer);
   const text=$('word').value.trim()||'NOE SHIFTICA';
   $('caption').textContent=$('still').textContent=text;
-  if(reduced.matches)return fallback('Reduced motion');
+  if(reduced.matches&&!motionAllowed)return fallback('Reduced motion');
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false});
-  if(!gl||!gl.getExtension('EXT_color_buffer_float'))return fallback('WebGL2 / float unavailable');
+  if(!gl)return fallback('WebGL2 unavailable');
+  if(!gl.getExtension('EXT_color_buffer_float')&&!gl.getExtension('EXT_color_buffer_half_float'))
+    return fallback('Float framebuffer unavailable');
   engine?.dispose();engine=null;
   const w=$('stage').clientWidth,h=$('stage').clientHeight;
   const ratio=Math.min(window.devicePixelRatio||1,2,2048/Math.max(w,h));
@@ -471,7 +480,12 @@ canvas.onpointercancel=canvas.onpointerleave=canvas.onpointerup=()=>{
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback('Context lost')});
 canvas.addEventListener('webglcontextrestored',init);
 document.addEventListener('visibilitychange',schedule);
-reduced.addEventListener('change',init);
+$('motion').onclick=()=>{
+  motionAllowed=!motionAllowed;
+  paused=false;
+  init();
+};
+reduced.addEventListener('change',()=>{motionAllowed=false;init()});
 function defer(){clearTimeout(resizeTimer);resizeTimer=setTimeout(init,160)}
 $('word').oninput=defer;
 

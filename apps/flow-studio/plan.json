@@ -2,7 +2,7 @@
   "title": "Flow Studio",
   "group": "Noe Shiftica / Research & Development",
   "version": "v0.3 lab",
-  "updated": "2026-12-13 00:24 JST",
+  "updated": "2026-12-13 03:39 JST",
   "description": "混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。",
   "headline": "文字と背景の流体を分離。背景の有無を切り替えて比較できる。",
   "links": {
@@ -12,11 +12,11 @@
   },
   "available": "背景を白・黒・朱赤・深紫・白へ自動または手動で切り替えられる。文字の誘導方法を切り替えて、同じ初期状態から比較できる。6章のスクロールと背景色の切替はCPU版で確認できる。",
   "pending": "実機での可読性、負荷、スクロール連携、立体形状、本番への統合。",
-  "issue": "v0.1で前景が見えないという報告は未解決。端末、省モーション設定、表示方法と描画状態を照合する。",
+  "issue": "省モーションで流体が停止する経路を確認。GPU版は上部、CPU版は下部の「このページで再生」で開始する。再生後の実機表示は確認待ち。",
   "team": [
     [
       "Gやん / GPT",
-      "Bの文字と独立背景の実装・描画検証。"
+      "省モーションの切り分けとページ内再生の実装。"
     ],
     [
       "クラやん / Claude",
@@ -30,7 +30,8 @@
     "検証記録": "projects/noe-shiftica/reviews/2026-12-13-gpt.md",
     "初期試作 PR": "https://github.com/azmok/design-catalog/pull/50",
     "共同ボード（要権限）": "https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md",
-    "背景の検証": "projects/noe-shiftica/reviews/2026-12-13-background.md"
+    "背景の検証": "projects/noe-shiftica/reviews/2026-12-13-background.md",
+    "省モーションの検証": "projects/noe-shiftica/reviews/2026-12-13-motion.md"
   },
   "stages": [
     {
