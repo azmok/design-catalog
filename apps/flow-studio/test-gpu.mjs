@@ -7,15 +7,16 @@ import {runInNewContext} from 'node:vm';
 const source=readFileSync(new URL('./gpu.html',import.meta.url),'utf8');
 const scripts=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 function start(reduced=false){
-  const elements={}, events={}, buttons=[0,1,2].map(()=>({setAttribute(){}}));
-  const get=id=>elements[id]??={dataset:{},setAttribute(k,v){this[k]=String(v)},value:'NOE SHIFTICA',textContent:'',
+  const elements={}, events={}, buttons=[0,1,2,3].map(()=>({setAttribute(){}}));
+  const get=id=>elements[id]??={querySelector:()=>({}),style:{},classList:{toggle(){}},dataset:{},setAttribute(k,v){this[k]=String(v)},value:'NOE SHIFTICA',textContent:'',
     addEventListener:(name,fn)=>events[name]=fn,getContext:()=>null};
   const env={
     document:{documentElement:get('root'),getElementById:get,querySelector:get,
       querySelectorAll:q=>q==='[data-mode]'?buttons:[],addEventListener(){}},
     matchMedia:()=>({matches:reduced,addEventListener:(name,fn)=>events[name]=fn}),navigator:{language:'ja'},
-    addEventListener(){},cancelAnimationFrame(){},clearTimeout(){},requestAnimationFrame(){return 1}
+    addEventListener:(name,fn)=>events[name]=fn,cancelAnimationFrame(){},clearTimeout(){},requestAnimationFrame(){return 1}
   };
+  env.window=env;env.scrollY=0;
   for(const script of scripts)runInNewContext(script,env);
   return {get,env,events,buttons};
 }
@@ -47,7 +48,7 @@ test('static text survives reduced motion, missing WebGL and context loss',()=>{
 });
 test('fixed step caps catch-up, manual control can go backwards, pause stops ticks',()=>{
   const {env,get}=start();
-  runInNewContext('engine={step(){time+=1/60},paint(){},size:"test"};frame(1);frame(3001)',env);
+  runInNewContext('following=false;engine={step(){time+=1/60},paint(){},size:"test"};frame(1);frame(3001)',env);
   assert.ok(Math.abs(runInNewContext('time',env)-4/60)<1e-6);
   for(const value of [100,20]){
     get('amount').oninput({target:{value}});
@@ -73,11 +74,13 @@ test('scrubbing the background and hiding it preserve foreground convergence',()
   assert.equal(get('value').textContent,'74%');
 });
 
-test('reduced motion waits for opt-in, survives resize, clears on preference change',()=>{
+test('reduced motion starts still, explicit lock survives resize and preference change clears override',()=>{
   const {get,env,events}=start(true);
   assert.equal(get('motionNotice').hidden,false);
   let attempts=0;
   get('canvas').getContext=()=>{attempts++;return null};
+  get('motion').onclick();
+  env.init();assert.equal(attempts,0);
   get('motion').onclick();
   assert.equal(attempts,1);
   assert.match(get('info').textContent,/WebGL2 unavailable/);
@@ -131,10 +134,64 @@ test('successful renderer enables controls after opt-in and stops on opt-out',()
   env.createEngine=()=>({reset(){},dispose(){},size:'mock'});
   get('canvas').getContext=()=>({getExtension:()=>true,NO_ERROR:0,getError:()=>0});
   get('motion').onclick();
+  get('motion').onclick();
   assert.ok(buttons.every(b=>!b.disabled));
   assert.equal(get('canvas').hidden,false);
   assert.match(get('info').textContent,/WebGL2 · mock/);
   get('motion').onclick();
   assert.ok(buttons.every(b=>b.disabled));
   assert.equal(get('canvas').hidden,true);
+});
+
+function lab(reduced=true){
+  const app=start(reduced),{env,get}=app;
+  let reads=0,ticks=0,records=0;
+  get('track').offsetHeight=1600;get('pin').offsetHeight=660;
+  get('track').getBoundingClientRect=()=>({top:60-env.scrollY});
+  get('track').scrollIntoView=()=>{};
+  env.scrollTo=(_,y)=>env.scrollY=y;
+  get('canvas').getContext=()=>({getExtension:()=>true,NO_ERROR:0,getError:()=>0});
+  env.createEngine=()=>({
+    size:'mock',dispose(){},paint(){},prepare(){},reset(record){if(record===undefined)return;ticks=records=0;this.step(record)},
+    step(record){ticks++;if(record)records++},
+    measure(){reads++;return {iou:.92,share:.1,decay:1}}
+  });
+  function scroll(y){env.scrollY=y;app.events.scroll()}
+  return {...app,scroll,counts:()=>[ticks,records,reads],state:key=>runInNewContext(key,env)};
+}
+test('first scroll activates Density without a click; reverse, pause and static lock',()=>{
+  const {scroll,get,env,state}=lab();
+  scroll(0);assert.equal(state('engine'),null);
+  scroll(1);assert.equal(get('canvas').hidden,false);assert.equal(state('mode'),1);
+  scroll(1300);assert.equal(state('phase'),4);assert.equal(state('goal'),1);
+  scroll(500);assert.equal(state('goal'),.5);assert.equal(state('phase'),2);
+  get('pause').onclick();scroll(200);assert.equal(state('goal'),.5);
+  get('pause').onclick();assert.ok(state('goal')<.2);
+  for(let i=1;i<12;i++)env.frame(i*40);
+  assert.equal(state('settle'),0);
+  get('motion').onclick();scroll(650);assert.equal(state('engine'),null);
+  get('motion').onclick();assert.equal(state('phase'),2.6);
+  get('amount').oninput({target:{value:32}});scroll(990);assert.equal(state('goal'),.32);
+  get('follow').onclick();assert.equal(state('goal'),0);
+});
+test('measurements stop at 240 steps and timing does not read ink',()=>{
+  const {get,env,state,scroll,counts}=lab();
+  scroll(50);get('baseline').checked=true;get('quality').onclick();
+  assert.equal(state('mode'),4);
+  for(let i=0;i<239;i++)env.frame(10+i*16);
+  assert.deepEqual(counts(),[240,240,1]);assert.equal(state('mode'),1);
+  assert.match(get('results').textContent,/A0 .*\nIoU 92.0%/);
+  get('timing').onclick();
+  for(let i=1;i<=250;i++)env.frame(i*20);
+  assert.deepEqual(counts(),[240,0,1]);
+  assert.match(get('results').textContent,/p95 20.0 ms/);
+  get('quality').onclick();get('abort').onclick();
+  assert.equal(state('trial'),null);assert.equal(state('paused'),true);
+});
+test('mask overlap ignores empty background, decay excluded from correction share',()=>{
+  const {env}=start();
+  const r=env.score([-1,-1,1],[1,0,0,1, 0,0,0,1, .8,0,0,1],[2,1,1,90]);
+  assert.equal(r.iou,1/3);assert.equal(r.share,.25);
+  assert.equal(env.score([1],[0,0,0,0],[0,0,0,0]).share,null);
+  assert.throws(()=>env.score([1],[NaN,0,0,0],[0,0,0,0]));
 });

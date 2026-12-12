@@ -1,13 +1,13 @@
 {
   "id": "flow-studio",
-  "version": "0.3.0-lab",
+  "version": "0.4.0-lab",
   "status": "experimental",
   "entry": "gpu.html",
   "implementation": "Standalone WebGL2, fixed 1/60 s, 4 substeps maximum, SDF text target, independent RG16F velocity and dye",
   "project": "projects/noe-shiftica",
   "controls": [
     "text",
-    "A/B/C",
+    "A/B/C/A+",
     "convergence",
     "pointer",
     "pause",
@@ -16,7 +16,11 @@
     "theme",
     "background-toggle",
     "background-progress",
-    "background-auto"
+    "background-auto",
+    "scroll-follow",
+    "reduced-motion-lock",
+    "quality-240",
+    "timing-240"
   ],
   "layers": [
     "independent-fluid-background",
@@ -31,7 +35,7 @@
   "next": [
     "browser and device validation",
     "independent review",
-    "scroll direction"
+    "multi-scene integration"
   ],
   "baseline": {
     "entry": "index.html",
