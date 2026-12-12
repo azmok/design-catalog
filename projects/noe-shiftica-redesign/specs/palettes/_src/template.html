@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noe Shiftica 配色の提案</title>
+<meta name="claude:search" content="Noe Shiftica のリデザイン用の配色パレット5案の提案書。各案を LP の見本・色の役割・コントラスト・面積の割合・Hero の波の色・参照画像で見せ、ライトとダークを切り替えて比べられる。Swiss design color palette proposals, brand color study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --bg: #FFFFFF; --ink: #111111; --mute: #5d6366; --line: #d9dcdd; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "Inter Tight", "Noto Sans JP", "Hiragino Sans", sans-serif; letter-spacing: -0.005em; overflow-x: clip; }
+  a { color: inherit; }
+  .w { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body data-ref-base="../../../../design-systems/visual-design/favorite-forms/references/">
+
+<style>
+  .cover { padding: 28px 0 0; border-top: 8px solid var(--ink); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--mute); }
+  .cover h1 { font-weight: 800; font-size: clamp(40px, 8.4vw, 112px); line-height: .92; letter-spacing: -0.045em; margin: 22px 0 14px; }
+  .cover h1 span { display: block; font-weight: 300; }
+  .lede { max-width: 40em; margin: 0 0 22px; font-size: 16px; }
+  .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 18px; }
+  .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--ink); padding: 8px 16px; min-height: 40px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .spec { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; height: clamp(260px, 44vh, 440px); }
+  .col { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .col i { display: block; transition: flex-grow .4s; }
+  .col b { display: block; font-size: 12px; font-weight: 600; padding: 8px 0 0; line-height: 1.25; }
+  .col b small { display: block; font-weight: 400; color: var(--mute); }
+  .rec { margin: 26px 0 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14px; }
+  .rec strong { font-size: 12px; letter-spacing: .02em; }
+  @media (max-width: 640px) { .spec { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; } .col b { font-size: 10px; } .col b small { display: none; } .rec { grid-template-columns: 1fr; } }
+</style>
+<header class="cover">
+  <div class="w">
+    <div class="top"><span>Noe Shiftica Redesign — Color Proposals</span><span>クラやん · 2026-12-12 · 提案（未確定）</span></div>
+    <h1>Five palettes<span>for Noe Shiftica.</span></h1>
+    <p class="lede">Swiss の骨格に、Color Studio の配色の型と Article Editor のパレット、あずまのお気に入り10枚（F01–F10）を重ねて5案にした。どの案も、紙・墨・主色・副色・面の淡色・罫の6色でできていて、Color Studio と Form Kit にそのまま入る。</p>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="明るさ"><button id="tl" aria-pressed="true">Light</button><button id="td" aria-pressed="false">Dark</button></div>
+    </div>
+    <div class="spec" id="spec"></div>
+    <div class="rec" id="rec"></div>
+  </div>
+</header>
+
+<style>
+  .pal { background: var(--p-paper); color: var(--p-ink); padding: 56px 0 64px; border-top: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); }
+  .pal .g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 40px; align-items: start; }
+  .no { font-weight: 800; font-size: clamp(64px, 11vw, 150px); line-height: .8; letter-spacing: -0.06em; color: var(--p-primary); margin: 0 0 14px; }
+  .pal h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.02; letter-spacing: -0.03em; margin: 0; font-weight: 800; }
+  .kana { font-size: 12px; opacity: .7; margin: 6px 0 14px; }
+  .concept { font-size: 17px; line-height: 1.55; margin: 0 0 14px; max-width: 26em; }
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+  .kw span { border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; font-size: 12px; }
+  .pal dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13px; margin: 0 0 16px; }
+  .pal dt { opacity: .65; word-break: keep-all; }
+  .pal dd { margin: 0; }
+  .refs { display: flex; gap: 6px; margin: 4px 0 18px; }
+  .refs img { width: 48px; height: 60px; object-fit: cover; outline: 1px solid color-mix(in srgb, var(--p-ink) 18%, transparent); }
+  .pick { border: 1px solid var(--p-ink); background: transparent; color: var(--p-ink); border-radius: 999px; padding: 8px 16px; min-height: 44px; }
+  .pick.on { background: var(--p-ink); color: var(--p-paper); }
+  @media (max-width: 900px) { .pal .g { grid-template-columns: 1fr; } }
+</style>
+<main id="pals"></main>
+
+<style>
+  .mock { border: 1px solid color-mix(in srgb, var(--p-ink) 20%, transparent); background: var(--p-paper); overflow: hidden; }
+  .mock .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; font-size: 12px; border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); }
+  .mock .bar b { font-weight: 800; letter-spacing: -0.02em; font-size: 14px; }
+  .mock .bar nav { display: flex; gap: 12px; opacity: .8; flex-wrap: wrap; }
+  .hero { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+  .hero .art { position: absolute; inset: 0; }
+  .hero .art svg { width: 100%; height: 100%; display: block; }
+  .hero .copy { position: absolute; left: 0; bottom: 0; padding: 16px 18px; max-width: 70%; }
+  .hero h3 { margin: 0; font-size: clamp(22px, 3.4vw, 40px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 800; background: var(--p-paper); padding: 8px 12px 10px; display: inline-block; }
+  .hero .cta { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 9px 16px; font-size: 13px; font-weight: 600; text-decoration: none; border-radius: 2px; }
+  .btn.p { background: var(--p-primary); color: var(--p-onPrimary); }
+  .btn.s { background: var(--p-paper); color: var(--p-ink); box-shadow: inset 0 0 0 1px var(--p-ink); }
+  .below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); }
+  .below > div { padding: 12px 14px; font-size: 12px; }
+  .below > div + div { border-left: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); background: var(--p-tertiary); }
+  .below h4 { margin: 2px 0 4px; font-size: 14px; letter-spacing: -0.01em; }
+  .below a { color: var(--p-linkc); text-decoration-color: var(--p-primary); text-underline-offset: 3px; }
+  .num { color: var(--p-primary); font-weight: 800; }
+  .sample { font-size: 11px; opacity: .6; margin: 6px 0 0; }
+</style>
+
+<style>
+  .sw { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 22px 0 0; border: 1px solid color-mix(in srgb, var(--p-ink) 20%, transparent); }
+  .sw div { padding: 0 0 8px; font-size: 11px; line-height: 1.35; }
+  .sw div + div { border-left: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); }
+  .sw i { display: block; height: 64px; margin-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); }
+  .sw span { display: block; padding: 0 8px; }
+  .sw code { font: 600 12px/1.4 "Inter Tight", sans-serif; letter-spacing: .01em; }
+  .ratio { display: flex; height: 14px; margin: 14px 0 4px; outline: 1px solid color-mix(in srgb, var(--p-ink) 18%, transparent); }
+  .ratio i { display: block; }
+  .rl { display: flex; justify-content: space-between; font-size: 11px; opacity: .7; gap: 8px; flex-wrap: wrap; }
+  .cr { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 14px 0 0; }
+  .cr span b { font-weight: 700; }
+  .cr .ng { text-decoration: line-through; opacity: .55; }
+  .use { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 13px; margin: 20px 0 0; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--p-ink) 16%, transparent); }
+  .use dt { font-weight: 700; word-break: keep-all; }
+  .use dd { margin: 0; }
+  .wave { display: flex; align-items: center; gap: 10px; font-size: 12px; margin: 16px 0 0; flex-wrap: wrap; }
+  .wave i { display: block; width: 120px; height: 14px; }
+  .caution { font-size: 13px; margin: 16px 0 0; padding-left: 12px; border-left: 3px solid var(--p-primary); }
+  @media (max-width: 640px) { .sw { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sw div:nth-child(4) { border-left: 0; } .sw div:nth-child(n+4) { border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); } .below { grid-template-columns: 1fr; } .below > div + div { border-left: 0; } .hero .copy { max-width: 92%; } }
+</style>
+
+<style>
+  .end { padding: 56px 0 72px; }
+  .end h2 { font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.035em; margin: 0 0 18px; font-weight: 800; }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--mute); font-size: 12px; }
+  td .dots { display: flex; gap: 3px; }
+  td .dots i { width: 14px; height: 14px; display: block; outline: 1px solid var(--line); }
+  .choose { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; align-items: center; }
+  .choose button { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 14px; min-height: 44px; }
+  .choose button.on { background: var(--ink); color: var(--bg); }
+  .choose .cp { background: var(--ink); color: var(--bg); }
+  .foot { font-size: 12px; color: var(--mute); margin-top: 28px; }
+  @media (max-width: 600px) { table { font-size: 12px; } }
+</style>
+<section class="end">
+  <div class="w">
+    <h2>Compare &amp; choose</h2>
+    <div class="tbl"><table id="cmp"></table></div>
+    <div class="choose" id="choose" role="group" aria-label="案を選ぶ"></div>
+    <div class="choose"><button class="cp" id="copy">選んだ案をコピー</button><span id="msg" class="sample"></span></div>
+    <p class="foot">コントラストは WCAG 2 の比（本文 4.5・大きな字と部品 3.0）。面積の割合は Color Studio の考え方に合わせた目安。見本の LP の文言は仮のもの。参照画像は design-catalog の favorite-forms の縮小版で、権利は各作者にある。配色の正本：projects/noe-shiftica-redesign/specs/palettes/palettes.json。</p>
+  </div>
+</section>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script src="../../../../plugins/form-kit/form-kit.js"></script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const REF = document.body.dataset.refBase;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const root = document.documentElement.dataset.theme;
+  let mode = root === 'dark' ? 'dark' : 'light', chosen = null;
+  const stops = [];
+  const ROLE = [['paper', '紙'], ['ink', '墨'], ['primary', '主色'], ['secondary', '副色'], ['tertiary', '面の淡色'], ['fourth', '罫・補助']];
+  const TEXT = { body: '本文も可', large: '大きな字だけ', none: '字に使わない' };
+
+  function vars(t, p) {
+    const link = p.primaryText === 'body' ? t.primary : t.ink;
+    return `--p-paper:${t.paper};--p-ink:${t.ink};--p-primary:${t.primary};--p-secondary:${t.secondary};--p-tertiary:${t.tertiary};--p-fourth:${t.fourth};--p-onPrimary:${t.onPrimary};--p-linkc:${link}`;
+  }
+  function tokens(t, p) { return { paper: t.paper, ink: t.ink, primary: t.primary, secondary: t.secondary, glowA: mode === 'dark' ? t.secondary : p.formKit.glowA, glowB: t.primary }; }
+
+  function spec() {
+    document.getElementById('spec').innerHTML = D.palettes.map((p) => {
+      const t = p[mode], [a, b, c, d] = p.ratio;
+      return `<a class="col" href="#${p.id}" aria-label="${esc(p.no + ' ' + p.name)}"><i style="flex:${a};background:${t.paper};outline:1px solid var(--line)"></i><i style="flex:${b * 0.6};background:${t.ink}"></i><i style="flex:${c * 1.6};background:${t.primary}"></i><i style="flex:${Math.max(d, 3) * 1.6};background:${t.secondary};outline:1px solid var(--line)"></i><i style="flex:5;background:${t.tertiary}"></i><b>${p.no} ${esc(p.name)}<small>${esc(p.keywords.join(' · '))}</small></b></a>`;
+    }).join('');
+    const r = D.palettes.find((p) => p.id === D.recommend);
+    document.getElementById('rec').innerHTML = `<strong>おすすめ</strong><span><b>${r.no} ${esc(r.name)}</b> — ${esc(D.recommendReason)}</span>`;
+  }
+
+  function pals() {
+    stops.splice(0).forEach((s) => s());
+    document.getElementById('pals').innerHTML = D.palettes.map((p) => {
+      const t = p[mode];
+      const sw = ROLE.map(([k, n]) => `<div><i style="background:${t[k]}"></i><span>${n}</span><span><code>${t[k]}</code></span></div>`).join('');
+      const pairs = [['墨 / 紙', cr(t.ink, t.paper), 4.5], ['主色の上の字', cr(t.onPrimary, t.primary), 4.5], ['墨 / 面の淡色', cr(t.ink, t.tertiary), 4.5], ['主色 / 紙', cr(t.primary, t.paper), p.primaryText === 'body' ? 4.5 : p.primaryText === 'large' ? 3 : 0]];
+      const crs = pairs.map(([n, v, need]) => `<span class="${need && v < need ? 'ng' : ''}">${n} <b>${v.toFixed(1)}</b></span>`).join('');
+      const [a, b, c, d] = p.ratio;
+      const use = Object.entries({ Hero: p.usage.hero, リンク: p.usage.links, ボタン: p.usage.buttons, 節: p.usage.sections, Journal: p.usage.journal }).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+      return `<section class="pal" id="${p.id}" style="${vars(t, p)}"><div class="w"><div class="g">
+        <div>
+          <p class="no">${p.no}</p><h2>${esc(p.name)}</h2><p class="kana">${esc(p.kana)}</p>
+          <p class="concept">${esc(p.concept)}</p>
+          <div class="kw">${p.keywords.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
+          <dl><dt>Color Studio</dt><dd>${esc(p.strategy)} · Neutral ${esc(p.neutral)} · ${esc(p.composition)}</dd><dt>元にしたもの</dt><dd>${esc(p.from)}</dd><dt>主色を字に</dt><dd>${TEXT[p.primaryText]}</dd><dt>Form Kit</dt><dd>${p.formKit.forms.map(esc).join(' · ')}</dd></dl>
+          <div class="refs">${p.refs.map((r) => `<img src="${REF}${r}.jpg" alt="参照 ${r}" title="${r}" loading="lazy">`).join('')}</div>
+          <button class="pick" data-id="${p.id}" aria-pressed="false">この案にする</button>
+        </div>
+        <div>
+          <div class="mock" aria-label="${esc(p.name)} の LP の見本">
+            <div class="bar"><b>Noe Shiftica</b><nav><span>Works</span><span>Services</span><span>Journal</span><span>Contact</span></nav></div>
+            <div class="hero"><div class="art" data-form="${p.formKit.forms[0]}"></div><div class="copy"><h3>考えを、動く<br>デザインに。</h3><div class="cta"><a class="btn p" href="#${p.id}">相談する</a><a class="btn s" href="#${p.id}">制作例を見る</a></div></div></div>
+            <div class="below"><div><span class="num">01</span><h4>AI と作る Web 制作</h4>設計から公開まで、少人数で速く。<a href="#${p.id}">進め方を読む</a></div><div><span class="num">Journal</span><h4>スイスの罫を Web に移す</h4>12/4 カラムと行送りの話。</div></div>
+          </div>
+          <p class="sample">LP の文言と構成は見本（仮）</p>
+          <div class="sw">${sw}</div>
+          <div class="ratio" aria-hidden="true"><i style="flex:${a};background:${t.paper}"></i><i style="flex:${b};background:${t.ink}"></i><i style="flex:${c};background:${t.primary}"></i><i style="flex:${d};background:${t.secondary}"></i></div>
+          <div class="rl"><span>面積の目安　紙 ${a}% · 墨 ${b}% · 主色 ${c}% · 副色 ${d}%</span></div>
+          <div class="cr">${crs}</div>
+          <dl class="use">${use}</dl>
+          <div class="wave"><span>Hero の波</span><i style="background:linear-gradient(90deg,${p.wave.bg},${p.wave.base} 40%,${p.wave.high})"></i><code>bg ${p.wave.bg} · base ${p.wave.base} · high ${p.wave.high}</code></div>
+          <p class="caution">${esc(p.caution)}</p>
+        </div>
+      </div></div></section>`;
+    }).join('');
+    if (window.FormKit) document.querySelectorAll('.art').forEach((el) => {
+      const p = D.palettes.find((x) => x.id === el.closest('.pal').id);
+      el.innerHTML = FormKit.render(el.dataset.form, { tokens: tokens(p[mode], p), w: 800, h: 500 });
+      const s = el.querySelector('svg'); s.removeAttribute('width'); s.removeAttribute('height'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      const def = FormKit.FORMS.find((f) => f.id === el.dataset.form);
+      if (def && def.motion) stops.push(FormKit.animate(s, def.motion));
+    });
+    document.querySelectorAll('.pick').forEach((b) => b.onclick = () => choose(b.dataset.id));
+    mark();
+  }
+
+  function cmp() {
+    const rows = D.palettes.map((p) => {
+      const t = p[mode], min = Math.min(cr(t.ink, t.paper), cr(t.onPrimary, t.primary));
+      return `<tr><td><b>${p.no}</b> ${esc(p.name)}</td><td><span class="dots">${['paper', 'ink', 'primary', 'secondary', 'tertiary'].map((k) => `<i style="background:${t[k]}"></i>`).join('')}</span></td><td>${esc(p.keywords.join(' · '))}</td><td>${esc(p.strategy)}</td><td>${min.toFixed(1)}</td><td>${esc(p.refs.join(' '))}</td></tr>`;
+    }).join('');
+    document.getElementById('cmp').innerHTML = `<thead><tr><th>案</th><th>色</th><th>雰囲気</th><th>型</th><th>字の比（低い方）</th><th>参照</th></tr></thead><tbody>${rows}</tbody>`;
+    document.getElementById('choose').innerHTML = D.palettes.map((p) => `<button data-id="${p.id}" aria-pressed="false">${p.no} ${esc(p.name)}</button>`).join('');
+    document.querySelectorAll('#choose button').forEach((b) => b.onclick = () => choose(b.dataset.id));
+    mark();
+  }
+  function choose(id) { chosen = chosen === id ? null : id; mark(); }
+  function mark() {
+    document.querySelectorAll('[data-id]').forEach((b) => { const on = b.dataset.id === chosen; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  }
+  document.getElementById('copy').onclick = async () => {
+    const m = document.getElementById('msg');
+    const p = D.palettes.find((x) => x.id === chosen);
+    const text = p ? `配色: ${p.no} ${p.name}（${mode === 'dark' ? 'ダーク' : 'ライト'}で見て決めた）` : '配色: どれもちゃう（理由：　）';
+    try { await navigator.clipboard.writeText(text); m.textContent = 'コピーした：' + text; } catch (e) { m.textContent = 'コピーできなかった：' + text; }
+  };
+  function setMode(m) {
+    mode = m;
+    document.getElementById('tl').setAttribute('aria-pressed', String(m === 'light'));
+    document.getElementById('td').setAttribute('aria-pressed', String(m === 'dark'));
+    spec(); pals(); cmp();
+  }
+  document.getElementById('tl').onclick = () => setMode('light');
+  document.getElementById('td').onclick = () => setMode('dark');
+  setMode(mode);
+}
+</script>
+</body>
+</html>

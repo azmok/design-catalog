@@ -1,0 +1,360 @@
+{
+  "id": "noe-redesign-palette-proposals",
+  "status": "提案（未確定）",
+  "author": "クラやん（チャット）",
+  "date": "2026-12-12",
+  "request": "Noe Shiftica のリデザインの配色を、スイスデザイン・Color Studio・Article Editor と、あずまのお気に入り（favorite-forms の F01〜F10）を元にいくつか提案する。旧パレット（#37308E / #F7D700 案を含む）は使わない（あずま 2026-12-12 18:26「今見るとダサい」）。",
+  "model": {
+    "slots": "Color Studio と同じ：paper（地）・ink（文字）・primary・secondary・tertiary（面の淡色）・fourth（罫・補助）。onPrimary は primary の上の文字",
+    "ratio": "面積の目安 [paper, ink, primary, secondary]（%）。Color Studio の面積の考え方（ヒューリスティック）に合わせた目安で、保証ではない",
+    "contrast": "WCAG 2 の比。build.py が計算して表示し、本文 4.5・大きな字と部品 3.0 を下回ったら止まる",
+    "formKit": "plugins/form-kit の tokens（paper・ink・primary・secondary・glowA・glowB）にそのまま入る",
+    "wave": "Hero の Modular Wave（Codrops の記事の uColorBase / uColorHigh と背景）に入れる色",
+    "primaryText": "primary を字に使える範囲：body＝本文も可（4.5 以上）・large＝大きな字だけ（3.0 以上）・none＝字に使わない（面と形だけ）"
+  },
+  "recommend": "zurich-vermilion",
+  "recommendReason": "あずまのお気に入り10枚のうち6枚が朱・赤橙と生成りで、Swiss の骨格にいちばん素直に乗る。Editorial Studio の Blaze Orange を少し赤に寄せた色なので、今の記事の組みも崩れない。",
+  "palettes": [
+    {
+      "id": "zurich-vermilion",
+      "no": "01",
+      "name": "Zürich Vermilion",
+      "kana": "チューリッヒ・バーミリオン",
+      "concept": "生成りの紙に、朱1色と墨。半円・色の面・見える罫で組む、いちばん正統なスイス。",
+      "keywords": [
+        "Swiss",
+        "朱と生成り",
+        "静かで強い"
+      ],
+      "strategy": "Swiss",
+      "neutral": "Warm",
+      "composition": "neutral（Hero だけ surface）",
+      "refs": [
+        "F09",
+        "F10",
+        "F08"
+      ],
+      "from": "Article Editor の Primary Base（Blaze Orange #FF5B04）を赤に寄せ、Color Studio の Warm ニュートラルで紙を生成りにした",
+      "light": {
+        "paper": "#F3F0EA",
+        "ink": "#151515",
+        "primary": "#D9381F",
+        "secondary": "#1E2A44",
+        "tertiary": "#F6D3C9",
+        "fourth": "#B9B2A6",
+        "onPrimary": "#FFFFFF"
+      },
+      "dark": {
+        "paper": "#141312",
+        "ink": "#EEEAE3",
+        "primary": "#FF5B3F",
+        "secondary": "#9DAAC9",
+        "tertiary": "#3A2420",
+        "fourth": "#4A4641",
+        "onPrimary": "#141312"
+      },
+      "ratio": [
+        70,
+        18,
+        10,
+        2
+      ],
+      "usage": {
+        "hero": "生成りの地に朱の半円のモジュール、見出しは墨の大きな字",
+        "links": "本文のリンクは墨＋朱の下線",
+        "buttons": "朱の面に白の字（主）／墨の枠（副）",
+        "sections": "Works と Pricing だけ朱の面を全幅で1回",
+        "journal": "生成りの地・墨の本文・朱は番号と現在地の印だけ"
+      },
+      "formKit": {
+        "forms": [
+          "arc-module",
+          "module-grid",
+          "color-field",
+          "giant-type"
+        ],
+        "glowA": "#F08A6E",
+        "glowB": "#D9381F"
+      },
+      "wave": {
+        "bg": "#E9E4DB",
+        "base": "#F3F0EA",
+        "high": "#D9381F"
+      },
+      "caution": "朱は本文の小さな字には使わない（生成りの地で 4.1。大きな字・部品・白抜きの字のボタンだけ）。",
+      "primaryText": "large"
+    },
+    {
+      "id": "editorial-continuum",
+      "no": "02",
+      "name": "Editorial Continuum",
+      "kana": "エディトリアル・コンティニュアム",
+      "concept": "今の Editorial Studio の深緑と橙をそのまま継ぐ。白い紙、深緑の帯、橙は1か所だけの印。",
+      "keywords": [
+        "継承",
+        "深緑×橙",
+        "読みもの"
+      ],
+      "strategy": "Editorial",
+      "neutral": "Pure",
+      "composition": "neutral",
+      "refs": [
+        "F10",
+        "F07"
+      ],
+      "from": "Article Editor の既定（Primary Base：Deep Sea Green #075056・Blaze Orange #FF5B04・Wild Sand #E4EEF0）",
+      "light": {
+        "paper": "#FFFFFF",
+        "ink": "#111111",
+        "primary": "#075056",
+        "secondary": "#FF5B04",
+        "tertiary": "#E4EEF0",
+        "fourth": "#9DB3B6",
+        "onPrimary": "#FFFFFF"
+      },
+      "dark": {
+        "paper": "#0B0F10",
+        "ink": "#E8EEEE",
+        "primary": "#4FB3AB",
+        "secondary": "#FF7A33",
+        "tertiary": "#14262A",
+        "fourth": "#3B4D50",
+        "onPrimary": "#0B0F10"
+      },
+      "ratio": [
+        74,
+        16,
+        8,
+        2
+      ],
+      "usage": {
+        "hero": "白地に深緑の押し出しタイル、橙は1つだけ光るマス",
+        "links": "深緑",
+        "buttons": "深緑の面に白の字（主）／橙は「相談する」の1つだけ",
+        "sections": "Philosophy と Process を深緑の帯で区切る",
+        "journal": "今の記事の組みと同じ（変えない）"
+      },
+      "formKit": {
+        "forms": [
+          "extruded",
+          "module-grid",
+          "dot-matrix",
+          "marks"
+        ],
+        "glowA": "#FF9A5C",
+        "glowB": "#2F8F89"
+      },
+      "wave": {
+        "bg": "#E4EEF0",
+        "base": "#FFFFFF",
+        "high": "#075056"
+      },
+      "caution": "記事とLPが同じ色になるぶん、LP の驚きは小さい。新しさは形と動きで出す。橙は白地で 3.1 なので、字には使わず印だけ。",
+      "primaryText": "body"
+    },
+    {
+      "id": "theatre-duo",
+      "no": "03",
+      "name": "Théâtre Duo",
+      "kana": "テアトル・デュオ",
+      "concept": "黒を使わない2色刷り。文字も写真も青紫、そこに赤橙の巨大な字が前後に差し込む。",
+      "keywords": [
+        "2色刷り",
+        "黒なし",
+        "ポスター"
+      ],
+      "strategy": "Complementary",
+      "neutral": "Warm",
+      "composition": "duo（写真は青紫の2色刷り）",
+      "refs": [
+        "F02",
+        "F03"
+      ],
+      "from": "Color Studio の Complementary × duo、Article Editor の Kate Safonova 2（Electric Blue と Strawberry）を落ち着かせた",
+      "light": {
+        "paper": "#F4F1EA",
+        "ink": "#2B2E83",
+        "primary": "#F0573F",
+        "secondary": "#2E3192",
+        "tertiary": "#D9DAF0",
+        "fourth": "#A9AACF",
+        "onPrimary": "#15174A"
+      },
+      "dark": {
+        "paper": "#15174A",
+        "ink": "#F4F1EA",
+        "primary": "#FF6A50",
+        "secondary": "#A3A6F0",
+        "tertiary": "#262A6E",
+        "fourth": "#4A4E92",
+        "onPrimary": "#15174A"
+      },
+      "ratio": [
+        62,
+        22,
+        12,
+        4
+      ],
+      "usage": {
+        "hero": "青紫の2色刷りの写真（あずまか作品）の奥と手前に、赤橙の大きな字",
+        "links": "青紫＋下線",
+        "buttons": "赤橙の面に濃い青紫の字",
+        "sections": "Works の写真は全部青紫の2色刷りにそろえる",
+        "journal": "本文は青紫の字。長文で疲れないか試作で確かめる"
+      },
+      "formKit": {
+        "forms": [
+          "type-interleave",
+          "duotone",
+          "shape-mask",
+          "giant-type"
+        ],
+        "glowA": "#F48A78",
+        "glowB": "#5A5DC0"
+      },
+      "wave": {
+        "bg": "#E8E6F2",
+        "base": "#F4F1EA",
+        "high": "#2E3192"
+      },
+      "caution": "黒が無いので、長い本文は試作で読みやすさを確かめる（比は 10.2）。赤橙の字は大きな字だけ（地で 3.0）。写真を全部2色刷りにそろえる手間がかかる。",
+      "primaryText": "large"
+    },
+    {
+      "id": "ultramarine-glass",
+      "no": "04",
+      "name": "Ultramarine Glass",
+      "kana": "ウルトラマリン・グラス",
+      "concept": "冷たい白にウルトラマリン1色。グラデーションはガラスの奥の光だけに閉じこめる。",
+      "keywords": [
+        "ガラス",
+        "光",
+        "テック"
+      ],
+      "strategy": "Nordic",
+      "neutral": "Cool",
+      "composition": "neutral（光は material の中だけ）",
+      "refs": [
+        "F01",
+        "F06",
+        "F05"
+      ],
+      "from": "Article Editor の Mehdi Graphicus（Ocean Blue #3B1EFF・Cool White）と Blue · Green を、Color Studio の Cool ニュートラルで整えた",
+      "light": {
+        "paper": "#F6F7FB",
+        "ink": "#10131F",
+        "primary": "#2B37FF",
+        "secondary": "#B6A4FF",
+        "tertiary": "#E3E6FF",
+        "fourth": "#A9AFCB",
+        "onPrimary": "#FFFFFF"
+      },
+      "dark": {
+        "paper": "#090B17",
+        "ink": "#ECEEFF",
+        "primary": "#7A82FF",
+        "secondary": "#C9BBFF",
+        "tertiary": "#161A3A",
+        "fourth": "#363B5E",
+        "onPrimary": "#090B17"
+      },
+      "ratio": [
+        76,
+        14,
+        7,
+        3
+      ],
+      "usage": {
+        "hero": "すりガラスのタイルの奥で、ウルトラマリン→藤色の光が波で動く",
+        "links": "ウルトラマリン",
+        "buttons": "ウルトラマリンの面に白の字",
+        "sections": "光は Hero と Contact の2か所だけ。ほかは冷たい白と罫",
+        "journal": "冷たい白・黒の本文・青はリンクだけ"
+      },
+      "formKit": {
+        "forms": [
+          "glass-tiles",
+          "pixel-figure",
+          "reeded",
+          "tile-outline"
+        ],
+        "glowA": "#B6A4FF",
+        "glowB": "#2B37FF"
+      },
+      "wave": {
+        "bg": "#E3E6FF",
+        "base": "#F6F7FB",
+        "high": "#2B37FF"
+      },
+      "caution": "AI・SaaS のサイトでよく見る色。ありがちに見えないよう、光は2か所までに絞る。藤色は光だけで、字には使わない（地で 2.0）。",
+      "primaryText": "body"
+    },
+    {
+      "id": "signal-concrete",
+      "no": "05",
+      "name": "Signal Concrete",
+      "kana": "シグナル・コンクリート",
+      "concept": "打ちっぱなしの灰に、信号のオレンジ。押し出したブロックと柔らかい影で、作る人の現場の手ざわり。",
+      "keywords": [
+        "工業",
+        "オレンジ×灰",
+        "立体"
+      ],
+      "strategy": "Neo-Brutalism",
+      "neutral": "Soft",
+      "composition": "surface（ブロックの面）",
+      "refs": [
+        "F07"
+      ],
+      "from": "Article Editor の Kate Safonova 1（Hot Tangerine #FF6B35）と Primary Base の Blaze Orange を、Color Studio の Neo-Brutalism で灰に乗せた",
+      "light": {
+        "paper": "#ECEAE6",
+        "ink": "#1B1B1B",
+        "primary": "#FF7417",
+        "secondary": "#FFFFFF",
+        "tertiary": "#FFE1CC",
+        "fourth": "#9A968F",
+        "onPrimary": "#1B1B1B"
+      },
+      "dark": {
+        "paper": "#161616",
+        "ink": "#EDEBE7",
+        "primary": "#FF8A33",
+        "secondary": "#2A2A2A",
+        "tertiary": "#3A2616",
+        "fourth": "#47443F",
+        "onPrimary": "#161616"
+      },
+      "ratio": [
+        60,
+        16,
+        14,
+        10
+      ],
+      "usage": {
+        "hero": "灰とオレンジの斜めの境目に、押し出したブロックが波で浮く（Codrops の記事に一番近い）",
+        "links": "墨＋オレンジの下線",
+        "buttons": "オレンジの面に墨の字",
+        "sections": "Services の項目を白いブロックの面で並べる",
+        "journal": "灰の地は疲れるので、Journal は白地に切り替える"
+      },
+      "formKit": {
+        "forms": [
+          "extruded",
+          "dot-matrix",
+          "marks",
+          "module-grid"
+        ],
+        "glowA": "#FFB066",
+        "glowB": "#FF7417"
+      },
+      "wave": {
+        "bg": "#D9D6D0",
+        "base": "#ECEAE6",
+        "high": "#FF7417"
+      },
+      "caution": "オレンジは面とブロックだけで、字には使わない（灰の地で 2.3）。ボタンはオレンジの面に墨の字。灰の地は長文に向かないので Journal は白地。",
+      "primaryText": "none"
+    }
+  ]
+}

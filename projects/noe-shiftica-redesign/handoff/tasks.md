@@ -10,6 +10,7 @@
 - [x] 閲覧用 HTML の画像欠落を解消（ZIP の画像3枚を `conversations/2026-12-12/assets/` に置き、暫定の注記を正式アーカイブへのリンクに変えた。デモは ZIP の中身と同じ（末尾の改行1つだけ違う）。クラやん 2026-12-12）。
 
 ## 次の作業
+- [ ] 配色を5案から選ぶ（`specs/palettes/`。旧パレットは使わない。担当：あずま。クラやん 2026-12-12 提案）。決まったら decisions.md・Color Studio のプリセット・Form Kit の配色に入れる。
 - [ ] Modular Wave の実WebGL・iPhone/iPad Safari検証、負荷・タッチ操作・静的フォールバック確認。
 - [ ] Plastic Human の個々のシーンの実ブラウザ分析（本体直接アクセスは前回失敗）。
 - [ ] LP 全体と Journal の独立HTML試作。Editorial Studio の現行設定をエクスポートして反映。
