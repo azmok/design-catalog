@@ -94,7 +94,7 @@ test('reduced motion starts still, explicit lock survives resize and preference 
 });
 
 test('CPU static mode can start drawing and return to the static chapter',()=>{
-  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+  const html=readFileSync(new URL('./cpu.html',import.meta.url),'utf8');
   const elements={},events={};
   let draws=0;
   const ctx=new Proxy({

@@ -104,7 +104,7 @@ details p{font-size:13px}
 <button id="abort" hidden data-en="Cancel">中止</button></div>
 <label id="internal" hidden><input id="baseline" type="checkbox"> <span data-en="A0 · No correction (test only)">A0 · 補正なし（計測専用）</span></label>
 <output id="results" aria-live="polite"></output></details>
-<footer><span id="hint"></span><span><a href="index.html" data-en="CPU version">CPU版</a>　<a href="plan.html" data-en="Plan">進捗</a></span></footer>
+<footer><span id="hint"></span><span><a href="index.html" data-en="Story">6章版</a>　<a href="cpu.html" data-en="CPU version">CPU版</a>　<a href="plan.html" data-en="Plan">進捗</a></span></footer>
 </main>
 <script>
 "use strict";
@@ -161,6 +161,7 @@ $('theme').onclick=()=>{
   labels();engine?.paint();
 };
 
+// BEGIN FLOW CORE
 // Squared Euclidean distance via the lower envelope of parabolas, in two passes.
 function distance(mask,w,h,inside){
   const d=new Float32Array(w*h),n=Math.max(w,h);
@@ -188,18 +189,18 @@ function distance(mask,w,h,inside){
   for(let x=0;x<w;x++)line(x,w,h);
   return d;
 }
-function textField(w,h,text){
+function textField(w,h,text,layout){
   const c=document.createElement('canvas');c.width=w;c.height=h;
   const ctx=c.getContext('2d');
   const words=text.split(/\s+/);
-  const lines=w<h*1.44&&words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[text];
+  const lines=layout?text.split('\n'):w<h*1.44&&words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[text];
   const font=' Arial,"Noto Sans CJK JP","Noto Sans JP",sans-serif';
   ctx.font='700 100px'+font;
   const width=Math.max(1,...lines.map(s=>ctx.measureText(s).width));
-  const size=Math.min(.68*h/lines.length,88*w/width);
-  ctx.font='700 '+size+'px'+font;ctx.textAlign='center';ctx.textBaseline='middle';
+  const size=Math.min((layout?.height??.68)*h/lines.length,88*w/width);
+  ctx.font='700 '+size+'px'+font;ctx.textAlign=layout?'left':'center';ctx.textBaseline='middle';
   ctx.translate(0,h);ctx.scale(1,-1);
-  lines.forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-(lines.length-1)/2)*size*.96+size*.04,w*.9));
+  lines.forEach((line,i)=>ctx.fillText(line,layout?w*.045:w/2,h*(layout?.center??.5)+(i-(lines.length-1)/2)*size*.96+size*.04,w*.9));
   const mask=ctx.getImageData(0,0,w,h).data;
   const a=distance(mask,w,h,true),b=distance(mask,w,h,false);
   for(let i=0;i<a.length;i++)a[i]=Math.sqrt(a[i])-Math.sqrt(b[i]);
@@ -352,7 +353,7 @@ const passes={
     result=vec4(mix(paper,color,clamp(total+edge,0.,1.)),1.);`
 };
 
-function createEngine(gl,w,h){
+function createEngine(gl,w,h,story=null){
   const cleanup=[];
   function dispose(){while(cleanup.length)cleanup.pop()()}
   function shader(type,src){
@@ -389,7 +390,7 @@ function createEngine(gl,w,h){
         u[key]=gl.getUniformLocation(program,key);
       programs[name]={program,u};
     }
-    for(const [name,body] of Object.entries(passes))compile(name,body);
+    for(const [name,body] of Object.entries(passes))compile(name,story?.shaders[name]??body);
     const scale=Math.min(128/Math.min(w,h),320/Math.max(w,h));
     const x=Math.max(1,Math.round(w*scale)),y=Math.max(1,Math.round(h*scale));
     const mult=Math.max(2,Math.min(6,Math.floor(1440/Math.max(x,y))));
@@ -398,8 +399,12 @@ function createEngine(gl,w,h){
     const v=pair(x,y),d=pair(W,H),p=pair(x,y),temp=buffer(x,y);
     const bx=Math.ceil(x/2),by=Math.ceil(y/2);
     const bgV=pair(bx,by),bgD=pair(bx*3,by*3),bgP=pair(bx,by),bgTemp=buffer(bx,by);
-    const sdf=textField(W,H,$('caption').textContent);
+    const sdf=story?story.field(W,H):textField(W,H,$('caption').textContent);
     const field=buffer(W,H,gl.R16F,gl.RED,sdf);
+    function retarget(){
+      gl.bindTexture(gl.TEXTURE_2D,field.tex);
+      gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,W,H,gl.RED,gl.FLOAT,story.field(W,H));
+    }
     const screen={x:w,y:h,fb:null};
     function draw(name,to,sources,background=false){
       const {program,u}=programs[name];
@@ -476,10 +481,11 @@ function createEngine(gl,w,h){
       }
       time=0;pointer=[0,0,0,0];lastPoint=null;step(record);paint();
     }
-    return {step,paint,reset,dispose,prepare,measure,size:x+'×'+y+' / '+W+'×'+H};
+    return {step,paint,reset,dispose,prepare,measure,retarget,size:x+'×'+y+' / '+W+'×'+H};
   }catch(e){dispose();throw e}
 }
 
+// END FLOW CORE
 let request=0,previous=0,acc=0,frames=0,epoch=0,resizeTimer;
 function setGoal(value){
   goal=value;

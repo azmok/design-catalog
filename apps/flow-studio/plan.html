@@ -70,11 +70,11 @@ main{overflow-wrap:anywhere}
 .swatches{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
 </style>
 <main><header><div class="eyebrow">Noe Shiftica / Research &amp; Development</div><h1>Flow Studio</h1>
-<div class="hero"><p>混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。</p><strong>v0.4 lab</strong></div>
-<p class="meta">2026-12-13 04:23 JST 時点の記録 · 手動更新</p></header>
-<nav class="nav"><a href="gpu.html">GPU実験版</a><a href="index.html">CPU版</a><a href="projects/noe-shiftica/SPEC.md">仕様書</a>
+<div class="hero"><p>混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。</p><strong>v0.4.1 story</strong></div>
+<p class="meta">2026-12-13 04:37 JST 時点の記録 · 手動更新</p></header>
+<nav class="nav"><a href="index.html">6章版</a><a href="gpu.html">GPU実験版</a><a href="cpu.html">CPU版</a><a href="projects/noe-shiftica/SPEC.md">仕様書</a>
 <a href="#roadmap">実装計画</a><a href="#agents">担当</a><a href="#issues">次の作業</a></nav>
-<section><div class="eyebrow">01 / STATUS</div><h2>スクロールで文字と背景を操作。初期表示は B・Density。</h2>
+<section><div class="eyebrow">01 / STATUS</div><h2>スクロールに合わせて文字と背景が6章をつなぐ。</h2>
 <div class="bar" aria-hidden="true">
 <span class="done"></span>
 <span class="active"></span>
@@ -87,14 +87,14 @@ main{overflow-wrap:anywhere}
 <span class="todo"></span>
 <span class="todo"></span>
 </div><p><strong>1 / 10 工程が完了</strong></p>
-<div class="grid"><div><h3>現在できること</h3><p>上下スクロール、静止画固定、A/B/C/A+ の比較、形状と負荷の個別計測。</p></div>
-<div><h3>残っていること</h3><p>iPhone・Android実機での操作と速度、独立レビュー、6章と立体形状の統合。</p></div></div>
+<div class="grid"><div><h3>現在できること</h3><p>6章版は Density の文字と独立した背景流体を全画面で表示する。実験版では4方式の比較と負荷計測ができる。</p></div>
+<div><h3>残っていること</h3><p>実機での操作と速度、独立レビュー、立体形状、本番移植。</p></div></div>
 <aside class="issue"><strong>要確認</strong><p>A+ は一部の線が途切れる。CPU の前景も実機再確認待ち。</p></aside>
 </section><section id="agents"><div class="eyebrow">02 / TEAM</div><h2>担当と確認結果</h2><div class="grid">
-<div class="agent"><h3>Gやん / GPT</h3><p>v0.4 の実装とソフトウェア描画の検証。</p></div>
+<div class="agent"><h3>Gやん / GPT</h3><p>6章版・GPU実験版の実装、ソフトウェア描画での比較。</p></div>
 <div class="agent"><h3>クラやん / Claude</h3><p>現行 A と比較条件をレビュー済み。v0.4 独立レビュー待ち。</p></div>
 </div>
-<details><summary>検証の根拠</summary><p>Node 10件成功。Mesa 390×412 の240ステップ後のIoUはB 97.0%、A 93.6%、A+ 75.1%。実機速度は未測定。</p></details>
+<details><summary>検証の根拠</summary><p>Node 16件成功。Mesa 390×844 と 1280×800 で6章・中間5地点・逆方向2地点の描画を確認。ブラウザUIと実機速度は未確認。</p></details>
 </section><section id="roadmap"><div class="eyebrow">03 / ROADMAP</div><h2>工程と完了条件</h2>
 <details class="stage">
 <summary><span class="number">0.1</span><span class="stage-title">試作と独立レビュー
@@ -114,7 +114,7 @@ main{overflow-wrap:anywhere}
 <details class="stage" open>
 <summary><span class="number">0.4</span><span class="stage-title">スクロール演出
 <span class="label activeText">進行中</span></span></summary>
-<div class="detail"><p><b>実装　</b>標準スクロールで文字と背景の目標を更新。停止後は描画を休止。6章への適用は未実施。</p>
+<div class="detail"><p><b>実装　</b>6章の見出しと背景を通常スクロールに連動。速度場と色素を維持して文字の距離場を交換する。</p>
 <p><b>受入条件　</b>逆スクロール、途中アクセス、高速ジャンプ、保持中の可読性。</p></div></details>
 <details class="stage">
 <summary><span class="number">0.5</span><span class="stage-title">抽象図形への変形
@@ -155,5 +155,5 @@ main{overflow-wrap:anywhere}
 <div><i style="background:#f4f2ee"></i>05 WORKS</div>
 <div><i style="background:#f4f2ee"></i>06 CONTACT</div>
 </div><div class="flow"><b>背景流体</b> ＋ <b>図形・粒子</b> ＋ <b>赤紫の文字流体</b> ＋ <b>DOM本文</b> → 合成</div><p>背景色は暫定。視覚基準は絵コンテ05。原寸画像は未共有。</p></section>
-<section id="issues"><h2>次の作業</h2><p>Densityのスクロールと逆操作を実機確認し、同じ画面サイズで描画負荷を比較する。</p>
-<div class="flow"><a href="projects/noe-shiftica/TASKS.md">タスク</a><a href="projects/noe-shiftica/HANDOFF.md">引き継ぎ</a><a href="projects/noe-shiftica/reviews/2026-12-13-gpt.md">検証記録</a><a href="https://github.com/azmok/design-catalog/pull/50">初期試作 PR</a><a href="https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md">共同ボード（要権限）</a><a href="projects/noe-shiftica/reviews/2026-12-13-background.md">背景の検証</a><a href="projects/noe-shiftica/reviews/2026-12-13-motion.md">省モーションの検証</a><a href="projects/noe-shiftica/reviews/2026-12-13-visibility.md">前景の確認</a><a href="projects/noe-shiftica/reviews/2026-12-13-scroll.md">スクロール検証</a></div></section></main></html>
+<section id="issues"><h2>次の作業</h2><p>iPhone Safari で最初のスクロール、章の境界、画面回転、逆操作を確認する。</p>
+<div class="flow"><a href="projects/noe-shiftica/TASKS.md">タスク</a><a href="projects/noe-shiftica/HANDOFF.md">引き継ぎ</a><a href="projects/noe-shiftica/reviews/2026-12-13-gpt.md">検証記録</a><a href="https://github.com/azmok/design-catalog/pull/50">初期試作 PR</a><a href="https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/STATE.md">共同ボード（要権限）</a><a href="projects/noe-shiftica/reviews/2026-12-13-background.md">背景の検証</a><a href="projects/noe-shiftica/reviews/2026-12-13-motion.md">省モーションの検証</a><a href="projects/noe-shiftica/reviews/2026-12-13-visibility.md">前景の確認</a><a href="projects/noe-shiftica/reviews/2026-12-13-scroll.md">スクロール検証</a><a href="projects/noe-shiftica/reviews/2026-12-13-story.md">6章の検証</a></div></section></main></html>

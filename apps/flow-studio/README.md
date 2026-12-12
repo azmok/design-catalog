@@ -1,4 +1,10 @@
-# Flow Studio / v0.4 lab
+# Flow Studio / v0.4
+
+[6章版](index.html) を単体で開いてスクロールすると、B・Density の文字と流体背景が同時に変わる。下のスライダーでも移動できる。PAUSE で表示を止め、PLAY で現在位置に合流。RESET で先頭に戻る。「静止画」は動きを固定し、章ごとの文字と色だけを切り替える。省モーション時は最初のスクロールまで静止。WebGL2が使えない端末は静止表示を維持する。
+
+共通描画部の編集元は gpu.html。リポジトリ直下で `node apps/flow-studio/sync-story.mjs` を実行して index.html に反映する。同期確認は同じコマンドに `--check` を付ける。テストは `node --test apps/flow-studio/test-*.mjs`。
+
+## GPU実験版
 
 [GPU実験版](gpu.html) は B・Density で開始。下へスクロールすると文字が集まり、背景が白→黒→朱赤→深紫→白と進む。上へ戻すと目標が戻る。先頭で初期化。省モーション中は最初のスクロールまで静止し、上部で「静止画に固定」も選べる。WebGL2 が使えない場合は STATIC の理由を表示する。
 
@@ -13,7 +19,7 @@ CPU 版は従来通り省モーション中に「▶ 液体を再生」で開始
 ## v0.1（比較用）
 
 Gやん・2026-12-12. Generative Motion Design Lab.
-ブラウザで index.html を開く（ビルド・外部依存なし）。スクロール、下部スライダー、ポインター、停止・リセットで検証する。
+ブラウザで cpu.html を開く（ビルド・外部依存なし）。スクロール、下部スライダー、ポインター、停止・リセットで検証する。
 Noe Shiftica の本番は変更しない。汎用エンジンは将来 plugins/fluid-kit へ分離する。
 - [開発仕様](projects/noe-shiftica/SPEC.md)
 - [決定事項](projects/noe-shiftica/DECISIONS.md)
