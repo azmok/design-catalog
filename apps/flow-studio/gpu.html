@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flow Studio / 02 — Ink & Type</title>
+<title>Flow Studio / 03 — Two Flows</title>
 <script>
 const root=document.documentElement;
 root.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
@@ -46,9 +46,14 @@ a{color:inherit;text-underline-offset:4px}
 @media(max-width:680px){.controls{grid-template-columns:1fr 1fr;gap:12px;padding:14px 0}.controls>label:first-child,fieldset{grid-column:1/-1}
 button{font-size:13px;padding:6px 9px}.modes button{padding:6px 4px}.actions button{flex:1}.row{gap:4px}header small{display:none}
 #stage{min-height:clamp(196px,38svh,420px)}.actions{flex-wrap:nowrap}}
+.backdrop{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.backdrop label{flex:1 1 120px;margin:0}
+#phase{width:100%;display:block}
+#stage{overflow:hidden}
+@media(max-width:480px){.backdrop{gap:6px}.backdrop label{order:3;flex-basis:100%}}
 </style></head>
 <body><main>
-<header><h1><i></i>Flow Studio</h1><small>02 / INK &amp; TYPE</small>
+<header><h1><i></i>Flow Studio</h1><small>03 / TWO FLOWS</small>
 <div class="tools"><button id="lang">EN</button><button id="theme" aria-label="テーマ / Theme">☾</button></div></header>
 <div id="stage"><canvas hidden aria-hidden="true"></canvas><div id="still" aria-hidden="true">NOE SHIFTICA</div></div>
 <div class="row"><strong id="caption" style="overflow-wrap:anywhere;min-width:0">NOE SHIFTICA</strong><small id="info" role="status">STATIC · JavaScript OFF</small></div>
@@ -61,6 +66,11 @@ button{font-size:13px;padding:6px 9px}.modes button{padding:6px 4px}.actions but
 <label><output id="value" for="amount">0%</output><span data-en="Convergence">収束</span><input id="amount" type="range" min="0" max="100" value="0"></label>
 <div class="actions"><button id="pause">停止</button><button id="reset" data-en="Replay">再生し直す</button></div>
 </div>
+<div class="backdrop">
+<button id="layers" aria-pressed="true" data-en="Fluid background">背景流体</button>
+<label><output id="phaseValue" for="phase">0%</output><span data-en="White → Black → Red → Indigo → White">白 → 黒 → 朱赤 → 深紫 → 白</span><input id="phase" type="range" min="0" max="400" value="0"></label>
+<button id="cycle" aria-pressed="true" data-en="Auto">自動</button>
+</div>
 <footer><span id="hint"></span><span><a href="index.html" data-en="CPU version">CPU版</a>　<a href="plan.html" data-en="Plan">進捗</a></span></footer>
 </main>
 <script>
@@ -70,6 +80,7 @@ const canvas=document.querySelector('canvas'), reduced=matchMedia('(prefers-redu
 const select=(ja,en)=>root.lang==='ja'?ja:en;
 const modes=[...document.querySelectorAll('[data-mode]')];
 let mode=1,paused=false,auto=true,time=0,goal=0,engine=null,reason='',fps=0;
+let layers=true,cycle=true,phase=0,backgroundTime=0;
 let pointer=[0,0,0,0],lastPoint=null;
 function labels(){
   $('lang').textContent=select('EN','日本語');
@@ -85,6 +96,9 @@ function labels(){
     select('C　Bに加え、収束90%以降に輪郭を補助。','C · B plus edge support above 90%.')
   ][mode];
   modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  $('layers').setAttribute('aria-pressed',layers);
+  $('cycle').setAttribute('aria-pressed',cycle);
+  $('phase').disabled=$('cycle').disabled=!engine||!layers;
   statusLine();
 }
 function statusLine(){
@@ -158,7 +172,8 @@ precision highp float;
 precision highp sampler2D;
 in vec2 uv;
 out vec4 result;
-uniform sampler2D velocity,ink,field,aux,pressure;
+uniform sampler2D velocity,ink,field,aux,pressure,back;
+uniform float progress;
 uniform vec2 cell;
 uniform float t,amount,mode,dark;
 uniform vec4 pen;
@@ -226,6 +241,19 @@ const passes={
       d+=gain*error*(error>0.?tint:d/max(.001,total));
     }
     result=vec4(clamp(d,vec2(0.),vec2(2.)),0,1);`,
+  stir:`
+    vec2 v=.982*vel(uv-vel(uv)*dt*cell);
+    for(int i=0;i<4;i++){
+      float k=float(i)*1.57;
+      vec2 pos=.5+vec2(.32*cos(.72*t+k),.34*sin(1.11*t+k));
+      vec2 r=(uv-pos)/cell;
+      v+=dt*28.*spot(pos,10.)*vec2(-r.y,r.x)*cos(k*2.);
+    }
+    result=vec4(clamp(v,vec2(-65.),vec2(65.)),0.,1.);`,
+  spread:`
+    float d=texture(ink,uv-dt*vel(uv)*cell).r;
+    float source=.5+.48*sin(uv.x*11.+t+2.*sin(uv.y*7.-t*.6));
+    result=vec4(mix(d,source,t<.01?1.:.018),0.,0.,1.);`,
   show:`
     vec2 d=texture(ink,uv).rg;
     float total=d.r+d.g;
@@ -234,6 +262,21 @@ const passes={
     vec3 red=vec3(.941,.322,.294);
     vec3 color=mix(violet,red,smoothstep(.12,.88,d.r/max(.001,total)));
     vec3 paper=mix(vec3(.961,.953,.937),vec3(.067,.067,.086),dark);
+    if(progress>=0.){
+      vec3 white=vec3(.961,.953,.937),black=vec3(.067,.067,.086);
+      vec3 blue=vec3(.216,.188,.557);
+      vec3 a=progress<1.?white:progress<2.?black:progress<3.?red:blue;
+      vec3 b=progress<1.?black:progress<2.?red:progress<3.?blue:white;
+      float density=texture(back,uv).r;
+      float front=.08+.84*(.52*uv.x+.48*density);
+      float mask=smoothstep(front-.065,front+.065,progress>=4.?1.:fract(progress));
+      paper=mix(a,b,mask);
+      color=mix(blue,red,smoothstep(.12,.88,d.r/max(.001,total)));
+      // Keep the moving ink visible over similar hues.
+      float contrast=length(paper-color);
+      vec3 opposite=dot(paper,vec3(.21,.72,.07))>.52?black:white;
+      color=mix(color,opposite,.84*(1.-smoothstep(.12,.74,contrast)));
+    }
     result=vec4(mix(paper,color,clamp(total+edge,0.,1.)),1.);`
 };
 
@@ -270,7 +313,7 @@ function createEngine(gl,w,h){
       gl.linkProgram(program);
       if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
       const u={};
-      for(const key of 'velocity ink field aux pressure cell t amount mode dark pen'.split(' '))
+      for(const key of 'velocity ink field aux pressure cell t amount mode dark pen back progress'.split(' '))
         u[key]=gl.getUniformLocation(program,key);
       programs[name]={program,u};
     }
@@ -280,13 +323,16 @@ function createEngine(gl,w,h){
     const W=x*mult,H=y*mult;
     const pair=(a,b)=>[buffer(a,b),buffer(a,b)];
     const v=pair(x,y),d=pair(W,H),p=pair(x,y),temp=buffer(x,y);
+    const bx=Math.ceil(x/2),by=Math.ceil(y/2);
+    const bgV=pair(bx,by),bgD=pair(bx*3,by*3),bgP=pair(bx,by),bgTemp=buffer(bx,by);
     const field=buffer(W,H,gl.R16F,gl.RED,textField(W,H,$('caption').textContent));
     const screen={x:w,y:h,fb:null};
-    function draw(name,to,sources){
+    function draw(name,to,sources,background=false){
       const {program,u}=programs[name];
       gl.useProgram(program);gl.bindFramebuffer(gl.FRAMEBUFFER,to.fb);
       gl.viewport(0,0,to.x,to.y);
-      gl.uniform2f(u.cell,1/x,1/y);gl.uniform4fv(u.pen,pointer);
+      gl.uniform1f(u.progress,layers?phase:-1);
+      gl.uniform2f(u.cell,1/(background?bx:x),1/(background?by:y));gl.uniform4fv(u.pen,pointer);
       gl.uniform1f(u.t,time);gl.uniform1f(u.amount,goal);
       gl.uniform1f(u.mode,mode);gl.uniform1f(u.dark,Number(root.dataset.theme==='dark'));
       let i=0;
@@ -296,21 +342,29 @@ function createEngine(gl,w,h){
       }
       gl.drawArrays(gl.TRIANGLES,0,3);
     }
+    function projectFlow(flow,pressure,div,background){
+      draw('divergence',div,{velocity:flow[0]},background);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,pressure[0].fb);gl.clear(gl.COLOR_BUFFER_BIT);
+      for(let i=0;i<(background?8:14);i++){
+        draw('solve',pressure[1],{pressure:pressure[0],aux:div},background);pressure.reverse();
+      }
+      draw('project',flow[1],{velocity:flow[0],aux:pressure[0]},background);flow.reverse();
+    }
     function step(){
+      if(layers){
+        draw('stir',bgV[1],{velocity:bgV[0]},true);bgV.reverse();
+        projectFlow(bgV,bgP,bgTemp,true);
+        draw('spread',bgD[1],{velocity:bgV[0],ink:bgD[0]},true);bgD.reverse();
+      }
       draw('curl',temp,{velocity:v[0]});
       draw('force',v[1],{velocity:v[0],aux:temp,field});v.reverse();
-      draw('divergence',temp,{velocity:v[0]});
-      gl.bindFramebuffer(gl.FRAMEBUFFER,p[0].fb);gl.clear(gl.COLOR_BUFFER_BIT);
-      for(let i=0;i<14;i++){
-        draw('solve',p[1],{pressure:p[0],aux:temp});p.reverse();
-      }
-      draw('project',v[1],{velocity:v[0],aux:p[0]});v.reverse();
+      projectFlow(v,p,temp,false);
       draw('dye',d[1],{velocity:v[0],ink:d[0],field});d.reverse();
       pointer[2]=pointer[3]=0;time+=1/60;
     }
-    function paint(){draw('show',screen,{ink:d[0],field})}
+    function paint(){draw('show',screen,{ink:d[0],field,back:bgD[0]})}
     function reset(){
-      for(const target of [...v,...d]){
+      for(const target of [...v,...d,...bgV,...bgD]){
         gl.bindFramebuffer(gl.FRAMEBUFFER,target.fb);gl.clear(gl.COLOR_BUFFER_BIT);
       }
       time=0;pointer=[0,0,0,0];lastPoint=null;step();paint();
@@ -337,6 +391,11 @@ function frame(now){
       const x=Math.max(0,Math.min(1,(time-.4)/3.2));
       setGoal(x*x*(3-2*x));
     }
+    if(cycle&&layers){
+      backgroundTime+=1/60;
+      setPhase(Math.min(4,Math.max(0,(backgroundTime-2)/3)));
+      if(phase===4){cycle=false;labels()}
+    }
     engine.step();acc-=1/60;
   }
   engine.paint();
@@ -348,12 +407,12 @@ function frame(now){
   request=requestAnimationFrame(frame);
 }
 function reset(){
-  auto=true;setGoal(0);engine?.reset();schedule();labels();
+  auto=true;cycle=true;backgroundTime=0;setPhase(0);setGoal(0);engine?.reset();schedule();labels();
 }
 function fallback(note){
   engine?.dispose();engine=null;reason=note;schedule();
   canvas.hidden=true;$('still').hidden=false;
-  [...modes,$('amount'),$('pause'),$('reset')].forEach(el=>el.disabled=true);
+  [...modes,$('layers'),$('amount'),$('pause'),$('reset')].forEach(el=>el.disabled=true);
   labels();
 }
 function init(){
@@ -370,11 +429,28 @@ function init(){
   try{
     engine=createEngine(gl,canvas.width,canvas.height);
     canvas.hidden=false;$('still').hidden=true;
-    [...modes,$('amount'),$('pause'),$('reset')].forEach(el=>el.disabled=false);
+    [...modes,$('layers'),$('amount'),$('pause'),$('reset')].forEach(el=>el.disabled=false);
     reset();
     if(gl.getError()!==gl.NO_ERROR)throw Error('render');
   }catch(error){console.error(error);fallback('Renderer error')}
 }
+function setPhase(next){
+  phase=next;
+  $('phase').value=Math.round(phase*100);
+  $('phaseValue').textContent=Math.round(phase*25)+'%';
+}
+$('phase').oninput=e=>{
+  cycle=false;setPhase(Number(e.target.value)/100);labels();engine?.paint();
+};
+$('layers').onclick=()=>{layers=!layers;labels();engine?.paint()};
+$('cycle').onclick=()=>{
+  cycle=!cycle;
+  if(cycle){
+    backgroundTime=phase>=4?0:2+3*phase;
+    paused=false;schedule();
+  }
+  labels();
+};
 modes.forEach((button,i)=>button.onclick=()=>{mode=i;paused=false;reset()});
 $('pause').onclick=()=>{paused=!paused;lastPoint=null;schedule();labels()};
 $('reset').onclick=()=>{paused=false;reset()};

@@ -1,6 +1,6 @@
 {
   "id": "flow-studio",
-  "version": "0.2.0-lab",
+  "version": "0.3.0-lab",
   "status": "experimental",
   "entry": "gpu.html",
   "implementation": "Standalone WebGL2, fixed 1/60 s, 4 substeps maximum, SDF text target, independent RG16F velocity and dye",
@@ -13,23 +13,25 @@
     "pause",
     "replay",
     "language",
-    "theme"
+    "theme",
+    "background-toggle",
+    "background-progress",
+    "background-auto"
   ],
   "layers": [
-    "paper",
+    "independent-fluid-background",
     "text-dye",
     "optional-hold-edge",
     "DOM"
   ],
   "limitations": [
     "experimental, pending browser and device validation",
-    "no independent physical background",
     "no production integration"
   ],
   "next": [
     "browser and device validation",
     "independent review",
-    "separate fluid background"
+    "scroll direction"
   ],
   "baseline": {
     "entry": "index.html",
