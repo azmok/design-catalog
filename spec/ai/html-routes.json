@@ -53,9 +53,9 @@
     "motion": {
       "title": "流体の動きを検証する", "kit": "Flow Studio",
       "when": "文字への収束やスクロール演出を本番への移植前に試したい。",
-      "how": "6章の流れはCPU版、文字の誘導方式はGPU実験版で比べる。",
+      "how": "6章の文字と背景は6章版、誘導方式はGPU実験版で確認。CPU版は比較用。",
       "check": "逆操作、省モーション、描画できない場合の表示と実機での負荷を確認する。",
-      "files": {"仕様": "apps/flow-studio/projects/noe-shiftica/SPEC.md", "CPU版": "apps/flow-studio/index.html", "GPU実験版": "apps/flow-studio/gpu.html", "進捗": "apps/flow-studio/plan.html"}
+      "files": {"仕様": "apps/flow-studio/projects/noe-shiftica/SPEC.md", "6章版": "apps/flow-studio/index.html", "CPU版": "apps/flow-studio/cpu.html", "GPU実験版": "apps/flow-studio/gpu.html", "進捗": "apps/flow-studio/plan.html"}
     }
   }
 }

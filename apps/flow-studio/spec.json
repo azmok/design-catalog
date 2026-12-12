@@ -1,31 +1,24 @@
 {
   "id": "flow-studio",
-  "version": "0.4.0-lab",
+  "version": "0.4.1-story",
   "status": "experimental",
-  "entry": "gpu.html",
+  "entry": "index.html",
   "implementation": "Standalone WebGL2, fixed 1/60 s, 4 substeps maximum, SDF text target, independent RG16F velocity and dye",
   "project": "projects/noe-shiftica",
   "controls": [
-    "text",
-    "A/B/C/A+",
-    "convergence",
+    "scroll",
+    "scrub",
     "pointer",
     "pause",
-    "replay",
+    "reset",
     "language",
-    "theme",
-    "background-toggle",
-    "background-progress",
-    "background-auto",
-    "scroll-follow",
-    "reduced-motion-lock",
-    "quality-240",
-    "timing-240"
+    "control-theme",
+    "still-lock"
   ],
   "layers": [
     "independent-fluid-background",
-    "text-dye",
-    "optional-hold-edge",
+    "chapter-geometry",
+    "density-dye",
     "DOM"
   ],
   "limitations": [
@@ -35,10 +28,10 @@
   "next": [
     "browser and device validation",
     "independent review",
-    "multi-scene integration"
+    "mobile performance"
   ],
   "baseline": {
-    "entry": "index.html",
+    "entry": "cpu.html",
     "version": "0.1.0",
     "implementation": "standalone HTML / Canvas 2D / CPU fluid",
     "controls": [
@@ -57,5 +50,33 @@
       "text-dye",
       "DOM"
     ]
-  }
+  },
+  "lab": {
+    "entry": "gpu.html",
+    "controls": [
+      "text",
+      "A/B/C/A+",
+      "convergence",
+      "pointer",
+      "pause",
+      "replay",
+      "language",
+      "theme",
+      "background-toggle",
+      "background-progress",
+      "background-auto",
+      "scroll-follow",
+      "reduced-motion-lock",
+      "quality-240",
+      "timing-240"
+    ]
+  },
+  "chapters": [
+    "CHAOS",
+    "EMERGENCE",
+    "STRUCTURE",
+    "INTELLIGENCE",
+    "EXPRESSION",
+    "UNITY"
+  ]
 }

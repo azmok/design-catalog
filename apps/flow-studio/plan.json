@@ -1,29 +1,30 @@
 {
   "title": "Flow Studio",
   "group": "Noe Shiftica / Research & Development",
-  "version": "v0.4 lab",
-  "updated": "2026-12-13 04:23 JST",
+  "version": "v0.4.1 story",
+  "updated": "2026-12-13 04:37 JST",
   "description": "混沌から意味へ。二層の流体でつなぐ、ひとつのスクロール体験。",
-  "headline": "スクロールで文字と背景を操作。初期表示は B・Density。",
+  "headline": "スクロールに合わせて文字と背景が6章をつなぐ。",
   "links": {
+    "6章版": "index.html",
     "GPU実験版": "gpu.html",
-    "CPU版": "index.html",
+    "CPU版": "cpu.html",
     "仕様書": "projects/noe-shiftica/SPEC.md"
   },
-  "available": "上下スクロール、静止画固定、A/B/C/A+ の比較、形状と負荷の個別計測。",
-  "pending": "iPhone・Android実機での操作と速度、独立レビュー、6章と立体形状の統合。",
+  "available": "6章版は Density の文字と独立した背景流体を全画面で表示する。実験版では4方式の比較と負荷計測ができる。",
+  "pending": "実機での操作と速度、独立レビュー、立体形状、本番移植。",
   "issue": "A+ は一部の線が途切れる。CPU の前景も実機再確認待ち。",
   "team": [
     [
       "Gやん / GPT",
-      "v0.4 の実装とソフトウェア描画の検証。"
+      "6章版・GPU実験版の実装、ソフトウェア描画での比較。"
     ],
     [
       "クラやん / Claude",
       "現行 A と比較条件をレビュー済み。v0.4 独立レビュー待ち。"
     ]
   ],
-  "evidence": "Node 10件成功。Mesa 390×412 の240ステップ後のIoUはB 97.0%、A 93.6%、A+ 75.1%。実機速度は未測定。",
+  "evidence": "Node 16件成功。Mesa 390×844 と 1280×800 で6章・中間5地点・逆方向2地点の描画を確認。ブラウザUIと実機速度は未確認。",
   "sources": {
     "タスク": "projects/noe-shiftica/TASKS.md",
     "引き継ぎ": "projects/noe-shiftica/HANDOFF.md",
@@ -33,7 +34,8 @@
     "背景の検証": "projects/noe-shiftica/reviews/2026-12-13-background.md",
     "省モーションの検証": "projects/noe-shiftica/reviews/2026-12-13-motion.md",
     "前景の確認": "projects/noe-shiftica/reviews/2026-12-13-visibility.md",
-    "スクロール検証": "projects/noe-shiftica/reviews/2026-12-13-scroll.md"
+    "スクロール検証": "projects/noe-shiftica/reviews/2026-12-13-scroll.md",
+    "6章の検証": "projects/noe-shiftica/reviews/2026-12-13-story.md"
   },
   "stages": [
     {
@@ -61,7 +63,7 @@
       "id": "0.4",
       "title": "スクロール演出",
       "state": "active",
-      "implementation": "標準スクロールで文字と背景の目標を更新。停止後は描画を休止。6章への適用は未実施。",
+      "implementation": "6章の見出しと背景を通常スクロールに連動。速度場と色素を維持して文字の距離場を交換する。",
       "acceptance": "逆スクロール、途中アクセス、高速ジャンプ、保持中の可読性。"
     },
     {
@@ -143,5 +145,5 @@
     ],
     "note": "背景色は暫定。視覚基準は絵コンテ05。原寸画像は未共有。"
   },
-  "next": "Densityのスクロールと逆操作を実機確認し、同じ画面サイズで描画負荷を比較する。"
+  "next": "iPhone Safari で最初のスクロール、章の境界、画面回転、逆操作を確認する。"
 }
