@@ -5,9 +5,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "最初の1〜2文で、何が起きたか・どうなったかを言い切る。",
     "when": "毎回の先頭",
-    "why": "",
+    "why": "結論が後ろにあると、読み手は全部読むまで何の話か分からない。途中で読むのをやめた人には結論が届かない。",
     "facets": {
       "page_type": [
         "report"
@@ -32,9 +32,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "大事な数字を1〜4個、何の数字か・比べる相手と一緒に大きく見せる。",
     "when": "大事な数字が1〜4個",
-    "why": "",
+    "why": "数字が文の中に埋もれると、一番大事な量が読み飛ばされる。比べる相手が無いと、良いのか悪いのか判断できない。",
     "facets": {
       "page_type": [
         "report"
@@ -59,9 +59,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "element",
-    "summary": "",
+    "summary": "初めて出る言葉を、その場で短く言い換える。",
     "when": "初めて出る言葉",
-    "why": "",
+    "why": "知らない言葉で止まると、その先が読まれない。調べに行かせると、読み手の流れが切れる。",
     "facets": {
       "page_type": [
         "report"
@@ -86,9 +86,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "人の言葉や元の文を、誰のどこの言葉かと一緒に、そのまま見せる。",
     "when": "人の言葉・元の文を正確に見せる",
-    "why": "",
+    "why": "言い換えると意味がずれ、どこまでが元の言葉か分からなくなる。出どころが無いと確かめられない。",
     "facets": {
       "page_type": [
         "report"
@@ -113,9 +113,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "相手がこれからやることを、番号つきで動詞から書く。無ければ「やることなし」と書く。",
     "when": "相手がやることが1〜5個",
-    "why": "",
+    "why": "やることが文の中に散らばると、やり忘れが出る。無いことを書かないと、読み手は探し続ける。",
     "facets": {
       "page_type": [
         "report"
@@ -140,9 +140,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "相手が1つずつ済ませて印を付けていく作業の一覧。",
     "when": "相手が1つずつ済ませて印を付けていく",
-    "why": "",
+    "why": "どこまで済んだかを覚えておく場所が無いと、抜けや二度手間が出る。",
     "facets": {
       "page_type": [
         "report"
@@ -167,9 +167,9 @@
     "pillar": "info",
     "branch": "UI 要素",
     "granularity": "component",
-    "summary": "",
+    "summary": "選んでほしいことを1〜2問、選択肢とおすすめの理由を添えて聞く。",
     "when": "選んでほしいことがある",
-    "why": "",
+    "why": "聞きたいことが文の中に埋もれると、返事が来ないか、何に答えたのか分からない返事になる。",
     "facets": {
       "page_type": [
         "report"
@@ -200,9 +200,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "順番の無い事実を2〜7個、「要点：一言」で並べる。",
     "when": "順番の無い事実",
-    "why": "",
+    "why": "並列の事実を1つの段落に詰めると、いくつあるのか、どれが要点か分からない。",
     "facets": {
       "page_type": [
         "report"
@@ -227,9 +227,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "名前・一言・説明・リンクを同じ形で並べた一覧。",
     "when": "名前＋一言＋説明＋リンク",
-    "why": "",
+    "why": "項目ごとに書き方が違うと見比べられない。同じ形にそろえると、目が同じ場所を追うだけで読める。",
     "facets": {
       "page_type": [
         "report"
@@ -254,9 +254,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "1つの物の属性を、左に項目名・右に値で並べる。",
     "when": "1つの物の属性（設定・情報）",
-    "why": "",
+    "why": "設定や情報を文で書くと、欲しい値を探すのに全部読む必要がある。",
     "facets": {
       "page_type": [
         "report"
@@ -281,9 +281,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "同じ重さの題と一言を、2〜6個の格子に並べる。",
     "when": "同じ重さの題と一言を並べる",
-    "why": "",
+    "why": "重さが同じものを縦に並べると、上にあるものほど大事に見えてしまう。",
     "facets": {
       "page_type": [
         "report"
@@ -308,9 +308,9 @@
     "pillar": "info",
     "branch": "UI 要素",
     "granularity": "element",
-    "summary": "",
+    "summary": "種類や状態を、一言の札で項目に付ける。",
     "when": "種類・状態を一言で",
-    "why": "",
+    "why": "状態が文の中にあると一覧で拾えない。色だけで表すと、色が見分けにくい人に伝わらない。",
     "facets": {
       "page_type": [
         "report"
@@ -335,9 +335,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "まだ片付いていないことを、番号・理由・次に誰が何をするかと一緒に並べる。",
     "when": "まだ片付いていないこと",
-    "why": "",
+    "why": "残りが報告の中に散らばると、誰も拾わずに忘れられる。番号が無いと、話すときに指せない。",
     "facets": {
       "page_type": [
         "report"
@@ -362,9 +362,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "これから誰かがやる順番を、段ごとに「何をする」＋一言で書く。",
     "when": "やり方（これから誰かがやる順番）",
-    "why": "",
+    "why": "順番のある作業を箇条書きにすると、順番を間違えたり、飛ばしたりする。",
     "facets": {
       "page_type": [
         "report"
@@ -389,9 +389,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "いつ何が起きたか・起きるかを、日時を先頭にして並べる。",
     "when": "いつ何が起きたか・起きるか（日時が主役）",
-    "why": "",
+    "why": "日時が主役の出来事を文で書くと、前後関係と間隔がつかめない。",
     "facets": {
       "page_type": [
         "report"
@@ -416,9 +416,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "これからの段階を、名前と中身、今どこかと一緒に並べる。",
     "when": "これからの段階",
-    "why": "",
+    "why": "段階が見えないと、今どこにいて、あと何が残っているかが分からない。",
     "facets": {
       "page_type": [
         "report"
@@ -443,9 +443,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "作業や確認の状態を、印と文字で1つずつ示す。",
     "when": "作業・確認の状態",
-    "why": "",
+    "why": "何を確かめて何を確かめていないかが分からないと、済んでいないものを済んだと思ってしまう。",
     "facets": {
       "page_type": [
         "report"
@@ -477,9 +477,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "2つ以上のものを、2つ以上の点で、行と列にそろえて比べる。",
     "when": "2つ以上を2つ以上の点で比べる",
-    "why": "",
+    "why": "比べる点がそろっていないと、違いを読み手が頭の中で組み立てることになる。",
     "facets": {
       "page_type": [
         "report"
@@ -504,9 +504,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "変えた所だけを、同じ物差しで「前」と「今」に並べる。",
     "when": "変えた所を見せる",
-    "why": "",
+    "why": "今の状態だけを見せると、何が変わったのか読み手が探す必要がある。",
     "facets": {
       "page_type": [
         "report"
@@ -538,9 +538,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "どれにするか決めてもらうために、選択肢を同じ点で比べ、おすすめと理由を添える。",
     "when": "どれにするか決めてもらう",
-    "why": "",
+    "why": "比べる点がそろっていないか、おすすめが無いと、読み手が決められずに止まる。",
     "facets": {
       "page_type": [
         "report"
@@ -571,9 +571,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "いくつかのものを、そろえた段階（5段階など）と数字で比べる。",
     "when": "何段階かで比べる",
-    "why": "",
+    "why": "物差しがばらばらだと、高い・低いが比べられない。",
     "facets": {
       "page_type": [
         "report"
@@ -598,9 +598,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "数の変化・大きさ・割合・分布・関係を、題を結論にしたグラフで見せる。",
     "when": "数の変化・大きさ・割合・分布・関係",
-    "why": "",
+    "why": "数の並びを表のまま見せると、増えた・減ったなどの形が目に入らない。",
     "facets": {
       "page_type": [
         "report"
@@ -625,9 +625,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "部品のつながりや流れを、名詞の箱と、動きをラベルにした矢印で見せる。",
     "when": "つながりを見せる",
-    "why": "",
+    "why": "仕組みを文だけで書くと、何と何がつながっているかを読み手が頭で描く必要がある。",
     "facets": {
       "page_type": [
         "report"
@@ -652,9 +652,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "3段以上の入れ子（フォルダ・組織・分類）を、段ごとに字下げして見せる。",
     "when": "入れ子を見せる",
-    "why": "",
+    "why": "入れ子を平らに並べると、どれがどれの中にあるのか分からない。",
     "facets": {
       "page_type": [
         "report"
@@ -679,9 +679,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "画面・デザイン・写真を、何を見てほしいかの説明と一緒に見せる。",
     "when": "見た目そのものが中身",
-    "why": "",
+    "why": "見た目のことを言葉だけで伝えると、受け手ごとに違う絵を思い浮かべる。",
     "facets": {
       "page_type": [
         "report"
@@ -706,9 +706,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "2枚以上の画像を、同じ大きさ・同じ向きで格子に並べる。",
     "when": "複数の見た目を並べる",
-    "why": "",
+    "why": "大きさや向きがばらばらだと、画像どうしを見比べられない。",
     "facets": {
       "page_type": [
         "report"
@@ -733,9 +733,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "動きや操作の流れを、長さと見る所（何秒目）と一緒に動画で見せる。",
     "when": "動きそのものが中身",
-    "why": "",
+    "why": "動きは静止画や文では伝わらない。見る所が書いていないと、全部見ないと分からない。",
     "facets": {
       "page_type": [
         "report"
@@ -760,9 +760,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "場所が中身のとき、地図と場所の名前を一緒に見せる。",
     "when": "場所が主役",
-    "why": "",
+    "why": "場所を文だけで書くと、位置関係や距離がつかめない。",
     "facets": {
       "page_type": [
         "report"
@@ -786,9 +786,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "写して使うコードや設定を、言語名つきで一字一句そのまま見せる。",
     "when": "一字一句そのまま使う",
-    "why": "",
+    "why": "文の中に混ぜると、どこからどこまで写せばいいか分からず、写し間違える。",
     "facets": {
       "page_type": [
         "report"
@@ -813,9 +813,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "変えた行を、足した行と消した行が記号でも分かる形で見せる。",
     "when": "変更を行単位で見せる",
-    "why": "",
+    "why": "変更後の全文だけでは、どこを変えたかを読み手が探す必要がある。",
     "facets": {
       "page_type": [
         "report"
@@ -840,9 +840,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "実行の結果を、要る所だけ切り出してそのまま見せる。長いものはたたむ。",
     "when": "実行結果をそのまま見せる",
-    "why": "",
+    "why": "結果を言い換えると確かめられない。全部そのまま出すと、大事な行が埋もれる。",
     "facets": {
       "page_type": [
         "report"
@@ -867,9 +867,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "失敗・未確認・危ないことを、目立つ枠で1〜2個だけ示す。単独では使わず、ほかに付ける。",
     "when": "読み飛ばされると困ること",
-    "why": "",
+    "why": "大事な注意がふつうの文に混ざると読み飛ばされ、あとで困ったことになる。",
     "facets": {
       "page_type": [
         "report"
@@ -893,9 +893,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "読まなくても結論が変わらない長い補足を、開け閉めできる形でたたむ。",
     "when": "長い補足を畳む",
-    "why": "",
+    "why": "補足を全部広げると本文が長くなり、大事な所が埋もれる。消すと、確かめたい人が辿れない。",
     "facets": {
       "page_type": [
         "report"
@@ -919,9 +919,9 @@
     "pillar": "info",
     "branch": "構造（IA）",
     "granularity": "section",
-    "summary": "",
+    "summary": "見出しが4つ以上の長いページで、見出しをタブにして切り替えられるようにする。最初は「すべて」。",
     "when": "見出しが多いページで移動を助ける",
-    "why": "",
+    "why": "長いページで今どこにいるか・何があるかが見えないと、読みたい所に辿り着けない。",
     "facets": {
       "page_type": [
         "report"
@@ -945,9 +945,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "element",
-    "summary": "",
+    "summary": "元の情報や続きの場所へ、何のリンクか分かる言葉で辿れるようにする。単独では使わず、ほかに付ける。",
     "when": "根拠を辿れるようにする",
-    "why": "",
+    "why": "根拠が辿れないと確かめられない。「こちら」だけのリンクは、行き先が分からない。",
     "facets": {
       "page_type": [
         "report"
@@ -971,9 +971,9 @@
     "pillar": "info",
     "branch": "コンテンツの見せ方",
     "granularity": "component",
-    "summary": "",
+    "summary": "渡すファイルを、名前・種類・大きさ・何に使うかと一緒に示す。",
     "when": "ファイルを渡す",
-    "why": "",
+    "why": "ファイルだけを渡すと、何のファイルで、どう使えばいいかが分からない。",
     "facets": {
       "page_type": [
         "report"

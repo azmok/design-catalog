@@ -1,0 +1,191 @@
+{
+  "raindrop_id": 1955017955,
+  "url": "https://www.rikoutaku.work/about",
+  "captured_at": "2026-12-12 22:15",
+  "views": {
+    "desktop": {
+      "title": "About — Rikoutaku | RI.Studio",
+      "h1": {
+        "font_family": "Inter, \"Noto Sans JP\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "font_size": "319.61px",
+        "font_weight": "500",
+        "line_height": "255.688px",
+        "letter_spacing": "-23.9707px",
+        "text": "About — Rikoutaku\nRikoutaku"
+      },
+      "h2": {
+        "font_family": "Inter, \"Noto Sans JP\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "font_size": "11px",
+        "font_weight": "500",
+        "line_height": "16.5px",
+        "letter_spacing": "0.77px",
+        "text": "INTRODUCTION\nINTRODUCTION"
+      },
+      "p": {
+        "font_family": "Inter, \"Noto Sans JP\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "font_size": "11px",
+        "font_weight": "500",
+        "line_height": "16.5px",
+        "letter_spacing": "0.33px",
+        "text": "(Hello)\n(Hello)"
+      },
+      "body_background": "rgb(240, 240, 247)",
+      "body_color": "rgb(17, 18, 25)",
+      "text_background": "rgb(240, 240, 247)",
+      "page_height": 8920,
+      "headings": [
+        "h1: About — Rikoutaku Rikoutaku",
+        "h2: INTRODUCTION INTRODUCTION",
+        "h2: HOW I THINK HOW I THINK",
+        "h3: 「なぜ」を 見つける。",
+        "h3: 問いを、 設計する。",
+        "h3: 考えを、 触れられる形へ。",
+        "h3: 触れて、確かめて、 育てる。",
+        "h2: Ideas,in practice. Ideas, in practice.",
+        "h3: 不安を、安心のきっかけに。",
+        "h3: 情報を、体験の入り口に。",
+        "h2: A littlemore about me. A little more about me.",
+        "h2: Let’s createtogether. Let’s create together."
+      ],
+      "nav_links": [
+        "RI.Studio",
+        "CONNECT C O N N E C T C O N N E C T ↗",
+        "01HomeHomeHome↗",
+        "02About meAbout meAbout me↗",
+        "03ProjectsProjectsProjects↗",
+        "04ConnectConnectConnect↗",
+        "Home H o m e H o m e",
+        "About me A b o u t m e A b o u t m e",
+        "Projects P r o j e c t s P r o j e c t s"
+      ],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 8920,
+        "frames": 12,
+        "truncated": false,
+        "same_frames": 0.1,
+        "stitched_height": 8920
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 8920,
+          "blank_ratio": 0.287,
+          "same_frames": 0.1,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 8920,
+          "blank_ratio": 0.605
+        },
+        "reduced": {
+          "source_height": 8536,
+          "blank_ratio": 0.441
+        }
+      },
+      "expected_height": 8920,
+      "chosen": {
+        "candidate": "stitched",
+        "reason": "空白の帯 0.29（候補の最小 0.29）",
+        "px": {
+          "width": 720,
+          "height": 4460
+        },
+        "kb": 139,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "About — Rikoutaku | RI.Studio",
+      "h1": {
+        "font_family": "Inter, \"Noto Sans JP\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "font_size": "83.7073px",
+        "font_weight": "500",
+        "line_height": "66.9659px",
+        "letter_spacing": "-6.27805px",
+        "text": "About — Rikoutaku\nRikoutaku"
+      },
+      "h2": {
+        "font_family": "Inter, \"Noto Sans JP\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "font_size": "10px",
+        "font_weight": "500",
+        "line_height": "15px",
+        "letter_spacing": "0.7px",
+        "text": "INTRODUCTION\nINTRODUCTION"
+      },
+      "p": {
+        "font_family": "Inter, \"Noto Sans JP\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "font_size": "11px",
+        "font_weight": "500",
+        "line_height": "16.5px",
+        "letter_spacing": "0.33px",
+        "text": "(Hello)\n(Hello)"
+      },
+      "body_background": "rgb(240, 240, 247)",
+      "body_color": "rgb(17, 18, 25)",
+      "text_background": "rgb(240, 240, 247)",
+      "page_height": 7198,
+      "headings": [
+        "h1: About — Rikoutaku Rikoutaku",
+        "h2: INTRODUCTION INTRODUCTION",
+        "h2: HOW I THINK HOW I THINK",
+        "h3: 「なぜ」を 見つける。",
+        "h3: 問いを、 設計する。",
+        "h3: 考えを、 触れられる形へ。",
+        "h3: 触れて、確かめて、 育てる。",
+        "h2: Ideas,in practice. Ideas, in practice.",
+        "h3: 不安を、安心のきっかけに。",
+        "h3: 情報を、体験の入り口に。",
+        "h2: A littlemore about me. A little more about me.",
+        "h2: Let’s createtogether. Let’s create together."
+      ],
+      "nav_links": [
+        "RI.Studio",
+        "CONNECTCONNECTCONNECT↗",
+        "01HomeHomeHome↗",
+        "02About meAbout meAbout me↗",
+        "03ProjectsProjectsProjects↗",
+        "04ConnectConnectConnect↗",
+        "Home H o m e H o m e",
+        "About me A b o u t m e A b o u t m e",
+        "Projects P r o j e c t s P r o j e c t s"
+      ],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 7198,
+        "frames": 11,
+        "truncated": false,
+        "same_frames": 0.11,
+        "stitched_height": 7198
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 7198,
+          "blank_ratio": 0.256,
+          "same_frames": 0.11,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 7198,
+          "blank_ratio": 0.395
+        },
+        "reduced": {
+          "source_height": 7198,
+          "blank_ratio": 0.387
+        }
+      },
+      "expected_height": 7198,
+      "chosen": {
+        "candidate": "stitched",
+        "reason": "空白の帯 0.26（候補の最小 0.26）",
+        "px": {
+          "width": 390,
+          "height": 7198
+        },
+        "kb": 168,
+        "cropped_at": null
+      }
+    }
+  }
+}

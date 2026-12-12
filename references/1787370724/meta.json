@@ -1,0 +1,141 @@
+{
+  "raindrop_id": 1787370724,
+  "url": "https://marijanapav.com/stamps",
+  "captured_at": "2026-12-12 22:16",
+  "views": {
+    "desktop": {
+      "title": "Marijana Pavlinić / Digital Stamp Collection",
+      "h1": {
+        "font_family": "\"Libertinus Serif\"",
+        "font_size": "16px",
+        "font_weight": "400",
+        "line_height": "24px",
+        "letter_spacing": "normal",
+        "text": "The weight of paper"
+      },
+      "h2": null,
+      "p": {
+        "font_family": "\"Libertinus Serif\"",
+        "font_size": "16px",
+        "font_weight": "400",
+        "line_height": "24px",
+        "letter_spacing": "normal",
+        "text": "Paying homage to my grandpa's lifelong passion for philately, by recreating his "
+      },
+      "body_background": "rgb(245, 245, 244)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "lab(96.5286 -0.0991821 0.364268)",
+      "page_height": 900,
+      "headings": [
+        "h1: The weight of paper"
+      ],
+      "nav_links": [
+        "marijanapav",
+        "digital stamp collection"
+      ],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "none",
+        "scroll_height": 900,
+        "frames": 1,
+        "truncated": false,
+        "same_frames": 0.0,
+        "stitched_height": 900
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 900,
+          "blank_ratio": 0.116,
+          "same_frames": 0.0,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 900,
+          "blank_ratio": 0.116
+        },
+        "reduced": {
+          "source_height": 900,
+          "blank_ratio": 0.107
+        }
+      },
+      "expected_height": 900,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.12（候補の最小 0.11）",
+        "px": {
+          "width": 720,
+          "height": 450
+        },
+        "kb": 24,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "Marijana Pavlinić / Digital Stamp Collection",
+      "h1": {
+        "font_family": "\"Libertinus Serif\"",
+        "font_size": "16px",
+        "font_weight": "400",
+        "line_height": "24px",
+        "letter_spacing": "normal",
+        "text": "The weight of paper"
+      },
+      "h2": null,
+      "p": {
+        "font_family": "\"Libertinus Serif\"",
+        "font_size": "16px",
+        "font_weight": "400",
+        "line_height": "24px",
+        "letter_spacing": "normal",
+        "text": "Paying homage to my grandpa's lifelong passion for philately, by recreating his "
+      },
+      "body_background": "rgb(245, 245, 244)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "lab(96.5286 -0.0991821 0.364268)",
+      "page_height": 844,
+      "headings": [
+        "h1: The weight of paper"
+      ],
+      "nav_links": [
+        "marijanapav",
+        "digital stamp collection"
+      ],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "none",
+        "scroll_height": 844,
+        "frames": 1,
+        "truncated": false,
+        "same_frames": 0.0,
+        "stitched_height": 844
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 844,
+          "blank_ratio": 0.533,
+          "same_frames": 0.0,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 844,
+          "blank_ratio": 0.533
+        },
+        "reduced": {
+          "source_height": 844,
+          "blank_ratio": 0.533
+        }
+      },
+      "expected_height": 844,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.53（候補の最小 0.53）",
+        "px": {
+          "width": 390,
+          "height": 844
+        },
+        "kb": 26,
+        "cropped_at": null
+      }
+    }
+  }
+}

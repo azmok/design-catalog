@@ -7,7 +7,7 @@
     "todo": "未着手",
     "undecided": "やるか未定"
   },
-  "updated": "2026-12-06",
+  "updated": "2026-12-12",
   "phases": [
     {
       "id": "p0",
@@ -39,8 +39,8 @@
       "id": "p1-info",
       "name": "情報デザイン フェーズ1",
       "pillar": "info",
-      "status": "ready",
-      "owner": "Claude Code",
+      "status": "doing",
+      "owner": "Claude Code（クラやん）",
       "detail": "Raindrop の15件をスクショして読み取り、構造（IA）・レイアウト・セクション・UI 要素の Pattern を作る。既存36件の summary・why を埋める",
       "ref": "prompts/info-design-phase-1.md"
     },

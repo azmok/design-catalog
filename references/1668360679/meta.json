@@ -1,0 +1,209 @@
+{
+  "raindrop_id": 1668360679,
+  "url": "https://www.malvah.co/studio",
+  "captured_at": "2026-12-12 22:17",
+  "views": {
+    "desktop": {
+      "title": "Studio - Malvah",
+      "h1": {
+        "font_family": "\"NeueHaasGroteskText Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font_size": "16px",
+        "font_weight": "400",
+        "line_height": "17.6px",
+        "letter_spacing": "normal",
+        "text": "MADE IN CAPE TOWN, SOUTH AFRICA (CT_SA) _ 2018. JUST ANOTHER DESIGN STUDIO"
+      },
+      "h2": {
+        "font_family": "\"NeueHaasGroteskText Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font_size": "88px",
+        "font_weight": "400",
+        "line_height": "96.8px",
+        "letter_spacing": "normal",
+        "text": "In a continuous state of creative evolution."
+      },
+      "p": {
+        "font_family": "\"NeueHaasGroteskText Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font_size": "12px",
+        "font_weight": "400",
+        "line_height": "13.2px",
+        "letter_spacing": "1.68px",
+        "text": ""
+      },
+      "body_background": "rgba(0, 0, 0, 0)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(0, 0, 0)",
+      "page_height": 13271,
+      "headings": [
+        "h1: MADE IN CAPE TOWN, SOUTH AFRICA (CT_SA) _ 2018. JUST ANOTHER",
+        "h2: In a continuous state of creative evolution.",
+        "h2: Our offering",
+        "h3: Brand Identity",
+        "h3: Digital Design",
+        "h3: Motion",
+        "h2: Small team, big vision.",
+        "h2: Clients",
+        "h2: Gallery",
+        "h2: Awards (46)"
+      ],
+      "nav_links": [
+        "Malvah.",
+        "You're watching the 'null' project. Click to go back to the projects listing.",
+        "Home",
+        "Work",
+        "Studio",
+        "Words",
+        "Contact",
+        "SI_01",
+        "Awwwards",
+        "Instagram",
+        "Behance",
+        "X",
+        "Medium",
+        "LinkedIn",
+        "Dribbble",
+        "YouTube",
+        "Facebook",
+        "Experiment",
+        "Privacy Policy",
+        "Terms of Use"
+      ],
+      "viewport_width": 1440,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 12754,
+        "frames": 18,
+        "truncated": false,
+        "same_frames": 1.0,
+        "stitched_height": 13271
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 13271,
+          "blank_ratio": 0.208,
+          "same_frames": 1.0,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 13271,
+          "blank_ratio": 0.279
+        },
+        "reduced": {
+          "source_height": 13271,
+          "blank_ratio": 0.275
+        }
+      },
+      "expected_height": 13271,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.28（候補の最小 0.28）。外した候補：stitched: コマの100%が同じ絵",
+        "px": {
+          "width": 720,
+          "height": 6635
+        },
+        "kb": 171,
+        "cropped_at": null
+      }
+    },
+    "mobile": {
+      "title": "Studio - Malvah",
+      "h1": {
+        "font_family": "\"NeueHaasGroteskText Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font_size": "14.0282px",
+        "font_weight": "400",
+        "line_height": "15.431px",
+        "letter_spacing": "normal",
+        "text": "MADE IN CAPE TOWN, SOUTH AFRICA (CT_SA) _ 2018. JUST ANOTHER DESIGN STUDIO"
+      },
+      "h2": {
+        "font_family": "\"NeueHaasGroteskText Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font_size": "32.7887px",
+        "font_weight": "400",
+        "line_height": "36.0676px",
+        "letter_spacing": "normal",
+        "text": "In a continuous state of creative evolution."
+      },
+      "p": {
+        "font_family": "\"NeueHaasGroteskText Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font_size": "13.9718px",
+        "font_weight": "400",
+        "line_height": "15.369px",
+        "letter_spacing": "1.95606px",
+        "text": ""
+      },
+      "body_background": "rgba(0, 0, 0, 0)",
+      "body_color": "rgb(0, 0, 0)",
+      "text_background": "rgb(0, 0, 0)",
+      "page_height": 11013,
+      "headings": [
+        "h1: MADE IN CAPE TOWN, SOUTH AFRICA (CT_SA) _ 2018. JUST ANOTHER",
+        "h2: In a continuous state of creative evolution.",
+        "h2: Our offering",
+        "h3: Brand Identity",
+        "h3: Digital Design",
+        "h3: Motion",
+        "h2: Small team, big vision.",
+        "h2: Clients",
+        "h2: Gallery",
+        "h2: Awards (46)"
+      ],
+      "nav_links": [
+        "Malvah.",
+        "You're watching the 'null' project. Click to go back to the projects listing.",
+        "Home",
+        "Work",
+        "Studio",
+        "Words",
+        "Contact",
+        "SI_01",
+        "Awwwards",
+        "Instagram",
+        "Behance",
+        "X",
+        "Medium",
+        "LinkedIn",
+        "Dribbble",
+        "YouTube",
+        "Facebook",
+        "Experiment",
+        "Privacy Policy",
+        "Terms of Use"
+      ],
+      "viewport_width": 390,
+      "stitch": {
+        "scroller": "page",
+        "scroll_height": 10593,
+        "frames": 16,
+        "truncated": false,
+        "same_frames": 1.0,
+        "stitched_height": 11013
+      },
+      "candidates": {
+        "stitched": {
+          "source_height": 11013,
+          "blank_ratio": 0.422,
+          "same_frames": 1.0,
+          "truncated": false
+        },
+        "full": {
+          "source_height": 11013,
+          "blank_ratio": 0.327
+        },
+        "reduced": {
+          "source_height": 11013,
+          "blank_ratio": 0.328
+        }
+      },
+      "expected_height": 11013,
+      "chosen": {
+        "candidate": "full",
+        "reason": "空白の帯 0.33（候補の最小 0.33）。外した候補：stitched: コマの100%が同じ絵",
+        "px": {
+          "width": 390,
+          "height": 11013
+        },
+        "kb": 228,
+        "cropped_at": null
+      }
+    }
+  }
+}
