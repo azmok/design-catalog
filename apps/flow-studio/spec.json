@@ -1,0 +1,37 @@
+{
+  "id": "flow-studio",
+  "version": "0.1.0",
+  "status": "experimental",
+  "entry": "index.html",
+  "implementation": "standalone HTML / Canvas 2D / CPU fluid",
+  "project": "projects/noe-shiftica",
+  "controls": [
+    "scroll",
+    "scrub",
+    "pointer",
+    "pause",
+    "reset",
+    "language",
+    "control-theme"
+  ],
+  "layers": [
+    "base",
+    "procedural-background-wipe",
+    "geometry",
+    "text-dye",
+    "DOM"
+  ],
+  "limitations": [
+    "not WebGL",
+    "not target-force SDF",
+    "not independent physical background fluid",
+    "not production site",
+    "not authenticated editor"
+  ],
+  "next": [
+    "WebGL2 ping-pong",
+    "target force and SDF",
+    "separate fluid background",
+    "mobile Safari tests"
+  ]
+}
