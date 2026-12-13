@@ -11,7 +11,7 @@
 | `swiss/style.json` | スイスの参考（お気に入りの画像の id）・あずまが選んだ配色・先に置いた値（prior）・読める条件 | 直す（正本） |
 | `swiss/corpus.json` | 参考から抜き出した色・面積・役割（紙・墨・強い色）。画像は持たない | 直さない（生成物） |
 | `swiss/model.json` | corpus から数えた分布（AI はこれを読む） | 直さない（生成物） |
-| `swiss/index.html` | 見本帳：作る・点数・抽象化の中身 | 直さない（生成物。元は `_src/template.html`） |
+| `swiss/index.html` | 見本帳：作る・点数・プレビュー（ポスター 10種・図形 18種・記事の文字組み・画面の部品のタブ）・抽象化の中身 | 直さない（生成物。元は `_src/template.html`） |
 
 ```sh
 python plugins/color-kit/_src/build.py          # 作り直す（Color Studio を直したとき・参考を足したとき）
@@ -38,7 +38,7 @@ eng.toFormKit(p);      // Form Kit の tokens
 
 - **お気に入りの画像**：`design-systems/visual-design/favorite-forms/references/F11.jpg` のように置き、`plugins/form-kit/form-kit.js` の `REFS` に1行、`swiss/style.json` の `refs` に id を足して `build.py` を流す。
 - **選んだ配色**：`swiss/style.json` の `chosen` に1件（紙・墨・強い色・重み）。
-- **たくさん集める**：[`prompts/color-kit-swiss-corpus.md`](../../prompts/color-kit-swiss-corpus.md) を CLI で流す（チャットの作業場所は外のサイトにつながらない）。
+- **最近の作品で作り直す・見本の組を作る**：[`prompts/color-kit-swiss-recent.md`](../../prompts/color-kit-swiss-recent.md) を CLI で流す（2023年以降の受賞作・最新のスイス・スタイル。チャットの作業場所は外のサイトにつながらない）。前の `color-kit-swiss-corpus.md` は使わない。
 
 ## ほかの流儀を足す
 
@@ -49,3 +49,16 @@ eng.toFormKit(p);      // Form Kit の tokens
 - 参考が 16 件と少ない。分布はまだ prior（先に置いた値）に引っぱられている。
 - 画像から抜くと、細い字は縮めたときに消えるので「墨なし」になることがある（F07・F09）。写真の照明で紙が黄ばむ。
 - 点数は「今の参考にどれだけ近いか」で、良し悪しそのものではない。
+
+## プレビュー（2026-12-13 17:30 クラやん）
+
+配色の札を押すと、その配色で下のプレビューが描き直される。部品は今あるキットを読むだけ（直さない）。
+
+| タブ | 使う部品 | 色の当て方 |
+|---|---|---|
+| ポスター 10種 | Poster Kit（`../poster-kit/poster.js`＋`../texture-kit/texture.js`）。アップロード画像だけの型は出さない。立体タイルは three.js を読まず SVG で描く | background＝紙・foreground＝墨・primary＝主色・secondary＝副色・tertiary/fourth＝主色・副色の淡い段・muted＝墨の段 |
+| 図形 18種 | Form Kit（`../form-kit/form-kit.js`） | `toFormKit` |
+| 記事の文字組み | Swiss Default の題の帯・本文・表・引用・注 | 帯＝副色、帯の上の字＝紙・墨・白で比の高いもの、本文＝墨、句点の印＝主色 |
+| 画面の部品 | ボタン・リンク・札・お知らせ・入力・カード | 主色のボタンの字は、比の高いもの（墨・紙・白・黒） |
+
+役割の決まり：本文の文字は墨。大きい字と印は主色。帯・リンクは副色。
