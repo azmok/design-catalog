@@ -41,8 +41,8 @@ ol{padding-left:1.4em}li::marker{color:var(--accent)}
 <section><p>完了内容、判断が必要な点、検証結果を共有したい。</p><p>結論を先に置き、比較・根拠を分ける。生成は ai-brains の tools/report を使う。</p>
 <p><b>確認　</b>見本の架空データを除き、タブとスワイプを維持する。</p><nav><a href="../../templates/intelligent-report/spec.json">規約</a><a href="../../templates/intelligent-report/index.html">見本</a><a href="../../templates/intelligent-report/README.md">生成の手順</a></nav></section></details>
 <details id="article">
-<summary><small>04</small><span>記事を組む</span><b>Swiss Editorial</b></summary>
-<section><p>長文、見出し、写真、表を読みやすく配置したい。</p><p>ブログの組版を基準に、記事エディターで行長と写真の位置を調整する。</p>
+<summary><small>04</small><span>設計書・記事を組む</span><b>Swiss Editorial</b></summary>
+<section><p>長文、見出し、写真、表を読みやすく配置したい。</p><p>Article Editorの文字・行間・グリッドを共通生成処理で取り込み、長文には目次、比較には表を添える。</p>
 <p><b>確認　</b>端末幅ごとの改行、見出しの孤立、表の横幅を確認する。</p><nav><a href="../../design-systems/visual-design/swiss-design/applications/editorial/blog/style.css">組版</a><a href="../../design-systems/visual-design/swiss-design/applications/editorial/blog/layout.js">配置</a><a href="../../apps/article-editor/index.html">編集</a><a href="../../templates/type-grid-lab/index.html">行長比較</a></nav></section></details>
 <details id="table">
 <summary><small>05</small><span>表で比較する</span><b>Table Fit</b></summary>
@@ -56,7 +56,7 @@ ol{padding-left:1.4em}li::marker{color:var(--accent)}
 <summary><small>07</small><span>流体の動きを検証する</span><b>Flow Studio</b></summary>
 <section><p>文字への収束やスクロール演出を本番への移植前に試したい。</p><p>6章の文字と背景は6章版、誘導方式はGPU実験版で確認。CPU版は比較用。</p>
 <p><b>確認　</b>逆操作、省モーション、描画できない場合の表示と実機での負荷を確認する。</p><nav><a href="../../apps/flow-studio/projects/noe-shiftica/SPEC.md">仕様</a><a href="../../apps/flow-studio/index.html">6章版</a><a href="../../apps/flow-studio/cpu.html">CPU版</a><a href="../../apps/flow-studio/gpu.html">GPU実験版</a><a href="../../apps/flow-studio/plan.html">進捗</a></nav></section></details>
-<h2>共通の設計手順</h2><ol><li>依頼と媒体の仕様を確認</li><li>伝えたい内容の形を選ぶ</li><li>配置・文字・余白を設計</li><li>既存の型や部品を使う</li><li>実際の表示と操作を検証</li></ol><nav><a href="../../spec/ai/SPEC.md">情報構造</a><a href="../../design-systems/visual-design/swiss-design/foundations/README.md">視覚原則</a><a href="../../skills/information-visual-design/README.md">AI別の手順</a><a href="../../skills/information-visual-design/chatgpt/information-visual-design/references/VALIDATION.md">検証項目</a></nav>
+<h2>共通の設計手順</h2><ol><li>依頼・媒体・読者の目的を確認</li><li>伝えたい内容の形を選ぶ</li><li>Article Editorの初期値で配置・文字・余白を設計</li><li>用途別の型と必要なカタログ部品を組み合わせる</li><li>実際の表示と操作を検証</li></ol><nav><a href="../../spec/ai/SPEC.md">情報構造</a><a href="../../spec/ai/design-strategy.md">共通設計指針</a><a href="../../apps/article-editor/index.html">標準の見た目</a><a href="../../scripts/article_html.py">HTML生成</a><a href="../../spec/human/design-strategy.html">設計書の例</a><a href="../../design-systems/visual-design/swiss-design/foundations/README.md">視覚原則</a><a href="../../skills/information-visual-design/README.md">AI別の手順</a><a href="../../skills/information-visual-design/chatgpt/information-visual-design/references/VALIDATION.md">検証項目</a></nav>
 <p><small>複数の用途が重なるときは、ページの主目的をひとつ選び、表や図形を部品として足す。該当しない場合は共通手順から始める。</small></p>
 </main>
 <script>
