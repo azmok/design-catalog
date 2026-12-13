@@ -5,6 +5,7 @@
     "情報構造": "spec/ai/SPEC.md",
     "共通設計指針": "spec/ai/design-strategy.md",
     "標準の見た目": "apps/article-editor/index.html",
+    "Swiss Default の土台": "design-systems/visual-design/swiss-design/default/README.md",
     "HTML生成": "scripts/article_html.py",
     "設計書の例": "spec/human/design-strategy.html",
     "視覚原則": "design-systems/visual-design/swiss-design/foundations/README.md",

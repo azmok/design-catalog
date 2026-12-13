@@ -6,6 +6,8 @@
 
   python scripts/build_apps.py          1. 各アプリの印を plugins/ の正本で埋め直す
                                         2. apps/editorial-studio/index.html を組み立てる
+                                        3. Swiss Default の土台（design-systems/visual-design/swiss-design/default/）を
+                                           Article Editor から書き出す（scripts/swiss_default.py）
   python scripts/build_apps.py --check  書き換えずに比べる。違いがあれば 1 で終わる
 
 印の中と apps/editorial-studio/index.html は手で直さない（流すと消える）。
@@ -128,6 +130,7 @@ def build_editorial(apps):
 
 def main():
     from html_pages import pages
+    from swiss_default import exports
     check = '--check' in sys.argv[1:]
     out = pages()
     for rel, names in APPS.items():
@@ -135,6 +138,7 @@ def main():
     ed = build_editorial(out)
     if ed is not None:
         out['apps/editorial-studio/index.html'] = ed
+    out.update(exports(out))
     bad = []
     for rel, s in out.items():
         cur = read(rel) if os.path.exists(P(rel)) else None
@@ -145,6 +149,7 @@ def main():
             bad.append(rel)
             print('違う', rel)
         else:
+            os.makedirs(os.path.dirname(P(rel)), exist_ok=True)
             with open(P(rel), 'w', encoding='utf-8', newline='') as f:
                 f.write(s)
             print('書いた', rel, len(s.encode('utf-8')), 'bytes')

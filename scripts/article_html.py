@@ -1,10 +1,11 @@
-"""Build a standalone reading page from trusted HTML and the current Article Editor."""
+"""Build a standalone reading page from trusted HTML and the Swiss Default base (exported from Article Editor)."""
 import argparse
 from html import escape, unescape
 from pathlib import Path
 import re
 
-EDITOR = Path(__file__).resolve().parents[1] / 'apps/article-editor/index.html'
+# 土台は Swiss Default の書き出し（正本は apps/article-editor/index.html。scripts/build_apps.py が書き出す）
+DEFAULT = Path(__file__).resolve().parents[1] / 'design-systems/visual-design/swiss-design/default'
 
 
 def one(pattern, source):
@@ -15,46 +16,14 @@ def one(pattern, source):
 
 
 def assets():
-    s = EDITOR.read_text(encoding='utf-8')
-    def block(tag, start):
-        return one('<' + tag + start + r'.*?</' + tag + '>', s)
-
-    styles = [block('style', start) for start in (
-        ' data-export="base">', r'>\s*\.hero\{', r'>\s*\.art\{',
-        ' data-export="layout">', ' data-export="prose">', ' id="noe-css">')]
-    colors = one(r'<style id="article-colors">(.+?)\.site search button,', s)
-    poster_css = one(r'\n(\.hero \.poster svg\{[^\n]+)', s)
-    styles.append('<style>' + colors + poster_css + '</style>')
-    fonts = one(r'(<link rel="preconnect" href="https://fonts.googleapis.com">.*?display=swap"[^>]*>)', s)
-    poster = block('figure', ' class="poster"')
-    defaults = one(r'\n(const DEF=\{primary:[^\n]+;)', s)
-    snap = one(r'\n(function snapSections\(\).*?const snapLater=[^\n]+;)', s)
-    # No editor panels, grid overlay or selection handles on a reading page.
-    snap = snap.replace('&&!inUI(at)', '').replace('pgRender();drawHL();', '')
-    init = """<script>{
-%s
-const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
-%s
-root.dataset.mw=S.lay.mw;root.dataset.mal=S.lay.al;
-root.style.setProperty('--band',S.primary);root.style.setProperty('--or',S.accent);
-root.style.setProperty('--gr',grVal(S.primary));
-article.parentElement.style.setProperty('--m',S.lay.m);
-article.style.setProperty('--fhm',S.lay.h);
-window.swissTypeState=()=>S.lay;
-window.swissTypeGrid=v=>{if(S.lay.gridSync)S.pg.B=v.q};
-%s
-%s
-window.swissTypeRefresh=snapLater;
-addEventListener('load',snapLater);
-}</script>""" % (defaults, one(r'\n(const grVal=[^\n]+;)', s), one(r'\n(const r2=[^\n]+;)', s), snap)
-    scripts = [init, block('script', r'>\s*/\* ---------- figures:'),
-               block('script', ' data-plugin="table-fit">'),
-               block('script', r'>/\* 表：plugins/table-fit'), block('script', ' id="swiss-type">')]
-    return fonts + '\n'.join(styles), poster, '\n'.join(scripts)
+    """head.html（フォント＋CSS＋JS）と、記事の型の冒頭の図"""
+    head = (DEFAULT / 'head.html').read_text(encoding='utf-8')
+    poster = (DEFAULT / 'hero-poster.html').read_text(encoding='utf-8').strip()
+    return head.strip(), poster
 
 
 def page(title, subtitle, body, css=''):
-    head, poster, scripts = assets()
+    head, poster = assets()
     links = []
     for key, heading in re.findall(r'<section id="([^"]+)"[^>]*>\s*<h2[^>]*>(.*?)</h2>', body, re.S):
         label = escape(unescape(re.sub('<[^>]+>', '', heading)))
@@ -77,7 +46,6 @@ def page(title, subtitle, body, css=''):
 <hgroup><h1>{escape(title)}<span>.</span></h1><p>{escape(subtitle)}</p></hgroup>{poster}</div></header>
 <main class="wrap g12 art" id="main">{toc}
 <article class="prose" id="article">{body}</article></main>
-{scripts}
 <script>{{
 const links=[...document.querySelectorAll('.toc a')];
 function mark(){{

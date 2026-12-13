@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design Strategy</title>
+<!-- Swiss Default（生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない）。<head> に丸ごと貼る。使い方：README.md -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet"><style data-export="base">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="swiss-default">
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。フォントは head.html の link（または同じ link をページに置く） */
+/* ===== base：変数・文字の段階・グリッドの土台 ===== */
 /* VOICE  everyday reading — calm, exact; one loud orange point per screen
    IDEA   a Neue Grafik article spread on the web: 12 columns, text in 6, notes in 3, a hanging rail in 3; every vertical measure a multiple of 14px
    PICTURE the deep-sea-green title band with an orange circle and white grid bars (a Swiss poster), then the grid itself as a figure
@@ -27,8 +31,7 @@ html{font-size:var(--fs,16px)}
 :root{--fz11:0.6567rem;--fz12:0.7164rem;--fz13:0.7761rem;--fz13_5:0.8060rem;--fz14:0.8358rem;--fz15:0.8955rem;--fz16:0.9552rem;--fz20:1.1940rem;--fz22:1.3134rem;--fz30:1.7910rem;--fz40:2.3881rem;--fz84:5.0149rem;}
 @media(min-width:701px) and (max-width:1100px){:root{--fz11:0.6875rem;--fz12:0.7500rem;--fz13:0.8125rem;--fz13_5:0.8438rem;--fz14:0.8750rem;--fz15:0.9375rem;--fz16:1.0000rem;--fz20:1.2500rem;--fz22:1.3750rem;--fz30:1.8750rem;--fz40:2.5000rem;--fz84:5.2500rem;}}
 @media(max-width:700px){:root{--fz11:0.7586rem;--fz12:0.8276rem;--fz13:0.8966rem;--fz13_5:0.9310rem;--fz14:0.9655rem;--fz15:1.0345rem;--fz16:1.1034rem;--fz20:1.3793rem;--fz22:1.5172rem;--fz30:2.0690rem;--fz40:2.7586rem;--fz84:5.7931rem;}}
-</style>
-<style>
+/* ===== 題の帯（.hero） ===== */
 .hero{background:var(--band);color:#fff;padding-block:var(--B) calc(var(--B)*3)}
 .hero .g12{row-gap:var(--B)}
 .crumb{grid-column:1/-1}
@@ -48,8 +51,7 @@ html{font-size:var(--fs,16px)}
 .hmeta dd{margin:0;font-weight:700;font-size:var(--fz14);color:#fff;font-variant-numeric:tabular-nums}
 .sample{grid-column:1/-1;font-size:var(--fz12);line-height:21px;opacity:.6;margin:0}
 @media(max-width:900px){.hero hgroup,.hmeta{grid-column:1/-1}.poster{grid-column:1/-1;grid-row:auto;height:220px;min-height:0}}
-</style>
-<style>
+/* ===== 記事の段組み（.art・目次・本文の段） ===== */
 .art{padding-block:calc(var(--B)*3) calc(var(--B)*2);align-items:start}
 .rail{grid-column:1/4;position:sticky;top:var(--B);font:500 var(--fz13)/21px var(--lat)}
 .rail h2{font:700 var(--fz13)/21px var(--lat);margin:0 0 var(--b);color:var(--mute);letter-spacing:0}
@@ -68,8 +70,7 @@ html{font-size:var(--fs,16px)}
 @media(max-width:1100px){.rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}.toc ol{columns:2;column-gap:var(--G)}.prose{grid-column:1/9}}
 @media(max-width:700px){.prose{grid-column:1/-1}.toc ol{columns:1}}
 @media(min-width:701px) and (max-width:1100px){.rail,.prose{grid-column:3/11}}
-</style>
-<style data-export="layout">
+/* ===== layout：行長とメディアの幅 ===== */
 /* ---------- layout: text measure in em, media width in % of the window ---------- */
 /* 本文の行長は em（和文 1em ≒ 1字）。メディア（図・画像・動画・コード・表）は、画面の向きに関係なく
    「画面の幅の data-mw %」。本文の左端から右へ広げ（data-mal="center" なら本文の中心に）、右端は近い段の端にそろえる。
@@ -96,8 +97,7 @@ html{font-size:var(--fs,16px)}
 .prose figure :is(img,video,canvas,iframe,svg){width:100%;max-width:none}
 .prose figure picture{width:100%}
 .prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
-</style>
-<style data-export="prose">
+/* ===== prose：本文の要素（見出し・表・注・コード…） ===== */
 /* ---------- prose: every element on the 14px half-line ---------- */
 .prose>*:first-child{margin-top:0}
 .prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}.prose .lead{margin:0 0 var(--B);hanging-punctuation:allow-end}
@@ -187,243 +187,28 @@ details:not(.grp)>summary::after{content:"+";font:500 var(--fz20)/1 var(--lat);t
 details:not(.grp)[open]>summary::after{content:"−"}
 details:not(.grp)>*:not(summary){margin-top:0}
 details:not(.grp)>p:last-child{margin-bottom:var(--b)}
+/* ===== 取り込んだ記事（Noe）の図・表・コードの受け皿 ===== */
+.site nav,.site search,.hero .crumb,.hero .sample{display:none!important}.prose figure img{display:block;max-width:100%;height:auto}.prose figure video{display:block;width:100%;height:auto}.noe-table{overflow-x:auto;margin:0 0 28px}.noe-table table{border-collapse:collapse;width:100%;font-size:14px}.noe-table th,.noe-table td{border-bottom:1px solid var(--hair,#ddd);padding:8px 10px;text-align:left;vertical-align:top}.prose pre{overflow-x:auto;white-space:pre-wrap}
+/* ===== 色の役割を帯・冒頭の図へ ===== */
+.hero,.foot{color:var(--on-band,#fff)}.hero .crumb a,.hero .hmeta dd,.hero hgroup p,.foot .mark,.foot a,.foot small{color:var(--on-band,#fff)}.hero .crumb a{opacity:1}.hero h1 span{color:var(--hero-accent,var(--or))}.hero .poster svg [fill="#fff"]{fill:var(--on-band,#fff)}.hero .poster svg [stroke="#fff"]{stroke:var(--on-band,#fff)}.hero .poster svg circle{fill:var(--secondary,var(--or))}.hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}
+/* ===== 配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る ===== */
+:root{--band:#075056;--or:#FF5B04;--gr:light-dark(var(--band), color-mix(in srgb, var(--band) 45%, #ffffff))}
 </style>
-<style id="noe-css">.site nav,.site search,.hero .crumb,.hero .sample{display:none!important}.prose figure img{display:block;max-width:100%;height:auto}.prose figure video{display:block;width:100%;height:auto}.noe-table{overflow-x:auto;margin:0 0 28px}.noe-table table{border-collapse:collapse;width:100%;font-size:14px}.noe-table th,.noe-table td{border-bottom:1px solid var(--hair,#ddd);padding:8px 10px;text-align:left;vertical-align:top}.prose pre{overflow-x:auto;white-space:pre-wrap}</style>
-<style>.hero,.foot{color:var(--on-band,#fff)}.hero .crumb a,.hero .hmeta dd,.hero hgroup p,.foot .mark,.foot a,.foot small{color:var(--on-band,#fff)}.hero .crumb a{opacity:1}.hero h1 span{color:var(--hero-accent,var(--or))}.hero .poster svg [fill="#fff"]{fill:var(--on-band,#fff)}.hero .poster svg [stroke="#fff"]{stroke:var(--on-band,#fff)}.hero .poster svg circle{fill:var(--secondary,var(--or))}.hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}</style>
-<style>
-@media(min-width:901px){.hero .poster{grid-row:1/2}}
-@media(max-width:900px){.hero .poster svg{height:100%}}
-.hero h1,.prose,.toc{overflow-wrap:anywhere}
-.toc li{break-inside:avoid}
-@media print{.rail,.poster{display:none}.hero,.hero hgroup p{background:white;color:black}.prose{grid-column:1/-1}tr,h2,h3{break-inside:avoid}}
-</style>
-<style id="page-css">
-.prose aside{max-width:var(--measure);padding:var(--B) var(--b);background:var(--soft);margin-block:var(--B);break-inside:avoid}
-.prose aside small{font:700 var(--fz13)/21px var(--lat);color:var(--gr)}
-.prose aside b{display:block;font:700 var(--fz20)/var(--h3-line) var(--jp);margin-block:var(--b)}
-.prose aside p:last-child{margin:0}
-.prose .paper{background:#f6f2eb;color:#27231c;font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif}
-.prose .paper small{color:#71532d}
-.warning{border-left:3px solid #866632;padding-left:var(--b)}
-.ink{display:inline-block;padding:var(--b) var(--B);background:#302c25;color:white}
-.panel{margin-top:var(--b);padding:var(--b);background:white;border:1px solid #dcd6cf}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--b)/3);margin-block:var(--b)}
-.grid span,.list{background:var(--bg);padding:var(--b) 0;text-align:center;font-size:var(--fz14)}
-.list{display:flex;justify-content:space-between;flex-wrap:wrap;padding:calc(var(--b)/2) var(--b);margin-top:2px}
-.compare tbody td:first-child{font-weight:700}
-/* Form Kit 0.2.0 / arc-module, seed 23. Théâtre Duo 01 / Riso Federal. */
-:root{--paper:#F4F1EA;--ink:#2F4472;--primary:#F15060;--secondary:#3D5588;--tertiary:#DCE1EC;--fourth:#A9B3C9;--onPrimary:#10182E;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%232F4472%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%232F4472%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23F15060%22/%3E%3C/svg%3E")}
-:root[data-theme=dark]{--paper:#18213A;--ink:#F4F1EA;--primary:#FF6B78;--secondary:#8FA3D1;--tertiary:#26324F;--fourth:#46557A;--onPrimary:#18213A;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%2318213A%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--paper:#18213A;--ink:#F4F1EA;--primary:#FF6B78;--secondary:#8FA3D1;--tertiary:#26324F;--fourth:#46557A;--onPrimary:#18213A;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%2318213A%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3C/svg%3E")}}
-
-:root{--bg:var(--paper);--gr:var(--ink)!important;--or:var(--primary)!important;--hair:var(--fourth);--soft:var(--tertiary);--mute:var(--secondary)}
-.hero{background:var(--paper);color:var(--ink);padding:var(--B) 0 0}
-.hero .g12{align-items:center;border-bottom:2px solid;padding-bottom:var(--B)}
-.hero .g12:before{content:"DESIGN CATALOG   /   006";white-space:pre;grid-column:1/-1;border-top:3px solid;padding-top:var(--b);font:700 var(--fz13)/1.4 var(--lat);letter-spacing:.07em}
-.hero hgroup{grid-column:1/8;grid-row:2}
-.hero h1{font:800 clamp(54px,9.3vw,132px)/.89 var(--lat);letter-spacing:-.055em;max-width:4.2em;overflow-wrap:normal}
-.hero h1 span{color:var(--primary)}
-.hero hgroup p{color:var(--ink);font:500 var(--fz16)/var(--B) var(--jp);max-width:24em;text-wrap:pretty}
-.hero .poster{grid-column:8/-1;grid-row:2;aspect-ratio:3/2;height:auto;min-height:0;align-self:center;margin:0;background:var(--artwork) center/contain no-repeat}
-.hero .poster svg{display:none}
-#design-strategy{counter-reset:chapter}
-.level2{counter-increment:chapter}
-.level2>h2{border-top:2px solid var(--ink);padding-top:var(--b)}
-.level2>h2:before{content:counter(chapter,decimal-leading-zero);display:block;color:var(--secondary);font:700 var(--fz14)/var(--B) var(--lat);letter-spacing:.04em}
-.level2>h2:after{content:"";display:block;background:var(--primary);width:1.4em;height:5px;margin-top:var(--b)}
-.prose .lead strong{display:block;margin-bottom:var(--b)}
-.prose .lead{max-width:28em}
-#rules ol{list-style:none;padding:0;counter-reset:rule}
-#rules li{position:relative;counter-increment:rule;border-top:1px solid var(--hair);padding:var(--b) 0 var(--b) 2.6em}
-#rules li:before{content:counter(rule,decimal-leading-zero);position:absolute;left:0;font:700 var(--fz20)/var(--B) var(--lat)}
-#rules strong{display:block}
-.prose aside{border-top:4px solid var(--primary)}
-.prose aside.paper{border-color:#866632}
-.toc a.on{color:var(--ink)}
-@media(max-width:700px){
-.hero hgroup{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:58% 42%;align-items:center}
-.hero h1{font-size:clamp(42px,11.9vw,82px)}
-.hero hgroup p{grid-column:1/-1;max-width:none;margin-top:var(--B)}
-.hero .poster{grid-column:1/-1;grid-row:2;align-self:start;justify-self:end;width:40%}
-.hero .g12{padding-bottom:var(--b)}
-.art{padding-top:var(--B)}
-}
-</style></head>
-<body><header class="hero" id="top"><div class="wrap g12">
-<hgroup><h1>Design Strategy<span>.</span></h1><p>情報デザインと視覚デザインの共通設計指針　｜　2026年12月13日 承認</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
-<main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#purpose">目的から設計判断へ</a></li><li><a href="#rules">どの表現でも守る5原則</a></li><li><a href="#adjust">説明の調整と見直し</a></li><li><a href="#tutorial">具体例1　初めての書き出し</a></li><li><a href="#map">具体例2　Project Mapで次の担当を見つける</a></li><li><a href="#test">検証と採用</a></li></ol></nav></aside>
-<article class="prose" id="article"><div id="design-strategy">
-<p class="lead"><strong>誰が、どんな状況で、何を判断できれば成功か。</strong>
-その答えを、情報を選ぶ人と見た目を作る人で共有する。たとえば「上質な初心者向けガイド」なら、初めての人が操作を完了できることと、落ち着いた印象を受けることの両方を確かめる。</p>
-<section id="purpose" class="level2">
-<h2>目的から設計判断へ</h2>
-<p>Design Strategy を Information Design と Visual Design
-に共通する上位の指針として使う。設計を始める順序は自由。意味の変更は情報設計の記録に戻し、見た目の提案と合わせて検討する。</p>
-<div class="tbl" tabindex="0" role="region" aria-label="目的から設計判断への対応"><table class="compare">
-<thead>
-<tr class="header">
-<th scope="col">決めること</th>
-<th scope="col">記録する内容</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>目的と読者</td>
-<td>誰が、どの端末で、何を知り、何をするか。前提知識と失敗時の影響も書く。</td>
-</tr>
-<tr class="even">
-<td>優先順位</td>
-<td>最初に気づくべきこと、操作に欠かせないこと、後で読めることを決める。</td>
-</tr>
-<tr class="odd">
-<td>印象</td>
-<td>上質さ、親しみやすさなど、狙う印象を言葉にし、読者の感想で確かめる。</td>
-</tr>
-<tr class="even">
-<td>情報デザイン</td>
-<td>内容、言葉、順序、依存関係、強調順位を決める。Structure・Language・Representation・Flow
-が対象。</td>
-</tr>
-<tr class="odd">
-<td>視覚デザイン</td>
-<td>文字、色、余白、画像、動きで関係と印象を表す。Foundations・Imagery・Style・Motion・Simulation
-が対象。</td>
-</tr>
-<tr class="even">
-<td>検証</td>
-<td>読者への課題、観察する行動、採用と見直しの条件を先に書く。</td>
-</tr>
-</tbody>
-</table></div>
-<p>一つの判断には主な所属を一つ決める。「今どこにいるか」は情報設計に置き、番号・囲み・太字など複数の表現と結ぶ。太字は警告や見出しにも使える。こうして両方向から参照できるようにする。</p>
-</section>
-<section id="rules" class="level2">
-<h2>どの表現でも守る5原則</h2>
-<ol type="1">
-<li><strong>前提を先に伝える。</strong>
-比較表は行からでも列からでも読める。手順では、どの経路でも警告を操作前か操作位置で認識できるようにする。読み上げ順でも意味が通るか確認する。</li>
-<li><strong>重要度を守る。</strong>
-一番大事な判断や警告を、飾りや副次的な操作より先に見つけられるようにする。初見で何に気づいたかを聞く。</li>
-<li><strong>同時に見える印を区別する。</strong>
-同じ画面でリンクと現在地に同色を使うなら、リンクは下線、現在地は「現在」の文字と枠で区別する。エラーや危険など重要な状態には必ず色以外の手掛かりを添える。</li>
-<li><strong>読める・押せる条件を守る。</strong>
-媒体の要件に沿って文字サイズ、明暗差、操作領域の下限を決める。狭い画面、文字拡大、キーボード操作で欠落や誤操作を確認する。下限が未確定なら検証待ちとして残す。</li>
-<li><strong>判断材料を操作位置に置く。</strong>
-実行前に必要な条件や結果を、閉じた詳細欄や別ページだけに置くと見落としやすい。操作のすぐそばに短く示し、補足は必要に応じて開けるようにする。</li>
-</ol>
-<p><strong>迷ったときは、5原則を満たす案の中から、狙った印象に最も近いものを選ぶ。</strong>
-たとえば薄い灰色の注意書きが読みにくければ、文字の明暗差を確保し、余白と細い罫線で静けさを出す。</p>
-</section>
-<section id="adjust" class="level2">
-<h2>説明の調整と見直し</h2>
-<div class="tbl" tabindex="0" role="region" aria-label="調整する項目の比較"><table class="compare">
-<thead>
-<tr class="header">
-<th scope="col">調整するもの</th>
-<th scope="col">読者の反応</th>
-<th scope="col">試す変更</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>抽象度</td>
-<td>意味は分かるが、何を押すか迷う</td>
-<td>「出力する」を実際のボタン名とファイル名に置き換える</td>
-</tr>
-<tr class="even">
-<td>説明の深さ</td>
-<td>操作はできるが、なぜ必要か分からない</td>
-<td>保存と書き出しで残るものの違いを説明する</td>
-</tr>
-<tr class="odd">
-<td>反復・冗長性</td>
-<td>冒頭の注意を操作時に忘れる</td>
-<td>操作位置で同じ注意を短く再提示する</td>
-</tr>
-</tbody>
-</table></div>
-<p>最初は一つずつ変え、どの変更が役立ったかを観察する。ページの方針を各部に引き継ぐ場合も、局所的に説明を増やした理由を記録する。自動継承や固定の数値設定は今後の検証対象とする。</p>
-<p>視覚試作で意味を変える必要が出たら、<strong>観察 → 変更案 →
-情報設計の更新 → 再試作 →
-再確認</strong>の順で記録する。たとえばスマホで担当名が消える場合は、担当を要約に移す判断を記録してから配置を調整する。</p>
-</section>
-<section id="tutorial" class="level2">
-<h2>具体例1　初めての書き出し</h2>
-<p>架空のポスター編集アプリで、初めての人が編集用の原稿を残し、配布用のPDFを作る。印象の目標は、落ち着いた上質さ。以下は5工程中の第3工程。　図は静的な比較見本。</p>
-<section id="情報設計" class="level3">
-<h3>情報設計</h3>
-<p>このアプリでは「原稿を保存」で編集可能な状態を残し、「PDFを書き出す」で配布用ファイルを作る。最優先の情報は、書き出す前に原稿を保存すること。未保存の間は理由を表示し、保存後に書き出しを有効にする。</p>
-<p>冒頭で「PDFには編集履歴が残りません」と伝え、操作位置では「先に原稿を保存」と短く繰り返す。完了時は「poster.pdf
-を作成しました」と表示する。</p>
-</section>
-<section id="視覚案a-余白と文字で順序を示す" class="level3">
-<h3>視覚案A　余白と文字で順序を示す</h3>
-<p>一つの縦列に工程番号、見出し、注意、操作を並べる。注意は本文と同じ濃さを保ち、左の罫線で視線を止める。今使える操作を塗り、次の操作には未保存の理由を添える。</p>
-<aside class="paper"><small>03 / 05　書き出し</small><b>配布用のPDFを作る</b><p class="warning">先に原稿を保存してください。PDFには編集履歴が残りません。</p><span class="ink">原稿を保存</span><p>保存後に「PDFを書き出す」が使えます。</p></aside></section>
-<section id="視覚案b-操作パネルで場所を示す" class="level3">
-<h3>視覚案B　操作パネルで場所を示す</h3>
-<p>画面内の操作パネルを切り出した図に、①保存、②書き出しの番号を付ける。本文にも同じ順でボタン名と結果を書く。図を見られない場合も、順番と保存の必要性を読み取れる。</p>
-<aside class="paper"><small>03 / 05　操作パネルの拡大図</small><div class="panel"><strong>① 先に原稿を保存</strong><p>PDFには編集履歴が残りません。</p><span class="ink">原稿を保存</span><hr><strong>② PDFを書き出す</strong><p>原稿の保存後に有効</p></div></aside></section>
-<section id="試作から戻す判断" class="level3">
-<h3>試作から戻す判断</h3>
-<p>仮にスマホで図と警告が離れたら、工程3を「3a 原稿を保存」「3b
-PDFを書き出す」に分ける。保存済みの表示を3b冒頭にも置く。全体の工程数は5のまま、工程内に前後関係を記録する。</p>
-</section>
-<section id="読者に試してもらう" class="level3">
-<h3>読者に試してもらう</h3>
-<p>「後でもう一度編集できるようにして、配布用PDFを作ってください」とだけ頼む。どこで迷うか、原稿を保存できたか、出力結果を確認できたかを記録する。最後に「どんな雰囲気でしたか」と聞く。保存を飛ばそうとした場合は注意の位置を、ボタンを探し続けた場合は案Bの図と実画面の対応を見直す。</p>
-</section>
-</section>
-<section id="map" class="level2">
-<h2>具体例2　Project Mapで次の担当を見つける</h2>
-<p>複数案件をスマホで見返すあずまが、情報デザインの現在地と次の担当を判断する。材料は2026年12月13日の進捗台帳。以下は同じ記録を使った比較案。　図は静的な比較見本。</p>
-<section id="情報設計-1" class="level3">
-<h3>情報設計</h3>
-<p>情報デザインの調査は3項目。フェーズ1は完了、フェーズ2は内容未定、フロー調査は未着手。次の判断はあずまがフェーズ2のテーマを選ぶこと。フェーズ1の担当はクラやん。過去の担当者と次の判断者には別のラベルを付ける。</p>
-<p>最も目立たせるのは「次の判断」と「担当」。工程数と状態を要約に添え、調査の内訳を詳細に置く。視覚デザイン2項目と共通4項目を合わせて計9項目。資料や試作へのリンクは作業件数に加えない。</p>
-</section>
-<section id="視覚案a-工程を横に並べる" class="level3">
-<h3>視覚案A　工程を横に並べる</h3>
-<p>3つの区画に「フェーズ1・完了」「フェーズ2・未定」「フロー・未着手」と書く。次の判断は区画のすぐ下に氏名と一緒に置く。区画の幅は均等にし、工数や全体の達成率を示す数値は付けない。</p>
-<aside><small>情報デザイン　/　着手順は自由</small><div class="grid"><span>フェーズ1<br>✓ 完了</span><span>フェーズ2<br>◇ 未定</span><span>フロー<br>○ 未着手</span></div><b>あずまが次に決めること</b>フェーズ2のテーマを選ぶ</aside></section>
-<section id="視覚案b-次の判断を先に読む" class="level3">
-<h3>視覚案B　次の判断を先に読む</h3>
-<p>「次の担当　あずま」を見出しの隣に置き、「フェーズ2のテーマを選ぶ」を大きく表示する。その下に3項目の状態を短い一覧で置く。色を外しても文言だけで区別できる。</p>
-<aside><small>情報デザイン　/　次の担当　あずま</small><b>フェーズ2のテーマを選ぶ</b><p>着手順は自由</p><div class="list">フェーズ1 <strong>完了</strong></div><div class="list">フェーズ2 <strong>未定</strong></div><div class="list">フロー <strong>未着手</strong></div></aside></section>
-<section id="試作から戻す判断-1" class="level3">
-<h3>試作から戻す判断</h3>
-<p>案Aが着手順に見えて「フローはフェーズ2が終わるまで始められない」と読まれたら、台帳にある「着手順は自由」を要約にも出す。順番を暗示する接続線を外し、案Bで再確認する。</p>
-</section>
-<section id="読者に試してもらう-1" class="level3">
-<h3>読者に試してもらう</h3>
-<p>「今、誰が何を決める？　フローの調査は先に始められる？」と聞く。詳細を開く前に、あずま・テーマ選定・順序自由の3点を読み取れるか観察する。過去の担当との取り違えや、未定と未着手の混同を記録する。見つける時間は参考値として測り、採否は回答の正確さと迷った理由で判断する。</p>
-</section>
-</section>
-<section id="test" class="level2">
-<h2>検証と採用</h2>
-<p>両例とも読者による比較は未実施。条件をそろえて案を試し、提示順による慣れも記録する。各例について、次の項目を短い文章で残す。</p>
-<ul>
-<li>対象者と端末、実際に頼んだ課題、見せた案と順番</li>
-<li>最初に気づいた点、迷いや誤操作、完了した行動、本人の感想</li>
-<li>修正した情報と視覚表現、再確認の結果、採用理由と未解決点</li>
-</ul>
-<p>情報の決定、視覚案の選定、読者による検証を個別に記録する。両例を試した後で、共通して必要だった記録項目を見直し、JSON
-Schemaにする範囲を決める。</p>
-</section>
-</div>
-<a href="#top">先頭へ ↑</a></article></main>
-<script>{
+<script id="swiss-default-js">
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。 */
+(function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){
+/* ===== 1. 既定値と縦の吸着（Article Editor の DEF・snapSections） ===== */
+{
 const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true}};
 const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
-const grVal=h=>`light-dark(${h}, color-mix(in srgb, ${h} 45%, #ffffff))`;
+const r2=v=>Math.round(v*1000)/1000;
+if(article){
 root.dataset.mw=S.lay.mw;root.dataset.mal=S.lay.al;
-root.style.setProperty('--band',S.primary);root.style.setProperty('--or',S.accent);
-root.style.setProperty('--gr',grVal(S.primary));
 article.parentElement.style.setProperty('--m',S.lay.m);
 article.style.setProperty('--fhm',S.lay.h);
+}
 window.swissTypeState=()=>S.lay;
 window.swissTypeGrid=v=>{if(S.lay.gridSync)S.pg.B=v.q};
-const r2=v=>Math.round(v*1000)/1000;
 function snapSections(){
   const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3'+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':''))];
   /* 吸着をやり直すあいだ画面が動かないように（クラやん 2026-12-08）：画面の上から3割の所の要素の位置を覚えて戻す。ブラウザのスクロール固定（overflow-anchor）はこの間だけ止める */
@@ -436,8 +221,8 @@ function snapSections(){
 const snapLater=()=>{clearTimeout(snapLater.k);snapLater.k=setTimeout(snapSections,90)};
 window.swissTypeRefresh=snapLater;
 addEventListener('load',snapLater);
-}</script>
-<script>
+}
+/* ===== 2. 図の幅（figures） ===== */
 /* ---------- figures: room in grid columns → --xl / --xr ---------- */
 (()=>{
   const de=document.documentElement,prose=document.querySelector('.prose');if(!prose)return;
@@ -483,8 +268,8 @@ addEventListener('load',snapLater);
   for(const f of figs())for(const m of f.querySelectorAll('img,video'))m.addEventListener(m.tagName==='IMG'?'load':'loadedmetadata',later);
   layout();if(document.fonts)document.fonts.ready.then(layout);
 })();
-</script>
-<script data-plugin="table-fit">/*<plugin:table-fit>*/
+/* ===== 3. 表（plugins/table-fit） ===== */
+/*<plugin:table-fit>*/
 /* TableLayout — content-aware responsive table widths
  * Canonical implementation for design-systems/information-design/components/table.
  * Browser-only enhancement; semantic HTML table remains the source of truth.
@@ -759,9 +544,10 @@ addEventListener('load',snapLater);
   root.TableFit = root.TableLayout;
 })(typeof window !== "undefined" ? window : globalThis);
 
-/*</plugin:table-fit>*/</script>
-<script>/* 表：plugins/table-fit（TableLayout 2.0。古い TableFit の呼び方も使える） */TableFit.auto(document, { selector: '.tbl table, .noe-table table' });</script>
-<script id="swiss-type">
+/*</plugin:table-fit>*/
+/* ===== 3b. 表を当てる ===== */
+/* 表：plugins/table-fit（TableLayout 2.0。古い TableFit の呼び方も使える） */TableFit.auto(document, { selector: '.tbl table, .noe-table table' });
+/* ===== 4. 画面幅からの文字と行送り（swiss-type） ===== */
 /* Responsive Type/Grid profile. 2026-12-06: Gyan, from Type/Grid Lab.
    35 / 40 em are measure caps, not guaranteed glyph counts. Geometry is CSS px, not physical screen size. */
 function swissTypeCompute(vw,available,m=35,mode='balanced'){
@@ -789,7 +575,230 @@ function refresh(){swissType();window.swissLayout?.();window.swissTypeRefresh?.(
 function later(){clearTimeout(tm);tm=setTimeout(refresh,80)}
 addEventListener('resize',later);addEventListener('orientationchange',later);document.fonts?.ready.then(later);refresh();
 })();
+});
 </script>
+<style>
+@media(min-width:901px){.hero .poster{grid-row:1/2}}
+@media(max-width:900px){.hero .poster svg{height:100%}}
+.hero h1,.prose,.toc{overflow-wrap:anywhere}
+.toc li{break-inside:avoid}
+@media print{.rail,.poster{display:none}.hero,.hero hgroup p{background:white;color:black}.prose{grid-column:1/-1}tr,h2,h3{break-inside:avoid}}
+</style>
+<style id="page-css">
+.prose aside{max-width:var(--measure);padding:var(--B) var(--b);background:var(--soft);margin-block:var(--B);break-inside:avoid}
+.prose aside small{font:700 var(--fz13)/21px var(--lat);color:var(--gr)}
+.prose aside b{display:block;font:700 var(--fz20)/var(--h3-line) var(--jp);margin-block:var(--b)}
+.prose aside p:last-child{margin:0}
+.prose .paper{background:#f6f2eb;color:#27231c;font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.prose .paper small{color:#71532d}
+.warning{border-left:3px solid #866632;padding-left:var(--b)}
+.ink{display:inline-block;padding:var(--b) var(--B);background:#302c25;color:white}
+.panel{margin-top:var(--b);padding:var(--b);background:white;border:1px solid #dcd6cf}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--b)/3);margin-block:var(--b)}
+.grid span,.list{background:var(--bg);padding:var(--b) 0;text-align:center;font-size:var(--fz14)}
+.list{display:flex;justify-content:space-between;flex-wrap:wrap;padding:calc(var(--b)/2) var(--b);margin-top:2px}
+.compare tbody td:first-child{font-weight:700}
+/* Form Kit 0.2.0 / arc-module, seed 23. Théâtre Duo 01 / Riso Federal. */
+:root{--paper:#F4F1EA;--ink:#2F4472;--primary:#F15060;--secondary:#3D5588;--tertiary:#DCE1EC;--fourth:#A9B3C9;--onPrimary:#10182E;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%232F4472%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%232F4472%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23F15060%22/%3E%3C/svg%3E")}
+:root[data-theme=dark]{--paper:#18213A;--ink:#F4F1EA;--primary:#FF6B78;--secondary:#8FA3D1;--tertiary:#26324F;--fourth:#46557A;--onPrimary:#18213A;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%2318213A%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--paper:#18213A;--ink:#F4F1EA;--primary:#FF6B78;--secondary:#8FA3D1;--tertiary:#26324F;--fourth:#46557A;--onPrimary:#18213A;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%2318213A%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3C/svg%3E")}}
+
+:root{--bg:var(--paper);--gr:var(--ink)!important;--or:var(--primary)!important;--hair:var(--fourth);--soft:var(--tertiary);--mute:var(--secondary)}
+.hero{background:var(--paper);color:var(--ink);padding:var(--B) 0 0}
+.hero .g12{align-items:center;border-bottom:2px solid;padding-bottom:var(--B)}
+.hero .g12:before{content:"DESIGN CATALOG   /   006";white-space:pre;grid-column:1/-1;border-top:3px solid;padding-top:var(--b);font:700 var(--fz13)/1.4 var(--lat);letter-spacing:.07em}
+.hero hgroup{grid-column:1/8;grid-row:2}
+.hero h1{font:800 clamp(54px,9.3vw,132px)/.89 var(--lat);letter-spacing:-.055em;max-width:4.2em;overflow-wrap:normal}
+.hero h1 span{color:var(--primary)}
+.hero hgroup p{color:var(--ink);font:500 var(--fz16)/var(--B) var(--jp);max-width:24em;text-wrap:pretty}
+.hero .poster{grid-column:8/-1;grid-row:2;aspect-ratio:3/2;height:auto;min-height:0;align-self:center;margin:0;background:var(--artwork) center/contain no-repeat}
+.hero .poster svg{display:none}
+#design-strategy{counter-reset:chapter}
+.level2{counter-increment:chapter}
+.level2>h2{border-top:2px solid var(--ink);padding-top:var(--b)}
+.level2>h2:before{content:counter(chapter,decimal-leading-zero);display:block;color:var(--secondary);font:700 var(--fz14)/var(--B) var(--lat);letter-spacing:.04em}
+.level2>h2:after{content:"";display:block;background:var(--primary);width:1.4em;height:5px;margin-top:var(--b)}
+.prose .lead strong{display:block;margin-bottom:var(--b)}
+.prose .lead{max-width:28em}
+#rules ol{list-style:none;padding:0;counter-reset:rule}
+#rules li{position:relative;counter-increment:rule;border-top:1px solid var(--hair);padding:var(--b) 0 var(--b) 2.6em}
+#rules li:before{content:counter(rule,decimal-leading-zero);position:absolute;left:0;font:700 var(--fz20)/var(--B) var(--lat)}
+#rules strong{display:block}
+.prose aside{border-top:4px solid var(--primary)}
+.prose aside.paper{border-color:#866632}
+.toc a.on{color:var(--ink)}
+@media(max-width:700px){
+.hero hgroup{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:58% 42%;align-items:center}
+.hero h1{font-size:clamp(42px,11.9vw,82px)}
+.hero hgroup p{grid-column:1/-1;max-width:none;margin-top:var(--B)}
+.hero .poster{grid-column:1/-1;grid-row:2;align-self:start;justify-self:end;width:40%}
+.hero .g12{padding-bottom:var(--b)}
+.art{padding-top:var(--B)}
+}
+</style></head>
+<body><header class="hero" id="top"><div class="wrap g12">
+<hgroup><h1>Design Strategy<span>.</span></h1><p>情報デザインと視覚デザインの共通設計指針　｜　2026年12月13日 承認</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
+<main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#purpose">目的から設計判断へ</a></li><li><a href="#rules">どの表現でも守る5原則</a></li><li><a href="#adjust">説明の調整と見直し</a></li><li><a href="#tutorial">具体例1　初めての書き出し</a></li><li><a href="#map">具体例2　Project Mapで次の担当を見つける</a></li><li><a href="#test">検証と採用</a></li></ol></nav></aside>
+<article class="prose" id="article"><div id="design-strategy">
+<p class="lead"><strong>誰が、どんな状況で、何を判断できれば成功か。</strong>
+その答えを、情報を選ぶ人と見た目を作る人で共有する。たとえば「上質な初心者向けガイド」なら、初めての人が操作を完了できることと、落ち着いた印象を受けることの両方を確かめる。</p>
+<section id="purpose" class="level2">
+<h2>目的から設計判断へ</h2>
+<p>Design Strategy を Information Design と Visual Design
+に共通する上位の指針として使う。設計を始める順序は自由。意味の変更は情報設計の記録に戻し、見た目の提案と合わせて検討する。</p>
+<div class="tbl" tabindex="0" role="region" aria-label="目的から設計判断への対応"><table class="compare">
+<thead>
+<tr class="header">
+<th scope="col">決めること</th>
+<th scope="col">記録する内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目的と読者</td>
+<td>誰が、どの端末で、何を知り、何をするか。前提知識と失敗時の影響も書く。</td>
+</tr>
+<tr class="even">
+<td>優先順位</td>
+<td>最初に気づくべきこと、操作に欠かせないこと、後で読めることを決める。</td>
+</tr>
+<tr class="odd">
+<td>印象</td>
+<td>上質さ、親しみやすさなど、狙う印象を言葉にし、読者の感想で確かめる。</td>
+</tr>
+<tr class="even">
+<td>情報デザイン</td>
+<td>内容、言葉、順序、依存関係、強調順位を決める。Structure・Language・Representation・Flow
+が対象。</td>
+</tr>
+<tr class="odd">
+<td>視覚デザイン</td>
+<td>文字、色、余白、画像、動きで関係と印象を表す。Foundations・Imagery・Style・Motion・Simulation
+が対象。</td>
+</tr>
+<tr class="even">
+<td>検証</td>
+<td>読者への課題、観察する行動、採用と見直しの条件を先に書く。</td>
+</tr>
+</tbody>
+</table></div>
+<p>一つの判断には主な所属を一つ決める。「今どこにいるか」は情報設計に置き、番号・囲み・太字など複数の表現と結ぶ。太字は警告や見出しにも使える。こうして両方向から参照できるようにする。</p>
+</section>
+<section id="rules" class="level2">
+<h2>どの表現でも守る5原則</h2>
+<ol type="1">
+<li><strong>前提を先に伝える。</strong>
+比較表は行からでも列からでも読める。手順では、どの経路でも警告を操作前か操作位置で認識できるようにする。読み上げ順でも意味が通るか確認する。</li>
+<li><strong>重要度を守る。</strong>
+一番大事な判断や警告を、飾りや副次的な操作より先に見つけられるようにする。初見で何に気づいたかを聞く。</li>
+<li><strong>同時に見える印を区別する。</strong>
+同じ画面でリンクと現在地に同色を使うなら、リンクは下線、現在地は「現在」の文字と枠で区別する。エラーや危険など重要な状態には必ず色以外の手掛かりを添える。</li>
+<li><strong>読める・押せる条件を守る。</strong>
+媒体の要件に沿って文字サイズ、明暗差、操作領域の下限を決める。狭い画面、文字拡大、キーボード操作で欠落や誤操作を確認する。下限が未確定なら検証待ちとして残す。</li>
+<li><strong>判断材料を操作位置に置く。</strong>
+実行前に必要な条件や結果を、閉じた詳細欄や別ページだけに置くと見落としやすい。操作のすぐそばに短く示し、補足は必要に応じて開けるようにする。</li>
+</ol>
+<p><strong>迷ったときは、5原則を満たす案の中から、狙った印象に最も近いものを選ぶ。</strong>
+たとえば薄い灰色の注意書きが読みにくければ、文字の明暗差を確保し、余白と細い罫線で静けさを出す。</p>
+</section>
+<section id="adjust" class="level2">
+<h2>説明の調整と見直し</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="調整する項目の比較"><table class="compare">
+<thead>
+<tr class="header">
+<th scope="col">調整するもの</th>
+<th scope="col">読者の反応</th>
+<th scope="col">試す変更</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>抽象度</td>
+<td>意味は分かるが、何を押すか迷う</td>
+<td>「出力する」を実際のボタン名とファイル名に置き換える</td>
+</tr>
+<tr class="even">
+<td>説明の深さ</td>
+<td>操作はできるが、なぜ必要か分からない</td>
+<td>保存と書き出しで残るものの違いを説明する</td>
+</tr>
+<tr class="odd">
+<td>反復・冗長性</td>
+<td>冒頭の注意を操作時に忘れる</td>
+<td>操作位置で同じ注意を短く再提示する</td>
+</tr>
+</tbody>
+</table></div>
+<p>最初は一つずつ変え、どの変更が役立ったかを観察する。ページの方針を各部に引き継ぐ場合も、局所的に説明を増やした理由を記録する。自動継承や固定の数値設定は今後の検証対象とする。</p>
+<p>視覚試作で意味を変える必要が出たら、<strong>観察 → 変更案 →
+情報設計の更新 → 再試作 →
+再確認</strong>の順で記録する。たとえばスマホで担当名が消える場合は、担当を要約に移す判断を記録してから配置を調整する。</p>
+</section>
+<section id="tutorial" class="level2">
+<h2>具体例1　初めての書き出し</h2>
+<p>架空のポスター編集アプリで、初めての人が編集用の原稿を残し、配布用のPDFを作る。印象の目標は、落ち着いた上質さ。以下は5工程中の第3工程。　図は静的な比較見本。</p>
+<section id="情報設計" class="level3">
+<h3>情報設計</h3>
+<p>このアプリでは「原稿を保存」で編集可能な状態を残し、「PDFを書き出す」で配布用ファイルを作る。最優先の情報は、書き出す前に原稿を保存すること。未保存の間は理由を表示し、保存後に書き出しを有効にする。</p>
+<p>冒頭で「PDFには編集履歴が残りません」と伝え、操作位置では「先に原稿を保存」と短く繰り返す。完了時は「poster.pdf
+を作成しました」と表示する。</p>
+</section>
+<section id="視覚案a-余白と文字で順序を示す" class="level3">
+<h3>視覚案A　余白と文字で順序を示す</h3>
+<p>一つの縦列に工程番号、見出し、注意、操作を並べる。注意は本文と同じ濃さを保ち、左の罫線で視線を止める。今使える操作を塗り、次の操作には未保存の理由を添える。</p>
+<aside class="paper"><small>03 / 05　書き出し</small><b>配布用のPDFを作る</b><p class="warning">先に原稿を保存してください。PDFには編集履歴が残りません。</p><span class="ink">原稿を保存</span><p>保存後に「PDFを書き出す」が使えます。</p></aside></section>
+<section id="視覚案b-操作パネルで場所を示す" class="level3">
+<h3>視覚案B　操作パネルで場所を示す</h3>
+<p>画面内の操作パネルを切り出した図に、①保存、②書き出しの番号を付ける。本文にも同じ順でボタン名と結果を書く。図を見られない場合も、順番と保存の必要性を読み取れる。</p>
+<aside class="paper"><small>03 / 05　操作パネルの拡大図</small><div class="panel"><strong>① 先に原稿を保存</strong><p>PDFには編集履歴が残りません。</p><span class="ink">原稿を保存</span><hr><strong>② PDFを書き出す</strong><p>原稿の保存後に有効</p></div></aside></section>
+<section id="試作から戻す判断" class="level3">
+<h3>試作から戻す判断</h3>
+<p>仮にスマホで図と警告が離れたら、工程3を「3a 原稿を保存」「3b
+PDFを書き出す」に分ける。保存済みの表示を3b冒頭にも置く。全体の工程数は5のまま、工程内に前後関係を記録する。</p>
+</section>
+<section id="読者に試してもらう" class="level3">
+<h3>読者に試してもらう</h3>
+<p>「後でもう一度編集できるようにして、配布用PDFを作ってください」とだけ頼む。どこで迷うか、原稿を保存できたか、出力結果を確認できたかを記録する。最後に「どんな雰囲気でしたか」と聞く。保存を飛ばそうとした場合は注意の位置を、ボタンを探し続けた場合は案Bの図と実画面の対応を見直す。</p>
+</section>
+</section>
+<section id="map" class="level2">
+<h2>具体例2　Project Mapで次の担当を見つける</h2>
+<p>複数案件をスマホで見返すあずまが、情報デザインの現在地と次の担当を判断する。材料は2026年12月13日の進捗台帳。以下は同じ記録を使った比較案。　図は静的な比較見本。</p>
+<section id="情報設計-1" class="level3">
+<h3>情報設計</h3>
+<p>情報デザインの調査は3項目。フェーズ1は完了、フェーズ2は内容未定、フロー調査は未着手。次の判断はあずまがフェーズ2のテーマを選ぶこと。フェーズ1の担当はクラやん。過去の担当者と次の判断者には別のラベルを付ける。</p>
+<p>最も目立たせるのは「次の判断」と「担当」。工程数と状態を要約に添え、調査の内訳を詳細に置く。視覚デザイン2項目と共通4項目を合わせて計9項目。資料や試作へのリンクは作業件数に加えない。</p>
+</section>
+<section id="視覚案a-工程を横に並べる" class="level3">
+<h3>視覚案A　工程を横に並べる</h3>
+<p>3つの区画に「フェーズ1・完了」「フェーズ2・未定」「フロー・未着手」と書く。次の判断は区画のすぐ下に氏名と一緒に置く。区画の幅は均等にし、工数や全体の達成率を示す数値は付けない。</p>
+<aside><small>情報デザイン　/　着手順は自由</small><div class="grid"><span>フェーズ1<br>✓ 完了</span><span>フェーズ2<br>◇ 未定</span><span>フロー<br>○ 未着手</span></div><b>あずまが次に決めること</b>フェーズ2のテーマを選ぶ</aside></section>
+<section id="視覚案b-次の判断を先に読む" class="level3">
+<h3>視覚案B　次の判断を先に読む</h3>
+<p>「次の担当　あずま」を見出しの隣に置き、「フェーズ2のテーマを選ぶ」を大きく表示する。その下に3項目の状態を短い一覧で置く。色を外しても文言だけで区別できる。</p>
+<aside><small>情報デザイン　/　次の担当　あずま</small><b>フェーズ2のテーマを選ぶ</b><p>着手順は自由</p><div class="list">フェーズ1 <strong>完了</strong></div><div class="list">フェーズ2 <strong>未定</strong></div><div class="list">フロー <strong>未着手</strong></div></aside></section>
+<section id="試作から戻す判断-1" class="level3">
+<h3>試作から戻す判断</h3>
+<p>案Aが着手順に見えて「フローはフェーズ2が終わるまで始められない」と読まれたら、台帳にある「着手順は自由」を要約にも出す。順番を暗示する接続線を外し、案Bで再確認する。</p>
+</section>
+<section id="読者に試してもらう-1" class="level3">
+<h3>読者に試してもらう</h3>
+<p>「今、誰が何を決める？　フローの調査は先に始められる？」と聞く。詳細を開く前に、あずま・テーマ選定・順序自由の3点を読み取れるか観察する。過去の担当との取り違えや、未定と未着手の混同を記録する。見つける時間は参考値として測り、採否は回答の正確さと迷った理由で判断する。</p>
+</section>
+</section>
+<section id="test" class="level2">
+<h2>検証と採用</h2>
+<p>両例とも読者による比較は未実施。条件をそろえて案を試し、提示順による慣れも記録する。各例について、次の項目を短い文章で残す。</p>
+<ul>
+<li>対象者と端末、実際に頼んだ課題、見せた案と順番</li>
+<li>最初に気づいた点、迷いや誤操作、完了した行動、本人の感想</li>
+<li>修正した情報と視覚表現、再確認の結果、採用理由と未解決点</li>
+</ul>
+<p>情報の決定、視覚案の選定、読者による検証を個別に記録する。両例を試した後で、共通して必要だった記録項目を見直し、JSON
+Schemaにする範囲を決める。</p>
+</section>
+</div>
+<a href="#top">先頭へ ↑</a></article></main>
 <script>{
 const links=[...document.querySelectorAll('.toc a')];
 function mark(){
