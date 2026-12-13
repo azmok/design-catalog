@@ -5,6 +5,7 @@
  *   const eng = ColorKit.create(model, CSCore);
  *   eng.generate({ hue: 25, accents: 1, ink: 'auto', seed: 7, n: 8 })  // → [{ paper, ink, primary, secondary, accent2?, inkMode, relations, score, parts, scales, area }]
  *   accents：強い色の数（1 か 2）。1 のとき secondary は墨を明るくした段（2色刷りの型）
+ *   tension：0–100 (Swiss 15, Mix 50, Avant-garde 85). Score stays on the Swiss scale.
  *   area：紙・墨・主色・副色の面積の割合（合計 1）。参考の面積の分布（model.usage.areaByAccents。強い色の数ごと）から作る。
  *         accents 1 の参考は副色の面が無いので、副色は帯・リンクに使う分だけ（主色の 1/8）を置く
  *   eng.score(palette)        // → 0〜100 の「らしさ」と内訳
@@ -54,23 +55,32 @@
 
     // 1案を作る
     function one(R, o) {
+      // 15 reproduces the original distribution. Higher tension explores chroma and hue gaps.
+      const bend = (o.tension - 15) / 85;
+      const spread = 1 + bend * 0.8;
+      const distance = () => {
+        const d = sampleRelation(R);
+        if (bend <= 0) return d;
+        const edge = R() < 0.5 ? 20 : 170;
+        return d + bend * (edge - d);
+      };
       const P = model.paper, I = model.ink, A = model.accent;
       const pH = normal(R, P.warmHue[0], P.warmHue[1]);
       const paper = C.mapColor(Math.min(0.99, Math.max(0.9, normal(R, P.L.mean, P.L.sd))), Math.min(0.03, Math.abs(normal(R, P.C.mean, P.C.sd))), pH);
-      const accent = (h) => C.mapColor(Math.min(0.85, Math.max(0.4, normal(R, A.L.mean, A.L.sd))), Math.max(0.07, normal(R, A.C.mean, A.C.sd)), h);
+      const accent = (h) => C.mapColor(Math.min(0.85, Math.max(0.4, normal(R, A.L.mean, A.L.sd * spread))), Math.max(0.07, normal(R, A.C.mean * (1 + 0.55 * bend), A.C.sd * spread)), h);
       const h1 = o.hue == null ? sampleHue(R) : C.norm(o.hue + normal(R, 0, 6));
       const out = { paper, primary: accent(h1), relations: [] };
       const sign = R() < 0.5 ? -1 : 1;
       if (o.accents >= 2) { // 2つ目の強い色：色相の離れ方の分布から
-        const d = sampleRelation(R);
+        const d = distance();
         out.accent2 = accent(C.norm(h1 + sign * d));
-        out.relations.push({ with: 'accent', d: Math.round(d) });
+        out.relations.push({ with: 'accent' });
       }
       // 墨：色の付いた墨（主色から分布どおりに色相を離す）か、色の薄い墨か、主色を深くした墨（1色刷り）
       let mode = o.ink;
       if (mode === 'auto') mode = R() < I.coloredShare ? 'colored' : 'neutral';
       let inkH = pH;
-      if (mode === 'colored') { const d = sampleRelation(R); inkH = C.norm(h1 - sign * d); out.relations.push({ with: 'ink', d: Math.round(d) }); }
+      if (mode === 'colored') { const d = distance(); inkH = C.norm(h1 - sign * d); out.relations.push({ with: 'ink' }); }
       if (mode === 'none') inkH = h1;
       const inkC = mode === 'neutral' ? Math.min(0.015, Math.abs(normal(R, 0.008, 0.005))) : Math.max(0.05, normal(R, Math.max(I.C.mean, 0.07), 0.03));
       out.ink = C.mapColor(Math.min(0.45, Math.max(0.12, normal(R, I.L.mean, I.L.sd))), inkC, inkH);
@@ -79,6 +89,10 @@
       const rules = model.rules;
       if (C.contrast(paper, out.ink) < rules.inkOnPaper) out.ink = C.tone(paper, out.ink, rules.inkOnPaper + 0.2);
       for (const k of ['primary', 'accent2']) if (out[k] && C.contrast(paper, out[k]) < rules.accentOnPaper) out[k] = C.tone(paper, out[k], rules.accentOnPaper + 0.1);
+      for (const rel of out.relations) {
+        const other = rel.with === 'ink' ? out.ink : out.accent2;
+        rel.d = Math.round(hd(L_C_H(out.primary)[2], L_C_H(other)[2]));
+      }
       const cols = ['primary', 'accent2', 'ink'].map((k) => out[k]).filter(Boolean);
       for (let i = 0; i < cols.length; i++) for (let j = i + 1; j < cols.length; j++) if (C.dist(cols[i], cols[j]) < rules.minAccentGap) return null;
       // 副色：2つ目の強い色があればそれ。無ければ墨を明るくした段（紙との比 4.6。Color Studio の scale の 9 段目）
@@ -118,15 +132,35 @@
       const sd = (k) => (U.area[k] ? U.area[k].sd : 0.05) * 0.35;
       const v = {};
       for (const k of ['paper', 'ink', 'primary', 'secondary']) v[k] = Math.max(0, normal(R, base[k] != null ? base[k] : U.area[k].mean, sd(k)));
-      if (nAcc < 2) v.secondary = v.primary / 8;
+
       v.paper += Math.max(0, base.other != null ? base.other : U.area.other.mean);
       v.ink = Math.max(v.ink, 0.04); v.primary = Math.max(v.primary, 0.05); // 字と印が読める分は残す
+      if (nAcc < 2) v.secondary = v.primary / 8;
       const t = v.paper + v.ink + v.primary + v.secondary;
-      return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Math.round((x / t) * 1000) / 1000]));
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x / t]));
+    }
+
+    // Largest remainders, as in Color Studio. Round once across all roles.
+    function areaPercent(area) {
+      if (!area) return null;
+      const keys = ['paper','ink','primary','secondary'];
+      const weights = keys.map(k => Math.max(0, Number(area[k]) || 0));
+      const total = weights.reduce((a,b) => a+b,0);
+      if (!Number.isFinite(total) || !total) return null;
+      const exact = weights.map(v => v * 100 / total);
+      const units = exact.map(Math.floor);
+      const order = keys.map((_,i) => i).sort((a,b) => (exact[b]-units[b])-(exact[a]-units[a]));
+      const left = 100 - units.reduce((a,b) => a+b,0);
+      for (let i=0; i<left; i++) units[order[i]]++;
+      return Object.fromEntries(keys.map((k,i) => [k,units[i]]));
     }
 
     function generate(opts) {
       const o = Object.assign({ hue: null, accents: 1, ink: 'auto', seed: 1, n: 8, tries: 500 }, opts);
+      if (!Number.isFinite(o.n) || o.n < 1) return [];
+      o.n = Math.floor(o.n);
+      o.tension = Number.isFinite(o.tension) ? Math.max(0, Math.min(100, o.tension)) : 15;
+      const bend = Math.max(0, (o.tension - 15) / 85);
       const R = rng(o.seed);
       const pool = [];
       for (let i = 0; i < o.tries; i++) {
@@ -135,29 +169,58 @@
         const s = score(p);
         pool.push(Object.assign(p, { score: s.total, parts: s.parts }));
       }
-      pool.sort((a, b) => b.score - a.score);
+      // Keep the Swiss score intact. Rank by proximity to a lower score, with a chroma preference.
+      if (!bend) pool.sort((a, b) => b.score - a.score);
+      else {
+        const target = 100 - 50 * bend;
+        const rank = p => -Math.abs(p.score - target) + bend * 25 * L_C_H(p.primary)[1];
+        const ranks = new Map(pool.map(p => [p, rank(p)]));
+        pool.sort((a, b) => ranks.get(b) - ranks.get(a));
+      }
       const out = [];
-      for (const p of pool) { // 似た案を並べない
-        if (out.some((q) => C.dist(q.primary, p.primary) < 0.08 && C.dist(q.ink, p.ink) < 0.08)) continue;
-        out.push(p);
+      // In tight hue ranges relax only cross-candidate similarity, never contrast or within-palette constraints.
+      for (const gap of [0.08, 0.06, 0.04, 0.02, 0.001]) {
+        for (const p of pool) {
+          if (out.some(q => C.dist(q.primary, p.primary) < gap && C.dist(q.ink, p.ink) < gap)) continue;
+          out.push(p);
+          if (out.length >= o.n) break;
+        }
         if (out.length >= o.n) break;
       }
+      out.sort((a,b) => pool.indexOf(a) - pool.indexOf(b));
       for (const p of out) p.scales = Object.fromEntries(['primary', 'secondary', 'ink'].filter((k) => p[k]).map((k) => [k, C.scale(p[k], p.paper)]));
       const RA = rng(o.seed * 7 + 3);
       for (const p of out) p.area = area(RA, p.accent2 ? 2 : 1);
+      for (const p of out) p.tension = o.tension;
       return out;
     }
 
+    // Derive UI colors without changing the source, scores, saved swatches or Form Kit tokens.
+    function textColors(p) {
+      const foreground = (bg, candidates) => {
+        const pick = list => list.reduce((a,b) => C.contrast(bg,a) >= C.contrast(bg,b) ? a : b);
+        const preferred = pick(candidates);
+        return C.contrast(bg, preferred) >= 4.5 ? preferred : pick(['#000000', '#FFFFFF']);
+      };
+      let link = p.secondary;
+      if (C.contrast(p.paper, link) < 4.5) link = C.tone(p.paper, link, 4.6);
+      return {
+        link: foreground(p.paper, [link]),
+        onPrimary: foreground(p.primary, [p.ink, p.paper, '#FFFFFF', '#111111']),
+        onBand: foreground(p.secondary, [p.paper, p.ink, '#FFFFFF'])
+      };
+    }
+
     function toColorStudio(p, name) {
-      return { name: name || 'Engine ' + p.primary, config: { count: 2, primary: p.primary, secondary: p.secondary, strategy: 'Complementary', t: 45, neutral: 'Warm', neutralCustom: [p.paper, p.ink], mode: 'neutral', dark: false, pattern: 0, visual: null, slots: [8, 1, 6], manual: [false, false, false] } };
+      return { name: name || 'Engine ' + p.primary, config: { count: 2, primary: p.primary, secondary: p.secondary, strategy: p.tension >= 85 ? 'Avant-garde' : 'Complementary', t: p.tension == null || p.tension === 15 ? 45 : p.tension, neutral: 'Warm', neutralCustom: [p.paper, p.ink], mode: 'neutral', dark: false, pattern: 0, visual: null, slots: [8, 1, 6], manual: [false, false, false] } };
     }
     function toFormKit(p) {
       return { paper: p.paper, ink: p.ink, primary: p.primary, secondary: p.secondary, glowA: p.secondary, glowB: p.primary };
     }
-    return { generate, score, toColorStudio, toFormKit, model };
+    return { generate, score, areaPercent, textColors, toColorStudio, toFormKit, model };
   }
 
-  const API = { create, rng, version: '0.2.0' };
+  const API = { create, rng, version: '0.3.0' };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.ColorKit = API;
 })(typeof window !== 'undefined' ? window : globalThis);
