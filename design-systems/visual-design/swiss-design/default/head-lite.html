@@ -1,0 +1,225 @@
+<!-- Swiss Default 軽い版（生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない）。<head> に丸ごと貼る。表があれば table-fit.html と figures.html、図・コードだけなら figures.html も貼る -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="swiss-default">
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。フォントは head.html の link（または同じ link をページに置く） */
+/* ===== base：変数・文字の段階・グリッドの土台 ===== */
+/* VOICE  everyday reading — calm, exact; one loud orange point per screen
+   IDEA   a Neue Grafik article spread on the web: 12 columns, text in 6, notes in 3, a hanging rail in 3; every vertical measure a multiple of 14px
+   PICTURE the deep-sea-green title band with an orange circle and white grid bars (a Swiss poster), then the grid itself as a figure
+   COLOUR white paper, near-black ink, Deep Sea Green #075056 (band, links), Blaze Orange #FF5B04 (one mark: circle, active TOC, focus); night = black paper, teal-lightened green
+   TYPE   Noto Sans JP for all running text, Inter Tight for Latin display and numerals; sizes 13 / 16 / 20 / 30 / display, line-heights 21 / 28 / 28 / 42 / round(1.05em)
+   LAYOUT laptop: band (title 9 cols, poster 3), then rail 3 | text 6 | notes 3. tablet: text 8 with notes inline. phone: one column, 20px gutters */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1314);--ink:light-dark(#111,#eef1f1);--mute:light-dark(#5b6466,#9aa5a6);--hair:light-dark(#d5dada,#2b3335);--soft:light-dark(#f2f5f5,#161d1e);--gr:light-dark(#075056,#5fb3ae);--band:#075056;--or:#ff5b04;--B:28px;--b:14px;--G:28px;--pad:max(20px,4vw);--jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--lat:"Inter Tight","Noto Sans JP","Hiragino Sans",Arial,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--cols:12}
+@media(max-width:700px){:root{--cols:4;--G:16px}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-family:var(--jp);scroll-padding-top:var(--B);-webkit-text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs,16px)/var(--B,28px) var(--jp);letter-spacing:var(--ls,.01em);overflow-x:clip;font-kerning:normal;line-break:strict;overflow-wrap:anywhere}
+.wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--G)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--or) 30%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 文字の大きさ（クラやん 2026-12-08）：本文（--fs）を px で決め、ほかは本文の何倍（rem）。倍率は画面ごとの今の見た目（PC 本文 16.75px・iPad 16px・スマホ 14.5px のときの px ÷ 本文） */
+html{font-size:var(--fs,16px)}
+:root{--fz11:0.6567rem;--fz12:0.7164rem;--fz13:0.7761rem;--fz13_5:0.8060rem;--fz14:0.8358rem;--fz15:0.8955rem;--fz16:0.9552rem;--fz20:1.1940rem;--fz22:1.3134rem;--fz30:1.7910rem;--fz40:2.3881rem;--fz84:5.0149rem;}
+@media(min-width:701px) and (max-width:1100px){:root{--fz11:0.6875rem;--fz12:0.7500rem;--fz13:0.8125rem;--fz13_5:0.8438rem;--fz14:0.8750rem;--fz15:0.9375rem;--fz16:1.0000rem;--fz20:1.2500rem;--fz22:1.3750rem;--fz30:1.8750rem;--fz40:2.5000rem;--fz84:5.2500rem;}}
+@media(max-width:700px){:root{--fz11:0.7586rem;--fz12:0.8276rem;--fz13:0.8966rem;--fz13_5:0.9310rem;--fz14:0.9655rem;--fz15:1.0345rem;--fz16:1.1034rem;--fz20:1.3793rem;--fz22:1.5172rem;--fz30:2.0690rem;--fz40:2.7586rem;--fz84:5.7931rem;}}
+/* ===== 題の帯（.hero） ===== */
+.hero{background:var(--band);color:#fff;padding-block:var(--B) calc(var(--B)*3)}
+.hero .g12{row-gap:var(--B)}
+.crumb{grid-column:1/-1}
+.crumb ol{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;padding:0;list-style:none;font:500 var(--fz13)/28px var(--lat)}
+.crumb li+li::before{content:"/";margin-right:10px;opacity:.5}
+.crumb a{color:#fff;text-decoration:none;opacity:.8}.crumb a:hover{opacity:1;text-decoration:underline}
+.hero hgroup{grid-column:1/10;margin:0}
+.hero h1{margin:0;font:900 clamp(var(--fz40),6.6vw,var(--fz84))/1.08 var(--jp);line-height:round(up,1.08em,14px);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance}
+.hero h1 span{color:var(--or)}
+.hero hgroup p{margin:var(--B) 0 0;max-width:34em;font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";color:rgba(255,255,255,.88)}
+.poster{grid-column:10/-1;grid-row:2/4;align-self:stretch;min-height:280px}
+.poster svg{width:100%;height:100%;display:block}
+#hp-file{display:block;width:100%;font-size:12px;margin:0 0 8px}
+.hmeta{grid-column:1/10;display:flex;flex-wrap:wrap;gap:var(--b) calc(var(--G)*2);margin:0;font:500 var(--fz13)/21px var(--lat)}
+.hmeta div{display:grid;grid-template-rows:auto auto;align-content:start;gap:0}
+.hmeta dt{opacity:.65}
+.hmeta dd{margin:0;font-weight:700;font-size:var(--fz14);color:#fff;font-variant-numeric:tabular-nums}
+.sample{grid-column:1/-1;font-size:var(--fz12);line-height:21px;opacity:.6;margin:0}
+@media(max-width:900px){.hero hgroup,.hmeta{grid-column:1/-1}.poster{grid-column:1/-1;grid-row:auto;height:220px;min-height:0}}
+/* ===== 記事の段組み（.art・目次・本文の段） ===== */
+.art{padding-block:calc(var(--B)*3) calc(var(--B)*2);align-items:start}
+.rail{grid-column:1/4;position:sticky;top:var(--B);font:500 var(--fz13)/21px var(--lat)}
+.rail h2{font:700 var(--fz13)/21px var(--lat);margin:0 0 var(--b);color:var(--mute);letter-spacing:0}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:grid;grid-template-columns:2.2em 1fr;padding-block:7px;color:var(--mute);text-decoration:none;box-shadow:inset 0 1px 0 var(--hair)}
+.toc a::before{content:counter(t);font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--or)}
+.rail address{font-style:normal;margin-top:var(--B);color:var(--mute)}
+.rail address b{display:block;color:var(--ink)}
+.rail menu{display:flex;flex-wrap:wrap;gap:8px;margin:var(--b) 0 0;padding:0;list-style:none}
+.chip{font:700 var(--fz12)/1 var(--lat);height:28px;padding:0 10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.prose{grid-column:4/10}
+@media(max-width:1100px){.rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}.toc ol{columns:2;column-gap:var(--G)}.prose{grid-column:1/9}}
+@media(max-width:700px){.prose{grid-column:1/-1}.toc ol{columns:1}}
+@media(min-width:701px) and (max-width:1100px){.rail,.prose{grid-column:3/11}}
+/* ===== layout：行長とメディアの幅 ===== */
+/* ---------- layout: text measure in em, media width in % of the window ---------- */
+/* 本文の行長は em（和文 1em ≒ 1字）。メディア（図・画像・動画・コード・表）は、画面の向きに関係なく
+   「画面の幅の data-mw %」。本文の左端から右へ広げ（data-mal="center" なら本文の中心に）、右端は近い段の端にそろえる。
+   本文より狭くはしない。上限は PC で本文の左端〜右端の段、タブレット・スマホでは
+   図は画面の端（100% で端から端まで）、コードと表はページの余白の内側。図は画面の高さにも収める。
+   --mw/--mx（コード・表の幅と本文の左端からのずれ）と --fw/--fx（図）は JS が px で計算する */
+.art{--m:35}
+.prose{--measure:calc(var(--m)*1em);--fhm:2}
+.prose :where(p,ul,ol,dl,blockquote,h2,h3,h4,h5,h6,details,hr,form,address,math[display=block]),.prose figcaption,.prose figure:has(audio){max-width:var(--measure)}
+/* PC: 本文の箱は 4〜12段。文字は --measure まで伸び、上限は右端の段まで。注は右の3段に浮かせる */
+@media(min-width:1101px){.prose{grid-column:4/-1}
+  .prose .note{width:calc((100% + var(--G))/3 - var(--G));margin:0 0 var(--b) var(--G)}}
+/* タブレット・スマホ: 目次と本文を --measure の幅で中央に（上限は画面の幅） */
+@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*var(--fs,16px));justify-self:stretch;margin-left:auto;margin-right:auto}}
+/* メディアの箱 */
+.prose :is(figure:not(:has(audio)),pre,.tbl){
+  box-sizing:border-box;width:var(--mw,100%);max-width:none;margin-left:var(--mx,0px);margin-right:0;clear:right}
+/* 図は画面の高さ × 縦横比と元の幅でも止め、メディアの箱の中で中央に（:is(.fig) はメディアの箱より強くするため） */
+.prose :is(figure,.fig):not(:has(audio)){
+  --H:calc(100svh - 2*var(--fhm)*var(--B));
+  --W:min(var(--fw,100%),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
+  width:var(--W);margin-left:calc(var(--fx,0px) + (var(--fw,100%) - var(--W))/2)}
+.prose figure>figcaption{padding-inline:var(--cpl,0px) var(--cpr,0px)}
+.prose figure :is(img,video,canvas,iframe,svg){width:100%;max-width:none}
+.prose figure picture{width:100%}
+.prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
+/* ===== prose：本文の要素（見出し・表・注・コード…） ===== */
+/* ---------- prose: every element on the 14px half-line ---------- */
+.prose>*:first-child{margin-top:0}
+.prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}.prose .lead{margin:0 0 var(--B);hanging-punctuation:allow-end}
+.prose section{position:relative}
+.prose h2{font:700 var(--fz30)/var(--h2-line,42px) var(--jp);letter-spacing:-.02em;font-feature-settings:"palt";margin:calc(var(--B)*4) 0 var(--B);text-wrap:balance}
+.prose section:first-child>h2{margin-top:0}
+.prose h3{font:700 var(--fz20)/var(--h3-line,28px) var(--jp);letter-spacing:-.01em;font-feature-settings:"palt";margin:calc(var(--B)*2) 0 var(--b)}
+.prose h4,.prose h5{font:700 var(--fz16)/var(--B,28px) var(--jp);margin:var(--B) 0 0}
+.prose h5{color:var(--mute)}
+.prose h6{font:700 var(--fz13)/var(--B,28px) var(--lat);color:var(--mute);margin:var(--B) 0 0}
+.prose h4+p,.prose h5+p,.prose h6+p{margin-top:0}
+.lead{font:500 calc(var(--fs,16px)*1.25)/var(--B,28px) var(--jp);font-feature-settings:"palt"}
+.prose a,.spec a{color:var(--gr);text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:4px}
+.prose a:hover,.spec a:hover{text-decoration-thickness:4px}
+.prose a:visited{color:color-mix(in srgb,var(--gr) 70%,var(--ink))}
+strong,b{font-weight:700}
+em:not(.ui *){font-style:normal;font-weight:500;text-emphasis:filled sesame;text-emphasis-color:var(--or);-webkit-text-emphasis:filled sesame;-webkit-text-emphasis-color:var(--or)}
+i,cite,var,dfn{font-style:normal}
+i{font-family:var(--lat);font-style:italic}
+cite{font-weight:500}
+dfn{font-weight:700;box-shadow:inset 0 -1px 0 currentColor}
+var{font-family:var(--mono);font-size:.9em;color:var(--gr);font-style:italic}
+mark{background:color-mix(in srgb,var(--or) 22%,transparent);color:inherit;padding:0 .1em}
+small:not(.ui *){font-size:var(--fz13);line-height:21px;color:var(--mute)}
+s,del{color:var(--mute);text-decoration-thickness:1.5px}
+ins{text-decoration:none;box-shadow:inset 0 -2px 0 var(--gr)}
+u{text-decoration:underline wavy var(--or) 1.5px;text-underline-offset:4px}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:4px;cursor:help}
+q{quotes:"「" "」" "『" "』"}
+code,kbd,samp{font-family:var(--mono);font-size:.875em}
+code{background:var(--soft);padding:.1em .35em}
+kbd{display:inline-block;line-height:1.3;padding:0 .4em;border:1.5px solid var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+samp{color:var(--gr)}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;font-family:var(--lat)}
+sup{top:-.55em}sub{bottom:-.25em}
+sup a{text-decoration:none!important;font-weight:700;padding-inline:1px}
+ruby rt{font-size:.5em;color:var(--mute)}
+bdi,bdo{font-family:var(--lat)}
+hr{border:0;height:var(--B);margin:var(--B) 0;background:linear-gradient(var(--ink),var(--ink)) left center/calc(100%/6*1) 2px no-repeat}
+.prose ul,.prose ol,.spec ul,.spec ol{margin:0 0 var(--B);padding-left:1.6em}
+.prose li,.spec li{margin:0}
+.prose li::marker,.spec li::marker{color:var(--mute);font-family:var(--lat);font-weight:700}
+.prose ul>li::marker,.spec ul>li::marker{content:"– "}
+.prose li>ul,.prose li>ol{margin-bottom:0}
+dl:not(.ui *){margin:0 0 var(--B)}
+.prose dl,.spec dl.def{display:grid;grid-template-columns:8em minmax(0,1fr);column-gap:var(--G)}
+.prose dt,.spec dl.def dt{font-weight:700;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
+.prose dd,.spec dl.def dd{margin:0;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
+blockquote{margin:var(--B) 0;padding:0 0 0 var(--G);box-shadow:inset 3px 0 0 var(--gr)}
+blockquote p{font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";margin:0 0 var(--b)!important}
+blockquote footer{font-size:var(--fz13);line-height:21px;color:var(--mute)}
+pre:not(.ui *){margin:0 0 var(--B);padding:var(--b) var(--G) var(--b) var(--b);background:var(--soft);font:var(--fz13_5)/21px var(--mono);overflow-x:auto;tab-size:2;box-shadow:inset 3px 0 0 var(--ink)}
+pre code{background:none;padding:0;font-size:inherit}
+pre .c{color:var(--mute)}pre .k{color:var(--gr);font-weight:700}
+figure{margin:var(--B) 0}
+figcaption{font:400 var(--fz13)/21px var(--jp);color:var(--mute);margin-top:var(--b)}
+figcaption b{color:var(--ink);font-family:var(--lat);margin-right:.4em}
+img,svg,video,canvas,picture{max-width:100%;display:block}
+.ui svg{max-width:none}
+search{display:block}
+video{width:100%;height:auto;aspect-ratio:16/9;background:var(--band)}
+audio{width:100%;display:block}
+img{height:auto}
+math{font-size:1.15em}
+math[display=block]{margin:var(--B) 0;padding:var(--b) 0;box-shadow:inset 0 1px 0 var(--hair),inset 0 -1px 0 var(--hair)}
+/* tables */
+.tbl{overflow-x:auto;margin:0 0 var(--B)}
+table{width:100%;border-collapse:collapse;font-size:var(--fz14);line-height:21px;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font:700 var(--fz13)/21px var(--lat);color:var(--mute);padding-bottom:7px}
+th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;box-shadow:inset 0 -1px 0 var(--hair)}
+thead th{font-family:var(--lat);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+tbody th{font-weight:700}
+tfoot td,tfoot th{color:var(--mute);box-shadow:none;font-size:var(--fz13)}
+td.n,th.n{text-align:right;white-space:nowrap}
+/* 表の文字は語のまとまりで折る（1文字ずつ縦に並ばないように）。見出しの行は折らない。入り切らないときは表ごと横スクロール（クラやん 2026-12-08） */
+.tbl th,.tbl td{word-break:keep-all;word-break:auto-phrase;line-break:strict}.tbl thead th{white-space:nowrap}.tbl td.n{white-space:normal}
+col.hl{background:color-mix(in srgb,var(--gr) 7%,transparent)}
+/* sidenotes: float into columns 10–12 */
+.note{float:right;clear:right;width:calc(50% - var(--G)/2);margin:0 calc(-50% - var(--G)/2) var(--b) 0;font:400 var(--fz13)/21px var(--jp);color:var(--mute);position:relative}
+.note b{color:var(--ink);font-family:var(--lat)}
+.note+p{margin-top:0}
+@media(max-width:1100px){.note{float:none;width:auto;margin:0 0 var(--B);padding-left:var(--b);box-shadow:inset 2px 0 0 var(--hair)}}
+details:not(.grp){margin:0 0 var(--B);box-shadow:inset 0 1px 0 var(--hair),inset 0 -1px 0 var(--hair)}
+details:not(.grp)>summary{cursor:pointer;font-weight:700;padding:7px 0;list-style:none;display:grid;grid-template-columns:1fr 1.4em;align-items:center}
+details:not(.grp)>summary::-webkit-details-marker{display:none}
+details:not(.grp)>summary::after{content:"+";font:500 var(--fz20)/1 var(--lat);text-align:right;color:var(--gr)}
+details:not(.grp)[open]>summary::after{content:"−"}
+details:not(.grp)>*:not(summary){margin-top:0}
+details:not(.grp)>p:last-child{margin-bottom:var(--b)}
+/* ===== 取り込んだ記事（Noe）の図・表・コードの受け皿 ===== */
+.site nav,.site search,.hero .crumb,.hero .sample{display:none!important}.prose figure img{display:block;max-width:100%;height:auto}.prose figure video{display:block;width:100%;height:auto}.noe-table{overflow-x:auto;margin:0 0 28px}.noe-table table{border-collapse:collapse;width:100%;font-size:14px}.noe-table th,.noe-table td{border-bottom:1px solid var(--hair,#ddd);padding:8px 10px;text-align:left;vertical-align:top}.prose pre{overflow-x:auto;white-space:pre-wrap}
+/* ===== 色の役割を帯・冒頭の図へ ===== */
+.hero,.foot{color:var(--on-band,#fff)}.hero .crumb a,.hero .hmeta dd,.hero hgroup p,.foot .mark,.foot a,.foot small{color:var(--on-band,#fff)}.hero .crumb a{opacity:1}.hero h1 span{color:var(--hero-accent,var(--or))}.hero .poster svg [fill="#fff"]{fill:var(--on-band,#fff)}.hero .poster svg [stroke="#fff"]{stroke:var(--on-band,#fff)}.hero .poster svg circle{fill:var(--secondary,var(--or))}.hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}
+/* ===== 配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る ===== */
+:root{--band:#075056;--or:#FF5B04;--gr:light-dark(var(--band), color-mix(in srgb, var(--band) 45%, #ffffff))}
+</style>
+<script id="swiss-default-type">
+(function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){
+/* ===== 4. 画面幅からの文字と行送り（swiss-type） ===== */
+/* Responsive Type/Grid profile. 2026-12-06: Gyan, from Type/Grid Lab.
+   35 / 40 em are measure caps, not guaranteed glyph counts. Geometry is CSS px, not physical screen size. */
+function swissTypeCompute(vw,available,m=35,mode='balanced'){
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),A=Math.min(560,Math.max(0,available)),t=clamp((A-280)/280),desk=clamp((vw-1200)/240),legacy=mode==='legacy';
+ let fs,ls,L;
+ if(legacy){fs=clamp(14.5+1.5*(vw-360)/408,14.5,16);ls=.01+.02*(16/fs-1);const cpl=Math.min(available,m*fs)/fs;L=2*Math.round(fs*(1.55+.25*clamp((cpl-20)/16))/2)}
+ else{fs=Math.round(4*((mode==='readable'?16:14+2*t)+2*desk))/4;ls=.01*clamp((A-350)/210);const N=Math.min(available,m*fs)/(fs*(1+ls)),extra=2*clamp((m-35)/5)*clamp((N-30)/9);L=2*Math.round(((mode==='readable'?26+2*t:22+6*t)+4*desk+extra)/2)}
+ const q=L/2,measure=Math.min(available,m*fs);
+ return {fs,ls,L,q,measure,cpl:measure/(fs*(1+ls)),h2:legacy?42:Math.max(Math.ceil(36/q),Math.round(42/q))*q,h3:legacy?28:Math.max(Math.ceil(24/q),Math.round(28/q))*q};
+}
+(function(){const de=document.documentElement;let tm;
+function swissType(){
+ const vw=de.clientWidth||innerWidth,pr=document.querySelector('.prose'),grid=pr?.parentElement,rs=getComputedStyle(de),gs=grid?getComputedStyle(grid):rs;
+ const state=window.swissTypeState?.(),m=state?.m||parseFloat(gs.getPropertyValue('--m'))||35,mode=state?.type||rs.getPropertyValue('--type-profile').trim()||'balanced';
+ const n=+rs.getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
+ const available=Math.max(1,vw>1100?inner-3*(inner+G)/n:inner);
+ const v=swissTypeCompute(vw,available,m,mode);
+ for(const [k,val] of Object.entries({'--fs':v.fs+'px','--B':v.L+'px','--b':v.q+'px','--ls':v.ls.toFixed(4)+'em','--h2-line':v.h2+'px','--h3-line':v.h3+'px'}))de.style.setProperty(k,val);
+ de.dataset.cpl=v.cpl.toFixed(1);de.dataset.typeProfile=mode;window.swissTypeMetrics=v;
+ window.swissTypeGrid?.(v);
+ return v;
+}
+window.swissTypeCompute=swissTypeCompute;window.swissType=swissType;
+function refresh(){swissType();window.swissLayout?.();window.swissTypeRefresh?.()}
+function later(){clearTimeout(tm);tm=setTimeout(refresh,80)}
+addEventListener('resize',later);addEventListener('orientationchange',later);document.fonts?.ready.then(later);refresh();
+})();
+});
+</script>
