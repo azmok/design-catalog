@@ -53,6 +53,21 @@ class ProjectMap(unittest.TestCase):
         stages = m.read('apps/flow-studio/plan.json')['stages']
         self.assertIn(f'計画あり · {len(stages)}工程', html)
 
+    def test_domain_totals_and_independent_updates(self):
+        prog = m.read(m.PROGRESS)
+        tax = m.read('spec/ai/taxonomy.json')
+        entries = [{'pillar': p} for p in ('info', 'motion', 'flow', 'visual')]
+        tracks, shared = m.split_progress(prog, tax, entries)
+        info, visual = tracks
+        self.assertEqual([x['pillar'] for x in info['entries']], ['info', 'flow'])
+        self.assertEqual([x['pillar'] for x in visual['entries']], ['motion', 'visual'])
+        assigned = shared + info['phases'] + visual['phases']
+        self.assertCountEqual(assigned, prog['phases'])
+        self.assertTrue(all('pillar' not in phase for phase in shared))
+        for track in tracks:
+            self.assertIn('href="#' + track['id'] + '"', m.build())
+            self.assertEqual(m.build().count('id="' + track['id'] + '"'), 1)
+
     def test_fill(self):
         self.assertEqual(m.fill('{a}件', {'a': 3}), '3件')
         self.assertEqual(m.fill('', {}), '')
