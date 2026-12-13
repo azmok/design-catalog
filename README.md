@@ -19,6 +19,13 @@ Shared time facet: **Static / Temporal**. Existing pillar keys encode domain × 
 
 - [HTML設計マップ](spec/human/html-map.html) · [用途別の実装キット](spec/ai/html-routes.json) · [全体進捗](project-map.html)
 
+### Project Map の更新
+
+- [6案件の現在地と計画](project-map.html) は単体で開ける。案件名で開閉し、工程を選ぶと担当や確認点を読める。
+- 新しい案件では着手前に目的・工程・担当・完了条件・次の判断を記録する。全体の工程表が確認できない間は「計画書なし」と表示し、タスクや提案と区別する。
+- `spec/ai/progress.json`、`data/info/`、`apps/flow-studio/plan.json` から件数や工程を取得する。最新のPR・レビュー・引き継ぎに合わせて `scripts/build_project_map.py` の要約と `templates/project-map/workspace.template` の日付・冒頭・関係図を見直す。
+- `python scripts/build_project_map.py` で再生成し、`python scripts/build_project_map.py --check` と表示確認を行う。生成したHTMLも同時にコミットする。
+
 ## 検証
 
 ```sh
@@ -39,6 +46,7 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
+| 2026-12-13 | Project Map / Workspace | 6案件の計画・現在地・次の作業・関係図 | [進捗マップ](project-map.html) | — |
 | 2026-12-13 | HTML設計マップ | 7用途から設計・実装・検証へ | [設計マップ](spec/human/html-map.html) | — |
 | 2026-12-13 | Development Plan | 進捗の型と実例 | [見本](templates/development-plan/index.html)・[Flow Studio](apps/flow-studio/plan.html) | — |
 | 2026-12-13 | Flow Studio v0.4 | 6章の文字・背景と二層流体 | [6章版](apps/flow-studio/index.html)・[GPU実験版](apps/flow-studio/gpu.html)・[CPU版](apps/flow-studio/cpu.html) | — |
