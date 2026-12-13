@@ -21,6 +21,9 @@ Shared time facet: **Static / Temporal**. Existing pillar keys encode domain × 
 
 ### Project Map の更新
 
+- 情報デザイン（info・flow）と視覚デザイン（visual・motion）は、各領域のカードで個別に開ける。工程は `phases` の `pillar` を `spec/ai/taxonomy.json` の分類から領域に対応付けて集計する。共通工程は `pillar` を省略して1回だけ数える。
+- 進捗を変えたら `phases` の状態と担当、`map.projects` の catalog にある `domains` の現在地・次の判断・担当・関連資料を更新する。登録件数は `data/` から集計する。関連する試作や資料は工程の件数に含めない。
+
 - [design-catalog の4案件の現在地と計画](project-map.html) は単体で開ける。案件名で開閉し、工程を選ぶと担当や確認点を読める。ほかのリポジトリを含む6案件の全体は ai-brains のルートの `project-map.html`（同じ道具・同じ正本から作る。2026-12-13 あずまの決定）。
 - 新しい案件では着手前に目的・工程・担当・完了条件・次の判断を記録する。全体の工程表が確認できない間は「計画書なし」と表示し、タスクや提案と区別する。
 - 案件の中身（役目・現在地・次の一手・工程）の正本は `spec/ai/progress.json` の `map`。件数や工程は `spec/ai/progress.json` の `phases`、`data/info/`、`apps/flow-studio/plan.json` から数える。最新のPR・レビュー・引き継ぎに合わせて `map` を直す（道具と型には中身を書かない）。

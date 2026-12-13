@@ -35,7 +35,8 @@ def read(path):
 
 def inputs():
     """この道具が読むファイル（指紋の元）。並びは固定"""
-    files = [PROGRESS, *sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'data/info').glob('*.json')),
+    files = [PROGRESS, 'spec/ai/taxonomy.json',
+             *sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'data').rglob('*.json')),
              *sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob('apps/*/plan.json')),
              'scripts/build_project_map.py', 'templates/project-map/workspace.template']
     return files
@@ -62,10 +63,10 @@ def counts(states):
     return '　'.join(f'{STATES[k]} {n}' for k,n in counts.items())
 
 
-def project(key, title, plan, role, past, now, future, action, content, links, gauge_on):
-    main_states = re.findall(r'class="row (\w+)"',content.split('<h3>')[1])
+def project(key, title, plan, role, past, now, future, action, content, links, gauge_on, domains):
     gauge = ''
     if gauge_on:
+        main_states = re.findall(r'class="row (\w+)"',content.split('<h3>')[1])
         marks = ''.join(f'<i class="{state}"></i>' for state in main_states)
         gauge = f'<span class="gauge" aria-hidden="true">{marks}</span><span class="counts">{counts(main_states)}</span>'
     refs = ''.join(f'<a target="_blank" rel="noopener" href="{esc(url)}">{esc(label)} ↗</a>' for label,url in links)
@@ -82,7 +83,7 @@ def project(key, title, plan, role, past, now, future, action, content, links, g
 <div class="phases">{content}</div>
 <footer>{refs}</footer>
 </div></details>
-</article>'''
+{domains}</article>'''
 
 
 # ---------------------------------------------------------------- 元のデータから数える値（文の中の {名前}）
@@ -102,9 +103,65 @@ def plan_facts(path):
             'plan_date': f['updated'].split()[0], 'evidence': f['evidence']}
 
 
-def phase_rows():
+def split_progress(prog, taxonomy, entries):
+    """Assign phases and entries once via the same categories used by the catalog tree."""
+    catalog = next(p for p in prog['map']['projects'] if p['key'] == 'catalog')
+    categories = {c['name']: c['pillar'] for c in taxonomy['categories']}
+    domains = {d['name']: d['categories'] for d in taxonomy['domains']}
+    tracks = []
+    owners = {}
+    shared = []
+    for spec in catalog['domains']:
+        names = domains[spec['name']]
+        track = dict(spec, categories=names, phases=[], entries=[])
+        tracks.append(track)
+        for pillar in {categories[name] for name in names}:
+            if pillar in owners:
+                raise ValueError(f'Duplicate domain for {pillar}')
+            owners[pillar] = track
+    if len(tracks) != len(domains):
+        raise ValueError('Every design domain needs a progress record')
+    for phase in prog['phases']:
+        if phase.get('pillar'):
+            owners[phase['pillar']]['phases'].append(phase)
+        else:
+            shared.append(phase)
+    for entry in entries:
+        owners[entry['pillar']]['entries'].append(entry)
+    return tracks, shared
+
+
+def phase_rows(phases):
     return [(str(i).zfill(2), t['status'], t['name'].replace('（templates）',''), t['owner']+' ｜ '+t['detail'])
-            for i,t in enumerate(read(PROGRESS)['phases'],1)]
+            for i,t in enumerate(phases,1)]
+
+
+def domain_panel(track, facts):
+    entries = track['entries']
+    confirmed = sum(e['status'] == 'stable' for e in entries)
+    examples = sum(bool(e.get('references')) for e in entries)
+    rows = phase_rows(track['phases'])
+    summary = counts(row[1] for row in rows)
+    evidence = [[fill(value, facts) for value in row] for row in track['rows']]
+    links = ''.join(f'<a href="https://github.com/azmok/design-catalog/blob/main/{esc(path)}" target="_blank" rel="noopener">{esc(label)} ↗</a>'
+                    for label, path in track['links'])
+    return f'''<details class="domain" id="{esc(track['id'])}">
+<summary>
+<small>{esc(track['name'])}</small>
+<strong>{esc(track['label'])}</strong>
+<span class="domain-count">調査計画 {len(rows)}項目　{summary}</span>
+<span>{esc(track['now'])}</span>
+<span class="domain-next">次の担当　{esc(track['owner'])}</span>
+</summary>
+<div class="domain-body">
+<p class="note">{esc(' / '.join(track['categories']))}</p>
+<div class="action"><strong>次の判断</strong>{esc(track['action'])}</div>
+{group('調査計画', '台帳の工程を開くと、担当と内容を確認できる。', rows)}
+<h3>登録状況</h3>
+<p>{esc(track['label'])} {len(entries)}件 · 実例付き {examples}件 · 承認済み {confirmed}件</p>
+{group('関連資料と検証', track['evidence'], evidence)}
+<footer>{links}</footer>
+</div></details>'''
 
 
 def plan_rows(path):
@@ -121,20 +178,32 @@ def fill(text, facts):
 
 def render(p):
     facts = {}
+    panels = ''
+    shared = []
     if p.get('facts') == 'catalog':
         facts = catalog_facts()
+        entries = [e for path in sorted((ROOT / 'data').rglob('*.json')) for e in read(path)]
+        tracks, shared = split_progress(read(PROGRESS), read('spec/ai/taxonomy.json'), entries)
+        panels = '<div class="domains">' + ''.join(domain_panel(t, facts) for t in tracks) + '</div>'
     elif str(p.get('facts', '')).startswith('plan:'):
         facts = plan_facts(p['facts'][5:])
     content = ''
     for g in p['groups']:
         src = g.get('from')
-        rows = phase_rows() if src == 'phases' else plan_rows(p['facts'][5:]) if src == 'plan' else [tuple(fill(x, facts) for x in r) for r in g['rows']]
+        if src == 'shared':
+            rows = phase_rows(shared)
+        elif src == 'plan':
+            rows = plan_rows(p['facts'][5:])
+        elif src == 'phases':
+            rows = phase_rows(read(PROGRESS)['phases'])
+        else:
+            rows = [tuple(fill(x, facts) for x in r) for r in g['rows']]
         content += group(fill(g['name'], facts), fill(g['note'], {**facts, 'counts': counts(r[1] for r in rows)}), rows)
     if p.get('jump'):
         content += f'<a class="jump" href="{esc(p["jump"][1])}">{esc(p["jump"][0])}</a>'
     f = lambda k: fill(p[k], facts)
     return project(p['key'], f('title'), f('plan'), f('role'), f('past'), f('now'), f('next'), f('action'),
-                   content, [tuple(l) for l in p['links']], p.get('gauge', False))
+                   content, [tuple(l) for l in p['links']], p.get('gauge', False), panels)
 
 
 def relations(rows):
@@ -154,8 +223,11 @@ def page(page_cfg, projects, dates, meta):
     missing = [k for k in order if k not in by]
     if missing:
         raise KeyError(f'案件のデータが無い：{missing}')
+    nav_links = list(page_cfg['links'])
+    if 'catalog' in order:
+        nav_links[0:0] = [(t['label'] + ' ↓', '#' + t['id']) for t in by['catalog'].get('domains', [])]
     date = max(d[:10] for d in dates).replace('-', '.')
-    links = ''.join(f'<a href="{esc(u)}">{esc(t)}</a>' for t, u in page_cfg['links'])
+    links = ''.join(f'<a href="{esc(u)}">{esc(t)}</a>' for t, u in nav_links)
     return Template(TEMPLATE.read_text(encoding='utf8')).substitute(
         meta=meta, date=date, headline='<br>'.join(esc(x) for x in page_cfg['headline']), lead=esc(page_cfg['lead']),
         links=links, count=esc(fill(page_cfg['count'], {'n': len(order)})), relations=relations(page_cfg['relations']),
