@@ -14,6 +14,8 @@ import pathlib
 import sys
 from zoneinfo import ZoneInfo
 
+from build_project_map import split_progress
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS_CANDIDATES = [ROOT.parent / "ai-brains/skills/answer-style/answer.css"]
 STATUS_LABEL = {"done": "完了", "doing": "進行中", "ready": "次にやる", "todo": "未着手", "undecided": "未定"}
@@ -137,9 +139,21 @@ def render_category(p, entries):
     return "".join(out)
 
 
-def render_progress(prog):
+def render_progress(prog, tax, entries):
+    tracks, shared = split_progress(prog, tax, entries)
+    sections = []
+    for track in tracks:
+        phases = track['phases']
+        done = sum(ph['status'] == 'done' for ph in phases)
+        sections.append(f'<h3>{esc(track["label"])}　{done} / {len(phases)} 工程完了</h3>'
+                        f'<p>{esc(track["now"])} 次の担当　{esc(track["owner"])} ｜ {esc(track["action"])}</p>'
+                        + render_phases(phases))
+    return ''.join(sections) + '<h3>共通の計画</h3>' + render_phases(shared)
+
+
+def render_phases(phases):
     items = []
-    for ph in prog["phases"]:
+    for ph in phases:
         st = ph["status"]
         meta = [STATUS_LABEL[st], ph.get("owner", ""), ph.get("date", "")]
         meta = "・".join(x for x in meta if x)
@@ -199,7 +213,7 @@ def main():
 <p class="ans-lead">{esc(lead_text(prog, entries))}</p>
 <section class="ans-section"><h2 class="ans-h2">1. 進み具合</h2>
 <p class="ans-intro">作業の単位ごと。順番は固定しない（どの柱からでも進める）。</p>
-{render_progress(prog)}
+{render_progress(prog, tax, entries)}
 {render_table(tax, entries)}
 </section>
 <section class="ans-section"><h2 class="ans-h2">2. 階層ツリー</h2>
