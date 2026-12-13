@@ -25,11 +25,19 @@ uv run --no-project --with opencv-python-headless --with numpy python plugins/co
 ```js
 // 使い方（ブラウザ：core/cs-core.js と core/engine.js を読み込む）
 const eng = ColorKit.create(model, CSCore);           // model は swiss/model.json
-eng.generate({ hue: 25, accents: 1, ink: 'auto', seed: 7, n: 8 }); // 各案に area（紙・墨・主色・副色の面積の割合）も付く
-eng.score({ paper: '#F4F1EA', ink: '#2F4472', primary: '#F15060', inkMode: 'colored' }); // → { total: 91, parts }
+const [p] = eng.generate({ tension: 15, hue: 25, accents: 1, ink: 'auto', seed: 7, n: 8 }); // 各案に area（紙・墨・主色・副色の面積の割合）も付く
+eng.score({ paper: '#F4F1EA', ink: '#2F4472', primary: '#F15060', inkMode: 'colored' }); // → { total: 86, parts }
 eng.toColorStudio(p);  // Color Studio のプリセット（JSON読込で入る形）
 eng.toFormKit(p);      // Form Kit の tokens
 ```
+
+## 崩し幅と推奨配分
+
+- `tension` は 0〜100。旧 Color Studio の Swiss 15 と Avant-garde 85 を起点に、Mix 50 を追加。15 は元の配色生成・得点順。15 未満は強い色の明度と彩度の散らばりを絞る。
+- 15 を超えたら、b = (tension − 15) / 85。強い色の明度・彩度の標準偏差を 1 + 0.8b 倍、彩度の平均を 1 + 0.55b 倍にする。色相差は元の標本から 20° または 170° へ b の割合で寄せる。採点は元のまま、表示順位は −|得点 − (100 − 50b)| + 25b × 主色の彩度。点数は目標値と一致するとは限らない。旧 Color Studio と同一の式ではない。
+- `eng.textColors(p)` は link・onPrimary・onBand を返す。帯や図形に使う元色は変えず、文字だけ背景との比を4.5以上にする。記事とUIのリンクに適用。Color Studio へは配色を渡す。新しい崩し幅での並び順は引き継がない。
+- `eng.areaPercent(p.area)` は参考資料の強い色の数別の分布を基に、4色の比率を最大剰余法で合計100%にする。各案と選択中の帯の幅がこの整数比に一致する。保存した配色や参考の4色はそのデータを正規化。図版や記事全体の実測面積ではない。
+- 確認は `node plugins/color-kit/swiss/regression.cjs`。全120条件×3段階は末尾に `--full` を付ける。
 
 ## 今の分布から分かったこと（2026-12-13 18:20 作り直し：参考 114 件）
 
@@ -86,7 +94,7 @@ eng.toFormKit(p);      // Form Kit の tokens
 | 見本の組 10種（左端・最初に開く） | `swiss/sets/sets.js`。図形は Form Kit の arcModule・dotMatrix を枠に入れる。字は Swiss Default の --lat。大きな題と色の面・グリッドの段と細い罫・見出しだけ・記事のヒーロー・Web の最初の画面・表と数字・半円のモジュール・点の行列と日付・色の地に墨の字・縦に積む語。主色の面の大きさは `area` から | 本文＝墨、大きい字と印＝主色（紙との比 3 未満なら墨）、帯・リンク＝副色 |
 | ポスター 10種 | Poster Kit（`../poster-kit/poster.js`＋`../texture-kit/texture.js`）。アップロード画像だけの型は出さない。立体タイルは three.js を読まず SVG で描く | background＝紙・foreground＝墨・primary＝主色・secondary＝副色・tertiary/fourth＝主色・副色の淡い段・muted＝墨の段 |
 | 図形 18種 | Form Kit（`../form-kit/form-kit.js`） | `toFormKit` |
-| 記事の文字組み | Swiss Default の題の帯・本文・表・引用・注 | 帯＝副色、帯の上の字＝紙・墨・白で比の高いもの、本文＝墨、句点の印＝主色 |
+| 記事の文字組み | Swiss Default の題の帯・本文・表・引用・注 | 帯＝副色、帯の上の字＝紙・墨・白から選び必要なら黒と白で再判定、本文＝墨、句点の印＝主色 |
 | 画面の部品 | ボタン・リンク・札・お知らせ・入力・カード | 主色のボタンの字は、比の高いもの（墨・紙・白・黒） |
 
-役割の決まり：本文の文字は墨。大きい字と印は主色。帯・リンクは副色。
+役割の決まり：本文の文字は墨。大きい字と印は主色。帯は副色。本文リンクは副色を基に紙との比を4.5以上に補正。
