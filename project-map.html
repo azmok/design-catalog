@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project Map — 計画と現在地</title>
-<meta name="map-input" content="design-catalog 7e37f3161da2d7322d49ac9ec42a58d366daa7668fbbf69b66976a8decfe86e6">
+<meta name="map-input" content="design-catalog 99f80d0c4c49cc9ac123f9159a59169015d4a1b393e68672f2422ed0504f3175">
 <style>
 :root{color-scheme:light;--paper:#fafafb;--ink:#15151a;--sub:#60616b;--rule:#dbdce2;--violet:#483dc5;--soft:#edecfc;--good:#176e4b;--warm:#94480a;--panel:white}
 :root[data-theme=dark]{color-scheme:dark;--paper:#0d0d11;--ink:#f4f3fa;--sub:#b4b5bf;--rule:#35353d;--violet:#b2abff;--soft:#232039;--good:#83dcad;--warm:#ffc083;--panel:#16161b}
@@ -28,6 +28,20 @@ select{max-width:100%;min-height:44px;color:inherit;background:var(--panel);bord
 .note,.role,footer{font-size:14px;color:var(--sub)}.note{margin:8px 0 15px}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
 article{border-bottom:1px solid var(--rule)}
+.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;margin:0 0 22px}
+.domain{border:1px solid var(--rule);background:var(--panel);border-radius:14px;min-width:0}
+.domain>summary{display:grid;position:relative;gap:7px;padding:18px;line-height:1.6;font-size:15px}
+.domain>summary small{color:var(--violet);padding-right:28px}
+.domain>summary strong{font-size:21px;letter-spacing:-.025em}
+.domain>summary:after{content:'＋';position:absolute;right:16px;top:10px;color:var(--violet);font-size:22px}
+.domain[open]>summary:after{content:'−'}
+.domain[open]>summary{border-bottom:1px solid var(--rule)}
+.domain-count{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--violet)}
+.domain-next{font-size:14px;font-weight:600}
+.domain-body{padding:6px 18px 18px;font-size:15px}
+.domain-body .row summary{grid-template-columns:25px 1fr auto 15px;gap:6px;font-size:14px}
+.domain-body .row p{padding-left:0}
+@media(max-width:760px){.domains{grid-template-columns:minmax(0,1fr);gap:10px}.domain>summary{padding:14px;gap:4px}.domain-body{padding:4px 14px 14px}}
 .project>summary{display:grid;grid-template-columns:minmax(220px,34%) 1fr 32px;align-items:center;gap:16px;padding:22px 0}
 .title{display:block}.title b{font-size:22px;line-height:1.3;letter-spacing:-.04em}
 em{display:block;font-size:13px;color:var(--sub);font-style:normal;font-weight:500;margin-top:3px}
@@ -85,9 +99,9 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <div class="top">WORKSPACE　/　2026.12.13 JST<button id="theme" aria-label="明暗を切り替え">◐ 明暗</button></div>
 <h1>Project Map</h1>
 <div class="lead">
-<h2>情報デザインの調査が一段落。<br>次は、どの実例を集めるか。</h2>
-<p>分類の移行と一覧の更新は完了。動き・視覚・フローの調査順と、情報デザインのフェーズ2は未決定。</p>
-<div class="links"><a href="#catalog">カタログの計画 ↓</a><a href="#flow">流体の検証 ↓</a><a href="#relations">関係図 ↓</a><a href="https://github.com/azmok/ai-brains/blob/main/project-map.html">全体のマップ（ai-brains） ↗</a></div>
+<h2>Design Catalog<br>情報と視覚の進捗</h2>
+<p>情報デザインは次の調査テーマを選ぶ段階。視覚デザインは既存の資料と試作を使って、基礎と動きの調査を計画する。</p>
+<div class="links"><a href="#information">情報デザイン ↓</a><a href="#visual">視覚デザイン ↓</a><a href="#catalog">カタログの計画 ↓</a><a href="#flow">流体の検証 ↓</a><a href="#relations">関係図 ↓</a><a href="https://github.com/azmok/ai-brains/blob/main/project-map.html">全体のマップ（ai-brains） ↗</a></div>
 </div></header>
 <nav aria-label="マップの操作">
 <div class="tools">
@@ -102,12 +116,12 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 
 <article id="catalog">
 <details class="project">
-<summary><span class="title"><b>Design Catalog</b><em>計画あり · 9項目</em><span class="gauge" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="undecided"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="undecided"></i></span><span class="counts">完了 4　未定 2　未着手 3</span></span>
-<span class="now">分類 v1 を反映。情報デザイン 71件。次は調査分野の選定。</span><span class="expand" aria-hidden="true"></span></summary>
+<summary><span class="title"><b>Design Catalog</b><em>計画あり · 9項目</em></span>
+<span class="now">情報と視覚の2領域を個別に追跡。共通の工程はここで確認。</span><span class="expand" aria-hidden="true"></span></summary>
 <div class="detail">
-<p class="role">実例から設計の型を集め、AIと人が使える部品にする。クラやんが情報設計、Gやんが分類移行とHTML制作の仕組みを担当。</p><div class="track"><div><small>PAST　完了</small><i></i>15サイトを調査。情報デザインのフェーズ1を完了。</div><div><small>NOW　現在</small><i></i>分類 v1 を反映。情報デザイン 71件。次は調査分野の選定。</div><div><small>NEXT　次</small><i></i>視覚・動き・フローのどれから始めるか選ぶ。</div></div>
-<div class="action"><strong>次の一手</strong>Gやんの提案 ｜ 実例がすでにある動きから着手。スクロールの実例を比較し、発火条件・変化・止め方を記録する。順番は未確定。</div>
-<div class="phases"><h3>カタログの計画　2026-12-13</h3><p class="note">完了 4　未定 2　未着手 3。番号は台帳順。並行できる項目もあり、全体の進捗率には換算しない。</p><details class="row done">
+<p class="role">設計の型を集め、記事やアプリで再利用する。共通基盤の工程は両領域で一度だけ数える。</p><div class="track"><div><small>PAST　完了</small><i></i>分類を2領域・9分類に更新。</div><div><small>NOW　現在</small><i></i>情報と視覚の2領域を個別に追跡。共通の工程はここで確認。</div><div><small>NEXT　次</small><i></i>次に調べる用途と視覚表現を決める。</div></div>
+<div class="action"><strong>次の一手</strong>あずま ｜ 各領域の候補を確認し、着手するテーマを選ぶ。</div>
+<div class="phases"><h3>共通の計画　2026-12-13</h3><p class="note">完了 3　未定 1。両領域に関わる基盤やツール。</p><details class="row done">
 <summary><small>01</small><b>分類と仕様 v0</b><span>完了</span></summary>
 <p>チャットのクラやん ｜ 4本の柱と粒度、JSON Schema、初期データ36件、検証スクリプト、AI 用と人間用の仕様書</p></details>
 <details class="row done">
@@ -116,30 +130,9 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <details class="row done">
 <summary><small>03</small><b>ブログ記事エディタ</b><span>完了</span></summary>
 <p>チャットのクラやん ｜ スイスデザインのブログ記事の型と、文字組み・色・余白の編集＋CSS 書き出しの道具。index.html・README.md・spec.json</p></details>
-<details class="row done">
-<summary><small>04</small><b>情報デザイン フェーズ1</b><span>完了</span></summary>
-<p>Claude Code（クラやん） ｜ Raindrop の15件を撮って読み取り（research/info-design-phase-1.md）、構造（IA）7・レイアウト8・セクション12・UI 要素8 の Pattern 35件を作った（31件 stable・4件 draft。stable はあずまの OK 2026-12-12）。既存36件の summary・why を埋め、12件に実例を付けた</p></details>
 <details class="row undecided">
-<summary><small>05</small><b>情報デザイン フェーズ2</b><span>未定</span></summary>
-<p>あずま（決める） ｜ 中身は未定。候補（2026-12-13 のあずまとクラやんの相談）：お気に入りのサイトではなく用途（伝えたい中身）から手本を集める・あずまの成果物（報告・プロジェクトマップ・記事）で困ったことから型を取る・情報の項目に「表す関係」、視覚の項目に「使う手段」を書いて結ぶ。お気に入りのサイトは視覚デザインの柱で使う</p></details>
-<details class="row todo">
-<summary><small>06</small><b>モーション フェーズ1</b><span>未着手</span></summary>
-<p>未定 ｜ Raindrop の動きの実例（animation 11件・transition 6件・scroll animation 7件）から Pattern を作る</p></details>
-<details class="row todo">
-<summary><small>07</small><b>視覚デザイン フェーズ1</b><span>未着手</span></summary>
-<p>未定 ｜ 原則・Token・スタイルの中身。文字組みの気付きは情報デザイン フェーズ1でメモされる</p></details>
-<details class="row todo">
-<summary><small>08</small><b>フロー フェーズ1</b><span>未着手</span></summary>
-<p>未定 ｜ 実例がまだ無い</p></details>
-<details class="row undecided">
-<summary><small>09</small><b>閲覧用の画面</b><span>未定</span></summary>
-<p>あずま ｜ 作るか、何で作るかは決まっていない</p></details><h3>情報デザインと分類の内訳</h3><p class="note">台帳と重複する作業を含むため、上の件数には加算しない。</p><details class="row done">
-<summary><small>A</small><b>構造・配置・セクション・UIの調査</b><span>完了</span></summary>
-<p>幅1440pxと390pxで観察。追加35件のうち31件が承認済み。構造 5/7、レイアウト 8/8、セクション 11/12、UI要素 7/8。既存36件も概要と理由を補い、12件に実例を追加。</p></details>
-<details class="row wait">
-<summary><small>B</small><b>追加の実例を探す</b><span>確認待ち</span></summary>
-<p>訪問者別の入口、下の階層への入口（ハブ）、FAQ、横に流れるカードの列。各1サイトのため、別のサイトで確認するか、あずまが採用を判断。既存36件の残り24件も実例を補える。</p></details>
-<details class="row done">
+<summary><small>04</small><b>閲覧用の画面</b><span>未定</span></summary>
+<p>あずま ｜ 作るか、何で作るかは決まっていない</p></details><h3>分類の更新履歴</h3><p class="note">台帳と重複する作業を含むため、上の件数には加算しない。</p><details class="row done">
 <summary><small>C</small><b>2領域・9分類へ移行　#64</b><span>完了</span></summary>
 <p>Information Design は Structure / Language / Representation / Flow。Visual Design は Foundations / Imagery / Style / Motion / Simulation。既存IDを維持し、12月13日にmainへ反映。</p></details>
 <details class="row done">
@@ -161,7 +154,65 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <p>v0.2の文字収束からv0.4.1の6章版まで実装。実機での確認が残る。</p></details><a class="jump" href="#flow">Flow Studioの工程へ ↓</a></div>
 <footer><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/ai/progress.json">進捗台帳 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/research/info-design-phase-1.md">15サイトの調査 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/64">分類 #64 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/65">一覧 #65 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/ai/html-routes.json">7用途の設計 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/58">実装 #58 ↗</a></footer>
 </div></details>
-</article>
+<div class="domains"><details class="domain" id="information">
+<summary>
+<small>Information Design</small>
+<strong>情報デザイン</strong>
+<span class="domain-count">調査計画 3項目　完了 1　未定 1　未着手 1</span>
+<span>フェーズ1完了。フェーズ2のテーマは未定。</span>
+<span class="domain-next">次の担当　あずま</span>
+</summary>
+<div class="domain-body">
+<p class="note">Structure / Language / Representation / Flow</p>
+<div class="action"><strong>次の判断</strong>用途から調べる候補を選ぶ。例として、進捗マップで次の担当者がすぐ分かるかを確かめる。</div>
+<h3>調査計画</h3><p class="note">台帳の工程を開くと、担当と内容を確認できる。</p><details class="row done">
+<summary><small>01</small><b>情報デザイン フェーズ1</b><span>完了</span></summary>
+<p>Claude Code（クラやん） ｜ Raindrop の15件を撮って読み取り（research/info-design-phase-1.md）、構造（IA）7・レイアウト8・セクション12・UI 要素8 の Pattern 35件を作った（31件 stable・4件 draft。stable はあずまの OK 2026-12-12）。既存36件の summary・why を埋め、12件に実例を付けた</p></details>
+<details class="row undecided">
+<summary><small>02</small><b>情報デザイン フェーズ2</b><span>未定</span></summary>
+<p>あずま（決める） ｜ 中身は未定。候補（2026-12-13 のあずまとクラやんの相談）：お気に入りのサイトではなく用途（伝えたい中身）から手本を集める・あずまの成果物（報告・プロジェクトマップ・記事）で困ったことから型を取る・情報の項目に「表す関係」、視覚の項目に「使う手段」を書いて結ぶ。お気に入りのサイトは視覚デザインの柱で使う</p></details>
+<details class="row todo">
+<summary><small>03</small><b>フロー フェーズ1</b><span>未着手</span></summary>
+<p>未定 ｜ 実例がまだ無い</p></details>
+<h3>登録状況</h3>
+<p>情報デザイン 71件 · 実例付き 47件 · 承認済み 31件</p>
+<h3>関連資料と検証</h3><p class="note">クラやんが15サイトを調査。追加35件の承認状況と、台帳の工程数を別々に表示。</p><details class="row done">
+<summary><small>A</small><b>構造・配置・セクション・UIの調査</b><span>完了</span></summary>
+<p>幅1440pxと390pxで観察。追加35件のうち31件が承認済み。構造 5/7、レイアウト 8/8、セクション 11/12、UI要素 7/8。既存36件も概要と理由を補い、12件に実例を追加。</p></details>
+<details class="row wait">
+<summary><small>B</small><b>追加の実例を探す</b><span>確認待ち</span></summary>
+<p>訪問者別の入口、下の階層への入口（ハブ）、FAQ、横に流れるカードの列。各1サイトのため、別のサイトで確認するか、あずまが採用を判断。既存36件の残り24件も実例を補える。</p></details>
+<footer><a href="https://github.com/azmok/design-catalog/blob/main/research/info-design-phase-1.md" target="_blank" rel="noopener">調査記録 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/ai/progress.json" target="_blank" rel="noopener">進捗台帳 ↗</a></footer>
+</div></details><details class="domain" id="visual">
+<summary>
+<small>Visual Design</small>
+<strong>視覚デザイン</strong>
+<span class="domain-count">調査計画 2項目　未着手 2</span>
+<span>基礎と動きの調査は未着手。形や流体の試作あり。</span>
+<span class="domain-next">次の担当　未定</span>
+</summary>
+<div class="domain-body">
+<p class="note">Foundations / Imagery / Style / Motion / Simulation</p>
+<div class="action"><strong>次の判断</strong>候補は、文字組みの原則を整理するか、スクロール演出の実例を比較するか。着手順は未決定。</div>
+<h3>調査計画</h3><p class="note">台帳の工程を開くと、担当と内容を確認できる。</p><details class="row todo">
+<summary><small>01</small><b>モーション フェーズ1</b><span>未着手</span></summary>
+<p>未定 ｜ Raindrop の動きの実例（animation 11件・transition 6件・scroll animation 7件）から Pattern を作る</p></details>
+<details class="row todo">
+<summary><small>02</small><b>視覚デザイン フェーズ1</b><span>未着手</span></summary>
+<p>未定 ｜ 原則・Token・スタイルの中身。文字組みの気付きは情報デザイン フェーズ1でメモされる</p></details>
+<h3>登録状況</h3>
+<p>視覚デザイン 0件 · 実例付き 0件 · 承認済み 0件</p>
+<h3>関連資料と検証</h3><p class="note">既存の資料と試作を下に掲載。カタログへの登録状況はデータの件数で確認できる。</p><details class="row done">
+<summary><small>A</small><b>Swiss Designの基礎資料</b><span>完了</span></summary>
+<p>文字組み・階層・グリッドの判断をまとめた資料。視覚デザインの調査で参照できる。</p></details>
+<details class="row done">
+<summary><small>B</small><b>Favorite Formsの見本</b><span>完了</span></summary>
+<p>抽象図形18種と参照画像10枚。形・質感や配色の比較に使える。</p></details>
+<details class="row active">
+<summary><small>C</small><b>流体の文字と背景</b><span>検証中</span></summary>
+<p>Flow Studioで6章の演出を試作。実機での可読性と操作の確認が残る。工程はFlow Studioで集計。</p></details>
+<footer><a href="https://github.com/azmok/design-catalog/blob/main/design-systems/visual-design/swiss-design/foundations/README.md" target="_blank" rel="noopener">Swiss Design ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/design-systems/visual-design/favorite-forms/README.md" target="_blank" rel="noopener">Favorite Forms ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/apps/flow-studio/plan.json" target="_blank" rel="noopener">流体の計画 ↗</a></footer>
+</div></details></div></article>
 
 <article id="flow">
 <details class="project">
@@ -286,6 +337,7 @@ function show(value,anchor){
   minus.disabled=level===0;
   plus.disabled=level===2;
   for(const p of projects){
+    for(const domain of p.querySelectorAll('.domain'))domain.open=level===2;
     p.querySelector('.project').open=level>0;
     p.querySelector('.phases').hidden=level===1;
   }
@@ -299,9 +351,17 @@ function applyFilter(){
     p.hidden=!!filter.value && (filter.value==='yes')!==planned;
     if(!p.hidden)count++;
   }
-  document.querySelector('#count').textContent=count+'案件 ｜ 案件名で開閉。工程名で詳細を表示。棒は最初の計画の掲載順。';
+  document.querySelector('#count').textContent=count+'案件 ｜ 案件・領域・工程を選ぶと詳細を表示。';
 }
 function jump(){
+  const domain=document.getElementById(location.hash.slice(1));
+  if(domain?.classList.contains('domain')){
+    filter.value='';
+    applyFilter();
+    domain.open=true;
+    domain.scrollIntoView({block:'start'});
+    return;
+  }
   const p=projects.find(a=>'#'+a.id===location.hash);
   if(!p)return;
   filter.value='';
