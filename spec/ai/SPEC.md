@@ -82,5 +82,21 @@
 
 ## 8. HTMLの用途と実装キット
 
+### 人間向けHTMLの標準（2026-12-13）
+
+新規・改修とも、まず [Design Strategy](design-strategy.md) で読者・目的・成功条件を決める。下の選択表で用途を選び、比較なら表、手順なら工程と結果、進捗なら担当と次の判断を先に構成する。必要な部品だけ組み合わせる。
+
+- 見た目の初期値は [Article Editor](../../apps/article-editor/index.html) の保存設定がない状態。本文・見出し・字間・行間・配色・余白・グリッドをセットで使う。balanced、本文上限35em、メディア幅62%・右展開。画面幅ごとの数値はエディターの計算式で決める。固定pxに置き換えない。
+- 読み物・設計書は [共通生成処理](../../scripts/article_html.py) を使う。[出力例](../human/design-strategy.html)。信頼できる本文断片を渡す。目次の対象は `<section id="purpose"><h2>目的</h2>…</section>`。IDは重複しない英数字・ハイフンとし、表は `<div class="tbl" tabindex="0"><table>…</table></div>` に入れる。
+- 計画・マップ・報告など専用UIではその操作や必須仕様を保持。共通の文字組み・配色・余白を適用可能な範囲で使う。図形や動きは読者の理解を助けるときだけ加える。
+- スマホ・タブレット・PCで本文、表のスクロール、目次と操作、明暗を確認。未確認の範囲は明記する。
+
+```sh
+python3 scripts/article_html.py body.html --title "設計書" --subtitle "読む目的" --out page.html
+python3 scripts/article_html.py page.html --refresh --out refreshed.html
+```
+
+再生成は本文とページ固有のCSSを維持して最新の共通部分を取り込む。出力を比較してから反映する。
+
 [用途別の選択表](html-routes.json) を正本とし、order と common を確認する。主目的に合う routes の when を選び、how、files、check の順に適用する。例として単一案件なら plan、依存関係なら map、完了報告なら report。表や図形は必要に応じて併用する。該当なしなら共通手順と第3節へ戻る。既存の媒体別仕様とユーザー指定を優先する。
 人間用の [HTML設計マップ](../human/html-map.html) と [開発計画の型](../../templates/development-plan/README.md) は scripts/build_apps.py で再生成し、--check で検証する。

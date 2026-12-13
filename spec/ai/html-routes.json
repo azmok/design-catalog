@@ -1,8 +1,12 @@
 {
   "version": 1,
-  "order": ["依頼と媒体の仕様を確認", "伝えたい内容の形を選ぶ", "配置・文字・余白を設計", "既存の型や部品を使う", "実際の表示と操作を検証"],
+  "order": ["依頼・媒体・読者の目的を確認", "伝えたい内容の形を選ぶ", "Article Editorの初期値で配置・文字・余白を設計", "用途別の型と必要なカタログ部品を組み合わせる", "実際の表示と操作を検証"],
   "common": {
     "情報構造": "spec/ai/SPEC.md",
+    "共通設計指針": "spec/ai/design-strategy.md",
+    "標準の見た目": "apps/article-editor/index.html",
+    "HTML生成": "scripts/article_html.py",
+    "設計書の例": "spec/human/design-strategy.html",
     "視覚原則": "design-systems/visual-design/swiss-design/foundations/README.md",
     "AI別の手順": "skills/information-visual-design/README.md",
     "検証項目": "skills/information-visual-design/chatgpt/information-visual-design/references/VALIDATION.md"
@@ -30,9 +34,9 @@
       "files": {"規約": "templates/intelligent-report/spec.json", "見本": "templates/intelligent-report/index.html", "生成の手順": "templates/intelligent-report/README.md"}
     },
     "article": {
-      "title": "記事を組む", "kit": "Swiss Editorial",
+      "title": "設計書・記事を組む", "kit": "Swiss Editorial",
       "when": "長文、見出し、写真、表を読みやすく配置したい。",
-      "how": "ブログの組版を基準に、記事エディターで行長と写真の位置を調整する。",
+      "how": "Article Editorの文字・行間・グリッドを共通生成処理で取り込み、長文には目次、比較には表を添える。",
       "check": "端末幅ごとの改行、見出しの孤立、表の横幅を確認する。",
       "files": {"組版": "design-systems/visual-design/swiss-design/applications/editorial/blog/style.css", "配置": "design-systems/visual-design/swiss-design/applications/editorial/blog/layout.js", "編集": "apps/article-editor/index.html", "行長比較": "templates/type-grid-lab/index.html"}
     },
