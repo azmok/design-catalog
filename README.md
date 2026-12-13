@@ -1,16 +1,16 @@
 # design-catalog
 
-vasatiel design catalog for information and visual design
+A versatile design catalog for information and visual design.
 
-## taxonomy
-  infomation (structure?) design
-  visual design
-    static
-      
-    dynamic
-      flow
-      motion
-      
+## Taxonomy
+
+- **Information Design** — Structure, Language, Representation, Flow
+- **Visual Design** — Foundations, Imagery, Style, Motion, Simulation
+
+Shared time facet: **Static / Temporal**. Existing pillar keys encode domain × time; entry IDs remain stable. Applications, resources and interaction are separate facets, not duplicate homes.
+
+[Full taxonomy](spec/ai/taxonomy.json) · [Visual overview](spec/human/overview.html)
+
 - ページの型と道具：[`templates/`](templates/)（例：ブログ記事エディタ、[Intelligent Report v1](templates/intelligent-report/)）
 - 人間用の仕様書：[`spec/human/`](spec/human/)
 - AI 用の仕様：[`spec/ai/SPEC.md`](spec/ai/SPEC.md)（AI エージェントは [`AGENTS.md`](AGENTS.md) から読む）
