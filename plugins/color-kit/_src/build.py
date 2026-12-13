@@ -8,7 +8,7 @@
   3. <流儀>/model.json：corpus から分布を数える。データが少ないうちは style.json の prior（先に置いた値）に寄る
   4. <流儀>/index.html：見本帳（_src/template.html から）
 """
-import json, math, re, sys
+import base64, json, math, re, sys
 from pathlib import Path
 
 import cv2
@@ -398,7 +398,9 @@ def build_page(style, corpus, model, cfg):
         lost = [x['id'] for x in sets['sets'] if f"'{x['id']}'(c" not in js and f"{x['id']}(c" not in js]
         if lost:
             raise SystemExit('sets.json にあって sets.js に無い組: ' + ', '.join(lost))
-    data = json.dumps({'style': style, 'label': cfg['label'], 'corpus': corpus, 'model': model, 'refBase': cfg['refBase'], 'sets': sets}, ensure_ascii=False).replace('</', '<\\/')
+    sample = REPO / 'apps/editorial-studio/data/noe-hero/fully-remote-not-cutting-corners.jpg'
+    photo = 'data:image/jpeg;base64,' + base64.b64encode(sample.read_bytes()).decode()
+    data = json.dumps({'photo': photo, 'style': style, 'label': cfg['label'], 'corpus': corpus, 'model': model, 'refBase': cfg['refBase'], 'sets': sets}, ensure_ascii=False).replace('</', '<\\/')
     put(KIT / style / 'index.html', t.replace('<!--SWISS-HEAD-->', HEAD.read_text(encoding='utf-8')).replace('/*DATA*/', data))
 
 
