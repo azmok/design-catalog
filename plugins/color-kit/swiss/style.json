@@ -1,0 +1,131 @@
+{
+  "label": "Swiss（スイス・スタイル）",
+  "refDir": "design-systems/visual-design/favorite-forms/references",
+  "refBase": "../../../design-systems/visual-design/favorite-forms/references/",
+  "refs": [
+    "F02",
+    "F03",
+    "F04",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F01",
+    "F05",
+    "F06"
+  ],
+  "modern": [
+    "F01",
+    "F05",
+    "F06"
+  ],
+  "modernWeight": 0.5,
+  "priorWeight": 3,
+  "prior": {
+    "paperL": [
+      0.955,
+      0.025
+    ],
+    "paperC": [
+      0.012,
+      0.008
+    ],
+    "warmHue": [
+      70,
+      30
+    ],
+    "inkL": [
+      0.3,
+      0.07
+    ],
+    "inkC": [
+      0.05,
+      0.04
+    ],
+    "coloredInk": 0.5,
+    "accentL": [
+      0.62,
+      0.07
+    ],
+    "accentC": [
+      0.18,
+      0.04
+    ],
+    "relation": {
+      "0": 0.5,
+      "120": 1,
+      "180": 0.5
+    },
+    "relationNote": "OKLCH の色相で数える。赤（約25°）と青（約265°）は約120°離れる。Color Studio の Swiss 150°・反対色 180° は手で置いた値なので、重みを小さくした"
+  },
+  "rules": {
+    "inkOnPaper": 7.0,
+    "accentOnPaper": 3.0,
+    "minAccentGap": 0.14,
+    "note": "prior は Color Studio の型（Swiss 150°・反対色 180°・同じ色の濃淡 0°）と、Article Editor・Riso Federal の紙と墨から置いた値。参考画像が増えるほどデータに寄る"
+  },
+  "chosen": [
+    {
+      "id": "riso-federal",
+      "title": "Riso Federal（Noe Shiftica のサイトの配色・決定）",
+      "paper": "#F4F1EA",
+      "ink": "#2F4472",
+      "accents": [
+        "#F15060"
+      ],
+      "w": 2
+    },
+    {
+      "id": "teal-fluoro",
+      "title": "Teal Fluoro（保存）",
+      "paper": "#F3F1EC",
+      "ink": "#004F54",
+      "accents": [
+        "#FF48B0"
+      ],
+      "w": 1
+    },
+    {
+      "id": "emerald-coral",
+      "title": "Emerald Coral（保存）",
+      "paper": "#F4F0E8",
+      "ink": "#0B4D3C",
+      "accents": [
+        "#FF6F5E"
+      ],
+      "w": 1
+    },
+    {
+      "id": "bordeaux-cornflower",
+      "title": "Bordeaux Cornflower（保存）",
+      "paper": "#F5F0EA",
+      "ink": "#5A1F3D",
+      "accents": [
+        "#62A8E5"
+      ],
+      "w": 1
+    },
+    {
+      "id": "mono-bleu",
+      "title": "Mono Bleu（保存）",
+      "paper": "#F4F2EE",
+      "ink": "#24288A",
+      "accents": [
+        "#5A5FD6"
+      ],
+      "w": 1
+    },
+    {
+      "id": "editorial",
+      "title": "Article Editor の既定（Deep Sea Green × Blaze Orange）",
+      "paper": "#FFFFFF",
+      "ink": "#111111",
+      "accents": [
+        "#FF5B04",
+        "#075056"
+      ],
+      "w": 1
+    }
+  ],
+  "chosenNote": "あずまが選んだ・保存した配色（projects/noe-shiftica-redesign/specs/palettes/）と、気に入っている Article Editor の既定。画像と同じく分布に入れる。w は重み"
+}

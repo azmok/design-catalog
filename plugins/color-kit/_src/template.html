@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiss Palette Engine</title>
+<meta name="claude:search" content="スイス・スタイルの配色を数式で作るエンジンの見本帳。お気に入りのポスターと選んだ配色から数えた分布で、主色・墨・紙を生成し、らしさの点数を付ける。色相や強い色の数を変えて作り直し、Color Studio や Form Kit 用にコピーできる。Swiss design palette generator, color engine.">
+<!--SWISS-HEAD-->
+<style>
+  :root { --band: #2F4472; --or: #F15060; }
+  body { margin: 0; }
+  .lab { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad, 20px); }
+  .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 var(--G, 28px); padding: calc(var(--B) * 2) 0 var(--B); border-bottom: 1px solid var(--ink); }
+  .top h1 { font: 800 clamp(44px, 8vw, 104px)/0.9 var(--lat); letter-spacing: -0.05em; margin: 0; }
+  .top h1 span { color: var(--or); }
+  .top p { margin: 0; align-self: end; font-size: 15px; line-height: var(--B); }
+  .top .k { font: 600 12px/1 var(--lat); letter-spacing: .04em; color: var(--mute); grid-column: 1 / -1; margin-bottom: var(--B); }
+  @media (max-width: 760px) { .top { grid-template-columns: 1fr; } .top p { margin-top: var(--B); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="lab">
+  <header class="top">
+    <div class="k">design-catalog / plugins / color-kit / <b id="sty"></b></div>
+    <h1>Swiss palette<br>engine<span>.</span></h1>
+    <p>お気に入りのポスターと、あずまが選んだ配色から「スイスらしい配色の分布」を数えて、主色・墨・紙を作る。色の計算は全部 Color Studio の式。点数は、その分布にどれだけ近いか。</p>
+  </header>
+</div>
+
+<style>
+  .ctl { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .ctl label { display: flex; align-items: center; gap: 8px; }
+  .ctl input[type=range] { width: min(260px, 60vw); accent-color: var(--ink); height: 28px; }
+  #hue { -webkit-appearance: none; appearance: none; height: 10px; border-radius: 0; background: linear-gradient(90deg, #e6455b, #d97a00, #8f9400, #009d70, #0094c8, #4a7cf0, #a85ed0, #e6455b); }
+  #hue::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 28px; background: var(--bg); border: 2px solid var(--ink); }
+  .seg { display: inline-flex; border: 1px solid var(--ink); }
+  .seg button { font: inherit; border: 0; background: transparent; color: var(--ink); padding: 0 12px; min-height: 36px; cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+  .go { font: 600 13px var(--lat); border: 0; background: var(--or); color: #10182E; padding: 0 18px; min-height: 40px; cursor: pointer; }
+  .hv { font: 600 13px var(--lat); width: 3.2em; }
+</style>
+<div class="lab">
+  <div class="ctl" role="toolbar" aria-label="配色を作る条件">
+    <label>主色の色相 <input type="range" id="hue" min="0" max="359" value="25" aria-label="主色の色相"><span class="hv" id="hv">25°</span></label>
+    <label><input type="checkbox" id="free"> 任せる</label>
+    <span>強い色 <span class="seg" id="acc"><button data-v="1" aria-pressed="true">1</button><button data-v="2" aria-pressed="false">2</button></span></span>
+    <span>墨 <span class="seg" id="ink"><button data-v="auto" aria-pressed="true">おまかせ</button><button data-v="colored" aria-pressed="false">色付き</button><button data-v="neutral" aria-pressed="false">色なし</button><button data-v="none" aria-pressed="false">主色を深く</button></span></span>
+    <button class="go" id="again">作り直す</button>
+  </div>
+</div>
+
+<style>
+  .res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 20px; padding: 28px 0 56px; }
+  @media (max-width: 1000px) { .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card { min-width: 0; }
+  .card svg { display: block; width: 100%; height: auto; outline: 1px solid var(--hair); }
+  .score { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 4px; }
+  .score b { font: 800 34px/1 var(--lat); letter-spacing: -0.03em; }
+  .score span { font-size: 12px; color: var(--mute); }
+  .sw { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hair); }
+  .sw div { font: 11px/1.3 var(--lat); padding-bottom: 6px; min-width: 0; }
+  .sw i { display: block; height: 30px; margin-bottom: 4px; }
+  .sw span { display: block; padding: 0 4px; overflow-wrap: anywhere; }
+  .parts { margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr 2.4em; gap: 2px 8px; font-size: 11px; align-items: center; }
+  .parts em { font-style: normal; height: 4px; background: var(--hair); position: relative; }
+  .parts em::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--ink); }
+  .rel { font-size: 11px; color: var(--mute); margin: 6px 0 0; }
+  .btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .btns button { font: 12px var(--lat); border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 0 10px; min-height: 32px; cursor: pointer; }
+  .tone { display: flex; height: 8px; margin-top: 6px; }
+  .tone i { flex: 1; }
+</style>
+<div class="lab"><div class="res" id="res" aria-live="polite"></div></div>
+
+<style>
+  .band { background: var(--band); color: #F4F1EA; padding: 48px 0 56px; }
+  .band h2, .sec h2 { font: 800 clamp(28px, 4vw, 44px)/1 var(--lat); letter-spacing: -0.035em; margin: 0 0 8px; }
+  .band p { max-width: 40em; margin: 0 0 20px; font-size: 14px; }
+  .known { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .known { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .known div { border-top: 1px solid rgba(244, 241, 234, .5); padding-top: 10px; font-size: 13px; }
+  .known b { display: block; font: 800 42px/1 var(--lat); letter-spacing: -0.03em; margin: 6px 0; }
+  .known i { display: inline-block; width: 18px; height: 18px; margin-right: 3px; outline: 1px solid rgba(244, 241, 234, .4); }
+</style>
+<section class="band">
+  <div class="lab">
+    <h2>知っている配色の点数</h2>
+    <p>同じ物差しで、これまでの配色を測った。あずまが選んだ Riso Federal は高く、「今見るとダサい」と言った旧パレット（紫 × 黄）は低く出る。</p>
+    <div class="known" id="known"></div>
+  </div>
+</section>
+
+<style>
+  .sec { padding: 48px 0; border-bottom: 1px solid var(--hair); }
+  .sec > p { max-width: 44em; font-size: 14px; }
+  .corp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: 20px; }
+  @media (max-width: 760px) { .corp { grid-template-columns: 1fr; } }
+  .it { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 12px; }
+  .it img, .it .ph { width: 64px; height: 80px; object-fit: cover; outline: 1px solid var(--hair); }
+  .it .ph { display: grid; grid-template-rows: 3fr 1fr 1fr; }
+  .it h3 { font-size: 13px; margin: 0 0 4px; }
+  .bar { display: flex; height: 16px; margin: 4px 0; outline: 1px solid var(--hair); }
+  .roles { display: flex; gap: 10px; flex-wrap: wrap; color: var(--mute); }
+  .roles i { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 3px; outline: 1px solid var(--hair); }
+  .model { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; font-size: 13px; }
+  @media (max-width: 760px) { .model { grid-template-columns: 1fr; } }
+  .model h3 { font-size: 14px; margin: 0 0 6px; }
+  .hist { display: grid; grid-template-columns: 3em 1fr 3em; gap: 3px 8px; align-items: center; font: 12px var(--lat); }
+  .hist em { height: 12px; background: var(--band); display: block; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 16px; font-size: 13px; counter-reset: s; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .steps div::before { counter-increment: s; content: "0" counter(s); display: block; font: 800 28px/1 var(--lat); color: var(--or); margin-bottom: 6px; }
+  .foot { font-size: 12px; color: var(--mute); padding: 24px 0 48px; }
+</style>
+<div class="lab">
+  <section class="sec">
+    <h2>抽象化した中身</h2>
+    <p>参考にしたもの：お気に入りの画像（色を k-means で抜き出し、紙・墨・強い色に分けた）と、あずまが選んだ配色。ガラスと光の3枚（F01・F05・F06）は重みを半分、決めた Riso Federal は2倍にしている。</p>
+    <div class="model" id="model"></div>
+    <div class="corp" id="corp"></div>
+  </section>
+  <section class="sec">
+    <h2>仕組み</h2>
+    <div class="steps">
+      <div><b>集める</b><br>参考の画像から色と面積を抜き出す。画像は残さず、数字だけ（corpus.json）。</div>
+      <div><b>物差しを直す</b><br>OKLCH（明るさ・鮮やかさ・色相）に直して、人の目に近い差で測る。</div>
+      <div><b>数える</b><br>紙・墨・強い色の明るさと鮮やかさ、色相の離れ方を数える（model.json）。少ないうちは先に置いた値に寄る。</div>
+      <div><b>作る</b><br>分布から 500 案を作り、読める条件（墨と紙 7 以上・強い色と紙 3 以上）を満たすものに点数を付けて上から並べる。段は Color Studio の scale。</div>
+    </div>
+  </section>
+  <p class="foot">色の式の正本：apps/color-studio（core/cs-core.js は build.py が抜き出す写し）。生成：core/engine.js。分布：swiss/model.json。参考画像の権利は各作者にある。お気に入りを足したら plugins/color-kit/_src/build.py を流すだけで分布が更新される。</p>
+</div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script src="../core/cs-core.js" data-src="cs-core"></script>
+<script src="../core/engine.js" data-src="engine"></script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const C = window.CSCore, E = ColorKit.create(D.model, C);
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('#sty').textContent = D.label;
+  let st = { hue: 25, free: false, accents: 1, ink: 'auto', seed: 1 };
+
+  function poster(p, i) {
+    const t = p.ink, a = p.primary, b = p.secondary;
+    return `<svg viewBox="0 0 400 500" role="img" aria-label="配色 ${i + 1} の見本"><rect width="400" height="500" fill="${p.paper}"/>
+      <g stroke="${t}" stroke-opacity=".18" stroke-width="1">${[100, 200, 300].map((x) => `<line x1="${x}" y1="0" x2="${x}" y2="500"/>`).join('')}${[125, 250, 375].map((y) => `<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g>
+      <path d="M200 40 A120 120 0 0 1 200 280 Z" fill="${a}"/><rect x="40" y="40" width="160" height="240" fill="${b}"/>
+      <circle cx="300" cy="350" r="36" fill="${a}"/>
+      <text x="36" y="440" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-5" fill="${t}">Noe</text>
+      <text x="40" y="474" font-family="Inter Tight, Arial, sans-serif" font-size="13" fill="${t}">Shiftica — Swiss palette ${String(i + 1).padStart(2, '0')}</text></svg>`;
+  }
+  function card(p, i) {
+    const sw = [['紙', p.paper], ['墨', p.ink], ['主色', p.primary], [p.accent2 ? '副色' : '副色（墨の段）', p.secondary]].map(([n, h]) => `<div><i style="background:${h}"></i><span>${n}</span><span>${h}</span></div>`).join('');
+    const parts = Object.entries(p.parts).map(([k, v]) => `<span>${k}</span><em style="--w:${v}%"></em><span>${v}</span>`).join('');
+    const rel = p.relations.length ? p.relations.map((r) => `主色と${r.with === 'ink' ? '墨' : '副色'}の色相 ${r.d}°`).join('・') : (p.inkMode === 'none' ? '1色刷り（墨は主色を深くした色）' : '墨は色なし');
+    const tone = (p.scales.primary || []).map((h) => `<i style="background:${h}"></i>`).join('');
+    return `<article class="card">${poster(p, i)}<div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="sw">${sw}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}</p><div class="btns"><button data-cs="${i}">Color Studio 用をコピー</button><button data-fk="${i}">Form Kit 用をコピー</button></div></article>`;
+  }
+  let cur = [];
+  async function copy(text, btn) {
+    const old = btn.textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'コピーした'; } catch (e) { btn.textContent = 'コピーできない'; }
+    setTimeout(() => (btn.textContent = old), 1400);
+  }
+  function run() {
+    cur = E.generate({ hue: st.free ? null : st.hue, accents: st.accents, ink: st.ink, seed: st.seed, n: 8 });
+    $('#res').innerHTML = cur.map(card).join('') || '<p>条件に合う案が出なかった。墨か色相を変えて作り直す。</p>';
+    document.querySelectorAll('[data-cs]').forEach((b) => b.onclick = () => copy(JSON.stringify({ format: 'sgcs-presets/v1', presets: [E.toColorStudio(cur[+b.dataset.cs], 'Swiss engine ' + cur[+b.dataset.cs].primary)] }, null, 2), b));
+    document.querySelectorAll('[data-fk]').forEach((b) => b.onclick = () => copy(JSON.stringify(E.toFormKit(cur[+b.dataset.fk])), b));
+  }
+  const hue = $('#hue');
+  hue.oninput = () => { st.hue = +hue.value; $('#hv').textContent = st.hue + '°'; };
+  hue.onchange = run;
+  $('#free').onchange = (e) => { st.free = e.target.checked; hue.disabled = st.free; run(); };
+  for (const [id, key] of [['#acc', 'accents'], ['#ink', 'ink']]) {
+    document.querySelectorAll(id + ' button').forEach((b) => b.onclick = () => {
+      st[key] = key === 'accents' ? +b.dataset.v : b.dataset.v;
+      document.querySelectorAll(id + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      run();
+    });
+  }
+  $('#again').onclick = () => { st.seed = Math.floor(Math.random() * 1e6) + 1; run(); };
+
+  const KNOWN = [
+    ['Riso Federal（決定）', { paper: '#F4F1EA', ink: '#2F4472', primary: '#F15060', inkMode: 'colored' }],
+    ['Zürich Vermilion', { paper: '#F3F0EA', ink: '#151515', primary: '#D9381F', inkMode: 'neutral' }],
+    ['Ultramarine Glass', { paper: '#F6F7FB', ink: '#10131F', primary: '#2B37FF', inkMode: 'neutral' }],
+    ['旧パレット（紫 × 黄）', { paper: '#FFFFFF', ink: '#111111', primary: '#37308E', accent2: '#F7D700', inkMode: 'neutral' }]
+  ];
+  $('#known').innerHTML = KNOWN.map(([n, p]) => `<div>${n}<b>${E.score(p).total}</b>${[p.paper, p.ink, p.primary, p.accent2].filter(Boolean).map((h) => `<i style="background:${h}"></i>`).join('')}</div>`).join('');
+
+  const m = D.model, pct = (x) => Math.round(x * 100);
+  const hist = m.relation.centers.map((c, i) => `<span>${c}°</span><em style="width:${pct(m.relation.bins[i] / Math.max(...m.relation.bins))}%"></em><span>${pct(m.relation.bins[i])}%</span>`).join('');
+  $('#model').innerHTML = `<div><h3>紙と墨</h3>紙の明るさ ${m.paper.L.mean.toFixed(3)}（±${m.paper.L.sd.toFixed(3)}）・鮮やかさ ${m.paper.C.mean.toFixed(3)}<br>墨の明るさ ${m.ink.L.mean.toFixed(3)}・色付きの墨 ${pct(m.ink.coloredShare)}%・墨なし ${pct(m.ink.noneShare)}%</div>
+    <div><h3>強い色</h3>明るさ ${m.accent.L.mean.toFixed(3)}（±${m.accent.L.sd.toFixed(3)}）・鮮やかさ ${m.accent.C.mean.toFixed(3)}（±${m.accent.C.sd.toFixed(3)}）<br>強い色の数：${Object.entries(m.accent.count).map(([k, v]) => `${k}色 ${v}件`).join('・')}</div>
+    <div><h3>色相の離れ方（主色と、墨・副色）</h3><div class="hist">${hist}</div></div>`;
+  $('#corp').innerHTML = D.corpus.items.map((it) => {
+    const img = it.kind === 'chosen' ? `<div class="ph"><i style="background:${it.accents[0].hex}"></i><i style="background:${it.ink}"></i><i style="background:${it.paper};outline:1px solid var(--hair)"></i></div>` : `<img src="${D.refBase}${it.id}.jpg" alt="参照 ${it.id}" loading="lazy">`;
+    const bar = it.colors.length ? `<div class="bar">${it.colors.map((c) => `<i style="flex:${c.area};background:${c.hex}" title="${c.hex} ${pct(c.area)}%"></i>`).join('')}</div>` : '';
+    const sw = (h) => `<i style="background:${h}"></i>`;
+    return `<div class="it">${img}<div><h3>${esc(it.id)}　${esc(it.title)}</h3>${bar}<div class="roles"><span>${sw(it.paper)}紙 ${it.paper}</span><span>${it.ink ? sw(it.ink) + '墨 ' + it.ink : '墨なし'}</span>${it.accents.map((a) => `<span>${sw(a.hex)}強い色 ${a.hex}</span>`).join('')}<span>${it.kind === 'modern' ? '重み 0.5' : it.kind === 'chosen' ? '選んだ配色・重み ' + it.w : ''}</span></div></div></div>`;
+  }).join('');
+  run();
+}
+</script>
+</body>
+</html>
