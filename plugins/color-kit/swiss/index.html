@@ -366,6 +366,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
   .tile .art.sq { aspect-ratio: 1 / 1; }
   .tile .art svg, .tile .art img { width: 100%; height: 100%; display: block; }
   .tile p { font-size: 12px; margin: 6px 0 0; }
+  .mapping {display:block;font:500 14px/1.7 var(--jp);margin:8px 0 18px;font-variant-numeric:tabular-nums}
   .doc { outline: 1px solid var(--hair); overflow: hidden; }
   .doc .prose { padding-block: var(--B); }
   .ui { padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; outline: 1px solid var(--hair); }
@@ -481,7 +482,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
   $('#sty').textContent = D.label;
   let st = { hue: 25, free: false, accents: 1, ink: 'auto', seed: 1, tension: 15 };
 
-  // 役割：文字は墨。大きい字と印は主色。帯は副色。淡い面は主色・副色の淡い段（Color Studio の scale）
+  // 役割：文字は墨。帯とポスターは面積に合わせる。淡い面は主色・副色の淡い段（Color Studio の scale）
 
   function roles(p) {
     const sp = C.scale(p.primary, p.paper), ss = C.scale(p.secondary, p.paper), si = C.scale(p.ink, p.paper);
@@ -573,8 +574,66 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
   }
   // ---- プレビュー ----
   const PT = (window.PosterKit && PosterKit.TYPES) || {};
-  function sample(p) { const r = roles(p); return [['紙', r.paper], ['墨（文字）', r.ink], ['主色（大きい字・印）', r.primary], ['副色（帯）', r.secondary], ['本文リンク', r.link]].map(([n, h]) => `<span><i style="background:${h}"></i>${n} ${h}</span>`).join(''); }
+  function sample(p) { const r = roles(p); return [['紙', r.paper], ['墨（文字）', r.ink], ['主色', r.primary], ['副色', r.secondary], ['本文リンク', r.link]].map(([n, h]) => `<span><i style="background:${h}"></i>${n} ${h}</span>`).join(''); }
+  let observer;
+  function watchArticle(panel,p) {
+    const doc=panel.querySelector('.doc'), hero=doc.querySelector('.hero');
+    const update=()=>{
+      const box=doc.getBoundingClientRect(), h=hero.getBoundingClientRect();
+      if (!box.width || !box.height || !h.height) return;
+      const share=100*h.width*h.height/(box.width*box.height);
+      const a=E.articleColors(p,share);
+      for (const [name,color] of Object.entries({band:a.band,'on-band':a.on,'hero-accent':a.dot}))
+        doc.style.setProperty('--'+name,color);
+      const ratio=(fg,bg)=>C.contrast(fg,bg).toFixed(2)+' : 1';
+      panel.querySelector('output').textContent =
+        '帯　'+(a.swap?'副色':'主色')+' '+a.band+'　'+(a.target?'推奨 '+a.target[a.role]+'%':'推奨なし')+
+        ' ／ 帯の矩形は記事全体の '+share.toFixed(1)+'%（文字を含む）　見出し '+ratio(a.on,a.band)+
+        '　本文 '+ratio(p.ink,p.paper)+'　リンク '+ratio(a.link,p.paper);
+    };
+    update();
+    if (window.ResizeObserver) {
+      observer=new ResizeObserver(update);
+      observer.observe(doc); observer.observe(hero);
+    }
+  }
+
+  async function measureSVG(svg,p) {
+    try {
+      const img=new Image();
+      await new Promise((resolve,reject)=>{
+        img.onload=resolve; img.onerror=reject;
+        img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      });
+      const canvas=document.createElement('canvas');
+      canvas.width=150; canvas.height=210;
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(img,0,0,150,210);
+      return E.coverage(p,ctx.getImageData(0,0,150,210).data);
+    } catch { return null; }
+  }
+
+  async function posterPreview(t,tk,p,my) {
+    const flip={...tk,primary:tk.secondary,secondary:tk.primary,tertiary:tk.fourth,fourth:tk.tertiary};
+    const versions=[];
+    for (const tokens of [tk,flip]) {
+      if (my!==job) return;
+      const svg=await PosterKit.render(t,tokens,{three:false});
+      versions.push({svg,stats:await measureSVG(svg,p)});
+    }
+    if (my!==job) return;
+    const plan=E.mapping(p,versions[0].stats,versions[1].stats);
+    const el=$('#panel').querySelector('[data-t="'+t+'"]');
+    el.innerHTML=versions[Number(plan.swap)].svg;
+    const a=plan.actual;
+    el.parentElement.querySelector('output').textContent=a ?
+      '推定面積　主色 '+a.primary.toFixed(1)+'%　副色 '+a.secondary.toFixed(1)+'%'+
+      (plan.target?'　／　推奨 '+plan.target.primary+'%・'+plan.target.secondary+'%':'　／　推奨なし') :
+      '面積を比較できません（同色の場合や画像の読み込み制限など）';
+  }
+
   async function preview() {
+    if (observer) { observer.disconnect(); observer=null; }
     const p = curP();
     const panel = $('#panel');
     const bar = p && strip(p);
@@ -597,11 +656,15 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
       if (!window.PosterKit) { panel.innerHTML = '<p class="wait">Poster Kit を読み込めなかった。</p>'; return; }
       const tk = { background: r.paper, foreground: r.ink, primary: r.primary, secondary: r.secondary, tertiary: r.tintP, fourth: r.tintS, muted: r.mute };
       const list = Object.keys(PT).filter((t) => PT[t].photo !== 'plain'); // アップロード画像だけの型は、画像が無いと空になるので出さない
-      panel.innerHTML = `<div class="grid3">${list.map((t) => `<div class="tile"><div class="art" data-t="${esc(t)}"><span class="wait">描いている…</span></div><p>${esc((PT[t] && PT[t].label) || t)}</p></div>`).join('')}</div>`;
+      panel.innerHTML = `<p class="mapping">主色と副色を入れ替えた2案を比べ、推奨に近い方を表示。面積は縮小画像全体に占める各色の近似値です。</p><div class="grid3">${list.map((t) => `<div class="tile"><div class="art" data-t="${esc(t)}"><span class="wait">描いている…</span></div><p>${esc((PT[t] && PT[t].label) || t)}</p><output class="mapping"></output></div>`).join('')}</div>`;
       for (const t of list) {
         if (my !== job) return;
-        try { const svg = await PosterKit.render(t, tk, { three: false }); if (my !== job) return; const el = panel.querySelector(`[data-t="${t}"]`); if (el) el.innerHTML = svg; }
-        catch (e) { const el = panel.querySelector(`[data-t="${t}"]`); if (el) el.innerHTML = '<span class="wait">描けなかった</span>'; }
+        try { await posterPreview(t,tk,p,my); }
+        catch {
+          if (my!==job) return;
+          const el=panel.querySelector('[data-t="'+t+'"]');
+          if (el) el.textContent='描けなかった';
+        }
       }
     } else if (tab === 'form') {
       if (!window.FormKit) { panel.innerHTML = '<p class="wait">Form Kit を読み込めなかった。</p>'; return; }
@@ -609,16 +672,18 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
       panel.innerHTML = `<div class="grid3">${FormKit.FORMS.map((f) => `<div class="tile"><div class="art sq">${FormKit.render(f.id, { tokens: tk })}</div><p>${esc(f.name)}</p></div>`).join('')}</div>`;
       panel.querySelectorAll('.art svg').forEach((s) => { s.removeAttribute('width'); s.removeAttribute('height'); });
     } else if (tab === 'article') {
-      const v = `--bg:${r.paper};--ink:${r.ink};--mute:${r.mute};--hair:${r.hair};--soft:${r.tintS};--band:${r.secondary};--or:${r.primary};--gr:${r.link};--on-band:${r.onBand}`;
-      panel.innerHTML = `<div class="doc" style="${v};background:var(--bg);color:var(--ink)">
-        <header class="hero" style="color:${r.onBand}"><div class="wrap g12"><hgroup><h1>色は、数えると見えてくる<span>.</span></h1><p>Swiss palette engine の見本の記事</p></hgroup></div></header>
+      const a=E.articleColors(p);
+      const v = `--bg:${r.paper};--ink:${r.ink};--mute:${r.mute};--hair:${r.hair};--soft:${r.tintS};--band:${a.band};--hero-accent:${a.dot};--or:${r.primary};--gr:${r.link};--on-band:${a.on}`;
+      panel.innerHTML = `<output class="mapping"></output><div class="doc" style="${v};background:var(--bg);color:var(--ink)">
+        <header class="hero"><div class="wrap g12"><hgroup><h1>色は、数えると見えてくる<span>.</span></h1><p>Swiss palette engine の見本の記事</p></hgroup></div></header>
         <main class="wrap g12 art"><article class="prose">
-          <section><h2>目的</h2><p>スイス・スタイルのポスターと、選んだ配色から分布を数えて、主色・墨・紙を作る。本文の文字は墨、リンクは<a href="#pvh" style="color:${r.link}">本文用に調整した色</a>、大きな数字と印だけ主色にする。</p>
+          <section><h2>目的</h2><p>スイス・スタイルのポスターと、選んだ配色から分布を数えて、主色・墨・紙を作る。本文の文字は墨、リンクは<a href="#pvh" style="color:${r.link}">本文用に調整した色</a>にする。題の帯には、主色と副色のうち推奨面積が広い色を使う。</p>
           <h3>分かったこと</h3><ul><li>強い色なしと1色が多い</li><li>色付きの墨は約${pct(m.ink.coloredShare)}%</li><li>主色と墨の色相は 120° 前後</li></ul>
           <div class="tbl" tabindex="0"><table><thead><tr><th>配色</th><th>らしさ</th><th>型</th></tr></thead><tbody><tr><td>Riso Federal</td><td>${E.score(KNOWN[0][1]).total}</td><td>色付きの墨</td></tr><tr><td>Zürich Vermilion</td><td>${E.score(KNOWN[1][1]).total}</td><td>墨は色なし</td></tr><tr><td>旧パレット</td><td>${E.score(KNOWN[3][1]).total}</td><td>紫 × 黄</td></tr></tbody></table></div>
           <blockquote><p>色は、面積と順番で決まる。</p></blockquote>
           <aside class="note"><b>1</b> 文中の文言は見本（仮）。</aside></section>
         </article></main></div>`;
+      watchArticle(panel,p);
     } else {
       const al = (t, c) => `<div class="al" style="border-color:${c};background:${C.scale(c, r.paper)[1]};color:${r.ink}">${t}</div>`;
       panel.innerHTML = `<div class="ui" style="background:${r.paper};color:${r.ink}">
