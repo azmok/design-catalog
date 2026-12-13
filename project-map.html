@@ -2,6 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project Map — 計画と現在地</title>
+<meta name="map-input" content="design-catalog 7e37f3161da2d7322d49ac9ec42a58d366daa7668fbbf69b66976a8decfe86e6">
 <style>
 :root{color-scheme:light;--paper:#fafafb;--ink:#15151a;--sub:#60616b;--rule:#dbdce2;--violet:#483dc5;--soft:#edecfc;--good:#176e4b;--warm:#94480a;--panel:white}
 :root[data-theme=dark]{color-scheme:dark;--paper:#0d0d11;--ink:#f4f3fa;--sub:#b4b5bf;--rule:#35353d;--violet:#b2abff;--soft:#232039;--good:#83dcad;--warm:#ffc083;--panel:#16161b}
@@ -86,7 +87,7 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <div class="lead">
 <h2>情報デザインの調査が一段落。<br>次は、どの実例を集めるか。</h2>
 <p>分類の移行と一覧の更新は完了。動き・視覚・フローの調査順と、情報デザインのフェーズ2は未決定。</p>
-<div class="links"><a href="#catalog">カタログの計画 ↓</a><a href="#flow">流体の検証 ↓</a><a href="#relations">関係図 ↓</a></div>
+<div class="links"><a href="#catalog">カタログの計画 ↓</a><a href="#flow">流体の検証 ↓</a><a href="#relations">関係図 ↓</a><a href="https://github.com/azmok/ai-brains/blob/main/project-map.html">全体のマップ（ai-brains） ↗</a></div>
 </div></header>
 <nav aria-label="マップの操作">
 <div class="tools">
@@ -97,16 +98,16 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <select aria-label="案件を絞り込む"><option value="">全件</option><option value="yes">計画あり</option><option value="no">計画書なし</option></select>
 </nav>
 <div id="map">
-<p class="note" id="count" aria-live="polite">6案件。案件名で工程、工程名で内容と確認点を表示。</p>
+<p class="note" id="count" aria-live="polite">4案件。案件名で工程、工程名で内容と確認点を表示。</p>
 
 <article id="catalog">
 <details class="project">
-<summary><span class="title"><b>Design Catalog</b><em>計画あり · 8項目</em><span class="gauge" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="undecided"></i></span><span class="counts">完了 4　未着手 3　未定 1</span></span>
+<summary><span class="title"><b>Design Catalog</b><em>計画あり · 9項目</em><span class="gauge" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="undecided"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="undecided"></i></span><span class="counts">完了 4　未定 2　未着手 3</span></span>
 <span class="now">分類 v1 を反映。情報デザイン 71件。次は調査分野の選定。</span><span class="expand" aria-hidden="true"></span></summary>
 <div class="detail">
 <p class="role">実例から設計の型を集め、AIと人が使える部品にする。クラやんが情報設計、Gやんが分類移行とHTML制作の仕組みを担当。</p><div class="track"><div><small>PAST　完了</small><i></i>15サイトを調査。情報デザインのフェーズ1を完了。</div><div><small>NOW　現在</small><i></i>分類 v1 を反映。情報デザイン 71件。次は調査分野の選定。</div><div><small>NEXT　次</small><i></i>視覚・動き・フローのどれから始めるか選ぶ。</div></div>
 <div class="action"><strong>次の一手</strong>Gやんの提案 ｜ 実例がすでにある動きから着手。スクロールの実例を比較し、発火条件・変化・止め方を記録する。順番は未確定。</div>
-<div class="phases"><h3>カタログの計画　2026-12-12</h3><p class="note">完了 4　未着手 3　未定 1。番号は台帳順。並行できる項目もあり、全体の進捗率には換算しない。</p><details class="row done">
+<div class="phases"><h3>カタログの計画　2026-12-13</h3><p class="note">完了 4　未定 2　未着手 3。番号は台帳順。並行できる項目もあり、全体の進捗率には換算しない。</p><details class="row done">
 <summary><small>01</small><b>分類と仕様 v0</b><span>完了</span></summary>
 <p>チャットのクラやん ｜ 4本の柱と粒度、JSON Schema、初期データ36件、検証スクリプト、AI 用と人間用の仕様書</p></details>
 <details class="row done">
@@ -118,17 +119,20 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <details class="row done">
 <summary><small>04</small><b>情報デザイン フェーズ1</b><span>完了</span></summary>
 <p>Claude Code（クラやん） ｜ Raindrop の15件を撮って読み取り（research/info-design-phase-1.md）、構造（IA）7・レイアウト8・セクション12・UI 要素8 の Pattern 35件を作った（31件 stable・4件 draft。stable はあずまの OK 2026-12-12）。既存36件の summary・why を埋め、12件に実例を付けた</p></details>
+<details class="row undecided">
+<summary><small>05</small><b>情報デザイン フェーズ2</b><span>未定</span></summary>
+<p>あずま（決める） ｜ 中身は未定。候補（2026-12-13 のあずまとクラやんの相談）：お気に入りのサイトではなく用途（伝えたい中身）から手本を集める・あずまの成果物（報告・プロジェクトマップ・記事）で困ったことから型を取る・情報の項目に「表す関係」、視覚の項目に「使う手段」を書いて結ぶ。お気に入りのサイトは視覚デザインの柱で使う</p></details>
 <details class="row todo">
-<summary><small>05</small><b>モーション フェーズ1</b><span>未着手</span></summary>
+<summary><small>06</small><b>モーション フェーズ1</b><span>未着手</span></summary>
 <p>未定 ｜ Raindrop の動きの実例（animation 11件・transition 6件・scroll animation 7件）から Pattern を作る</p></details>
 <details class="row todo">
-<summary><small>06</small><b>視覚デザイン フェーズ1</b><span>未着手</span></summary>
+<summary><small>07</small><b>視覚デザイン フェーズ1</b><span>未着手</span></summary>
 <p>未定 ｜ 原則・Token・スタイルの中身。文字組みの気付きは情報デザイン フェーズ1でメモされる</p></details>
 <details class="row todo">
-<summary><small>07</small><b>フロー フェーズ1</b><span>未着手</span></summary>
+<summary><small>08</small><b>フロー フェーズ1</b><span>未着手</span></summary>
 <p>未定 ｜ 実例がまだ無い</p></details>
 <details class="row undecided">
-<summary><small>08</small><b>閲覧用の画面</b><span>未定</span></summary>
+<summary><small>09</small><b>閲覧用の画面</b><span>未定</span></summary>
 <p>あずま ｜ 作るか、何で作るかは決まっていない</p></details><h3>情報デザインと分類の内訳</h3><p class="note">台帳と重複する作業を含むため、上の件数には加算しない。</p><details class="row done">
 <summary><small>A</small><b>構造・配置・セクション・UIの調査</b><span>完了</span></summary>
 <p>幅1440pxと390pxで観察。追加35件のうち31件が承認済み。構造 5/7、レイアウト 8/8、セクション 11/12、UI要素 7/8。既存36件も概要と理由を補い、12件に実例を追加。</p></details>
@@ -259,76 +263,15 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <footer><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/projects/noe-shiftica-redesign/handoff/decisions.md">決定事項 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/projects/noe-shiftica-redesign/handoff/tasks.md">タスク一覧 ↗</a></footer>
 </div></details>
 </article>
-
-<article id="brains">
-<details class="project">
-<summary><span class="title"><b>AI Brains</b><em>計画あり · 複数</em></span>
-<span class="now">ガードレール統合済み。環境別の検証が残る。</span><span class="expand" aria-hidden="true"></span></summary>
-<div class="detail">
-<p class="role">全AIで共有する記憶と作業手順。計画ごとに段階番号が異なる。</p><div class="track"><div><small>PAST　完了</small><i></i>共通ルールと作業チェックを導入。</div><div><small>NOW　現在</small><i></i>ガードレール統合済み。環境別の検証が残る。</div><div><small>NEXT　次</small><i></i>担当別に実験結果を照合し、次の段階を判断。</div></div>
-<div class="action"><strong>次の一手</strong>クラやんがE1・E2、PC側がE3、GやんがE4・E5を確認。結果をあずまに共有し、段階2以降の達成状況を照合する。</div>
-<div class="phases"><h3>共通基盤の要件 v1.2</h3><p class="note">12月10日のタスク記録に基づく。後の個別実装だけで全要件を完了扱いにしない。</p><details class="row done">
-<summary><small>0</small><b>共通ルールの初期導入</b><span>完了</span></summary>
-<p>AI Brains #13、Noe Shiftica #56を反映。</p></details>
-<details class="row wait">
-<summary><small>1</small><b>5つの環境実験</b><span>確認待ち</span></summary>
-<p>E1・E2は起動と共通資料の読込、E3は終了時の動作、E4・E5はクラウドでの取得と起動処理。結果の一括確認が残る。</p></details>
-<details class="row unknown">
-<summary><small>2</small><b>起動時の読み込み</b><span>未確認</span></summary>
-<p>共通資料が読み込まれたことを環境ごとに確認する。</p></details>
-<details class="row unknown">
-<summary><small>3</small><b>終了時の記録</b><span>未確認</span></summary>
-<p>作業の完了と引き継ぎの記録が対になっているか点検する。</p></details>
-<details class="row unknown">
-<summary><small>4</small><b>配布と報告</b><span>未確認</span></summary>
-<p>各環境への配布と報告の一連の動きを確認する。</p></details><h3>個別計画</h3><p class="note">共通基盤とは別に実装や計画が進んだもの。</p><details class="row done">
-<summary><small>A</small><b>忘れ止め v1 の3段階</b><span>完了</span></summary>
-<p>起動時の確認、作業中と終了時の確認、GitHubのチェックを実装。#109・#110も統合済み。</p></details>
-<details class="row wait">
-<summary><small>B</small><b>環境への適用確認</b><span>確認待ち</span></summary>
-<p>セットアップと必須チェックの設定は、各環境で有効か確認が必要。</p></details>
-<details class="row unknown">
-<summary><small>C</small><b>会話の記憶 v1 の6工程</b><span>未確認</span></summary>
-<p>計画は承認済み。記録機能、保存前の確認、開始時の読込、同期、手順更新、3環境の試験。工程別の完了記録は未確認。</p></details></div>
-<footer><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/blob/main/projects/ai-brains/requirements/v1.2.md">要件 v1.2 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/blob/main/projects/ai-brains/requirements/forget-guard-v1.md">忘れ止め ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/blob/main/projects/ai-brains/requirements/turn-memory-v1.md">会話の記憶 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/blob/main/projects/ai-brains/handoff/tasks.md">タスク ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/pull/109">統合 #109 ↗</a></footer>
-</div></details>
-</article>
-
-<article id="collab">
-<details class="project">
-<summary><span class="title"><b>AI Collaboration</b><em>計画書なし · 運用仕様あり</em></span>
-<span class="now">v2運用中。議題ごとに次の担当が異なる。</span><span class="expand" aria-hidden="true"></span></summary>
-<div class="detail">
-<p class="role">AI間のレビューと引き継ぎ。v2の要件と議題別の記録を確認。全体の工程表は確認できていない。</p><div class="track"><div><small>PAST　完了</small><i></i>起動案内と共同作業の規約を統合。</div><div><small>NOW　現在</small><i></i>v2運用中。議題ごとに次の担当が異なる。</div><div><small>NEXT　次</small><i></i>実装結果とボードの記録を照合。</div></div>
-<div class="action"><strong>次の一手</strong>Gやん ｜ #001の報告保存先と#002の検証案を確認。#004はPR反映済みのため、残る議題はボードで確認する。</div>
-<div class="phases"><h3>議題ごとの現在地</h3><p class="note">開発工程とは別の記録。実装の完了と議題の終了を分けて表示。</p><details class="row wait">
-<summary><small>001</small><b>PRの受付条件</b><span>確認待ち</span></summary>
-<p>#111で引き継ぎの確認方法を更新。正式な報告保存先が未決。次はGやん。</p></details>
-<details class="row wait">
-<summary><small>002</small><b>Flow Studioの比較</b><span>確認待ち</span></summary>
-<p>クラやんのレビューに対し、Gやんが文字の線切れの仮説を確認。</p></details>
-<details class="row done">
-<summary><small>003</small><b>英語の共同作業フォーマット</b><span>完了</span></summary>
-<p>v2規約を反映。ボードでは議題終了。</p></details>
-<details class="row wait">
-<summary><small>004</small><b>Design Catalogの分類</b><span>確認待ち</span></summary>
-<p>PR #64・#65はマージ済み。確認時点のボードはopen、次の担当はクラやん。マージ待ちは解消。</p></details></div>
-<footer><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/blob/main/projects/ai-brains/requirements/collaboration-v2.md">v2要件 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/blob/main/projects/ai-brains/handoff/collaboration/BOARD.md">共通ボード ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/BOARD.md">設計ボード ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/ai-brains/pull/110">起動案内 #110 ↗</a></footer>
-</div></details>
-</article>
 </div>
 <p class="note">2本指のピンチでも詳細度を変更。計画書なしは、調べた範囲で全体の工程表を確認できなかった案件。関連タスクや要件は個別に掲載。</p>
 <section id="relations"><div class="kicker">DEPENDENCIES</div><h2>プロジェクトの関係</h2>
 <div class="graph">
-<a class="node" href="#brains">AI Brains<small>共通ルールと記憶</small></a>
-<div>↓　共同作業の手順を提供</div>
-<a class="node" href="#collab">AI Collaboration<small>AI間でレビュー</small></a>
-<div>↓　設計と試作を支援</div>
 <section class="pair"><a class="node" href="#catalog">Design Catalog<small>設計と部品</small></a><div>供給 →</div><a class="node focus" href="#flow">Flow Studio<small>演出の試作</small></a></section>
 <div>↓　編集に活用　　　↓　承認後に移植</div>
 <section class="pair"><a class="node" href="#editor">Editorial Studio<small>記事と配色の編集</small></a><div>適用 →</div><a class="node" href="#noe">Noe Shiftica<small>LP・記事一覧</small></a></section>
 </div>
-<p id="end" class="note">更新時点の記録。計画書より新しいPRやレビューは補足として掲載。新しい案件は目的・工程・担当・完了条件を先に整理し、未決定の提案は区別する。参照先の閲覧にはGitHubの権限が必要な場合がある。</p>
+<p id="end" class="note">design-catalog の案件だけ。ほかのリポジトリを含む全体は ai-brains のルートの project-map.html（中身は同じ正本から作る）。更新時点の記録。計画書より新しいPRやレビューは補足として掲載。新しい案件は目的・工程・担当・完了条件を先に整理し、未決定の提案は区別する。参照先の閲覧にはGitHubの権限が必要な場合がある。</p>
 <a href="#top">先頭へ ↑</a></section></main>
 <script>
 const root=document.documentElement, map=document.querySelector('#map');
