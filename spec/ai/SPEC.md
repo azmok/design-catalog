@@ -24,18 +24,16 @@
 | `spec/human/` | 人間用の仕様書 |
 | `templates/<name>/` | ページの型と編集の道具。`index.html`（人間用）・`README.md`（人間用の説明）・`spec.json`（AI 用の仕様）の3点で置く |
 
-## 2. 分類の骨組み
+## 2. Taxonomy
 
-- 柱（`pillar`）は2本の軸で決まる4つ: 構造×止まってる＝`info`、表層×止まってる＝`visual`、構造×時間＝`flow`、表層×時間＝`motion`
-- 粒度（`granularity`）は軸ではなく全項目に付けるタグ: `token` < `element` < `component` < `section` < `page` < `flow`
-- `info` の枝（`branch`）は5つ: `構造（IA）` / `レイアウト` / `セクション` / `UI 要素` / `コンテンツの見せ方`
-- `コンテンツの見せ方` の中は `facets.form` の6値＋修飾子（`facets.modifier: true`）で並べる
-- v0 で中身があるのは `info` のみ。ほかの3本は枝の名前だけ決まっている:
-  - `visual`: 原則 / Token / スタイル / 画像・アイコン・イラスト
-  - `motion`: 画面遷移 / マイクロインタラクション / スクロールアニメ / 動きの Token
-  - `flow`: 入り口 / 申し込み・購入 / 設定と管理 / 状態
+- Information Design: Structure, Language, Representation, Flow.
+- Visual Design: Foundations, Imagery, Style, Motion, Simulation.
+- Shared time facet: Static / Temporal. Compatibility keys: info = Information × Static; flow = Information × Temporal; visual = Visual × Static; motion = Visual × Temporal.
+- Navigation categories group existing branches; the English branch names and groups are canonical in taxonomy.json. IDs and pillar keys never change during label migration.
+- Granularity, intent, form, material, interaction and style remain separate tags. Generative UI is a production method; physical fluid simulation belongs to Simulation.
+- Content Presentation uses six existing form values plus modifiers; these describe information relationships, not literal rendering formats.
 
-## 3. Pattern を選ぶ手順（`info` ＞ `コンテンツの見せ方`）
+## 3. Pattern を選ぶ手順（`info` ＞ `Content Presentation`）
 
 伝えたい中身ごとに、次の順で絞り込む。
 
@@ -73,7 +71,7 @@
 
 - `implementation` に報告用 Component（OpenUI Lang）と制作用部品（React・shadcn）を両方持たせるか
 - `style` の初期語彙（実例 20〜30 件を入れてから決める）
-- `info` の `構造（IA）` `レイアウト` `セクション` `UI 要素` の第3階層
+- `info` の `Information Architecture` `Layout` `Sections` `UI Elements` の第3階層
 - design-reference-db へのスキーマの載せ方
 
 ## 7. 再利用可能なデザインシステム
