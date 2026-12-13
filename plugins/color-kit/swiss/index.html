@@ -276,17 +276,17 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 </div>
 
 <style>
-  .res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 20px; padding: 28px 0 56px; }
+  .res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; padding: 28px 0 40px; }
   @media (max-width: 1000px) { .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .card { min-width: 0; }
-  .card svg { display: block; width: 100%; height: auto; outline: 1px solid var(--hair); }
+  .pick { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: inherit; }
+  .strip { display: grid; grid-template-columns: 5fr 2fr 2fr 1fr; height: 120px; outline: 1px solid var(--hair); }
+  .strip i { display: grid; align-content: end; padding: 6px; font: 600 11px/1.2 var(--lat); font-style: normal; }
+  .card.on .strip { outline: 3px solid var(--ink); outline-offset: 3px; }
   .score { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 4px; }
   .score b { font: 800 34px/1 var(--lat); letter-spacing: -0.03em; }
   .score span { font-size: 12px; color: var(--mute); }
-  .sw { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hair); }
-  .sw div { font: 11px/1.3 var(--lat); padding-bottom: 6px; min-width: 0; }
-  .sw i { display: block; height: 30px; margin-bottom: 4px; }
-  .sw span { display: block; padding: 0 4px; overflow-wrap: anywhere; }
+  .hexes { font: 11px/1.5 var(--lat); color: var(--mute); overflow-wrap: anywhere; }
   .parts { margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr 2.4em; gap: 2px 8px; font-size: 11px; align-items: center; }
   .parts em { font-style: normal; height: 4px; background: var(--hair); position: relative; }
   .parts em::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--ink); }
@@ -297,6 +297,49 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
   .tone i { flex: 1; }
 </style>
 <div class="lab"><div class="res" id="res" aria-live="polite"></div></div>
+
+<style>
+  .pv { border-top: 1px solid var(--ink); padding: 28px 0 56px; }
+  .pv h2 { font: 800 clamp(28px, 4vw, 44px)/1 var(--lat); letter-spacing: -0.035em; margin: 0 0 6px; }
+  .pv .now { font-size: 13px; color: var(--mute); margin: 0 0 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pv .now i { display: inline-block; width: 16px; height: 16px; outline: 1px solid var(--hair); vertical-align: -3px; margin-right: 2px; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--ink); overflow-x: auto; }
+  .tabs button { font: 600 14px var(--lat); border: 0; background: none; color: var(--mute); padding: 10px 16px; min-height: 44px; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--or); }
+  .panel { padding-top: 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 1000px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile { min-width: 0; }
+  .tile .art { aspect-ratio: 600 / 840; outline: 1px solid var(--hair); overflow: hidden; display: grid; place-items: center; background: var(--soft); }
+  .tile .art.sq { aspect-ratio: 1 / 1; }
+  .tile .art svg, .tile .art img { width: 100%; height: 100%; display: block; }
+  .tile p { font-size: 12px; margin: 6px 0 0; }
+  .doc { outline: 1px solid var(--hair); overflow: hidden; }
+  .doc .prose { padding-block: var(--B); }
+  .ui { padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; outline: 1px solid var(--hair); }
+  @media (max-width: 760px) { .ui { grid-template-columns: 1fr; padding: 18px; } }
+  .ui h3 { font: 700 13px var(--lat); margin: 0 0 10px; opacity: .7; }
+  .ui .b { font: 600 14px var(--jp); border: 0; padding: 0 18px; min-height: 44px; margin: 0 8px 8px 0; }
+  .ui .al { padding: 10px 14px; margin-bottom: 8px; border-left: 4px solid; font-size: 14px; }
+  .ui .cd { padding: 18px; }
+  .ui .cd b { display: block; font: 800 28px/1 var(--lat); margin: 6px 0; }
+  .ui input { font: 16px var(--jp); padding: 10px 12px; width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid; background: transparent; }
+  .ui .tg { display: inline-block; font: 600 12px var(--lat); padding: 3px 10px; margin: 0 6px 6px 0; }
+  .wait { font-size: 13px; color: var(--mute); }
+</style>
+<div class="lab">
+  <section class="pv" aria-labelledby="pvh">
+    <h2 id="pvh">プレビュー</h2>
+    <p class="now" id="now"></p>
+    <div class="tabs" role="tablist" aria-label="見る形">
+      <button role="tab" id="t-poster" aria-selected="true" aria-controls="panel">ポスター 10種</button>
+      <button role="tab" id="t-form" aria-selected="false" aria-controls="panel">図形 18種</button>
+      <button role="tab" id="t-article" aria-selected="false" aria-controls="panel">記事の文字組み</button>
+      <button role="tab" id="t-ui" aria-selected="false" aria-controls="panel">画面の部品</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </section>
+</div>
 
 <style>
   .band { background: var(--band); color: #F4F1EA; padding: 48px 0 56px; }
@@ -360,6 +403,9 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <script type="application/json" id="data">{"style": "swiss", "label": "Swiss（スイス・スタイル）", "corpus": {"style": "swiss", "generated_from": "design-systems/visual-design/favorite-forms/references（長い辺 200px に縮めて OKLab で k-means、k=8。近い色・同じ色相の濃淡はまとめる）", "note": "画像は保存しない。数字だけ。写真やスキャンは照明で紙が黄ばみやすい。細い字は縮めると消えるので、墨が「なし」になることがある", "items": [{"id": "F02", "title": "Centre du Théâtre d’Aujourd’hui — Saison 17/18", "kind": "core", "colors": [{"hex": "#F5F6F2", "area": 0.5166, "L": 0.9712, "C": 0.0055, "H": 112.9}, {"hex": "#E75A53", "area": 0.0925, "L": 0.6498, "C": 0.1766, "H": 25.9}, {"hex": "#55539C", "area": 0.0762, "L": 0.4788, "C": 0.115, "H": 282.3}, {"hex": "#BAB3CB", "area": 0.074, "L": 0.7803, "C": 0.0344, "H": 298.5}, {"hex": "#DCD8E0", "area": 0.0624, "L": 0.8871, "C": 0.0116, "H": 308.6}, {"hex": "#9693BD", "area": 0.0611, "L": 0.6808, "C": 0.0617, "H": 287.3}, {"hex": "#7571AA", "area": 0.0589, "L": 0.5756, "C": 0.0861, "H": 286.7}, {"hex": "#3D3791", "area": 0.0584, "L": 0.3982, "C": 0.1434, "H": 281.0}], "paper": "#F5F6F2", "ink": "#3D3791", "accents": [{"hex": "#E75A53", "area": 0.0925}, {"hex": "#55539C", "area": 0.1962}]}, {"id": "F03", "title": "ZEKA DESIGN — Music 01", "kind": "core", "colors": [{"hex": "#FEFEFD", "area": 0.4827, "L": 0.9968, "C": 0.0008, "H": 104.7}, {"hex": "#A48FD1", "area": 0.1279, "L": 0.6926, "C": 0.0978, "H": 298.6}, {"hex": "#735FC1", "area": 0.1218, "L": 0.5521, "C": 0.1483, "H": 290.0}, {"hex": "#CCBFE5", "area": 0.0836, "L": 0.8273, "C": 0.054, "H": 300.8}, {"hex": "#3A3053", "area": 0.0529, "L": 0.3366, "C": 0.0612, "H": 295.8}, {"hex": "#BFA946", "area": 0.0496, "L": 0.7349, "C": 0.1211, "H": 97.1}, {"hex": "#F9E949", "area": 0.0447, "L": 0.9201, "C": 0.1717, "H": 103.7}, {"hex": "#7C6F4D", "area": 0.0369, "L": 0.5448, "C": 0.0521, "H": 89.1}], "paper": "#FEFEFD", "ink": "#3A3053", "accents": [{"hex": "#A48FD1", "area": 0.2497}, {"hex": "#BFA946", "area": 0.0943}]}, {"id": "F04", "title": "ZEKA DESIGN — Color 04", "kind": "core", "colors": [{"hex": "#FEFEFE", "area": 0.3529, "L": 0.9962, "C": 0.0003, "H": 111.7}, {"hex": "#BCD5E1", "area": 0.1558, "L": 0.8584, "C": 0.0313, "H": 229.2}, {"hex": "#ED6672", "area": 0.1357, "L": 0.6799, "C": 0.1674, "H": 17.3}, {"hex": "#283D42", "area": 0.1019, "L": 0.3458, "C": 0.0282, "H": 213.2}, {"hex": "#E4E9EB", "area": 0.0757, "L": 0.9304, "C": 0.0058, "H": 235.0}, {"hex": "#779AA1", "area": 0.07, "L": 0.6618, "C": 0.04, "H": 211.7}, {"hex": "#4D6A6F", "area": 0.0637, "L": 0.5037, "C": 0.0347, "H": 208.9}, {"hex": "#AC4655", "area": 0.0443, "L": 0.5336, "C": 0.1346, "H": 13.8}], "paper": "#FEFEFE", "ink": "#283D42", "accents": [{"hex": "#ED6672", "area": 0.18}]}, {"id": "F07", "title": "KEY CHAIN — Visual recognition system", "kind": "core", "colors": [{"hex": "#DFD7D2", "area": 0.4834, "L": 0.8834, "C": 0.0116, "H": 53.1}, {"hex": "#ED933B", "area": 0.3265, "L": 0.7418, "C": 0.1475, "H": 60.8}, {"hex": "#B55F1E", "area": 0.0628, "L": 0.5775, "C": 0.1333, "H": 52.5}, {"hex": "#D5BEAC", "area": 0.0366, "L": 0.816, "C": 0.0366, "H": 59.6}, {"hex": "#A89B95", "area": 0.0321, "L": 0.6981, "C": 0.0175, "H": 45.4}, {"hex": "#A38074", "area": 0.0308, "L": 0.6298, "C": 0.0474, "H": 38.7}, {"hex": "#D77C2A", "area": 0.0279, "L": 0.6721, "C": 0.1448, "H": 57.4}], "paper": "#DFD7D2", "ink": null, "accents": [{"hex": "#ED933B", "area": 0.4172}]}, {"id": "F08", "title": "Swiss grid — Zürich", "kind": "core", "colors": [{"hex": "#F3F0EB", "area": 0.6031, "L": 0.956, "C": 0.0074, "H": 78.6}, {"hex": "#BE0A0B", "area": 0.0885, "L": 0.5059, "C": 0.2032, "H": 28.7}, {"hex": "#BFB8B4", "area": 0.0762, "L": 0.7871, "C": 0.0096, "H": 56.3}, {"hex": "#9C9490", "area": 0.068, "L": 0.6723, "C": 0.0113, "H": 47.1}, {"hex": "#030302", "area": 0.0578, "L": 0.0921, "C": 0.0029, "H": 76.9}, {"hex": "#131310", "area": 0.0421, "L": 0.1868, "C": 0.0069, "H": 104.7}, {"hex": "#3F3E3A", "area": 0.039, "L": 0.364, "C": 0.007, "H": 94.5}, {"hex": "#686662", "area": 0.0253, "L": 0.5105, "C": 0.0065, "H": 81.8}], "paper": "#F3F0EB", "ink": "#030302", "accents": [{"hex": "#BE0A0B", "area": 0.0885}]}, {"id": "F09", "title": "Swiss Design — Simplicity", "kind": "core", "colors": [{"hex": "#F5F4F2", "area": 0.5786, "L": 0.967, "C": 0.0032, "H": 73.7}, {"hex": "#E95434", "area": 0.3639, "L": 0.6421, "C": 0.1902, "H": 33.7}, {"hex": "#E6B7AB", "area": 0.0154, "L": 0.8189, "C": 0.0573, "H": 35.6}, {"hex": "#DE7B67", "area": 0.0154, "L": 0.6894, "C": 0.127, "H": 32.7}, {"hex": "#E39B8A", "area": 0.0142, "L": 0.7547, "C": 0.0905, "H": 33.7}, {"hex": "#EECCC1", "area": 0.0126, "L": 0.8722, "C": 0.0417, "H": 39.2}], "paper": "#F5F4F2", "ink": null, "accents": [{"hex": "#E95434", "area": 0.3793}]}, {"id": "F10", "title": "typografie schweizer — a3 poster grid system", "kind": "core", "colors": [{"hex": "#F8F3EA", "area": 0.588, "L": 0.965, "C": 0.0129, "H": 79.2}, {"hex": "#E83E22", "area": 0.3083, "L": 0.6158, "C": 0.2101, "H": 31.9}, {"hex": "#D4C3BA", "area": 0.0327, "L": 0.8288, "C": 0.0229, "H": 50.0}, {"hex": "#B1A59E", "area": 0.0271, "L": 0.7295, "C": 0.0167, "H": 51.5}, {"hex": "#0C0B09", "area": 0.0207, "L": 0.1501, "C": 0.0043, "H": 73.0}, {"hex": "#6F6E6B", "area": 0.0132, "L": 0.5379, "C": 0.0055, "H": 83.9}, {"hex": "#353331", "area": 0.01, "L": 0.323, "C": 0.0037, "H": 74.1}], "paper": "#F8F3EA", "ink": "#0C0B09", "accents": [{"hex": "#E83E22", "area": 0.3083}]}, {"id": "F01", "title": "Modern Branding（ブランドのテンプレート）", "kind": "modern", "colors": [{"hex": "#FDFDFE", "area": 0.6424, "L": 0.9949, "C": 0.0012, "H": 300.5}, {"hex": "#EDE7FB", "area": 0.1016, "L": 0.939, "C": 0.0269, "H": 297.8}, {"hex": "#D6CEF6", "area": 0.082, "L": 0.8703, "C": 0.0562, "H": 294.5}, {"hex": "#C1AFFB", "area": 0.0714, "L": 0.796, "C": 0.1087, "H": 295.0}, {"hex": "#9696FB", "area": 0.0531, "L": 0.7148, "C": 0.146, "H": 282.2}, {"hex": "#3C474D", "area": 0.0184, "L": 0.3894, "C": 0.0174, "H": 232.9}, {"hex": "#9969EC", "area": 0.0158, "L": 0.6315, "C": 0.1902, "H": 297.5}, {"hex": "#9499A5", "area": 0.0153, "L": 0.6823, "C": 0.0181, "H": 265.7}], "paper": "#FDFDFE", "ink": "#3C474D", "accents": [{"hex": "#C1AFFB", "area": 0.1403}]}, {"id": "F05", "title": "Refine Your Daily Pulse（Web のヒーロー）", "kind": "modern", "colors": [{"hex": "#B2C3FC", "area": 0.2168, "L": 0.8249, "C": 0.0829, "H": 271.8}, {"hex": "#452AF4", "area": 0.182, "L": 0.4864, "C": 0.2735, "H": 275.1}, {"hex": "#268BFA", "area": 0.1626, "L": 0.6381, "C": 0.1881, "H": 254.7}, {"hex": "#93AFFA", "area": 0.1597, "L": 0.7627, "C": 0.1125, "H": 267.9}, {"hex": "#52A0F8", "area": 0.1185, "L": 0.6962, "C": 0.1514, "H": 253.1}, {"hex": "#6556F7", "area": 0.0783, "L": 0.566, "C": 0.2296, "H": 280.1}, {"hex": "#8684F9", "area": 0.0573, "L": 0.6685, "C": 0.1705, "H": 281.5}, {"hex": "#DEF2FA", "area": 0.0249, "L": 0.9477, "C": 0.0243, "H": 226.4}], "paper": "#DEF2FA", "ink": null, "accents": [{"hex": "#B2C3FC", "area": 0.9752}]}, {"id": "F06", "title": "Senses — HR の LP", "kind": "modern", "colors": [{"hex": "#EBEFF1", "area": 0.7684, "L": 0.9491, "C": 0.005, "H": 235.7}, {"hex": "#D3D1E9", "area": 0.0752, "L": 0.8692, "C": 0.0333, "H": 289.2}, {"hex": "#ACA0F1", "area": 0.0473, "L": 0.7459, "C": 0.1155, "H": 290.3}, {"hex": "#8F5AF0", "area": 0.0342, "L": 0.6026, "C": 0.2141, "H": 295.4}, {"hex": "#4C3FF3", "area": 0.0243, "L": 0.513, "C": 0.2535, "H": 275.7}, {"hex": "#9FA2A3", "area": 0.024, "L": 0.7095, "C": 0.0037, "H": 232.9}, {"hex": "#646567", "area": 0.0159, "L": 0.5067, "C": 0.003, "H": 251.7}, {"hex": "#222325", "area": 0.0107, "L": 0.2569, "C": 0.003, "H": 254.2}], "paper": "#EBEFF1", "ink": "#646567", "accents": [{"hex": "#ACA0F1", "area": 0.1058}]}, {"id": "riso-federal", "title": "Riso Federal（Noe Shiftica のサイトの配色・決定）", "kind": "chosen", "w": 2, "colors": [], "paper": "#F4F1EA", "ink": "#2F4472", "accents": [{"hex": "#F15060", "area": null}]}, {"id": "teal-fluoro", "title": "Teal Fluoro（保存）", "kind": "chosen", "w": 1, "colors": [], "paper": "#F3F1EC", "ink": "#004F54", "accents": [{"hex": "#FF48B0", "area": null}]}, {"id": "emerald-coral", "title": "Emerald Coral（保存）", "kind": "chosen", "w": 1, "colors": [], "paper": "#F4F0E8", "ink": "#0B4D3C", "accents": [{"hex": "#FF6F5E", "area": null}]}, {"id": "bordeaux-cornflower", "title": "Bordeaux Cornflower（保存）", "kind": "chosen", "w": 1, "colors": [], "paper": "#F5F0EA", "ink": "#5A1F3D", "accents": [{"hex": "#62A8E5", "area": null}]}, {"id": "mono-bleu", "title": "Mono Bleu（保存）", "kind": "chosen", "w": 1, "colors": [], "paper": "#F4F2EE", "ink": "#24288A", "accents": [{"hex": "#5A5FD6", "area": null}]}, {"id": "editorial", "title": "Article Editor の既定（Deep Sea Green × Blaze Orange）", "kind": "chosen", "w": 1, "colors": [], "paper": "#FFFFFF", "ink": "#111111", "accents": [{"hex": "#FF5B04", "area": null}, {"hex": "#075056", "area": null}]}]}, "model": {"style": "swiss", "version": 1, "source": "参考 16 枚（design-systems/visual-design/favorite-forms/references）。データが少ないうちは prior に寄る（prior の重み 3 件ぶん）", "paper": {"L": {"mean": 0.9625, "sd": 0.0266, "n": 16}, "C": {"mean": 0.0079, "sd": 0.0063, "n": 16}, "warmHue": [70, 30]}, "ink": {"L": {"mean": 0.3216, "sd": 0.1046, "n": 13}, "C": {"mean": 0.0552, "sd": 0.0492, "n": 13}, "coloredShare": 0.531, "noneShare": 0.188}, "accent": {"L": {"mean": 0.6533, "sd": 0.1025, "n": 19}, "C": {"mean": 0.1571, "sd": 0.0477, "n": 19}, "count": {"2": 3, "1": 13}}, "relation": {"centers": [0, 30, 60, 90, 120, 150, 180], "bins": [0.192, 0.0, 0.0, 0.077, 0.385, 0.308, 0.038], "samples": [{"d": 103.6, "w": 1.0, "with": "accent", "from": "F02"}, {"d": 105.4, "w": 1.0, "with": "ink", "from": "F02"}, {"d": 158.3, "w": 1.0, "with": "accent", "from": "F03"}, {"d": 2.3, "w": 1.0, "with": "ink", "from": "F03"}, {"d": 114.4, "w": 2, "with": "ink", "from": "riso-federal"}, {"d": 148.1, "w": 1, "with": "ink", "from": "teal-fluoro"}, {"d": 141.4, "w": 1, "with": "ink", "from": "emerald-coral"}, {"d": 105.1, "w": 1, "with": "ink", "from": "bordeaux-cornflower"}, {"d": 4.1, "w": 1, "with": "ink", "from": "mono-bleu"}, {"d": 163.8, "w": 1, "with": "accent", "from": "editorial"}]}, "hues": [{"h": 26.0, "w": 1.0}, {"h": 282.4, "w": 1.0}, {"h": 298.4, "w": 1.0}, {"h": 96.7, "w": 1.0}, {"h": 17.3, "w": 1.0}, {"h": 61.0, "w": 1.0}, {"h": 28.7, "w": 1.0}, {"h": 33.8, "w": 1.0}, {"h": 32.0, "w": 1.0}, {"h": 294.7, "w": 0.5}, {"h": 271.6, "w": 0.5}, {"h": 290.1, "w": 0.5}, {"h": 18.8, "w": 2}, {"h": 350.2, "w": 1}, {"h": 29.1, "w": 1}, {"h": 246.6, "w": 1}, {"h": 276.9, "w": 1}, {"h": 40.1, "w": 1}, {"h": 203.9, "w": 1}], "rules": {"inkOnPaper": 7.0, "accentOnPaper": 3.0, "minAccentGap": 0.14, "note": "prior は Color Studio の型（Swiss 150°・反対色 180°・同じ色の濃淡 0°）と、Article Editor・Riso Federal の紙と墨から置いた値。参考画像が増えるほどデータに寄る"}}, "refBase": "../../../design-systems/visual-design/favorite-forms/references/"}</script>
 <script src="../core/cs-core.js" data-src="cs-core"></script>
 <script src="../core/engine.js" data-src="engine"></script>
+<script src="../../texture-kit/texture.js" data-src="texture-kit"></script>
+<script src="../../poster-kit/poster.js" data-src="poster-kit"></script>
+<script src="../../form-kit/form-kit.js" data-src="form-kit"></script>
 <script>
 {
   const D = JSON.parse(document.getElementById('data').textContent);
@@ -369,23 +415,25 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
   $('#sty').textContent = D.label;
   let st = { hue: 25, free: false, accents: 1, ink: 'auto', seed: 1 };
 
-  function poster(p, i) {
-    const t = p.ink, a = p.primary, b = p.secondary;
-    return `<svg viewBox="0 0 400 500" role="img" aria-label="配色 ${i + 1} の見本"><rect width="400" height="500" fill="${p.paper}"/>
-      <g stroke="${t}" stroke-opacity=".18" stroke-width="1">${[100, 200, 300].map((x) => `<line x1="${x}" y1="0" x2="${x}" y2="500"/>`).join('')}${[125, 250, 375].map((y) => `<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g>
-      <path d="M200 40 A120 120 0 0 1 200 280 Z" fill="${a}"/><rect x="40" y="40" width="160" height="240" fill="${b}"/>
-      <circle cx="300" cy="350" r="36" fill="${a}"/>
-      <text x="36" y="440" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-5" fill="${t}">Noe</text>
-      <text x="40" y="474" font-family="Inter Tight, Arial, sans-serif" font-size="13" fill="${t}">Shiftica — Swiss palette ${String(i + 1).padStart(2, '0')}</text></svg>`;
+  // 役割：文字は墨。大きい字と印は主色。帯は副色。淡い面は主色・副色の淡い段（Color Studio の scale）
+  const best = (bg, cands) => cands.slice().sort((x, y) => C.contrast(bg, y) - C.contrast(bg, x))[0];
+  function roles(p) {
+    const sp = C.scale(p.primary, p.paper), ss = C.scale(p.secondary, p.paper), si = C.scale(p.ink, p.paper);
+    return {
+      paper: p.paper, ink: p.ink, primary: p.primary, secondary: p.secondary,
+      onPrimary: best(p.primary, [p.ink, p.paper, '#FFFFFF', '#111111']),
+      onBand: best(p.secondary, [p.paper, p.ink, '#FFFFFF']),
+      tintP: sp[1], tintS: ss[1], mute: si[8], hair: si[3]
+    };
   }
   function card(p, i) {
-    const sw = [['紙', p.paper], ['墨', p.ink], ['主色', p.primary], [p.accent2 ? '副色' : '副色（墨の段）', p.secondary]].map(([n, h]) => `<div><i style="background:${h}"></i><span>${n}</span><span>${h}</span></div>`).join('');
     const parts = Object.entries(p.parts).map(([k, v]) => `<span>${k}</span><em style="--w:${v}%"></em><span>${v}</span>`).join('');
     const rel = p.relations.length ? p.relations.map((r) => `主色と${r.with === 'ink' ? '墨' : '副色'}の色相 ${r.d}°`).join('・') : (p.inkMode === 'none' ? '1色刷り（墨は主色を深くした色）' : '墨は色なし');
     const tone = (p.scales.primary || []).map((h) => `<i style="background:${h}"></i>`).join('');
-    return `<article class="card">${poster(p, i)}<div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="sw">${sw}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}</p><div class="btns"><button data-cs="${i}">Color Studio 用をコピー</button><button data-fk="${i}">Form Kit 用をコピー</button></div></article>`;
+    const lbl = (bg, t) => `<i style="background:${bg};color:${best(bg, [p.ink, p.paper, '#FFFFFF', '#111111'])}">${t}</i>`;
+    return `<article class="card${i === sel ? ' on' : ''}"><button class="pick" data-pick="${i}" aria-pressed="${i === sel}" aria-label="配色 ${i + 1} をプレビューで見る"><span class="strip">${lbl(p.paper, '紙')}${lbl(p.ink, '墨')}${lbl(p.primary, '主色')}${lbl(p.secondary, '副')}</span></button><div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="hexes">紙 ${p.paper} · 墨 ${p.ink} · 主色 ${p.primary} · 副色${p.accent2 ? '' : '（墨の段）'} ${p.secondary}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}</p><div class="btns"><button data-cs="${i}">Color Studio 用</button><button data-fk="${i}">Form Kit 用</button></div></article>`;
   }
-  let cur = [];
+  let cur = [], sel = 0, tab = 'poster', job = 0;
   async function copy(text, btn) {
     const old = btn.textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'コピーした'; } catch (e) { btn.textContent = 'コピーできない'; }
@@ -393,9 +441,65 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
   }
   function run() {
     cur = E.generate({ hue: st.free ? null : st.hue, accents: st.accents, ink: st.ink, seed: st.seed, n: 8 });
+    sel = 0;
+    drawCards();
+    preview();
+  }
+  function drawCards() {
     $('#res').innerHTML = cur.map(card).join('') || '<p>条件に合う案が出なかった。墨か色相を変えて作り直す。</p>';
+    document.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => { sel = +b.dataset.pick; drawCards(); preview(); $('#pvh').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     document.querySelectorAll('[data-cs]').forEach((b) => b.onclick = () => copy(JSON.stringify({ format: 'sgcs-presets/v1', presets: [E.toColorStudio(cur[+b.dataset.cs], 'Swiss engine ' + cur[+b.dataset.cs].primary)] }, null, 2), b));
     document.querySelectorAll('[data-fk]').forEach((b) => b.onclick = () => copy(JSON.stringify(E.toFormKit(cur[+b.dataset.fk])), b));
+  }
+  // ---- プレビュー ----
+  const PT = (window.PosterKit && PosterKit.TYPES) || {};
+  function sample(p) { const r = roles(p); return [['紙', r.paper], ['墨（文字）', r.ink], ['主色（大きい字・印）', r.primary], ['副色（帯・リンク）', r.secondary]].map(([n, h]) => `<span><i style="background:${h}"></i>${n} ${h}</span>`).join(''); }
+  async function preview() {
+    const p = cur[sel];
+    const panel = $('#panel');
+    if (!p) { panel.innerHTML = ''; return; }
+    $('#now').innerHTML = `配色 ${sel + 1}（らしさ ${p.score}）　${sample(p)}`;
+    const r = roles(p), my = ++job;
+    if (tab === 'poster') {
+      if (!window.PosterKit) { panel.innerHTML = '<p class="wait">Poster Kit を読み込めなかった。</p>'; return; }
+      const tk = { background: r.paper, foreground: r.ink, primary: r.primary, secondary: r.secondary, tertiary: r.tintP, fourth: r.tintS, muted: r.mute };
+      const list = Object.keys(PT).filter((t) => PT[t].photo !== 'plain'); // アップロード画像だけの型は、画像が無いと空になるので出さない
+      panel.innerHTML = `<div class="grid3">${list.map((t) => `<div class="tile"><div class="art" data-t="${esc(t)}"><span class="wait">描いている…</span></div><p>${esc((PT[t] && PT[t].label) || t)}</p></div>`).join('')}</div>`;
+      for (const t of list) {
+        if (my !== job) return;
+        try { const svg = await PosterKit.render(t, tk, { three: false }); if (my !== job) return; const el = panel.querySelector(`[data-t="${t}"]`); if (el) el.innerHTML = svg; }
+        catch (e) { const el = panel.querySelector(`[data-t="${t}"]`); if (el) el.innerHTML = '<span class="wait">描けなかった</span>'; }
+      }
+    } else if (tab === 'form') {
+      if (!window.FormKit) { panel.innerHTML = '<p class="wait">Form Kit を読み込めなかった。</p>'; return; }
+      const tk = E.toFormKit(p);
+      panel.innerHTML = `<div class="grid3">${FormKit.FORMS.map((f) => `<div class="tile"><div class="art sq">${FormKit.render(f.id, { tokens: tk })}</div><p>${esc(f.name)}</p></div>`).join('')}</div>`;
+      panel.querySelectorAll('.art svg').forEach((s) => { s.removeAttribute('width'); s.removeAttribute('height'); });
+    } else if (tab === 'article') {
+      const v = `--bg:${r.paper};--ink:${r.ink};--mute:${r.mute};--hair:${r.hair};--soft:${r.tintS};--band:${r.secondary};--or:${r.primary};--gr:${r.secondary}`;
+      panel.innerHTML = `<div class="doc" style="${v};background:var(--bg);color:var(--ink)">
+        <header class="hero" style="color:${r.onBand}"><div class="wrap g12"><hgroup><h1>色は、数えると見えてくる<span>.</span></h1><p>Swiss palette engine の見本の記事</p></hgroup></div></header>
+        <main class="wrap g12 art"><article class="prose">
+          <section><h2>目的</h2><p>スイス・スタイルのポスターと、選んだ配色から分布を数えて、主色・墨・紙を作る。本文の文字は墨、リンクは<a href="#pvh">副色の下線</a>、大きな数字と印だけ主色にする。</p>
+          <h3>分かったこと</h3><ul><li>強い色は1色が多い</li><li>色付きの墨が半分を超える</li><li>主色と墨の色相は 120° 前後</li></ul>
+          <div class="tbl" tabindex="0"><table><thead><tr><th>配色</th><th>らしさ</th><th>型</th></tr></thead><tbody><tr><td>Riso Federal</td><td>91</td><td>色付きの墨</td></tr><tr><td>Zürich Vermilion</td><td>86</td><td>墨は色なし</td></tr><tr><td>旧パレット</td><td>45</td><td>紫 × 黄</td></tr></tbody></table></div>
+          <blockquote><p>色は、面積と順番で決まる。</p></blockquote>
+          <aside class="note"><b>1</b> 文中の文言は見本（仮）。</aside></section>
+        </article></main></div>`;
+    } else {
+      const al = (t, c) => `<div class="al" style="border-color:${c};background:${C.scale(c, r.paper)[1]};color:${r.ink}">${t}</div>`;
+      panel.innerHTML = `<div class="ui" style="background:${r.paper};color:${r.ink}">
+        <div><h3>ボタン</h3><button class="b" style="background:${r.primary};color:${r.onPrimary}">相談する</button><button class="b" style="background:${r.secondary};color:${r.onBand}">制作例を見る</button><button class="b" style="background:transparent;color:${r.ink};box-shadow:inset 0 0 0 1px ${r.ink}">あとで</button>
+          <h3 style="margin-top:18px">リンクと札</h3><p style="margin:0 0 10px">本文の中の<a href="#pvh" style="color:${r.secondary}">リンクはこう見える</a>。</p><span class="tg" style="background:${r.tintP};color:${r.ink}">デザイン</span><span class="tg" style="background:${r.tintS};color:${r.ink}">Web 制作</span><span class="tg" style="background:${r.ink};color:${r.paper}">新着</span></div>
+        <div><h3>お知らせ</h3>${al('情報：設定を保存できます。', r.secondary)}${al('注意：変更前に確かめてください。', r.primary)}
+          <h3 style="margin-top:18px">入力</h3><input type="text" aria-label="見本の入力欄" placeholder="メールアドレス" style="border-color:${r.ink};color:${r.ink}"></div>
+        <div class="cd" style="background:${r.tintS}"><span style="font-size:12px;color:${r.ink}">今月の相談</span><b style="color:${r.primary}">24 件</b><span style="font-size:13px">先月より 6 件ふえた</span></div>
+        <div class="cd" style="background:${r.secondary};color:${r.onBand}"><span style="font-size:12px">Journal</span><b>スイスの罫を Web に</b><span style="font-size:13px">帯の上の文字の見え方</span></div>
+      </div>`;
+    }
+  }
+  for (const [id, name] of [['#t-poster', 'poster'], ['#t-form', 'form'], ['#t-article', 'article'], ['#t-ui', 'ui']]) {
+    $(id).onclick = () => { tab = name; document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name))); preview(); };
   }
   const hue = $('#hue');
   hue.oninput = () => { st.hue = +hue.value; $('#hv').textContent = st.hue + '°'; };
