@@ -37,7 +37,7 @@ def open_page(browser,w,h,errors,dpr=1):
         css=''.join('@font-face{font-family:"Noto Sans JP";font-weight:'+str(n)+';src:url(data:font/woff;base64,'+base64.b64encode(Path(os.environ['FONT'].replace('400',str(n))).read_bytes()).decode()+')}' for n in [400,700])
         page.route('https://fonts.googleapis.com/**',lambda r:r.fulfill(content_type='text/css',body=css))
     page.add_init_script("localStorage.setItem('color-kit:swiss:favorites:v1',JSON.stringify("+json.dumps(cases)+"))")
-    elif os.getenv("OFFLINE"):
+    if os.getenv("OFFLINE"):
         page.route("https://fonts.googleapis.com/**",lambda r:r.fulfill(content_type="text/css",body=""))
     page.goto('http://127.0.0.1:8000/plugins/color-kit/swiss/')
     page.evaluate("document.fonts.ready")
@@ -73,7 +73,7 @@ def audit(browser,out):
                 results[tab+'-'+id]['estimate']=info
             print(i,tab,len(results),errors[:2],flush=True)
             (out/f'{i+1}.json').write_text(json.dumps(dict(palette=p,errors=errors,results=results),indent=1))
-        assert not errors and len(results)==50,(errors,len(results))
+        assert not errors and len(results)==int(os.getenv("COUNT","50")),(errors,len(results))
     page.close()
 if __name__=='__main__':
     with sync_playwright() as pw:
