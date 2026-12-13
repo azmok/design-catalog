@@ -22,8 +22,11 @@ def assets():
     return head.strip(), poster
 
 
-def page(title, subtitle, body, css=''):
+def page(title, subtitle, body, css='', *, palette='', diagram=''):
     head, poster = assets()
+    palette_meta = f'<meta name="swiss:palette" content="{escape(palette)}">\n' if palette else ''
+    if diagram:
+        poster = f'<figure class="poster" data-diagram>{diagram}</figure>'
     links = []
     for key, heading in re.findall(r'<section id="([^"]+)"[^>]*>\s*<h2[^>]*>(.*?)</h2>', body, re.S):
         label = escape(unescape(re.sub('<[^>]+>', '', heading)))
@@ -33,7 +36,7 @@ def page(title, subtitle, body, css=''):
     return f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title>
-{head}
+{palette_meta}{head}
 <style>
 @media(min-width:901px){{.hero .poster{{grid-row:1/2}}}}
 @media(max-width:900px){{.hero .poster svg{{height:100%}}}}
@@ -68,11 +71,17 @@ if __name__ == '__main__':
     args = parser.parse_args()
     body = args.source.read_text(encoding='utf-8')
     css = ''
+    palette = diagram = ''
     if args.refresh:
+        # Preserve page-specific artwork and its rationale, not the stock poster.
+        if '<meta name="swiss:palette"' in body:
+            palette = unescape(one(r'<meta name="swiss:palette" content="([^"]*)">', body))
+        if '<figure class="poster" data-diagram>' in body:
+            diagram = one(r'<figure class="poster" data-diagram>(.*?)</figure>', body)
         args.title = unescape(one(r'<title>(.*?)</title>', body))
         args.subtitle = unescape(one(r'</h1><p>(.*?)</p></hgroup>', body))
         css = one(r'<style id="page-css">(.*?)</style>', body)
         body = one(r'<article class="prose" id="article">(.*)</article></main>', body)
     if not args.title:
         parser.error('Provide --title or --refresh')
-    args.out.write_text(page(args.title, args.subtitle, body, css), encoding='utf-8')
+    args.out.write_text(page(args.title, args.subtitle, body, css, palette=palette, diagram=diagram), encoding='utf-8')
