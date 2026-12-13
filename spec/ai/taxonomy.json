@@ -1,27 +1,27 @@
 {
-  "description": "カタログの階層（柱 → 枝 → その下のまとまり）の正本。Pattern の手前の抽象度まで。data の branch の値はここの枝の名前と同じにする。",
-  "version": "v0",
-  "updated": "2026-12-12",
+  "description": "Canonical taxonomy: domain → navigation category → branch → group. Legacy pillar keys encode domain × time; data branch matches the English branch name.",
+  "version": "v1",
+  "updated": "2026-12-13",
   "pillars": [
     {
       "id": "info",
-      "name": "情報デザイン",
-      "axes": "構造 × 止まってる",
+      "name": "Information · Static",
+      "axes": "Information × Static",
       "branches": [
         {
-          "name": "構造（IA）",
+          "name": "Information Architecture",
           "children": [
             {
-              "name": "サイトマップ"
+              "name": "Sitemap"
             },
             {
-              "name": "ページの種類",
+              "name": "Page Types",
               "entries": [
                 "info-ia-008"
               ]
             },
             {
-              "name": "ナビゲーション",
+              "name": "Navigation",
               "entries": [
                 "info-ia-001",
                 "info-ia-002",
@@ -35,16 +35,16 @@
           ]
         },
         {
-          "name": "レイアウト",
+          "name": "Layout",
           "children": [
             {
-              "name": "グリッド",
+              "name": "Grid",
               "entries": [
                 "info-layout-003"
               ]
             },
             {
-              "name": "段組み",
+              "name": "Columns",
               "entries": [
                 "info-layout-001",
                 "info-layout-002",
@@ -52,28 +52,28 @@
               ]
             },
             {
-              "name": "視線の流れ"
+              "name": "Reading Path"
             },
             {
-              "name": "余白での区切り",
+              "name": "Separation by Space",
               "entries": [
                 "info-layout-005"
               ]
             },
             {
-              "name": "線での区切り",
+              "name": "Separation by Rules",
               "entries": [
                 "info-layout-006"
               ]
             },
             {
-              "name": "面の色での区切り",
+              "name": "Separation by Fill",
               "entries": [
                 "info-layout-007"
               ]
             },
             {
-              "name": "画面の端",
+              "name": "Screen Edges",
               "entries": [
                 "info-layout-008"
               ]
@@ -81,58 +81,58 @@
           ]
         },
         {
-          "name": "セクション",
+          "name": "Sections",
           "children": [
             {
-              "name": "セクションの頭",
+              "name": "Section Header",
               "entries": [
                 "info-section-001"
               ]
             },
             {
-              "name": "ヒーロー",
+              "name": "Hero",
               "entries": [
                 "info-section-002"
               ]
             },
             {
-              "name": "ステートメント",
+              "name": "Statement",
               "entries": [
                 "info-section-003"
               ]
             },
             {
-              "name": "特徴",
+              "name": "Features",
               "entries": [
                 "info-section-007"
               ]
             },
             {
-              "name": "作品・事例",
+              "name": "Work & Case Studies",
               "entries": [
                 "info-section-004"
               ]
             },
             {
-              "name": "お知らせ",
+              "name": "News",
               "entries": [
                 "info-section-005"
               ]
             },
             {
-              "name": "メンバー",
+              "name": "Team",
               "entries": [
                 "info-section-006"
               ]
             },
             {
-              "name": "実績・信頼",
+              "name": "Proof & Trust",
               "entries": [
                 "info-section-008"
               ]
             },
             {
-              "name": "料金"
+              "name": "Pricing"
             },
             {
               "name": "FAQ",
@@ -141,7 +141,7 @@
               ]
             },
             {
-              "name": "お客様の声"
+              "name": "Testimonials"
             },
             {
               "name": "CTA",
@@ -150,13 +150,13 @@
               ]
             },
             {
-              "name": "アクセス",
+              "name": "Location & Access",
               "entries": [
                 "info-section-012"
               ]
             },
             {
-              "name": "フッター",
+              "name": "Footer",
               "entries": [
                 "info-section-011"
               ]
@@ -164,10 +164,10 @@
           ]
         },
         {
-          "name": "UI 要素",
+          "name": "UI Elements",
           "children": [
             {
-              "name": "ボタン",
+              "name": "Buttons",
               "entries": [
                 "info-ui-003",
                 "info-ui-004",
@@ -175,32 +175,32 @@
               ]
             },
             {
-              "name": "フォーム"
+              "name": "Forms"
             },
             {
-              "name": "カード",
+              "name": "Cards",
               "entries": [
                 "info-ui-006",
                 "info-ui-007"
               ]
             },
             {
-              "name": "タブ",
+              "name": "Tabs",
               "entries": [
                 "info-ui-005"
               ]
             },
             {
-              "name": "モーダル"
+              "name": "Modals"
             },
             {
-              "name": "表示",
+              "name": "Badges & Indicators",
               "entries": [
                 "info-ui-002"
               ]
             },
             {
-              "name": "選択",
+              "name": "Selection",
               "entries": [
                 "info-ui-001",
                 "info-ui-008",
@@ -210,35 +210,49 @@
           ]
         },
         {
-          "name": "コンテンツの見せ方",
+          "name": "Content Presentation",
           "children": [
             {
-              "name": "単体",
+              "name": "Single",
               "form": "single"
             },
             {
-              "name": "集まり",
+              "name": "Set",
               "form": "set"
             },
             {
-              "name": "時間・順番",
+              "name": "Sequence",
               "form": "sequence"
             },
             {
-              "name": "比較・量",
+              "name": "Comparison & Quantity",
               "form": "compare"
             },
             {
-              "name": "構造",
+              "name": "Relationships",
               "form": "structure"
             },
             {
-              "name": "場所",
+              "name": "Place",
               "form": "place"
             },
             {
-              "name": "修飾子",
+              "name": "Modifiers",
               "modifier": true
+            }
+          ]
+        },
+        {
+          "name": "Wording",
+          "children": [
+            {
+              "name": "Concision"
+            },
+            {
+              "name": "Microcopy"
+            },
+            {
+              "name": "Terminology"
             }
           ]
         }
@@ -246,107 +260,123 @@
     },
     {
       "id": "visual",
-      "name": "視覚デザイン",
-      "axes": "表層 × 止まってる",
+      "name": "Visual · Static",
+      "axes": "Visual × Static",
       "branches": [
         {
-          "name": "原則",
+          "name": "Principles",
           "children": [
             {
-              "name": "スケール"
+              "name": "Scale"
             },
             {
-              "name": "視覚的な階層"
+              "name": "Visual Hierarchy"
             },
             {
-              "name": "バランス"
+              "name": "Balance"
             },
             {
-              "name": "コントラスト"
+              "name": "Contrast"
             },
             {
-              "name": "ゲシュタルト"
+              "name": "Gestalt"
             }
           ]
         },
         {
-          "name": "Token",
+          "name": "Tokens",
           "children": [
             {
-              "name": "primitive（生の値）"
+              "name": "Primitive"
             },
             {
-              "name": "semantic（意図の名前）"
+              "name": "Semantic"
             },
             {
-              "name": "component（部品ごと）"
+              "name": "Component"
             }
           ]
         },
         {
-          "name": "スタイル",
+          "name": "Style",
           "children": [
             {
-              "name": "方向性（DESIGN.md 単位）"
+              "name": "Directions (per DESIGN.md)"
             }
           ]
         },
         {
-          "name": "画像・アイコン・イラスト",
+          "name": "Imagery",
+          "children": []
+        },
+        {
+          "name": "Typography",
+          "children": []
+        },
+        {
+          "name": "Color",
+          "children": []
+        },
+        {
+          "name": "Grid Systems",
           "children": []
         }
       ]
     },
     {
       "id": "flow",
-      "name": "フロー",
-      "axes": "構造 × 時間",
+      "name": "Information · Temporal",
+      "axes": "Information × Temporal",
       "branches": [
         {
-          "name": "入り口",
+          "name": "Entry",
           "children": [
             {
-              "name": "登録"
+              "name": "Sign-up"
             },
             {
-              "name": "オンボーディング"
+              "name": "Onboarding"
             }
           ]
         },
         {
-          "name": "申し込み・購入",
+          "name": "Applications & Purchases",
           "children": []
         },
         {
-          "name": "設定と管理",
+          "name": "Settings & Management",
           "children": []
         },
         {
-          "name": "状態",
+          "name": "States",
           "children": [
             {
-              "name": "空"
+              "name": "Empty"
             },
             {
-              "name": "エラー"
+              "name": "Error"
             },
             {
-              "name": "読み込み中"
+              "name": "Loading"
             },
             {
-              "name": "成功"
+              "name": "Success"
             }
           ]
+        },
+        {
+          "name": "Conversation",
+          "children": []
         }
       ]
     },
     {
       "id": "motion",
-      "name": "モーション",
-      "axes": "表層 × 時間",
+      "name": "Visual · Temporal",
+      "axes": "Visual × Temporal",
       "branches": [
         {
-          "name": "画面遷移",
+          "name": "Transitions",
           "children": [
             {
               "name": "Container transform"
@@ -363,25 +393,148 @@
           ]
         },
         {
-          "name": "マイクロインタラクション",
+          "name": "Micro-interactions",
           "children": []
         },
         {
-          "name": "スクロールアニメ",
+          "name": "Scroll Animation",
           "children": []
         },
         {
-          "name": "動きの Token",
+          "name": "Motion Tokens",
           "children": [
             {
-              "name": "easing・duration"
+              "name": "Easing & Duration"
             },
             {
-              "name": "トーン（productive・expressive）"
+              "name": "Tone"
             }
           ]
+        },
+        {
+          "name": "Fluid",
+          "children": []
         }
       ]
     }
-  ]
+  ],
+  "domains": [
+    {
+      "name": "Information Design",
+      "categories": [
+        "Structure",
+        "Language",
+        "Representation",
+        "Flow"
+      ]
+    },
+    {
+      "name": "Visual Design",
+      "categories": [
+        "Foundations",
+        "Imagery",
+        "Style",
+        "Motion",
+        "Simulation"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "name": "Structure",
+      "pillar": "info",
+      "branches": [
+        "Information Architecture",
+        "Layout",
+        "Sections",
+        "UI Elements"
+      ]
+    },
+    {
+      "name": "Representation",
+      "pillar": "info",
+      "branches": [
+        "Content Presentation"
+      ]
+    },
+    {
+      "name": "Foundations",
+      "pillar": "visual",
+      "branches": [
+        "Principles",
+        "Tokens",
+        "Typography",
+        "Color",
+        "Grid Systems"
+      ]
+    },
+    {
+      "name": "Style",
+      "pillar": "visual",
+      "branches": [
+        "Style"
+      ]
+    },
+    {
+      "name": "Imagery",
+      "pillar": "visual",
+      "branches": [
+        "Imagery"
+      ]
+    },
+    {
+      "name": "Flow",
+      "pillar": "flow",
+      "branches": [
+        "Entry",
+        "Applications & Purchases",
+        "Settings & Management",
+        "States",
+        "Conversation"
+      ]
+    },
+    {
+      "name": "Motion",
+      "pillar": "motion",
+      "branches": [
+        "Transitions",
+        "Micro-interactions",
+        "Scroll Animation",
+        "Motion Tokens"
+      ]
+    },
+    {
+      "name": "Language",
+      "pillar": "info",
+      "branches": [
+        "Wording"
+      ]
+    },
+    {
+      "name": "Simulation",
+      "pillar": "motion",
+      "branches": [
+        "Fluid"
+      ]
+    }
+  ],
+  "branch_migration": {
+    "構造（IA）": "Information Architecture",
+    "レイアウト": "Layout",
+    "セクション": "Sections",
+    "UI 要素": "UI Elements",
+    "コンテンツの見せ方": "Content Presentation",
+    "原則": "Principles",
+    "Token": "Tokens",
+    "スタイル": "Style",
+    "画像・アイコン・イラスト": "Imagery",
+    "入り口": "Entry",
+    "申し込み・購入": "Applications & Purchases",
+    "設定と管理": "Settings & Management",
+    "状態": "States",
+    "画面遷移": "Transitions",
+    "マイクロインタラクション": "Micro-interactions",
+    "スクロールアニメ": "Scroll Animation",
+    "動きの Token": "Motion Tokens"
+  }
 }
