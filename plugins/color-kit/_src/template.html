@@ -30,6 +30,17 @@
 
 <style>
   .ctl { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .tune { padding-block:var(--b);display:flex;align-items:center;flex-wrap:wrap;gap:var(--b) var(--G);font:600 var(--fz14)/var(--B) var(--lat) }
+  .tune label {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tune input {accent-color:var(--band);width:min(44vw,280px)}
+  .tune output {font-variant-numeric:tabular-nums;min-width:3ch}
+  .compare {margin:0 0 var(--B);font:400 var(--fz14)/var(--B) var(--jp)}
+  .compare summary {cursor:pointer;font-weight:700;padding-block:var(--b);border-top:1px solid var(--hair)}
+  .pair {display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-block:var(--b)}
+  .pair>div {padding:var(--b);color:var(--sample-ink);background:var(--sample-paper)}
+  .pair b {display:block;font:700 var(--fz14)/var(--B) var(--lat)}
+  .pair a {font-weight:500;text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:700px){.pair{grid-template-columns:1fr}.ctl input[type=range]{max-width:47vw}.seg button{padding-inline:8px}.ctl label{flex-wrap:wrap}.seg{flex-wrap:wrap}}
   .ctl label { display: flex; align-items: center; gap: 8px; }
   .ctl input[type=range] { width: min(260px, 60vw); accent-color: var(--ink); height: 28px; }
   #hue { -webkit-appearance: none; appearance: none; height: 10px; border-radius: 0; background: linear-gradient(90deg, #e6455b, #d97a00, #8f9400, #009d70, #0094c8, #4a7cf0, #a85ed0, #e6455b); }
@@ -48,6 +59,15 @@
     <span>墨 <span class="seg" id="ink"><button data-v="auto" aria-pressed="true">おまかせ</button><button data-v="colored" aria-pressed="false">色付き</button><button data-v="neutral" aria-pressed="false">色なし</button><button data-v="none" aria-pressed="false">主色を深く</button></span></span>
     <button class="go" id="again">作り直す</button>
   </div>
+  <div class="tune">
+    <span class="seg" id="modes"><button data-level="15" aria-pressed="true">Swiss</button><button data-level="50" aria-pressed="false">Mix</button><button data-level="85" aria-pressed="false">Avant-garde</button></span>
+    <label>崩し幅 <input id="tension" type="range" min="0" max="100" value="15" aria-describedby="explain"><output id="level" for="tension">15</output></label>
+  </div>
+  <div class="compare">
+    <p id="explain">15は従来のSwiss。右に動かすほど彩度と色相差を大胆に変え、典型から離れた案を選ぶ。「らしさ」は元の物差しで採点する。</p>
+    <details id="examples"><summary>リンクの見え方を比較する　／　実例3組</summary>
+    色相25°・強い色2・墨おまかせ・Swiss 15・初期シード1の上位3案。左が副色、右が本文用の色。スマホでは上下に並ぶ。<div id="pairs"></div></details>
+  </div>
 </div>
 
 <style>
@@ -55,8 +75,15 @@
   @media (max-width: 1000px) { .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .card { min-width: 0; }
   .pick { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: inherit; }
-  .strip { display: grid; grid-template-columns: 5fr 2fr 2fr 1fr; height: 120px; outline: 1px solid var(--hair); }
-  .strip i { display: grid; align-content: end; padding: 6px; font: 600 11px/1.2 var(--lat); font-style: normal; }
+  .strip { display:flex; height:120px; outline: 1px solid var(--hair); }
+  .strip i {flex:none;min-width:0}
+  .split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin-top:12px;font:600 var(--fz13)/21px var(--lat);font-variant-numeric:tabular-nums}
+  .split span {display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .split i {width:10px;height:10px;outline:1px solid var(--hair)}
+  #ratio .strip {height:calc(var(--B)*3)}
+  #ratio .split {grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  #ratio {margin-block:var(--B)}
+  @media(max-width:500px){.res{gap:28px 12px}.card .split{display:flex;flex-wrap:wrap}.card .split span{flex:1 0 60px}}
   .card.on .strip { outline: 3px solid var(--ink); outline-offset: 3px; }
   .score { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 4px; }
   .score b { font: 800 34px/1 var(--lat); letter-spacing: -0.03em; }
@@ -148,6 +175,8 @@
       <button role="tab" id="t-article" aria-selected="false" aria-controls="panel">記事の文字組み</button>
       <button role="tab" id="t-ui" aria-selected="false" aria-controls="panel">画面の部品</button>
     </div>
+    <div id="ratio"></div>
+    <details class="compare"><summary>選択中の配色でリンクを比較</summary><div id="livePair"></div></details>
     <div class="panel" id="panel" role="tabpanel"></div>
   </section>
 </div>
@@ -205,7 +234,7 @@
       <div><b>集める</b><br>参考の画像から色と面積を抜き出す。画像は残さず、数字だけ（corpus.json）。</div>
       <div><b>物差しを直す</b><br>OKLCH（明るさ・鮮やかさ・色相）に直して、人の目に近い差で測る。</div>
       <div><b>数える</b><br>紙・墨・強い色の明るさと鮮やかさ、色相の離れ方を数える（model.json）。少ないうちは先に置いた値に寄る。</div>
-      <div><b>作る</b><br>分布から 500 案を作り、読める条件（墨と紙 7 以上・強い色と紙 3 以上）を満たすものに点数を付けて上から並べる。段は Color Studio の scale。</div>
+      <div><b>作る</b><br>分布から 500 案を作り、読める条件（墨と紙 7 以上・強い色と紙 3 以上）を満たすものに点数を付けて崩し幅15までは高得点順、15を超えると目標点に近く彩度のある案を優先する。段は Color Studio の scale。</div>
     </div>
   </section>
   <p class="foot">色の式の正本：apps/color-studio（core/cs-core.js は build.py が抜き出す写し）。生成：core/engine.js。分布：swiss/model.json。参考画像の権利は各作者にある。お気に入りを足したら plugins/color-kit/_src/build.py を流すだけで分布が更新される。</p>
@@ -225,26 +254,43 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   $('#sty').textContent = D.label;
-  let st = { hue: 25, free: false, accents: 1, ink: 'auto', seed: 1 };
+  let st = { hue: 25, free: false, accents: 1, ink: 'auto', seed: 1, tension: 15 };
 
   // 役割：文字は墨。大きい字と印は主色。帯は副色。淡い面は主色・副色の淡い段（Color Studio の scale）
-  const best = (bg, cands) => cands.slice().sort((x, y) => C.contrast(bg, y) - C.contrast(bg, x))[0];
+
   function roles(p) {
     const sp = C.scale(p.primary, p.paper), ss = C.scale(p.secondary, p.paper), si = C.scale(p.ink, p.paper);
     return {
       paper: p.paper, ink: p.ink, primary: p.primary, secondary: p.secondary,
-      onPrimary: best(p.primary, [p.ink, p.paper, '#FFFFFF', '#111111']),
-      onBand: best(p.secondary, [p.paper, p.ink, '#FFFFFF']),
+      ...E.textColors(p),
       tintP: sp[1], tintS: ss[1], mute: si[8], hair: si[3]
     };
+  }
+  function compare(p, label) {
+    const link = E.textColors(p).link;
+    const cell = (name, color) => '<div><b>' + name + '　' + color + '　' + C.contrast(p.paper, color).toFixed(2) + ' : 1</b>選んだ色で<a href="#pvh" style="color:' + color + '">制作例を見る</a>。</div>';
+    return '<div>' + label + '　紙 ' + p.paper + '<div class="pair" style="--sample-paper:' + p.paper + ';--sample-ink:' + p.ink + '">' + cell('副色', p.secondary) + cell('本文用', link) + '</div></div>';
+  }
+  $('#examples').ontoggle = () => {
+    if (!$('#examples').open || $('#pairs').childElementCount) return;
+    const cases = E.generate({ hue:25, accents:2, ink:'auto', seed:1, tension:15, n:3 });
+    $('#pairs').innerHTML = cases.map((p,i) => compare(p, '0' + (i+1) + '　Swiss ' + p.score)).join('');
+  };
+  function strip(p) {
+    const shares = E.areaPercent(p.area);
+    if (!shares) return '';
+    const names = { paper:'紙', ink:'墨', primary:'主色', secondary:'副色' };
+    const keys = Object.keys(names);
+    const bars = keys.map(k => '<i style="background:' + p[k] + ';width:' + shares[k] + '%"></i>').join('');
+    const legend = keys.map(k => '<span><i style="background:' + p[k] + '"></i>' + names[k] + ' ' + shares[k] + '%</span>').join('');
+    return '<span class="strip" aria-hidden="true">' + bars + '</span><span class="split">' + legend + '</span>';
   }
   function card(p, i) {
     const parts = Object.entries(p.parts).map(([k, v]) => `<span>${k}</span><em style="--w:${v}%"></em><span>${v}</span>`).join('');
     const rel = p.relations.length ? p.relations.map((r) => `主色と${r.with === 'ink' ? '墨' : '副色'}の色相 ${r.d}°`).join('・') : (p.inkMode === 'none' ? '1色刷り（墨は主色を深くした色）' : '墨は色なし');
     const tone = (p.scales.primary || []).map((h) => `<i style="background:${h}"></i>`).join('');
-    const lbl = (bg, t) => `<i style="background:${bg};color:${best(bg, [p.ink, p.paper, '#FFFFFF', '#111111'])}">${t}</i>`;
     const on = i === sel && !pin;
-    return `<article class="card${on ? ' on' : ''}"><button class="pick" data-pick="${i}" aria-pressed="${on}" aria-label="配色 ${i + 1} をプレビューで見る"><span class="strip">${lbl(p.paper, '紙')}${lbl(p.ink, '墨')}${lbl(p.primary, '主色')}${lbl(p.secondary, '副')}</span></button><div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="hexes">紙 ${p.paper} · 墨 ${p.ink} · 主色 ${p.primary} · 副色${p.accent2 ? '' : '（墨の段）'} ${p.secondary}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}</p><div class="btns"><button data-cs="${i}">Color Studio 用</button><button data-fk="${i}">Form Kit 用</button></div></article>`;
+    return `<article class="card${on ? ' on' : ''}"><button class="pick" data-pick="${i}" aria-pressed="${on}" aria-label="配色 ${i + 1} をプレビューで見る　${Object.values(E.areaPercent(p.area) || {}).join('・')}%">${strip(p)}</button><div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="hexes">紙 ${p.paper} · 墨 ${p.ink} · 主色 ${p.primary} · 副色${p.accent2 ? '' : '（墨の段）'} ${p.secondary}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}</p><div class="btns"><button data-cs="${i}">Color Studio 用</button><button data-fk="${i}">Form Kit 用</button></div></article>`;
   }
   let cur = [], sel = 0, tab = 'sets', job = 0;
   let pin = null; // 下の参考・保存した配色から選んだもの（作った案より先に見せる）
@@ -277,7 +323,7 @@
     $('#favs').innerHTML = favs.map((f, i) => `<div class="fi${keyOf(f) === on ? ' on' : ''}"><button class="go2" data-fav="${i}" aria-label="保存した配色 ${esc(f.name)} を見る"><i style="background:${esc(f.paper)}"></i><i style="background:${esc(f.ink)}"></i><i style="background:${esc(f.primary)}"></i><i style="background:${esc(f.secondary)}"></i></button><span class="nm">${esc(f.name)}</span><button class="rm" data-rm="${i}" aria-label="${esc(f.name)} を外す">×</button></div>`).join('');
     $('#favn').textContent = favs.length ? `${favs.length} 件（このブラウザだけに保存。ほかの端末には出ない）` : 'まだ無い。プレビューの「この配色を保存」で足す（このブラウザだけに保存）';
     const clr = $('#favClear'); clr.hidden = !favs.length; clr.dataset.armed = 'false'; clr.textContent = '全部消す';
-    document.querySelectorAll('[data-fav]').forEach((b) => b.onclick = () => { const f = favs[+b.dataset.fav]; pin = finish({ paper: f.paper, ink: f.ink, primary: f.primary, accent2: f.accent2 || null, secondary: f.secondary, inkMode: f.inkMode, area: f.area || null, label: '保存した配色：' + f.name }); show(); });
+    document.querySelectorAll('[data-fav]').forEach((b) => b.onclick = () => { const f = favs[+b.dataset.fav]; pin = finish({ paper: f.paper, ink: f.ink, primary: f.primary, accent2: f.accent2 || null, secondary: f.secondary, inkMode: f.inkMode, area: f.area || null, tension: f.tension, label: '保存した配色：' + f.name }); show(); });
     document.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { favs.splice(+b.dataset.rm, 1); saveFav(favs); drawFav(); });
   }
   function show() { drawCards(); drawCorpusSel(); preview(); drawFav(); $('#pvh').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
@@ -288,7 +334,7 @@
     setTimeout(() => (btn.textContent = old), 1400);
   }
   function run() {
-    cur = E.generate({ hue: st.free ? null : st.hue, accents: st.accents, ink: st.ink, seed: st.seed, n: 8 });
+    cur = E.generate({ hue: st.free ? null : st.hue, accents: st.accents, ink: st.ink, seed: st.seed, tension: st.tension, n: 8 });
     sel = 0; pin = null;
     drawCards();
     preview();
@@ -302,21 +348,25 @@
   }
   // ---- プレビュー ----
   const PT = (window.PosterKit && PosterKit.TYPES) || {};
-  function sample(p) { const r = roles(p); return [['紙', r.paper], ['墨（文字）', r.ink], ['主色（大きい字・印）', r.primary], ['副色（帯・リンク）', r.secondary]].map(([n, h]) => `<span><i style="background:${h}"></i>${n} ${h}</span>`).join(''); }
+  function sample(p) { const r = roles(p); return [['紙', r.paper], ['墨（文字）', r.ink], ['主色（大きい字・印）', r.primary], ['副色（帯）', r.secondary], ['本文リンク', r.link]].map(([n, h]) => `<span><i style="background:${h}"></i>${n} ${h}</span>`).join(''); }
   async function preview() {
     const p = curP();
     const panel = $('#panel');
-    if (!p) { panel.innerHTML = ''; return; }
+    const bar = p && strip(p);
+    $('#ratio').innerHTML = bar ? '<b>' + (pin ? '選択配色の4色比' : '推奨配分') + '　/　100%</b>' + bar + '<small>紙・墨・主色・副色の比率。下の図版の実測値ではありません。</small>' : '';
+    $('#livePair').innerHTML = p ? compare(p, '選択中') : '';
+    if (!p) { panel.innerHTML = ''; $('#now').textContent = ''; $('#save').disabled = true; ++job; return; }
     $('#now').innerHTML = `${pin ? esc(pin.label) : '配色 ' + (sel + 1)}（らしさ ${p.score}）　${sample(p)}`;
     const sv = $('#save'), saved = favs.some((f) => keyOf(f) === keyOf(p));
     sv.textContent = saved ? '保存済み' : 'この配色を保存'; sv.disabled = saved;
     const r = roles(p), my = ++job;
     if (tab === 'sets') {
       if (!window.SwissSets || !D.sets) { panel.innerHTML = '<p class="wait">見本の組（sets/sets.js）を読み込めなかった。</p>'; return; }
-      const FK = window.FormKit || null, o = { area: p.area };
+      const shares = E.areaPercent(p.area);
+      const area = shares && Object.fromEntries(Object.entries(shares).map(([k,n]) => [k,n/100]));
+      const FK = window.FormKit || null, o = { area: area };
       const fig = (id, w, h) => { try { return SwissSets.render(id, r, Object.assign({ w, h }, o), C, FK); } catch (e) { return '<span class="wait">描けなかった</span>'; } };
-      const pc = (x) => Math.round(x * 100);
-      panel.innerHTML = (p.area ? `<p class="now">この配色の面積の割合（参考の分布から）：紙 ${pc(p.area.paper)}%・墨 ${pc(p.area.ink)}%・主色 ${pc(p.area.primary)}%・副色 ${pc(p.area.secondary)}%。大きい字と印は主色（紙との比 ${C.contrast(r.paper, r.primary).toFixed(1)}${C.contrast(r.paper, r.primary) >= 3 ? '' : '。3 未満なので墨'}）。</p>` : '') +
+      panel.innerHTML =
         `<div class="sets">${D.sets.sets.map((x) => `<section class="set"><h3><span>${String(x.no).padStart(2, '0')}</span>${esc(x.name)}</h3><p>${esc(x.what)}</p><div class="two"><figure class="sv" style="margin:0">${fig(x.id, 600, 840)}<figcaption>600×840</figcaption></figure><figure class="sv" style="margin:0">${fig(x.id, 1440, 900)}<figcaption>1440×900</figcaption></figure></div></section>`).join('')}</div>`;
     } else if (tab === 'poster') {
       if (!window.PosterKit) { panel.innerHTML = '<p class="wait">Poster Kit を読み込めなかった。</p>'; return; }
@@ -334,13 +384,13 @@
       panel.innerHTML = `<div class="grid3">${FormKit.FORMS.map((f) => `<div class="tile"><div class="art sq">${FormKit.render(f.id, { tokens: tk })}</div><p>${esc(f.name)}</p></div>`).join('')}</div>`;
       panel.querySelectorAll('.art svg').forEach((s) => { s.removeAttribute('width'); s.removeAttribute('height'); });
     } else if (tab === 'article') {
-      const v = `--bg:${r.paper};--ink:${r.ink};--mute:${r.mute};--hair:${r.hair};--soft:${r.tintS};--band:${r.secondary};--or:${r.primary};--gr:${r.secondary}`;
+      const v = `--bg:${r.paper};--ink:${r.ink};--mute:${r.mute};--hair:${r.hair};--soft:${r.tintS};--band:${r.secondary};--or:${r.primary};--gr:${r.link};--on-band:${r.onBand}`;
       panel.innerHTML = `<div class="doc" style="${v};background:var(--bg);color:var(--ink)">
         <header class="hero" style="color:${r.onBand}"><div class="wrap g12"><hgroup><h1>色は、数えると見えてくる<span>.</span></h1><p>Swiss palette engine の見本の記事</p></hgroup></div></header>
         <main class="wrap g12 art"><article class="prose">
-          <section><h2>目的</h2><p>スイス・スタイルのポスターと、選んだ配色から分布を数えて、主色・墨・紙を作る。本文の文字は墨、リンクは<a href="#pvh">副色の下線</a>、大きな数字と印だけ主色にする。</p>
-          <h3>分かったこと</h3><ul><li>強い色は1色が多い</li><li>色付きの墨が半分を超える</li><li>主色と墨の色相は 120° 前後</li></ul>
-          <div class="tbl" tabindex="0"><table><thead><tr><th>配色</th><th>らしさ</th><th>型</th></tr></thead><tbody><tr><td>Riso Federal</td><td>91</td><td>色付きの墨</td></tr><tr><td>Zürich Vermilion</td><td>86</td><td>墨は色なし</td></tr><tr><td>旧パレット</td><td>45</td><td>紫 × 黄</td></tr></tbody></table></div>
+          <section><h2>目的</h2><p>スイス・スタイルのポスターと、選んだ配色から分布を数えて、主色・墨・紙を作る。本文の文字は墨、リンクは<a href="#pvh" style="color:${r.link}">本文用に調整した色</a>、大きな数字と印だけ主色にする。</p>
+          <h3>分かったこと</h3><ul><li>強い色なしと1色が多い</li><li>色付きの墨は約${pct(m.ink.coloredShare)}%</li><li>主色と墨の色相は 120° 前後</li></ul>
+          <div class="tbl" tabindex="0"><table><thead><tr><th>配色</th><th>らしさ</th><th>型</th></tr></thead><tbody><tr><td>Riso Federal</td><td>${E.score(KNOWN[0][1]).total}</td><td>色付きの墨</td></tr><tr><td>Zürich Vermilion</td><td>${E.score(KNOWN[1][1]).total}</td><td>墨は色なし</td></tr><tr><td>旧パレット</td><td>${E.score(KNOWN[3][1]).total}</td><td>紫 × 黄</td></tr></tbody></table></div>
           <blockquote><p>色は、面積と順番で決まる。</p></blockquote>
           <aside class="note"><b>1</b> 文中の文言は見本（仮）。</aside></section>
         </article></main></div>`;
@@ -348,7 +398,7 @@
       const al = (t, c) => `<div class="al" style="border-color:${c};background:${C.scale(c, r.paper)[1]};color:${r.ink}">${t}</div>`;
       panel.innerHTML = `<div class="ui" style="background:${r.paper};color:${r.ink}">
         <div><h3>ボタン</h3><button class="b" style="background:${r.primary};color:${r.onPrimary}">相談する</button><button class="b" style="background:${r.secondary};color:${r.onBand}">制作例を見る</button><button class="b" style="background:transparent;color:${r.ink};box-shadow:inset 0 0 0 1px ${r.ink}">あとで</button>
-          <h3 style="margin-top:18px">リンクと札</h3><p style="margin:0 0 10px">本文の中の<a href="#pvh" style="color:${r.secondary}">リンクはこう見える</a>。</p><span class="tg" style="background:${r.tintP};color:${r.ink}">デザイン</span><span class="tg" style="background:${r.tintS};color:${r.ink}">Web 制作</span><span class="tg" style="background:${r.ink};color:${r.paper}">新着</span></div>
+          <h3 style="margin-top:18px">リンクと札</h3><p style="margin:0 0 10px">本文の中の<a href="#pvh" style="color:${r.link}">リンクはこう見える</a>。</p><span class="tg" style="background:${r.tintP};color:${r.ink}">デザイン</span><span class="tg" style="background:${r.tintS};color:${r.ink}">Web 制作</span><span class="tg" style="background:${r.ink};color:${r.paper}">新着</span></div>
         <div><h3>お知らせ</h3>${al('情報：設定を保存できます。', r.secondary)}${al('注意：変更前に確かめてください。', r.primary)}
           <h3 style="margin-top:18px">入力</h3><input type="text" aria-label="見本の入力欄" placeholder="メールアドレス" style="border-color:${r.ink};color:${r.ink}"></div>
         <div class="cd" style="background:${r.tintS}"><span style="font-size:12px;color:${r.ink}">今月の相談</span><b style="color:${r.primary}">24 件</b><span style="font-size:13px">先月より 6 件ふえた</span></div>
@@ -359,6 +409,17 @@
   for (const [id, name] of [['#t-sets', 'sets'], ['#t-poster', 'poster'], ['#t-form', 'form'], ['#t-article', 'article'], ['#t-ui', 'ui']]) {
     $(id).onclick = () => { tab = name; document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name))); preview(); };
   }
+  const tension = $('#tension');
+  function syncLevel() {
+    st.tension = Number(tension.value);
+    $('#level').textContent = String(st.tension);
+    document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === st.tension)));
+  }
+  tension.oninput = syncLevel;
+  tension.onchange = () => { syncLevel(); run(); };
+  document.querySelectorAll('#modes button').forEach(b => b.onclick = () => {
+    tension.value = b.dataset.level; syncLevel(); run();
+  });
   const hue = $('#hue');
   hue.oninput = () => { st.hue = +hue.value; $('#hv').textContent = st.hue + '°'; };
   hue.onchange = run;
@@ -404,7 +465,7 @@
     const p = curP();
     if (!p || favs.some((f) => keyOf(f) === keyOf(p))) return;
     const name = pin ? pin.label.replace(/^保存した配色：/, '').slice(0, 40) : `生成 ${p.primary}`;
-    favs.unshift({ name, paper: p.paper, ink: p.ink, primary: p.primary, accent2: p.accent2 || null, secondary: p.secondary, inkMode: p.inkMode, area: p.area || null, saved: new Date().toISOString() });
+    favs.unshift({ name, paper: p.paper, ink: p.ink, primary: p.primary, accent2: p.accent2 || null, secondary: p.secondary, inkMode: p.inkMode, area: p.area || null, tension: p.tension, saved: new Date().toISOString() });
     if (!saveFav(favs)) $('#favn').textContent = 'このブラウザでは保存できない（ストレージが使えない）。閉じると消える';
     drawFav(); preview();
   };
@@ -413,7 +474,7 @@
     if (b.dataset.armed !== 'true') { b.dataset.armed = 'true'; b.textContent = 'もう一度押すと全部消す'; setTimeout(() => { if (b.dataset.armed === 'true') { b.dataset.armed = 'false'; b.textContent = '全部消す'; } }, 4000); return; }
     favs = []; saveFav(favs); drawFav(); preview();
   };
-  run();
+  syncLevel(); run();
 }
 </script>
 </body>
