@@ -29,19 +29,19 @@
       "oneOf": [
         {
           "const": "info",
-          "description": "情報デザイン：構造×止まってる。IA・レイアウト・セクション・UI 要素・コンテンツの見せ方"
+          "description": "Information × Static: Information Architecture, Layout, Sections, UI Elements, Content Presentation, Wording"
         },
         {
           "const": "visual",
-          "description": "視覚デザイン：表層×止まってる。原則・Token・スタイル・画像"
+          "description": "Visual × Static: Principles, Tokens, Style, Imagery, Typography, Color, Grid Systems"
         },
         {
           "const": "flow",
-          "description": "フロー：構造×時間。入り口・申し込み・設定と管理・状態"
+          "description": "Information × Temporal: Entry, Applications & Purchases, Settings & Management, States, Conversation"
         },
         {
           "const": "motion",
-          "description": "モーション：表層×時間。画面遷移・マイクロインタラクション・スクロールアニメ・動きの Token"
+          "description": "Visual × Temporal: Transitions, Micro-interactions, Scroll Animation, Motion Tokens, Fluid"
         }
       ]
     },

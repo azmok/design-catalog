@@ -94,8 +94,23 @@ def tag(cls, text):
 
 def render_tree(tax, entries):
     out = ['<ul class="ov-tree">']
-    for p in tax["pillars"]:
-        p_items = [e for e in entries if e["pillar"] == p["id"]]
+    pillars = {p["id"]: p for p in tax["pillars"]}
+    for domain in tax["domains"]:
+        out.append(f'<li class="ov-pillar"><details open><summary><span class="ov-node-name">{esc(domain["name"])}</span></summary><ul>')
+        for category_name in domain["categories"]:
+            category = next(c for c in tax["categories"] if c["name"] == category_name)
+            p = pillars[category["pillar"]]
+            group = dict(p, name=category_name, branches=[b for b in p["branches"] if b["name"] in category["branches"]])
+            out.append(render_category(group, entries))
+        out.append("</ul></details></li>")
+    out.append("</ul>")
+    return "".join(out)
+
+
+def render_category(p, entries):
+    out = []
+    for p in [p]:
+        p_items = [e for e in entries if e["pillar"] == p["id"] and e["branch"] in {b["name"] for b in p["branches"]}]
         cls, label = node_status(p_items)
         opened = " open"
         out.append(f'<li class="ov-pillar"><details{opened}><summary><span class="ov-node">'
@@ -119,7 +134,6 @@ def render_tree(tax, entries):
                 out.append("</ul>")
             out.append("</details></li>")
         out.append("</ul></details></li>")
-    out.append("</ul>")
     return "".join(out)
 
 
@@ -189,7 +203,7 @@ def main():
 {render_table(tax, entries)}
 </section>
 <section class="ans-section"><h2 class="ans-h2">2. 階層ツリー</h2>
-<p class="ans-intro">柱 → 枝 → その下のまとまり。札は状態、小さい札は今ある項目（Pattern）の名前。実例・デモはここには出さない。</p>
+<p class="ans-intro">Domain → Category → Branch → Group.札は状態、小さい札は今ある項目（Pattern）の名前。実例・デモはここには出さない。</p>
 <div class="ov-legend">{legend}</div>
 {render_tree(tax, entries)}
 </section>
