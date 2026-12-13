@@ -61,7 +61,7 @@
         const fw = w * a;
         s += R(0, 0, fw, h, r.primary) + T(m, h - m * 2, '26', fit('26', fw - 2 * m, h * 0.42, 0.6), { fill: r.onPrimary, wt: 800, ls: -0.05 });
         const tx = fw + m, tw = w - tx - m;
-        s += T(tx, m + u * 24, 'Form', fit('Form', tw, u * 26), { wt: 800, ls: -0.05, fill: mark });
+        s += T(tx, m + u * 24, 'Form', fit('Form', tw, u * 22, .66), { wt: 800, ls: -0.05, fill: mark });
         s += T(tx, m + u * 47, 'und Farbe', fit('und Farbe', tw, u * 26), { wt: 800, ls: -0.05 });
       } else {
         const fh = h * a;
