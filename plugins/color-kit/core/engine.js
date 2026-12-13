@@ -68,8 +68,8 @@
       const pH = normal(R, P.warmHue[0], P.warmHue[1]);
       const paper = C.mapColor(Math.min(0.99, Math.max(0.9, normal(R, P.L.mean, P.L.sd))), Math.min(0.03, Math.abs(normal(R, P.C.mean, P.C.sd))), pH);
       const accent = (h) => C.mapColor(Math.min(0.85, Math.max(0.4, normal(R, A.L.mean, A.L.sd * spread))), Math.max(0.07, normal(R, A.C.mean * (1 + 0.55 * bend), A.C.sd * spread)), h);
-      const h1 = o.hue == null ? sampleHue(R) : C.norm(o.hue + normal(R, 0, 6));
-      const out = { paper, primary: accent(h1), relations: [] };
+      const h1 = o.primary ? o.hue : o.hue == null ? sampleHue(R) : C.norm(o.hue + normal(R, 0, 6));
+      const out = { paper, primary: o.primary || accent(h1), relations: [] };
       const sign = R() < 0.5 ? -1 : 1;
       if (o.accents >= 2) { // 2つ目の強い色：色相の離れ方の分布から
         const d = distance();
@@ -88,7 +88,13 @@
       // 読める条件：墨と紙は 7 以上、強い色と紙は 3 以上（足りなければ Color Studio の tone で明るさだけ動かす）
       const rules = model.rules;
       if (C.contrast(paper, out.ink) < rules.inkOnPaper) out.ink = C.tone(paper, out.ink, rules.inkOnPaper + 0.2);
-      for (const k of ['primary', 'accent2']) if (out[k] && C.contrast(paper, out[k]) < rules.accentOnPaper) out[k] = C.tone(paper, out[k], rules.accentOnPaper + 0.1);
+      for (const k of (o.primary ? ['accent2'] : ['primary', 'accent2'])) if (out[k] && C.contrast(paper, out[k]) < rules.accentOnPaper) out[k] = C.tone(paper, out[k], rules.accentOnPaper + 0.1);
+      // Keep a dark user swatch intact. Move a colliding ink away from it.
+      if (o.primary && C.dist(out.ink,o.primary) < rules.minAccentGap) {
+        const lightness = L_C_H(o.primary)[0] < 0.27 ? 0.43 : 0.105;
+        out.ink = C.mapColor(lightness,inkC,inkH);
+        if (C.contrast(paper,out.ink) < rules.inkOnPaper) return null;
+      }
       for (const rel of out.relations) {
         const other = rel.with === 'ink' ? out.ink : out.accent2;
         rel.d = Math.round(hd(L_C_H(out.primary)[2], L_C_H(other)[2]));
@@ -155,9 +161,22 @@
       return Object.fromEntries(keys.map((k,i) => [k,units[i]]));
     }
 
+    function parseHex(value) {
+      const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(value).trim());
+      if (!match) return null;
+      const h = match[1].toUpperCase();
+      return '#' + (h.length === 3 ? h.replace(/./g, x => x+x) : h);
+    }
+
     function generate(opts) {
       const o = Object.assign({ hue: null, accents: 1, ink: 'auto', seed: 1, n: 8, tries: 500 }, opts);
       if (!Number.isFinite(o.n) || o.n < 1) return [];
+      if (o.primary != null) {
+        o.primary = parseHex(o.primary);
+        if (!o.primary) throw new TypeError('Invalid primary HEX');
+        const [,chroma,h] = L_C_H(o.primary);
+        o.hue = chroma < 0.0001 ? 0 : h;
+      }
       o.n = Math.floor(o.n);
       o.tension = Number.isFinite(o.tension) ? Math.max(0, Math.min(100, o.tension)) : 15;
       const bend = Math.max(0, (o.tension - 15) / 85);
@@ -181,7 +200,7 @@
       // In tight hue ranges relax only cross-candidate similarity, never contrast or within-palette constraints.
       for (const gap of [0.08, 0.06, 0.04, 0.02, 0.001]) {
         for (const p of pool) {
-          if (out.some(q => C.dist(q.primary, p.primary) < gap && C.dist(q.ink, p.ink) < gap)) continue;
+          if (out.some(q => C.dist(q.primary, p.primary) < gap && C.dist(q.ink, p.ink) < gap && (!o.primary || (C.dist(q.paper,p.paper)<gap && C.dist(q.secondary,p.secondary)<gap)))) continue;
           out.push(p);
           if (out.length >= o.n) break;
         }
@@ -251,7 +270,7 @@
     function toFormKit(p) {
       return { paper: p.paper, ink: p.ink, primary: p.primary, secondary: p.secondary, glowA: p.secondary, glowB: p.primary };
     }
-    return { generate, score, areaPercent, textColors, mapping, articleColors, coverage, toColorStudio, toFormKit, model };
+    return { generate, parseHex, score, areaPercent, textColors, mapping, articleColors, coverage, toColorStudio, toFormKit, model };
   }
 
   const API = { create, rng, version: '0.3.0' };
