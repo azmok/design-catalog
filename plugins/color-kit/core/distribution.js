@@ -52,7 +52,7 @@
     const m=metrics(result.target,result.actual);
     if (!result.actual) return 'Unmeasured';
     if (!m || result.actual.other>.05 || result.contrast<7) return 'Constrained';
-    if (keys.every(k=>Math.abs(m.delta[k])<=(complex?.05:k==='secondary'?.02:.03))) return 'Matched';
+    if (keys.every(k=>Math.abs(m.delta[k])<=(complex ? .05 : k==='secondary' ? .02 : .03))) return 'Matched';
     return m.max<=.08?'Approximate':'Constrained';
   }
   async function raster(svg,w,h,p,C,resolution) {
@@ -86,19 +86,20 @@
   // Deterministic bounded search, then remeasure only the winner.
   async function optimize(render,p,C,active,steps) {
     const state=plan(p);
-    let best=null;
+    let best=null,initialLoss=null;
     for (const step of state.target?steps:[1]) {
       if (!active()) return null;
       const svg=await render(step);
       const [,w,h]=svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
       const sample=await raster(svg,w,h,p,C,108);
       const loss=metrics(state.target,sample?.actual)?.loss;
-      if (!best || loss<best.loss) best={svg,w,h,step,loss};
+      if (!best) initialLoss=loss;
+      if (!best || (loss!=null && (best.loss==null || loss<best.loss))) best={svg,w,h,step,loss};
       if (loss==null || loss<.0004) break;
     }
     if (!active()) return null;
     const final=await raster(best.svg,best.w,best.h,p,C,300);
-    return {...state,...best,...final};
+    return {...state,...best,initialLoss,...final};
   }
   const api={keys,normalize,plan,measure,metrics,validate,raster,html,optimize};
   if (typeof module!=='undefined') module.exports=api;

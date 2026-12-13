@@ -29,6 +29,7 @@ def measure(data,p):
 tabs=dict(sets='.sv>svg,.sv .work>svg',poster='.art>svg,.tile .work>svg',form='.art>svg,.tile .work>svg',article='.doc',ui='.ui')
 def open_page(browser,w,h,errors,dpr=1):
     page=browser.new_page(viewport=dict(width=w,height=h),device_scale_factor=dpr,reduced_motion='reduce')
+    page.set_default_timeout(60000)
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
     page.on('requestfailed',lambda r:errors.append(r.url[:120]))
@@ -57,6 +58,10 @@ def audit(browser,out):
             page.click('#t-'+tab)
             ready(page,tab)
             ids=page.evaluate("""t=>({sets:JSON.parse(document.querySelector('#data').textContent).sets.sets.flatMap(x=>[x.id+'-600',x.id+'-1440']),poster:[...document.querySelectorAll('[data-t]')].map(x=>x.dataset.t),form:FormKit.FORMS.map(x=>x.id)})[t]||[t]""",tab)
+            if page.locator('.areas').count():
+                assert page.locator('.areas').count()==len(ids)
+                assert page.locator('.areas').evaluate_all('(els,a)=>els.every(e=>e.result && Math.abs(e.result.target.primary-a)<1e-6)',p['area']['primary'])
+                assert page.locator('.areas').evaluate_all('els=>els.every(e=>e.result.initialLoss==null||e.result.loss<=e.result.initialLoss)')
             if not i: page.screenshot(path=out/(tab+'.png'),full_page=True)
             works=page.locator('#panel '+selector)
             assert works.count()==len(ids),(tab,works.count(),ids)
@@ -69,11 +74,27 @@ def audit(browser,out):
                     buf=io.BytesIO()
                     im.crop((0,0,im.width,min(im.height,900))).save(buf,'PNG')
                     results[name]['first']=measure(buf.getvalue(),p)
+            if tab=='sets':
+                overflow=works.evaluate_all("""els=>els.map(s=>[...s.querySelectorAll('text')].filter(t=>{
+                  const b=t.getBBox(), v=s.viewBox.baseVal;
+                  return b.x < -2 || b.y < -2 || b.x+b.width>v.width+2 || b.y+b.height>v.height+2
+                }).map(t=>t.textContent))""")
+                for name,missing in zip(ids,overflow):
+                    results['sets-'+name]['overflow']=missing
             for id,info in zip(ids,page.locator('#panel .areas').evaluate_all("els=>els.map(e=>[e.dataset.status,e.result?.actual])")):
                 results[tab+'-'+id]['estimate']=info
             print(i,tab,len(results),errors[:2],flush=True)
             (out/f'{i+1}.json').write_text(json.dumps(dict(palette=p,errors=errors,results=results),indent=1))
         assert not errors and len(results)==int(os.getenv("COUNT","50")),(errors,len(results))
+    if os.getenv('ROTATE'):
+        for w,h in [(390,844),(820,1180),(1180,820),(1440,900)]:
+            page.set_viewport_size(dict(width=w,height=h))
+            for tab in tabs:
+                page.click('#t-'+tab)
+                ready(page,tab)
+                assert page.locator('.areas').count()==dict(sets=20,poster=10,form=18).get(tab,1)
+                page.locator('#panel').screenshot(path=out/f'{w}-{tab}.png')
+        assert not errors,errors
     page.close()
 if __name__=='__main__':
     with sync_playwright() as pw:

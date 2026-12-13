@@ -171,6 +171,8 @@ try {
   .area-bar { display:flex; height:12px; background:repeating-linear-gradient(45deg,#aaa 0 1px,#fff 1px 4px); outline:1px solid var(--hair); }
   .doc,.ui { color-scheme:light; }
   .doc .hero { color:var(--on-band); box-sizing:border-box; display:grid; align-content:end; }
+  .doc .hero hgroup p { color:var(--on-band); }
+  .doc .prose thead th { color:var(--bg); background:var(--ink); }
   .doc .hero h1 span { color:var(--hero-accent); }
   .ui .b { outline:1px solid var(--ui-ink); cursor:pointer; }
   .ui .b:hover { text-decoration:underline; }
@@ -184,10 +186,12 @@ try {
   .doc .prose { padding-block: var(--B); }
   .ui { padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; outline: 1px solid var(--hair); }
   @media (max-width: 760px) { .ui { grid-template-columns: 1fr; padding: 18px; } }
-  .ui h3 { font: 700 13px var(--lat); margin: 0 0 10px; opacity: .7; }
+  .ui h3 { font: 700 13px var(--lat); margin: 0 0 10px; }
   .ui .b { font: 600 14px var(--jp); border: 0; padding: 0 18px; min-height: 44px; margin: 0 8px 8px 0; }
   .ui .al { padding: 10px 14px; margin-bottom: 8px; border-left: 4px solid; font-size: 14px; }
-  .ui .cd { padding: 18px; }
+  .ui .cd { padding: 18px; box-sizing:border-box; }
+  .ui .cards { display:grid; grid-template-columns:minmax(0,var(--left)) minmax(0,1fr); gap:28px; grid-column:1/-1; }
+  @media(max-width:760px) { .ui .cards { display:block; } .ui .cd+.cd { margin-top:28px; } }
   .ui .cd b { display: block; font: 800 28px/1 var(--lat); margin: 6px 0; }
   .ui input { font: 16px var(--jp); padding: 10px 12px; width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid; background: transparent; }
   .ui .tg { display: inline-block; font: 600 12px var(--lat); padding: 3px 10px; margin: 0 6px 6px 0; }
@@ -413,6 +417,7 @@ try {
       return;
     } else if (tab === 'article') {
       const a=E.articleColors(p);
+      if (C.contrast(r.mute,r.paper)<4.5) r.mute=r.ink;
       const v = `--bg:${r.paper};--ink:${r.ink};--mute:${r.mute};--hair:${r.hair};--soft:${r.tintS};--band:${a.band};--hero-accent:${a.dot};--or:${r.primary};--gr:${r.link};--on-band:${a.on}`;
       panel.innerHTML = `<div class="doc" style="${v};background:var(--bg);color:var(--ink)">
         <header class="hero"><div class="wrap g12"><hgroup><h1>色は、数えると見えてくる<span>.</span></h1><p>Swiss palette engine の見本の記事</p></hgroup></div></header>
@@ -428,14 +433,15 @@ try {
       const {target,lead}=ColorDistribution.plan(p);
       const color=r[lead], on=lead==='primary'?r.onPrimary:r.onBand;
       const height=target?Math.round(Math.min(260,86+target[lead]*480)):128;
-      const al = (t, c) => `<div class="al" style="border-color:${c};background:${c===color?color:r.paper};color:${c===color?on:r.ink}">${t}</div>`;
+      const share=target?Math.min(.66,Math.max(.38,target[lead]/(target[lead]+target.ink || 1))):.5;
+      const al = (t, c) => `<div class="al" style="border-color:${c===color?on:r.ink};background:${c===color?color:r.paper};color:${c===color?on:r.ink}">${t}</div>`;
       panel.innerHTML = `<div class="ui" style="--ui-ink:${r.ink};--ink:${r.ink};--bg:${r.paper};background:${r.paper};color:${r.ink}">
         <div><h3>ボタン</h3><button class="b" style="background:${r.primary};color:${r.onPrimary}">相談する</button><button class="b" style="background:${r.secondary};color:${r.onBand}">制作例を見る</button><button class="b" style="background:transparent;color:${r.ink};box-shadow:inset 0 0 0 1px ${r.ink}">あとで</button><button class="b" disabled style="background:${r.paper};color:${r.ink}">受付終了</button>
-          <h3 style="margin-top:18px">リンクと札</h3><p style="margin:0 0 10px">本文の中の<a href="#pvh" style="color:${r.link}">リンクはこう見える</a>。</p><span class="tg" style="background:${r.tintP};color:${r.ink}">デザイン</span><span class="tg" style="background:${r.tintS};color:${r.ink}">Web 制作</span><span class="tg" style="background:${r.ink};color:${r.paper}">新着</span></div>
+          <h3 style="margin-top:18px">リンクと札</h3><p style="margin:0 0 10px">本文の中の<a href="#pvh" style="color:${r.link}">リンクはこう見える</a>。</p><span class="tg" style="background:${r.tintP};color:${C.contrast(r.tintP,r.ink)>=4.5?r.ink:r.onPrimary}">デザイン</span><span class="tg" style="background:${r.tintS};color:${C.contrast(r.tintS,r.ink)>=4.5?r.ink:r.onBand}">Web 制作</span><span class="tg" style="background:${r.ink};color:${r.paper}">新着</span></div>
         <div><h3>お知らせ</h3>${al('情報：設定を保存できます。', r.secondary)}${al('注意：変更前に確かめてください。', r.primary)}
           <h3 style="margin-top:18px">入力</h3><input type="text" aria-label="見本の入力欄" placeholder="メールアドレス" style="border-color:${r.ink};color:${r.ink}"></div>
-        <div class="cd" style="background:${r.ink};color:${r.paper}"><span style="font-size:12px">今月の相談</span><b>24 件</b><span style="font-size:13px">先月より 6 件ふえた</span></div>
-        <div class="cd" style="min-height:${height}px;background:${color};color:${on}"><span style="font-size:12px">Journal</span><b>スイスの罫を Web に</b><span style="font-size:13px">帯の上の文字の見え方</span></div>
+        <div class="cards" style="--left:${100*(1-share)}%"><div class="cd" style="background:${r.ink};color:${r.paper}"><span style="font-size:12px">今月の相談</span><b>24 件</b><span style="font-size:13px">先月より 6 件ふえた</span></div>
+        <div class="cd" style="min-height:${height}px;background:${color};color:${on}"><span style="font-size:12px">Journal</span><b>スイスの罫を Web に</b><span style="font-size:13px">帯の上の文字の見え方</span></div></div>
       </div>`;
     }
     observer=SwissPreview.watch(panel,palette,active);

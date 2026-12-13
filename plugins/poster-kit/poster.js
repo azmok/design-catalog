@@ -353,16 +353,16 @@
   }
   function collage(g, o, dots) {
     const p = 'pk' + (++uid), c = palette(g);
-    const card = c.vivid, paper = mix(c.paper, '#BDBDBD', 0.45);
+    const card = c.vivid, paper = o.amount == null ? mix(c.paper, '#BDBDBD', 0.45) : c.paper;
     let b = '';
-    b += `<rect width="${W}" height="${H}" filter="url(#${p}-paper)" opacity="0.9"/>`;
+    b += `<rect width="${W}" height="${H}" filter="url(#${p}-paper)" opacity="${o.amount == null ? .9 : .22}"/>`;
     // 上の黒い帯（独自の記号）
     b += deco(`<path d="M0 0H${W}V36H330l-10 8H0Z" fill="#111"/>`) + text(14, 24, 'SGCS · TONE-TYPE →', { size: 12, fill: '#EDEDED', family: MONO, ls: 1 });
     b += deco(`<g fill="none" stroke="#EDEDED" stroke-width="1.2"><path d="M300 12h18v14h-18zM330 19h14"/><circle cx="360" cy="19" r="6"/></g>`);
     b += deco(`<g>` + Array.from({ length: 16 }, (_, i) => `<path d="M${400 + i * 10} 30l10-20h5l-10 20z" fill="#EDEDED"/>`).join('') + `</g>`) + text(588, 24, '12×', { size: 12, fill: '#EDEDED', family: MONO, anchor: 'end' });
     // 色の札と白抜きの大きい字
     b += `<rect x="64" y="70" width="474" height="${o.amount == null ? 640 : Math.min(660,450+o.amount*580)}" rx="18" fill="${card}"/>`;
-    b += text(84, 300, 'TONE', { size: 236, weight: 900, fill: '#FFFFFF', fit: 434, ls: -8 });
+    b += text(84, 300, 'TONE', { size: 236, weight: 900, fill: o.amount == null ? '#FFFFFF' : onColor(card,'#FFFFFF','#000000'), fit: 434, ls: -8 });
     const ink = onColor(card, '#FFFFFF', '#111111');
     b += text(408, 140, 'KYOTO DESIGN\nCATALOG\nCOLOUR STUDY', { size: 11, fill: ink, family: MONO, lh: 1.25, weight: 700 });
     b += text(90, 410, 'DESIGN CATALOG\nCOLOUR STUDIO\nENGINE V3', { size: 10, fill: ink, family: MONO, lh: 1.3, weight: 700 });

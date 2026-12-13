@@ -19,6 +19,12 @@
       その他 ${actual?pct(actual.other):'—'}　紙と墨 ${state.contrast.toFixed(2)} ∶ 1
       <br>${method}・OKLab<br>${note}${state.contrast<7?' 紙と墨が本文の基準未満です。':''}`;
     el.result=state;
+    if (state.internal) {
+      const extra=document.createElement('div');
+      extra.textContent='4色内の比　'+D.keys.map(k=>pct(state.internal[k])).join(' / ');
+      if (state.design) extra.textContent+='　帯の矩形 '+pct(state.design[state.lead]);
+      el.append(extra);
+    }
   }
   async function gallery(panel,tab,p,sets,E,photo,active) {
     const {target,swap,lead}=D.plan(p);
@@ -36,13 +42,19 @@
       `<div class="grid3">${tab==='poster'?Object.entries(PosterKit.TYPES).map(([id,t])=>tile(id,600,840,id==='plain-photo'?'原画像（見本）':t.label)).join(''):
         FormKit.FORMS.map(f=>tile(f.id,600,600,f.name)).join('')}</div>`;
     const nodes=panel.querySelectorAll('.work');
+    await document.fonts.ready;
     for (const [i,{id,w,h}] of jobs.entries()) {
       if (!active()) return;
       const el=nodes[i], output=el.parentNode.querySelector('details');
       el.style.background=p.paper;
       const render=step=>{
         if (tab==='sets') return SwissSets.render(id,p,{area:target,w,h,step},C,FormKit);
-        if (tab==='form') return FormKit.render(id,{tokens:E.toFormKit(mapped),area,step});
+        if (tab==='form') {
+          const tokens=E.toFormKit(mapped);
+          if (id==='edge-text' && C.contrast(p.paper,tokens.primary)>=4.5) tokens.ink=tokens.primary;
+          if (['type-interleave','giant-type'].includes(id) && C.contrast(p.paper,tokens.primary)<3) tokens.primary=p.ink;
+          return FormKit.render(id,{tokens,area,step});
+        }
         const reverse=step<0, tokens=reverse?{...tk,primary:tk.secondary,secondary:tk.primary,tertiary:tk.fourth,fourth:tk.tertiary}:tk;
         const readable=C.contrast(tokens.primary,p.paper)>=4.5?tokens.primary:p.ink;
         return PosterKit.render(id,tokens,{three:false,noise:id.startsWith('swiss-')?'none':undefined,
@@ -97,6 +109,10 @@
     };
     const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update);};
     document.fonts.ready.then(schedule);
+    if (!window.ResizeObserver) {
+      window.addEventListener('resize',schedule);
+      return {disconnect:()=>window.removeEventListener('resize',schedule)};
+    }
     const observer=new ResizeObserver(schedule);
     observer.observe(hero?el.querySelector('main'):el);
     if (hero) observer.observe(hero.firstElementChild);
