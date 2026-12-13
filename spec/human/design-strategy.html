@@ -1,0 +1,186 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design Strategy｜共通設計指針と2つの具体例</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:70px;--accent:#4434ad;--line:#d9d9e3;--tint:#f1efff;--paper:#fff;--ink:#171720}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.88 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-wrap:anywhere}
+main,nav div{max-width:780px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:1}
+nav div{display:flex;justify-content:space-between;gap:12px;overflow:auto}
+a{display:inline-block;white-space:nowrap;color:var(--accent);font-weight:bold;text-decoration:none;font-size:14px;padding:12px 0}
+a:hover,a:focus-visible{text-decoration:underline}
+h1{font:700 clamp(32px,8.5vw,82px)/1.1 Arial,sans-serif;letter-spacing:-.06em;margin:52px 0 10px}
+h1+p,small{font-size:13px;font-weight:bold;color:var(--accent)}
+h1+p+p{font-size:clamp(17px,2.5vw,20px)}
+h2{font-size:clamp(22px,4vw,31px);line-height:1.45;letter-spacing:-.035em;margin:0 0 16px}
+h3{margin:30px 0 6px;font-size:18px}p{margin:8px 0 18px}.level2{margin-top:44px;border-top:2px solid;padding-top:30px}
+ol,ul{padding-left:1.45em}li{margin:0 0 14px}li::marker{color:var(--accent);font-weight:bold}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:12px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td:first-child{width:25%;font-weight:bold}th{color:var(--accent);background:var(--tint)}
+aside{padding:clamp(14px,4vw,28px);border-radius:14px;background:var(--tint);line-height:1.65}aside b{display:block;font-size:clamp(18px,3vw,24px);margin:12px 0}
+.paper{background:#f6f2eb;color:#27231c;font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif}.paper small{color:#71532d}.warning{border-left:3px solid #866632;padding-left:14px}.ink{display:inline-block;padding:11px 22px;background:#302c25;color:#fff}.panel{margin-top:12px;padding:18px;background:#fff;border:1px solid #dcd6cf}aside p:last-child{margin-bottom:0}hr{border:0;border-top:1px solid #dcd6cf;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:14px 0}.grid span,.list{background:var(--paper);padding:10px 3px;text-align:center;font-size:14px}.list{display:flex;justify-content:space-between;padding:8px 14px;margin-top:3px}
+@media(max-width:500px){td,th{font-size:14px;padding:10px 4px}nav div{gap:16px}.grid span{font-size:12px}}
+@media(prefers-color-scheme:dark){html{--accent:#c1b8ff;--line:#474751;--tint:#27243b;--paper:#121216;--ink:#f4f4f6}}
+@media print{nav{display:none}aside,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+<nav aria-label="目次"><div><a href="#purpose">設計</a><a href="#rules">5原則</a><a href="#adjust">調整</a><a href="#tutorial">操作解説</a><a href="#map">進捗</a><a href="#test">検証</a></div></nav><main id="top"><section id="design-strategy" class="level1">
+<h1>Design Strategy</h1>
+<p>情報デザインと視覚デザインの共通設計指針　｜　2026年12月13日 承認</p>
+<p><strong>誰が、どんな状況で、何を判断できれば成功か。</strong>
+その答えを、情報を選ぶ人と見た目を作る人で共有する。たとえば「上質な初心者向けガイド」なら、初めての人が操作を完了できることと、落ち着いた印象を受けることの両方を確かめる。</p>
+<section id="purpose" class="level2">
+<h2>目的から設計判断へ</h2>
+<p>Design Strategy を Information Design と Visual Design
+に共通する上位の指針として使う。設計を始める順序は自由。意味の変更は情報設計の記録に戻し、見た目の提案と合わせて検討する。</p>
+<table>
+<thead>
+<tr class="header">
+<th>決めること</th>
+<th>記録する内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目的と読者</td>
+<td>誰が、どの端末で、何を知り、何をするか。前提知識と失敗時の影響も書く。</td>
+</tr>
+<tr class="even">
+<td>優先順位</td>
+<td>最初に気づくべきこと、操作に欠かせないこと、後で読めることを決める。</td>
+</tr>
+<tr class="odd">
+<td>印象</td>
+<td>上質さ、親しみやすさなど、狙う印象を言葉にし、読者の感想で確かめる。</td>
+</tr>
+<tr class="even">
+<td>情報デザイン</td>
+<td>内容、言葉、順序、依存関係、強調順位を決める。Structure・Language・Representation・Flow
+が対象。</td>
+</tr>
+<tr class="odd">
+<td>視覚デザイン</td>
+<td>文字、色、余白、画像、動きで関係と印象を表す。Foundations・Imagery・Style・Motion・Simulation
+が対象。</td>
+</tr>
+<tr class="even">
+<td>検証</td>
+<td>読者への課題、観察する行動、採用と見直しの条件を先に書く。</td>
+</tr>
+</tbody>
+</table>
+<p>一つの判断には主な所属を一つ決める。「今どこにいるか」は情報設計に置き、番号・囲み・太字など複数の表現と結ぶ。太字は警告や見出しにも使える。こうして両方向から参照できるようにする。</p>
+</section>
+<section id="rules" class="level2">
+<h2>どの表現でも守る5原則</h2>
+<ol type="1">
+<li><strong>前提を先に伝える。</strong>
+比較表は行からでも列からでも読める。手順では、どの経路でも警告を操作前か操作位置で認識できるようにする。読み上げ順でも意味が通るか確認する。</li>
+<li><strong>重要度を守る。</strong>
+一番大事な判断や警告を、飾りや副次的な操作より先に見つけられるようにする。初見で何に気づいたかを聞く。</li>
+<li><strong>同時に見える印を区別する。</strong>
+同じ画面でリンクと現在地に同色を使うなら、リンクは下線、現在地は「現在」の文字と枠で区別する。エラーや危険など重要な状態には必ず色以外の手掛かりを添える。</li>
+<li><strong>読める・押せる条件を守る。</strong>
+媒体の要件に沿って文字サイズ、明暗差、操作領域の下限を決める。狭い画面、文字拡大、キーボード操作で欠落や誤操作を確認する。下限が未確定なら検証待ちとして残す。</li>
+<li><strong>判断材料を操作位置に置く。</strong>
+実行前に必要な条件や結果を、閉じた詳細欄や別ページだけに置くと見落としやすい。操作のすぐそばに短く示し、補足は必要に応じて開けるようにする。</li>
+</ol>
+<p><strong>迷ったときは、5原則を満たす案の中から、狙った印象に最も近いものを選ぶ。</strong>
+たとえば薄い灰色の注意書きが読みにくければ、文字の明暗差を確保し、余白と細い罫線で静けさを出す。</p>
+</section>
+<section id="adjust" class="level2">
+<h2>説明の調整と見直し</h2>
+<table>
+<thead>
+<tr class="header">
+<th>調整するもの</th>
+<th>読者の反応</th>
+<th>試す変更</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>抽象度</td>
+<td>意味は分かるが、何を押すか迷う</td>
+<td>「出力する」を実際のボタン名とファイル名に置き換える</td>
+</tr>
+<tr class="even">
+<td>説明の深さ</td>
+<td>操作はできるが、なぜ必要か分からない</td>
+<td>保存と書き出しで残るものの違いを説明する</td>
+</tr>
+<tr class="odd">
+<td>反復・冗長性</td>
+<td>冒頭の注意を操作時に忘れる</td>
+<td>操作位置で同じ注意を短く再提示する</td>
+</tr>
+</tbody>
+</table>
+<p>最初は一つずつ変え、どの変更が役立ったかを観察する。ページの方針を各部に引き継ぐ場合も、局所的に説明を増やした理由を記録する。自動継承や固定の数値設定は今後の検証対象とする。</p>
+<p>視覚試作で意味を変える必要が出たら、<strong>観察 → 変更案 →
+情報設計の更新 → 再試作 →
+再確認</strong>の順で記録する。たとえばスマホで担当名が消える場合は、担当を要約に移す判断を記録してから配置を調整する。</p>
+</section>
+<section id="tutorial" class="level2">
+<h2>具体例1　初めての書き出し</h2>
+<p>架空のポスター編集アプリで、初めての人が編集用の原稿を残し、配布用のPDFを作る。印象の目標は、落ち着いた上質さ。以下は5工程中の第3工程。　図は静的な比較見本。</p>
+<section id="情報設計" class="level3">
+<h3>情報設計</h3>
+<p>このアプリでは「原稿を保存」で編集可能な状態を残し、「PDFを書き出す」で配布用ファイルを作る。最優先の情報は、書き出す前に原稿を保存すること。未保存の間は理由を表示し、保存後に書き出しを有効にする。</p>
+<p>冒頭で「PDFには編集履歴が残りません」と伝え、操作位置では「先に原稿を保存」と短く繰り返す。完了時は「poster.pdf
+を作成しました」と表示する。</p>
+</section>
+<section id="視覚案a-余白と文字で順序を示す" class="level3">
+<h3>視覚案A　余白と文字で順序を示す</h3>
+<p>一つの縦列に工程番号、見出し、注意、操作を並べる。注意は本文と同じ濃さを保ち、左の罫線で視線を止める。今使える操作を塗り、次の操作には未保存の理由を添える。</p>
+<aside class="paper"><small>03 / 05　書き出し</small><b>配布用のPDFを作る</b><p class="warning">先に原稿を保存してください。PDFには編集履歴が残りません。</p><span class="ink">原稿を保存</span><p>保存後に「PDFを書き出す」が使えます。</p></aside></section>
+<section id="視覚案b-操作パネルで場所を示す" class="level3">
+<h3>視覚案B　操作パネルで場所を示す</h3>
+<p>画面内の操作パネルを切り出した図に、①保存、②書き出しの番号を付ける。本文にも同じ順でボタン名と結果を書く。図を見られない場合も、順番と保存の必要性を読み取れる。</p>
+<aside class="paper"><small>03 / 05　操作パネルの拡大図</small><div class="panel"><strong>① 先に原稿を保存</strong><p>PDFには編集履歴が残りません。</p><span class="ink">原稿を保存</span><hr><strong>② PDFを書き出す</strong><p>原稿の保存後に有効</p></div></aside></section>
+<section id="試作から戻す判断" class="level3">
+<h3>試作から戻す判断</h3>
+<p>仮にスマホで図と警告が離れたら、工程3を「3a 原稿を保存」「3b
+PDFを書き出す」に分ける。保存済みの表示を3b冒頭にも置く。全体の工程数は5のまま、工程内に前後関係を記録する。</p>
+</section>
+<section id="読者に試してもらう" class="level3">
+<h3>読者に試してもらう</h3>
+<p>「後でもう一度編集できるようにして、配布用PDFを作ってください」とだけ頼む。どこで迷うか、原稿を保存できたか、出力結果を確認できたかを記録する。最後に「どんな雰囲気でしたか」と聞く。保存を飛ばそうとした場合は注意の位置を、ボタンを探し続けた場合は案Bの図と実画面の対応を見直す。</p>
+</section>
+</section>
+<section id="map" class="level2">
+<h2>具体例2　Project Mapで次の担当を見つける</h2>
+<p>複数案件をスマホで見返すあずまが、情報デザインの現在地と次の担当を判断する。材料は2026年12月13日の進捗台帳。以下は同じ記録を使った比較案。　図は静的な比較見本。</p>
+<section id="情報設計-1" class="level3">
+<h3>情報設計</h3>
+<p>情報デザインの調査は3項目。フェーズ1は完了、フェーズ2は内容未定、フロー調査は未着手。次の判断はあずまがフェーズ2のテーマを選ぶこと。フェーズ1の担当はクラやん。過去の担当者と次の判断者には別のラベルを付ける。</p>
+<p>最も目立たせるのは「次の判断」と「担当」。工程数と状態を要約に添え、調査の内訳を詳細に置く。視覚デザイン2項目と共通4項目を合わせて計9項目。資料や試作へのリンクは作業件数に加えない。</p>
+</section>
+<section id="視覚案a-工程を横に並べる" class="level3">
+<h3>視覚案A　工程を横に並べる</h3>
+<p>3つの区画に「フェーズ1・完了」「フェーズ2・未定」「フロー・未着手」と書く。次の判断は区画のすぐ下に氏名と一緒に置く。区画の幅は均等にし、工数や全体の達成率を示す数値は付けない。</p>
+<aside><small>情報デザイン　/　着手順は自由</small><div class="grid"><span>フェーズ1<br>✓ 完了</span><span>フェーズ2<br>◇ 未定</span><span>フロー<br>○ 未着手</span></div><b>あずまが次に決めること</b>フェーズ2のテーマを選ぶ</aside></section>
+<section id="視覚案b-次の判断を先に読む" class="level3">
+<h3>視覚案B　次の判断を先に読む</h3>
+<p>「次の担当　あずま」を見出しの隣に置き、「フェーズ2のテーマを選ぶ」を大きく表示する。その下に3項目の状態を短い一覧で置く。色を外しても文言だけで区別できる。</p>
+<aside><small>情報デザイン　/　次の担当　あずま</small><b>フェーズ2のテーマを選ぶ</b><p>着手順は自由</p><div class="list">フェーズ1 <strong>完了</strong></div><div class="list">フェーズ2 <strong>未定</strong></div><div class="list">フロー <strong>未着手</strong></div></aside></section>
+<section id="試作から戻す判断-1" class="level3">
+<h3>試作から戻す判断</h3>
+<p>案Aが着手順に見えて「フローはフェーズ2が終わるまで始められない」と読まれたら、台帳にある「着手順は自由」を要約にも出す。順番を暗示する接続線を外し、案Bで再確認する。</p>
+</section>
+<section id="読者に試してもらう-1" class="level3">
+<h3>読者に試してもらう</h3>
+<p>「今、誰が何を決める？　フローの調査は先に始められる？」と聞く。詳細を開く前に、あずま・テーマ選定・順序自由の3点を読み取れるか観察する。過去の担当との取り違えや、未定と未着手の混同を記録する。見つける時間は参考値として測り、採否は回答の正確さと迷った理由で判断する。</p>
+</section>
+</section>
+<section id="test" class="level2">
+<h2>検証と採用</h2>
+<p>両例とも読者による比較は未実施。条件をそろえて案を試し、提示順による慣れも記録する。各例について、次の項目を短い文章で残す。</p>
+<ul>
+<li>対象者と端末、実際に頼んだ課題、見せた案と順番</li>
+<li>最初に気づいた点、迷いや誤操作、完了した行動、本人の感想</li>
+<li>修正した情報と視覚表現、再確認の結果、採用理由と未解決点</li>
+</ul>
+<p>情報の決定、視覚案の選定、読者による検証を個別に記録する。両例を試した後で、共通して必要だった記録項目を見直し、JSON
+Schemaにする範囲を決める。</p>
+</section>
+</section>
+<a href="#top">先頭へ ↑</a></main></html>
