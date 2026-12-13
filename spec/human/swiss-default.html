@@ -589,14 +589,14 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <body><header class="hero" id="top"><div class="wrap g12">
 <hgroup><h1>Swiss Default<span>.</span></h1><p>人間向け HTML の共通の土台。固定する所と、変えてよい所。</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
 <main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#fixed">固定する所</a></li><li><a href="#vary">変えてよい所</a></li><li><a href="#steps">情報の手順</a></li><li><a href="#use">使い方</a></li><li><a href="#palette">配色の選び方</a></li><li><a href="#check">確かめる</a></li></ol></nav></aside>
-<article class="prose" id="article"><p class="lead">人間向けの HTML は、どの AI が作っても同じ土台のスイスデザインにする。変えてよいのは決めたつまみだけ。AI はまず <a href="../ai/swiss-default.md">AI 用カード</a>を1枚読む。</p>
+<article class="prose" id="article"><p class="lead">人間向けの HTML は、どの AI が作っても同じ土台のスイスデザインにする。変えてよいのは決めたつまみだけ。AI はまず <a href="../ai/swiss-default.md">AI 用カード</a>を1枚読む。<strong>報告は別扱い</strong>：前の形式のままレイアウト固定で、配色だけ変える。それ以外はレイアウトを<a href="../../templates/swiss-layouts/index.html">型</a>から選ぶ（2026-12-13 16:30 あずまの指摘で直した：報告はレイアウト固定・配色だけ変える／報告以外はレイアウトを型から選ぶ）。</p>
 <section id="fixed"><h2>固定する所</h2>
 <p>土台は Article Editor から書き出した CSS と JS。値を写して書き直さず、<a href="../../design-systems/visual-design/swiss-design/default/README.md">土台のファイル</a>をそのまま使う。</p>
 <div class="tbl" tabindex="0"><table>
 <caption>どの AI でも同じにする所</caption>
 <thead><tr><th scope="col">項目</th><th scope="col">決まり</th></tr></thead>
 <tbody>
-<tr><th scope="row">グリッド</th><td>12段（スマホ 4段）。PC は目次 3｜本文 6｜注 3</td></tr>
+<tr><th scope="row">グリッド</th><td>12段（スマホ 4段）。段の使い方はレイアウトの型から選ぶ（記事の型は目次 3｜本文 6｜注 3）</td></tr>
 <tr><th scope="row">縦の単位</th><td>半行 <code>--b</code> の倍数。画面幅で変わる（PC 14px、スマホ 12px など）。14px に固定しない</td></tr>
 <tr><th scope="row">文字</th><td>Noto Sans JP ＋ Inter Tight。段階は 13 / 16 / 20 / 30 / 見出し大。新しいサイズを足さない</td></tr>
 <tr><th scope="row">組み</th><td>左揃え・右なりゆき。強調はサイズ・太さ・位置。影・グラデーション・角丸・飾りの枠なし</td></tr>
@@ -611,7 +611,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <tr><th scope="row">配色</th><td>毎回、内容に合わせて主色とアクセントを選ぶ（下の「配色の選び方」）</td></tr>
 <tr><th scope="row">冒頭の図</th><td>内容から作る（データの図・構造の図・巨大な文字）。無くてもよい</td></tr>
 <tr><th scope="row">密度</th><td>行長 35em / 40em</td></tr>
-<tr><th scope="row">ページの型</th><td>記事・報告・計画／マップ・比較表・汎用</td></tr>
+<tr><th scope="row">レイアウトの型</th><td>記事・大余白・モジュール・巨大文字・左右分割・索引カードから内容で選ぶ。迷ったら前回と違う型</td></tr>
 <tr><th scope="row">テーマ</th><td>ライト / ダーク。両方で読めること</td></tr>
 </tbody></table></div>
 </section>
@@ -620,7 +620,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li><strong>棚卸し</strong>：伝えることを全部書き出す。読者・目的・成功条件を1行ずつ。</li>
 <li><strong>1位は1つ</strong>：最初に気づくべき1つを決め、冒頭に置く。アクセントはここに使う。</li>
 <li><strong>内容の形を選ぶ</strong>：比べるなら表、順番なら手順、構成なら図、進み具合なら計画／マップ。</li>
-<li><strong>型に入れる</strong>：ページの型に入れ、土台のクラスで組む。</li>
+<li><strong>型に入れる</strong>：レイアウトの型を選び、土台の変数で組む。</li>
 </ol>
 <p>判断の根拠は <a href="design-strategy.html">Design Strategy</a> の5原則：前提を先に伝える、重要度を守る、同時に見える印を区別する、読める・押せる条件を守る、判断材料を操作の位置に置く。</p>
 </section>
