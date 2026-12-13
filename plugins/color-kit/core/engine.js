@@ -178,11 +178,16 @@
         pool.sort((a, b) => ranks.get(b) - ranks.get(a));
       }
       const out = [];
-      for (const p of pool) { // 似た案を並べない
-        if (out.some((q) => C.dist(q.primary, p.primary) < 0.08 && C.dist(q.ink, p.ink) < 0.08)) continue;
-        out.push(p);
+      // In tight hue ranges relax only cross-candidate similarity, never contrast or within-palette constraints.
+      for (const gap of [0.08, 0.06, 0.04, 0.02, 0.001]) {
+        for (const p of pool) {
+          if (out.some(q => C.dist(q.primary, p.primary) < gap && C.dist(q.ink, p.ink) < gap)) continue;
+          out.push(p);
+          if (out.length >= o.n) break;
+        }
         if (out.length >= o.n) break;
       }
+      out.sort((a,b) => pool.indexOf(a) - pool.indexOf(b));
       for (const p of out) p.scales = Object.fromEntries(['primary', 'secondary', 'ink'].filter((k) => p[k]).map((k) => [k, C.scale(p[k], p.paper)]));
       const RA = rng(o.seed * 7 + 3);
       for (const p of out) p.area = area(RA, p.accent2 ? 2 : 1);
