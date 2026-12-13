@@ -36,3 +36,24 @@ for(const hue of full ? [25,null,0,30,60,90,120,150,180,210,240,270,300,330,359]
   }
 }
 console.log(count,'palettes passed');
+
+const red=engine.generate({hue:25})[4];
+const a=engine.articleColors(red,24);
+assert.equal(a.band,'#CE3D29');
+assert.equal(a.on,'#FFFFFF');
+assert.equal(a.link,'#6E6866');
+assert(C.contrast(a.dot,a.band)>=3);
+assert.deepEqual(a.target,{paper:54,ink:12,primary:30,secondary:4});
+const reverse={...red,area:{paper:54,ink:12,primary:4,secondary:30}};
+assert.equal(engine.articleColors(reverse,24).band,red.secondary);
+const raw=[206,61,41,255,110,104,102,255,206,61,41,255,0,0,255,255];
+const normal=engine.coverage(red,raw);
+assert.deepEqual(normal,{paper:0,ink:0,primary:50,secondary:25,other:25});
+assert.equal(engine.coverage({...red,primary:red.ink},raw),null);
+const flipped={primary:25,secondary:50};
+assert(engine.mapping(red,flipped,normal).swap);
+assert(engine.mapping(reverse,normal,flipped).swap);
+assert(!engine.mapping(red,normal,normal).swap);
+assert(!engine.mapping({...red,area:null},normal,flipped).swap);
+assert(engine.mapping(reverse,null,null).swap);
+console.log('Color mapping OK',C.contrast(a.band,a.on),C.contrast(a.link,red.paper));

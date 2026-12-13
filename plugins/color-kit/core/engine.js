@@ -211,13 +211,47 @@
       };
     }
 
+    // Compare the two assignments using percentage points in the ORIGINAL palette.
+    function mapping(p, normal, reversed) {
+      const target = areaPercent(p.area);
+      const error = a => (target.primary-a.primary)**2 + (target.secondary-a.secondary)**2;
+      const swap = target && normal && reversed ? error(reversed) < error(normal)
+        : !!target && target.secondary > target.primary;
+      return { target, swap, actual: (swap ? reversed : normal) || null };
+    }
+
+    function articleColors(p, bandPercent = 1) {
+      const plan = mapping(p, {primary:bandPercent, secondary:0}, {primary:0, secondary:bandPercent});
+      const role = plan.swap ? 'secondary' : 'primary';
+      const t = textColors(p), band = p[role], on = plan.swap ? t.onBand : t.onPrimary;
+      const mark = plan.swap ? p.primary : p.secondary;
+      return { ...plan, role, band, on, dot: C.contrast(mark,band) >= 3 ? mark : on, link:t.link };
+    }
+
+    // Sample the final RGBA raster. Do not force tinted or photographic pixels into a role.
+    function coverage(p, rgba) {
+      const keys = ['paper','ink','primary','secondary'];
+      const colors = keys.map(k => [1,3,5].map(i => parseInt(p[k].slice(i,i+2),16)));
+      if (!rgba.length || new Set(keys.map(k=>p[k].toLowerCase())).size !== 4) return null;
+      const counts = [0,0,0,0,0];
+      for (let i=0;i<rgba.length;i+=4) {
+        let best=40**2, idx=4;
+        if (rgba[i+3] >= 250) for (let j=0;j<4;j++) {
+          const c=colors[j], d=(rgba[i]-c[0])**2+(rgba[i+1]-c[1])**2+(rgba[i+2]-c[2])**2;
+          if (d<best) { best=d; idx=j; }
+        }
+        counts[idx]++;
+      }
+      return Object.fromEntries([...keys,'other'].map((k,j)=>[k,counts[j]*400/rgba.length]));
+    }
+
     function toColorStudio(p, name) {
       return { name: name || 'Engine ' + p.primary, config: { count: 2, primary: p.primary, secondary: p.secondary, strategy: p.tension >= 85 ? 'Avant-garde' : 'Complementary', t: p.tension == null || p.tension === 15 ? 45 : p.tension, neutral: 'Warm', neutralCustom: [p.paper, p.ink], mode: 'neutral', dark: false, pattern: 0, visual: null, slots: [8, 1, 6], manual: [false, false, false] } };
     }
     function toFormKit(p) {
       return { paper: p.paper, ink: p.ink, primary: p.primary, secondary: p.secondary, glowA: p.secondary, glowB: p.primary };
     }
-    return { generate, score, areaPercent, textColors, toColorStudio, toFormKit, model };
+    return { generate, score, areaPercent, textColors, mapping, articleColors, coverage, toColorStudio, toFormKit, model };
   }
 
   const API = { create, rng, version: '0.3.0' };
