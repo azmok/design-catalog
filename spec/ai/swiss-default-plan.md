@@ -27,7 +27,7 @@
 ## 固定する所（どの AI でも同じ）
 
 - 土台：Article Editor の `data-export` の CSS（base・layout・prose）と `swiss-type` の計算をそのまま使う
-- グリッド：12段（タブレット 8・スマホ 4）、PC は「目次3｜本文6｜注3」、縦の寸法は 14px（半行）の倍数
+- グリッド：12段（タブレット 8・スマホ 4）、PC は「目次3｜本文6｜注3」、縦の寸法は半行 `--b` の倍数（`swiss-type` が画面幅から計算。PC で 14px、スマホでは 12px など。2026-12-13 15:58 クラやんが Ph1 の実測で訂正）
 - 文字：Noto Sans JP（本文）＋ Inter Tight（欧文の見出し・数字）。段階 13 / 16 / 20 / 30 / 見出し大。行送りは swiss-type の計算
 - 組み：左揃え・右なりゆき、本文の中央揃え・両端揃えなし。強調はサイズ・太さ・位置で。影・グラデーション・飾りの枠なし
 - 色の役割：地・文字・主色1・アクセント1。アクセントは1画面に1点（最重要の1つ）
@@ -50,7 +50,7 @@
 | Ph1 | **土台を単体のファイルに**：`design-systems/visual-design/swiss-design/default/` に `tokens.json`（AI 用）・`swiss-default.css`・`swiss-default.js`・`head.html`（`<head>` に丸ごと貼れる1ファイル版）を、`scripts/build_apps.py` が Article Editor から書き出す。`--check` で書き出し忘れを止める。`article_html.py` はこの書き出しを読むように変える | `build_apps.py --check` が 0。article_html で作り直した design-strategy.html が前と同じ組版 |
 | Ph2 | **AI 用カード1枚**：`spec/ai/swiss-default.md`（固定・変えてよい所・情報の手順・5原則・使い方）。ai-brains `common/rules.md` と `common/reporting.md` の HTML の項は「カードを読む・土台を使う・check を通す」に置き換え、矛盾をなくす | 読む資料がカード1枚＋必要な型の README になる |
 | Ph3 | **型をそろえる**：記事・報告・計画／マップ・比較表・汎用ページを Swiss Default に乗せる。報告の道具（ai-brains `tools/report`）は見た目だけ差し替え、タブ・スワイプは残す | 各型の見本がスマホ 390px・PC 1280px ではみ出しなし |
-| Ph4 | **swiss-check**：土台の印・文字の段階・行送り 14 の倍数・本文の揃え・影やグラデーションなし・明暗差・はみ出し（390/1280）・アクセント1点を確かめる。報告の道具・article_html・design-catalog の CI・PC のフックに入れる | わざと崩した見本で赤、正しい見本で緑 |
+| Ph4 | **swiss-check**：土台の印・文字の段階・行送り `--b` の倍数・本文の揃え・影やグラデーションなし・明暗差・はみ出し（390/1280）・アクセント1点を確かめる。報告の道具・article_html・design-catalog の CI・PC のフックに入れる | わざと崩した見本で赤、正しい見本で緑 |
 | Ph5 | **全 AI に配る**：ai-brains の指示を3行に。クラやんの swiss-design スキルもこの土台を見るように直す（`propose_skills` の改善案で）。Gやん・おジェ用の ZIP とカスタム指示も更新 | 受け入れテスト：同じお題を3 AI に出し、画面写真を並べて固定する所がそろう |
 | Ph6 | **今あるページを移す**：最初は Design Strategy（配色を内容から選び直し、冒頭の図を内容から作り、注の段を使い、見本A/Bを図にする）。次に spec/human の残りとアプリの説明ページ | swiss-check が緑 |
 
