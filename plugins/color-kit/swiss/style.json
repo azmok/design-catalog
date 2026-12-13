@@ -21,6 +21,17 @@
   ],
   "modernWeight": 0.5,
   "priorWeight": 3,
+  "external": {
+    "dir": "_corpus-images",
+    "sources": "sources.json"
+  },
+  "recency": {
+    "2026": 1.0,
+    "2025": 0.9,
+    "2024": 0.8,
+    "2023": 0.7
+  },
+  "recencyNote": "2023年以降の参考の重み。新しいほど重い。2022年以前は入れない（表に無い年は飛ばす）。F01〜F10・選んだ配色の重みは今のまま",
   "prior": {
     "paperL": [
       0.955,

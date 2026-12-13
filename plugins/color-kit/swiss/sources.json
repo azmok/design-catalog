@@ -1,0 +1,1011 @@
+{
+ "note": "Color Kit swiss の参考（2023年以降）。画像は _corpus-images/<id>.jpg|png に置くが、権利のためコミットしない（.gitignore）。数字だけ corpus.json に残す。web の year は撮った年（1440×900 の最初の画面、2026-12-13）。photo: true は作品写真（照明で紙が黄ばむ）。swiss はスイス・スタイルと判断した理由（グリッド／グロテスク体／左揃え・非対称／3色以内）",
+ "skipped": [
+  {
+   "source": "Awwwards（SOTD・HM・Typography）",
+   "why": "この環境から届かない（upstream request failed 502、Playwright でも同じ）"
+  },
+  {
+   "source": "Weltformat",
+   "why": "この環境から届かない（502）"
+  },
+  {
+   "source": "Swiss Design Awards 2025・2026",
+   "why": "年のサイトが 502。2023・2024 だけ使った"
+  },
+  {
+   "source": "European Design Awards・Tokyo TDC・TDC",
+   "why": "届くが今回は集めていない（件数が足りたため）"
+  }
+ ],
+ "items": [
+  {
+   "id": "bp-18573",
+   "url": "https://100-beste-plakate.de/plakate/ecal-open-day-2025/",
+   "title": "ECAL Open Day 2025",
+   "author": "Benoît Brun",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "bp-18561",
+   "url": "https://100-beste-plakate.de/plakate/1-mai-2025/",
+   "title": "1. Mai 2025",
+   "author": "Badesaison",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18486",
+   "url": "https://100-beste-plakate.de/plakate/der-sommer-in-stuttgart-2025/",
+   "title": "Der Sommer in Stuttgart 2025",
+   "author": "H A N D",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18484",
+   "url": "https://100-beste-plakate.de/plakate/fuenf-freunde/",
+   "title": "Fünf Freunde",
+   "author": "PARAT.cc",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-18464",
+   "url": "https://100-beste-plakate.de/plakate/anna-fasshauer-done/",
+   "title": "Anna Fasshauer: Done!",
+   "author": "Balmer Hählen",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-18397",
+   "url": "https://100-beste-plakate.de/plakate/100-beste-plagiate-geschichte-kopiert-sich/",
+   "title": "100 Beste Plagiate – Geschichte kopiert sich",
+   "author": "Roland Radschopf / Florian Kowatz",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（オーストリア）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18584",
+   "url": "https://100-beste-plakate.de/plakate/oliver-ressler/",
+   "title": "Oliver Ressler",
+   "author": "Claudiabasel Grafik + Interaktion",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18545",
+   "url": "https://100-beste-plakate.de/plakate/saison-2025-26/",
+   "title": "Saison 2025/26",
+   "author": "Studio Nicolas Schaltegger/DNA.work",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-18488",
+   "url": "https://100-beste-plakate.de/plakate/rathausgalerie/",
+   "title": "Rathausgalerie",
+   "author": "PARAT.cc",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18478",
+   "url": "https://100-beste-plakate.de/plakate/hello-image/",
+   "title": "Hello Image",
+   "author": "strobo B M",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18461",
+   "url": "https://100-beste-plakate.de/plakate/gdc-award-25/",
+   "title": "GDC Award 25",
+   "author": "Balmer Hählen",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-18426",
+   "url": "https://100-beste-plakate.de/plakate/heim-test-test-heim/",
+   "title": "Heim Test, test Heim",
+   "author": "Ltd. Ltd.",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（オーストリア）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-18380",
+   "url": "https://100-beste-plakate.de/plakate/kein-kino-lecture-series-fs25/",
+   "title": "Kein Kino Lecture Series FS25",
+   "author": "Abhash Mittal",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18665",
+   "url": "https://100-beste-plakate.de/plakate/weekend-en-fanfare/",
+   "title": "Weekend en fanfare",
+   "author": "Atelier BLVDR",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-18663",
+   "url": "https://100-beste-plakate.de/plakate/widerstand/",
+   "title": "Widerstand",
+   "author": "Larissa Tanya Hoppeler",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-18647",
+   "url": "https://100-beste-plakate.de/plakate/start-in-1-minute/",
+   "title": "Start in 1 Minute",
+   "author": "Carina Güttler",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18641",
+   "url": "https://100-beste-plakate.de/plakate/weltformat-graphic-design-festival-2025/",
+   "title": "Weltformat Graphic Design Festival 2025",
+   "author": "kollygujer",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-18602",
+   "url": "https://100-beste-plakate.de/plakate/umdenken/",
+   "title": "Umdenken",
+   "author": "Troxler Niklaus",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-18389",
+   "url": "https://100-beste-plakate.de/plakate/theatre-kleber-meleau/",
+   "title": "Théâtre Kleber Méleau",
+   "author": "Atelier Cocchi",
+   "year": 2025,
+   "award": "100 Beste Plakate 2025（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-17473",
+   "url": "https://100-beste-plakate.de/plakate/tschicholds-bibliotheek-uitgepakt/",
+   "title": "Tschicholds bibliotheek uitgepakt",
+   "author": "Federico Barbon Studio",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-17468",
+   "url": "https://100-beste-plakate.de/plakate/further-reading-2024/",
+   "title": "Further Reading 2024",
+   "author": "Johann Jacoby / Mark van Leeuwen",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-17458",
+   "url": "https://100-beste-plakate.de/plakate/hilfe-ich-erbe/",
+   "title": "Hilfe, ich erbe!",
+   "author": "Studio Daniel Peter / Kolb Alice",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-17450",
+   "url": "https://100-beste-plakate.de/plakate/strobo-party/",
+   "title": "Strobo Party",
+   "author": "Your Standard Agency",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-17442",
+   "url": "https://100-beste-plakate.de/plakate/institut-fuer-zukunft-programmplakate/",
+   "title": "Institut fuer Zukunft – Programmplakate",
+   "author": "Jim Kühnel",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（ドイツ）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-17560",
+   "url": "https://100-beste-plakate.de/plakate/neue-musik-mono-c-silva/",
+   "title": "Neue Musik – Mono C Silva",
+   "author": "Claudiabasel Grafik + Interaktion",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-17556",
+   "url": "https://100-beste-plakate.de/plakate/pif-paf-puf-boxmeeting-aarau/",
+   "title": "PIF! PAF! PUF! Boxmeeting Aarau",
+   "author": "zeitgeist",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-17545",
+   "url": "https://100-beste-plakate.de/plakate/contrechamps/",
+   "title": "Contrechamps",
+   "author": "Neo Neo / Z1 Studio",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-17525",
+   "url": "https://100-beste-plakate.de/plakate/plattentaufe-hoehn/",
+   "title": "Plattentaufe Hoehn",
+   "author": "Steiner Grafik",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-17512",
+   "url": "https://100-beste-plakate.de/plakate/staatstheater-mainz-non-existent/",
+   "title": "Staatstheater Mainz – non-existent",
+   "author": "Neue Gestaltung",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（ドイツ）",
+   "kind": "poster",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "bp-17669",
+   "url": "https://100-beste-plakate.de/plakate/meubles-meldem/",
+   "title": "Meubles Meldem",
+   "author": "Maximage",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-17651",
+   "url": "https://100-beste-plakate.de/plakate/who-brings-the-cake-wer-bringt-den-kuchen/",
+   "title": "Who brings the Cake? Wer bringt den Kuchen?",
+   "author": "Lucia Schmuck / Elisabeth Thoma",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-17597",
+   "url": "https://100-beste-plakate.de/plakate/collection-insights-sieben-perspektiven/",
+   "title": "Collection Insights – Sieben Perspektiven",
+   "author": "Skala Design",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-17586",
+   "url": "https://100-beste-plakate.de/plakate/bieler-baukultur-1910-1970/",
+   "title": "Bieler Baukultur 1910 – 1970",
+   "author": "Jeannottat Dimitri / Marjeta Morinc",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-17692",
+   "url": "https://100-beste-plakate.de/plakate/kleidertausch-xs-s-m-l-xl/",
+   "title": "Kleidertausch XS, S, M, L, XL",
+   "author": "Jonas Luyten / Angel Zahner",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-17686",
+   "url": "https://100-beste-plakate.de/plakate/das-grosse-lottospiel-edition-5/",
+   "title": "Das große Lottospiel Edition 5",
+   "author": "Jonas Zesiger",
+   "year": 2024,
+   "award": "100 Beste Plakate 2024（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-15153",
+   "url": "https://100-beste-plakate.de/plakate/schauspielhaus-zuerich/",
+   "title": "Schauspielhaus Zürich",
+   "author": "Studio Laurenz Brunner",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-15140",
+   "url": "https://100-beste-plakate.de/plakate/7980-ravensburg-alltag-apokalypse-autonomie/",
+   "title": "7980 Ravensburg. Alltag Apokalypse Autonomie",
+   "author": "2xGoldstein",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-15136",
+   "url": "https://100-beste-plakate.de/plakate/vortrag-von-anna-haas/",
+   "title": "Vortrag von Anna Haas",
+   "author": "Modo GmbH",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-15134",
+   "url": "https://100-beste-plakate.de/plakate/werkschau-kommunikationsdesign-hochschule-trier-2023/",
+   "title": "Werkschau Kommunikationsdesign Hochschule Trier 2023",
+   "author": "Marcel Zerbe / Sebastian Schubmehl / Viktoria Gerus",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-15123",
+   "url": "https://100-beste-plakate.de/plakate/relax-or-rolex/",
+   "title": "Relax or Rolex",
+   "author": "Johnson / Kingston",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "bp-15113",
+   "url": "https://100-beste-plakate.de/plakate/re-short-circuit-of-un-life/",
+   "title": "(Re; Short-)Circuit of (Un-)Life",
+   "author": "Pascal Putschka",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-15088",
+   "url": "https://100-beste-plakate.de/plakate/nuit-de-la-photo-10/",
+   "title": "Nuit de la Photo #10",
+   "author": "SUPERO",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-15054",
+   "url": "https://100-beste-plakate.de/plakate/geschirrrueckruf/",
+   "title": "Geschirrrückruf",
+   "author": "Tim Ballaschke",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-15052",
+   "url": "https://100-beste-plakate.de/plakate/oscar-tuazon-was-wir-brauchen/",
+   "title": "Oscar Tuazon – Was wir brauchen",
+   "author": "strobo BM",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "kind": "poster",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "bp-15048",
+   "url": "https://100-beste-plakate.de/plakate/gestern-heute-morgen/",
+   "title": "Gestern! Heute. Morgen?",
+   "author": "strobo BM",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-15019",
+   "url": "https://100-beste-plakate.de/plakate/gestoert-erzaehlt/",
+   "title": "Gestört erzählt",
+   "author": "Studio Mucho Gusto",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-15010",
+   "url": "https://100-beste-plakate.de/plakate/surface-treatments-150-jahre-zeit/",
+   "title": "Surface Treatments – 150 Jahre Zeit",
+   "author": "HOMI",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-15008",
+   "url": "https://100-beste-plakate.de/plakate/marcel-broodthaers-museum/",
+   "title": "Marcel Broodthaers – Museum",
+   "author": "HOMI",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-14972",
+   "url": "https://100-beste-plakate.de/plakate/christian-marien-quartett/",
+   "title": "Christian Marien Quartett",
+   "author": "Troxler Niklaus",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-14949",
+   "url": "https://100-beste-plakate.de/plakate/on-off-ignm-bern/",
+   "title": "ON/OFF – IGNM Bern",
+   "author": "Claudiabasel Grafik &#038; Interaktion",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "bp-14923",
+   "url": "https://100-beste-plakate.de/plakate/heimat-auf-spurensuche-in-mitholz/",
+   "title": "Heimat. Auf Spurensuche in Mitholz",
+   "author": "Studio Daniel Peter",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-14917",
+   "url": "https://100-beste-plakate.de/plakate/initiative-urheberrecht/",
+   "title": "Initiative Urheberrecht",
+   "author": "Studio Es",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（オーストリア）",
+   "kind": "poster",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "bp-14905",
+   "url": "https://100-beste-plakate.de/plakate/doppelvortrag-klasse-hickmann/",
+   "title": "Doppelvortrag Klasse Hickmann",
+   "author": "Annika Kiefer / Ira Göller",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "kind": "poster",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "bp-14902",
+   "url": "https://100-beste-plakate.de/plakate/les-yeux-sans-visage/",
+   "title": "Les Yeux Sans Visage",
+   "author": "bergerberg",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（スイス）",
+   "kind": "poster",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "bp-14890",
+   "url": "https://100-beste-plakate.de/plakate/haltet-euch-fest/",
+   "title": "Haltet euch fest!",
+   "author": "Fons Hickmann m23",
+   "year": 2023,
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "kind": "poster",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "sda-2023-1kilo-2",
+   "url": "https://2023.swissdesignawards.ch/en/finalists/1kilo",
+   "title": "1kilo（作品写真 3）",
+   "author": "1kilo",
+   "year": 2023,
+   "award": "Swiss Design Awards 2023 Graphic Design ファイナリスト",
+   "kind": "print",
+   "swiss": "3色以内",
+   "photo": true
+  },
+  {
+   "id": "sda-2023-1kilo-4",
+   "url": "https://2023.swissdesignawards.ch/en/finalists/1kilo",
+   "title": "1kilo（作品写真 5）",
+   "author": "1kilo",
+   "year": 2023,
+   "award": "Swiss Design Awards 2023 Graphic Design ファイナリスト",
+   "kind": "print",
+   "swiss": "3色以内",
+   "photo": true
+  },
+  {
+   "id": "sda-2024-niki-paltenghi-0",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/niki-paltenghi",
+   "title": "Niki Paltenghi（作品写真 1）",
+   "author": "Niki Paltenghi",
+   "year": 2024,
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "kind": "print",
+   "swiss": "グロテスク体",
+   "photo": true
+  },
+  {
+   "id": "sda-2024-niki-paltenghi-3",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/niki-paltenghi",
+   "title": "Niki Paltenghi（作品写真 4）",
+   "author": "Niki Paltenghi",
+   "year": 2024,
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "kind": "print",
+   "swiss": "グリッド",
+   "photo": true
+  },
+  {
+   "id": "sda-2024-niki-paltenghi-4",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/niki-paltenghi",
+   "title": "Niki Paltenghi（作品写真 5）",
+   "author": "Niki Paltenghi",
+   "year": 2024,
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "kind": "print",
+   "swiss": "3色以内",
+   "photo": true
+  },
+  {
+   "id": "sda-2024-studio-vela-arbutina-1",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/studio-vela-arbutina",
+   "title": "Studio Vela Arbutina（作品写真 2）",
+   "author": "Studio Vela Arbutina",
+   "year": 2024,
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "kind": "print",
+   "swiss": "グロテスク体",
+   "photo": true
+  },
+  {
+   "id": "sda-2024-supersoft-4",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/supersoft",
+   "title": "Supersoft（作品写真 5）",
+   "author": "Supersoft",
+   "year": 2024,
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "kind": "print",
+   "swiss": "グロテスク体",
+   "photo": true
+  },
+  {
+   "id": "sda-2024-sylvan-lanz-0",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/sylvan-lanz",
+   "title": "Sylvan Lanz（作品写真 1）",
+   "author": "Sylvan Lanz",
+   "year": 2024,
+   "award": "Swiss Design Awards 2024 Graphic Design 受賞",
+   "kind": "print",
+   "swiss": "グロテスク体",
+   "photo": true
+  },
+  {
+   "id": "web-blvdr-ch",
+   "url": "http://www.blvdr.ch",
+   "title": "Atelier BLVDR のサイト（最初の画面）",
+   "author": "Atelier BLVDR",
+   "year": 2026,
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-atemirkhan-com",
+   "url": "https://atemirkhan.com",
+   "title": "Anastasia Temirkhan のサイト（最初の画面）",
+   "author": "Anastasia Temirkhan",
+   "year": 2026,
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-lugma-ch",
+   "url": "http://www.lugma.ch",
+   "title": "lugma のサイト（最初の画面）",
+   "author": "lugma",
+   "year": 2026,
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "web-badesaison-ch",
+   "url": "https://badesaison.ch",
+   "title": "Badesaison のサイト（最初の画面）",
+   "author": "Badesaison",
+   "year": 2026,
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "web-hand-international",
+   "url": "https://hand.international",
+   "title": "H A N D のサイト（最初の画面）",
+   "author": "H A N D",
+   "year": 2026,
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "web-philipkerschbaum-ch",
+   "url": "http://www.philipkerschbaum.ch",
+   "title": "Kerschbaum Philip のサイト（最初の画面）",
+   "author": "Kerschbaum Philip",
+   "year": 2026,
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "web-claudiabasel-ch",
+   "url": "https://claudiabasel.ch",
+   "title": "Claudiabasel Grafik + Interaktion のサイト（最初の画面）",
+   "author": "Claudiabasel Grafik + Interaktion",
+   "year": 2026,
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-carinaguettler-com",
+   "url": "https://carinaguettler.com",
+   "title": "Carina Güttler のサイト（最初の画面）",
+   "author": "Carina Güttler",
+   "year": 2026,
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-samsteiner-ch",
+   "url": "https://samsteiner.ch",
+   "title": "Sam Steiner のサイト（最初の画面）",
+   "author": "Sam Steiner",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-herrpeter-ch",
+   "url": "https://herrpeter.ch",
+   "title": "Studio Daniel Peter のサイト（最初の画面）",
+   "author": "Studio Daniel Peter",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "web-babyinktwice-ch",
+   "url": "https://babyinktwice.ch",
+   "title": "babyinktwice のサイト（最初の画面）",
+   "author": "babyinktwice",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-jimkuehnel-com",
+   "url": "https://jimkuehnel.com",
+   "title": "Jim Kühnel のサイト（最初の画面）",
+   "author": "Jim Kühnel",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-gggrafik-de",
+   "url": "https://gggrafik.de",
+   "title": "gggrafik のサイト（最初の画面）",
+   "author": "gggrafik",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-steiner-grafik-ch",
+   "url": "https://steiner-grafik.ch",
+   "title": "Steiner Grafik のサイト（最初の画面）",
+   "author": "Steiner Grafik",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "web-raphaelahaefliger-ch",
+   "url": "https://raphaelahaefliger.ch",
+   "title": "Haefliger Raphaela のサイト（最初の画面）",
+   "author": "Haefliger Raphaela",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-maximage-biz",
+   "url": "https://maximage.biz",
+   "title": "Maximage のサイト（最初の画面）",
+   "author": "Maximage",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "web-skaladesign-ch",
+   "url": "https://skaladesign.ch",
+   "title": "Skala Design のサイト（最初の画面）",
+   "author": "Skala Design",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-marjetamorinc-ch",
+   "url": "https://marjetamorinc.ch",
+   "title": "Marjeta Morinc のサイト（最初の画面）",
+   "author": "Marjeta Morinc",
+   "year": 2026,
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "3色以内"
+  },
+  {
+   "id": "web-modo-studio-ch",
+   "url": "http://www.modo-studio.ch",
+   "title": "Modo GmbH のサイト（最初の画面）",
+   "author": "Modo GmbH",
+   "year": 2026,
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-smehl-com",
+   "url": "http://www.smehl.com",
+   "title": "Sebastian Schubmehl のサイト（最初の画面）",
+   "author": "Sebastian Schubmehl",
+   "year": 2026,
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "web-mixer-ch",
+   "url": "https://www.mixer.ch",
+   "title": "Brechbühl Erich [Mixer] のサイト（最初の画面）",
+   "author": "Brechbühl Erich [Mixer]",
+   "year": 2026,
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "web-hesign-com",
+   "url": "http://www.hesign.com",
+   "title": "hesign International のサイト（最初の画面）",
+   "author": "hesign International",
+   "year": 2026,
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-arianespanier-com",
+   "url": "http://www.arianespanier.com",
+   "title": "Ariane Spanier Design のサイト（最初の画面）",
+   "author": "Ariane Spanier Design",
+   "year": 2026,
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-studio-es-at",
+   "url": "http://www.studio-es.at",
+   "title": "Studio Es のサイト（最初の画面）",
+   "author": "Studio Es",
+   "year": 2026,
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "web-bergerberg-ch",
+   "url": "http://www.bergerberg.ch",
+   "title": "bergerberg のサイト（最初の画面）",
+   "author": "bergerberg",
+   "year": 2026,
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-fonshickmann-com",
+   "url": "https://www.fonshickmann.com",
+   "title": "Fons Hickmann m23 のサイト（最初の画面）",
+   "author": "Fons Hickmann m23",
+   "year": 2026,
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-rikoutaku-work",
+   "url": "https://www.rikoutaku.work/about",
+   "title": "Rikoutaku のサイト（最初の画面）",
+   "author": "Rikoutaku",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "web-prty-jp",
+   "url": "https://prty.jp/",
+   "title": "PARTY のサイト（最初の画面）",
+   "author": "PARTY",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "web-subtract-ds-com",
+   "url": "https://subtract-ds.com/service",
+   "title": "Subtract Design Studio のサイト（最初の画面）",
+   "author": "Subtract Design Studio",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-ds-k-site",
+   "url": "https://ds-k.site/about/",
+   "title": "DESIGN STUDIO K のサイト（最初の画面）",
+   "author": "DESIGN STUDIO K",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "web-tsukaji-kenchiku-com",
+   "url": "https://tsukaji-kenchiku.com/",
+   "title": "塚地建築 のサイト（最初の画面）",
+   "author": "塚地建築",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "左揃え・非対称"
+  },
+  {
+   "id": "web-marijanapav-com",
+   "url": "https://marijanapav.com/stamps",
+   "title": "Marijana Pavlinić のサイト（最初の画面）",
+   "author": "Marijana Pavlinić",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-marioroudil-com",
+   "url": "https://marioroudil.com/",
+   "title": "Mario Roudil のサイト（最初の画面）",
+   "author": "Mario Roudil",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "グリッド"
+  },
+  {
+   "id": "web-dentsulab-tokyo",
+   "url": "https://dentsulab.tokyo/en/about/",
+   "title": "Dentsu Lab Tokyo のサイト（最初の画面）",
+   "author": "Dentsu Lab Tokyo",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "グロテスク体"
+  },
+  {
+   "id": "web-muscatgroup-co-jp",
+   "url": "https://muscatgroup.co.jp/",
+   "title": "MUSCAT GROUP のサイト（最初の画面）",
+   "author": "MUSCAT GROUP",
+   "year": 2026,
+   "award": "Raindrop（あずまの保存）",
+   "kind": "web",
+   "swiss": "グリッド"
+  }
+ ]
+}

@@ -117,29 +117,36 @@ def hdiff(a, b):
     return min(d, 360 - d)
 
 
-def extract(path, k=8):
-    img = cv2.imread(str(path))[:, :, ::-1]
+def load_lab(path, side):
+    img = cv2.imread(str(path))
+    if img is None:
+        raise SystemExit(f'画像を読めない: {path}')
+    img = img[:, :, ::-1]
     h, w = img.shape[:2]
-    sc = 200 / max(h, w)
+    sc = side / max(h, w)
     img = cv2.resize(img, (max(1, int(w * sc)), max(1, int(h * sc))), interpolation=cv2.INTER_AREA)
-    px = srgb_to_oklab(img.reshape(-1, 3).astype(np.float64) / 255).astype(np.float32)
+    return srgb_to_oklab(img.reshape(-1, 3).astype(np.float64) / 255).reshape(img.shape)
+
+
+def extract(path, k=8):
+    """色と面積を返す。lab は使い方を数えるために残す（保存の前に消す）"""
+    px = load_lab(path, 200).reshape(-1, 3).astype(np.float32)
     cv2.setRNGSeed(7)
     _, lab_, ctr = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 60, 1e-4), 4, cv2.KMEANS_PP_CENTERS)
     area = np.bincount(lab_.ravel(), minlength=k) / len(lab_)
     cols = []
     for c, ar in sorted(zip(ctr, area), key=lambda x: -x[1]):
         L, C, H = lch_of(c)
-        cols.append({'hex': oklab_to_hex(*(float(x) for x in c)), 'area': round(float(ar), 4), 'L': round(L, 4), 'C': round(C, 4), 'H': round(H, 1), 'lab': [float(x) for x in c]})
+        cols.append({'hex': oklab_to_hex(*(float(x) for x in c)), 'area': round(float(ar), 4), 'L': round(L, 4), 'C': round(C, 4), 'H': round(H, 1), 'lab': [float(x) for x in c], 'parts': [[float(x) for x in c]]})
     merged = []  # 近い色（OKLab で 0.05 未満）はまとめる
     for c in cols:
         for m in merged:
             if math.dist(c['lab'], m['lab']) < 0.05:
                 m['area'] = round(m['area'] + c['area'], 4)
+                m['parts'] += c['parts']
                 break
         else:
             merged.append(c)
-    for c in merged:
-        del c['lab']
     return merged
 
 
@@ -158,68 +165,204 @@ def roles(cols):
         for f in fam:
             if hdiff(f['H'], c['H']) < 25:
                 f['area'] = round(f['area'] + c['area'], 4)
+                f['members'].append(c)
                 break
         else:
-            fam.append(dict(c))
-    return paper, ink, fam[:3]
+            fam.append(dict(c, members=[c]))
+    return paper, ink, fam[:3], bool(light)
+
+
+def unyellow(cols, paper, ok_paper, limit=0.02):
+    """紙の黄ばみを直す。紙が「明るく色の薄い面」（写真の照明・スキャンで黄ばむ範囲）で、鮮やかさが limit を超えるときだけ、
+    全部の色の a・b を同じだけずらして紙を limit にする。明るさ（L）は変えない。色の付いた紙（C≥0.06）は意図なので直さない"""
+    _, pa, pb = paper['lab']
+    pc = math.hypot(pa, pb)
+    if not ok_paper or pc <= limit:
+        return None
+    f = 1 - limit / pc
+    da, db = pa * f, pb * f
+    for c in cols:
+        L, a, b = c['lab']
+        c['lab'] = [L, a - da, b - db]
+        c['hex'] = oklab_to_hex(*c['lab'])
+        _, C, H = lch_of(c['lab'])
+        c['C'], c['H'] = round(C, 4), round(H, 1)
+    return {'paperC': [round(pc, 4), limit], 'shift': [round(-da, 4), round(-db, 4)]}
+
+
+def usage(path, cols, paper, ink, fam, ground):
+    """面積の割合と、主色の使い方を数える。
+    主色の使い方：長い辺 400px で、各画素を一番近い色に分け、主色の家族の画素の太さを距離変換で測る。
+    太さ 12px（長い辺の 3%）以上の画素が半分以上なら surface（面・太い大きな字）、15% 以下なら text（細い字・線）。
+    その間・主色の画素が 1% 未満・写真で散らばっているものは unknown（決めない）
+    地：paper（明るい紙）・color（色の地。地の色は主色の面として数え、紙の面積は 0）・dark（暗い地。紙と墨の分布には入れない）"""
+    area = {'paper': 0.0 if ground == 'color' else paper['area'], 'ink': ink['area'] if ink else 0.0,
+            'primary': fam[0]['area'] if fam else 0.0, 'secondary': fam[1]['area'] if len(fam) > 1 else 0.0}
+    area['other'] = max(0.0, 1 - sum(area.values()))
+    area = {k: round(v, 4) for k, v in area.items()}
+    primary_as = None
+    if fam:
+        lab = load_lab(path, 400)
+        h, w = lab.shape[:2]
+        centers, owner = [], []
+        for i, c in enumerate(cols):
+            for part in c['parts']:
+                centers.append(part); owner.append(i)
+        centers, owner = np.array(centers), np.array(owner)
+        near = owner[((lab.reshape(-1, 1, 3) - centers[None]) ** 2).sum(-1).argmin(1)].reshape(h, w)
+        idx = [cols.index(m) for m in fam[0]['members']]
+        mask = np.isin(near, idx).astype(np.uint8)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+        n = int(mask.sum())
+        if n < 0.01 * h * w:
+            primary_as = 'unknown'
+        else:
+            dt = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
+            thick = float((dt >= 6).sum()) / n
+            primary_as = 'surface' if thick >= 0.5 else 'text' if thick <= 0.15 else 'unknown'
+    ink_kind = 'none' if not ink else 'colored' if ink['C'] > 0.04 else 'neutral'
+    return {'area': area, 'primaryAs': primary_as, 'ink': ink_kind, 'ground': ground}
 
 
 def ref_titles():
     return {m.group(1): m.group(2) for m in re.finditer(r"\{ id: '(F\d+)', title: '([^']*)'", FORMKIT.read_text(encoding='utf-8'))}
 
 
+def analyze(path):
+    """1枚を測る：色・役割・黄ばみの直し・使い方"""
+    cols = extract(path)
+    paper, ink, fam, ok_paper = roles(cols)
+    ground = 'paper' if ok_paper else 'color' if paper['C'] >= 0.06 else 'dark' if paper['L'] < 0.4 else 'paper'
+    if ground == 'color':  # 色の地（黄色い紙に黒い字など）：地の色を主色の面として数える
+        for f in fam:
+            if hdiff(f['H'], paper['H']) < 25:
+                f['area'] = round(f['area'] + paper['area'], 4)
+                f['members'].insert(0, paper)
+                fam.remove(f)
+                fam.insert(0, f)
+                break
+        else:
+            fam.insert(0, dict(paper, members=[paper]))
+        fam = fam[:3]
+    use = usage(path, cols, paper, ink, fam, ground)
+    fix = unyellow(cols, paper, ok_paper)
+    if fix:  # 直したあとの色で、墨の色付き・なしを数え直す
+        use['ink'] = 'none' if not ink else 'colored' if ink['C'] > 0.04 else 'neutral'
+    out = {'colors': [{k: c[k] for k in ('hex', 'area', 'L', 'C', 'H')} for c in cols], 'paper': paper['hex'], 'ink': ink['hex'] if ink else None,
+           'accents': [{'hex': f['members'][0]['hex'], 'area': f['area']} for f in fam], 'usage': use}
+    if fix:
+        out['fix'] = fix
+    return out
+
+
 def build_corpus(style, cfg):
     titles = ref_titles()
+    wk = {'core': 1.0, 'modern': cfg.get('modernWeight', 0.5)}
     items = []
     for rid in cfg['refs']:
-        p = REPO / cfg['refDir'] / f'{rid}.jpg'
-        cols = extract(p)
-        paper, ink, fam = roles(cols)
-        items.append({'id': rid, 'title': titles.get(rid, ''), 'kind': 'modern' if rid in cfg.get('modern', []) else 'core',
-                      'colors': cols, 'paper': paper['hex'], 'ink': ink['hex'] if ink else None,
-                      'accents': [{'hex': f['hex'], 'area': f['area']} for f in fam]})
+        kind = 'modern' if rid in cfg.get('modern', []) else 'core'
+        items.append({'id': rid, 'title': titles.get(rid, ''), 'kind': kind, 'w': wk[kind], **analyze(REPO / cfg['refDir'] / f'{rid}.jpg')})
+    ext = cfg.get('external')
+    if ext:  # 2023年以降の受賞作・最近のスイス・スタイル。画像はコミットしないので、無ければ前の corpus.json の数字を使う
+        src = json.loads((KIT / style / ext['sources']).read_text(encoding='utf-8'))
+        old_path = KIT / style / 'corpus.json'
+        old = {it['id']: it for it in json.loads(old_path.read_text(encoding='utf-8'))['items']} if old_path.exists() else {}
+        rec, missing = cfg['recency'], []
+        for s in src['items']:
+            if str(s['year']) not in rec:
+                print('飛ばした（年が重みの表に無い。2022年以前は使わない）:', s['id'], s['year'])
+                continue
+            head = {'id': s['id'], 'title': s['title'], 'kind': s['kind'], 'w': rec[str(s['year'])], 'year': s['year'], 'author': s['author'],
+                    'award': s['award'], 'url': s['url'], 'swiss': s['swiss']}
+            imgs = [KIT / style / ext['dir'] / f"{s['id']}{e}" for e in ('.jpg', '.png')]
+            img = next((x for x in imgs if x.exists()), None)
+            if img:
+                items.append({**head, **analyze(img)})
+            elif s['id'] in old:
+                items.append({**head, **{k: v for k, v in old[s['id']].items() if k not in head}})
+            else:
+                missing.append(s['id'])
+        if missing:
+            raise SystemExit(f"画像も前の数字も無い参考がある（{ext['dir']}/ に画像を置いて流す）: " + ', '.join(missing))
     for c in cfg.get('chosen', []):
         items.append({'id': c['id'], 'title': c['title'], 'kind': 'chosen', 'w': c['w'], 'colors': [],
                       'paper': c['paper'], 'ink': c['ink'], 'accents': [{'hex': h, 'area': None} for h in c['accents']]})
-    corpus = {'style': style, 'generated_from': f"{cfg['refDir']}（長い辺 200px に縮めて OKLab で k-means、k=8。近い色・同じ色相の濃淡はまとめる）",
-              'note': '画像は保存しない。数字だけ。写真やスキャンは照明で紙が黄ばみやすい。細い字は縮めると消えるので、墨が「なし」になることがある', 'items': items}
+    corpus = {'style': style, 'generated_from': f"{cfg['refDir']} と {ext['dir'] if ext else ''}（長い辺 200px に縮めて OKLab で k-means、k=8。近い色・同じ色相の濃淡はまとめる）",
+              'note': ('画像は保存しない（参考の画像はコミットしない）。数字だけ。紙が「明るく色の薄い面」で鮮やかさ 0.02 を超えるときは、照明の黄ばみとみなして全部の色の a・b を同じだけずらした（fix。明るさは変えない）。'
+                       '細い字は縮めると消えるので、墨が「なし」になることがある。usage.area は紙・墨・主色・副色・その他の面積の割合。usage.primaryAs は主色が細い字・線（text）か面・太い字（surface）か。決められないものは unknown'),
+              'items': items}
     put(KIT / style / 'corpus.json', json.dumps(corpus, ensure_ascii=False, indent=1) + '\n')
     return corpus
 
 
 # ---------- 3. 分布を数える ----------
-def stat(xs, prior, k):
-    n = len(xs)
-    m = (sum(xs) + prior[0] * k) / (n + k)
-    v = (sum((x - m) ** 2 for x in xs) + prior[1] ** 2 * k) / (n + k)
-    return {'mean': round(m, 4), 'sd': round(max(math.sqrt(v), 0.005), 4), 'n': n}
+def stat(xs, ws, prior, k):
+    """重み付きの平均と散らばり。prior を k 件ぶん混ぜる"""
+    W = sum(ws)
+    m = (sum(w * x for x, w in zip(xs, ws)) + prior[0] * k) / (W + k)
+    v = (sum(w * (x - m) ** 2 for x, w in zip(xs, ws)) + prior[1] ** 2 * k) / (W + k)
+    return {'mean': round(m, 4), 'sd': round(max(math.sqrt(v), 0.005), 4), 'n': len(xs)}
+
+
+def wstat(xs, ws):
+    W = sum(ws)
+    if not W:
+        return {'mean': 0.0, 'sd': 0.0, 'n': 0}
+    m = sum(w * x for x, w in zip(xs, ws)) / W
+    return {'mean': round(m, 4), 'sd': round(math.sqrt(sum(w * (x - m) ** 2 for x, w in zip(xs, ws)) / W), 4), 'n': len(xs)}
+
+
+def shares(vals, ws, keys):
+    W = sum(ws)
+    return {k: round(sum(w for v, w in zip(vals, ws) if v == k) / W, 3) if W else 0.0 for k in keys}
+
+
+def build_usage(items):
+    """面積と使い方の分布（画像のある参考だけ。選んだ配色は面積が無いので入れない）"""
+    its = [it for it in items if it.get('usage')]
+    ws = [it['w'] for it in its]
+    roles_ = ('paper', 'ink', 'primary', 'secondary', 'other')
+    area = {r: wstat([it['usage']['area'][r] for it in its], ws) for r in roles_}
+    by = {}
+    for n in ('0', '1', '2', '3'):
+        g = [it for it in its if str(len(it['accents'])) == n]
+        if g:
+            by[n] = {r: wstat([it['usage']['area'][r] for it in g], [it['w'] for it in g])['mean'] for r in roles_}
+            by[n]['n'] = len(g)
+    pa = [it for it in its if it['usage']['primaryAs']]
+    return {'n': len(its), 'area': area, 'areaByAccents': by,
+            'primaryAs': shares([it['usage']['primaryAs'] for it in pa], [it['w'] for it in pa], ('text', 'surface', 'unknown')),
+            'ink': shares([it['usage']['ink'] for it in its], ws, ('colored', 'neutral', 'none')),
+            'ground': shares([it['usage']['ground'] for it in its], ws, ('paper', 'color', 'dark')),
+            'byKind': {k: len([it for it in its if it['kind'] == k]) for k in sorted({it['kind'] for it in its})}}
 
 
 def build_model(style, cfg, corpus):
     pr, k = cfg['prior'], cfg['priorWeight']
-    wk = {'core': 1.0, 'modern': cfg.get('modernWeight', 0.5)}
-    wt = lambda it: it.get('w', wk.get(it['kind'], 1.0))
-    pL, pC, iL, iC, aL, aC, rel, hues = [], [], [], [], [], [], [], []
-    colored = noink = 0
+    pL, pC, pw, iL, iC, iw, aL, aC, aw, rel, hues = [], [], [], [], [], [], [], [], [], [], []
+    colored = noink = 0.0
     counts = {}
     for it in corpus['items']:
-        L, C, H = hexlch(it['paper'])
-        pL.append(L); pC.append(C)
-        if it['ink']:
-            L2, C2, H2 = hexlch(it['ink'])
-            iL.append(L2); iC.append(C2)
-            colored += C2 > 0.04
-        else:
-            noink += 1
+        w = it['w']
+        ground = it.get('usage', {}).get('ground', 'paper')
+        if ground == 'paper':  # 紙と墨は、明るい紙の参考だけで数える（色の地・暗い地は主色と使い方の分布に入る）
+            L, C, H = hexlch(it['paper'])
+            pL.append(L); pC.append(C); pw.append(w)
+            if it['ink']:
+                L2, C2, H2 = hexlch(it['ink'])
+                iL.append(L2); iC.append(C2); iw.append(w)
+                colored += w * (C2 > 0.04)
+            else:
+                noink += w
         acc = [hexlch(a['hex']) for a in it['accents']]
         counts[str(len(acc))] = counts.get(str(len(acc)), 0) + 1
         for L3, C3, H3 in acc:
-            aL.append(L3); aC.append(C3); hues.append({'h': round(H3, 1), 'w': wt(it)})
+            aL.append(L3); aC.append(C3); aw.append(w); hues.append({'h': round(H3, 1), 'w': w})
         if acc:
             for _, _, H3 in acc[1:]:
-                rel.append({'d': round(hdiff(acc[0][2], H3), 1), 'w': wt(it), 'with': 'accent', 'from': it['id']})
+                rel.append({'d': round(hdiff(acc[0][2], H3), 1), 'w': w, 'with': 'accent', 'from': it['id']})
             if it['ink'] and hexlch(it['ink'])[1] > 0.04:
-                rel.append({'d': round(hdiff(acc[0][2], hexlch(it['ink'])[2]), 1), 'w': wt(it), 'with': 'ink', 'from': it['id']})
+                rel.append({'d': round(hdiff(acc[0][2], hexlch(it['ink'])[2]), 1), 'w': w, 'with': 'ink', 'from': it['id']})
     centers = list(range(0, 181, 30))
     bins = [0.0] * len(centers)
     for d, v in pr['relation'].items():  # 先に置いた型（prior）
@@ -229,14 +372,15 @@ def build_model(style, cfg, corpus):
     tot = sum(bins)
     n = len(corpus['items'])
     model = {
-        'style': style, 'version': 1,
-        'source': f"参考 {n} 枚（{cfg['refDir']}）。データが少ないうちは prior に寄る（prior の重み {k} 件ぶん）",
-        'paper': {'L': stat(pL, pr['paperL'], k), 'C': stat(pC, pr['paperC'], k), 'warmHue': pr['warmHue']},
-        'ink': {'L': stat(iL, pr['inkL'], k), 'C': stat(iC, pr['inkC'], k),
-                'coloredShare': round((colored + pr['coloredInk'] * k) / (len(iL) + k), 3), 'noneShare': round(noink / n, 3)},
-        'accent': {'L': stat(aL, pr['accentL'], k), 'C': stat(aC, pr['accentC'], k), 'count': counts},
+        'style': style, 'version': 2,
+        'source': f"参考 {n} 件（{cfg['refDir']} の F01〜F10、2023年以降の受賞作・最近のスイス・スタイル、選んだ配色）。新しいものほど重い（{cfg.get('recency')}）。prior の重み {k} 件ぶん",
+        'paper': {'L': stat(pL, pw, pr['paperL'], k), 'C': stat(pC, pw, pr['paperC'], k), 'warmHue': pr['warmHue']},
+        'ink': {'L': stat(iL, iw, pr['inkL'], k), 'C': stat(iC, iw, pr['inkC'], k),
+                'coloredShare': round((colored + pr['coloredInk'] * k) / (sum(iw) + k), 3), 'noneShare': round(noink / sum(pw), 3)},
+        'accent': {'L': stat(aL, aw, pr['accentL'], k), 'C': stat(aC, aw, pr['accentC'], k), 'count': counts},
         'relation': {'centers': centers, 'bins': [round(b / tot, 3) for b in bins], 'samples': rel},
         'hues': hues,
+        'usage': build_usage(corpus['items']),
         'rules': cfg['rules']
     }
     put(KIT / style / 'model.json', json.dumps(model, ensure_ascii=False, indent=1) + '\n')
@@ -246,7 +390,15 @@ def build_model(style, cfg, corpus):
 # ---------- 4. 見本帳 ----------
 def build_page(style, corpus, model, cfg):
     t = (HERE / 'template.html').read_text(encoding='utf-8')
-    data = json.dumps({'style': style, 'label': cfg['label'], 'corpus': corpus, 'model': model, 'refBase': cfg['refBase']}, ensure_ascii=False).replace('</', '<\\/')
+    sets = None
+    sj, sjs = KIT / style / 'sets/sets.json', KIT / style / 'sets/sets.js'
+    if sj.exists():  # 見本の組：説明（sets.json）と描く関数（sets.js）の id がそろっているか
+        sets = json.loads(sj.read_text(encoding='utf-8'))
+        js = sjs.read_text(encoding='utf-8')
+        lost = [x['id'] for x in sets['sets'] if f"'{x['id']}'(c" not in js and f"{x['id']}(c" not in js]
+        if lost:
+            raise SystemExit('sets.json にあって sets.js に無い組: ' + ', '.join(lost))
+    data = json.dumps({'style': style, 'label': cfg['label'], 'corpus': corpus, 'model': model, 'refBase': cfg['refBase'], 'sets': sets}, ensure_ascii=False).replace('</', '<\\/')
     put(KIT / style / 'index.html', t.replace('<!--SWISS-HEAD-->', HEAD.read_text(encoding='utf-8')).replace('/*DATA*/', data))
 
 

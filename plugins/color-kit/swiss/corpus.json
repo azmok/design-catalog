@@ -1,12 +1,13 @@
 {
  "style": "swiss",
- "generated_from": "design-systems/visual-design/favorite-forms/references（長い辺 200px に縮めて OKLab で k-means、k=8。近い色・同じ色相の濃淡はまとめる）",
- "note": "画像は保存しない。数字だけ。写真やスキャンは照明で紙が黄ばみやすい。細い字は縮めると消えるので、墨が「なし」になることがある",
+ "generated_from": "design-systems/visual-design/favorite-forms/references と _corpus-images（長い辺 200px に縮めて OKLab で k-means、k=8。近い色・同じ色相の濃淡はまとめる）",
+ "note": "画像は保存しない（参考の画像はコミットしない）。数字だけ。紙が「明るく色の薄い面」で鮮やかさ 0.02 を超えるときは、照明の黄ばみとみなして全部の色の a・b を同じだけずらした（fix。明るさは変えない）。細い字は縮めると消えるので、墨が「なし」になることがある。usage.area は紙・墨・主色・副色・その他の面積の割合。usage.primaryAs は主色が細い字・線（text）か面・太い字（surface）か。決められないものは unknown",
  "items": [
   {
    "id": "F02",
    "title": "Centre du Théâtre d’Aujourd’hui — Saison 17/18",
    "kind": "core",
+   "w": 1.0,
    "colors": [
     {
      "hex": "#F5F6F2",
@@ -76,12 +77,25 @@
      "hex": "#55539C",
      "area": 0.1962
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.5166,
+     "ink": 0.0584,
+     "primary": 0.0925,
+     "secondary": 0.1962,
+     "other": 0.1363
+    },
+    "primaryAs": "text",
+    "ink": "colored",
+    "ground": "paper"
+   }
   },
   {
    "id": "F03",
    "title": "ZEKA DESIGN — Music 01",
    "kind": "core",
+   "w": 1.0,
    "colors": [
     {
      "hex": "#FEFEFD",
@@ -151,12 +165,25 @@
      "hex": "#BFA946",
      "area": 0.0943
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4827,
+     "ink": 0.0529,
+     "primary": 0.2497,
+     "secondary": 0.0943,
+     "other": 0.1204
+    },
+    "primaryAs": "unknown",
+    "ink": "colored",
+    "ground": "paper"
+   }
   },
   {
    "id": "F04",
    "title": "ZEKA DESIGN — Color 04",
    "kind": "core",
+   "w": 1.0,
    "colors": [
     {
      "hex": "#FEFEFE",
@@ -222,12 +249,25 @@
      "hex": "#ED6672",
      "area": 0.18
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.3529,
+     "ink": 0.1019,
+     "primary": 0.18,
+     "secondary": 0.0,
+     "other": 0.3652
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
   },
   {
    "id": "F07",
    "title": "KEY CHAIN — Visual recognition system",
    "kind": "core",
+   "w": 1.0,
    "colors": [
     {
      "hex": "#DFD7D2",
@@ -286,12 +326,25 @@
      "hex": "#ED933B",
      "area": 0.4172
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4834,
+     "ink": 0.0,
+     "primary": 0.4172,
+     "secondary": 0.0,
+     "other": 0.0994
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   }
   },
   {
    "id": "F08",
    "title": "Swiss grid — Zürich",
    "kind": "core",
+   "w": 1.0,
    "colors": [
     {
      "hex": "#F3F0EB",
@@ -357,12 +410,25 @@
      "hex": "#BE0A0B",
      "area": 0.0885
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.6031,
+     "ink": 0.0578,
+     "primary": 0.0885,
+     "secondary": 0.0,
+     "other": 0.2506
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
   },
   {
    "id": "F09",
    "title": "Swiss Design — Simplicity",
    "kind": "core",
+   "w": 1.0,
    "colors": [
     {
      "hex": "#F5F4F2",
@@ -414,12 +480,25 @@
      "hex": "#E95434",
      "area": 0.3793
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.5786,
+     "ink": 0.0,
+     "primary": 0.3793,
+     "secondary": 0.0,
+     "other": 0.0421
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   }
   },
   {
    "id": "F10",
    "title": "typografie schweizer — a3 poster grid system",
    "kind": "core",
+   "w": 1.0,
    "colors": [
     {
      "hex": "#F8F3EA",
@@ -478,12 +557,25 @@
      "hex": "#E83E22",
      "area": 0.3083
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.588,
+     "ink": 0.0207,
+     "primary": 0.3083,
+     "secondary": 0.0,
+     "other": 0.083
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
   },
   {
    "id": "F01",
    "title": "Modern Branding（ブランドのテンプレート）",
    "kind": "modern",
+   "w": 0.5,
    "colors": [
     {
      "hex": "#FDFDFE",
@@ -549,83 +641,119 @@
      "hex": "#C1AFFB",
      "area": 0.1403
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.6424,
+     "ink": 0.0184,
+     "primary": 0.1403,
+     "secondary": 0.0,
+     "other": 0.1989
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
   },
   {
    "id": "F05",
    "title": "Refine Your Daily Pulse（Web のヒーロー）",
    "kind": "modern",
+   "w": 0.5,
    "colors": [
     {
-     "hex": "#B2C3FC",
+     "hex": "#B5C3FA",
      "area": 0.2168,
      "L": 0.8249,
-     "C": 0.0829,
-     "H": 271.8
+     "C": 0.08,
+     "H": 273.9
     },
     {
-     "hex": "#452AF4",
+     "hex": "#472BF3",
      "area": 0.182,
      "L": 0.4864,
-     "C": 0.2735,
-     "H": 275.1
+     "C": 0.2707,
+     "H": 275.7
     },
     {
-     "hex": "#268BFA",
+     "hex": "#2D8AF8",
      "area": 0.1626,
      "L": 0.6381,
-     "C": 0.1881,
-     "H": 254.7
+     "C": 0.1843,
+     "H": 255.4
     },
     {
-     "hex": "#93AFFA",
+     "hex": "#96AFF8",
      "area": 0.1597,
      "L": 0.7627,
-     "C": 0.1125,
-     "H": 267.9
+     "C": 0.1093,
+     "H": 269.4
     },
     {
-     "hex": "#52A0F8",
+     "hex": "#56A0F6",
      "area": 0.1185,
      "L": 0.6962,
-     "C": 0.1514,
-     "H": 253.1
+     "C": 0.1476,
+     "H": 253.8
     },
     {
-     "hex": "#6556F7",
+     "hex": "#6756F5",
      "area": 0.0783,
      "L": 0.566,
-     "C": 0.2296,
-     "H": 280.1
+     "C": 0.2271,
+     "H": 280.9
     },
     {
-     "hex": "#8684F9",
+     "hex": "#8883F7",
      "area": 0.0573,
      "L": 0.6685,
-     "C": 0.1705,
-     "H": 281.5
+     "C": 0.1681,
+     "H": 282.7
     },
     {
-     "hex": "#DEF2FA",
+     "hex": "#E0F1F8",
      "area": 0.0249,
      "L": 0.9477,
-     "C": 0.0243,
+     "C": 0.02,
      "H": 226.4
     }
    ],
-   "paper": "#DEF2FA",
+   "paper": "#E0F1F8",
    "ink": null,
    "accents": [
     {
-     "hex": "#B2C3FC",
+     "hex": "#B5C3FA",
      "area": 0.9752
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0249,
+     "ink": 0.0,
+     "primary": 0.9752,
+     "secondary": 0.0,
+     "other": 0.0
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   },
+   "fix": {
+    "paperC": [
+     0.0243,
+     0.02
+    ],
+    "shift": [
+     0.0029,
+     0.0031
+    ]
+   }
   },
   {
    "id": "F06",
    "title": "Senses — HR の LP",
    "kind": "modern",
+   "w": 0.5,
    "colors": [
     {
      "hex": "#EBEFF1",
@@ -691,7 +819,8423 @@
      "hex": "#ACA0F1",
      "area": 0.1058
     }
-   ]
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.7684,
+     "ink": 0.0159,
+     "primary": 0.1058,
+     "secondary": 0.0,
+     "other": 0.1099
+    },
+    "primaryAs": "unknown",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18573",
+   "title": "ECAL Open Day 2025",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Benoît Brun",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/ecal-open-day-2025/",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.6273,
+     "L": 0.996,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#030303",
+     "area": 0.0819,
+     "L": 0.0975,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#000000",
+     "area": 0.058,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#D8D8D8",
+     "area": 0.0535,
+     "L": 0.8808,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#AAAAAA",
+     "area": 0.0527,
+     "L": 0.7368,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#7B7B7B",
+     "area": 0.0463,
+     "L": 0.5814,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#505050",
+     "area": 0.0407,
+     "L": 0.4296,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#252525",
+     "area": 0.0396,
+     "L": 0.2635,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.6273,
+     "ink": 0.058,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.3147
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18561",
+   "title": "1. Mai 2025",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Badesaison",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/1-mai-2025/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#DCDCDC",
+     "area": 0.5384,
+     "L": 0.8946,
+     "C": 0.0002,
+     "H": 17.3
+    },
+    {
+     "hex": "#FD0808",
+     "area": 0.1856,
+     "L": 0.6259,
+     "C": 0.2545,
+     "H": 29.1
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1621,
+     "L": 0.0101,
+     "C": 0.0001,
+     "H": 334.6
+    },
+    {
+     "hex": "#797373",
+     "area": 0.0259,
+     "L": 0.562,
+     "C": 0.0072,
+     "H": 18.2
+    },
+    {
+     "hex": "#B9AAAA",
+     "area": 0.0252,
+     "L": 0.7507,
+     "C": 0.0179,
+     "H": 18.0
+    },
+    {
+     "hex": "#101010",
+     "area": 0.0252,
+     "L": 0.1749,
+     "C": 0.0,
+     "H": 357.6
+    },
+    {
+     "hex": "#434243",
+     "area": 0.0212,
+     "L": 0.3812,
+     "C": 0.0003,
+     "H": 12.1
+    },
+    {
+     "hex": "#E76F6F",
+     "area": 0.0163,
+     "L": 0.6838,
+     "C": 0.1499,
+     "H": 21.9
+    }
+   ],
+   "paper": "#DCDCDC",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#FD0808",
+     "area": 0.2019
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.5384,
+     "ink": 0.1621,
+     "primary": 0.2019,
+     "secondary": 0.0,
+     "other": 0.0976
+    },
+    "primaryAs": "unknown",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18486",
+   "title": "Der Sommer in Stuttgart 2025",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "H A N D",
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/der-sommer-in-stuttgart-2025/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FCFEFC",
+     "area": 0.4462,
+     "L": 0.9945,
+     "C": 0.0034,
+     "H": 151.3
+    },
+    {
+     "hex": "#070AFD",
+     "area": 0.2393,
+     "L": 0.4534,
+     "C": 0.3084,
+     "H": 264.6
+    },
+    {
+     "hex": "#2DFB28",
+     "area": 0.1488,
+     "L": 0.859,
+     "C": 0.2792,
+     "H": 142.5
+    },
+    {
+     "hex": "#00BE06",
+     "area": 0.0708,
+     "L": 0.6933,
+     "C": 0.2349,
+     "H": 142.6
+    },
+    {
+     "hex": "#007213",
+     "area": 0.0286,
+     "L": 0.4791,
+     "C": 0.1557,
+     "H": 144.0
+    },
+    {
+     "hex": "#AEAFFB",
+     "area": 0.0257,
+     "L": 0.7822,
+     "C": 0.1074,
+     "H": 283.2
+    },
+    {
+     "hex": "#6467F9",
+     "area": 0.0244,
+     "L": 0.5942,
+     "C": 0.2127,
+     "H": 276.7
+    },
+    {
+     "hex": "#001A07",
+     "area": 0.0163,
+     "L": 0.1906,
+     "C": 0.0509,
+     "H": 150.4
+    }
+   ],
+   "paper": "#FCFEFC",
+   "ink": "#001A07",
+   "accents": [
+    {
+     "hex": "#070AFD",
+     "area": 0.2894
+    },
+    {
+     "hex": "#2DFB28",
+     "area": 0.2482
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4462,
+     "ink": 0.0163,
+     "primary": 0.2894,
+     "secondary": 0.2482,
+     "other": 0.0
+    },
+    "primaryAs": "surface",
+    "ink": "colored",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18484",
+   "title": "Fünf Freunde",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "PARAT.cc",
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/fuenf-freunde/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFD",
+     "area": 0.3314,
+     "L": 0.9961,
+     "C": 0.0004,
+     "H": 67.9
+    },
+    {
+     "hex": "#0135C1",
+     "area": 0.2924,
+     "L": 0.4166,
+     "C": 0.2204,
+     "H": 263.5
+    },
+    {
+     "hex": "#01162B",
+     "area": 0.1588,
+     "L": 0.1974,
+     "C": 0.0509,
+     "H": 249.3
+    },
+    {
+     "hex": "#AE612E",
+     "area": 0.1149,
+     "L": 0.5721,
+     "C": 0.1193,
+     "H": 51.4
+    },
+    {
+     "hex": "#032676",
+     "area": 0.0431,
+     "L": 0.3084,
+     "C": 0.1428,
+     "H": 262.8
+    },
+    {
+     "hex": "#DCC7BC",
+     "area": 0.0295,
+     "L": 0.8456,
+     "C": 0.0281,
+     "H": 49.6
+    },
+    {
+     "hex": "#C99674",
+     "area": 0.0245,
+     "L": 0.7131,
+     "C": 0.0774,
+     "H": 55.1
+    },
+    {
+     "hex": "#5575D0",
+     "area": 0.0054,
+     "L": 0.5826,
+     "C": 0.1449,
+     "H": 267.2
+    }
+   ],
+   "paper": "#FEFEFD",
+   "ink": "#01162B",
+   "accents": [
+    {
+     "hex": "#0135C1",
+     "area": 0.3355
+    },
+    {
+     "hex": "#AE612E",
+     "area": 0.1394
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.3314,
+     "ink": 0.1588,
+     "primary": 0.3355,
+     "secondary": 0.1394,
+     "other": 0.0349
+    },
+    "primaryAs": "surface",
+    "ink": "colored",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18464",
+   "title": "Anna Fasshauer: Done!",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Balmer Hählen",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/anna-fasshauer-done/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#F20D09",
+     "area": 0.5909,
+     "L": 0.6057,
+     "C": 0.2449,
+     "H": 29.1
+    },
+    {
+     "hex": "#BBACA7",
+     "area": 0.1075,
+     "L": 0.7564,
+     "C": 0.0185,
+     "H": 41.5
+    },
+    {
+     "hex": "#9A1010",
+     "area": 0.066,
+     "L": 0.4374,
+     "C": 0.1693,
+     "H": 27.9
+    },
+    {
+     "hex": "#988581",
+     "area": 0.0609,
+     "L": 0.6327,
+     "C": 0.0247,
+     "H": 31.1
+    },
+    {
+     "hex": "#100909",
+     "area": 0.0562,
+     "L": 0.15,
+     "C": 0.0129,
+     "H": 22.6
+    },
+    {
+     "hex": "#57514F",
+     "area": 0.0533,
+     "L": 0.4402,
+     "C": 0.0089,
+     "H": 35.8
+    },
+    {
+     "hex": "#520D0D",
+     "area": 0.0501,
+     "L": 0.2875,
+     "C": 0.1003,
+     "H": 26.1
+    },
+    {
+     "hex": "#03FB1D",
+     "area": 0.0151,
+     "L": 0.8566,
+     "C": 0.2868,
+     "H": 142.9
+    }
+   ],
+   "paper": "#F20D09",
+   "ink": "#100909",
+   "accents": [
+    {
+     "hex": "#F20D09",
+     "area": 0.707
+    },
+    {
+     "hex": "#03FB1D",
+     "area": 0.0151
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0562,
+     "primary": 0.707,
+     "secondary": 0.0151,
+     "other": 0.2217
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-18397",
+   "title": "100 Beste Plagiate – Geschichte kopiert sich",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Roland Radschopf / Florian Kowatz",
+   "award": "100 Beste Plakate 2025（オーストリア）",
+   "url": "https://100-beste-plakate.de/plakate/100-beste-plagiate-geschichte-kopiert-sich/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.4314,
+     "L": 0.9971,
+     "C": 0.0001,
+     "H": 357.8
+    },
+    {
+     "hex": "#E696AC",
+     "area": 0.2804,
+     "L": 0.7596,
+     "C": 0.0988,
+     "H": 1.6
+    },
+    {
+     "hex": "#020202",
+     "area": 0.1223,
+     "L": 0.0862,
+     "C": 0.0001,
+     "H": 89.2
+    },
+    {
+     "hex": "#161614",
+     "area": 0.0624,
+     "L": 0.2004,
+     "C": 0.0045,
+     "H": 105.1
+    },
+    {
+     "hex": "#C77B90",
+     "area": 0.0375,
+     "L": 0.6694,
+     "C": 0.0973,
+     "H": 1.8
+    },
+    {
+     "hex": "#C4BFC0",
+     "area": 0.0243,
+     "L": 0.8083,
+     "C": 0.0067,
+     "H": 359.2
+    },
+    {
+     "hex": "#868485",
+     "area": 0.021,
+     "L": 0.6161,
+     "C": 0.0019,
+     "H": 0.6
+    },
+    {
+     "hex": "#524E4F",
+     "area": 0.0207,
+     "L": 0.428,
+     "C": 0.0048,
+     "H": 3.7
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#020202",
+   "accents": [
+    {
+     "hex": "#E696AC",
+     "area": 0.3179
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4314,
+     "ink": 0.1223,
+     "primary": 0.3179,
+     "secondary": 0.0,
+     "other": 0.1284
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18584",
+   "title": "Oliver Ressler",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Claudiabasel Grafik + Interaktion",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/oliver-ressler/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FE0219",
+     "area": 0.729,
+     "L": 0.6264,
+     "C": 0.2551,
+     "H": 27.5
+    },
+    {
+     "hex": "#FCFBFB",
+     "area": 0.0962,
+     "L": 0.9894,
+     "C": 0.0004,
+     "H": 20.7
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0557,
+     "L": 0.0309,
+     "C": 0.0013,
+     "H": 347.4
+    },
+    {
+     "hex": "#D2B5B7",
+     "area": 0.0322,
+     "L": 0.7988,
+     "C": 0.0328,
+     "H": 14.9
+    },
+    {
+     "hex": "#828080",
+     "area": 0.0247,
+     "L": 0.6008,
+     "C": 0.0026,
+     "H": 13.6
+    },
+    {
+     "hex": "#1E0E0E",
+     "area": 0.0246,
+     "L": 0.1859,
+     "C": 0.0271,
+     "H": 17.8
+    },
+    {
+     "hex": "#4D3331",
+     "area": 0.0206,
+     "L": 0.3512,
+     "C": 0.0373,
+     "H": 23.7
+    },
+    {
+     "hex": "#AA0D19",
+     "area": 0.0171,
+     "L": 0.4683,
+     "C": 0.1838,
+     "H": 26.0
+    }
+   ],
+   "paper": "#FCFBFB",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#FE0219",
+     "area": 0.7461
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0962,
+     "ink": 0.0557,
+     "primary": 0.7461,
+     "secondary": 0.0,
+     "other": 0.102
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18545",
+   "title": "Saison 2025/26",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Studio Nicolas Schaltegger/DNA.work",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/saison-2025-26/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FE5201",
+     "area": 0.7691,
+     "L": 0.6707,
+     "C": 0.2185,
+     "H": 38.2
+    },
+    {
+     "hex": "#C1C4C8",
+     "area": 0.1525,
+     "L": 0.8183,
+     "C": 0.007,
+     "H": 263.7
+    },
+    {
+     "hex": "#E97644",
+     "area": 0.042,
+     "L": 0.6904,
+     "C": 0.1566,
+     "H": 43.1
+    },
+    {
+     "hex": "#D0A796",
+     "area": 0.0364,
+     "L": 0.761,
+     "C": 0.0541,
+     "H": 43.4
+    }
+   ],
+   "paper": "#C1C4C8",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#FE5201",
+     "area": 0.8111
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.1525,
+     "ink": 0.0,
+     "primary": 0.8111,
+     "secondary": 0.0,
+     "other": 0.0364
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18488",
+   "title": "Rathausgalerie",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "PARAT.cc",
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/rathausgalerie/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#EDEDED",
+     "area": 0.8107,
+     "L": 0.9454,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#030303",
+     "area": 0.0439,
+     "L": 0.0955,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#A8A8A8",
+     "area": 0.0266,
+     "L": 0.7321,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0257,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#D0D0D0",
+     "area": 0.0244,
+     "L": 0.8588,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#4A4A4A",
+     "area": 0.0236,
+     "L": 0.4077,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#777777",
+     "area": 0.0235,
+     "L": 0.5707,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#212121",
+     "area": 0.0216,
+     "L": 0.2471,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#EDEDED",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.8107,
+     "ink": 0.0257,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1636
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18478",
+   "title": "Hello Image",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "strobo B M",
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/hello-image/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.4517,
+     "L": 0.9991,
+     "C": 0.0,
+     "H": 113.3
+    },
+    {
+     "hex": "#28C558",
+     "area": 0.1473,
+     "L": 0.7228,
+     "C": 0.1961,
+     "H": 148.1
+    },
+    {
+     "hex": "#1D1D1C",
+     "area": 0.1271,
+     "L": 0.2316,
+     "C": 0.0022,
+     "H": 109.9
+    },
+    {
+     "hex": "#E0E1E1",
+     "area": 0.1139,
+     "L": 0.9101,
+     "C": 0.0011,
+     "H": 178.6
+    },
+    {
+     "hex": "#C3C7C7",
+     "area": 0.0813,
+     "L": 0.8274,
+     "C": 0.0046,
+     "H": 185.4
+    },
+    {
+     "hex": "#6A726E",
+     "area": 0.0308,
+     "L": 0.5437,
+     "C": 0.0106,
+     "H": 165.9
+    },
+    {
+     "hex": "#9B9D9E",
+     "area": 0.0251,
+     "L": 0.6947,
+     "C": 0.0026,
+     "H": 231.1
+    },
+    {
+     "hex": "#3E4143",
+     "area": 0.0228,
+     "L": 0.3736,
+     "C": 0.0049,
+     "H": 239.6
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#1D1D1C",
+   "accents": [
+    {
+     "hex": "#28C558",
+     "area": 0.1473
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4517,
+     "ink": 0.1271,
+     "primary": 0.1473,
+     "secondary": 0.0,
+     "other": 0.2739
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18461",
+   "title": "GDC Award 25",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Balmer Hählen",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/gdc-award-25/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#000000",
+     "area": 0.3646,
+     "L": 0.0075,
+     "C": 0.0007,
+     "H": 292.7
+    },
+    {
+     "hex": "#353CD2",
+     "area": 0.2992,
+     "L": 0.4626,
+     "C": 0.2237,
+     "H": 271.5
+    },
+    {
+     "hex": "#01F150",
+     "area": 0.1696,
+     "L": 0.8331,
+     "C": 0.2549,
+     "H": 145.9
+    },
+    {
+     "hex": "#F0F1F0",
+     "area": 0.0417,
+     "L": 0.9572,
+     "C": 0.0011,
+     "H": 157.6
+    },
+    {
+     "hex": "#17BC4C",
+     "area": 0.0332,
+     "L": 0.6942,
+     "C": 0.198,
+     "H": 147.5
+    },
+    {
+     "hex": "#32654F",
+     "area": 0.0315,
+     "L": 0.4635,
+     "C": 0.066,
+     "H": 163.4
+    },
+    {
+     "hex": "#142132",
+     "area": 0.0314,
+     "L": 0.2443,
+     "C": 0.0373,
+     "H": 255.4
+    },
+    {
+     "hex": "#87928E",
+     "area": 0.0288,
+     "L": 0.6489,
+     "C": 0.0136,
+     "H": 171.3
+    }
+   ],
+   "paper": "#F0F1F0",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#353CD2",
+     "area": 0.2992
+    },
+    {
+     "hex": "#01F150",
+     "area": 0.2343
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0417,
+     "ink": 0.3646,
+     "primary": 0.2992,
+     "secondary": 0.2343,
+     "other": 0.0602
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18426",
+   "title": "Heim Test, test Heim",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Ltd. Ltd.",
+   "award": "100 Beste Plakate 2025（オーストリア）",
+   "url": "https://100-beste-plakate.de/plakate/heim-test-test-heim/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.2503,
+     "L": 0.9979,
+     "C": 0.0002,
+     "H": 43.2
+    },
+    {
+     "hex": "#1A1918",
+     "area": 0.1899,
+     "L": 0.2132,
+     "C": 0.0026,
+     "H": 21.7
+    },
+    {
+     "hex": "#8C8383",
+     "area": 0.249,
+     "L": 0.6174,
+     "C": 0.0107,
+     "H": 18.8
+    },
+    {
+     "hex": "#190103",
+     "area": 0.1318,
+     "L": 0.1387,
+     "C": 0.0517,
+     "H": 15.7
+    },
+    {
+     "hex": "#FB1A17",
+     "area": 0.1182,
+     "L": 0.6266,
+     "C": 0.2476,
+     "H": 28.8
+    },
+    {
+     "hex": "#554442",
+     "area": 0.0321,
+     "L": 0.4046,
+     "C": 0.0243,
+     "H": 24.2
+    },
+    {
+     "hex": "#D2BFBE",
+     "area": 0.0285,
+     "L": 0.8207,
+     "C": 0.0218,
+     "H": 20.5
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#190103",
+   "accents": [
+    {
+     "hex": "#FB1A17",
+     "area": 0.1182
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.2503,
+     "ink": 0.1318,
+     "primary": 0.1182,
+     "secondary": 0.0,
+     "other": 0.4997
+    },
+    "primaryAs": "unknown",
+    "ink": "colored",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18380",
+   "title": "Kein Kino Lecture Series FS25",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Abhash Mittal",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/kein-kino-lecture-series-fs25/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FEFEFD",
+     "area": 0.5414,
+     "L": 0.996,
+     "C": 0.0003,
+     "H": 133.6
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1517,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#D4DCD1",
+     "area": 0.0618,
+     "L": 0.8843,
+     "C": 0.0168,
+     "H": 136.9
+    },
+    {
+     "hex": "#050505",
+     "area": 0.0538,
+     "L": 0.1141,
+     "C": 0.0,
+     "H": 316.7
+    },
+    {
+     "hex": "#B3A8B1",
+     "area": 0.0535,
+     "L": 0.7441,
+     "C": 0.0171,
+     "H": 334.0
+    },
+    {
+     "hex": "#807E81",
+     "area": 0.0477,
+     "L": 0.5962,
+     "C": 0.0038,
+     "H": 312.0
+    },
+    {
+     "hex": "#292929",
+     "area": 0.046,
+     "L": 0.2816,
+     "C": 0.0001,
+     "H": 307.2
+    },
+    {
+     "hex": "#555556",
+     "area": 0.044,
+     "L": 0.4499,
+     "C": 0.0017,
+     "H": 271.3
+    }
+   ],
+   "paper": "#FEFEFD",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.5414,
+     "ink": 0.1517,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.3069
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18665",
+   "title": "Weekend en fanfare",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Atelier BLVDR",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/weekend-en-fanfare/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.3556,
+     "L": 0.9968,
+     "C": 0.0004,
+     "H": 21.8
+    },
+    {
+     "hex": "#FB520B",
+     "area": 0.2255,
+     "L": 0.6666,
+     "C": 0.2153,
+     "H": 37.9
+    },
+    {
+     "hex": "#C597CD",
+     "area": 0.1507,
+     "L": 0.7369,
+     "C": 0.0927,
+     "H": 321.4
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1003,
+     "L": 0.023,
+     "C": 0.0016,
+     "H": 322.5
+    },
+    {
+     "hex": "#492319",
+     "area": 0.0586,
+     "L": 0.3069,
+     "C": 0.0611,
+     "H": 35.6
+    },
+    {
+     "hex": "#9A3407",
+     "area": 0.0386,
+     "L": 0.4685,
+     "C": 0.1441,
+     "H": 39.4
+    },
+    {
+     "hex": "#ECC0B3",
+     "area": 0.0356,
+     "L": 0.8427,
+     "C": 0.0536,
+     "H": 36.7
+    },
+    {
+     "hex": "#6B5B6A",
+     "area": 0.0352,
+     "L": 0.4929,
+     "C": 0.0294,
+     "H": 329.0
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#FB520B",
+     "area": 0.3227
+    },
+    {
+     "hex": "#C597CD",
+     "area": 0.1507
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.3556,
+     "ink": 0.1003,
+     "primary": 0.3227,
+     "secondary": 0.1507,
+     "other": 0.0707
+    },
+    "primaryAs": "unknown",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18663",
+   "title": "Widerstand",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Larissa Tanya Hoppeler",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/widerstand/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#D7FF01",
+     "area": 0.6775,
+     "L": 0.9375,
+     "C": 0.2237,
+     "H": 120.5
+    },
+    {
+     "hex": "#4901FE",
+     "area": 0.2458,
+     "L": 0.4794,
+     "C": 0.2976,
+     "H": 276.4
+    },
+    {
+     "hex": "#93827B",
+     "area": 0.0218,
+     "L": 0.6201,
+     "C": 0.0228,
+     "H": 45.1
+    },
+    {
+     "hex": "#C1D42C",
+     "area": 0.0162,
+     "L": 0.8276,
+     "C": 0.1779,
+     "H": 116.2
+    },
+    {
+     "hex": "#7C5AA4",
+     "area": 0.0148,
+     "L": 0.5334,
+     "C": 0.1182,
+     "H": 303.7
+    },
+    {
+     "hex": "#5E29D7",
+     "area": 0.0104,
+     "L": 0.4743,
+     "C": 0.2386,
+     "H": 287.0
+    },
+    {
+     "hex": "#AEB24C",
+     "area": 0.0077,
+     "L": 0.7393,
+     "C": 0.1245,
+     "H": 110.8
+    },
+    {
+     "hex": "#A19A63",
+     "area": 0.0059,
+     "L": 0.6799,
+     "C": 0.0753,
+     "H": 102.3
+    }
+   ],
+   "paper": "#D7FF01",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#D7FF01",
+     "area": 0.6937
+    },
+    {
+     "hex": "#4901FE",
+     "area": 0.2458
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0,
+     "primary": 0.6937,
+     "secondary": 0.2458,
+     "other": 0.0605
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-18647",
+   "title": "Start in 1 Minute",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Carina Güttler",
+   "award": "100 Beste Plakate 2025（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/start-in-1-minute/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#D0CECC",
+     "area": 0.449,
+     "L": 0.8532,
+     "C": 0.003,
+     "H": 83.6
+    },
+    {
+     "hex": "#030200",
+     "area": 0.2071,
+     "L": 0.0885,
+     "C": 0.0154,
+     "H": 93.7
+    },
+    {
+     "hex": "#5A4E50",
+     "area": 0.0857,
+     "L": 0.4363,
+     "C": 0.0168,
+     "H": 4.2
+    },
+    {
+     "hex": "#BDACAF",
+     "area": 0.0833,
+     "L": 0.7599,
+     "C": 0.0204,
+     "H": 5.5
+    },
+    {
+     "hex": "#44302C",
+     "area": 0.0796,
+     "L": 0.3299,
+     "C": 0.0302,
+     "H": 30.9
+    },
+    {
+     "hex": "#9A8E8B",
+     "area": 0.0327,
+     "L": 0.6558,
+     "C": 0.0157,
+     "H": 30.7
+    },
+    {
+     "hex": "#191718",
+     "area": 0.0314,
+     "L": 0.2072,
+     "C": 0.0039,
+     "H": 355.1
+    },
+    {
+     "hex": "#7D6D69",
+     "area": 0.0312,
+     "L": 0.5481,
+     "C": 0.0216,
+     "H": 34.1
+    }
+   ],
+   "paper": "#D0CECC",
+   "ink": "#030200",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.449,
+     "ink": 0.2071,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.3439
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18641",
+   "title": "Weltformat Graphic Design Festival 2025",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "kollygujer",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/weltformat-graphic-design-festival-2025/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#D7D5D4",
+     "area": 0.2954,
+     "L": 0.8743,
+     "C": 0.0023,
+     "H": 36.5
+    },
+    {
+     "hex": "#FEFEFE",
+     "area": 0.2212,
+     "L": 0.9967,
+     "C": 0.0,
+     "H": 99.1
+    },
+    {
+     "hex": "#FC4507",
+     "area": 0.2141,
+     "L": 0.6562,
+     "C": 0.2262,
+     "H": 35.3
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1209,
+     "L": 0.0139,
+     "C": 0.0007,
+     "H": 353.1
+    },
+    {
+     "hex": "#AEA39F",
+     "area": 0.0595,
+     "L": 0.7229,
+     "C": 0.0147,
+     "H": 38.1
+    },
+    {
+     "hex": "#311F19",
+     "area": 0.0326,
+     "L": 0.2609,
+     "C": 0.0312,
+     "H": 39.6
+    },
+    {
+     "hex": "#676564",
+     "area": 0.0283,
+     "L": 0.5085,
+     "C": 0.0027,
+     "H": 38.0
+    },
+    {
+     "hex": "#B03206",
+     "area": 0.028,
+     "L": 0.5054,
+     "C": 0.1684,
+     "H": 36.3
+    }
+   ],
+   "paper": "#D7D5D4",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#FC4507",
+     "area": 0.2421
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.2954,
+     "ink": 0.1209,
+     "primary": 0.2421,
+     "secondary": 0.0,
+     "other": 0.3416
+    },
+    "primaryAs": "unknown",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18602",
+   "title": "Umdenken",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Troxler Niklaus",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/umdenken/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#009FE3",
+     "area": 0.4877,
+     "L": 0.6668,
+     "C": 0.1473,
+     "H": 237.8
+    },
+    {
+     "hex": "#FFFFFF",
+     "area": 0.4622,
+     "L": 0.9992,
+     "C": 0.0001,
+     "H": 175.8
+    },
+    {
+     "hex": "#4DB9EA",
+     "area": 0.0126,
+     "L": 0.7442,
+     "C": 0.1202,
+     "H": 231.0
+    },
+    {
+     "hex": "#E0F2F9",
+     "area": 0.0122,
+     "L": 0.9491,
+     "C": 0.0219,
+     "H": 224.9
+    },
+    {
+     "hex": "#B8E2F5",
+     "area": 0.0111,
+     "L": 0.8885,
+     "C": 0.0513,
+     "H": 227.1
+    },
+    {
+     "hex": "#77C9EE",
+     "area": 0.0142,
+     "L": 0.7965,
+     "C": 0.0957,
+     "H": 228.9
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#009FE3",
+     "area": 0.4877
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4622,
+     "ink": 0.0,
+     "primary": 0.4877,
+     "secondary": 0.0,
+     "other": 0.0501
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-18389",
+   "title": "Théâtre Kleber Méleau",
+   "kind": "poster",
+   "w": 0.9,
+   "year": 2025,
+   "author": "Atelier Cocchi",
+   "award": "100 Beste Plakate 2025（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/theatre-kleber-meleau/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#BF8C5B",
+     "area": 0.702,
+     "L": 0.6795,
+     "C": 0.0895,
+     "H": 64.5
+    },
+    {
+     "hex": "#DBFB00",
+     "area": 0.2269,
+     "L": 0.9314,
+     "C": 0.2181,
+     "H": 118.6
+    },
+    {
+     "hex": "#C6A741",
+     "area": 0.0216,
+     "L": 0.7374,
+     "C": 0.1247,
+     "H": 92.3
+    },
+    {
+     "hex": "#CFCB25",
+     "area": 0.0186,
+     "L": 0.819,
+     "C": 0.1682,
+     "H": 107.9
+    },
+    {
+     "hex": "#CAB934",
+     "area": 0.0176,
+     "L": 0.7774,
+     "C": 0.1465,
+     "H": 101.5
+    },
+    {
+     "hex": "#D6E611",
+     "area": 0.0133,
+     "L": 0.8828,
+     "C": 0.1974,
+     "H": 114.8
+    }
+   ],
+   "paper": "#BF8C5B",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#BF8C5B",
+     "area": 0.702
+    },
+    {
+     "hex": "#DBFB00",
+     "area": 0.2631
+    },
+    {
+     "hex": "#C6A741",
+     "area": 0.0216
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0,
+     "primary": 0.702,
+     "secondary": 0.2631,
+     "other": 0.0349
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-17473",
+   "title": "Tschicholds bibliotheek uitgepakt",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Federico Barbon Studio",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/tschicholds-bibliotheek-uitgepakt/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FDE701",
+     "area": 0.5812,
+     "L": 0.9181,
+     "C": 0.1926,
+     "H": 102.6
+    },
+    {
+     "hex": "#C5B60B",
+     "area": 0.1101,
+     "L": 0.7638,
+     "C": 0.1591,
+     "H": 103.3
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1074,
+     "L": 0.0256,
+     "C": 0.0034,
+     "H": 280.6
+    },
+    {
+     "hex": "#E2D008",
+     "area": 0.0645,
+     "L": 0.8446,
+     "C": 0.1766,
+     "H": 103.1
+    },
+    {
+     "hex": "#958A09",
+     "area": 0.0496,
+     "L": 0.6229,
+     "C": 0.1291,
+     "H": 103.3
+    },
+    {
+     "hex": "#403B09",
+     "area": 0.044,
+     "L": 0.3476,
+     "C": 0.067,
+     "H": 103.8
+    },
+    {
+     "hex": "#121105",
+     "area": 0.0223,
+     "L": 0.1739,
+     "C": 0.0233,
+     "H": 102.0
+    },
+    {
+     "hex": "#68600B",
+     "area": 0.0209,
+     "L": 0.4828,
+     "C": 0.0977,
+     "H": 103.6
+    }
+   ],
+   "paper": "#FDE701",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#FDE701",
+     "area": 0.8703
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.1074,
+     "primary": 0.8703,
+     "secondary": 0.0,
+     "other": 0.0223
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-17468",
+   "title": "Further Reading 2024",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Johann Jacoby / Mark van Leeuwen",
+   "award": "100 Beste Plakate 2024（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/further-reading-2024/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#B2B2B2",
+     "area": 0.5547,
+     "L": 0.7625,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1627,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#909090",
+     "area": 0.0638,
+     "L": 0.6527,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#737373",
+     "area": 0.0571,
+     "L": 0.5548,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#020202",
+     "area": 0.0539,
+     "L": 0.0904,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#131313",
+     "area": 0.0392,
+     "L": 0.1886,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#525252",
+     "area": 0.0367,
+     "L": 0.438,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#343434",
+     "area": 0.0318,
+     "L": 0.3249,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#B2B2B2",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.5547,
+     "ink": 0.1627,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2826
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17458",
+   "title": "Hilfe, ich erbe!",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Studio Daniel Peter / Kolb Alice",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/hilfe-ich-erbe/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#0305E4",
+     "area": 0.3577,
+     "L": 0.4176,
+     "C": 0.286,
+     "H": 264.4
+    },
+    {
+     "hex": "#FEFDFE",
+     "area": 0.3367,
+     "L": 0.9951,
+     "C": 0.0012,
+     "H": 328.4
+    },
+    {
+     "hex": "#F51E58",
+     "area": 0.0826,
+     "L": 0.6254,
+     "C": 0.2385,
+     "H": 14.8
+    },
+    {
+     "hex": "#06034C",
+     "area": 0.0719,
+     "L": 0.1979,
+     "C": 0.1236,
+     "H": 269.1
+    },
+    {
+     "hex": "#E7C4E2",
+     "area": 0.0483,
+     "L": 0.8598,
+     "C": 0.0558,
+     "H": 331.3
+    },
+    {
+     "hex": "#060598",
+     "area": 0.0438,
+     "L": 0.3117,
+     "C": 0.2087,
+     "H": 265.4
+    },
+    {
+     "hex": "#FB7BA2",
+     "area": 0.0331,
+     "L": 0.7396,
+     "C": 0.1603,
+     "H": 2.6
+    },
+    {
+     "hex": "#837FEA",
+     "area": 0.0259,
+     "L": 0.6495,
+     "C": 0.1562,
+     "H": 282.8
+    }
+   ],
+   "paper": "#FEFDFE",
+   "ink": "#06034C",
+   "accents": [
+    {
+     "hex": "#0305E4",
+     "area": 0.4274
+    },
+    {
+     "hex": "#F51E58",
+     "area": 0.1157
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.3367,
+     "ink": 0.0719,
+     "primary": 0.4274,
+     "secondary": 0.1157,
+     "other": 0.0483
+    },
+    "primaryAs": "unknown",
+    "ink": "colored",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17450",
+   "title": "Strobo Party",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Your Standard Agency",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/strobo-party/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#001100",
+     "area": 0.5249,
+     "L": 0.1559,
+     "C": 0.0513,
+     "H": 142.6
+    },
+    {
+     "hex": "#01F201",
+     "area": 0.1631,
+     "L": 0.8338,
+     "C": 0.2835,
+     "H": 142.5
+    },
+    {
+     "hex": "#01D502",
+     "area": 0.0601,
+     "L": 0.756,
+     "C": 0.2569,
+     "H": 142.5
+    },
+    {
+     "hex": "#02B102",
+     "area": 0.0578,
+     "L": 0.6598,
+     "C": 0.2239,
+     "H": 142.5
+    },
+    {
+     "hex": "#022902",
+     "area": 0.0529,
+     "L": 0.2437,
+     "C": 0.0782,
+     "H": 142.8
+    },
+    {
+     "hex": "#028D03",
+     "area": 0.0485,
+     "L": 0.5564,
+     "C": 0.1884,
+     "H": 142.5
+    },
+    {
+     "hex": "#026903",
+     "area": 0.047,
+     "L": 0.4504,
+     "C": 0.1517,
+     "H": 142.6
+    },
+    {
+     "hex": "#024703",
+     "area": 0.0458,
+     "L": 0.3451,
+     "C": 0.1147,
+     "H": 142.6
+    }
+   ],
+   "paper": "#001100",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#01F201",
+     "area": 0.4752
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.5249,
+     "ink": 0.0,
+     "primary": 0.4752,
+     "secondary": 0.0,
+     "other": 0.0
+    },
+    "primaryAs": "text",
+    "ink": "none",
+    "ground": "dark"
+   }
+  },
+  {
+   "id": "bp-17442",
+   "title": "Institut fuer Zukunft – Programmplakate",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Jim Kühnel",
+   "award": "100 Beste Plakate 2024（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/institut-fuer-zukunft-programmplakate/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.3826,
+     "L": 0.9967,
+     "C": 0.0,
+     "H": 130.7
+    },
+    {
+     "hex": "#DFDFDF",
+     "area": 0.2117,
+     "L": 0.9032,
+     "C": 0.0003,
+     "H": 159.2
+    },
+    {
+     "hex": "#AFAFAF",
+     "area": 0.1125,
+     "L": 0.7553,
+     "C": 0.0004,
+     "H": 155.8
+    },
+    {
+     "hex": "#726860",
+     "area": 0.067,
+     "L": 0.5246,
+     "C": 0.0183,
+     "H": 60.2
+    },
+    {
+     "hex": "#958E8C",
+     "area": 0.0645,
+     "L": 0.6529,
+     "C": 0.0094,
+     "H": 39.4
+    },
+    {
+     "hex": "#26292A",
+     "area": 0.0592,
+     "L": 0.2781,
+     "C": 0.0045,
+     "H": 237.4
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0554,
+     "L": 0.0131,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#454646",
+     "area": 0.0471,
+     "L": 0.3928,
+     "C": 0.0013,
+     "H": 200.9
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.3826,
+     "ink": 0.0554,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.562
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17560",
+   "title": "Neue Musik – Mono C Silva",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Claudiabasel Grafik + Interaktion",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/neue-musik-mono-c-silva/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#7E0D70",
+     "area": 0.3172,
+     "L": 0.4132,
+     "C": 0.1747,
+     "H": 334.4
+    },
+    {
+     "hex": "#98989A",
+     "area": 0.2178,
+     "L": 0.6799,
+     "C": 0.0037,
+     "H": 280.5
+    },
+    {
+     "hex": "#FCFCFC",
+     "area": 0.197,
+     "L": 0.99,
+     "C": 0.0004,
+     "H": 330.3
+    },
+    {
+     "hex": "#D21AB8",
+     "area": 0.1214,
+     "L": 0.597,
+     "C": 0.2533,
+     "H": 335.6
+    },
+    {
+     "hex": "#972688",
+     "area": 0.0543,
+     "L": 0.4845,
+     "C": 0.1821,
+     "H": 334.2
+    },
+    {
+     "hex": "#D3CED3",
+     "area": 0.0522,
+     "L": 0.8569,
+     "C": 0.0079,
+     "H": 325.7
+    },
+    {
+     "hex": "#90678C",
+     "area": 0.0237,
+     "L": 0.5681,
+     "C": 0.0749,
+     "H": 329.5
+    },
+    {
+     "hex": "#E18FD4",
+     "area": 0.0164,
+     "L": 0.7548,
+     "C": 0.133,
+     "H": 332.3
+    }
+   ],
+   "paper": "#FCFCFC",
+   "ink": "#90678C",
+   "accents": [
+    {
+     "hex": "#7E0D70",
+     "area": 0.5093
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.197,
+     "ink": 0.0237,
+     "primary": 0.5093,
+     "secondary": 0.0,
+     "other": 0.27
+    },
+    "primaryAs": "unknown",
+    "ink": "colored",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17556",
+   "title": "PIF! PAF! PUF! Boxmeeting Aarau",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "zeitgeist",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/pif-paf-puf-boxmeeting-aarau/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.5799,
+     "L": 0.9982,
+     "C": 0.0,
+     "H": 108.5
+    },
+    {
+     "hex": "#000106",
+     "area": 0.2906,
+     "L": 0.0736,
+     "C": 0.0269,
+     "H": 260.5
+    },
+    {
+     "hex": "#6A6A6C",
+     "area": 0.0276,
+     "L": 0.5246,
+     "C": 0.0033,
+     "H": 286.3
+    },
+    {
+     "hex": "#DBDBDB",
+     "area": 0.0263,
+     "L": 0.8906,
+     "C": 0.0003,
+     "H": 286.1
+    },
+    {
+     "hex": "#B7B7B7",
+     "area": 0.0236,
+     "L": 0.779,
+     "C": 0.0009,
+     "H": 288.0
+    },
+    {
+     "hex": "#8B8B8D",
+     "area": 0.018,
+     "L": 0.6386,
+     "C": 0.0024,
+     "H": 287.9
+    },
+    {
+     "hex": "#141519",
+     "area": 0.0176,
+     "L": 0.1953,
+     "C": 0.0083,
+     "H": 283.3
+    },
+    {
+     "hex": "#3A3A3D",
+     "area": 0.0164,
+     "L": 0.3488,
+     "C": 0.0055,
+     "H": 284.4
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#000106",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.5799,
+     "ink": 0.2906,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1295
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17545",
+   "title": "Contrechamps",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Neo Neo / Z1 Studio",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/contrechamps/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#E3DFD3",
+     "area": 0.6546,
+     "L": 0.9025,
+     "C": 0.0155,
+     "H": 89.7
+    },
+    {
+     "hex": "#DAC6B5",
+     "area": 0.0631,
+     "L": 0.8379,
+     "C": 0.032,
+     "H": 62.3
+    },
+    {
+     "hex": "#70706B",
+     "area": 0.0631,
+     "L": 0.5429,
+     "C": 0.0069,
+     "H": 99.8
+    },
+    {
+     "hex": "#52524F",
+     "area": 0.0583,
+     "L": 0.4387,
+     "C": 0.0048,
+     "H": 111.4
+    },
+    {
+     "hex": "#F1692A",
+     "area": 0.0567,
+     "L": 0.68,
+     "C": 0.1827,
+     "H": 42.3
+    },
+    {
+     "hex": "#ED8A5A",
+     "area": 0.0452,
+     "L": 0.7302,
+     "C": 0.1358,
+     "H": 45.9
+    },
+    {
+     "hex": "#E9AA88",
+     "area": 0.0328,
+     "L": 0.7887,
+     "C": 0.0873,
+     "H": 49.4
+    },
+    {
+     "hex": "#A3A29C",
+     "area": 0.0263,
+     "L": 0.7119,
+     "C": 0.0096,
+     "H": 100.5
+    }
+   ],
+   "paper": "#E3DFD3",
+   "ink": "#52524F",
+   "accents": [
+    {
+     "hex": "#F1692A",
+     "area": 0.1347
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.6546,
+     "ink": 0.0583,
+     "primary": 0.1347,
+     "secondary": 0.0,
+     "other": 0.1524
+    },
+    "primaryAs": "text",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17525",
+   "title": "Plattentaufe Hoehn",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Steiner Grafik",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/plattentaufe-hoehn/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.7518,
+     "L": 0.9992,
+     "C": 0.0,
+     "H": 109.6
+    },
+    {
+     "hex": "#1D1D1B",
+     "area": 0.057,
+     "L": 0.2305,
+     "C": 0.0038,
+     "H": 106.7
+    },
+    {
+     "hex": "#2C2C2C",
+     "area": 0.0524,
+     "L": 0.2936,
+     "C": 0.0002,
+     "H": 107.3
+    },
+    {
+     "hex": "#8C8C8B",
+     "area": 0.0377,
+     "L": 0.6396,
+     "C": 0.0016,
+     "H": 107.0
+    },
+    {
+     "hex": "#E2E2E1",
+     "area": 0.0351,
+     "L": 0.9116,
+     "C": 0.0006,
+     "H": 107.1
+    },
+    {
+     "hex": "#C2C2C1",
+     "area": 0.0323,
+     "L": 0.8135,
+     "C": 0.0009,
+     "H": 106.5
+    },
+    {
+     "hex": "#A5A5A4",
+     "area": 0.0298,
+     "L": 0.7214,
+     "C": 0.0013,
+     "H": 106.6
+    },
+    {
+     "hex": "#646462",
+     "area": 0.0038,
+     "L": 0.5017,
+     "C": 0.0024,
+     "H": 108.5
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#1D1D1B",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.7518,
+     "ink": 0.057,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1912
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17512",
+   "title": "Staatstheater Mainz – non-existent",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Neue Gestaltung",
+   "award": "100 Beste Plakate 2024（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/staatstheater-mainz-non-existent/",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.8667,
+     "L": 0.9989,
+     "C": 0.0,
+     "H": 84.8
+    },
+    {
+     "hex": "#1A1917",
+     "area": 0.0421,
+     "L": 0.2124,
+     "C": 0.0041,
+     "H": 86.3
+    },
+    {
+     "hex": "#E1E1E0",
+     "area": 0.0187,
+     "L": 0.9085,
+     "C": 0.0004,
+     "H": 89.5
+    },
+    {
+     "hex": "#BCBCBC",
+     "area": 0.0159,
+     "L": 0.7959,
+     "C": 0.0008,
+     "H": 86.7
+    },
+    {
+     "hex": "#51514F",
+     "area": 0.015,
+     "L": 0.4341,
+     "C": 0.0024,
+     "H": 85.3
+    },
+    {
+     "hex": "#302F2D",
+     "area": 0.0149,
+     "L": 0.3058,
+     "C": 0.0033,
+     "H": 85.6
+    },
+    {
+     "hex": "#989796",
+     "area": 0.0146,
+     "L": 0.6769,
+     "C": 0.0012,
+     "H": 83.3
+    },
+    {
+     "hex": "#737271",
+     "area": 0.012,
+     "L": 0.5534,
+     "C": 0.0018,
+     "H": 82.4
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#1A1917",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.8667,
+     "ink": 0.0421,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0912
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17669",
+   "title": "Meubles Meldem",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Maximage",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/meubles-meldem/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#F54B41",
+     "area": 0.4449,
+     "L": 0.6536,
+     "C": 0.2084,
+     "H": 27.8
+    },
+    {
+     "hex": "#000000",
+     "area": 0.3923,
+     "L": 0.0001,
+     "C": 0.0001,
+     "H": 264.1
+    },
+    {
+     "hex": "#F4F4F4",
+     "area": 0.0885,
+     "L": 0.9664,
+     "C": 0.0,
+     "H": 127.9
+    },
+    {
+     "hex": "#020102",
+     "area": 0.0234,
+     "L": 0.0771,
+     "C": 0.0057,
+     "H": 358.2
+    },
+    {
+     "hex": "#4D4746",
+     "area": 0.0139,
+     "L": 0.4044,
+     "C": 0.0085,
+     "H": 25.2
+    },
+    {
+     "hex": "#271C1B",
+     "area": 0.0132,
+     "L": 0.2385,
+     "C": 0.0176,
+     "H": 25.5
+    },
+    {
+     "hex": "#9E9E9E",
+     "area": 0.0128,
+     "L": 0.6977,
+     "C": 0.0,
+     "H": 228.7
+    },
+    {
+     "hex": "#B23831",
+     "area": 0.011,
+     "L": 0.5203,
+     "C": 0.1594,
+     "H": 27.5
+    }
+   ],
+   "paper": "#F4F4F4",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#F54B41",
+     "area": 0.4449
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0885,
+     "ink": 0.3923,
+     "primary": 0.4449,
+     "secondary": 0.0,
+     "other": 0.0743
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17651",
+   "title": "Who brings the Cake? Wer bringt den Kuchen?",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Lucia Schmuck / Elisabeth Thoma",
+   "award": "100 Beste Plakate 2024（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/who-brings-the-cake-wer-bringt-den-kuchen/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#44150E",
+     "area": 0.7473,
+     "L": 0.2703,
+     "C": 0.0744,
+     "H": 31.5
+    },
+    {
+     "hex": "#6632D6",
+     "area": 0.1094,
+     "L": 0.4908,
+     "C": 0.2299,
+     "H": 289.6
+    },
+    {
+     "hex": "#4A1E40",
+     "area": 0.0477,
+     "L": 0.3121,
+     "C": 0.0826,
+     "H": 336.2
+    },
+    {
+     "hex": "#522163",
+     "area": 0.0379,
+     "L": 0.3508,
+     "C": 0.1189,
+     "H": 315.9
+    },
+    {
+     "hex": "#5D2AA1",
+     "area": 0.0294,
+     "L": 0.4248,
+     "C": 0.1793,
+     "H": 297.3
+    },
+    {
+     "hex": "#572684",
+     "area": 0.0283,
+     "L": 0.3885,
+     "C": 0.1503,
+     "H": 304.3
+    }
+   ],
+   "paper": "#44150E",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#44150E",
+     "area": 0.7473
+    },
+    {
+     "hex": "#6632D6",
+     "area": 0.1671
+    },
+    {
+     "hex": "#4A1E40",
+     "area": 0.0856
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0,
+     "primary": 0.7473,
+     "secondary": 0.1671,
+     "other": 0.0856
+    },
+    "primaryAs": "unknown",
+    "ink": "none",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-17597",
+   "title": "Collection Insights – Sieben Perspektiven",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Skala Design",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/collection-insights-sieben-perspektiven/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#D4EC01",
+     "area": 0.4293,
+     "L": 0.8929,
+     "C": 0.2057,
+     "H": 117.0
+    },
+    {
+     "hex": "#969695",
+     "area": 0.3699,
+     "L": 0.6717,
+     "C": 0.0016,
+     "H": 113.0
+    },
+    {
+     "hex": "#BCCE29",
+     "area": 0.0534,
+     "L": 0.8102,
+     "C": 0.1748,
+     "H": 116.2
+    },
+    {
+     "hex": "#818F0B",
+     "area": 0.0439,
+     "L": 0.6167,
+     "C": 0.1389,
+     "H": 116.6
+    },
+    {
+     "hex": "#A4B050",
+     "area": 0.0381,
+     "L": 0.727,
+     "C": 0.1218,
+     "H": 115.4
+    },
+    {
+     "hex": "#020202",
+     "area": 0.0242,
+     "L": 0.0866,
+     "C": 0.0005,
+     "H": 264.3
+    },
+    {
+     "hex": "#5B5C53",
+     "area": 0.0215,
+     "L": 0.4717,
+     "C": 0.0147,
+     "H": 115.9
+    },
+    {
+     "hex": "#292A27",
+     "area": 0.0198,
+     "L": 0.2815,
+     "C": 0.0049,
+     "H": 116.4
+    }
+   ],
+   "paper": "#D4EC01",
+   "ink": "#020202",
+   "accents": [
+    {
+     "hex": "#D4EC01",
+     "area": 0.5647
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0242,
+     "primary": 0.5647,
+     "secondary": 0.0,
+     "other": 0.4111
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-17586",
+   "title": "Bieler Baukultur 1910 – 1970",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Jeannottat Dimitri / Marjeta Morinc",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/bieler-baukultur-1910-1970/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#B1B5B6",
+     "area": 0.5632,
+     "L": 0.7702,
+     "C": 0.0043,
+     "H": 215.0
+    },
+    {
+     "hex": "#979A9A",
+     "area": 0.1042,
+     "L": 0.6835,
+     "C": 0.0027,
+     "H": 199.1
+    },
+    {
+     "hex": "#7B7D7B",
+     "area": 0.0883,
+     "L": 0.5874,
+     "C": 0.0027,
+     "H": 147.5
+    },
+    {
+     "hex": "#5E5F5C",
+     "area": 0.069,
+     "L": 0.4827,
+     "C": 0.0043,
+     "H": 118.5
+    },
+    {
+     "hex": "#CDCECF",
+     "area": 0.0637,
+     "L": 0.8513,
+     "C": 0.0017,
+     "H": 211.4
+    },
+    {
+     "hex": "#F0F1F1",
+     "area": 0.0502,
+     "L": 0.9563,
+     "C": 0.0006,
+     "H": 217.2
+    },
+    {
+     "hex": "#3E3E3B",
+     "area": 0.0421,
+     "L": 0.3639,
+     "C": 0.0052,
+     "H": 111.1
+    },
+    {
+     "hex": "#141413",
+     "area": 0.0193,
+     "L": 0.1892,
+     "C": 0.0015,
+     "H": 111.6
+    }
+   ],
+   "paper": "#CDCECF",
+   "ink": "#141413",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.0637,
+     "ink": 0.0193,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.917
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17692",
+   "title": "Kleidertausch XS, S, M, L, XL",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Jonas Luyten / Angel Zahner",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/kleidertausch-xs-s-m-l-xl/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#191511",
+     "area": 0.6201,
+     "L": 0.1995,
+     "C": 0.0099,
+     "H": 71.0
+    },
+    {
+     "hex": "#DFDEE0",
+     "area": 0.2689,
+     "L": 0.9025,
+     "C": 0.0023,
+     "H": 295.2
+    },
+    {
+     "hex": "#2C2B2A",
+     "area": 0.0398,
+     "L": 0.2885,
+     "C": 0.0017,
+     "H": 20.7
+    },
+    {
+     "hex": "#4D4C4D",
+     "area": 0.0267,
+     "L": 0.4181,
+     "C": 0.0018,
+     "H": 347.9
+    },
+    {
+     "hex": "#767576",
+     "area": 0.023,
+     "L": 0.5647,
+     "C": 0.0022,
+     "H": 329.3
+    },
+    {
+     "hex": "#A7A6A8",
+     "area": 0.0213,
+     "L": 0.7268,
+     "C": 0.0021,
+     "H": 311.4
+    }
+   ],
+   "paper": "#DFDEE0",
+   "ink": "#191511",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.2689,
+     "ink": 0.6201,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.111
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-17686",
+   "title": "Das große Lottospiel Edition 5",
+   "kind": "poster",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Jonas Zesiger",
+   "award": "100 Beste Plakate 2024（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/das-grosse-lottospiel-edition-5/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.6806,
+     "L": 0.9978,
+     "C": 0.0005,
+     "H": 143.3
+    },
+    {
+     "hex": "#9AE19C",
+     "area": 0.1802,
+     "L": 0.8464,
+     "C": 0.119,
+     "H": 145.2
+    },
+    {
+     "hex": "#DDF4DE",
+     "area": 0.1184,
+     "L": 0.9435,
+     "C": 0.0378,
+     "H": 146.5
+    },
+    {
+     "hex": "#63D366",
+     "area": 0.0208,
+     "L": 0.7776,
+     "C": 0.181,
+     "H": 144.1
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#9AE19C",
+     "area": 0.201
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.6806,
+     "ink": 0.0,
+     "primary": 0.201,
+     "secondary": 0.0,
+     "other": 0.1184
+    },
+    "primaryAs": "text",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-15153",
+   "title": "Schauspielhaus Zürich",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Studio Laurenz Brunner",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/schauspielhaus-zuerich/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#C8FD30",
+     "area": 0.7527,
+     "L": 0.9254,
+     "C": 0.2188,
+     "H": 124.3
+    },
+    {
+     "hex": "#010104",
+     "area": 0.0715,
+     "L": 0.0771,
+     "C": 0.0164,
+     "H": 285.3
+    },
+    {
+     "hex": "#A9D132",
+     "area": 0.0399,
+     "L": 0.803,
+     "C": 0.1815,
+     "H": 123.3
+    },
+    {
+     "hex": "#82A02B",
+     "area": 0.0363,
+     "L": 0.6607,
+     "C": 0.1441,
+     "H": 123.1
+    },
+    {
+     "hex": "#15190E",
+     "area": 0.0308,
+     "L": 0.205,
+     "C": 0.0209,
+     "H": 123.5
+    },
+    {
+     "hex": "#5C7121",
+     "area": 0.0297,
+     "L": 0.5137,
+     "C": 0.1071,
+     "H": 122.8
+    },
+    {
+     "hex": "#394419",
+     "area": 0.0284,
+     "L": 0.3663,
+     "C": 0.0671,
+     "H": 122.3
+    },
+    {
+     "hex": "#E2E7D8",
+     "area": 0.0106,
+     "L": 0.9202,
+     "C": 0.02,
+     "H": 121.0
+    }
+   ],
+   "paper": "#E2E7D8",
+   "ink": "#010104",
+   "accents": [
+    {
+     "hex": "#C8FD30",
+     "area": 0.887
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0106,
+     "ink": 0.0715,
+     "primary": 0.887,
+     "secondary": 0.0,
+     "other": 0.0309
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   },
+   "fix": {
+    "paperC": [
+     0.0309,
+     0.02
+    ],
+    "shift": [
+     0.0056,
+     -0.0094
+    ]
+   }
+  },
+  {
+   "id": "bp-15140",
+   "title": "7980 Ravensburg. Alltag Apokalypse Autonomie",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "2xGoldstein",
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/7980-ravensburg-alltag-apokalypse-autonomie/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#C82D91",
+     "area": 0.402,
+     "L": 0.5731,
+     "C": 0.2109,
+     "H": 346.4
+    },
+    {
+     "hex": "#100D0A",
+     "area": 0.1985,
+     "L": 0.1599,
+     "C": 0.008,
+     "H": 67.0
+    },
+    {
+     "hex": "#52193E",
+     "area": 0.0928,
+     "L": 0.3178,
+     "C": 0.0968,
+     "H": 344.3
+    },
+    {
+     "hex": "#310F24",
+     "area": 0.0924,
+     "L": 0.2332,
+     "C": 0.062,
+     "H": 346.2
+    },
+    {
+     "hex": "#79225B",
+     "area": 0.0917,
+     "L": 0.4079,
+     "C": 0.1354,
+     "H": 344.4
+    },
+    {
+     "hex": "#9C2974",
+     "area": 0.07,
+     "L": 0.4855,
+     "C": 0.1685,
+     "H": 345.4
+    },
+    {
+     "hex": "#FCFAFB",
+     "area": 0.0438,
+     "L": 0.987,
+     "C": 0.002,
+     "H": 338.7
+    },
+    {
+     "hex": "#BF93AF",
+     "area": 0.0088,
+     "L": 0.7137,
+     "C": 0.0649,
+     "H": 341.0
+    }
+   ],
+   "paper": "#FCFAFB",
+   "ink": "#100D0A",
+   "accents": [
+    {
+     "hex": "#C82D91",
+     "area": 0.7489
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0438,
+     "ink": 0.1985,
+     "primary": 0.7489,
+     "secondary": 0.0,
+     "other": 0.0088
+    },
+    "primaryAs": "unknown",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-15136",
+   "title": "Vortrag von Anna Haas",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Modo GmbH",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/vortrag-von-anna-haas/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#000000",
+     "area": 0.4217,
+     "L": 0.0058,
+     "C": 0.0296,
+     "H": 50.7
+    },
+    {
+     "hex": "#ED1778",
+     "area": 0.1653,
+     "L": 0.6165,
+     "C": 0.2406,
+     "H": 2.6
+    },
+    {
+     "hex": "#CAD9E1",
+     "area": 0.1093,
+     "L": 0.876,
+     "C": 0.02,
+     "H": 231.1
+    },
+    {
+     "hex": "#F3BDC9",
+     "area": 0.0945,
+     "L": 0.8503,
+     "C": 0.064,
+     "H": 4.2
+    },
+    {
+     "hex": "#F56B98",
+     "area": 0.0893,
+     "L": 0.7082,
+     "C": 0.173,
+     "H": 2.4
+    },
+    {
+     "hex": "#90C2D5",
+     "area": 0.0611,
+     "L": 0.7849,
+     "C": 0.0588,
+     "H": 223.0
+    },
+    {
+     "hex": "#3D1B1E",
+     "area": 0.031,
+     "L": 0.273,
+     "C": 0.0534,
+     "H": 16.3
+    },
+    {
+     "hex": "#804F5A",
+     "area": 0.0278,
+     "L": 0.4874,
+     "C": 0.0669,
+     "H": 5.8
+    }
+   ],
+   "paper": "#CAD9E1",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#ED1778",
+     "area": 0.2546
+    },
+    {
+     "hex": "#90C2D5",
+     "area": 0.0611
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.1093,
+     "ink": 0.4217,
+     "primary": 0.2546,
+     "secondary": 0.0611,
+     "other": 0.1533
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   },
+   "fix": {
+    "paperC": [
+     0.0494,
+     0.02
+    ],
+    "shift": [
+     0.0185,
+     0.0229
+    ]
+   }
+  },
+  {
+   "id": "bp-15134",
+   "title": "Werkschau Kommunikationsdesign Hochschule Trier 2023",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Marcel Zerbe / Sebastian Schubmehl / Viktoria Gerus",
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/werkschau-kommunikationsdesign-hochschule-trier-2023/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#E42413",
+     "area": 0.5463,
+     "L": 0.5891,
+     "C": 0.2252,
+     "H": 30.0
+    },
+    {
+     "hex": "#F9F9F7",
+     "area": 0.3539,
+     "L": 0.981,
+     "C": 0.0029,
+     "H": 103.8
+    },
+    {
+     "hex": "#F3D1CB",
+     "area": 0.0217,
+     "L": 0.8873,
+     "C": 0.04,
+     "H": 29.7
+    },
+    {
+     "hex": "#F0B6AE",
+     "area": 0.0206,
+     "L": 0.8273,
+     "C": 0.0689,
+     "H": 28.2
+    },
+    {
+     "hex": "#ED9B90",
+     "area": 0.0202,
+     "L": 0.7692,
+     "C": 0.1008,
+     "H": 27.7
+    },
+    {
+     "hex": "#EA7468",
+     "area": 0.02,
+     "L": 0.6943,
+     "C": 0.1485,
+     "H": 27.8
+    },
+    {
+     "hex": "#E74B3C",
+     "area": 0.0172,
+     "L": 0.629,
+     "C": 0.1945,
+     "H": 29.2
+    }
+   ],
+   "paper": "#F9F9F7",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#E42413",
+     "area": 0.6243
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.3539,
+     "ink": 0.0,
+     "primary": 0.6243,
+     "secondary": 0.0,
+     "other": 0.0218
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-15123",
+   "title": "Relax or Rolex",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Johnson / Kingston",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/relax-or-rolex/",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#FD0201",
+     "area": 0.4749,
+     "L": 0.6248,
+     "C": 0.2558,
+     "H": 29.3
+    },
+    {
+     "hex": "#B6FE38",
+     "area": 0.4319,
+     "L": 0.9154,
+     "C": 0.2241,
+     "H": 128.4
+    },
+    {
+     "hex": "#C2D02E",
+     "area": 0.0199,
+     "L": 0.8204,
+     "C": 0.1729,
+     "H": 114.8
+    },
+    {
+     "hex": "#E84611",
+     "area": 0.0197,
+     "L": 0.6238,
+     "C": 0.2067,
+     "H": 36.0
+    },
+    {
+     "hex": "#D29622",
+     "area": 0.0188,
+     "L": 0.7132,
+     "C": 0.1396,
+     "H": 77.7
+    },
+    {
+     "hex": "#CAB529",
+     "area": 0.0186,
+     "L": 0.767,
+     "C": 0.1489,
+     "H": 100.1
+    },
+    {
+     "hex": "#DB741B",
+     "area": 0.0162,
+     "L": 0.6648,
+     "C": 0.1575,
+     "H": 54.2
+    }
+   ],
+   "paper": "#FD0201",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#FD0201",
+     "area": 0.5108
+    },
+    {
+     "hex": "#B6FE38",
+     "area": 0.4518
+    },
+    {
+     "hex": "#D29622",
+     "area": 0.0374
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0,
+     "primary": 0.5108,
+     "secondary": 0.4518,
+     "other": 0.0374
+    },
+    "primaryAs": "unknown",
+    "ink": "none",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-15113",
+   "title": "(Re; Short-)Circuit of (Un-)Life",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Pascal Putschka",
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/re-short-circuit-of-un-life/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#E9F3EE",
+     "area": 0.5837,
+     "L": 0.9551,
+     "C": 0.0129,
+     "H": 166.7
+    },
+    {
+     "hex": "#C1D9D6",
+     "area": 0.2069,
+     "L": 0.866,
+     "C": 0.0257,
+     "H": 189.1
+    },
+    {
+     "hex": "#A3B7AE",
+     "area": 0.0821,
+     "L": 0.7608,
+     "C": 0.0247,
+     "H": 167.7
+    },
+    {
+     "hex": "#B6C7BF",
+     "area": 0.0456,
+     "L": 0.8146,
+     "C": 0.0221,
+     "H": 167.0
+    },
+    {
+     "hex": "#31393A",
+     "area": 0.0405,
+     "L": 0.337,
+     "C": 0.0114,
+     "H": 204.7
+    },
+    {
+     "hex": "#808D89",
+     "area": 0.0226,
+     "L": 0.6307,
+     "C": 0.016,
+     "H": 174.5
+    },
+    {
+     "hex": "#576260",
+     "area": 0.0187,
+     "L": 0.4854,
+     "C": 0.013,
+     "H": 186.0
+    }
+   ],
+   "paper": "#E9F3EE",
+   "ink": "#31393A",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.5837,
+     "ink": 0.0405,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.3758
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-15088",
+   "title": "Nuit de la Photo #10",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "SUPERO",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/nuit-de-la-photo-10/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#C5C5C5",
+     "area": 0.5044,
+     "L": 0.8231,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#030303",
+     "area": 0.0933,
+     "L": 0.0913,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#A8A8A8",
+     "area": 0.0892,
+     "L": 0.7329,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#8A8A8A",
+     "area": 0.0759,
+     "L": 0.6323,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#1A1A1A",
+     "area": 0.0632,
+     "L": 0.2158,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0585,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#646464",
+     "area": 0.0583,
+     "L": 0.5049,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#3D3D3D",
+     "area": 0.0572,
+     "L": 0.361,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#C5C5C5",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.5044,
+     "ink": 0.0585,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.4371
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-15054",
+   "title": "Geschirrrückruf",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Tim Ballaschke",
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/geschirrrueckruf/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#D8F082",
+     "area": 0.6433,
+     "L": 0.9132,
+     "C": 0.138,
+     "H": 119.3
+    },
+    {
+     "hex": "#000000",
+     "area": 0.2171,
+     "L": 0.0036,
+     "C": 0.0023,
+     "H": 267.3
+    },
+    {
+     "hex": "#030403",
+     "area": 0.0354,
+     "L": 0.1018,
+     "C": 0.0038,
+     "H": 146.5
+    },
+    {
+     "hex": "#93A15C",
+     "area": 0.0256,
+     "L": 0.6804,
+     "C": 0.0932,
+     "H": 118.3
+    },
+    {
+     "hex": "#B6C871",
+     "area": 0.0237,
+     "L": 0.7992,
+     "C": 0.1137,
+     "H": 118.6
+    },
+    {
+     "hex": "#25281A",
+     "area": 0.0212,
+     "L": 0.2693,
+     "C": 0.0254,
+     "H": 118.2
+    },
+    {
+     "hex": "#4B5232",
+     "area": 0.0171,
+     "L": 0.4222,
+     "C": 0.0496,
+     "H": 118.0
+    },
+    {
+     "hex": "#6D7646",
+     "area": 0.0165,
+     "L": 0.5467,
+     "C": 0.0703,
+     "H": 118.2
+    }
+   ],
+   "paper": "#D8F082",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#D8F082",
+     "area": 0.7091
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.2171,
+     "primary": 0.7091,
+     "secondary": 0.0,
+     "other": 0.0738
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-15052",
+   "title": "Oscar Tuazon – Was wir brauchen",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "strobo BM",
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/oscar-tuazon-was-wir-brauchen/",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#7D8185",
+     "area": 0.54,
+     "L": 0.6026,
+     "C": 0.0076,
+     "H": 246.2
+    },
+    {
+     "hex": "#081D88",
+     "area": 0.1422,
+     "L": 0.3168,
+     "C": 0.1746,
+     "H": 265.5
+    },
+    {
+     "hex": "#666D86",
+     "area": 0.0806,
+     "L": 0.5395,
+     "C": 0.0399,
+     "H": 272.6
+    },
+    {
+     "hex": "#2E3D89",
+     "area": 0.0721,
+     "L": 0.3921,
+     "C": 0.1272,
+     "H": 270.9
+    },
+    {
+     "hex": "#4B5687",
+     "area": 0.0705,
+     "L": 0.4662,
+     "C": 0.0806,
+     "H": 273.5
+    },
+    {
+     "hex": "#F6F6F7",
+     "area": 0.0425,
+     "L": 0.9741,
+     "C": 0.0006,
+     "H": 248.1
+    },
+    {
+     "hex": "#A2A6AD",
+     "area": 0.0268,
+     "L": 0.7242,
+     "C": 0.0117,
+     "H": 266.3
+    },
+    {
+     "hex": "#CECFD3",
+     "area": 0.0254,
+     "L": 0.8556,
+     "C": 0.0048,
+     "H": 264.1
+    }
+   ],
+   "paper": "#F6F6F7",
+   "ink": "#2E3D89",
+   "accents": [
+    {
+     "hex": "#081D88",
+     "area": 0.2127
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0425,
+     "ink": 0.0721,
+     "primary": 0.2127,
+     "secondary": 0.0,
+     "other": 0.6727
+    },
+    "primaryAs": "text",
+    "ink": "colored",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-15048",
+   "title": "Gestern! Heute. Morgen?",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "strobo BM",
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/gestern-heute-morgen/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FD3638",
+     "area": 0.506,
+     "L": 0.648,
+     "C": 0.2327,
+     "H": 26.3
+    },
+    {
+     "hex": "#DF3536",
+     "area": 0.1705,
+     "L": 0.5945,
+     "C": 0.2061,
+     "H": 25.8
+    },
+    {
+     "hex": "#541E1E",
+     "area": 0.074,
+     "L": 0.3163,
+     "C": 0.0813,
+     "H": 22.4
+    },
+    {
+     "hex": "#7B2627",
+     "area": 0.0666,
+     "L": 0.4009,
+     "C": 0.1178,
+     "H": 23.7
+    },
+    {
+     "hex": "#291010",
+     "area": 0.0666,
+     "L": 0.211,
+     "C": 0.0427,
+     "H": 21.1
+    },
+    {
+     "hex": "#070304",
+     "area": 0.0517,
+     "L": 0.1088,
+     "C": 0.0117,
+     "H": 10.1
+    },
+    {
+     "hex": "#AF2D2E",
+     "area": 0.0462,
+     "L": 0.5018,
+     "C": 0.166,
+     "H": 25.2
+    },
+    {
+     "hex": "#F96A6B",
+     "area": 0.0183,
+     "L": 0.7017,
+     "C": 0.1761,
+     "H": 22.4
+    }
+   ],
+   "paper": "#FD3638",
+   "ink": "#070304",
+   "accents": [
+    {
+     "hex": "#FD3638",
+     "area": 0.8816
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0517,
+     "primary": 0.8816,
+     "secondary": 0.0,
+     "other": 0.0667
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-15019",
+   "title": "Gestört erzählt",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Studio Mucho Gusto",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/gestoert-erzaehlt/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.7742,
+     "L": 0.9976,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#DDDDDD",
+     "area": 0.0463,
+     "L": 0.8983,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#B9B9B9",
+     "area": 0.0412,
+     "L": 0.7872,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#939393",
+     "area": 0.0322,
+     "L": 0.6634,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#707070",
+     "area": 0.0306,
+     "L": 0.544,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#4B4B4B",
+     "area": 0.0264,
+     "L": 0.4127,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#131313",
+     "area": 0.0249,
+     "L": 0.1848,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#2C2C2C",
+     "area": 0.0241,
+     "L": 0.2912,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#131313",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.7742,
+     "ink": 0.0249,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2009
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-15010",
+   "title": "Surface Treatments – 150 Jahre Zeit",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "HOMI",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/surface-treatments-150-jahre-zeit/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FEED01",
+     "area": 0.7231,
+     "L": 0.9295,
+     "C": 0.1964,
+     "H": 104.3
+    },
+    {
+     "hex": "#E40A0B",
+     "area": 0.1049,
+     "L": 0.5785,
+     "C": 0.234,
+     "H": 28.9
+    },
+    {
+     "hex": "#F7BF05",
+     "area": 0.0321,
+     "L": 0.832,
+     "C": 0.1695,
+     "H": 87.0
+    },
+    {
+     "hex": "#FAD704",
+     "area": 0.0321,
+     "L": 0.883,
+     "C": 0.1818,
+     "H": 97.4
+    },
+    {
+     "hex": "#F4A606",
+     "area": 0.03,
+     "L": 0.7819,
+     "C": 0.164,
+     "H": 75.0
+    },
+    {
+     "hex": "#F18A07",
+     "area": 0.0273,
+     "L": 0.7294,
+     "C": 0.1677,
+     "H": 61.2
+    },
+    {
+     "hex": "#EA4C08",
+     "area": 0.0267,
+     "L": 0.6313,
+     "C": 0.2044,
+     "H": 37.9
+    },
+    {
+     "hex": "#EE6E07",
+     "area": 0.0239,
+     "L": 0.6803,
+     "C": 0.1817,
+     "H": 48.6
+    }
+   ],
+   "paper": "#FEED01",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#FEED01",
+     "area": 0.8173
+    },
+    {
+     "hex": "#E40A0B",
+     "area": 0.1555
+    },
+    {
+     "hex": "#F18A07",
+     "area": 0.0273
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0,
+     "primary": 0.8173,
+     "secondary": 0.1555,
+     "other": 0.0272
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-15008",
+   "title": "Marcel Broodthaers – Museum",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "HOMI",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/marcel-broodthaers-museum/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#E30B14",
+     "area": 0.3081,
+     "L": 0.5772,
+     "C": 0.2324,
+     "H": 28.0
+    },
+    {
+     "hex": "#000000",
+     "area": 0.2841,
+     "L": 0.018,
+     "C": 0.0004,
+     "H": 163.3
+    },
+    {
+     "hex": "#FDF7F7",
+     "area": 0.1488,
+     "L": 0.982,
+     "C": 0.0064,
+     "H": 22.8
+    },
+    {
+     "hex": "#FBEB02",
+     "area": 0.1348,
+     "L": 0.9237,
+     "C": 0.1952,
+     "H": 104.4
+    },
+    {
+     "hex": "#F29699",
+     "area": 0.0431,
+     "L": 0.7692,
+     "C": 0.1108,
+     "H": 17.9
+    },
+    {
+     "hex": "#C8BB03",
+     "area": 0.0312,
+     "L": 0.7776,
+     "C": 0.1641,
+     "H": 104.5
+    },
+    {
+     "hex": "#837A03",
+     "area": 0.0305,
+     "L": 0.5693,
+     "C": 0.1197,
+     "H": 104.5
+    },
+    {
+     "hex": "#3D3903",
+     "area": 0.0195,
+     "L": 0.3381,
+     "C": 0.0692,
+     "H": 105.1
+    }
+   ],
+   "paper": "#FDF7F7",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#E30B14",
+     "area": 0.3512
+    },
+    {
+     "hex": "#FBEB02",
+     "area": 0.216
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.1488,
+     "ink": 0.2841,
+     "primary": 0.3512,
+     "secondary": 0.216,
+     "other": 0.0
+    },
+    "primaryAs": "unknown",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-14972",
+   "title": "Christian Marien Quartett",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Troxler Niklaus",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/christian-marien-quartett/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.6774,
+     "L": 0.998,
+     "C": 0.0,
+     "H": 102.9
+    },
+    {
+     "hex": "#020202",
+     "area": 0.0844,
+     "L": 0.0889,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0807,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#202020",
+     "area": 0.0348,
+     "L": 0.2415,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#A8A8A8",
+     "area": 0.031,
+     "L": 0.7326,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#797979",
+     "area": 0.0309,
+     "L": 0.5749,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#D4D4D4",
+     "area": 0.0306,
+     "L": 0.8688,
+     "C": 0.0,
+     "H": 286.5
+    },
+    {
+     "hex": "#4B4B4B",
+     "area": 0.0303,
+     "L": 0.4122,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.6774,
+     "ink": 0.0807,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2419
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-14949",
+   "title": "ON/OFF – IGNM Bern",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Claudiabasel Grafik &#038; Interaktion",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/on-off-ignm-bern/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FD473A",
+     "area": 0.3038,
+     "L": 0.6614,
+     "C": 0.2202,
+     "H": 28.7
+    },
+    {
+     "hex": "#011928",
+     "area": 0.2398,
+     "L": 0.2022,
+     "C": 0.044,
+     "H": 240.7
+    },
+    {
+     "hex": "#FCFAFA",
+     "area": 0.2154,
+     "L": 0.987,
+     "C": 0.0017,
+     "H": 17.5
+    },
+    {
+     "hex": "#0A5CB4",
+     "area": 0.0913,
+     "L": 0.4821,
+     "C": 0.1575,
+     "H": 255.8
+    },
+    {
+     "hex": "#E6B9BA",
+     "area": 0.0519,
+     "L": 0.8251,
+     "C": 0.0518,
+     "H": 16.7
+    },
+    {
+     "hex": "#283451",
+     "area": 0.0377,
+     "L": 0.3293,
+     "C": 0.0546,
+     "H": 266.3
+    },
+    {
+     "hex": "#8E3838",
+     "area": 0.0306,
+     "L": 0.459,
+     "C": 0.1171,
+     "H": 22.7
+    },
+    {
+     "hex": "#7F92A9",
+     "area": 0.0294,
+     "L": 0.653,
+     "C": 0.0401,
+     "H": 253.5
+    }
+   ],
+   "paper": "#FCFAFA",
+   "ink": "#011928",
+   "accents": [
+    {
+     "hex": "#FD473A",
+     "area": 0.3344
+    },
+    {
+     "hex": "#0A5CB4",
+     "area": 0.0913
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.2154,
+     "ink": 0.2398,
+     "primary": 0.3344,
+     "secondary": 0.0913,
+     "other": 0.1191
+    },
+    "primaryAs": "unknown",
+    "ink": "colored",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-14923",
+   "title": "Heimat. Auf Spurensuche in Mitholz",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Studio Daniel Peter",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/heimat-auf-spurensuche-in-mitholz/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#DF2027",
+     "area": 0.5526,
+     "L": 0.5796,
+     "C": 0.2208,
+     "H": 26.6
+    },
+    {
+     "hex": "#F2E0E1",
+     "area": 0.375,
+     "L": 0.9224,
+     "C": 0.02,
+     "H": 13.2
+    },
+    {
+     "hex": "#E65563",
+     "area": 0.0325,
+     "L": 0.6452,
+     "C": 0.1793,
+     "H": 18.0
+    },
+    {
+     "hex": "#E97884",
+     "area": 0.0148,
+     "L": 0.7051,
+     "C": 0.1391,
+     "H": 14.7
+    },
+    {
+     "hex": "#EEB1B7",
+     "area": 0.0141,
+     "L": 0.8182,
+     "C": 0.0709,
+     "H": 12.0
+    },
+    {
+     "hex": "#EB959E",
+     "area": 0.0109,
+     "L": 0.7598,
+     "C": 0.1043,
+     "H": 13.1
+    }
+   ],
+   "paper": "#F2E0E1",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#DF2027",
+     "area": 0.5851
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.375,
+     "ink": 0.0,
+     "primary": 0.5851,
+     "secondary": 0.0,
+     "other": 0.0399
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   },
+   "fix": {
+    "paperC": [
+     0.0333,
+     0.02
+    ],
+    "shift": [
+     -0.013,
+     -0.003
+    ]
+   }
+  },
+  {
+   "id": "bp-14917",
+   "title": "Initiative Urheberrecht",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Studio Es",
+   "award": "100 Beste Plakate 2023（オーストリア）",
+   "url": "https://100-beste-plakate.de/plakate/initiative-urheberrecht/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#000000",
+     "area": 0.6104,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#F9F9F9",
+     "area": 0.1323,
+     "L": 0.9833,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#030303",
+     "area": 0.0622,
+     "L": 0.0932,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#959595",
+     "area": 0.0402,
+     "L": 0.6701,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#686868",
+     "area": 0.0399,
+     "L": 0.5186,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#C4C4C4",
+     "area": 0.0399,
+     "L": 0.8205,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#414141",
+     "area": 0.0386,
+     "L": 0.3751,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#1D1D1D",
+     "area": 0.0365,
+     "L": 0.2299,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#F9F9F9",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.1323,
+     "ink": 0.6104,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2573
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-14905",
+   "title": "Doppelvortrag Klasse Hickmann",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Annika Kiefer / Ira Göller",
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/doppelvortrag-klasse-hickmann/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FE6BFE",
+     "area": 0.6729,
+     "L": 0.7609,
+     "C": 0.2438,
+     "H": 327.7
+    },
+    {
+     "hex": "#3B2E1D",
+     "area": 0.1722,
+     "L": 0.3118,
+     "C": 0.0336,
+     "H": 72.1
+    },
+    {
+     "hex": "#E063DC",
+     "area": 0.0347,
+     "L": 0.6961,
+     "C": 0.2105,
+     "H": 328.9
+    },
+    {
+     "hex": "#BF59B7",
+     "area": 0.0272,
+     "L": 0.6225,
+     "C": 0.1742,
+     "H": 330.9
+    },
+    {
+     "hex": "#834671",
+     "area": 0.0243,
+     "L": 0.4823,
+     "C": 0.1016,
+     "H": 339.3
+    },
+    {
+     "hex": "#A04F92",
+     "area": 0.0234,
+     "L": 0.5498,
+     "C": 0.1371,
+     "H": 334.0
+    },
+    {
+     "hex": "#513537",
+     "area": 0.0228,
+     "L": 0.3622,
+     "C": 0.0397,
+     "H": 15.8
+    },
+    {
+     "hex": "#693D53",
+     "area": 0.0224,
+     "L": 0.4205,
+     "C": 0.0682,
+     "H": 349.5
+    }
+   ],
+   "paper": "#FE6BFE",
+   "ink": "#3B2E1D",
+   "accents": [
+    {
+     "hex": "#FE6BFE",
+     "area": 0.8049
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.1722,
+     "primary": 0.8049,
+     "secondary": 0.0,
+     "other": 0.0229
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "bp-14902",
+   "title": "Les Yeux Sans Visage",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "bergerberg",
+   "award": "100 Beste Plakate 2023（スイス）",
+   "url": "https://100-beste-plakate.de/plakate/les-yeux-sans-visage/",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#000000",
+     "area": 0.4682,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#FEFEFE",
+     "area": 0.3688,
+     "L": 0.9967,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#020202",
+     "area": 0.0529,
+     "L": 0.0862,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#929292",
+     "area": 0.0259,
+     "L": 0.6587,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#C9C9C9",
+     "area": 0.0249,
+     "L": 0.8346,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#676767",
+     "area": 0.0211,
+     "L": 0.5133,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#1B1B1B",
+     "area": 0.0211,
+     "L": 0.2228,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#3F3F3F",
+     "area": 0.0172,
+     "L": 0.3691,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.3688,
+     "ink": 0.4682,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.163
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "bp-14890",
+   "title": "Haltet euch fest!",
+   "kind": "poster",
+   "w": 0.7,
+   "year": 2023,
+   "author": "Fons Hickmann m23",
+   "award": "100 Beste Plakate 2023（ドイツ）",
+   "url": "https://100-beste-plakate.de/plakate/haltet-euch-fest/",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#FD0202",
+     "area": 0.3226,
+     "L": 0.6241,
+     "C": 0.2556,
+     "H": 29.2
+    },
+    {
+     "hex": "#1E1D1B",
+     "area": 0.3128,
+     "L": 0.2319,
+     "C": 0.0049,
+     "H": 83.1
+    },
+    {
+     "hex": "#FBFE00",
+     "area": 0.2673,
+     "L": 0.9635,
+     "C": 0.2112,
+     "H": 110.6
+    },
+    {
+     "hex": "#6C1412",
+     "area": 0.0328,
+     "L": 0.3493,
+     "C": 0.1218,
+     "H": 27.2
+    },
+    {
+     "hex": "#C00A09",
+     "area": 0.0304,
+     "L": 0.5105,
+     "C": 0.2054,
+     "H": 28.9
+    },
+    {
+     "hex": "#BEBF0A",
+     "area": 0.0132,
+     "L": 0.7789,
+     "C": 0.1688,
+     "H": 110.3
+    },
+    {
+     "hex": "#828311",
+     "area": 0.0107,
+     "L": 0.5896,
+     "C": 0.1241,
+     "H": 110.1
+    },
+    {
+     "hex": "#484817",
+     "area": 0.0103,
+     "L": 0.3899,
+     "C": 0.0689,
+     "H": 109.6
+    }
+   ],
+   "paper": "#FD0202",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#FD0202",
+     "area": 0.3858
+    },
+    {
+     "hex": "#FBFE00",
+     "area": 0.2673
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0,
+     "primary": 0.3858,
+     "secondary": 0.2673,
+     "other": 0.3469
+    },
+    "primaryAs": "unknown",
+    "ink": "none",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "sda-2023-1kilo-2",
+   "title": "1kilo（作品写真 3）",
+   "kind": "print",
+   "w": 0.7,
+   "year": 2023,
+   "author": "1kilo",
+   "award": "Swiss Design Awards 2023 Graphic Design ファイナリスト",
+   "url": "https://2023.swissdesignawards.ch/en/finalists/1kilo",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.6707,
+     "L": 0.9992,
+     "C": 0.0002,
+     "H": 194.3
+    },
+    {
+     "hex": "#DCEEEF",
+     "area": 0.1158,
+     "L": 0.9359,
+     "C": 0.0189,
+     "H": 202.1
+    },
+    {
+     "hex": "#C0E2E4",
+     "area": 0.0961,
+     "L": 0.8879,
+     "C": 0.0359,
+     "H": 201.5
+    },
+    {
+     "hex": "#A2D6DE",
+     "area": 0.0776,
+     "L": 0.8414,
+     "C": 0.0549,
+     "H": 208.1
+    },
+    {
+     "hex": "#8BBBCE",
+     "area": 0.0217,
+     "L": 0.7645,
+     "C": 0.0579,
+     "H": 224.6
+    },
+    {
+     "hex": "#70BE97",
+     "area": 0.0105,
+     "L": 0.7397,
+     "C": 0.0968,
+     "H": 160.9
+    },
+    {
+     "hex": "#5F95B9",
+     "area": 0.0076,
+     "L": 0.6461,
+     "C": 0.0787,
+     "H": 238.5
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": null,
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.6707,
+     "ink": 0.0,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.3293
+    },
+    "primaryAs": null,
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "sda-2023-1kilo-4",
+   "title": "1kilo（作品写真 5）",
+   "kind": "print",
+   "w": 0.7,
+   "year": 2023,
+   "author": "1kilo",
+   "award": "Swiss Design Awards 2023 Graphic Design ファイナリスト",
+   "url": "https://2023.swissdesignawards.ch/en/finalists/1kilo",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.6633,
+     "L": 0.9996,
+     "C": 0.0,
+     "H": 129.3
+    },
+    {
+     "hex": "#77B756",
+     "area": 0.2466,
+     "L": 0.7136,
+     "C": 0.1452,
+     "H": 136.1
+    },
+    {
+     "hex": "#99B28C",
+     "area": 0.0243,
+     "L": 0.7357,
+     "C": 0.0601,
+     "H": 135.0
+    },
+    {
+     "hex": "#B6C4AF",
+     "area": 0.0222,
+     "L": 0.8027,
+     "C": 0.0327,
+     "H": 134.8
+    },
+    {
+     "hex": "#D1D7CE",
+     "area": 0.0206,
+     "L": 0.8723,
+     "C": 0.0138,
+     "H": 134.8
+    },
+    {
+     "hex": "#E9ECE7",
+     "area": 0.0166,
+     "L": 0.9392,
+     "C": 0.0074,
+     "H": 134.5
+    },
+    {
+     "hex": "#668D51",
+     "area": 0.0064,
+     "L": 0.598,
+     "C": 0.0964,
+     "H": 135.4
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#77B756",
+     "area": 0.2709
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.6633,
+     "ink": 0.0,
+     "primary": 0.2709,
+     "secondary": 0.0,
+     "other": 0.0658
+    },
+    "primaryAs": "text",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "sda-2024-niki-paltenghi-0",
+   "title": "Niki Paltenghi（作品写真 1）",
+   "kind": "print",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Niki Paltenghi",
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/niki-paltenghi",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#DDDAD9",
+     "area": 0.5172,
+     "L": 0.8903,
+     "C": 0.0037,
+     "H": 44.4
+    },
+    {
+     "hex": "#FAF8F7",
+     "area": 0.3035,
+     "L": 0.9798,
+     "C": 0.003,
+     "H": 48.3
+    },
+    {
+     "hex": "#EEB5A0",
+     "area": 0.0702,
+     "L": 0.8202,
+     "C": 0.0729,
+     "H": 41.3
+    },
+    {
+     "hex": "#EE8568",
+     "area": 0.0336,
+     "L": 0.7255,
+     "C": 0.1354,
+     "H": 36.5
+    },
+    {
+     "hex": "#E03024",
+     "area": 0.0283,
+     "L": 0.5912,
+     "C": 0.2133,
+     "H": 29.1
+    },
+    {
+     "hex": "#968883",
+     "area": 0.023,
+     "L": 0.638,
+     "C": 0.0188,
+     "H": 42.2
+    },
+    {
+     "hex": "#70443A",
+     "area": 0.0138,
+     "L": 0.4347,
+     "C": 0.0641,
+     "H": 32.6
+    },
+    {
+     "hex": "#1F1411",
+     "area": 0.0105,
+     "L": 0.2054,
+     "C": 0.0185,
+     "H": 37.6
+    }
+   ],
+   "paper": "#DDDAD9",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#EEB5A0",
+     "area": 0.1321
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.5172,
+     "ink": 0.0,
+     "primary": 0.1321,
+     "secondary": 0.0,
+     "other": 0.3507
+    },
+    "primaryAs": "unknown",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "sda-2024-niki-paltenghi-3",
+   "title": "Niki Paltenghi（作品写真 4）",
+   "kind": "print",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Niki Paltenghi",
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/niki-paltenghi",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#DADADA",
+     "area": 0.4382,
+     "L": 0.8882,
+     "C": 0.0,
+     "H": 59.7
+    },
+    {
+     "hex": "#FAFAFA",
+     "area": 0.2983,
+     "L": 0.9849,
+     "C": 0.0,
+     "H": 127.0
+    },
+    {
+     "hex": "#1A1A1A",
+     "area": 0.054,
+     "L": 0.218,
+     "C": 0.0,
+     "H": 54.9
+    },
+    {
+     "hex": "#BAB9B9",
+     "area": 0.0477,
+     "L": 0.7857,
+     "C": 0.0012,
+     "H": 23.4
+    },
+    {
+     "hex": "#303030",
+     "area": 0.0476,
+     "L": 0.3111,
+     "C": 0.0,
+     "H": 71.4
+    },
+    {
+     "hex": "#535050",
+     "area": 0.0431,
+     "L": 0.435,
+     "C": 0.0034,
+     "H": 26.2
+    },
+    {
+     "hex": "#989696",
+     "area": 0.0383,
+     "L": 0.675,
+     "C": 0.0017,
+     "H": 22.5
+    },
+    {
+     "hex": "#747474",
+     "area": 0.0328,
+     "L": 0.5592,
+     "C": 0.0004,
+     "H": 26.7
+    }
+   ],
+   "paper": "#DADADA",
+   "ink": "#1A1A1A",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.4382,
+     "ink": 0.054,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.5078
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "sda-2024-niki-paltenghi-4",
+   "title": "Niki Paltenghi（作品写真 5）",
+   "kind": "print",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Niki Paltenghi",
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/niki-paltenghi",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#DADADA",
+     "area": 0.5075,
+     "L": 0.8885,
+     "C": 0.0,
+     "H": 106.4
+    },
+    {
+     "hex": "#FDFDFB",
+     "area": 0.3519,
+     "L": 0.9935,
+     "C": 0.0029,
+     "H": 114.6
+    },
+    {
+     "hex": "#9CC62C",
+     "area": 0.05,
+     "L": 0.7687,
+     "C": 0.177,
+     "H": 124.2
+    },
+    {
+     "hex": "#DCEAB1",
+     "area": 0.04,
+     "L": 0.9125,
+     "C": 0.0768,
+     "H": 119.3
+    },
+    {
+     "hex": "#C0DA76",
+     "area": 0.0396,
+     "L": 0.8475,
+     "C": 0.1296,
+     "H": 121.1
+    },
+    {
+     "hex": "#A1A1A1",
+     "area": 0.0063,
+     "L": 0.7101,
+     "C": 0.0011,
+     "H": 106.7
+    },
+    {
+     "hex": "#60605F",
+     "area": 0.0047,
+     "L": 0.4891,
+     "C": 0.0025,
+     "H": 107.9
+    }
+   ],
+   "paper": "#DADADA",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#9CC62C",
+     "area": 0.1296
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.5075,
+     "ink": 0.0,
+     "primary": 0.1296,
+     "secondary": 0.0,
+     "other": 0.3629
+    },
+    "primaryAs": "text",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "sda-2024-studio-vela-arbutina-1",
+   "title": "Studio Vela Arbutina（作品写真 2）",
+   "kind": "print",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Studio Vela Arbutina",
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/studio-vela-arbutina",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#ECEDEF",
+     "area": 0.671,
+     "L": 0.946,
+     "C": 0.0029,
+     "H": 264.6
+    },
+    {
+     "hex": "#200288",
+     "area": 0.2294,
+     "L": 0.2995,
+     "C": 0.1863,
+     "H": 274.9
+    },
+    {
+     "hex": "#392490",
+     "area": 0.0506,
+     "L": 0.3641,
+     "C": 0.1662,
+     "H": 283.2
+    },
+    {
+     "hex": "#DBDDDC",
+     "area": 0.025,
+     "L": 0.8954,
+     "C": 0.0027,
+     "H": 160.0
+    },
+    {
+     "hex": "#857AB4",
+     "area": 0.0089,
+     "L": 0.6123,
+     "C": 0.0879,
+     "H": 292.2
+    },
+    {
+     "hex": "#5D4DA0",
+     "area": 0.0077,
+     "L": 0.4781,
+     "C": 0.1294,
+     "H": 289.4
+    },
+    {
+     "hex": "#B8B5CE",
+     "area": 0.0074,
+     "L": 0.783,
+     "C": 0.036,
+     "H": 292.3
+    }
+   ],
+   "paper": "#ECEDEF",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#200288",
+     "area": 0.28
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.671,
+     "ink": 0.0,
+     "primary": 0.28,
+     "secondary": 0.0,
+     "other": 0.049
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "sda-2024-supersoft-4",
+   "title": "Supersoft（作品写真 5）",
+   "kind": "print",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Supersoft",
+   "award": "Swiss Design Awards 2024 Graphic Design ファイナリスト",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/supersoft",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#F0F2EF",
+     "area": 0.2194,
+     "L": 0.9581,
+     "C": 0.0036,
+     "H": 133.8
+    },
+    {
+     "hex": "#CBE0C5",
+     "area": 0.1837,
+     "L": 0.8839,
+     "C": 0.044,
+     "H": 139.0
+    },
+    {
+     "hex": "#47A12F",
+     "area": 0.2615,
+     "L": 0.6308,
+     "C": 0.1732,
+     "H": 139.9
+    },
+    {
+     "hex": "#B67D4D",
+     "area": 0.1729,
+     "L": 0.6379,
+     "C": 0.0953,
+     "H": 59.9
+    },
+    {
+     "hex": "#938847",
+     "area": 0.1132,
+     "L": 0.6222,
+     "C": 0.0874,
+     "H": 99.8
+    },
+    {
+     "hex": "#B0D0A4",
+     "area": 0.0343,
+     "L": 0.8228,
+     "C": 0.0702,
+     "H": 137.4
+    },
+    {
+     "hex": "#B7A57A",
+     "area": 0.0151,
+     "L": 0.727,
+     "C": 0.0618,
+     "H": 88.4
+    }
+   ],
+   "paper": "#F0F2EF",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#47A12F",
+     "area": 0.2958
+    },
+    {
+     "hex": "#B67D4D",
+     "area": 0.1729
+    },
+    {
+     "hex": "#938847",
+     "area": 0.1283
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.2194,
+     "ink": 0.0,
+     "primary": 0.2958,
+     "secondary": 0.1729,
+     "other": 0.3119
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "sda-2024-sylvan-lanz-0",
+   "title": "Sylvan Lanz（作品写真 1）",
+   "kind": "print",
+   "w": 0.8,
+   "year": 2024,
+   "author": "Sylvan Lanz",
+   "award": "Swiss Design Awards 2024 Graphic Design 受賞",
+   "url": "https://2024.swissdesignawards.ch/en/finalists/sylvan-lanz",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#EF3441",
+     "area": 0.3038,
+     "L": 0.6237,
+     "C": 0.2205,
+     "H": 23.4
+    },
+    {
+     "hex": "#1A508F",
+     "area": 0.2929,
+     "L": 0.43,
+     "C": 0.118,
+     "H": 255.1
+    },
+    {
+     "hex": "#FEE349",
+     "area": 0.2096,
+     "L": 0.9129,
+     "C": 0.167,
+     "H": 99.4
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1259,
+     "L": 0.0,
+     "C": 0.0,
+     "H": 0.0
+    },
+    {
+     "hex": "#E9AB4E",
+     "area": 0.0281,
+     "L": 0.783,
+     "C": 0.1309,
+     "H": 74.9
+    },
+    {
+     "hex": "#28161F",
+     "area": 0.014,
+     "L": 0.2279,
+     "C": 0.0327,
+     "H": 348.1
+    },
+    {
+     "hex": "#728A76",
+     "area": 0.0133,
+     "L": 0.6081,
+     "C": 0.0399,
+     "H": 149.8
+    },
+    {
+     "hex": "#942B3A",
+     "area": 0.0124,
+     "L": 0.4544,
+     "C": 0.1397,
+     "H": 16.9
+    }
+   ],
+   "paper": "#EF3441",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#EF3441",
+     "area": 0.3038
+    },
+    {
+     "hex": "#1A508F",
+     "area": 0.2929
+    },
+    {
+     "hex": "#FEE349",
+     "area": 0.2377
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.1259,
+     "primary": 0.3038,
+     "secondary": 0.2929,
+     "other": 0.2774
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "web-blvdr-ch",
+   "title": "Atelier BLVDR のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Atelier BLVDR",
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "url": "http://www.blvdr.ch",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.4441,
+     "L": 0.9969,
+     "C": 0.0,
+     "H": 309.1
+    },
+    {
+     "hex": "#D9D7D8",
+     "area": 0.1395,
+     "L": 0.8816,
+     "C": 0.002,
+     "H": 335.0
+    },
+    {
+     "hex": "#B3B0B4",
+     "area": 0.1308,
+     "L": 0.7619,
+     "C": 0.0055,
+     "H": 318.5
+    },
+    {
+     "hex": "#2A1D3F",
+     "area": 0.0996,
+     "L": 0.2636,
+     "C": 0.0631,
+     "H": 300.3
+    },
+    {
+     "hex": "#57515B",
+     "area": 0.0702,
+     "L": 0.444,
+     "C": 0.0182,
+     "H": 314.1
+    },
+    {
+     "hex": "#818187",
+     "area": 0.0547,
+     "L": 0.6042,
+     "C": 0.0097,
+     "H": 288.3
+    },
+    {
+     "hex": "#E8314F",
+     "area": 0.035,
+     "L": 0.6102,
+     "C": 0.2156,
+     "H": 18.0
+    },
+    {
+     "hex": "#010102",
+     "area": 0.0262,
+     "L": 0.076,
+     "C": 0.0012,
+     "H": 311.3
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#010102",
+   "accents": [
+    {
+     "hex": "#2A1D3F",
+     "area": 0.0996
+    },
+    {
+     "hex": "#E8314F",
+     "area": 0.035
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4441,
+     "ink": 0.0262,
+     "primary": 0.0996,
+     "secondary": 0.035,
+     "other": 0.3951
+    },
+    "primaryAs": "text",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-atemirkhan-com",
+   "title": "Anastasia Temirkhan のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Anastasia Temirkhan",
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "url": "https://atemirkhan.com",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FAFBFB",
+     "area": 0.2332,
+     "L": 0.9875,
+     "C": 0.0014,
+     "H": 206.2
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1869,
+     "L": 0.0248,
+     "C": 0.0007,
+     "H": 126.9
+    },
+    {
+     "hex": "#56505A",
+     "area": 0.143,
+     "L": 0.4407,
+     "C": 0.0176,
+     "H": 314.0
+    },
+    {
+     "hex": "#202125",
+     "area": 0.1351,
+     "L": 0.2484,
+     "C": 0.0076,
+     "H": 280.2
+    },
+    {
+     "hex": "#718D99",
+     "area": 0.134,
+     "L": 0.6257,
+     "C": 0.0368,
+     "H": 227.1
+    },
+    {
+     "hex": "#D4AFC5",
+     "area": 0.0599,
+     "L": 0.7928,
+     "C": 0.0522,
+     "H": 341.8
+    },
+    {
+     "hex": "#E3D23F",
+     "area": 0.0578,
+     "L": 0.853,
+     "C": 0.1595,
+     "H": 102.6
+    },
+    {
+     "hex": "#EA2927",
+     "area": 0.05,
+     "L": 0.6041,
+     "C": 0.2255,
+     "H": 27.7
+    }
+   ],
+   "paper": "#FAFBFB",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#E3D23F",
+     "area": 0.0578
+    },
+    {
+     "hex": "#EA2927",
+     "area": 0.05
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.2332,
+     "ink": 0.1869,
+     "primary": 0.0578,
+     "secondary": 0.05,
+     "other": 0.4721
+    },
+    "primaryAs": "text",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-lugma-ch",
+   "title": "lugma のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "lugma",
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "url": "http://www.lugma.ch",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.6867,
+     "L": 0.9982,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#F42479",
+     "area": 0.1194,
+     "L": 0.6348,
+     "C": 0.2392,
+     "H": 4.2
+    },
+    {
+     "hex": "#101A13",
+     "area": 0.0777,
+     "L": 0.205,
+     "C": 0.02,
+     "H": 152.7
+    },
+    {
+     "hex": "#D3093D",
+     "area": 0.0486,
+     "L": 0.5506,
+     "C": 0.2174,
+     "H": 18.3
+    },
+    {
+     "hex": "#CFFD0D",
+     "area": 0.0329,
+     "L": 0.9276,
+     "C": 0.2234,
+     "H": 122.0
+    },
+    {
+     "hex": "#CCA1B4",
+     "area": 0.0149,
+     "L": 0.7535,
+     "C": 0.0568,
+     "H": 350.4
+    },
+    {
+     "hex": "#848D6E",
+     "area": 0.0103,
+     "L": 0.6282,
+     "C": 0.047,
+     "H": 121.0
+    },
+    {
+     "hex": "#5C473E",
+     "area": 0.0094,
+     "L": 0.4183,
+     "C": 0.0321,
+     "H": 45.8
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#101A13",
+   "accents": [
+    {
+     "hex": "#F42479",
+     "area": 0.168
+    },
+    {
+     "hex": "#CFFD0D",
+     "area": 0.0329
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.6867,
+     "ink": 0.0777,
+     "primary": 0.168,
+     "secondary": 0.0329,
+     "other": 0.0347
+    },
+    "primaryAs": "surface",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-badesaison-ch",
+   "title": "Badesaison のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Badesaison",
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "url": "https://badesaison.ch",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#000000",
+     "area": 0.874,
+     "L": 0.0002,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#C4C4C4",
+     "area": 0.0371,
+     "L": 0.821,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#A7A7A7",
+     "area": 0.0188,
+     "L": 0.7282,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#EBEBEB",
+     "area": 0.0172,
+     "L": 0.9392,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#0B0B0B",
+     "area": 0.0162,
+     "L": 0.1477,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#303030",
+     "area": 0.013,
+     "L": 0.3093,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#7F7F7F",
+     "area": 0.0125,
+     "L": 0.5954,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#575757",
+     "area": 0.0113,
+     "L": 0.4571,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#C4C4C4",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.0371,
+     "ink": 0.874,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0889
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-hand-international",
+   "title": "H A N D のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "H A N D",
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "url": "https://hand.international",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#181818",
+     "area": 0.6925,
+     "L": 0.2096,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#FEFEFE",
+     "area": 0.1406,
+     "L": 0.9981,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#E3E3E3",
+     "area": 0.0524,
+     "L": 0.9146,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#BFBFBF",
+     "area": 0.028,
+     "L": 0.8056,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#363636",
+     "area": 0.0256,
+     "L": 0.3313,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#9A9A9A",
+     "area": 0.0209,
+     "L": 0.6877,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#565656",
+     "area": 0.0204,
+     "L": 0.4517,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#777777",
+     "area": 0.0196,
+     "L": 0.57,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#181818",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.1406,
+     "ink": 0.6925,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1669
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-philipkerschbaum-ch",
+   "title": "Kerschbaum Philip のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Kerschbaum Philip",
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "url": "http://www.philipkerschbaum.ch",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#000000",
+     "area": 0.5167,
+     "L": 0.0008,
+     "C": 0.0,
+     "H": 194.8
+    },
+    {
+     "hex": "#FEFEFE",
+     "area": 0.2395,
+     "L": 0.9972,
+     "C": 0.0001,
+     "H": 214.7
+    },
+    {
+     "hex": "#080909",
+     "area": 0.0578,
+     "L": 0.1387,
+     "C": 0.0011,
+     "H": 205.9
+    },
+    {
+     "hex": "#DCDDDE",
+     "area": 0.0575,
+     "L": 0.8967,
+     "C": 0.0017,
+     "H": 216.8
+    },
+    {
+     "hex": "#242525",
+     "area": 0.0357,
+     "L": 0.2633,
+     "C": 0.0021,
+     "H": 214.0
+    },
+    {
+     "hex": "#4D4E4F",
+     "area": 0.0331,
+     "L": 0.4236,
+     "C": 0.0024,
+     "H": 215.0
+    },
+    {
+     "hex": "#727475",
+     "area": 0.0307,
+     "L": 0.559,
+     "C": 0.0027,
+     "H": 215.5
+    },
+    {
+     "hex": "#AAACAD",
+     "area": 0.0291,
+     "L": 0.7433,
+     "C": 0.0031,
+     "H": 215.9
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.2395,
+     "ink": 0.5167,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2438
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-claudiabasel-ch",
+   "title": "Claudiabasel Grafik + Interaktion のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Claudiabasel Grafik + Interaktion",
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "url": "https://claudiabasel.ch",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#212121",
+     "area": 0.6416,
+     "L": 0.2478,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#FAFAFA",
+     "area": 0.3251,
+     "L": 0.9849,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#515151",
+     "area": 0.0145,
+     "L": 0.435,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#3F3F3F",
+     "area": 0.0076,
+     "L": 0.3673,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#CBCBCB",
+     "area": 0.0056,
+     "L": 0.8415,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#8D8D8D",
+     "area": 0.0044,
+     "L": 0.6434,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#AFAFAF",
+     "area": 0.0012,
+     "L": 0.7539,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FAFAFA",
+   "ink": "#212121",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.3251,
+     "ink": 0.6416,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0333
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-carinaguettler-com",
+   "title": "Carina Güttler のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Carina Güttler",
+   "award": "100 Beste Plakate 2025 受賞スタジオのサイト",
+   "url": "https://carinaguettler.com",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#F6F6F7",
+     "area": 0.7572,
+     "L": 0.9744,
+     "C": 0.0006,
+     "H": 293.2
+    },
+    {
+     "hex": "#BABABA",
+     "area": 0.0695,
+     "L": 0.7893,
+     "C": 0.0008,
+     "H": 325.4
+    },
+    {
+     "hex": "#D5D4D5",
+     "area": 0.0675,
+     "L": 0.8714,
+     "C": 0.0011,
+     "H": 304.2
+    },
+    {
+     "hex": "#989799",
+     "area": 0.0395,
+     "L": 0.6787,
+     "C": 0.0029,
+     "H": 295.3
+    },
+    {
+     "hex": "#727274",
+     "area": 0.026,
+     "L": 0.5528,
+     "C": 0.0031,
+     "H": 285.2
+    },
+    {
+     "hex": "#4D4B4C",
+     "area": 0.0202,
+     "L": 0.4162,
+     "C": 0.0032,
+     "H": 340.7
+    },
+    {
+     "hex": "#221F21",
+     "area": 0.02,
+     "L": 0.2452,
+     "C": 0.0054,
+     "H": 341.5
+    }
+   ],
+   "paper": "#F6F6F7",
+   "ink": "#221F21",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.7572,
+     "ink": 0.02,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2228
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-samsteiner-ch",
+   "title": "Sam Steiner のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Sam Steiner",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://samsteiner.ch",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.7419,
+     "L": 0.9989,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#959595",
+     "area": 0.0943,
+     "L": 0.6685,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#E0E0E0",
+     "area": 0.0444,
+     "L": 0.9067,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#787878",
+     "area": 0.038,
+     "L": 0.5719,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#BFBFBF",
+     "area": 0.0326,
+     "L": 0.8057,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#A7A7A7",
+     "area": 0.0282,
+     "L": 0.7299,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#4A4A4A",
+     "area": 0.0166,
+     "L": 0.4087,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#111111",
+     "area": 0.0039,
+     "L": 0.1784,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#4A4A4A",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.7419,
+     "ink": 0.0166,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2415
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-herrpeter-ch",
+   "title": "Studio Daniel Peter のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Studio Daniel Peter",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://herrpeter.ch",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FCFCFC",
+     "area": 0.8256,
+     "L": 0.9904,
+     "C": 0.0001,
+     "H": 286.4
+    },
+    {
+     "hex": "#A7B2BC",
+     "area": 0.0477,
+     "L": 0.7587,
+     "C": 0.0184,
+     "H": 242.2
+    },
+    {
+     "hex": "#D9D9E2",
+     "area": 0.0336,
+     "L": 0.8884,
+     "C": 0.0113,
+     "H": 286.0
+    },
+    {
+     "hex": "#646569",
+     "area": 0.0271,
+     "L": 0.5062,
+     "C": 0.0065,
+     "H": 280.4
+    },
+    {
+     "hex": "#8D8C91",
+     "area": 0.0215,
+     "L": 0.6425,
+     "C": 0.0072,
+     "H": 301.0
+    },
+    {
+     "hex": "#4B4B4B",
+     "area": 0.019,
+     "L": 0.4121,
+     "C": 0.0013,
+     "H": 302.4
+    },
+    {
+     "hex": "#2F2F2F",
+     "area": 0.0166,
+     "L": 0.3051,
+     "C": 0.0004,
+     "H": 292.4
+    },
+    {
+     "hex": "#B4B4FD",
+     "area": 0.0089,
+     "L": 0.797,
+     "C": 0.1021,
+     "H": 283.6
+    }
+   ],
+   "paper": "#FCFCFC",
+   "ink": "#2F2F2F",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.8256,
+     "ink": 0.0166,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1578
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-babyinktwice-ch",
+   "title": "babyinktwice のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "babyinktwice",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://babyinktwice.ch",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#EAD8D8",
+     "area": 0.7845,
+     "L": 0.8959,
+     "C": 0.02,
+     "H": 18.0
+    },
+    {
+     "hex": "#E0F4F0",
+     "area": 0.1413,
+     "L": 0.9506,
+     "C": 0.021,
+     "H": 183.1
+    },
+    {
+     "hex": "#BDCECB",
+     "area": 0.0441,
+     "L": 0.8387,
+     "C": 0.0194,
+     "H": 180.8
+    },
+    {
+     "hex": "#A2B3B0",
+     "area": 0.02,
+     "L": 0.7526,
+     "C": 0.0191,
+     "H": 184.7
+    },
+    {
+     "hex": "#09191A",
+     "area": 0.006,
+     "L": 0.2002,
+     "C": 0.0226,
+     "H": 197.4
+    },
+    {
+     "hex": "#6E7E7B",
+     "area": 0.0042,
+     "L": 0.5783,
+     "C": 0.019,
+     "H": 184.8
+    }
+   ],
+   "paper": "#EAD8D8",
+   "ink": null,
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.7845,
+     "ink": 0.0,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2155
+    },
+    "primaryAs": null,
+    "ink": "none",
+    "ground": "paper"
+   },
+   "fix": {
+    "paperC": [
+     0.0426,
+     0.02
+    ],
+    "shift": [
+     -0.0215,
+     -0.007
+    ]
+   }
+  },
+  {
+   "id": "web-jimkuehnel-com",
+   "title": "Jim Kühnel のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Jim Kühnel",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://jimkuehnel.com",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#191919",
+     "area": 0.9392,
+     "L": 0.2135,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#2F2F2F",
+     "area": 0.0234,
+     "L": 0.3054,
+     "C": 0.0,
+     "H": 286.3
+    },
+    {
+     "hex": "#878787",
+     "area": 0.0087,
+     "L": 0.6245,
+     "C": 0.0002,
+     "H": 167.1
+    },
+    {
+     "hex": "#767676",
+     "area": 0.0081,
+     "L": 0.5669,
+     "C": 0.0001,
+     "H": 231.9
+    },
+    {
+     "hex": "#515151",
+     "area": 0.0068,
+     "L": 0.4348,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#636363",
+     "area": 0.0061,
+     "L": 0.4991,
+     "C": 0.0001,
+     "H": 204.0
+    },
+    {
+     "hex": "#3F3F3F",
+     "area": 0.0061,
+     "L": 0.3677,
+     "C": 0.0003,
+     "H": 138.1
+    },
+    {
+     "hex": "#ABAEAD",
+     "area": 0.0016,
+     "L": 0.7468,
+     "C": 0.0033,
+     "H": 173.3
+    }
+   ],
+   "paper": "#191919",
+   "ink": null,
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.9392,
+     "ink": 0.0,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0608
+    },
+    "primaryAs": null,
+    "ink": "none",
+    "ground": "dark"
+   }
+  },
+  {
+   "id": "web-gggrafik-de",
+   "title": "gggrafik のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "gggrafik",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://gggrafik.de",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#010201",
+     "area": 0.1797,
+     "L": 0.0755,
+     "C": 0.0076,
+     "H": 136.5
+    },
+    {
+     "hex": "#FAFAF8",
+     "area": 0.1697,
+     "L": 0.9841,
+     "C": 0.0026,
+     "H": 92.8
+    },
+    {
+     "hex": "#828672",
+     "area": 0.157,
+     "L": 0.6114,
+     "C": 0.0292,
+     "H": 115.5
+    },
+    {
+     "hex": "#D0C9C3",
+     "area": 0.1488,
+     "L": 0.8387,
+     "C": 0.0109,
+     "H": 59.7
+    },
+    {
+     "hex": "#504955",
+     "area": 0.1113,
+     "L": 0.4175,
+     "C": 0.0213,
+     "H": 309.5
+    },
+    {
+     "hex": "#22201F",
+     "area": 0.1092,
+     "L": 0.2443,
+     "C": 0.0036,
+     "H": 51.2
+    },
+    {
+     "hex": "#E2C326",
+     "area": 0.067,
+     "L": 0.8193,
+     "C": 0.1606,
+     "H": 96.6
+    },
+    {
+     "hex": "#D84952",
+     "area": 0.0573,
+     "L": 0.6064,
+     "C": 0.1785,
+     "H": 20.7
+    }
+   ],
+   "paper": "#FAFAF8",
+   "ink": "#010201",
+   "accents": [
+    {
+     "hex": "#E2C326",
+     "area": 0.067
+    },
+    {
+     "hex": "#D84952",
+     "area": 0.0573
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.1697,
+     "ink": 0.1797,
+     "primary": 0.067,
+     "secondary": 0.0573,
+     "other": 0.5263
+    },
+    "primaryAs": "text",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-steiner-grafik-ch",
+   "title": "Steiner Grafik のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Steiner Grafik",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://steiner-grafik.ch",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.5258,
+     "L": 0.9979,
+     "C": 0.0002,
+     "H": 105.3
+    },
+    {
+     "hex": "#B1A99B",
+     "area": 0.1112,
+     "L": 0.7371,
+     "C": 0.0209,
+     "H": 81.0
+    },
+    {
+     "hex": "#222835",
+     "area": 0.0741,
+     "L": 0.2768,
+     "C": 0.0255,
+     "H": 263.8
+    },
+    {
+     "hex": "#45474B",
+     "area": 0.0715,
+     "L": 0.3979,
+     "C": 0.0072,
+     "H": 266.7
+    },
+    {
+     "hex": "#D1D0CB",
+     "area": 0.0634,
+     "L": 0.8571,
+     "C": 0.0069,
+     "H": 95.3
+    },
+    {
+     "hex": "#666260",
+     "area": 0.0616,
+     "L": 0.4998,
+     "C": 0.0057,
+     "H": 60.6
+    },
+    {
+     "hex": "#8B8982",
+     "area": 0.0526,
+     "L": 0.6293,
+     "C": 0.0103,
+     "H": 91.1
+    },
+    {
+     "hex": "#100905",
+     "area": 0.0398,
+     "L": 0.1476,
+     "C": 0.0156,
+     "H": 56.6
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#100905",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.5258,
+     "ink": 0.0398,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.4344
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-raphaelahaefliger-ch",
+   "title": "Haefliger Raphaela のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Haefliger Raphaela",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://raphaelahaefliger.ch",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.4706,
+     "L": 0.9973,
+     "C": 0.0007,
+     "H": 116.2
+    },
+    {
+     "hex": "#DCDCDC",
+     "area": 0.297,
+     "L": 0.8952,
+     "C": 0.0003,
+     "H": 122.0
+    },
+    {
+     "hex": "#BBBBBA",
+     "area": 0.1162,
+     "L": 0.7918,
+     "C": 0.0011,
+     "H": 127.7
+    },
+    {
+     "hex": "#060604",
+     "area": 0.0272,
+     "L": 0.1187,
+     "C": 0.005,
+     "H": 112.5
+    },
+    {
+     "hex": "#2A281F",
+     "area": 0.0266,
+     "L": 0.2762,
+     "C": 0.0171,
+     "H": 100.7
+    },
+    {
+     "hex": "#8B927F",
+     "area": 0.0234,
+     "L": 0.6482,
+     "C": 0.0282,
+     "H": 123.1
+    },
+    {
+     "hex": "#D3F355",
+     "area": 0.0197,
+     "L": 0.9117,
+     "C": 0.1826,
+     "H": 120.1
+    },
+    {
+     "hex": "#575A50",
+     "area": 0.0192,
+     "L": 0.4614,
+     "C": 0.0157,
+     "H": 119.4
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#060604",
+   "accents": [
+    {
+     "hex": "#D3F355",
+     "area": 0.0197
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4706,
+     "ink": 0.0272,
+     "primary": 0.0197,
+     "secondary": 0.0,
+     "other": 0.4825
+    },
+    "primaryAs": "text",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-maximage-biz",
+   "title": "Maximage のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Maximage",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://maximage.biz",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.8914,
+     "L": 0.9997,
+     "C": 0.0,
+     "H": 286.3
+    },
+    {
+     "hex": "#EBEBEC",
+     "area": 0.052,
+     "L": 0.9399,
+     "C": 0.0011,
+     "H": 285.9
+    },
+    {
+     "hex": "#CCCCCC",
+     "area": 0.0206,
+     "L": 0.8465,
+     "C": 0.0001,
+     "H": 285.3
+    },
+    {
+     "hex": "#BCBCBC",
+     "area": 0.018,
+     "L": 0.7965,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#AAAAAA",
+     "area": 0.013,
+     "L": 0.7375,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#B6B6FA",
+     "area": 0.0042,
+     "L": 0.8012,
+     "C": 0.0959,
+     "H": 283.9
+    },
+    {
+     "hex": "#7C7C7C",
+     "area": 0.0008,
+     "L": 0.5861,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": null,
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.8914,
+     "ink": 0.0,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1086
+    },
+    "primaryAs": null,
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-skaladesign-ch",
+   "title": "Skala Design のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Skala Design",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://skaladesign.ch",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.5917,
+     "L": 0.9977,
+     "C": 0.0001,
+     "H": 167.2
+    },
+    {
+     "hex": "#AAA8A1",
+     "area": 0.0972,
+     "L": 0.7319,
+     "C": 0.0108,
+     "H": 95.8
+    },
+    {
+     "hex": "#D7D8D7",
+     "area": 0.0743,
+     "L": 0.881,
+     "C": 0.0019,
+     "H": 139.8
+    },
+    {
+     "hex": "#807F7D",
+     "area": 0.0656,
+     "L": 0.5964,
+     "C": 0.0035,
+     "H": 94.2
+    },
+    {
+     "hex": "#2C2927",
+     "area": 0.058,
+     "L": 0.2833,
+     "C": 0.0058,
+     "H": 50.3
+    },
+    {
+     "hex": "#0B0907",
+     "area": 0.0557,
+     "L": 0.1415,
+     "C": 0.0052,
+     "H": 57.8
+    },
+    {
+     "hex": "#515053",
+     "area": 0.0509,
+     "L": 0.4331,
+     "C": 0.0062,
+     "H": 302.4
+    },
+    {
+     "hex": "#65F31A",
+     "area": 0.0066,
+     "L": 0.8521,
+     "C": 0.2599,
+     "H": 138.5
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#0B0907",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.5917,
+     "ink": 0.0557,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.3526
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-marjetamorinc-ch",
+   "title": "Marjeta Morinc のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Marjeta Morinc",
+   "award": "100 Beste Plakate 2024 受賞スタジオのサイト",
+   "url": "https://marjetamorinc.ch",
+   "swiss": "3色以内",
+   "colors": [
+    {
+     "hex": "#6BFFB8",
+     "area": 0.9898,
+     "L": 0.9016,
+     "C": 0.1623,
+     "H": 159.6
+    },
+    {
+     "hex": "#4AB180",
+     "area": 0.0045,
+     "L": 0.687,
+     "C": 0.1214,
+     "H": 159.7
+    },
+    {
+     "hex": "#58D297",
+     "area": 0.004,
+     "L": 0.7782,
+     "C": 0.1387,
+     "H": 159.7
+    },
+    {
+     "hex": "#429E72",
+     "area": 0.0012,
+     "L": 0.6318,
+     "C": 0.1108,
+     "H": 159.8
+    },
+    {
+     "hex": "#3A8A63",
+     "area": 0.0004,
+     "L": 0.5723,
+     "C": 0.0993,
+     "H": 160.0
+    }
+   ],
+   "paper": "#6BFFB8",
+   "ink": null,
+   "accents": [
+    {
+     "hex": "#6BFFB8",
+     "area": 0.9898
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.0,
+     "ink": 0.0,
+     "primary": 0.9898,
+     "secondary": 0.0,
+     "other": 0.0102
+    },
+    "primaryAs": "surface",
+    "ink": "none",
+    "ground": "color"
+   }
+  },
+  {
+   "id": "web-modo-studio-ch",
+   "title": "Modo GmbH のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Modo GmbH",
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "url": "http://www.modo-studio.ch",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FDFDFD",
+     "area": 0.3624,
+     "L": 0.9929,
+     "C": 0.0,
+     "H": 258.9
+    },
+    {
+     "hex": "#D1CFD1",
+     "area": 0.2857,
+     "L": 0.8574,
+     "C": 0.0029,
+     "H": 325.5
+    },
+    {
+     "hex": "#4E4741",
+     "area": 0.2357,
+     "L": 0.4017,
+     "C": 0.0136,
+     "H": 61.6
+    },
+    {
+     "hex": "#A3988D",
+     "area": 0.0493,
+     "L": 0.6855,
+     "C": 0.0211,
+     "H": 65.9
+    },
+    {
+     "hex": "#776F67",
+     "area": 0.0302,
+     "L": 0.5474,
+     "C": 0.0156,
+     "H": 71.4
+    },
+    {
+     "hex": "#4E86EC",
+     "area": 0.013,
+     "L": 0.6317,
+     "C": 0.1652,
+     "H": 261.3
+    },
+    {
+     "hex": "#39A950",
+     "area": 0.0128,
+     "L": 0.6515,
+     "C": 0.163,
+     "H": 147.0
+    },
+    {
+     "hex": "#010101",
+     "area": 0.011,
+     "L": 0.0656,
+     "C": 0.0014,
+     "H": 344.1
+    }
+   ],
+   "paper": "#FDFDFD",
+   "ink": "#4E4741",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.3624,
+     "ink": 0.2357,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.4019
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-smehl-com",
+   "title": "Sebastian Schubmehl のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Sebastian Schubmehl",
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "url": "http://www.smehl.com",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.8857,
+     "L": 0.9993,
+     "C": 0.0,
+     "H": 82.9
+    },
+    {
+     "hex": "#E3E2E1",
+     "area": 0.0356,
+     "L": 0.9128,
+     "C": 0.0013,
+     "H": 51.4
+    },
+    {
+     "hex": "#101010",
+     "area": 0.0235,
+     "L": 0.1728,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#C6C6C6",
+     "area": 0.0206,
+     "L": 0.8261,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#A6A6A6",
+     "area": 0.0123,
+     "L": 0.7263,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#2D2D2D",
+     "area": 0.0087,
+     "L": 0.2954,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#7E7E7E",
+     "area": 0.007,
+     "L": 0.5927,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#565656",
+     "area": 0.0066,
+     "L": 0.4519,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#101010",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.8857,
+     "ink": 0.0235,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0908
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-mixer-ch",
+   "title": "Brechbühl Erich [Mixer] のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Brechbühl Erich [Mixer]",
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "url": "https://www.mixer.ch",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.556,
+     "L": 0.9975,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#E2E2E2",
+     "area": 0.0808,
+     "L": 0.9115,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#7B7B7B",
+     "area": 0.0766,
+     "L": 0.582,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#949494",
+     "area": 0.0672,
+     "L": 0.6658,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#626262",
+     "area": 0.0666,
+     "L": 0.4974,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#C8C8C8",
+     "area": 0.0666,
+     "L": 0.8328,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#AFAFAF",
+     "area": 0.0634,
+     "L": 0.7526,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#4A4A4A",
+     "area": 0.0228,
+     "L": 0.41,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#4A4A4A",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.556,
+     "ink": 0.0228,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.4212
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-hesign-com",
+   "title": "hesign International のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "hesign International",
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "url": "http://www.hesign.com",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.6657,
+     "L": 0.9988,
+     "C": 0.0,
+     "H": 12.2
+    },
+    {
+     "hex": "#EDECEC",
+     "area": 0.1086,
+     "L": 0.9442,
+     "C": 0.0012,
+     "H": 71.7
+    },
+    {
+     "hex": "#D1CFBD",
+     "area": 0.0593,
+     "L": 0.8514,
+     "C": 0.0248,
+     "H": 101.3
+    },
+    {
+     "hex": "#A9ACA1",
+     "area": 0.0468,
+     "L": 0.7398,
+     "C": 0.0168,
+     "H": 119.7
+    },
+    {
+     "hex": "#967F79",
+     "area": 0.0383,
+     "L": 0.6175,
+     "C": 0.0298,
+     "H": 35.3
+    },
+    {
+     "hex": "#68595A",
+     "area": 0.0343,
+     "L": 0.4796,
+     "C": 0.0186,
+     "H": 14.6
+    },
+    {
+     "hex": "#3B3334",
+     "area": 0.0294,
+     "L": 0.3297,
+     "C": 0.0114,
+     "H": 4.2
+    },
+    {
+     "hex": "#100F0F",
+     "area": 0.0178,
+     "L": 0.1696,
+     "C": 0.002,
+     "H": 18.0
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#100F0F",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.6657,
+     "ink": 0.0178,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.3165
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-arianespanier-com",
+   "title": "Ariane Spanier Design のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Ariane Spanier Design",
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "url": "http://www.arianespanier.com",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#E5E8E0",
+     "area": 0.2564,
+     "L": 0.9258,
+     "C": 0.0102,
+     "H": 119.8
+    },
+    {
+     "hex": "#C6B3BA",
+     "area": 0.1558,
+     "L": 0.7854,
+     "C": 0.0226,
+     "H": 354.4
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1324,
+     "L": 0.0014,
+     "C": 0.0001,
+     "H": 29.2
+    },
+    {
+     "hex": "#9AC96A",
+     "area": 0.132,
+     "L": 0.7816,
+     "C": 0.1346,
+     "H": 130.7
+    },
+    {
+     "hex": "#74876B",
+     "area": 0.1128,
+     "L": 0.5996,
+     "C": 0.0461,
+     "H": 135.1
+    },
+    {
+     "hex": "#41414B",
+     "area": 0.087,
+     "L": 0.3791,
+     "C": 0.0159,
+     "H": 282.3
+    },
+    {
+     "hex": "#CD272A",
+     "area": 0.0712,
+     "L": 0.5512,
+     "C": 0.2013,
+     "H": 26.2
+    },
+    {
+     "hex": "#101414",
+     "area": 0.0522,
+     "L": 0.1876,
+     "C": 0.0063,
+     "H": 190.3
+    }
+   ],
+   "paper": "#E5E8E0",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#9AC96A",
+     "area": 0.132
+    },
+    {
+     "hex": "#CD272A",
+     "area": 0.0712
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.2564,
+     "ink": 0.1324,
+     "primary": 0.132,
+     "secondary": 0.0712,
+     "other": 0.408
+    },
+    "primaryAs": "text",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-studio-es-at",
+   "title": "Studio Es のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Studio Es",
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "url": "http://www.studio-es.at",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#00070F",
+     "area": 0.4775,
+     "L": 0.1234,
+     "C": 0.0261,
+     "H": 239.9
+    },
+    {
+     "hex": "#FEFEFE",
+     "area": 0.4063,
+     "L": 0.9983,
+     "C": 0.0001,
+     "H": 214.6
+    },
+    {
+     "hex": "#676A6E",
+     "area": 0.0237,
+     "L": 0.5229,
+     "C": 0.0074,
+     "H": 254.3
+    },
+    {
+     "hex": "#8F9295",
+     "area": 0.0223,
+     "L": 0.6577,
+     "C": 0.0051,
+     "H": 254.0
+    },
+    {
+     "hex": "#B6B7B9",
+     "area": 0.0202,
+     "L": 0.7797,
+     "C": 0.0032,
+     "H": 255.6
+    },
+    {
+     "hex": "#D8D9DA",
+     "area": 0.0184,
+     "L": 0.8855,
+     "C": 0.0021,
+     "H": 255.4
+    },
+    {
+     "hex": "#23272D",
+     "area": 0.0161,
+     "L": 0.2721,
+     "C": 0.0122,
+     "H": 257.5
+    },
+    {
+     "hex": "#404349",
+     "area": 0.0155,
+     "L": 0.3826,
+     "C": 0.0101,
+     "H": 257.6
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#00070F",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.4063,
+     "ink": 0.4775,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1162
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-bergerberg-ch",
+   "title": "bergerberg のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "bergerberg",
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "url": "http://www.bergerberg.ch",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FEFEFE",
+     "area": 0.4168,
+     "L": 0.9962,
+     "C": 0.0003,
+     "H": 239.2
+    },
+    {
+     "hex": "#8799AC",
+     "area": 0.1253,
+     "L": 0.6757,
+     "C": 0.0345,
+     "H": 248.0
+    },
+    {
+     "hex": "#C3C9D1",
+     "area": 0.1192,
+     "L": 0.8323,
+     "C": 0.0133,
+     "H": 256.2
+    },
+    {
+     "hex": "#485450",
+     "area": 0.0952,
+     "L": 0.4347,
+     "C": 0.0168,
+     "H": 173.7
+    },
+    {
+     "hex": "#251D42",
+     "area": 0.093,
+     "L": 0.2601,
+     "C": 0.0674,
+     "H": 291.6
+    },
+    {
+     "hex": "#B04543",
+     "area": 0.0594,
+     "L": 0.5357,
+     "C": 0.1409,
+     "H": 24.5
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0565,
+     "L": 0.0152,
+     "C": 0.0005,
+     "H": 158.4
+    },
+    {
+     "hex": "#F8C735",
+     "area": 0.0346,
+     "L": 0.8494,
+     "C": 0.1599,
+     "H": 88.5
+    }
+   ],
+   "paper": "#FEFEFE",
+   "ink": "#000000",
+   "accents": [
+    {
+     "hex": "#251D42",
+     "area": 0.093
+    },
+    {
+     "hex": "#B04543",
+     "area": 0.0594
+    },
+    {
+     "hex": "#F8C735",
+     "area": 0.0346
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.4168,
+     "ink": 0.0565,
+     "primary": 0.093,
+     "secondary": 0.0594,
+     "other": 0.3743
+    },
+    "primaryAs": "unknown",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-fonshickmann-com",
+   "title": "Fons Hickmann m23 のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Fons Hickmann m23",
+   "award": "100 Beste Plakate 2023 受賞スタジオのサイト",
+   "url": "https://www.fonshickmann.com",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FDFDFD",
+     "area": 0.5858,
+     "L": 0.9946,
+     "C": 0.0006,
+     "H": 98.3
+    },
+    {
+     "hex": "#C4C4C3",
+     "area": 0.1226,
+     "L": 0.8202,
+     "C": 0.0014,
+     "H": 118.6
+    },
+    {
+     "hex": "#090705",
+     "area": 0.0861,
+     "L": 0.1301,
+     "C": 0.0076,
+     "H": 68.8
+    },
+    {
+     "hex": "#81888C",
+     "area": 0.0755,
+     "L": 0.6233,
+     "C": 0.0103,
+     "H": 229.9
+    },
+    {
+     "hex": "#E76878",
+     "area": 0.0392,
+     "L": 0.6771,
+     "C": 0.1578,
+     "H": 14.7
+    },
+    {
+     "hex": "#413E3A",
+     "area": 0.039,
+     "L": 0.3646,
+     "C": 0.0076,
+     "H": 66.0
+    },
+    {
+     "hex": "#EED929",
+     "area": 0.0304,
+     "L": 0.8765,
+     "C": 0.1751,
+     "H": 101.8
+    },
+    {
+     "hex": "#72A036",
+     "area": 0.0215,
+     "L": 0.6495,
+     "C": 0.1438,
+     "H": 129.6
+    }
+   ],
+   "paper": "#FDFDFD",
+   "ink": "#090705",
+   "accents": [
+    {
+     "hex": "#E76878",
+     "area": 0.0392
+    },
+    {
+     "hex": "#EED929",
+     "area": 0.0304
+    },
+    {
+     "hex": "#72A036",
+     "area": 0.0215
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.5858,
+     "ink": 0.0861,
+     "primary": 0.0392,
+     "secondary": 0.0304,
+     "other": 0.2585
+    },
+    "primaryAs": "text",
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-rikoutaku-work",
+   "title": "Rikoutaku のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Rikoutaku",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://www.rikoutaku.work/about",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#F0F0F7",
+     "area": 0.7047,
+     "L": 0.9562,
+     "C": 0.0093,
+     "H": 286.2
+    },
+    {
+     "hex": "#121216",
+     "area": 0.1142,
+     "L": 0.1845,
+     "C": 0.0077,
+     "H": 285.1
+    },
+    {
+     "hex": "#B7B2AF",
+     "area": 0.0404,
+     "L": 0.7676,
+     "C": 0.0069,
+     "H": 59.2
+    },
+    {
+     "hex": "#CECACA",
+     "area": 0.0363,
+     "L": 0.8427,
+     "C": 0.0036,
+     "H": 31.0
+    },
+    {
+     "hex": "#4D4A47",
+     "area": 0.0324,
+     "L": 0.4102,
+     "C": 0.0058,
+     "H": 65.7
+    },
+    {
+     "hex": "#8D8A8C",
+     "area": 0.0261,
+     "L": 0.6372,
+     "C": 0.0039,
+     "H": 336.6
+    },
+    {
+     "hex": "#2E2B2B",
+     "area": 0.0249,
+     "L": 0.2925,
+     "C": 0.0036,
+     "H": 38.2
+    },
+    {
+     "hex": "#676360",
+     "area": 0.021,
+     "L": 0.5032,
+     "C": 0.0076,
+     "H": 64.0
+    }
+   ],
+   "paper": "#F0F0F7",
+   "ink": "#121216",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.7047,
+     "ink": 0.1142,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1811
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-prty-jp",
+   "title": "PARTY のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "PARTY",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://prty.jp/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#F8F7F7",
+     "area": 0.8522,
+     "L": 0.9764,
+     "C": 0.0011,
+     "H": 17.2
+    },
+    {
+     "hex": "#000000",
+     "area": 0.1157,
+     "L": 0.0004,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#3B3B3B",
+     "area": 0.0089,
+     "L": 0.352,
+     "C": 0.0002,
+     "H": 17.2
+    },
+    {
+     "hex": "#0A0A0A",
+     "area": 0.0057,
+     "L": 0.1435,
+     "C": 0.0001,
+     "H": 18.3
+    },
+    {
+     "hex": "#908F8F",
+     "area": 0.0049,
+     "L": 0.6505,
+     "C": 0.0008,
+     "H": 17.2
+    },
+    {
+     "hex": "#B7B6B6",
+     "area": 0.0048,
+     "L": 0.7781,
+     "C": 0.0006,
+     "H": 17.2
+    },
+    {
+     "hex": "#676767",
+     "area": 0.0043,
+     "L": 0.5143,
+     "C": 0.0005,
+     "H": 17.2
+    },
+    {
+     "hex": "#232222",
+     "area": 0.0035,
+     "L": 0.254,
+     "C": 0.0003,
+     "H": 17.3
+    }
+   ],
+   "paper": "#F8F7F7",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.8522,
+     "ink": 0.1157,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0321
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-subtract-ds-com",
+   "title": "Subtract Design Studio のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Subtract Design Studio",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://subtract-ds.com/service",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#F5F5F5",
+     "area": 0.9565,
+     "L": 0.9701,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#D0D0D0",
+     "area": 0.0133,
+     "L": 0.8581,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#B9B9B9",
+     "area": 0.0116,
+     "L": 0.7856,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#9E9E9E",
+     "area": 0.0092,
+     "L": 0.7001,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#828282",
+     "area": 0.0058,
+     "L": 0.6074,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#5E5E5E",
+     "area": 0.0026,
+     "L": 0.4818,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#1B1B1B",
+     "area": 0.0012,
+     "L": 0.2222,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#F5F5F5",
+   "ink": null,
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.9565,
+     "ink": 0.0,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0435
+    },
+    "primaryAs": null,
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-ds-k-site",
+   "title": "DESIGN STUDIO K のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "DESIGN STUDIO K",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://ds-k.site/about/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.9232,
+     "L": 0.9994,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#151515",
+     "area": 0.0204,
+     "L": 0.1968,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#E7E7E7",
+     "area": 0.0184,
+     "L": 0.9286,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#CECECE",
+     "area": 0.0135,
+     "L": 0.852,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#828282",
+     "area": 0.0076,
+     "L": 0.6064,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#ADADAD",
+     "area": 0.007,
+     "L": 0.7487,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#5B5B5B",
+     "area": 0.0067,
+     "L": 0.4708,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#333333",
+     "area": 0.0032,
+     "L": 0.3196,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#151515",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.9232,
+     "ink": 0.0204,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0564
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-tsukaji-kenchiku-com",
+   "title": "塚地建築 のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "塚地建築",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://tsukaji-kenchiku.com/",
+   "swiss": "左揃え・非対称",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.7902,
+     "L": 0.9993,
+     "C": 0.0,
+     "H": 98.6
+    },
+    {
+     "hex": "#787878",
+     "area": 0.0555,
+     "L": 0.573,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#545454",
+     "area": 0.043,
+     "L": 0.4461,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#E1E1E0",
+     "area": 0.0424,
+     "L": 0.9084,
+     "C": 0.0009,
+     "H": 95.8
+    },
+    {
+     "hex": "#BDBCBA",
+     "area": 0.0275,
+     "L": 0.796,
+     "C": 0.0028,
+     "H": 96.2
+    },
+    {
+     "hex": "#999997",
+     "area": 0.0254,
+     "L": 0.682,
+     "C": 0.0029,
+     "H": 96.5
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0109,
+     "L": 0.0037,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#262626",
+     "area": 0.005,
+     "L": 0.2696,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#545454",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.7902,
+     "ink": 0.043,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.1668
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-marijanapav-com",
+   "title": "Marijana Pavlinić のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Marijana Pavlinić",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://marijanapav.com/stamps",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#F4F4F3",
+     "area": 0.9268,
+     "L": 0.9663,
+     "C": 0.0013,
+     "H": 104.6
+    },
+    {
+     "hex": "#E9DFD8",
+     "area": 0.0311,
+     "L": 0.9104,
+     "C": 0.015,
+     "H": 57.5
+    },
+    {
+     "hex": "#D2D1CF",
+     "area": 0.0176,
+     "L": 0.8611,
+     "C": 0.0026,
+     "H": 86.8
+    },
+    {
+     "hex": "#F6BEAB",
+     "area": 0.0115,
+     "L": 0.8473,
+     "C": 0.0705,
+     "H": 39.3
+    },
+    {
+     "hex": "#BDBCB9",
+     "area": 0.0079,
+     "L": 0.7944,
+     "C": 0.0034,
+     "H": 83.6
+    },
+    {
+     "hex": "#F67552",
+     "area": 0.0052,
+     "L": 0.7075,
+     "C": 0.1666,
+     "H": 35.9
+    }
+   ],
+   "paper": "#F4F4F3",
+   "ink": null,
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.9268,
+     "ink": 0.0,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.0732
+    },
+    "primaryAs": null,
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-marioroudil-com",
+   "title": "Mario Roudil のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Mario Roudil",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://marioroudil.com/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.7198,
+     "L": 0.9993,
+     "C": 0.0,
+     "H": 97.7
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0503,
+     "L": 0.0025,
+     "C": 0.0002,
+     "H": 328.2
+    },
+    {
+     "hex": "#7F6E68",
+     "area": 0.0445,
+     "L": 0.5526,
+     "C": 0.023,
+     "H": 43.3
+    },
+    {
+     "hex": "#CFCCC4",
+     "area": 0.0422,
+     "L": 0.8457,
+     "C": 0.0114,
+     "H": 86.4
+    },
+    {
+     "hex": "#272425",
+     "area": 0.042,
+     "L": 0.2649,
+     "C": 0.004,
+     "H": 4.7
+    },
+    {
+     "hex": "#0C0B0B",
+     "area": 0.0363,
+     "L": 0.1493,
+     "C": 0.0024,
+     "H": 335.0
+    },
+    {
+     "hex": "#A2A1A0",
+     "area": 0.0341,
+     "L": 0.7089,
+     "C": 0.0022,
+     "H": 29.5
+    },
+    {
+     "hex": "#4E4744",
+     "area": 0.0308,
+     "L": 0.4031,
+     "C": 0.0105,
+     "H": 37.5
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": "#000000",
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.7198,
+     "ink": 0.0503,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.2299
+    },
+    "primaryAs": null,
+    "ink": "neutral",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-dentsulab-tokyo",
+   "title": "Dentsu Lab Tokyo のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "Dentsu Lab Tokyo",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://dentsulab.tokyo/en/about/",
+   "swiss": "グロテスク体",
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "area": 0.935,
+     "L": 0.9998,
+     "C": 0.0,
+     "H": 109.3
+    },
+    {
+     "hex": "#E3E3E3",
+     "area": 0.0194,
+     "L": 0.9165,
+     "C": 0.0005,
+     "H": 182.2
+    },
+    {
+     "hex": "#C4C3C4",
+     "area": 0.0168,
+     "L": 0.8184,
+     "C": 0.0012,
+     "H": 333.8
+    },
+    {
+     "hex": "#9E9E9E",
+     "area": 0.008,
+     "L": 0.6983,
+     "C": 0.0,
+     "H": 350.8
+    },
+    {
+     "hex": "#000000",
+     "area": 0.0074,
+     "L": 0.0119,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#6F6F6F",
+     "area": 0.0052,
+     "L": 0.5428,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#101010",
+     "area": 0.0043,
+     "L": 0.1721,
+     "C": 0.0,
+     "H": 89.9
+    },
+    {
+     "hex": "#3F3F3F",
+     "area": 0.0039,
+     "L": 0.3694,
+     "C": 0.0,
+     "H": 89.9
+    }
+   ],
+   "paper": "#FFFFFF",
+   "ink": null,
+   "accents": [],
+   "usage": {
+    "area": {
+     "paper": 0.935,
+     "ink": 0.0,
+     "primary": 0.0,
+     "secondary": 0.0,
+     "other": 0.065
+    },
+    "primaryAs": null,
+    "ink": "none",
+    "ground": "paper"
+   }
+  },
+  {
+   "id": "web-muscatgroup-co-jp",
+   "title": "MUSCAT GROUP のサイト（最初の画面）",
+   "kind": "web",
+   "w": 1.0,
+   "year": 2026,
+   "author": "MUSCAT GROUP",
+   "award": "Raindrop（あずまの保存）",
+   "url": "https://muscatgroup.co.jp/",
+   "swiss": "グリッド",
+   "colors": [
+    {
+     "hex": "#F5F5F4",
+     "area": 0.6043,
+     "L": 0.9703,
+     "C": 0.0022,
+     "H": 127.0
+    },
+    {
+     "hex": "#C2FB64",
+     "area": 0.0935,
+     "L": 0.9201,
+     "C": 0.1885,
+     "H": 127.3
+    },
+    {
+     "hex": "#BABBB9",
+     "area": 0.0796,
+     "L": 0.791,
+     "C": 0.0041,
+     "H": 128.6
+    },
+    {
+     "hex": "#40FE21",
+     "area": 0.0765,
+     "L": 0.8692,
+     "C": 0.2802,
+     "H": 141.5
+    },
+    {
+     "hex": "#888985",
+     "area": 0.0443,
+     "L": 0.6269,
+     "C": 0.0047,
+     "H": 118.9
+    },
+    {
+     "hex": "#5ABD25",
+     "area": 0.0376,
+     "L": 0.7121,
+     "C": 0.203,
+     "H": 137.5
+    },
+    {
+     "hex": "#272827",
+     "area": 0.033,
+     "L": 0.2752,
+     "C": 0.0011,
+     "H": 136.3
+    },
+    {
+     "hex": "#4C5746",
+     "area": 0.0312,
+     "L": 0.4425,
+     "C": 0.0304,
+     "H": 134.6
+    }
+   ],
+   "paper": "#F5F5F4",
+   "ink": "#272827",
+   "accents": [
+    {
+     "hex": "#C2FB64",
+     "area": 0.2076
+    }
+   ],
+   "usage": {
+    "area": {
+     "paper": 0.6043,
+     "ink": 0.033,
+     "primary": 0.2076,
+     "secondary": 0.0,
+     "other": 0.1551
+    },
+    "primaryAs": "unknown",
+    "ink": "neutral",
+    "ground": "paper"
+   }
   },
   {
    "id": "riso-federal",
