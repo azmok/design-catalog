@@ -110,7 +110,7 @@ def render_tree(tax, entries):
 def render_category(p, entries):
     out = []
     for p in [p]:
-        p_items = [e for e in entries if e["pillar"] == p["id"]]
+        p_items = [e for e in entries if e["pillar"] == p["id"] and e["branch"] in {b["name"] for b in p["branches"]}]
         cls, label = node_status(p_items)
         opened = " open"
         out.append(f'<li class="ov-pillar"><details{opened}><summary><span class="ov-node">'
