@@ -57,3 +57,25 @@ assert(!engine.mapping(red,normal,normal).swap);
 assert(!engine.mapping({...red,area:null},normal,flipped).swap);
 assert(engine.mapping(reverse,null,null).swap);
 console.log('Color mapping OK',C.contrast(a.band,a.on),C.contrast(a.link,red.paper));
+
+assert.equal(engine.parseHex(' f60 '),'#FF6600');
+assert.equal(engine.parseHex('37308e'),'#37308E');
+for (const bad of ['#FFFF','oops','#12345678','']) {
+  assert.throws(()=>engine.generate({primary:bad}),TypeError);
+}
+for (const primary of ['#37308E','#F0524B','#FFFFFF','#000000','#242424','#FFFF00']) {
+  for (const accents of [1,2]) {
+    const fixed=engine.generate({primary,accents,seed:accents,tension:accents===1?15:85});
+    assert.equal(fixed.length,8);
+    for (const p of fixed) {
+      assert.equal(p.primary,primary);
+      assert.equal(engine.score(p).total,p.score);
+      assert.equal(engine.toFormKit(p).primary,primary);
+      assert.equal(engine.toColorStudio(p).config.primary,primary);
+      assert(C.contrast(p.ink,p.paper)>=7);
+      assert(C.contrast(primary,engine.textColors(p).onPrimary)>=4.5);
+      assert(C.contrast(p.paper,engine.textColors(p).link)>=4.5);
+    }
+  }
+}
+console.log('96 exact primary palettes passed');
