@@ -15,7 +15,7 @@ Shared time facet: **Static / Temporal**. Existing pillar keys encode domain × 
 - 人間用の仕様書：[`spec/human/`](spec/human/)
 - AI 用の仕様：[`spec/ai/SPEC.md`](spec/ai/SPEC.md)（AI エージェントは [`AGENTS.md`](AGENTS.md) から読む）
 
-- AI別スキルと導入方法：[`skills/information-visual-design/`](skills/information-visual-designhg/)（ChatGPT / Claude / Gemini、Gやん独立案）
+- AI別スキルと導入方法：[`skills/information-visual-design/`](skills/information-visual-design/)（ChatGPT / Claude / Gemini、Gやん独立案）
 
 - [HTML設計マップ](spec/human/html-map.html) · [用途別の実装キット](spec/ai/html-routes.json) · [全体進捗](project-map.html)
 

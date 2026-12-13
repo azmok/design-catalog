@@ -4,14 +4,14 @@
 
 ## 1. 結論
 
-Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）で撮って読み、情報デザインの4つの枝（構造・レイアウト・セクション・UI 要素）に Pattern を35件足した。31件は2サイト以上に実例があり `stable`（あずまの OK 2026-12-12）、4件は1サイトだけだがよく使われる定番（`draft`）。既存の36件のうち12件に Web の実例を付け、36件すべての `summary`・`why` を埋めた。
+Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）で撮って読み、情報デザインの4つの枝（Information Architecture・Layout・Sections・UI Elements。Taxonomy v1 では分類 Structure の下）に Pattern を35件足した。31件は2サイト以上に実例があり `stable`（あずまの OK 2026-12-12）、4件は1サイトだけだがよく使われる定番（`draft`）。既存の36件のうち12件に Web の実例を付け、36件すべての `summary`・`why` を埋めた。
 
 | 枝 | ファイル | 件数 |
 | --- | --- | --- |
-| 構造（IA） | `data/info/ia.v0.json` | 7 |
-| レイアウト | `data/info/layout.v0.json` | 8 |
-| セクション | `data/info/section.v0.json` | 12 |
-| UI 要素 | `data/info/ui.v0.json` | 8 |
+| Information Architecture（構造） | `data/info/ia.v0.json` | 7 |
+| Layout（レイアウト） | `data/info/layout.v0.json` | 8 |
+| Sections（セクション） | `data/info/section.v0.json` | 12 |
+| UI Elements（UI 要素） | `data/info/ui.v0.json` | 8 |
 
 ## 2. 撮り方
 
@@ -64,7 +64,7 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 
 `stable`＝2サイト以上に実例がある（はじめは `review` で作り、あずまの OK で `stable` にした。2026-12-12）。`draft`＝1サイトだけだが、よく使われる定番。似たものは新しい項目にせず `variants` にまとめた（ヒーローの4つの形、CTA の3つの形、フッターの4つの形など）。
 
-### 構造（IA）
+### Information Architecture（構造）
 
 | id | 名前 | 状態 | 実例 |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 | info-ia-007 | 訪問者別の入口 | draft | 多摩美術大学 |
 | info-ia-008 | 下の階層への入口（ハブ） | draft | DESIGN STUDIO K |
 
-### レイアウト
+### Layout（レイアウト）
 
 | id | 名前 | 状態 | 実例 |
 | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 | info-layout-007 | 面の色で区切る | stable | Tiptap・MUSCAT GROUP・Malvah |
 | info-layout-008 | 画面の端の帯 | stable | Whatever・県庁通り商店街・MUUUUU.ORG・多摩美術大学 |
 
-### セクション
+### Sections（セクション）
 
 | id | 名前 | 状態 | 実例 |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 | info-section-011 | フッター | stable | Tiptap・DESIGN STUDIO K・多摩美術大学・Malvah・県庁通り商店街・Bascule |
 | info-section-012 | 所在地・アクセス | stable | 県庁通り商店街・多摩美術大学・DESIGN STUDIO K・塚地建築 |
 
-### UI 要素
+### UI Elements（UI 要素）
 
 | id | 名前 | 状態 | 実例 |
 | --- | --- | --- | --- |
@@ -119,7 +119,9 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 | info-ui-009 | 言語の切り替え | stable | ium・Whatever・MUUUUU.ORG・MUSCAT GROUP |
 | info-ui-010 | 先頭へ戻る | stable | DESIGN STUDIO K・Whatever・Rikoutaku・県庁通り商店街 |
 
-`spec/ai/taxonomy.json` には、次のまとまりを足した：レイアウトに「線での区切り」「面の色での区切り」「画面の端」、セクションに「セクションの頭」「ステートメント」「作品・事例」「お知らせ」「メンバー」「実績・信頼」「アクセス」。枝（4つ）と固定語彙（スキーマ）は変えていない。
+`spec/ai/taxonomy.json` には、次のまとまりを足した：Layout に Separation by Rules（線での区切り）・Separation by Fill（面の色での区切り）・Screen Edges（画面の端）、Sections に Section Header（セクションの頭）・Statement（ステートメント）・Work & Case Studies（作品・事例）・News（お知らせ）・Team（メンバー）・Proof & Trust（実績・信頼）・Location & Access（アクセス）。枝（4つ）と固定語彙（スキーマ）は変えていない。
+
+枝と子の名前は、2026-12-13 の Taxonomy v1（design-catalog #64）で日本語から英語になった。このメモも英語の名前に合わせた（かっこの中は前の日本語の名前）。id と柱のキーは変わっていない。
 
 ## 4. 既存の36件に付けた実例
 
@@ -171,7 +173,7 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 - ページの構成：左に題（The weight of paper）と説明文、その下に「切手を選んで詳しく見る」の手書き風の案内。右に方眼の台紙と切手、右端に分類のタブ（TYPOGRAPHIC・TEXTURED・WOODLINE・DETAILS）。台紙の上に organize・shuffle の切り替え。下に小さいフッター
 - レイアウト：左に文・右に作品の2列。画面の高さに収める（スクロールしない「アプリ型」）
 - ナビゲーション：右端の縦のタブで分類を切り替える。パンくず（marijanapav / digital stamp collection）
-- 当てはまる Pattern：タブ（UI 要素）。説明と作品を並べる2列
+- 当てはまる Pattern：タブ（UI Elements）。説明と作品を並べる2列
 - 文字組みのメモ：Libertinus Serif 16px の本文。台紙の下の情報は等幅の小さい大文字
 
 ### 1668360679 Malvah（Studio）
@@ -239,7 +241,7 @@ Raindrop の15件を、デスクトップ（幅1440）とスマホ（幅390）�
 - レイアウト：12列相当。左右の余白をそろえた1枚の帯の中に、カードの列・一覧・格子を積む。セクションのあいだは細い線と余白
 - スマホ：よく使うリンクは縦に1列、訪問者別の入口は縦に積む。カードの列は横に流れるまま（1.3枚くらい見せて続きがあることを示す）
 - ナビゲーション：左上に貼り付く2つの四角いボタン（青：メニュー ≡、黒：検索）だけ。ナビの中身は開くメニューの中（開いた見た目は不明）。よく使うリンクの列、訪問者別の入口、フッターのリンクの束が、ページの上のナビ（2026-12-12 撮り直しで確認）
-- 当てはまる Pattern：札（info-ui-002）、タブ（UI 要素）、項目の一覧（info-content-008）、タイル（info-content-010）、動画（info-content-025）
+- 当てはまる Pattern：札（info-ui-002）、タブ（UI Elements）、項目の一覧（info-content-008）、タイル（info-content-010）、動画（info-content-025）
 - 文字組みのメモ：Zen Kaku Gothic Antique＋約物を詰める YakuHanJP。見出し 45px 太字、本文 12px。アクセントは青1色（入試情報の面・ボタン）
 
 ### 1631879085 塚地建築（トップ）
