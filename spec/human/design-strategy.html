@@ -211,6 +211,43 @@ details:not(.grp)>p:last-child{margin-bottom:var(--b)}
 .grid span,.list{background:var(--bg);padding:var(--b) 0;text-align:center;font-size:var(--fz14)}
 .list{display:flex;justify-content:space-between;flex-wrap:wrap;padding:calc(var(--b)/2) var(--b);margin-top:2px}
 .compare tbody td:first-child{font-weight:700}
+/* Form Kit 0.2.0 / arc-module, seed 23. Théâtre Duo 01 / Riso Federal. */
+:root{--paper:#F4F1EA;--ink:#2F4472;--primary:#F15060;--secondary:#3D5588;--tertiary:#DCE1EC;--fourth:#A9B3C9;--onPrimary:#10182E;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%232F4472%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23F15060%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%232F4472%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23F15060%22/%3E%3C/svg%3E")}
+:root[data-theme=dark]{--paper:#18213A;--ink:#F4F1EA;--primary:#FF6B78;--secondary:#8FA3D1;--tertiary:#26324F;--fourth:#46557A;--onPrimary:#18213A;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%2318213A%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--paper:#18213A;--ink:#F4F1EA;--primary:#FF6B78;--secondary:#8FA3D1;--tertiary:#26324F;--fourth:#46557A;--onPrimary:#18213A;--artwork:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%20width%3D%22600%22%20height%3D%22400%22%20%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%2318213A%22/%3E%3Cpath%20d%3D%22M0%200H200V100A100%20100%200%200%201%200%20100Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%200V200H300A100%20100%200%200%201%20300%200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M400%20100A100%20100%200%201%200%20600%20100A100%20100%200%201%200%20400%20100Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M100%20200H200V400H100A100%20100%200%200%201%20100%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3Cpath%20d%3D%22M200%20300A100%20100%200%201%200%20400%20300A100%20100%200%201%200%20200%20300Z%22%20fill%3D%22%23F4F1EA%22/%3E%3Cpath%20d%3D%22M500%20200H600V400H500A100%20100%200%200%201%20500%20200Z%22%20fill%3D%22%23FF6B78%22/%3E%3C/svg%3E")}}
+
+:root{--bg:var(--paper);--gr:var(--ink)!important;--or:var(--primary)!important;--hair:var(--fourth);--soft:var(--tertiary);--mute:var(--secondary)}
+.hero{background:var(--paper);color:var(--ink);padding:var(--B) 0 0}
+.hero .g12{align-items:center;border-bottom:2px solid;padding-bottom:var(--B)}
+.hero .g12:before{content:"DESIGN CATALOG   /   006";white-space:pre;grid-column:1/-1;border-top:3px solid;padding-top:var(--b);font:700 var(--fz13)/1.4 var(--lat);letter-spacing:.07em}
+.hero hgroup{grid-column:1/8;grid-row:2}
+.hero h1{font:800 clamp(54px,9.3vw,132px)/.89 var(--lat);letter-spacing:-.055em;max-width:4.2em;overflow-wrap:normal}
+.hero h1 span{color:var(--primary)}
+.hero hgroup p{color:var(--ink);font:500 var(--fz16)/var(--B) var(--jp);max-width:24em;text-wrap:pretty}
+.hero .poster{grid-column:8/-1;grid-row:2;aspect-ratio:3/2;height:auto;min-height:0;align-self:center;margin:0;background:var(--artwork) center/contain no-repeat}
+.hero .poster svg{display:none}
+#design-strategy{counter-reset:chapter}
+.level2{counter-increment:chapter}
+.level2>h2{border-top:2px solid var(--ink);padding-top:var(--b)}
+.level2>h2:before{content:counter(chapter,decimal-leading-zero);display:block;color:var(--secondary);font:700 var(--fz14)/var(--B) var(--lat);letter-spacing:.04em}
+.level2>h2:after{content:"";display:block;background:var(--primary);width:1.4em;height:5px;margin-top:var(--b)}
+.prose .lead strong{display:block;margin-bottom:var(--b)}
+.prose .lead{max-width:28em}
+#rules ol{list-style:none;padding:0;counter-reset:rule}
+#rules li{position:relative;counter-increment:rule;border-top:1px solid var(--hair);padding:var(--b) 0 var(--b) 2.6em}
+#rules li:before{content:counter(rule,decimal-leading-zero);position:absolute;left:0;font:700 var(--fz20)/var(--B) var(--lat)}
+#rules strong{display:block}
+.prose aside{border-top:4px solid var(--primary)}
+.prose aside.paper{border-color:#866632}
+.toc a.on{color:var(--ink)}
+@media(max-width:700px){
+.hero hgroup{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:58% 42%;align-items:center}
+.hero h1{font-size:clamp(42px,11.9vw,82px)}
+.hero hgroup p{grid-column:1/-1;max-width:none;margin-top:var(--B)}
+.hero .poster{grid-column:1/-1;grid-row:2;align-self:start;justify-self:end;width:40%}
+.hero .g12{padding-bottom:var(--b)}
+.art{padding-top:var(--B)}
+}
 </style></head>
 <body><header class="hero" id="top"><div class="wrap g12">
 <hgroup><h1>Design Strategy<span>.</span></h1><p>情報デザインと視覚デザインの共通設計指針　｜　2026年12月13日 承認</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
