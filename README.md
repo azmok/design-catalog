@@ -2,7 +2,11 @@
 
 A versatile design catalog for information and visual design.
 
-## Design Strategy\n\n[共通設計指針と具体例2件](spec/ai/design-strategy.md) · [図入りの設計書](spec/human/design-strategy.html)\n\n## Taxonomy
+## Design Strategy
+
+[共通設計指針と具体例2件](spec/ai/design-strategy.md) · [図入りの設計書](spec/human/design-strategy.html)
+
+## Taxonomy
 
 - **Information Design** — Structure, Language, Representation, Flow
 - **Visual Design** — Foundations, Imagery, Style, Motion, Simulation
@@ -50,7 +54,8 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
-| 2026-12-13 | Design Strategy | 書き出しと進捗表示を各2案で比較 | [設計書と見本](spec/human/design-strategy.html) | — |\n| 2026-12-13 | Project Map / Workspace | design-catalog の4案件の計画・現在地・次の作業・関係図（全体の6案件は ai-brains） | [進捗マップ](project-map.html) | — |
+| 2026-12-13 | Design Strategy | Form Kit × Riso Federal。書き出しと進捗表示を各2案で比較 | [設計書と見本](spec/human/design-strategy.html) | — |
+| 2026-12-13 | Project Map / Workspace | design-catalog の4案件の計画・現在地・次の作業・関係図（全体の6案件は ai-brains） | [進捗マップ](project-map.html) | — |
 | 2026-12-13 | HTML設計マップ | 7用途から設計・実装・検証へ | [設計マップ](spec/human/html-map.html) | — |
 | 2026-12-13 | Development Plan | 進捗の型と実例 | [見本](templates/development-plan/index.html)・[Flow Studio](apps/flow-studio/plan.html) | — |
 | 2026-12-13 | Flow Studio v0.4 | 6章の文字・背景と二層流体 | [6章版](apps/flow-studio/index.html)・[GPU実験版](apps/flow-studio/gpu.html)・[CPU版](apps/flow-studio/cpu.html) | — |
