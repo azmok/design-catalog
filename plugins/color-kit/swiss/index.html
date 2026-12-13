@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiss Palette Engine</title>
+<meta name="claude:search" content="スイス・スタイルの配色を数式で作るエンジンの見本帳。お気に入りのポスターと選んだ配色から数えた分布で、主色・墨・紙を生成し、らしさの点数を付ける。色相や強い色の数を変えて作り直し、Color Studio や Form Kit 用にコピーできる。Swiss design palette generator, color engine.">
+<!-- Swiss Default 軽い版（生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない）。<head> に丸ごと貼る。表があれば table-fit.html と figures.html、図・コードだけなら figures.html も貼る -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="swiss-default">
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。フォントは head.html の link（または同じ link をページに置く） */
+/* ===== base：変数・文字の段階・グリッドの土台 ===== */
+/* VOICE  everyday reading — calm, exact; one loud orange point per screen
+   IDEA   a Neue Grafik article spread on the web: 12 columns, text in 6, notes in 3, a hanging rail in 3; every vertical measure a multiple of 14px
+   PICTURE the deep-sea-green title band with an orange circle and white grid bars (a Swiss poster), then the grid itself as a figure
+   COLOUR white paper, near-black ink, Deep Sea Green #075056 (band, links), Blaze Orange #FF5B04 (one mark: circle, active TOC, focus); night = black paper, teal-lightened green
+   TYPE   Noto Sans JP for all running text, Inter Tight for Latin display and numerals; sizes 13 / 16 / 20 / 30 / display, line-heights 21 / 28 / 28 / 42 / round(1.05em)
+   LAYOUT laptop: band (title 9 cols, poster 3), then rail 3 | text 6 | notes 3. tablet: text 8 with notes inline. phone: one column, 20px gutters */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1314);--ink:light-dark(#111,#eef1f1);--mute:light-dark(#5b6466,#9aa5a6);--hair:light-dark(#d5dada,#2b3335);--soft:light-dark(#f2f5f5,#161d1e);--gr:light-dark(#075056,#5fb3ae);--band:#075056;--or:#ff5b04;--B:28px;--b:14px;--G:28px;--pad:max(20px,4vw);--jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--lat:"Inter Tight","Noto Sans JP","Hiragino Sans",Arial,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--cols:12}
+@media(max-width:700px){:root{--cols:4;--G:16px}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-family:var(--jp);scroll-padding-top:var(--B);-webkit-text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs,16px)/var(--B,28px) var(--jp);letter-spacing:var(--ls,.01em);overflow-x:clip;font-kerning:normal;line-break:strict;overflow-wrap:anywhere}
+.wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--G)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--or) 30%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 文字の大きさ（クラやん 2026-12-08）：本文（--fs）を px で決め、ほかは本文の何倍（rem）。倍率は画面ごとの今の見た目（PC 本文 16.75px・iPad 16px・スマホ 14.5px のときの px ÷ 本文） */
+html{font-size:var(--fs,16px)}
+:root{--fz11:0.6567rem;--fz12:0.7164rem;--fz13:0.7761rem;--fz13_5:0.8060rem;--fz14:0.8358rem;--fz15:0.8955rem;--fz16:0.9552rem;--fz20:1.1940rem;--fz22:1.3134rem;--fz30:1.7910rem;--fz40:2.3881rem;--fz84:5.0149rem;}
+@media(min-width:701px) and (max-width:1100px){:root{--fz11:0.6875rem;--fz12:0.7500rem;--fz13:0.8125rem;--fz13_5:0.8438rem;--fz14:0.8750rem;--fz15:0.9375rem;--fz16:1.0000rem;--fz20:1.2500rem;--fz22:1.3750rem;--fz30:1.8750rem;--fz40:2.5000rem;--fz84:5.2500rem;}}
+@media(max-width:700px){:root{--fz11:0.7586rem;--fz12:0.8276rem;--fz13:0.8966rem;--fz13_5:0.9310rem;--fz14:0.9655rem;--fz15:1.0345rem;--fz16:1.1034rem;--fz20:1.3793rem;--fz22:1.5172rem;--fz30:2.0690rem;--fz40:2.7586rem;--fz84:5.7931rem;}}
+/* ===== 題の帯（.hero） ===== */
+.hero{background:var(--band);color:#fff;padding-block:var(--B) calc(var(--B)*3)}
+.hero .g12{row-gap:var(--B)}
+.crumb{grid-column:1/-1}
+.crumb ol{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;padding:0;list-style:none;font:500 var(--fz13)/28px var(--lat)}
+.crumb li+li::before{content:"/";margin-right:10px;opacity:.5}
+.crumb a{color:#fff;text-decoration:none;opacity:.8}.crumb a:hover{opacity:1;text-decoration:underline}
+.hero hgroup{grid-column:1/10;margin:0}
+.hero h1{margin:0;font:900 clamp(var(--fz40),6.6vw,var(--fz84))/1.08 var(--jp);line-height:round(up,1.08em,14px);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance}
+.hero h1 span{color:var(--or)}
+.hero hgroup p{margin:var(--B) 0 0;max-width:34em;font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";color:rgba(255,255,255,.88)}
+.poster{grid-column:10/-1;grid-row:2/4;align-self:stretch;min-height:280px}
+.poster svg{width:100%;height:100%;display:block}
+#hp-file{display:block;width:100%;font-size:12px;margin:0 0 8px}
+.hmeta{grid-column:1/10;display:flex;flex-wrap:wrap;gap:var(--b) calc(var(--G)*2);margin:0;font:500 var(--fz13)/21px var(--lat)}
+.hmeta div{display:grid;grid-template-rows:auto auto;align-content:start;gap:0}
+.hmeta dt{opacity:.65}
+.hmeta dd{margin:0;font-weight:700;font-size:var(--fz14);color:#fff;font-variant-numeric:tabular-nums}
+.sample{grid-column:1/-1;font-size:var(--fz12);line-height:21px;opacity:.6;margin:0}
+@media(max-width:900px){.hero hgroup,.hmeta{grid-column:1/-1}.poster{grid-column:1/-1;grid-row:auto;height:220px;min-height:0}}
+/* ===== 記事の段組み（.art・目次・本文の段） ===== */
+.art{padding-block:calc(var(--B)*3) calc(var(--B)*2);align-items:start}
+.rail{grid-column:1/4;position:sticky;top:var(--B);font:500 var(--fz13)/21px var(--lat)}
+.rail h2{font:700 var(--fz13)/21px var(--lat);margin:0 0 var(--b);color:var(--mute);letter-spacing:0}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:grid;grid-template-columns:2.2em 1fr;padding-block:7px;color:var(--mute);text-decoration:none;box-shadow:inset 0 1px 0 var(--hair)}
+.toc a::before{content:counter(t);font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--or)}
+.rail address{font-style:normal;margin-top:var(--B);color:var(--mute)}
+.rail address b{display:block;color:var(--ink)}
+.rail menu{display:flex;flex-wrap:wrap;gap:8px;margin:var(--b) 0 0;padding:0;list-style:none}
+.chip{font:700 var(--fz12)/1 var(--lat);height:28px;padding:0 10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.prose{grid-column:4/10}
+@media(max-width:1100px){.rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}.toc ol{columns:2;column-gap:var(--G)}.prose{grid-column:1/9}}
+@media(max-width:700px){.prose{grid-column:1/-1}.toc ol{columns:1}}
+@media(min-width:701px) and (max-width:1100px){.rail,.prose{grid-column:3/11}}
+/* ===== layout：行長とメディアの幅 ===== */
+/* ---------- layout: text measure in em, media width in % of the window ---------- */
+/* 本文の行長は em（和文 1em ≒ 1字）。メディア（図・画像・動画・コード・表）は、画面の向きに関係なく
+   「画面の幅の data-mw %」。本文の左端から右へ広げ（data-mal="center" なら本文の中心に）、右端は近い段の端にそろえる。
+   本文より狭くはしない。上限は PC で本文の左端〜右端の段、タブレット・スマホでは
+   図は画面の端（100% で端から端まで）、コードと表はページの余白の内側。図は画面の高さにも収める。
+   --mw/--mx（コード・表の幅と本文の左端からのずれ）と --fw/--fx（図）は JS が px で計算する */
+.art{--m:35}
+.prose{--measure:calc(var(--m)*1em);--fhm:2}
+.prose :where(p,ul,ol,dl,blockquote,h2,h3,h4,h5,h6,details,hr,form,address,math[display=block]),.prose figcaption,.prose figure:has(audio){max-width:var(--measure)}
+/* PC: 本文の箱は 4〜12段。文字は --measure まで伸び、上限は右端の段まで。注は右の3段に浮かせる */
+@media(min-width:1101px){.prose{grid-column:4/-1}
+  .prose .note{width:calc((100% + var(--G))/3 - var(--G));margin:0 0 var(--b) var(--G)}}
+/* タブレット・スマホ: 目次と本文を --measure の幅で中央に（上限は画面の幅） */
+@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*var(--fs,16px));justify-self:stretch;margin-left:auto;margin-right:auto}}
+/* メディアの箱 */
+.prose :is(figure:not(:has(audio)),pre,.tbl){
+  box-sizing:border-box;width:var(--mw,100%);max-width:none;margin-left:var(--mx,0px);margin-right:0;clear:right}
+/* 図は画面の高さ × 縦横比と元の幅でも止め、メディアの箱の中で中央に（:is(.fig) はメディアの箱より強くするため） */
+.prose :is(figure,.fig):not(:has(audio)){
+  --H:calc(100svh - 2*var(--fhm)*var(--B));
+  --W:min(var(--fw,100%),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
+  width:var(--W);margin-left:calc(var(--fx,0px) + (var(--fw,100%) - var(--W))/2)}
+.prose figure>figcaption{padding-inline:var(--cpl,0px) var(--cpr,0px)}
+.prose figure :is(img,video,canvas,iframe,svg){width:100%;max-width:none}
+.prose figure picture{width:100%}
+.prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
+/* ===== prose：本文の要素（見出し・表・注・コード…） ===== */
+/* ---------- prose: every element on the 14px half-line ---------- */
+.prose>*:first-child{margin-top:0}
+.prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}.prose .lead{margin:0 0 var(--B);hanging-punctuation:allow-end}
+.prose section{position:relative}
+.prose h2{font:700 var(--fz30)/var(--h2-line,42px) var(--jp);letter-spacing:-.02em;font-feature-settings:"palt";margin:calc(var(--B)*4) 0 var(--B);text-wrap:balance}
+.prose section:first-child>h2{margin-top:0}
+.prose h3{font:700 var(--fz20)/var(--h3-line,28px) var(--jp);letter-spacing:-.01em;font-feature-settings:"palt";margin:calc(var(--B)*2) 0 var(--b)}
+.prose h4,.prose h5{font:700 var(--fz16)/var(--B,28px) var(--jp);margin:var(--B) 0 0}
+.prose h5{color:var(--mute)}
+.prose h6{font:700 var(--fz13)/var(--B,28px) var(--lat);color:var(--mute);margin:var(--B) 0 0}
+.prose h4+p,.prose h5+p,.prose h6+p{margin-top:0}
+.lead{font:500 calc(var(--fs,16px)*1.25)/var(--B,28px) var(--jp);font-feature-settings:"palt"}
+.prose a,.spec a{color:var(--gr);text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:4px}
+.prose a:hover,.spec a:hover{text-decoration-thickness:4px}
+.prose a:visited{color:color-mix(in srgb,var(--gr) 70%,var(--ink))}
+strong,b{font-weight:700}
+em:not(.ui *){font-style:normal;font-weight:500;text-emphasis:filled sesame;text-emphasis-color:var(--or);-webkit-text-emphasis:filled sesame;-webkit-text-emphasis-color:var(--or)}
+i,cite,var,dfn{font-style:normal}
+i{font-family:var(--lat);font-style:italic}
+cite{font-weight:500}
+dfn{font-weight:700;box-shadow:inset 0 -1px 0 currentColor}
+var{font-family:var(--mono);font-size:.9em;color:var(--gr);font-style:italic}
+mark{background:color-mix(in srgb,var(--or) 22%,transparent);color:inherit;padding:0 .1em}
+small:not(.ui *){font-size:var(--fz13);line-height:21px;color:var(--mute)}
+s,del{color:var(--mute);text-decoration-thickness:1.5px}
+ins{text-decoration:none;box-shadow:inset 0 -2px 0 var(--gr)}
+u{text-decoration:underline wavy var(--or) 1.5px;text-underline-offset:4px}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:4px;cursor:help}
+q{quotes:"「" "」" "『" "』"}
+code,kbd,samp{font-family:var(--mono);font-size:.875em}
+code{background:var(--soft);padding:.1em .35em}
+kbd{display:inline-block;line-height:1.3;padding:0 .4em;border:1.5px solid var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+samp{color:var(--gr)}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;font-family:var(--lat)}
+sup{top:-.55em}sub{bottom:-.25em}
+sup a{text-decoration:none!important;font-weight:700;padding-inline:1px}
+ruby rt{font-size:.5em;color:var(--mute)}
+bdi,bdo{font-family:var(--lat)}
+hr{border:0;height:var(--B);margin:var(--B) 0;background:linear-gradient(var(--ink),var(--ink)) left center/calc(100%/6*1) 2px no-repeat}
+.prose ul,.prose ol,.spec ul,.spec ol{margin:0 0 var(--B);padding-left:1.6em}
+.prose li,.spec li{margin:0}
+.prose li::marker,.spec li::marker{color:var(--mute);font-family:var(--lat);font-weight:700}
+.prose ul>li::marker,.spec ul>li::marker{content:"– "}
+.prose li>ul,.prose li>ol{margin-bottom:0}
+dl:not(.ui *){margin:0 0 var(--B)}
+.prose dl,.spec dl.def{display:grid;grid-template-columns:8em minmax(0,1fr);column-gap:var(--G)}
+.prose dt,.spec dl.def dt{font-weight:700;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
+.prose dd,.spec dl.def dd{margin:0;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
+blockquote{margin:var(--B) 0;padding:0 0 0 var(--G);box-shadow:inset 3px 0 0 var(--gr)}
+blockquote p{font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";margin:0 0 var(--b)!important}
+blockquote footer{font-size:var(--fz13);line-height:21px;color:var(--mute)}
+pre:not(.ui *){margin:0 0 var(--B);padding:var(--b) var(--G) var(--b) var(--b);background:var(--soft);font:var(--fz13_5)/21px var(--mono);overflow-x:auto;tab-size:2;box-shadow:inset 3px 0 0 var(--ink)}
+pre code{background:none;padding:0;font-size:inherit}
+pre .c{color:var(--mute)}pre .k{color:var(--gr);font-weight:700}
+figure{margin:var(--B) 0}
+figcaption{font:400 var(--fz13)/21px var(--jp);color:var(--mute);margin-top:var(--b)}
+figcaption b{color:var(--ink);font-family:var(--lat);margin-right:.4em}
+img,svg,video,canvas,picture{max-width:100%;display:block}
+.ui svg{max-width:none}
+search{display:block}
+video{width:100%;height:auto;aspect-ratio:16/9;background:var(--band)}
+audio{width:100%;display:block}
+img{height:auto}
+math{font-size:1.15em}
+math[display=block]{margin:var(--B) 0;padding:var(--b) 0;box-shadow:inset 0 1px 0 var(--hair),inset 0 -1px 0 var(--hair)}
+/* tables */
+.tbl{overflow-x:auto;margin:0 0 var(--B)}
+table{width:100%;border-collapse:collapse;font-size:var(--fz14);line-height:21px;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font:700 var(--fz13)/21px var(--lat);color:var(--mute);padding-bottom:7px}
+th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;box-shadow:inset 0 -1px 0 var(--hair)}
+thead th{font-family:var(--lat);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+tbody th{font-weight:700}
+tfoot td,tfoot th{color:var(--mute);box-shadow:none;font-size:var(--fz13)}
+td.n,th.n{text-align:right;white-space:nowrap}
+/* 表の文字は語のまとまりで折る（1文字ずつ縦に並ばないように）。見出しの行は折らない。入り切らないときは表ごと横スクロール（クラやん 2026-12-08） */
+.tbl th,.tbl td{word-break:keep-all;word-break:auto-phrase;line-break:strict}.tbl thead th{white-space:nowrap}.tbl td.n{white-space:normal}
+col.hl{background:color-mix(in srgb,var(--gr) 7%,transparent)}
+/* sidenotes: float into columns 10–12 */
+.note{float:right;clear:right;width:calc(50% - var(--G)/2);margin:0 calc(-50% - var(--G)/2) var(--b) 0;font:400 var(--fz13)/21px var(--jp);color:var(--mute);position:relative}
+.note b{color:var(--ink);font-family:var(--lat)}
+.note+p{margin-top:0}
+@media(max-width:1100px){.note{float:none;width:auto;margin:0 0 var(--B);padding-left:var(--b);box-shadow:inset 2px 0 0 var(--hair)}}
+details:not(.grp){margin:0 0 var(--B);box-shadow:inset 0 1px 0 var(--hair),inset 0 -1px 0 var(--hair)}
+details:not(.grp)>summary{cursor:pointer;font-weight:700;padding:7px 0;list-style:none;display:grid;grid-template-columns:1fr 1.4em;align-items:center}
+details:not(.grp)>summary::-webkit-details-marker{display:none}
+details:not(.grp)>summary::after{content:"+";font:500 var(--fz20)/1 var(--lat);text-align:right;color:var(--gr)}
+details:not(.grp)[open]>summary::after{content:"−"}
+details:not(.grp)>*:not(summary){margin-top:0}
+details:not(.grp)>p:last-child{margin-bottom:var(--b)}
+/* ===== 取り込んだ記事（Noe）の図・表・コードの受け皿 ===== */
+.site nav,.site search,.hero .crumb,.hero .sample{display:none!important}.prose figure img{display:block;max-width:100%;height:auto}.prose figure video{display:block;width:100%;height:auto}.noe-table{overflow-x:auto;margin:0 0 28px}.noe-table table{border-collapse:collapse;width:100%;font-size:14px}.noe-table th,.noe-table td{border-bottom:1px solid var(--hair,#ddd);padding:8px 10px;text-align:left;vertical-align:top}.prose pre{overflow-x:auto;white-space:pre-wrap}
+/* ===== 色の役割を帯・冒頭の図へ ===== */
+.hero,.foot{color:var(--on-band,#fff)}.hero .crumb a,.hero .hmeta dd,.hero hgroup p,.foot .mark,.foot a,.foot small{color:var(--on-band,#fff)}.hero .crumb a{opacity:1}.hero h1 span{color:var(--hero-accent,var(--or))}.hero .poster svg [fill="#fff"]{fill:var(--on-band,#fff)}.hero .poster svg [stroke="#fff"]{stroke:var(--on-band,#fff)}.hero .poster svg circle{fill:var(--secondary,var(--or))}.hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}
+/* ===== 配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る ===== */
+:root{--band:#075056;--or:#FF5B04;--gr:light-dark(var(--band), color-mix(in srgb, var(--band) 45%, #ffffff))}
+</style>
+<script id="swiss-default-type">
+(function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){
+/* ===== 4. 画面幅からの文字と行送り（swiss-type） ===== */
+/* Responsive Type/Grid profile. 2026-12-06: Gyan, from Type/Grid Lab.
+   35 / 40 em are measure caps, not guaranteed glyph counts. Geometry is CSS px, not physical screen size. */
+function swissTypeCompute(vw,available,m=35,mode='balanced'){
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),A=Math.min(560,Math.max(0,available)),t=clamp((A-280)/280),desk=clamp((vw-1200)/240),legacy=mode==='legacy';
+ let fs,ls,L;
+ if(legacy){fs=clamp(14.5+1.5*(vw-360)/408,14.5,16);ls=.01+.02*(16/fs-1);const cpl=Math.min(available,m*fs)/fs;L=2*Math.round(fs*(1.55+.25*clamp((cpl-20)/16))/2)}
+ else{fs=Math.round(4*((mode==='readable'?16:14+2*t)+2*desk))/4;ls=.01*clamp((A-350)/210);const N=Math.min(available,m*fs)/(fs*(1+ls)),extra=2*clamp((m-35)/5)*clamp((N-30)/9);L=2*Math.round(((mode==='readable'?26+2*t:22+6*t)+4*desk+extra)/2)}
+ const q=L/2,measure=Math.min(available,m*fs);
+ return {fs,ls,L,q,measure,cpl:measure/(fs*(1+ls)),h2:legacy?42:Math.max(Math.ceil(36/q),Math.round(42/q))*q,h3:legacy?28:Math.max(Math.ceil(24/q),Math.round(28/q))*q};
+}
+(function(){const de=document.documentElement;let tm;
+function swissType(){
+ const vw=de.clientWidth||innerWidth,pr=document.querySelector('.prose'),grid=pr?.parentElement,rs=getComputedStyle(de),gs=grid?getComputedStyle(grid):rs;
+ const state=window.swissTypeState?.(),m=state?.m||parseFloat(gs.getPropertyValue('--m'))||35,mode=state?.type||rs.getPropertyValue('--type-profile').trim()||'balanced';
+ const n=+rs.getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
+ const available=Math.max(1,vw>1100?inner-3*(inner+G)/n:inner);
+ const v=swissTypeCompute(vw,available,m,mode);
+ for(const [k,val] of Object.entries({'--fs':v.fs+'px','--B':v.L+'px','--b':v.q+'px','--ls':v.ls.toFixed(4)+'em','--h2-line':v.h2+'px','--h3-line':v.h3+'px'}))de.style.setProperty(k,val);
+ de.dataset.cpl=v.cpl.toFixed(1);de.dataset.typeProfile=mode;window.swissTypeMetrics=v;
+ window.swissTypeGrid?.(v);
+ return v;
+}
+window.swissTypeCompute=swissTypeCompute;window.swissType=swissType;
+function refresh(){swissType();window.swissLayout?.();window.swissTypeRefresh?.()}
+function later(){clearTimeout(tm);tm=setTimeout(refresh,80)}
+addEventListener('resize',later);addEventListener('orientationchange',later);document.fonts?.ready.then(later);refresh();
+})();
+});
+</script>
+
+<style>
+  :root { --band: #2F4472; --or: #F15060; }
+  body { margin: 0; }
+  .lab { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad, 20px); }
+  .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 var(--G, 28px); padding: calc(var(--B) * 2) 0 var(--B); border-bottom: 1px solid var(--ink); }
+  .top h1 { font: 800 clamp(44px, 8vw, 104px)/0.9 var(--lat); letter-spacing: -0.05em; margin: 0; }
+  .top h1 span { color: var(--or); }
+  .top p { margin: 0; align-self: end; font-size: 15px; line-height: var(--B); }
+  .top .k { font: 600 12px/1 var(--lat); letter-spacing: .04em; color: var(--mute); grid-column: 1 / -1; margin-bottom: var(--B); }
+  @media (max-width: 760px) { .top { grid-template-columns: 1fr; } .top p { margin-top: var(--B); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="lab">
+  <header class="top">
+    <div class="k">design-catalog / plugins / color-kit / <b id="sty"></b></div>
+    <h1>Swiss palette<br>engine<span>.</span></h1>
+    <p>お気に入りのポスターと、あずまが選んだ配色から「スイスらしい配色の分布」を数えて、主色・墨・紙を作る。色の計算は全部 Color Studio の式。点数は、その分布にどれだけ近いか。</p>
+  </header>
+</div>
+
+<style>
+  .ctl { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .ctl label { display: flex; align-items: center; gap: 8px; }
+  .ctl input[type=range] { width: min(260px, 60vw); accent-color: var(--ink); height: 28px; }
+  #hue { -webkit-appearance: none; appearance: none; height: 10px; border-radius: 0; background: linear-gradient(90deg, #e6455b, #d97a00, #8f9400, #009d70, #0094c8, #4a7cf0, #a85ed0, #e6455b); }
+  #hue::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 28px; background: var(--bg); border: 2px solid var(--ink); }
+  .seg { display: inline-flex; border: 1px solid var(--ink); }
+  .seg button { font: inherit; border: 0; background: transparent; color: var(--ink); padding: 0 12px; min-height: 36px; cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+  .go { font: 600 13px var(--lat); border: 0; background: var(--or); color: #10182E; padding: 0 18px; min-height: 40px; cursor: pointer; }
+  .hv { font: 600 13px var(--lat); width: 3.2em; }
+</style>
+<div class="lab">
+  <div class="ctl" role="toolbar" aria-label="配色を作る条件">
+    <label>主色の色相 <input type="range" id="hue" min="0" max="359" value="25" aria-label="主色の色相"><span class="hv" id="hv">25°</span></label>
+    <label><input type="checkbox" id="free"> 任せる</label>
+    <span>強い色 <span class="seg" id="acc"><button data-v="1" aria-pressed="true">1</button><button data-v="2" aria-pressed="false">2</button></span></span>
+    <span>墨 <span class="seg" id="ink"><button data-v="auto" aria-pressed="true">おまかせ</button><button data-v="colored" aria-pressed="false">色付き</button><button data-v="neutral" aria-pressed="false">色なし</button><button data-v="none" aria-pressed="false">主色を深く</button></span></span>
+    <button class="go" id="again">作り直す</button>
+  </div>
+</div>
+
+<style>
+  .res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 20px; padding: 28px 0 56px; }
+  @media (max-width: 1000px) { .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card { min-width: 0; }
+  .card svg { display: block; width: 100%; height: auto; outline: 1px solid var(--hair); }
+  .score { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 4px; }
+  .score b { font: 800 34px/1 var(--lat); letter-spacing: -0.03em; }
+  .score span { font-size: 12px; color: var(--mute); }
+  .sw { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hair); }
+  .sw div { font: 11px/1.3 var(--lat); padding-bottom: 6px; min-width: 0; }
+  .sw i { display: block; height: 30px; margin-bottom: 4px; }
+  .sw span { display: block; padding: 0 4px; overflow-wrap: anywhere; }
+  .parts { margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr 2.4em; gap: 2px 8px; font-size: 11px; align-items: center; }
+  .parts em { font-style: normal; height: 4px; background: var(--hair); position: relative; }
+  .parts em::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--ink); }
+  .rel { font-size: 11px; color: var(--mute); margin: 6px 0 0; }
+  .btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .btns button { font: 12px var(--lat); border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 0 10px; min-height: 32px; cursor: pointer; }
+  .tone { display: flex; height: 8px; margin-top: 6px; }
+  .tone i { flex: 1; }
+</style>
+<div class="lab"><div class="res" id="res" aria-live="polite"></div></div>
+
+<style>
+  .band { background: var(--band); color: #F4F1EA; padding: 48px 0 56px; }
+  .band h2, .sec h2 { font: 800 clamp(28px, 4vw, 44px)/1 var(--lat); letter-spacing: -0.035em; margin: 0 0 8px; }
+  .band p { max-width: 40em; margin: 0 0 20px; font-size: 14px; }
+  .known { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .known { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .known div { border-top: 1px solid rgba(244, 241, 234, .5); padding-top: 10px; font-size: 13px; }
+  .known b { display: block; font: 800 42px/1 var(--lat); letter-spacing: -0.03em; margin: 6px 0; }
+  .known i { display: inline-block; width: 18px; height: 18px; margin-right: 3px; outline: 1px solid rgba(244, 241, 234, .4); }
+</style>
+<section class="band">
+  <div class="lab">
+    <h2>知っている配色の点数</h2>
+    <p>同じ物差しで、これまでの配色を測った。あずまが選んだ Riso Federal は高く、「今見るとダサい」と言った旧パレット（紫 × 黄）は低く出る。</p>
+    <div class="known" id="known"></div>
+  </div>
+</section>
+
+<style>
+  .sec { padding: 48px 0; border-bottom: 1px solid var(--hair); }
+  .sec > p { max-width: 44em; font-size: 14px; }
+  .corp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: 20px; }
+  @media (max-width: 760px) { .corp { grid-template-columns: 1fr; } }
+  .it { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 12px; }
+  .it img, .it .ph { width: 64px; height: 80px; object-fit: cover; outline: 1px solid var(--hair); }
+  .it .ph { display: grid; grid-template-rows: 3fr 1fr 1fr; }
+  .it h3 { font-size: 13px; margin: 0 0 4px; }
+  .bar { display: flex; height: 16px; margin: 4px 0; outline: 1px solid var(--hair); }
+  .roles { display: flex; gap: 10px; flex-wrap: wrap; color: var(--mute); }
+  .roles i { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 3px; outline: 1px solid var(--hair); }
+  .model { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; font-size: 13px; }
+  @media (max-width: 760px) { .model { grid-template-columns: 1fr; } }
+  .model h3 { font-size: 14px; margin: 0 0 6px; }
+  .hist { display: grid; grid-template-columns: 3em 1fr 3em; gap: 3px 8px; align-items: center; font: 12px var(--lat); }
+  .hist em { height: 12px; background: var(--band); display: block; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 16px; font-size: 13px; counter-reset: s; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .steps div::before { counter-increment: s; content: "0" counter(s); display: block; font: 800 28px/1 var(--lat); color: var(--or); margin-bottom: 6px; }
+  .foot { font-size: 12px; color: var(--mute); padding: 24px 0 48px; }
+</style>
+<div class="lab">
+  <section class="sec">
+    <h2>抽象化した中身</h2>
+    <p>参考にしたもの：お気に入りの画像（色を k-means で抜き出し、紙・墨・強い色に分けた）と、あずまが選んだ配色。ガラスと光の3枚（F01・F05・F06）は重みを半分、決めた Riso Federal は2倍にしている。</p>
+    <div class="model" id="model"></div>
+    <div class="corp" id="corp"></div>
+  </section>
+  <section class="sec">
+    <h2>仕組み</h2>
+    <div class="steps">
+      <div><b>集める</b><br>参考の画像から色と面積を抜き出す。画像は残さず、数字だけ（corpus.json）。</div>
+      <div><b>物差しを直す</b><br>OKLCH（明るさ・鮮やかさ・色相）に直して、人の目に近い差で測る。</div>
+      <div><b>数える</b><br>紙・墨・強い色の明るさと鮮やかさ、色相の離れ方を数える（model.json）。少ないうちは先に置いた値に寄る。</div>
+      <div><b>作る</b><br>分布から 500 案を作り、読める条件（墨と紙 7 以上・強い色と紙 3 以上）を満たすものに点数を付けて上から並べる。段は Color Studio の scale。</div>
+    </div>
+  </section>
+  <p class="foot">色の式の正本：apps/color-studio（core/cs-core.js は build.py が抜き出す写し）。生成：core/engine.js。分布：swiss/model.json。参考画像の権利は各作者にある。お気に入りを足したら plugins/color-kit/_src/build.py を流すだけで分布が更新される。</p>
+</div>
+
+<script type="application/json" id="data">{"style": "swiss", "label": "Swiss（スイス・スタイル）", "corpus": {"style": "swiss", "generated_from": "design-systems/visual-design/favorite-forms/references（長い辺 200px に縮めて OKLab で k-means、k=8。近い色・同じ色相の濃淡はまとめる）", "note": "画像は保存しない。数字だけ。写真やスキャンは照明で紙が黄ばみやすい。細い字は縮めると消えるので、墨が「なし」になることがある", "items": [{"id": "F02", "title": "Centre du Théâtre d’Aujourd’hui — Saison 17/18", "kind": "core", "colors": [{"hex": "#F5F6F2", "area": 0.5166, "L": 0.9712, "C": 0.0055, "H": 112.9}, {"hex": "#E75A53", "area": 0.0925, "L": 0.6498, "C": 0.1766, "H": 25.9}, {"hex": "#55539C", "area": 0.0762, "L": 0.4788, "C": 0.115, "H": 282.3}, {"hex": "#BAB3CB", "area": 0.074, "L": 0.7803, "C": 0.0344, "H": 298.5}, {"hex": "#DCD8E0", "area": 0.0624, "L": 0.8871, "C": 0.0116, "H": 308.6}, {"hex": "#9693BD", "area": 0.0611, "L": 0.6808, "C": 0.0617, "H": 287.3}, {"hex": "#7571AA", "area": 0.0589, "L": 0.5756, "C": 0.0861, "H": 286.7}, {"hex": "#3D3791", "area": 0.0584, "L": 0.3982, "C": 0.1434, "H": 281.0}], "paper": "#F5F6F2", "ink": "#3D3791", "accents": [{"hex": "#E75A53", "area": 0.0925}, {"hex": "#55539C", "area": 0.1962}]}, {"id": "F03", "title": "ZEKA DESIGN — Music 01", "kind": "core", "colors": [{"hex": "#FEFEFD", "area": 0.4827, "L": 0.9968, "C": 0.0008, "H": 104.7}, {"hex": "#A48FD1", "area": 0.1279, "L": 0.6926, "C": 0.0978, "H": 298.6}, {"hex": "#735FC1", "area": 0.1218, "L": 0.5521, "C": 0.1483, "H": 290.0}, {"hex": "#CCBFE5", "area": 0.0836, "L": 0.8273, "C": 0.054, "H": 300.8}, {"hex": "#3A3053", "area": 0.0529, "L": 0.3366, "C": 0.0612, "H": 295.8}, {"hex": "#BFA946", "area": 0.0496, "L": 0.7349, "C": 0.1211, "H": 97.1}, {"hex": "#F9E949", "area": 0.0447, "L": 0.9201, "C": 0.1717, "H": 103.7}, {"hex": "#7C6F4D", "area": 0.0369, "L": 0.5448, "C": 0.0521, "H": 89.1}], "paper": "#FEFEFD", "ink": "#3A3053", "accents": [{"hex": "#A48FD1", "area": 0.2497}, {"hex": "#BFA946", "area": 0.0943}]}, {"id": "F04", "title": "ZEKA DESIGN — Color 04", "kind": "core", "colors": [{"hex": "#FEFEFE", "area": 0.3529, "L": 0.9962, "C": 0.0003, "H": 111.7}, {"hex": "#BCD5E1", "area": 0.1558, "L": 0.8584, "C": 0.0313, "H": 229.2}, {"hex": "#ED6672", "area": 0.1357, "L": 0.6799, "C": 0.1674, "H": 17.3}, {"hex": "#283D42", "area": 0.1019, "L": 0.3458, "C": 0.0282, "H": 213.2}, {"hex": "#E4E9EB", "area": 0.0757, "L": 0.9304, "C": 0.0058, "H": 235.0}, {"hex": "#779AA1", "area": 0.07, "L": 0.6618, "C": 0.04, "H": 211.7}, {"hex": "#4D6A6F", "area": 0.0637, "L": 0.5037, "C": 0.0347, "H": 208.9}, {"hex": "#AC4655", "area": 0.0443, "L": 0.5336, "C": 0.1346, "H": 13.8}], "paper": "#FEFEFE", "ink": "#283D42", "accents": [{"hex": "#ED6672", "area": 0.18}]}, {"id": "F07", "title": "KEY CHAIN — Visual recognition system", "kind": "core", "colors": [{"hex": "#DFD7D2", "area": 0.4834, "L": 0.8834, "C": 0.0116, "H": 53.1}, {"hex": "#ED933B", "area": 0.3265, "L": 0.7418, "C": 0.1475, "H": 60.8}, {"hex": "#B55F1E", "area": 0.0628, "L": 0.5775, "C": 0.1333, "H": 52.5}, {"hex": "#D5BEAC", "area": 0.0366, "L": 0.816, "C": 0.0366, "H": 59.6}, {"hex": "#A89B95", "area": 0.0321, "L": 0.6981, "C": 0.0175, "H": 45.4}, {"hex": "#A38074", "area": 0.0308, "L": 0.6298, "C": 0.0474, "H": 38.7}, {"hex": "#D77C2A", "area": 0.0279, "L": 0.6721, "C": 0.1448, "H": 57.4}], "paper": "#DFD7D2", "ink": null, "accents": [{"hex": "#ED933B", "area": 0.4172}]}, {"id": "F08", "title": "Swiss grid — Zürich", "kind": "core", "colors": [{"hex": "#F3F0EB", "area": 0.6031, "L": 0.956, "C": 0.0074, "H": 78.6}, {"hex": "#BE0A0B", "area": 0.0885, "L": 0.5059, "C": 0.2032, "H": 28.7}, {"hex": "#BFB8B4", "area": 0.0762, "L": 0.7871, "C": 0.0096, "H": 56.3}, {"hex": "#9C9490", "area": 0.068, "L": 0.6723, "C": 0.0113, "H": 47.1}, {"hex": "#030302", "area": 0.0578, "L": 0.0921, "C": 0.0029, "H": 76.9}, {"hex": "#131310", "area": 0.0421, "L": 0.1868, "C": 0.0069, "H": 104.7}, {"hex": "#3F3E3A", "area": 0.039, "L": 0.364, "C": 0.007, "H": 94.5}, {"hex": "#686662", "area": 0.0253, "L": 0.5105, "C": 0.0065, "H": 81.8}], "paper": "#F3F0EB", "ink": "#030302", "accents": [{"hex": "#BE0A0B", "area": 0.0885}]}, {"id": "F09", "title": "Swiss Design — Simplicity", "kind": "core", "colors": [{"hex": "#F5F4F2", "area": 0.5786, "L": 0.967, "C": 0.0032, "H": 73.7}, {"hex": "#E95434", "area": 0.3639, "L": 0.6421, "C": 0.1902, "H": 33.7}, {"hex": "#E6B7AB", "area": 0.0154, "L": 0.8189, "C": 0.0573, "H": 35.6}, {"hex": "#DE7B67", "area": 0.0154, "L": 0.6894, "C": 0.127, "H": 32.7}, {"hex": "#E39B8A", "area": 0.0142, "L": 0.7547, "C": 0.0905, "H": 33.7}, {"hex": "#EECCC1", "area": 0.0126, "L": 0.8722, "C": 0.0417, "H": 39.2}], "paper": "#F5F4F2", "ink": null, "accents": [{"hex": "#E95434", "area": 0.3793}]}, {"id": "F10", "title": "typografie schweizer — a3 poster grid system", "kind": "core", "colors": [{"hex": "#F8F3EA", "area": 0.588, "L": 0.965, "C": 0.0129, "H": 79.2}, {"hex": "#E83E22", "area": 0.3083, "L": 0.6158, "C": 0.2101, "H": 31.9}, {"hex": "#D4C3BA", "area": 0.0327, "L": 0.8288, "C": 0.0229, "H": 50.0}, {"hex": "#B1A59E", "area": 0.0271, "L": 0.7295, "C": 0.0167, "H": 51.5}, {"hex": "#0C0B09", "area": 0.0207, "L": 0.1501, "C": 0.0043, "H": 73.0}, {"hex": "#6F6E6B", "area": 0.0132, "L": 0.5379, "C": 0.0055, "H": 83.9}, {"hex": "#353331", "area": 0.01, "L": 0.323, "C": 0.0037, "H": 74.1}], "paper": "#F8F3EA", "ink": "#0C0B09", "accents": [{"hex": "#E83E22", "area": 0.3083}]}, {"id": "F01", "title": "Modern Branding（ブランドのテンプレート）", "kind": "modern", "colors": [{"hex": "#FDFDFE", "area": 0.6424, "L": 0.9949, "C": 0.0012, "H": 300.5}, {"hex": "#EDE7FB", "area": 0.1016, "L": 0.939, "C": 0.0269, "H": 297.8}, {"hex": "#D6CEF6", "area": 0.082, "L": 0.8703, "C": 0.0562, "H": 294.5}, {"hex": "#C1AFFB", "area": 0.0714, "L": 0.796, "C": 0.1087, "H": 295.0}, {"hex": "#9696FB", "area": 0.0531, "L": 0.7148, "C": 0.146, "H": 282.2}, {"hex": "#3C474D", "area": 0.0184, "L": 0.3894, "C": 0.0174, "H": 232.9}, {"hex": "#9969EC", "area": 0.0158, "L": 0.6315, "C": 0.1902, "H": 297.5}, {"hex": "#9499A5", "area": 0.0153, "L": 0.6823, "C": 0.0181, "H": 265.7}], "paper": "#FDFDFE", "ink": "#3C474D", "accents": [{"hex": "#C1AFFB", "area": 0.1403}]}, {"id": "F05", "title": "Refine Your Daily Pulse（Web のヒーロー）", "kind": "modern", "colors": [{"hex": "#B2C3FC", "area": 0.2168, "L": 0.8249, "C": 0.0829, "H": 271.8}, {"hex": "#452AF4", "area": 0.182, "L": 0.4864, "C": 0.2735, "H": 275.1}, {"hex": "#268BFA", "area": 0.1626, "L": 0.6381, "C": 0.1881, "H": 254.7}, {"hex": "#93AFFA", "area": 0.1597, "L": 0.7627, "C": 0.1125, "H": 267.9}, {"hex": "#52A0F8", "area": 0.1185, "L": 0.6962, "C": 0.1514, "H": 253.1}, {"hex": "#6556F7", "area": 0.0783, "L": 0.566, "C": 0.2296, "H": 280.1}, {"hex": "#8684F9", "area": 0.0573, "L": 0.6685, "C": 0.1705, "H": 281.5}, {"hex": "#DEF2FA", "area": 0.0249, "L": 0.9477, "C": 0.0243, "H": 226.4}], "paper": "#DEF2FA", "ink": null, "accents": [{"hex": "#B2C3FC", "area": 0.9752}]}, {"id": "F06", "title": "Senses — HR の LP", "kind": "modern", "colors": [{"hex": "#EBEFF1", "area": 0.7684, "L": 0.9491, "C": 0.005, "H": 235.7}, {"hex": "#D3D1E9", "area": 0.0752, "L": 0.8692, "C": 0.0333, "H": 289.2}, {"hex": "#ACA0F1", "area": 0.0473, "L": 0.7459, "C": 0.1155, "H": 290.3}, {"hex": "#8F5AF0", "area": 0.0342, "L": 0.6026, "C": 0.2141, "H": 295.4}, {"hex": "#4C3FF3", "area": 0.0243, "L": 0.513, "C": 0.2535, "H": 275.7}, {"hex": "#9FA2A3", "area": 0.024, "L": 0.7095, "C": 0.0037, "H": 232.9}, {"hex": "#646567", "area": 0.0159, "L": 0.5067, "C": 0.003, "H": 251.7}, {"hex": "#222325", "area": 0.0107, "L": 0.2569, "C": 0.003, "H": 254.2}], "paper": "#EBEFF1", "ink": "#646567", "accents": [{"hex": "#ACA0F1", "area": 0.1058}]}, {"id": "riso-federal", "title": "Riso Federal（Noe Shiftica のサイトの配色・決定）", "kind": "chosen", "w": 2, "colors": [], "paper": "#F4F1EA", "ink": "#2F4472", "accents": [{"hex": "#F15060", "area": null}]}, {"id": "teal-fluoro", "title": "Teal Fluoro（保存）", "kind": "chosen", "w": 1, "colors": [], "paper": "#F3F1EC", "ink": "#004F54", "accents": [{"hex": "#FF48B0", "area": null}]}, {"id": "emerald-coral", "title": "Emerald Coral（保存）", "kind": "chosen", "w": 1, "colors": [], "paper": "#F4F0E8", "ink": "#0B4D3C", "accents": [{"hex": "#FF6F5E", "area": null}]}, {"id": "bordeaux-cornflower", "title": "Bordeaux Cornflower（保存）", "kind": "chosen", "w": 1, "colors": [], "paper": "#F5F0EA", "ink": "#5A1F3D", "accents": [{"hex": "#62A8E5", "area": null}]}, {"id": "mono-bleu", "title": "Mono Bleu（保存）", "kind": "chosen", "w": 1, "colors": [], "paper": "#F4F2EE", "ink": "#24288A", "accents": [{"hex": "#5A5FD6", "area": null}]}, {"id": "editorial", "title": "Article Editor の既定（Deep Sea Green × Blaze Orange）", "kind": "chosen", "w": 1, "colors": [], "paper": "#FFFFFF", "ink": "#111111", "accents": [{"hex": "#FF5B04", "area": null}, {"hex": "#075056", "area": null}]}]}, "model": {"style": "swiss", "version": 1, "source": "参考 16 枚（design-systems/visual-design/favorite-forms/references）。データが少ないうちは prior に寄る（prior の重み 3 件ぶん）", "paper": {"L": {"mean": 0.9625, "sd": 0.0266, "n": 16}, "C": {"mean": 0.0079, "sd": 0.0063, "n": 16}, "warmHue": [70, 30]}, "ink": {"L": {"mean": 0.3216, "sd": 0.1046, "n": 13}, "C": {"mean": 0.0552, "sd": 0.0492, "n": 13}, "coloredShare": 0.531, "noneShare": 0.188}, "accent": {"L": {"mean": 0.6533, "sd": 0.1025, "n": 19}, "C": {"mean": 0.1571, "sd": 0.0477, "n": 19}, "count": {"2": 3, "1": 13}}, "relation": {"centers": [0, 30, 60, 90, 120, 150, 180], "bins": [0.192, 0.0, 0.0, 0.077, 0.385, 0.308, 0.038], "samples": [{"d": 103.6, "w": 1.0, "with": "accent", "from": "F02"}, {"d": 105.4, "w": 1.0, "with": "ink", "from": "F02"}, {"d": 158.3, "w": 1.0, "with": "accent", "from": "F03"}, {"d": 2.3, "w": 1.0, "with": "ink", "from": "F03"}, {"d": 114.4, "w": 2, "with": "ink", "from": "riso-federal"}, {"d": 148.1, "w": 1, "with": "ink", "from": "teal-fluoro"}, {"d": 141.4, "w": 1, "with": "ink", "from": "emerald-coral"}, {"d": 105.1, "w": 1, "with": "ink", "from": "bordeaux-cornflower"}, {"d": 4.1, "w": 1, "with": "ink", "from": "mono-bleu"}, {"d": 163.8, "w": 1, "with": "accent", "from": "editorial"}]}, "hues": [{"h": 26.0, "w": 1.0}, {"h": 282.4, "w": 1.0}, {"h": 298.4, "w": 1.0}, {"h": 96.7, "w": 1.0}, {"h": 17.3, "w": 1.0}, {"h": 61.0, "w": 1.0}, {"h": 28.7, "w": 1.0}, {"h": 33.8, "w": 1.0}, {"h": 32.0, "w": 1.0}, {"h": 294.7, "w": 0.5}, {"h": 271.6, "w": 0.5}, {"h": 290.1, "w": 0.5}, {"h": 18.8, "w": 2}, {"h": 350.2, "w": 1}, {"h": 29.1, "w": 1}, {"h": 246.6, "w": 1}, {"h": 276.9, "w": 1}, {"h": 40.1, "w": 1}, {"h": 203.9, "w": 1}], "rules": {"inkOnPaper": 7.0, "accentOnPaper": 3.0, "minAccentGap": 0.14, "note": "prior は Color Studio の型（Swiss 150°・反対色 180°・同じ色の濃淡 0°）と、Article Editor・Riso Federal の紙と墨から置いた値。参考画像が増えるほどデータに寄る"}}, "refBase": "../../../design-systems/visual-design/favorite-forms/references/"}</script>
+<script src="../core/cs-core.js" data-src="cs-core"></script>
+<script src="../core/engine.js" data-src="engine"></script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const C = window.CSCore, E = ColorKit.create(D.model, C);
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('#sty').textContent = D.label;
+  let st = { hue: 25, free: false, accents: 1, ink: 'auto', seed: 1 };
+
+  function poster(p, i) {
+    const t = p.ink, a = p.primary, b = p.secondary;
+    return `<svg viewBox="0 0 400 500" role="img" aria-label="配色 ${i + 1} の見本"><rect width="400" height="500" fill="${p.paper}"/>
+      <g stroke="${t}" stroke-opacity=".18" stroke-width="1">${[100, 200, 300].map((x) => `<line x1="${x}" y1="0" x2="${x}" y2="500"/>`).join('')}${[125, 250, 375].map((y) => `<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g>
+      <path d="M200 40 A120 120 0 0 1 200 280 Z" fill="${a}"/><rect x="40" y="40" width="160" height="240" fill="${b}"/>
+      <circle cx="300" cy="350" r="36" fill="${a}"/>
+      <text x="36" y="440" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-5" fill="${t}">Noe</text>
+      <text x="40" y="474" font-family="Inter Tight, Arial, sans-serif" font-size="13" fill="${t}">Shiftica — Swiss palette ${String(i + 1).padStart(2, '0')}</text></svg>`;
+  }
+  function card(p, i) {
+    const sw = [['紙', p.paper], ['墨', p.ink], ['主色', p.primary], [p.accent2 ? '副色' : '副色（墨の段）', p.secondary]].map(([n, h]) => `<div><i style="background:${h}"></i><span>${n}</span><span>${h}</span></div>`).join('');
+    const parts = Object.entries(p.parts).map(([k, v]) => `<span>${k}</span><em style="--w:${v}%"></em><span>${v}</span>`).join('');
+    const rel = p.relations.length ? p.relations.map((r) => `主色と${r.with === 'ink' ? '墨' : '副色'}の色相 ${r.d}°`).join('・') : (p.inkMode === 'none' ? '1色刷り（墨は主色を深くした色）' : '墨は色なし');
+    const tone = (p.scales.primary || []).map((h) => `<i style="background:${h}"></i>`).join('');
+    return `<article class="card">${poster(p, i)}<div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="sw">${sw}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}</p><div class="btns"><button data-cs="${i}">Color Studio 用をコピー</button><button data-fk="${i}">Form Kit 用をコピー</button></div></article>`;
+  }
+  let cur = [];
+  async function copy(text, btn) {
+    const old = btn.textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'コピーした'; } catch (e) { btn.textContent = 'コピーできない'; }
+    setTimeout(() => (btn.textContent = old), 1400);
+  }
+  function run() {
+    cur = E.generate({ hue: st.free ? null : st.hue, accents: st.accents, ink: st.ink, seed: st.seed, n: 8 });
+    $('#res').innerHTML = cur.map(card).join('') || '<p>条件に合う案が出なかった。墨か色相を変えて作り直す。</p>';
+    document.querySelectorAll('[data-cs]').forEach((b) => b.onclick = () => copy(JSON.stringify({ format: 'sgcs-presets/v1', presets: [E.toColorStudio(cur[+b.dataset.cs], 'Swiss engine ' + cur[+b.dataset.cs].primary)] }, null, 2), b));
+    document.querySelectorAll('[data-fk]').forEach((b) => b.onclick = () => copy(JSON.stringify(E.toFormKit(cur[+b.dataset.fk])), b));
+  }
+  const hue = $('#hue');
+  hue.oninput = () => { st.hue = +hue.value; $('#hv').textContent = st.hue + '°'; };
+  hue.onchange = run;
+  $('#free').onchange = (e) => { st.free = e.target.checked; hue.disabled = st.free; run(); };
+  for (const [id, key] of [['#acc', 'accents'], ['#ink', 'ink']]) {
+    document.querySelectorAll(id + ' button').forEach((b) => b.onclick = () => {
+      st[key] = key === 'accents' ? +b.dataset.v : b.dataset.v;
+      document.querySelectorAll(id + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      run();
+    });
+  }
+  $('#again').onclick = () => { st.seed = Math.floor(Math.random() * 1e6) + 1; run(); };
+
+  const KNOWN = [
+    ['Riso Federal（決定）', { paper: '#F4F1EA', ink: '#2F4472', primary: '#F15060', inkMode: 'colored' }],
+    ['Zürich Vermilion', { paper: '#F3F0EA', ink: '#151515', primary: '#D9381F', inkMode: 'neutral' }],
+    ['Ultramarine Glass', { paper: '#F6F7FB', ink: '#10131F', primary: '#2B37FF', inkMode: 'neutral' }],
+    ['旧パレット（紫 × 黄）', { paper: '#FFFFFF', ink: '#111111', primary: '#37308E', accent2: '#F7D700', inkMode: 'neutral' }]
+  ];
+  $('#known').innerHTML = KNOWN.map(([n, p]) => `<div>${n}<b>${E.score(p).total}</b>${[p.paper, p.ink, p.primary, p.accent2].filter(Boolean).map((h) => `<i style="background:${h}"></i>`).join('')}</div>`).join('');
+
+  const m = D.model, pct = (x) => Math.round(x * 100);
+  const hist = m.relation.centers.map((c, i) => `<span>${c}°</span><em style="width:${pct(m.relation.bins[i] / Math.max(...m.relation.bins))}%"></em><span>${pct(m.relation.bins[i])}%</span>`).join('');
+  $('#model').innerHTML = `<div><h3>紙と墨</h3>紙の明るさ ${m.paper.L.mean.toFixed(3)}（±${m.paper.L.sd.toFixed(3)}）・鮮やかさ ${m.paper.C.mean.toFixed(3)}<br>墨の明るさ ${m.ink.L.mean.toFixed(3)}・色付きの墨 ${pct(m.ink.coloredShare)}%・墨なし ${pct(m.ink.noneShare)}%</div>
+    <div><h3>強い色</h3>明るさ ${m.accent.L.mean.toFixed(3)}（±${m.accent.L.sd.toFixed(3)}）・鮮やかさ ${m.accent.C.mean.toFixed(3)}（±${m.accent.C.sd.toFixed(3)}）<br>強い色の数：${Object.entries(m.accent.count).map(([k, v]) => `${k}色 ${v}件`).join('・')}</div>
+    <div><h3>色相の離れ方（主色と、墨・副色）</h3><div class="hist">${hist}</div></div>`;
+  $('#corp').innerHTML = D.corpus.items.map((it) => {
+    const img = it.kind === 'chosen' ? `<div class="ph"><i style="background:${it.accents[0].hex}"></i><i style="background:${it.ink}"></i><i style="background:${it.paper};outline:1px solid var(--hair)"></i></div>` : `<img src="${D.refBase}${it.id}.jpg" alt="参照 ${it.id}" loading="lazy">`;
+    const bar = it.colors.length ? `<div class="bar">${it.colors.map((c) => `<i style="flex:${c.area};background:${c.hex}" title="${c.hex} ${pct(c.area)}%"></i>`).join('')}</div>` : '';
+    const sw = (h) => `<i style="background:${h}"></i>`;
+    return `<div class="it">${img}<div><h3>${esc(it.id)}　${esc(it.title)}</h3>${bar}<div class="roles"><span>${sw(it.paper)}紙 ${it.paper}</span><span>${it.ink ? sw(it.ink) + '墨 ' + it.ink : '墨なし'}</span>${it.accents.map((a) => `<span>${sw(a.hex)}強い色 ${a.hex}</span>`).join('')}<span>${it.kind === 'modern' ? '重み 0.5' : it.kind === 'chosen' ? '選んだ配色・重み ' + it.w : ''}</span></div></div></div>`;
+  }).join('');
+  run();
+}
+</script>
+</body>
+</html>
