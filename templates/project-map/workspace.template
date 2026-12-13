@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project Map — 計画と現在地</title>
-<style>
+$meta<style>
 :root{color-scheme:light;--paper:#fafafb;--ink:#15151a;--sub:#60616b;--rule:#dbdce2;--violet:#483dc5;--soft:#edecfc;--good:#176e4b;--warm:#94480a;--panel:white}
 :root[data-theme=dark]{color-scheme:dark;--paper:#0d0d11;--ink:#f4f3fa;--sub:#b4b5bf;--rule:#35353d;--violet:#b2abff;--soft:#232039;--good:#83dcad;--warm:#ffc083;--panel:#16161b}
 *{box-sizing:border-box}html{scroll-padding-top:86px}
@@ -81,12 +81,12 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 </style></head>
 <body><main id="top">
 <header>
-<div class="top">WORKSPACE　/　2026.12.13 JST<button id="theme" aria-label="明暗を切り替え">◐ 明暗</button></div>
+<div class="top">WORKSPACE　/　$date JST<button id="theme" aria-label="明暗を切り替え">◐ 明暗</button></div>
 <h1>Project Map</h1>
 <div class="lead">
-<h2>情報デザインの調査が一段落。<br>次は、どの実例を集めるか。</h2>
-<p>分類の移行と一覧の更新は完了。動き・視覚・フローの調査順と、情報デザインのフェーズ2は未決定。</p>
-<div class="links"><a href="#catalog">カタログの計画 ↓</a><a href="#flow">流体の検証 ↓</a><a href="#relations">関係図 ↓</a></div>
+<h2>$headline</h2>
+<p>$lead</p>
+<div class="links">$links</div>
 </div></header>
 <nav aria-label="マップの操作">
 <div class="tools">
@@ -97,21 +97,15 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <select aria-label="案件を絞り込む"><option value="">全件</option><option value="yes">計画あり</option><option value="no">計画書なし</option></select>
 </nav>
 <div id="map">
-<p class="note" id="count" aria-live="polite">6案件。案件名で工程、工程名で内容と確認点を表示。</p>
+<p class="note" id="count" aria-live="polite">$count</p>
 $projects
 </div>
 <p class="note">2本指のピンチでも詳細度を変更。計画書なしは、調べた範囲で全体の工程表を確認できなかった案件。関連タスクや要件は個別に掲載。</p>
 <section id="relations"><div class="kicker">DEPENDENCIES</div><h2>プロジェクトの関係</h2>
 <div class="graph">
-<a class="node" href="#brains">AI Brains<small>共通ルールと記憶</small></a>
-<div>↓　共同作業の手順を提供</div>
-<a class="node" href="#collab">AI Collaboration<small>AI間でレビュー</small></a>
-<div>↓　設計と試作を支援</div>
-<section class="pair"><a class="node" href="#catalog">Design Catalog<small>設計と部品</small></a><div>供給 →</div><a class="node focus" href="#flow">Flow Studio<small>演出の試作</small></a></section>
-<div>↓　編集に活用　　　↓　承認後に移植</div>
-<section class="pair"><a class="node" href="#editor">Editorial Studio<small>記事と配色の編集</small></a><div>適用 →</div><a class="node" href="#noe">Noe Shiftica<small>LP・記事一覧</small></a></section>
+$relations
 </div>
-<p id="end" class="note">更新時点の記録。計画書より新しいPRやレビューは補足として掲載。新しい案件は目的・工程・担当・完了条件を先に整理し、未決定の提案は区別する。参照先の閲覧にはGitHubの権限が必要な場合がある。</p>
+<p id="end" class="note">$end</p>
 <a href="#top">先頭へ ↑</a></section></main>
 <script>
 const root=document.documentElement, map=document.querySelector('#map');

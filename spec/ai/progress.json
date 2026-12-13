@@ -7,7 +7,7 @@
     "todo": "未着手",
     "undecided": "やるか未定"
   },
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "phases": [
     {
       "id": "p0",
@@ -45,6 +45,14 @@
       "ref": "prompts/info-design-phase-1.md"
     },
     {
+      "id": "p2-info",
+      "name": "情報デザイン フェーズ2",
+      "pillar": "info",
+      "status": "undecided",
+      "owner": "あずま（決める）",
+      "detail": "中身は未定。候補（2026-12-13 のあずまとクラやんの相談）：お気に入りのサイトではなく用途（伝えたい中身）から手本を集める・あずまの成果物（報告・プロジェクトマップ・記事）で困ったことから型を取る・情報の項目に「表す関係」、視覚の項目に「使う手段」を書いて結ぶ。お気に入りのサイトは視覚デザインの柱で使う"
+    },
+    {
       "id": "p1-motion",
       "name": "モーション フェーズ1",
       "pillar": "motion",
@@ -75,5 +83,376 @@
       "owner": "あずま",
       "detail": "作るか、何で作るかは決まっていない"
     }
-  ]
+  ],
+  "map": {
+    "page": {
+      "headline": [
+        "情報デザインの調査が一段落。",
+        "次は、どの実例を集めるか。"
+      ],
+      "lead": "分類の移行と一覧の更新は完了。動き・視覚・フローの調査順と、情報デザインのフェーズ2は未決定。",
+      "links": [
+        [
+          "カタログの計画 ↓",
+          "#catalog"
+        ],
+        [
+          "流体の検証 ↓",
+          "#flow"
+        ],
+        [
+          "関係図 ↓",
+          "#relations"
+        ],
+        [
+          "全体のマップ（ai-brains） ↗",
+          "https://github.com/azmok/ai-brains/blob/main/project-map.html"
+        ]
+      ],
+      "count": "{n}案件。案件名で工程、工程名で内容と確認点を表示。",
+      "order": [
+        "catalog",
+        "flow",
+        "editor",
+        "noe"
+      ],
+      "relations": [
+        {
+          "pair": [
+            [
+              "catalog",
+              "Design Catalog",
+              "設計と部品"
+            ],
+            "供給 →",
+            [
+              "flow",
+              "Flow Studio",
+              "演出の試作",
+              true
+            ]
+          ]
+        },
+        {
+          "text": "↓　編集に活用　　　↓　承認後に移植"
+        },
+        {
+          "pair": [
+            [
+              "editor",
+              "Editorial Studio",
+              "記事と配色の編集"
+            ],
+            "適用 →",
+            [
+              "noe",
+              "Noe Shiftica",
+              "LP・記事一覧"
+            ]
+          ]
+        }
+      ],
+      "end": "design-catalog の案件だけ。ほかのリポジトリを含む全体は ai-brains のルートの project-map.html（中身は同じ正本から作る）。更新時点の記録。計画書より新しいPRやレビューは補足として掲載。新しい案件は目的・工程・担当・完了条件を先に整理し、未決定の提案は区別する。参照先の閲覧にはGitHubの権限が必要な場合がある。"
+    },
+    "projects": [
+      {
+        "key": "catalog",
+        "title": "Design Catalog",
+        "plan": "計画あり · {phases_n}項目",
+        "role": "実例から設計の型を集め、AIと人が使える部品にする。クラやんが情報設計、Gやんが分類移行とHTML制作の仕組みを担当。",
+        "past": "15サイトを調査。情報デザインのフェーズ1を完了。",
+        "now": "分類 v1 を反映。情報デザイン {info_total}件。次は調査分野の選定。",
+        "next": "視覚・動き・フローのどれから始めるか選ぶ。",
+        "action": "Gやんの提案 ｜ 実例がすでにある動きから着手。スクロールの実例を比較し、発火条件・変化・止め方を記録する。順番は未確定。",
+        "facts": "catalog",
+        "gauge": true,
+        "groups": [
+          {
+            "name": "カタログの計画　{updated}",
+            "note": "{counts}。番号は台帳順。並行できる項目もあり、全体の進捗率には換算しない。",
+            "from": "phases"
+          },
+          {
+            "name": "情報デザインと分類の内訳",
+            "note": "台帳と重複する作業を含むため、上の件数には加算しない。",
+            "rows": [
+              [
+                "A",
+                "done",
+                "構造・配置・セクション・UIの調査",
+                "幅1440pxと390pxで観察。追加{info_added}件のうち{info_stable}件が承認済み。構造 5/7、レイアウト 8/8、セクション 11/12、UI要素 7/8。既存36件も概要と理由を補い、12件に実例を追加。"
+              ],
+              [
+                "B",
+                "wait",
+                "追加の実例を探す",
+                "{info_drafts}。各1サイトのため、別のサイトで確認するか、あずまが採用を判断。既存36件の残り24件も実例を補える。"
+              ],
+              [
+                "C",
+                "done",
+                "2領域・9分類へ移行　#64",
+                "Information Design は Structure / Language / Representation / Flow。Visual Design は Foundations / Imagery / Style / Motion / Simulation。既存IDを維持し、12月13日にmainへ反映。"
+              ],
+              [
+                "D",
+                "done",
+                "一覧と調査メモの同期　#65",
+                "クラやんが調査記録を英語の分類名に統一し、Pythonで一覧を再生成。項目の並びを修正。情報デザインのフェーズ2は未決定。"
+              ]
+            ]
+          },
+          {
+            "name": "HTML制作の5工程",
+            "note": "Gやんの実装順。最後の工程からはFlow Studioの計画へ続く。",
+            "rows": [
+              [
+                "01",
+                "done",
+                "HTML設計マップ",
+                "作るページの目的から、設計ルールと検証方法にたどれる。"
+              ],
+              [
+                "02",
+                "done",
+                "用途別の入口",
+                "進捗・比較など7用途を実装キットに対応付けた。"
+              ],
+              [
+                "03",
+                "done",
+                "実装キットの整理",
+                "参照する仕様、入力例、検証箇所を用途ごとに整理。"
+              ],
+              [
+                "04",
+                "done",
+                "開発計画ページの共通化",
+                "計画データから担当・完了条件・残作業を含むページを生成。Flow Studioに適用。"
+              ],
+              [
+                "05",
+                "active",
+                "Flow Studioの実装に戻る",
+                "v0.2の文字収束からv0.4.1の6章版まで実装。実機での確認が残る。"
+              ]
+            ]
+          }
+        ],
+        "links": [
+          [
+            "進捗台帳",
+            "https://github.com/azmok/design-catalog/blob/main/spec/ai/progress.json"
+          ],
+          [
+            "15サイトの調査",
+            "https://github.com/azmok/design-catalog/blob/main/research/info-design-phase-1.md"
+          ],
+          [
+            "分類 #64",
+            "https://github.com/azmok/design-catalog/pull/64"
+          ],
+          [
+            "一覧 #65",
+            "https://github.com/azmok/design-catalog/pull/65"
+          ],
+          [
+            "7用途の設計",
+            "https://github.com/azmok/design-catalog/blob/main/spec/ai/html-routes.json"
+          ],
+          [
+            "実装 #58",
+            "https://github.com/azmok/design-catalog/pull/58"
+          ]
+        ],
+        "jump": [
+          "Flow Studioの工程へ ↓",
+          "#flow"
+        ]
+      },
+      {
+        "key": "flow",
+        "title": "{plan_title}",
+        "plan": "計画あり · {stages_n}工程",
+        "role": "文字と背景を別々の流体で描き、スクロールでつなぐ。Gやんが実装、クラやんがレビュー。",
+        "past": "CPU試作と初回レビューを完了。",
+        "now": "{version} ｜ 6章版を実装。実機検証待ち。",
+        "next": "実機で操作を検証し、次に図形・奥行きへ。",
+        "action": "あずま ｜ {plan_next} Gやん ｜ A+の文字が途切れる原因を同じ条件で比較。現在の既定はB（Density）。",
+        "facts": "plan:apps/flow-studio/plan.json",
+        "gauge": true,
+        "groups": [
+          {
+            "name": "開発計画　{plan_date}",
+            "note": "{counts}。6章の演出試作と、本文や問い合わせ導線を含む本番統合は別工程。",
+            "from": "plan"
+          },
+          {
+            "name": "計画書の更新後に届いた確認結果",
+            "note": "12月13日 11:34 のレビューを優先。実装済みの工程も、検証が残る間は完了に含めない。",
+            "rows": [
+              [
+                "01",
+                "done",
+                "クラやんがGPU実験版のコードを確認",
+                "v0.4のgpu.htmlを確認。Nodeテスト16件が成功。画面の見え方や端末速度は対象外。"
+              ],
+              [
+                "02",
+                "wait",
+                "ブラウザ・端末・絵コンテの照合",
+                "{evidence} 原寸絵コンテとの比較やCPU版の前景確認も残る。"
+              ]
+            ]
+          }
+        ],
+        "links": [
+          [
+            "10工程の計画",
+            "https://github.com/azmok/design-catalog/blob/main/apps/flow-studio/plan.json"
+          ],
+          [
+            "確認項目",
+            "https://github.com/azmok/design-catalog/blob/main/apps/flow-studio/projects/noe-shiftica/TASKS.md"
+          ],
+          [
+            "6章版 #63",
+            "https://github.com/azmok/design-catalog/pull/63"
+          ],
+          [
+            "独立レビュー",
+            "https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/handoff/collaboration/threads/002-flow-studio/messages/20261213-113437-claude-005.md"
+          ]
+        ]
+      },
+      {
+        "key": "editor",
+        "title": "Editorial Studio",
+        "plan": "計画あり · 7工程",
+        "role": "クラやん担当。記事と配色のツールを別々にも一緒にも使えるようにする。",
+        "past": "記事・配色・統合版を分離。",
+        "now": "7工程を実装。iPadでの確認待ち。",
+        "next": "Safariで単体版と統合版を比較。",
+        "action": "あずま ｜ iPadでツールバーの表示切替、タブ移動、ヒーロー画像、目次を確認。色計算の共通化は別の検討事項。",
+        "gauge": true,
+        "groups": [
+          {
+            "name": "モジュール化の実装計画",
+            "note": "PR #35で全7工程を反映。幅1280pxと390pxで9画面を比較済み。",
+            "rows": [
+              [
+                "01",
+                "done",
+                "アプリと部品を分ける",
+                "単体で開けるアプリと、組み込むプラグインを整理。"
+              ],
+              [
+                "02",
+                "done",
+                "組み立ての自動化",
+                "プラグインの埋め込みと更新漏れの確認を一本化。"
+              ],
+              [
+                "03",
+                "done",
+                "Article Editorを一本化",
+                "単体版の画像読み込みと統合版の編集機能を共通化。"
+              ],
+              [
+                "04",
+                "done",
+                "記事側の接続",
+                "記事を外部から操作するための窓口を統合版につないだ。"
+              ],
+              [
+                "05",
+                "done",
+                "Color Studioを独立",
+                "記事固有の処理を外し、配色だけでも動くようにした。"
+              ],
+              [
+                "06",
+                "done",
+                "Editorial Studioを生成",
+                "両方をひとつの画面に組み込み、単一HTMLで起動できるようにした。"
+              ],
+              [
+                "07",
+                "done",
+                "仕様と案内を更新",
+                "3アプリの仕様書と参照先を更新。"
+              ]
+            ]
+          }
+        ],
+        "links": [
+          [
+            "7工程の指示書",
+            "https://github.com/azmok/design-catalog/blob/main/prompts/modular-apps-phase-1.md"
+          ],
+          [
+            "受入条件",
+            "https://github.com/azmok/design-catalog/blob/main/spec/ai/modular-apps.md"
+          ],
+          [
+            "実装 #35",
+            "https://github.com/azmok/design-catalog/pull/35"
+          ]
+        ]
+      },
+      {
+        "key": "noe",
+        "title": "Noe Shiftica",
+        "plan": "計画書なし · タスクあり",
+        "role": "LPと記事一覧のリデザイン。確認できた資料は決定事項とタスク一覧。Flow Studioには別の計画がある。",
+        "past": "配色をRiso Federalに決定。",
+        "now": "LPの演出を試作。本番は未変更。",
+        "next": "LP・記事一覧の試作を比較し、承認後に移植。",
+        "action": "Gやんの提案 ｜ LPと記事一覧の試作範囲、担当、端末ごとの合格条件を先に決める。流体とModular Waveの使い分けも比較する。",
+        "gauge": false,
+        "groups": [
+          {
+            "name": "決定事項と残作業",
+            "note": "12月12日の記録。以下はタスクの整理で、承認済みの工程順ではない。",
+            "rows": [
+              [
+                "A",
+                "done",
+                "現状調査と配色",
+                "LPと記事一覧を調査。5配色をプリセット化。"
+              ],
+              [
+                "B",
+                "wait",
+                "演出の比較",
+                "Modular WaveはCanvas試作済み。WebGL実機確認とスクロール演出の調査が残る。"
+              ],
+              [
+                "C",
+                "planned",
+                "LPと記事一覧の独立試作",
+                "Editorial Studioの設定を反映し、演出を入れる区間を絞ってレビューする。担当未定。"
+              ],
+              [
+                "D",
+                "wait",
+                "本番反映の条件",
+                "実機の品質検証とあずまの承認後にNext.jsへ移植。"
+              ]
+            ]
+          }
+        ],
+        "links": [
+          [
+            "決定事項",
+            "https://github.com/azmok/design-catalog/blob/main/projects/noe-shiftica-redesign/handoff/decisions.md"
+          ],
+          [
+            "タスク一覧",
+            "https://github.com/azmok/design-catalog/blob/main/projects/noe-shiftica-redesign/handoff/tasks.md"
+          ]
+        ]
+      }
+    ]
+  }
 }
