@@ -54,6 +54,7 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
+| 2026-12-13 | Swiss Layouts（レイアウトの型） | 報告以外の HTML で選ぶ6つの型（記事・大余白・モジュール・巨大文字・左右分割・索引カード）。同じ中身・配色の切り替え・ランダム・ダーク | [`index.html`](templates/swiss-layouts/index.html)（AI 用 [`patterns.json`](templates/swiss-layouts/patterns.json)） | [開く](https://claude.ai/artifact/AGausRKRcVyuQQBicSwRGN) |
 | 2026-12-13 | Swiss Default の比較表 | AI 用カードだけで作った「3つの案」の比較表。`head-lite.html`＋`table-fit.html`＋`figures.html` を貼った形（画面写真：`templates/swiss-default/screens/`） | [比較表の見本](templates/swiss-default/example-compare.html) | — |
 | 2026-12-13 | Swiss Default（人間用） | 固定する所・変えてよい所・情報の手順・使い方・配色の選び方 | [人間用カード](spec/human/swiss-default.html) | — |
 | 2026-12-13 | Design Strategy | Swiss Default。目的と2領域の関係図、書き出しと進捗表示のA/B比較 | [設計書と見本](spec/human/design-strategy.html) | — |

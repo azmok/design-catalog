@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss Layouts — レイアウトの型</title>
+<meta name="claude:search" content="スイスデザインのレイアウトの型を6つ並べたカタログ。同じ内容を記事・大余白・モジュール・巨大文字・左右分割・索引カードの6通りに組み、配色の切り替えとランダム、ライトとダークを試せる。Form Kit のような白地と黒い罫の見本帳。">
+<meta name="swiss:palette" content="band=#075056 or=#FF5B04 既定。上の配色の札で切り替える">
+<!--HEAD-LITE-->
+<style>
+/* 2026-12-13 クラやん（チャット）。文字の段階・縦の単位（--B・--b）・色の役割は Swiss Default の土台のまま。ここで決めるのはレイアウトだけ */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{font-family:var(--jp)}
+.lat{font-family:var(--lat)}
+.eyebrow{font:600 var(--fz13)/var(--B) var(--lat);letter-spacing:.06em;color:var(--mute);margin:0}
+button{font:inherit;color:inherit}
+</style>
+</head>
+<body>
+
+<style>
+.cat{padding-top:calc(var(--B)*2)}
+.cat .top{grid-column:1/-1;border-top:6px solid var(--ink);padding-top:var(--b)}
+.cat h1{font:700 var(--fz84)/1.02 var(--lat);letter-spacing:-.035em;margin:var(--b) 0 var(--b);grid-column:1/9}
+.cat h1 span{display:block;font:700 var(--fz40)/1.2 var(--jp);letter-spacing:-.02em}
+.cat .intro{grid-column:1/8;font:400 var(--fz16)/var(--B) var(--jp);margin:0}
+.ctl{grid-column:1/-1;border-block:1px solid var(--hair);padding-block:var(--b);display:grid;gap:var(--b)}
+.ctl .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ctl .lab{font:500 var(--fz13)/1 var(--jp);color:var(--mute);width:3.5em}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:none;cursor:pointer;font:500 var(--fz13)/1 var(--lat)}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:700px){.cat h1,.cat .intro{grid-column:1/-1}.cat h1{font-size:var(--fz40)}.cat h1 span{font-size:var(--fz22)}}
+</style>
+<header class="wrap g12 cat">
+<p class="top eyebrow">DESIGN-CATALOG / TEMPLATES / SWISS-LAYOUTS · V0.1</p>
+<h1>Swiss Layouts<span>レイアウトの型</span></h1>
+<p class="intro">文字の比率・グリッド・行送り・色の役割は Swiss Default の土台のまま。<strong>組み方だけを6通り</strong>に変えた見本帳。中身はどれも同じ報告なので、型の違いだけを見比べられる。配色を変えても型は崩れない。</p>
+<div class="ctl">
+<div class="row" id="pal"><span class="lab">配色</span></div>
+<div class="row"><span class="lab">操作</span><button class="chip" id="rnd" type="button">ランダム</button><button class="chip" id="thm" type="button" aria-pressed="false">ダーク</button></div>
+</div>
+</header>
+
+<style>
+.idx{margin-top:calc(var(--B)*2)}
+.idx h2{grid-column:1/-1;font:700 var(--fz30)/var(--h2-line,42px) var(--jp);margin:0;display:flex;align-items:baseline;gap:var(--b)}
+.idx h2 small{font:500 var(--fz13)/1 var(--lat);color:var(--mute)}
+.tile{grid-column:span 4;border-top:2px solid var(--ink);padding-top:var(--b);color:inherit;text-decoration:none;display:block}
+.tile svg{display:block;width:100%;height:auto;background:var(--soft)}
+.tile b{display:block;font:700 var(--fz20)/var(--B) var(--jp);margin-top:var(--b)}
+.tile code{font:500 var(--fz13)/var(--B) var(--lat);color:var(--mute)}
+.tile p{font:400 var(--fz13)/1.7 var(--jp);color:var(--mute);margin:4px 0 0}
+.tile:hover b,.tile:focus-visible b{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:4px}
+.wf{fill:none;stroke:var(--ink);stroke-width:1}.wf .f{fill:var(--ink);stroke:none}.wf .b{fill:var(--band);stroke:none}.wf .a{fill:var(--or);stroke:none}.wf .h{stroke:var(--hair)}
+@media(max-width:1000px){.tile{grid-column:span 6}}
+@media(max-width:700px){.tile{grid-column:1/-1}}
+</style>
+<section class="wrap g12 idx" aria-labelledby="idx-h">
+<h2 id="idx-h">型<small>6 種</small></h2>
+<a class="tile" href="#p01"><svg class="wf" viewBox="0 0 120 72" aria-hidden="true"><rect class="b" x="0" y="0" width="120" height="22"/><rect class="f" x="6" y="7" width="54" height="6"/><circle class="a" cx="104" cy="11" r="6"/><g class="h"><path d="M6 32h22M6 37h22M6 42h22"/></g><path d="M34 32h52M34 37h52M34 42h52M34 47h40M34 52h52"/><path class="h" d="M92 32h22M92 37h18"/></svg><b>記事</b><code>P01 · editorial</code><p>目次3｜本文6｜注3。長い読み物と設計書。</p></a>
+<a class="tile" href="#p02"><svg class="wf" viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="36" y="10" width="60" height="7"/><circle class="a" cx="100" cy="16" r="2"/><path class="h" d="M6 34h14M6 52h14"/><path d="M66 34h48M66 39h48M66 44h36M66 52h48M66 57h40"/></svg><b>大余白</b><code>P02 · open-space</code><p>見出しを吊り、本文は右の半分だけ。静かで上質。</p></a>
+<a class="tile" href="#p03"><svg class="wf" viewBox="0 0 120 72" aria-hidden="true"><g class="h"><rect x="2" y="2" width="76" height="32"/><rect x="2" y="36" width="38" height="34"/><rect x="42" y="36" width="36" height="34"/><rect x="80" y="36" width="38" height="34"/></g><rect class="b" x="80" y="2" width="38" height="32"/><rect class="f" x="6" y="8" width="44" height="6"/><circle class="a" cx="99" cy="18" r="6"/></svg><b>モジュール</b><code>P03 · modular</code><p>罫で区切った区画に置く。要点が多い報告に。</p></a>
+<a class="tile" href="#p04"><svg class="wf" viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="4" y="6" width="86" height="16"/><rect class="f" x="4" y="25" width="60" height="16"/><rect class="b" x="92" y="25" width="24" height="16"/><text x="4" y="64" class="f" font-size="16" font-family="Inter Tight,Arial" font-weight="700">01</text><path d="M36 54h60M36 59h60M36 64h44"/><circle class="a" cx="68" cy="37" r="3"/></svg><b>巨大文字</b><code>P04 · big-type</code><p>題と数字そのものを図にする。結論が一言のとき。</p></a>
+<a class="tile" href="#p05"><svg class="wf" viewBox="0 0 120 72" aria-hidden="true"><rect class="b" x="0" y="0" width="50" height="72"/><rect class="f" x="6" y="8" width="34" height="6" style="fill:var(--bg)"/><circle class="a" cx="14" cy="54" r="6"/><path d="M58 8h56M58 13h56M58 18h40"/><path d="M58 30h56M58 35h56M58 40h48M58 52h56M58 57h36"/></svg><b>左右分割</b><code>P05 · split</code><p>左に結論を貼り付け、右を読み進める。</p></a>
+<a class="tile" href="#p06"><svg class="wf" viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="4" y="4" width="54" height="8"/><path d="M4 24h34M43 24h34M82 24h34" stroke-width="2"/><path class="h" d="M4 30h30M4 35h26M43 30h30M43 35h22M82 30h30"/><path d="M4 50h34M43 50h73" stroke-width="2"/><circle class="a" cx="100" cy="36" r="5"/><path class="h" d="M4 56h30M43 56h60"/></svg><b>索引カード</b><code>P06 · index</code><p>3段のカードに並べる。一覧・カタログ・候補比較。</p></a>
+</section>
+
+<style>
+.pat{margin-top:calc(var(--B)*4)}
+.pat>.ph{border-top:6px solid var(--ink);padding-top:var(--b);align-items:baseline}
+.ph .no{grid-column:1/3;font:700 var(--fz40)/1 var(--lat);letter-spacing:-.03em}
+.ph h2{grid-column:3/7;font:700 var(--fz30)/var(--h2-line,42px) var(--jp);margin:0}
+.ph h2 code{display:block;font:500 var(--fz13)/var(--B) var(--lat);color:var(--mute)}
+.ph dl{grid-column:7/-1;display:grid;grid-template-columns:auto 1fr;gap:4px var(--b);margin:0;font:400 var(--fz13)/1.7 var(--jp)}
+.ph dt{color:var(--mute)}.ph dd{margin:0}
+.stage{margin-top:var(--B);border-block:1px solid var(--hair)}
+@media(max-width:700px){.ph .no,.ph h2,.ph dl{grid-column:1/-1}}
+/* 見本の中身（どの型でも同じ） */
+.d-t{font:700 var(--fz40)/1.15 var(--jp);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.d-t i{font-style:normal;color:var(--or)}
+.d-l{font:500 var(--fz20)/var(--B) var(--jp);margin:0;text-wrap:pretty}
+.d-n{font:700 var(--fz84)/1 var(--lat);letter-spacing:-.04em;margin:0}
+.d-n small{display:block;font:500 var(--fz13)/var(--B) var(--jp);letter-spacing:0}
+.d-h{font:700 var(--fz20)/var(--B) var(--jp);margin:0 0 var(--b)}
+.d-p{font:400 var(--fz16)/var(--B) var(--jp);margin:0}
+.d-tb{width:100%;border-collapse:collapse;font:400 var(--fz13)/var(--B) var(--jp)}
+.d-tb th{font-weight:700;text-align:left;padding:0 var(--b) 0 0}
+.d-tb td{text-align:right;font-family:var(--lat)}
+.d-tb tr{box-shadow:inset 0 -1px var(--hair)}
+.d-tb th,.d-tb td{vertical-align:baseline;padding-block:calc(var(--b)/2)}
+.d-n small{color:inherit;opacity:.8}
+.ph h2 code,.tile code{background:none;padding:0;border:0}
+.d-nt{font:400 var(--fz13)/1.7 var(--jp);color:var(--mute);margin:0}
+.d-k{font:600 var(--fz13)/var(--B) var(--lat);letter-spacing:.06em;color:var(--mute);margin:0}
+</style>
+
+<!-- P01 記事 -->
+<style>
+.p01 .band{background:var(--band);color:var(--on-band,#fff);padding-block:calc(var(--B)*2)}
+.p01 .band .d-k{color:inherit;opacity:.8;grid-column:1/-1}
+.p01 .band .d-t{grid-column:1/9;font-size:var(--fz40)}
+.p01 .band .d-n{grid-column:10/-1;justify-self:end;text-align:right}
+.p01 .band .d-t i{color:var(--hero-accent,var(--or))}
+.p01 .body{padding-block:calc(var(--B)*2)}
+.p01 .rail{grid-column:1/4;font:400 var(--fz13)/var(--B) var(--jp);list-style:none;margin:0;padding:0}
+.p01 .rail li{box-shadow:inset 0 -1px var(--hair)}
+.p01 .txt{grid-column:4/10;display:grid;gap:calc(var(--B)*1.5)}
+.p01 .nt{grid-column:10/-1;align-self:start}
+@media(max-width:700px){.p01 .rail{margin-bottom:var(--B)}.p01 .band>*,.p01 .rail,.p01 .txt,.p01 .nt{grid-column:1/-1!important}.p01 .band .d-n{justify-self:start;text-align:left}}
+</style>
+<section class="pat" id="p01" aria-labelledby="p01-h">
+<div class="wrap g12 ph"><span class="no">01</span><h2 id="p01-h">記事<code>editorial</code></h2><dl><dt>グリッド</dt><dd>目次 1–3｜本文 4–9｜注 10–12。帯は全幅</dd><dt>使う</dt><dd>長い読み物・設計書。Article Editor と同じ組み</dd><dt>1点</dt><dd>題の句点</dd></dl></div>
+<div class="stage p01">
+<div class="band"><div class="wrap g12"><p class="d-k">REPORT / 2026-12-13</p><h3 class="d-t">Swiss Default の進み具合<i>.</i></h3><p class="d-n">2/6<small>段階が完了</small></p></div></div>
+<div class="wrap g12 body">
+<ol class="rail"><li>01 やったこと</li><li>02 確かめたこと</li><li>03 この先</li></ol>
+<div class="txt">
+<p class="d-l">土台と AI 用カードはできた。次は報告の配色と、レイアウトの型。</p>
+<div><h4 class="d-h">01 やったこと</h4><p class="d-p">Article Editor の値を単体のファイルに書き出し、どの AI も同じ土台を読めるようにした。</p></div>
+<div><h4 class="d-h">02 確かめたこと</h4><table class="d-tb"><tr><th>書き出し忘れ</th><td>0 件</td></tr><tr><th>データの検証</th><td>エラー 0</td></tr><tr><th>はみ出し</th><td>無し</td></tr></table></div>
+<div><h4 class="d-h">03 この先</h4><p class="d-p">報告は前の形式のまま配色だけ変える。それ以外はこの型から選ぶ。</p></div>
+</div>
+<p class="d-nt nt">注　フォントは代わりのもので確かめた。</p>
+</div></div>
+</section>
+
+<!-- P02 大余白 -->
+<style>
+.p02 .wrap{padding-block:calc(var(--B)*4)}
+.p02 .d-k{grid-column:1/4}
+.p02 .d-t{grid-column:4/-1;font-size:var(--fz40);max-width:12em}
+.p02 .d-l{grid-column:7/-1;margin-top:var(--B)}
+.p02 .d-n{grid-column:4/7;margin-top:calc(var(--B)*3);font-weight:200}
+.p02 .row{display:contents}
+.p02 .row>.d-h{grid-column:1/4;margin-top:calc(var(--B)*3);font-size:var(--fz16)}
+.p02 .row>div{grid-column:7/-1;margin-top:calc(var(--B)*3)}
+.p02 .d-nt{grid-column:7/-1;margin-top:calc(var(--B)*3)}
+.p02 .d-t i{color:var(--or)}
+@media(max-width:700px){.p02 .wrap>*,.p02 .row>*{grid-column:1/-1!important}.p02 .row>div{margin-top:0}.p02 .wrap{padding-block:calc(var(--B)*2)}}
+</style>
+<section class="pat" id="p02" aria-labelledby="p02-h">
+<div class="wrap g12 ph"><span class="no">02</span><h2 id="p02-h">大余白<code>open-space</code></h2><dl><dt>グリッド</dt><dd>ラベル 1–3（吊り）｜題 4–12｜本文 7–12。段の間は行送り×3</dd><dt>使う</dt><dd>短い結論・提案・上質に見せたいもの</dd><dt>1点</dt><dd>題の句点</dd></dl></div>
+<div class="stage p02"><div class="wrap g12">
+<p class="d-k">REPORT / 2026-12-13</p>
+<h3 class="d-t">Swiss Default の進み具合<i>.</i></h3>
+<p class="d-l">土台と AI 用カードはできた。次は報告の配色と、レイアウトの型。</p>
+<p class="d-n">2/6<small>段階が完了</small></p>
+<div class="row"><h4 class="d-h">01 やったこと</h4><div><p class="d-p">Article Editor の値を単体のファイルに書き出し、どの AI も同じ土台を読めるようにした。</p></div></div>
+<div class="row"><h4 class="d-h">02 確かめたこと</h4><div><table class="d-tb"><tr><th>書き出し忘れ</th><td>0 件</td></tr><tr><th>データの検証</th><td>エラー 0</td></tr><tr><th>はみ出し</th><td>無し</td></tr></table></div></div>
+<div class="row"><h4 class="d-h">03 この先</h4><div><p class="d-p">報告は前の形式のまま配色だけ変える。それ以外はこの型から選ぶ。</p></div></div>
+<p class="d-nt">注　フォントは代わりのもので確かめた。</p>
+</div></div>
+</section>
+
+<!-- P03 モジュール -->
+<style>
+.p03 .wrap{padding-block:calc(var(--B)*2)}
+.p03 .mod{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.p03 .mod>*{background:var(--bg);padding:var(--B) var(--b) var(--B) var(--B);min-height:calc(var(--B)*6)}
+.p03 .m-t{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;gap:var(--B)}
+.p03 .m-n{grid-column:span 2;background:var(--band);color:var(--on-band,#fff);display:flex;flex-direction:column;justify-content:flex-end}
+.p03 .m-n .d-n small{color:inherit;opacity:.85}
+.p03 .m-s{grid-column:span 2}
+.p03 .m-w{grid-column:span 4}
+.p03 .d-t i{color:var(--or)}
+.p03 .d-k b{color:var(--ink)}
+@media(max-width:700px){.p03 .mod{grid-template-columns:minmax(0,1fr)}.p03 .mod>*{grid-column:1/-1!important;min-height:0}}
+</style>
+<section class="pat" id="p03" aria-labelledby="p03-h">
+<div class="wrap g12 ph"><span class="no">03</span><h2 id="p03-h">モジュール<code>modular</code></h2><dl><dt>グリッド</dt><dd>6区画×行。区画の間は 1px の罫。1つの区画に1つの話題</dd><dt>使う</dt><dd>要点が多い報告・状態の一覧・ダッシュボード風</dd><dt>1点</dt><dd>題の句点。主色の区画は数字だけ</dd></dl></div>
+<div class="stage p03"><div class="wrap"><div class="mod">
+<div class="m-t"><p class="d-k">REPORT / 2026-12-13</p><div><h3 class="d-t">Swiss Default の進み具合<i>.</i></h3><p class="d-l" style="margin-top:var(--b)">土台と AI 用カードはできた。次は報告の配色と、レイアウトの型。</p></div></div>
+<div class="m-n"><p class="d-n">2/6<small>段階が完了</small></p></div>
+<div class="m-s"><p class="d-k"><b>01</b> やったこと</p><p class="d-p">Article Editor の値を単体のファイルに書き出し、どの AI も同じ土台を読めるようにした。</p></div>
+<div class="m-s"><p class="d-k"><b>02</b> 確かめたこと</p><table class="d-tb"><tr><th>書き出し忘れ</th><td>0 件</td></tr><tr><th>データの検証</th><td>エラー 0</td></tr><tr><th>はみ出し</th><td>無し</td></tr></table></div>
+<div class="m-s"><p class="d-k"><b>03</b> この先</p><p class="d-p">報告は前の形式のまま配色だけ変える。それ以外はこの型から選ぶ。</p></div>
+<div class="m-w"><p class="d-nt">注　フォントは代わりのもので確かめた。</p></div>
+<div class="m-s"><p class="d-k">2026-12-13 · クラやん</p></div>
+</div></div></div>
+</section>
+
+<!-- P04 巨大文字 -->
+<style>
+.p04 .wrap{padding-block:calc(var(--B)*2)}
+.p04 .big{grid-column:1/-1;font:800 calc(var(--fz84)*1.5)/.98 var(--jp);letter-spacing:-.05em;margin:var(--b) 0 0;text-wrap:balance}
+.p04 .big i{font-style:normal;color:var(--or)}
+.p04 .d-k{grid-column:1/-1}
+.p04 .d-l{grid-column:1/7;margin-top:var(--B)}
+.p04 .d-n{grid-column:9/-1;justify-self:end;text-align:right;color:var(--band);font-size:calc(var(--fz84)*1.5);margin-top:var(--B)}
+.p04 .sec{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin-top:calc(var(--B)*2);border-top:2px solid var(--ink);padding-top:var(--b)}
+.p04 .sec .num{grid-column:1/4;font:700 var(--fz84)/1 var(--lat);letter-spacing:-.04em;margin:0;color:var(--band)}
+.p04 .sec>div{grid-column:4/10}
+@media(max-width:1000px){.p04 .big,.p04 .d-n{font-size:var(--fz84)}}
+@media(max-width:700px){.p04 .wrap>*,.p04 .sec>*{grid-column:1/-1!important}.p04 .big,.p04 .d-n{font-size:var(--fz40)}.p04 .d-n{justify-self:start;text-align:left}.p04 .sec .num{font-size:var(--fz40)}}
+</style>
+<section class="pat" id="p04" aria-labelledby="p04-h">
+<div class="wrap g12 ph"><span class="no">04</span><h2 id="p04-h">巨大文字<code>big-type</code></h2><dl><dt>グリッド</dt><dd>題は全幅の特大。節番号 1–3｜本文 4–9</dd><dt>使う</dt><dd>結論が一言・数字が主役・表紙</dd><dt>1点</dt><dd>題の句点。数字は主色</dd></dl></div>
+<div class="stage p04"><div class="wrap g12">
+<p class="d-k">REPORT / 2026-12-13</p>
+<h3 class="big">土台、できた<i>.</i></h3>
+<p class="d-l">Swiss Default の進み具合。土台と AI 用カードはできた。次は報告の配色と、レイアウトの型。</p>
+<p class="d-n">2/6<small>段階が完了</small></p>
+<div class="sec"><p class="num">01</p><div><h4 class="d-h">やったこと</h4><p class="d-p">Article Editor の値を単体のファイルに書き出し、どの AI も同じ土台を読めるようにした。</p></div></div>
+<div class="sec"><p class="num">02</p><div><h4 class="d-h">確かめたこと</h4><table class="d-tb"><tr><th>書き出し忘れ</th><td>0 件</td></tr><tr><th>データの検証</th><td>エラー 0</td></tr><tr><th>はみ出し</th><td>無し</td></tr></table></div></div>
+<div class="sec"><p class="num">03</p><div><h4 class="d-h">この先</h4><p class="d-p">報告は前の形式のまま配色だけ変える。それ以外はこの型から選ぶ。</p><p class="d-nt" style="margin-top:var(--b)">注　フォントは代わりのもので確かめた。</p></div></div>
+</div></div>
+</section>
+
+<!-- P05 左右分割 -->
+<style>
+.p05 .split{display:grid;grid-template-columns:5fr 7fr}
+.p05 .left{background:var(--band);color:var(--on-band,#fff);padding:calc(var(--B)*2) var(--pad)}
+.p05 .left .in{position:sticky;top:var(--B);display:grid;gap:var(--B);max-width:28em;margin-left:auto}
+.p05 .left .d-k{color:inherit;opacity:.8}
+.p05 .left .d-n small{opacity:.85}
+.p05 .left .d-t i{color:var(--hero-accent,var(--or))}
+.p05 .right{padding:calc(var(--B)*2) var(--pad);display:grid;gap:calc(var(--B)*2);max-width:44em}
+.p05 .right>div{border-top:2px solid var(--ink);padding-top:var(--b)}
+@media(max-width:700px){.p05 .split{grid-template-columns:minmax(0,1fr)}.p05 .left .in{position:static;margin:0}}
+</style>
+<section class="pat" id="p05" aria-labelledby="p05-h">
+<div class="wrap g12 ph"><span class="no">05</span><h2 id="p05-h">左右分割<code>split</code></h2><dl><dt>グリッド</dt><dd>左 5：右 7。左は主色の面で、読み進めても止まる</dd><dt>使う</dt><dd>結論を見ながら根拠を読む・提案書</dd><dt>1点</dt><dd>題の句点</dd></dl></div>
+<div class="stage p05"><div class="split">
+<div class="left"><div class="in"><p class="d-k">REPORT / 2026-12-13</p><h3 class="d-t">Swiss Default の進み具合<i>.</i></h3><p class="d-l">土台と AI 用カードはできた。次は報告の配色と、レイアウトの型。</p><p class="d-n">2/6<small>段階が完了</small></p></div></div>
+<div class="right">
+<div><h4 class="d-h">01 やったこと</h4><p class="d-p">Article Editor の値を単体のファイルに書き出し、どの AI も同じ土台を読めるようにした。</p></div>
+<div><h4 class="d-h">02 確かめたこと</h4><table class="d-tb"><tr><th>書き出し忘れ</th><td>0 件</td></tr><tr><th>データの検証</th><td>エラー 0</td></tr><tr><th>はみ出し</th><td>無し</td></tr></table></div>
+<div><h4 class="d-h">03 この先</h4><p class="d-p">報告は前の形式のまま配色だけ変える。それ以外はこの型から選ぶ。</p><p class="d-nt" style="margin-top:var(--b)">注　フォントは代わりのもので確かめた。</p></div>
+</div></div></div>
+</section>
+
+<!-- P06 索引カード -->
+<style>
+.p06 .wrap{padding-block:calc(var(--B)*2)}
+.p06 .d-k{grid-column:1/-1}
+.p06 .d-t{grid-column:1/9}
+.p06 .d-t i{color:var(--or)}
+.p06 .d-l{grid-column:9/-1;font-size:var(--fz16);align-self:end}
+.p06 .card{grid-column:span 4;border-top:2px solid var(--ink);padding-top:var(--b);margin-top:var(--B)}
+.p06 .card .d-k{margin-bottom:var(--b)}
+.p06 .card.n{background:var(--soft);padding:var(--b) var(--b) var(--B);border-top-color:var(--band)}
+.p06 .card.n .d-n{color:var(--band)}
+.p06 .card.w{grid-column:span 8}
+@media(max-width:1000px){.p06 .card{grid-column:span 6}.p06 .card.w{grid-column:1/-1}}
+@media(max-width:700px){.p06 .wrap>*{grid-column:1/-1!important}}
+</style>
+<section class="pat" id="p06" aria-labelledby="p06-h">
+<div class="wrap g12 ph"><span class="no">06</span><h2 id="p06-h">索引カード<code>index</code></h2><dl><dt>グリッド</dt><dd>3段のカード（4段ずつ）。広いカードは 8段。上に太い罫</dd><dt>使う</dt><dd>一覧・カタログ・候補の比較。Form Kit と同じ並べ方</dd><dt>1点</dt><dd>題の句点</dd></dl></div>
+<div class="stage p06"><div class="wrap g12">
+<p class="d-k">REPORT / 2026-12-13</p>
+<h3 class="d-t">Swiss Default の進み具合<i>.</i></h3>
+<p class="d-l">土台と AI 用カードはできた。次は報告の配色と、レイアウトの型。</p>
+<div class="card n"><p class="d-k">現在地</p><p class="d-n">2/6<small>段階が完了</small></p></div>
+<div class="card"><p class="d-k">01</p><h4 class="d-h">やったこと</h4><p class="d-p">Article Editor の値を単体のファイルに書き出し、どの AI も同じ土台を読めるようにした。</p></div>
+<div class="card"><p class="d-k">02</p><h4 class="d-h">確かめたこと</h4><table class="d-tb"><tr><th>書き出し忘れ</th><td>0 件</td></tr><tr><th>データの検証</th><td>エラー 0</td></tr><tr><th>はみ出し</th><td>無し</td></tr></table></div>
+<div class="card w"><p class="d-k">03</p><h4 class="d-h">この先</h4><p class="d-p">報告は前の形式のまま配色だけ変える。それ以外はこの型から選ぶ。</p></div>
+<div class="card"><p class="d-k">注</p><p class="d-nt">フォントは代わりのもので確かめた。</p></div>
+</div></div>
+</section>
+
+<style>
+.foot{margin-block:calc(var(--B)*4) calc(var(--B)*2)}
+.foot p{grid-column:1/-1;border-top:1px solid var(--hair);padding-top:var(--b);font:400 var(--fz13)/var(--B) var(--jp);color:var(--mute);margin:0}
+</style>
+<footer class="wrap g12 foot"><p>2026-12-13 クラやん（チャット）。型の正本は <code>templates/swiss-layouts/patterns.json</code>。土台は <code>design-systems/visual-design/swiss-design/default/</code>。見本の中身は今日の報告を短くしたもの。</p></footer>
+
+<script>{
+const P=[['editorial','#075056','#FF5B04'],['swiss','#1F2A7A','#E5402A'],['riso-federal','#3D5588','#F15060'],['duo-blue-red','#3C3FA0','#F0573F'],['emerald-coral','#0B4D3C','#FF6F5E'],['teal-fluoro','#00838A','#FF48B0'],['bordeaux-cornflower','#914E72','#62A8E5'],['mono-bleu','#24288A','#5A5FD6'],['violet-glass','#4C6FFF','#B98CFF'],['orange-block','#2A2A2A','#F0892A']];
+const root=document.documentElement,row=document.getElementById('pal'),meta=document.querySelector('meta[name="swiss:palette"]');
+function use(i){const [n,b,o]=P[i];root.style.setProperty('--band',b);root.style.setProperty('--or',o);
+ for(const c of row.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c.dataset.i==i);
+ if(meta)meta.content='band='+b+' or='+o+' '+n;}
+P.forEach(([n,b,o],i)=>{const c=document.createElement('button');c.type='button';c.className='chip';c.dataset.i=i;c.style.setProperty('--c',o);
+ const dot=document.createElement('i');c.append(dot,document.createTextNode(n));c.addEventListener('click',()=>use(i));row.append(c)});
+document.getElementById('rnd').addEventListener('click',()=>use(Math.floor(Math.random()*P.length)));
+const t=document.getElementById('thm');t.addEventListener('click',()=>{const d=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',d);root.dataset.theme=d?'dark':'light'});
+use(0);
+}</script>
+</body></html>
