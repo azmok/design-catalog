@@ -2,7 +2,7 @@
 
 この文書は AI エージェントがカタログを読む・選ぶ・書くための規約。人間用の解説は `spec/human/` にある。
 
-## 0. 正本の優先順位
+## 共通の設計指針\n\n[Design Strategy](design-strategy.md) で目的と5原則を確認し、情報・視覚両領域の判断に適用する。[具体例と視覚案](../human/design-strategy.html) には書き出しと進捗表示の比較課題がある。\n\n## 0. 正本の優先順位
 
 1. `schema/catalog-entry.schema.json` — 項目の書式とタグの値・意味の正本
 2. この `SPEC.md` — 判断手順と規約
