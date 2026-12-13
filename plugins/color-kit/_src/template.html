@@ -18,11 +18,19 @@
   @media (max-width: 760px) { .top { grid-template-columns: 1fr; } .top p { margin-top: var(--B); } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
+<script>
+try {
+  const pref=localStorage.getItem('color-kit.theme');
+  if (pref==='light'||pref==='dark') document.documentElement.dataset.theme=pref;
+} catch {}
+</script>
 </head>
 <body>
 <div class="lab">
   <header class="top">
-    <div class="k">design-catalog / plugins / color-kit / <b id="sty"></b></div>
+    <div class="k"><span>design-catalog / color-kit / <b id="sty"></b></span>
+      <span id="themes" class="seg" role="group" aria-label="操作画面のテーマ"><button data-mode="auto">自動</button><button data-mode="light">ライト</button><button data-mode="dark">ダーク</button></span>
+    </div>
     <h1>Swiss palette<br>engine<span>.</span></h1>
     <p>2023年以降の受賞作（100 Beste Plakate・Swiss Design Awards）と最近のスイス・スタイルのサイト、お気に入りのポスター、あずまが選んだ配色から「スイスらしい配色の分布」を数えて、主色・墨・紙と面積の割合を作る。色の計算は全部 Color Studio の式。点数は、その分布にどれだけ近いか。</p>
   </header>
@@ -49,10 +57,26 @@
   .seg button { font: inherit; border: 0; background: transparent; color: var(--ink); padding: 0 12px; min-height: 36px; cursor: pointer; }
   .seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
   .go { font: 600 13px var(--lat); border: 0; background: var(--or); color: #10182E; padding: 0 18px; min-height: 40px; cursor: pointer; }
+  .top .k,.primary-input {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+  .top .k {justify-content:space-between;line-height:1.5}
+  .primary-input {flex-basis:100%;gap:10px 16px}
+  #picker,#hex {box-sizing:border-box;height:44px;border:1px solid var(--ink);color:var(--ink);background:var(--bg)}
+  #picker {width:64px;padding:2px;cursor:pointer}
+  #hex {width:10ch;padding:0 7px;font:600 16px monospace}
+  #hex[aria-invalid=true] {outline:2px solid var(--or)}
+  #primaryStatus {color:var(--mute);font-size:14px;line-height:1.6}
+  .ctl .seg button,.top .seg button {min-height:44px}
+  .seg button:disabled {opacity:.5;cursor:default}
   .hv { font: 600 13px var(--lat); width: 3.2em; }
 </style>
 <div class="lab">
   <div class="ctl" role="toolbar" aria-label="配色を作る条件">
+    <div class="primary-input">
+      <label>主色 <input type="color" id="picker" value="#EC533A" aria-label="主色のカラーピッカー"></label>
+      <label>HEX <input type="text" id="hex" value="#EC533A" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="primaryStatus"></label>
+      <span class="seg"><button id="fix" aria-pressed="false">この色に固定</button><button id="release">固定を解除</button></span>
+      <span id="primaryStatus" role="status"></span>
+    </div>
     <label>主色の色相 <input type="range" id="hue" min="0" max="359" value="25" aria-label="主色の色相"><span class="hv" id="hv">25°</span></label>
     <label><input type="checkbox" id="free"> 任せる</label>
     <span>強い色 <span class="seg" id="acc"><button data-v="1" aria-pressed="true">1</button><button data-v="2" aria-pressed="false">2</button></span></span>
@@ -291,7 +315,8 @@
     const rel = p.relations.length ? p.relations.map((r) => `主色と${r.with === 'ink' ? '墨' : '副色'}の色相 ${r.d}°`).join('・') : (p.inkMode === 'none' ? '1色刷り（墨は主色を深くした色）' : '墨は色なし');
     const tone = (p.scales.primary || []).map((h) => `<i style="background:${h}"></i>`).join('');
     const on = i === sel && !pin;
-    return `<article class="card${on ? ' on' : ''}"><button class="pick" data-pick="${i}" aria-pressed="${on}" aria-label="配色 ${i + 1} をプレビューで見る　${Object.values(E.areaPercent(p.area) || {}).join('・')}%">${strip(p)}</button><div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="hexes">紙 ${p.paper} · 墨 ${p.ink} · 主色 ${p.primary} · 副色${p.accent2 ? '' : '（墨の段）'} ${p.secondary}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}</p><div class="btns"><button data-cs="${i}">Color Studio 用</button><button data-fk="${i}">Form Kit 用</button></div></article>`;
+    const warning=C.contrast(p.paper,p.primary)<m.rules.accentOnPaper ? "　紙と主色の対比が3未満" : "";
+    return `<article class="card${on ? ' on' : ''}"><button class="pick" data-pick="${i}" aria-pressed="${on}" aria-label="配色 ${i + 1} をプレビューで見る　${Object.values(E.areaPercent(p.area) || {}).join('・')}%">${strip(p)}</button><div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="hexes">紙 ${p.paper} · 墨 ${p.ink} · 主色 ${p.primary} · 副色${p.accent2 ? '' : '（墨の段）'} ${p.secondary}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}${warning}</p><div class="btns"><button data-cs="${i}">Color Studio 用</button><button data-fk="${i}">Form Kit 用</button></div></article>`;
   }
   let cur = [], sel = 0, tab = 'sets', job = 0;
   let pin = null; // 下の参考・保存した配色から選んだもの（作った案より先に見せる）
@@ -327,7 +352,7 @@
     document.querySelectorAll('[data-fav]').forEach((b) => b.onclick = () => { const f = favs[+b.dataset.fav]; pin = finish({ paper: f.paper, ink: f.ink, primary: f.primary, accent2: f.accent2 || null, secondary: f.secondary, inkMode: f.inkMode, area: f.area || null, tension: f.tension, label: '保存した配色：' + f.name }); show(); });
     document.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { favs.splice(+b.dataset.rm, 1); saveFav(favs); drawFav(); });
   }
-  function show() { drawCards(); drawCorpusSel(); preview(); drawFav(); $('#pvh').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  function show() { if (!pin) syncPrimary(); drawCards(); drawCorpusSel(); preview(); drawFav(); $('#pvh').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   function drawCorpusSel() { document.querySelectorAll('.it').forEach((el) => el.classList.toggle('on', !!pin && el.dataset.id === pin.from)); }
   async function copy(text, btn) {
     const old = btn.textContent;
@@ -335,8 +360,9 @@
     setTimeout(() => (btn.textContent = old), 1400);
   }
   function run() {
-    cur = E.generate({ hue: st.free ? null : st.hue, accents: st.accents, ink: st.ink, seed: st.seed, tension: st.tension, n: 8 });
+    cur = E.generate({ primary:st.primary, hue: st.free ? null : st.hue, accents: st.accents, ink: st.ink, seed: st.seed, tension: st.tension, n: 8 });
     sel = 0; pin = null;
+    syncPrimary();
     drawCards();
     preview();
     drawFav();
@@ -485,10 +511,61 @@
   document.querySelectorAll('#modes button').forEach(b => b.onclick = () => {
     tension.value = b.dataset.level; syncLevel(); run();
   });
-  const hue = $('#hue');
+  const themeButtons=document.querySelectorAll('#themes button');
+  function theme(mode) {
+    const root=document.documentElement;
+    if (mode==='auto') delete root.dataset.theme;
+    else root.dataset.theme=mode;
+    themeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  }
+  theme(document.documentElement.dataset.theme || 'auto');
+  themeButtons.forEach(b=>b.onclick=()=>{
+    theme(b.dataset.mode);
+    try { localStorage.setItem('color-kit.theme',b.dataset.mode); } catch {}
+  });
+
+  const hue = $('#hue'), picker=$('#picker'), hex=$('#hex'), fix=$('#fix'), status=$('#primaryStatus');
+  function syncPrimary() {
+    const color=st.primary || cur[sel]?.primary;
+    if (color) hex.value=picker.value=color;
+    hex.setAttribute('aria-invalid','false');
+    fix.setAttribute('aria-pressed',String(!!st.primary));
+    $('#release').disabled=!st.primary;
+    const low=cur.filter(p=>C.contrast(p.paper,p.primary)<m.rules.accentOnPaper).length;
+    status.textContent=st.primary ? '主色を固定中。'+(low ? low+'案で紙との対比が3未満。細い文字や線には注意。':'色相を動かすと解除。')
+      : '色を選ぶか、HEXを入力して確定すると主色を固定。';
+  }
+  function applyPrimary(value) {
+    const color=E.parseHex(value);
+    if (!color) {
+      hex.setAttribute('aria-invalid','true');
+      status.textContent='HEXは #CE3D29 または #F60 の形式で入力。Escで元に戻す。';
+      return;
+    }
+    if (st.primary===color) { syncPrimary(); return; }
+    const [,chroma,h]=C.lch(C.lab(color));
+    st.primary=color; st.hue=chroma<0.0001 ? 0 : Math.round(C.norm(h))%360;
+    st.free=$('#free').checked=hue.disabled=false;
+    hue.value=st.hue; $('#hv').textContent=st.hue+'°';
+    run();
+  }
+  picker.oninput=()=>{ hex.value=picker.value.toUpperCase(); };
+  picker.onchange=()=>applyPrimary(picker.value);
+  hex.oninput=()=>{
+    const color=E.parseHex(hex.value);
+    if (color) picker.value=color;
+    hex.setAttribute('aria-invalid','false');
+  };
+  hex.onchange=()=>applyPrimary(hex.value);
+  hex.onkeydown=e=>{
+    if (e.key==='Enter') { e.preventDefault(); applyPrimary(hex.value); }
+    if (e.key==='Escape') syncPrimary();
+  };
+  fix.onclick=()=>applyPrimary(hex.value);
+  $('#release').onclick=()=>{ st.primary=null; run(); };
   hue.oninput = () => { st.hue = +hue.value; $('#hv').textContent = st.hue + '°'; };
-  hue.onchange = run;
-  $('#free').onchange = (e) => { st.free = e.target.checked; hue.disabled = st.free; run(); };
+  hue.onchange = () => { st.primary=null; run(); };
+  $('#free').onchange = (e) => { st.primary=null; st.free = e.target.checked; hue.disabled = st.free; run(); };
   for (const [id, key] of [['#acc', 'accents'], ['#ink', 'ink']]) {
     document.querySelectorAll(id + ' button').forEach((b) => b.onclick = () => {
       st[key] = key === 'accents' ? +b.dataset.v : b.dataset.v;
