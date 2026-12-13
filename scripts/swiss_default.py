@@ -68,6 +68,7 @@ const DEF=%s;
 const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
 %s
 if(article){
+S.lay.m=parseFloat(getComputedStyle(article.parentElement).getPropertyValue('--m'))||S.lay.m; /* 密度：ページの .art{--m:40} を活かす */
 root.dataset.mw=S.lay.mw;root.dataset.mal=S.lay.al;
 article.parentElement.style.setProperty('--m',S.lay.m);
 article.style.setProperty('--fhm',S.lay.h);
@@ -88,12 +89,15 @@ addEventListener('load',snapLater);
         ('3b. 表を当てる', inner('script', r'>(?=/\* 表：plugins/table-fit)', s, 'TableFit.auto の script')),
         ('4. 画面幅からの文字と行送り（swiss-type）', inner('script', ' id="swiss-type">', s, 'id="swiss-type"')),
     ]
+    return f'/* {NOTE}。 */\n' + wrap(pieces), dict(pieces)
+
+
+def wrap(pieces):
+    """<head> に貼っても動くように、本文ができてから走らせる（本文の最後に置いても同じ）"""
     body = '\n'.join(f'/* ===== {t} ===== */\n{c.strip()}' for t, c in pieces)
     if '</script' in body.lower():
-        raise SystemExit('swiss-default.js に </script が入っているので head.html に埋め込めない')
-    # <head> に貼っても動くように、本文ができてから走らせる（本文の最後に置いても同じ）
-    return (f'/* {NOTE}。 */\n'
-            "(function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){\n"
+        raise SystemExit('Swiss Default の JS に </script が入っているので HTML に埋め込めない')
+    return ("(function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){\n"
             f'{body}\n}});\n')
 
 
@@ -125,6 +129,9 @@ def tokens(s, css, colors, D, gr, fonts_href):
             'swiss-default.css': '土台の CSS',
             'swiss-default.js': '画面幅からの文字の計算・図の幅・表・縦の吸着（本文ができてから走る）',
             'head.html': 'フォントの link＋CSS＋JS。<head> に丸ごと貼る',
+            'head-lite.html': '貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ',
+            'table-fit.html': '表の折り返し。表のあるページだけ head-lite.html の後に貼る（figures.html も一緒に）',
+            'figures.html': '図・表・コードの幅の計算。figure・表・pre のあるページだけ head-lite.html の後に貼る',
             'hero-poster.html': '記事の型の冒頭の図の見本（移行用。Ph6 で内容から作る図に替える）',
         },
         'markup': {
@@ -188,16 +195,27 @@ def exports(apps):
         f'/* ===== {t} ===== */\n{c.strip()}' for t, c in parts) + '\n'
     if '</style' in css.lower():
         raise SystemExit('swiss-default.css に </style が入っているので head.html に埋め込めない')
-    js = js_source(s, def_src)
+    js, P = js_source(s, def_src)
     fonts = one(r'(<link rel="preconnect" href="https://fonts.googleapis.com">.*?display=swap"[^>]*>)', s, 'フォントの link')
     href = one(r'href="(https://fonts.googleapis.com/css2[^"]+)"', fonts, 'フォントの href')
     head = (f'<!-- Swiss Default（{NOTE}）。<head> に丸ごと貼る。使い方：README.md -->\n'
             f'{fonts}\n<style id="swiss-default">\n{css}</style>\n<script id="swiss-default-js">\n{js}</script>\n')
     poster = one(r'(<figure class="poster".*?</figure>)', s, '冒頭の図（figure.poster）')
+    # 貼る用の軽い版（Ph2）：フォント＋CSS＋文字の計算だけ。表があるページは table-fit.html と figures.html、図・コードだけなら figures.html を足す
+    T, F, X = '4. 画面幅からの文字と行送り（swiss-type）', '2. 図の幅（figures）', '3. 表（plugins/table-fit）'
+    lite = (f'<!-- Swiss Default 軽い版（{NOTE}）。<head> に丸ごと貼る。表があれば table-fit.html と figures.html、図・コードだけなら figures.html も貼る -->\n'
+            f'{fonts}\n<style id="swiss-default">\n{css}</style>\n<script id="swiss-default-type">\n{wrap([(T, P[T])])}</script>\n')
+    table = (f'<!-- Swiss Default の表（{NOTE}）。表のあるページだけ、head-lite.html の後に貼る -->\n'
+             f'<script id="swiss-default-table-fit">\n{wrap([(X, P[X]), ("3b. 表を当てる", P["3b. 表を当てる"])])}</script>\n')
+    figs = (f'<!-- Swiss Default の図・表・コードの幅（{NOTE}）。図（figure）・表・コード（pre）のあるページは、head-lite.html の後に貼る -->\n'
+            f'<script id="swiss-default-figures">\n{wrap([(F, P[F])])}</script>\n')
     files = {
         f'{OUT}/swiss-default.css': css,
         f'{OUT}/swiss-default.js': js,
         f'{OUT}/head.html': head,
+        f'{OUT}/head-lite.html': lite,
+        f'{OUT}/table-fit.html': table,
+        f'{OUT}/figures.html': figs,
         f'{OUT}/tokens.json': json.dumps(tokens(s, css, colors, D, gr, href), ensure_ascii=False, indent=2) + '\n',
         f'{OUT}/hero-poster.html': poster + '\n',
     }
@@ -230,7 +248,8 @@ SORT = [
 
 def readme(files, D):
     size = {k.rsplit('/', 1)[1]: len(v.encode('utf-8')) for k, v in files.items()}
-    head_chars = len(files[f'{OUT}/head.html'])
+    chars = lambda n: len(files[f'{OUT}/{n}'])
+    head_chars = chars('head.html')
     rows = '\n'.join(f'| {a} | {b} | {c} |' for a, b, c in SORT)
     kb = lambda n: f'{n / 1024:.1f} KB'
     return f"""<!-- {NOTE} -->
@@ -246,6 +265,9 @@ def readme(files, D):
 | ファイル | 中身 | 大きさ |
 |---|---|---|
 | [`head.html`](head.html) | フォントの link＋CSS＋JS。`<head>` に丸ごと貼る | {kb(size['head.html'])}（{head_chars:,} 字） |
+| [`head-lite.html`](head-lite.html) | 貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ。チャットの AI はこれを貼る | {kb(size['head-lite.html'])}（{chars('head-lite.html'):,} 字） |
+| [`table-fit.html`](table-fit.html) | 表の折り返し。表のあるページだけ `head-lite.html` の後に足す（`figures.html` も一緒に） | {kb(size['table-fit.html'])}（{chars('table-fit.html'):,} 字） |
+| [`figures.html`](figures.html) | 図・表・コードの幅の計算。`figure`・表・`pre` のあるページだけ足す | {kb(size['figures.html'])}（{chars('figures.html'):,} 字） |
 | [`swiss-default.css`](swiss-default.css) | 土台の CSS | {kb(size['swiss-default.css'])} |
 | [`swiss-default.js`](swiss-default.js) | 画面幅からの文字の計算・図の幅・表・縦の吸着。本文ができてから走る | {kb(size['swiss-default.js'])} |
 | [`tokens.json`](tokens.json) | AI が読む用：色の役割・文字の段階・行送りの単位・グリッド・フォント・配色ライブラリ | {kb(size['tokens.json'])} |
@@ -253,7 +275,7 @@ def readme(files, D):
 
 ## 使い方
 
-1. `<head>` に `head.html` を丸ごと貼る（ファイルとして置けるなら `swiss-default.css`・`swiss-default.js` を読み込み、フォントの link を足してもよい）。
+1. `<head>` に `head.html` を丸ごと貼る。チャットなど長さが気になるときは `head-lite.html` を貼り、表があれば `table-fit.html` と `figures.html`、図・コードだけなら `figures.html` を足す（ファイルとして置けるなら `swiss-default.css`・`swiss-default.js` を読み込み、フォントの link を足してもよい）。書き方の決まりは [`spec/ai/swiss-default.md`](../../../../spec/ai/swiss-default.md)（AI 用カード）。
 2. 本文は次の形にする。
 
 ```html

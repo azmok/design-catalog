@@ -54,6 +54,8 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
+| 2026-12-13 | Swiss Default の比較表 | AI 用カードだけで作った「3つの案」の比較表。`head-lite.html`＋`table-fit.html`＋`figures.html` を貼った形（画面写真：`templates/swiss-default/screens/`） | [比較表の見本](templates/swiss-default/example-compare.html) | — |
+| 2026-12-13 | Swiss Default（人間用） | 固定する所・変えてよい所・情報の手順・使い方・配色の選び方 | [人間用カード](spec/human/swiss-default.html) | — |
 | 2026-12-13 | Design Strategy | Swiss Default。目的と2領域の関係図、書き出しと進捗表示のA/B比較 | [設計書と見本](spec/human/design-strategy.html) | — |
 | 2026-12-13 | Project Map / Workspace | design-catalog の4案件の計画・現在地・次の作業・関係図（全体の6案件は ai-brains） | [進捗マップ](project-map.html) | — |
 | 2026-12-13 | HTML設計マップ | 7用途から設計・実装・検証へ | [設計マップ](spec/human/html-map.html) | — |

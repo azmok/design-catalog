@@ -84,10 +84,8 @@
 
 ### 人間向けHTMLの標準（2026-12-13）
 
-新規・改修とも、まず [Design Strategy](design-strategy.md) で読者・目的・成功条件を決める。下の選択表で用途を選び、比較なら表、手順なら工程と結果、進捗なら担当と次の判断を先に構成する。必要な部品だけ組み合わせる。
+**入口は [Swiss Default の AI 用カード](swiss-default.md) 1枚**（人間用：[spec/human/swiss-default.html](../human/swiss-default.html)）。固定する所・変えてよい所・情報の手順・5原則・使い方・配色の選び方がそこにある。土台のファイルは [Swiss Default](../../design-systems/visual-design/swiss-design/default/README.md)（Article Editor から書き出した生成物。チャットは `head-lite.html` を貼る）。用途ごとの資料は下の選択表の routes の files にある。
 
-- 見た目の初期値は [Article Editor](../../apps/article-editor/index.html) の保存設定がない状態。本文・見出し・字間・行間・配色・余白・グリッドをセットで使う。balanced、本文上限35em、メディア幅62%・右展開。画面幅ごとの数値はエディターの計算式で決める。固定pxに置き換えない。
-- 土台は [Swiss Default](../../design-systems/visual-design/swiss-design/default/README.md)：Article Editor から書き出した `head.html`（`<head>` に丸ごと貼る）・`swiss-default.css`・`swiss-default.js`・`tokens.json`（AI 用）。`article_html.py` もこれを使う。
 - 読み物・設計書は [共通生成処理](../../scripts/article_html.py) を使う。[出力例](../human/design-strategy.html)。信頼できる本文断片を渡す。目次の対象は `<section id="purpose"><h2>目的</h2>…</section>`。IDは重複しない英数字・ハイフンとし、表は `<div class="tbl" tabindex="0"><table>…</table></div>` に入れる。
 - 計画・マップ・報告など専用UIではその操作や必須仕様を保持。共通の文字組み・配色・余白を適用可能な範囲で使う。図形や動きは読者の理解を助けるときだけ加える。
 - スマホ・タブレット・PCで本文、表のスクロール、目次と操作、明暗を確認。未確認の範囲は明記する。

@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss Default</title>
+<!-- Swiss Default（生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない）。<head> に丸ごと貼る。使い方：README.md -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="swiss-default">
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。フォントは head.html の link（または同じ link をページに置く） */
+/* ===== base：変数・文字の段階・グリッドの土台 ===== */
+/* VOICE  everyday reading — calm, exact; one loud orange point per screen
+   IDEA   a Neue Grafik article spread on the web: 12 columns, text in 6, notes in 3, a hanging rail in 3; every vertical measure a multiple of 14px
+   PICTURE the deep-sea-green title band with an orange circle and white grid bars (a Swiss poster), then the grid itself as a figure
+   COLOUR white paper, near-black ink, Deep Sea Green #075056 (band, links), Blaze Orange #FF5B04 (one mark: circle, active TOC, focus); night = black paper, teal-lightened green
+   TYPE   Noto Sans JP for all running text, Inter Tight for Latin display and numerals; sizes 13 / 16 / 20 / 30 / display, line-heights 21 / 28 / 28 / 42 / round(1.05em)
+   LAYOUT laptop: band (title 9 cols, poster 3), then rail 3 | text 6 | notes 3. tablet: text 8 with notes inline. phone: one column, 20px gutters */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1314);--ink:light-dark(#111,#eef1f1);--mute:light-dark(#5b6466,#9aa5a6);--hair:light-dark(#d5dada,#2b3335);--soft:light-dark(#f2f5f5,#161d1e);--gr:light-dark(#075056,#5fb3ae);--band:#075056;--or:#ff5b04;--B:28px;--b:14px;--G:28px;--pad:max(20px,4vw);--jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--lat:"Inter Tight","Noto Sans JP","Hiragino Sans",Arial,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--cols:12}
+@media(max-width:700px){:root{--cols:4;--G:16px}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-family:var(--jp);scroll-padding-top:var(--B);-webkit-text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs,16px)/var(--B,28px) var(--jp);letter-spacing:var(--ls,.01em);overflow-x:clip;font-kerning:normal;line-break:strict;overflow-wrap:anywhere}
+.wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--G)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--or) 30%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 文字の大きさ（クラやん 2026-12-08）：本文（--fs）を px で決め、ほかは本文の何倍（rem）。倍率は画面ごとの今の見た目（PC 本文 16.75px・iPad 16px・スマホ 14.5px のときの px ÷ 本文） */
+html{font-size:var(--fs,16px)}
+:root{--fz11:0.6567rem;--fz12:0.7164rem;--fz13:0.7761rem;--fz13_5:0.8060rem;--fz14:0.8358rem;--fz15:0.8955rem;--fz16:0.9552rem;--fz20:1.1940rem;--fz22:1.3134rem;--fz30:1.7910rem;--fz40:2.3881rem;--fz84:5.0149rem;}
+@media(min-width:701px) and (max-width:1100px){:root{--fz11:0.6875rem;--fz12:0.7500rem;--fz13:0.8125rem;--fz13_5:0.8438rem;--fz14:0.8750rem;--fz15:0.9375rem;--fz16:1.0000rem;--fz20:1.2500rem;--fz22:1.3750rem;--fz30:1.8750rem;--fz40:2.5000rem;--fz84:5.2500rem;}}
+@media(max-width:700px){:root{--fz11:0.7586rem;--fz12:0.8276rem;--fz13:0.8966rem;--fz13_5:0.9310rem;--fz14:0.9655rem;--fz15:1.0345rem;--fz16:1.1034rem;--fz20:1.3793rem;--fz22:1.5172rem;--fz30:2.0690rem;--fz40:2.7586rem;--fz84:5.7931rem;}}
+/* ===== 題の帯（.hero） ===== */
+.hero{background:var(--band);color:#fff;padding-block:var(--B) calc(var(--B)*3)}
+.hero .g12{row-gap:var(--B)}
+.crumb{grid-column:1/-1}
+.crumb ol{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;padding:0;list-style:none;font:500 var(--fz13)/28px var(--lat)}
+.crumb li+li::before{content:"/";margin-right:10px;opacity:.5}
+.crumb a{color:#fff;text-decoration:none;opacity:.8}.crumb a:hover{opacity:1;text-decoration:underline}
+.hero hgroup{grid-column:1/10;margin:0}
+.hero h1{margin:0;font:900 clamp(var(--fz40),6.6vw,var(--fz84))/1.08 var(--jp);line-height:round(up,1.08em,14px);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance}
+.hero h1 span{color:var(--or)}
+.hero hgroup p{margin:var(--B) 0 0;max-width:34em;font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";color:rgba(255,255,255,.88)}
+.poster{grid-column:10/-1;grid-row:2/4;align-self:stretch;min-height:280px}
+.poster svg{width:100%;height:100%;display:block}
+#hp-file{display:block;width:100%;font-size:12px;margin:0 0 8px}
+.hmeta{grid-column:1/10;display:flex;flex-wrap:wrap;gap:var(--b) calc(var(--G)*2);margin:0;font:500 var(--fz13)/21px var(--lat)}
+.hmeta div{display:grid;grid-template-rows:auto auto;align-content:start;gap:0}
+.hmeta dt{opacity:.65}
+.hmeta dd{margin:0;font-weight:700;font-size:var(--fz14);color:#fff;font-variant-numeric:tabular-nums}
+.sample{grid-column:1/-1;font-size:var(--fz12);line-height:21px;opacity:.6;margin:0}
+@media(max-width:900px){.hero hgroup,.hmeta{grid-column:1/-1}.poster{grid-column:1/-1;grid-row:auto;height:220px;min-height:0}}
+/* ===== 記事の段組み（.art・目次・本文の段） ===== */
+.art{padding-block:calc(var(--B)*3) calc(var(--B)*2);align-items:start}
+.rail{grid-column:1/4;position:sticky;top:var(--B);font:500 var(--fz13)/21px var(--lat)}
+.rail h2{font:700 var(--fz13)/21px var(--lat);margin:0 0 var(--b);color:var(--mute);letter-spacing:0}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:grid;grid-template-columns:2.2em 1fr;padding-block:7px;color:var(--mute);text-decoration:none;box-shadow:inset 0 1px 0 var(--hair)}
+.toc a::before{content:counter(t);font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--or)}
+.rail address{font-style:normal;margin-top:var(--B);color:var(--mute)}
+.rail address b{display:block;color:var(--ink)}
+.rail menu{display:flex;flex-wrap:wrap;gap:8px;margin:var(--b) 0 0;padding:0;list-style:none}
+.chip{font:700 var(--fz12)/1 var(--lat);height:28px;padding:0 10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.prose{grid-column:4/10}
+@media(max-width:1100px){.rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}.toc ol{columns:2;column-gap:var(--G)}.prose{grid-column:1/9}}
+@media(max-width:700px){.prose{grid-column:1/-1}.toc ol{columns:1}}
+@media(min-width:701px) and (max-width:1100px){.rail,.prose{grid-column:3/11}}
+/* ===== layout：行長とメディアの幅 ===== */
+/* ---------- layout: text measure in em, media width in % of the window ---------- */
+/* 本文の行長は em（和文 1em ≒ 1字）。メディア（図・画像・動画・コード・表）は、画面の向きに関係なく
+   「画面の幅の data-mw %」。本文の左端から右へ広げ（data-mal="center" なら本文の中心に）、右端は近い段の端にそろえる。
+   本文より狭くはしない。上限は PC で本文の左端〜右端の段、タブレット・スマホでは
+   図は画面の端（100% で端から端まで）、コードと表はページの余白の内側。図は画面の高さにも収める。
+   --mw/--mx（コード・表の幅と本文の左端からのずれ）と --fw/--fx（図）は JS が px で計算する */
+.art{--m:35}
+.prose{--measure:calc(var(--m)*1em);--fhm:2}
+.prose :where(p,ul,ol,dl,blockquote,h2,h3,h4,h5,h6,details,hr,form,address,math[display=block]),.prose figcaption,.prose figure:has(audio){max-width:var(--measure)}
+/* PC: 本文の箱は 4〜12段。文字は --measure まで伸び、上限は右端の段まで。注は右の3段に浮かせる */
+@media(min-width:1101px){.prose{grid-column:4/-1}
+  .prose .note{width:calc((100% + var(--G))/3 - var(--G));margin:0 0 var(--b) var(--G)}}
+/* タブレット・スマホ: 目次と本文を --measure の幅で中央に（上限は画面の幅） */
+@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*var(--fs,16px));justify-self:stretch;margin-left:auto;margin-right:auto}}
+/* メディアの箱 */
+.prose :is(figure:not(:has(audio)),pre,.tbl){
+  box-sizing:border-box;width:var(--mw,100%);max-width:none;margin-left:var(--mx,0px);margin-right:0;clear:right}
+/* 図は画面の高さ × 縦横比と元の幅でも止め、メディアの箱の中で中央に（:is(.fig) はメディアの箱より強くするため） */
+.prose :is(figure,.fig):not(:has(audio)){
+  --H:calc(100svh - 2*var(--fhm)*var(--B));
+  --W:min(var(--fw,100%),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
+  width:var(--W);margin-left:calc(var(--fx,0px) + (var(--fw,100%) - var(--W))/2)}
+.prose figure>figcaption{padding-inline:var(--cpl,0px) var(--cpr,0px)}
+.prose figure :is(img,video,canvas,iframe,svg){width:100%;max-width:none}
+.prose figure picture{width:100%}
+.prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
+/* ===== prose：本文の要素（見出し・表・注・コード…） ===== */
+/* ---------- prose: every element on the 14px half-line ---------- */
+.prose>*:first-child{margin-top:0}
+.prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}.prose .lead{margin:0 0 var(--B);hanging-punctuation:allow-end}
+.prose section{position:relative}
+.prose h2{font:700 var(--fz30)/var(--h2-line,42px) var(--jp);letter-spacing:-.02em;font-feature-settings:"palt";margin:calc(var(--B)*4) 0 var(--B);text-wrap:balance}
+.prose section:first-child>h2{margin-top:0}
+.prose h3{font:700 var(--fz20)/var(--h3-line,28px) var(--jp);letter-spacing:-.01em;font-feature-settings:"palt";margin:calc(var(--B)*2) 0 var(--b)}
+.prose h4,.prose h5{font:700 var(--fz16)/var(--B,28px) var(--jp);margin:var(--B) 0 0}
+.prose h5{color:var(--mute)}
+.prose h6{font:700 var(--fz13)/var(--B,28px) var(--lat);color:var(--mute);margin:var(--B) 0 0}
+.prose h4+p,.prose h5+p,.prose h6+p{margin-top:0}
+.lead{font:500 calc(var(--fs,16px)*1.25)/var(--B,28px) var(--jp);font-feature-settings:"palt"}
+.prose a,.spec a{color:var(--gr);text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:4px}
+.prose a:hover,.spec a:hover{text-decoration-thickness:4px}
+.prose a:visited{color:color-mix(in srgb,var(--gr) 70%,var(--ink))}
+strong,b{font-weight:700}
+em:not(.ui *){font-style:normal;font-weight:500;text-emphasis:filled sesame;text-emphasis-color:var(--or);-webkit-text-emphasis:filled sesame;-webkit-text-emphasis-color:var(--or)}
+i,cite,var,dfn{font-style:normal}
+i{font-family:var(--lat);font-style:italic}
+cite{font-weight:500}
+dfn{font-weight:700;box-shadow:inset 0 -1px 0 currentColor}
+var{font-family:var(--mono);font-size:.9em;color:var(--gr);font-style:italic}
+mark{background:color-mix(in srgb,var(--or) 22%,transparent);color:inherit;padding:0 .1em}
+small:not(.ui *){font-size:var(--fz13);line-height:21px;color:var(--mute)}
+s,del{color:var(--mute);text-decoration-thickness:1.5px}
+ins{text-decoration:none;box-shadow:inset 0 -2px 0 var(--gr)}
+u{text-decoration:underline wavy var(--or) 1.5px;text-underline-offset:4px}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:4px;cursor:help}
+q{quotes:"「" "」" "『" "』"}
+code,kbd,samp{font-family:var(--mono);font-size:.875em}
+code{background:var(--soft);padding:.1em .35em}
+kbd{display:inline-block;line-height:1.3;padding:0 .4em;border:1.5px solid var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+samp{color:var(--gr)}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;font-family:var(--lat)}
+sup{top:-.55em}sub{bottom:-.25em}
+sup a{text-decoration:none!important;font-weight:700;padding-inline:1px}
+ruby rt{font-size:.5em;color:var(--mute)}
+bdi,bdo{font-family:var(--lat)}
+hr{border:0;height:var(--B);margin:var(--B) 0;background:linear-gradient(var(--ink),var(--ink)) left center/calc(100%/6*1) 2px no-repeat}
+.prose ul,.prose ol,.spec ul,.spec ol{margin:0 0 var(--B);padding-left:1.6em}
+.prose li,.spec li{margin:0}
+.prose li::marker,.spec li::marker{color:var(--mute);font-family:var(--lat);font-weight:700}
+.prose ul>li::marker,.spec ul>li::marker{content:"– "}
+.prose li>ul,.prose li>ol{margin-bottom:0}
+dl:not(.ui *){margin:0 0 var(--B)}
+.prose dl,.spec dl.def{display:grid;grid-template-columns:8em minmax(0,1fr);column-gap:var(--G)}
+.prose dt,.spec dl.def dt{font-weight:700;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
+.prose dd,.spec dl.def dd{margin:0;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
+blockquote{margin:var(--B) 0;padding:0 0 0 var(--G);box-shadow:inset 3px 0 0 var(--gr)}
+blockquote p{font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";margin:0 0 var(--b)!important}
+blockquote footer{font-size:var(--fz13);line-height:21px;color:var(--mute)}
+pre:not(.ui *){margin:0 0 var(--B);padding:var(--b) var(--G) var(--b) var(--b);background:var(--soft);font:var(--fz13_5)/21px var(--mono);overflow-x:auto;tab-size:2;box-shadow:inset 3px 0 0 var(--ink)}
+pre code{background:none;padding:0;font-size:inherit}
+pre .c{color:var(--mute)}pre .k{color:var(--gr);font-weight:700}
+figure{margin:var(--B) 0}
+figcaption{font:400 var(--fz13)/21px var(--jp);color:var(--mute);margin-top:var(--b)}
+figcaption b{color:var(--ink);font-family:var(--lat);margin-right:.4em}
+img,svg,video,canvas,picture{max-width:100%;display:block}
+.ui svg{max-width:none}
+search{display:block}
+video{width:100%;height:auto;aspect-ratio:16/9;background:var(--band)}
+audio{width:100%;display:block}
+img{height:auto}
+math{font-size:1.15em}
+math[display=block]{margin:var(--B) 0;padding:var(--b) 0;box-shadow:inset 0 1px 0 var(--hair),inset 0 -1px 0 var(--hair)}
+/* tables */
+.tbl{overflow-x:auto;margin:0 0 var(--B)}
+table{width:100%;border-collapse:collapse;font-size:var(--fz14);line-height:21px;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font:700 var(--fz13)/21px var(--lat);color:var(--mute);padding-bottom:7px}
+th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;box-shadow:inset 0 -1px 0 var(--hair)}
+thead th{font-family:var(--lat);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+tbody th{font-weight:700}
+tfoot td,tfoot th{color:var(--mute);box-shadow:none;font-size:var(--fz13)}
+td.n,th.n{text-align:right;white-space:nowrap}
+/* 表の文字は語のまとまりで折る（1文字ずつ縦に並ばないように）。見出しの行は折らない。入り切らないときは表ごと横スクロール（クラやん 2026-12-08） */
+.tbl th,.tbl td{word-break:keep-all;word-break:auto-phrase;line-break:strict}.tbl thead th{white-space:nowrap}.tbl td.n{white-space:normal}
+col.hl{background:color-mix(in srgb,var(--gr) 7%,transparent)}
+/* sidenotes: float into columns 10–12 */
+.note{float:right;clear:right;width:calc(50% - var(--G)/2);margin:0 calc(-50% - var(--G)/2) var(--b) 0;font:400 var(--fz13)/21px var(--jp);color:var(--mute);position:relative}
+.note b{color:var(--ink);font-family:var(--lat)}
+.note+p{margin-top:0}
+@media(max-width:1100px){.note{float:none;width:auto;margin:0 0 var(--B);padding-left:var(--b);box-shadow:inset 2px 0 0 var(--hair)}}
+details:not(.grp){margin:0 0 var(--B);box-shadow:inset 0 1px 0 var(--hair),inset 0 -1px 0 var(--hair)}
+details:not(.grp)>summary{cursor:pointer;font-weight:700;padding:7px 0;list-style:none;display:grid;grid-template-columns:1fr 1.4em;align-items:center}
+details:not(.grp)>summary::-webkit-details-marker{display:none}
+details:not(.grp)>summary::after{content:"+";font:500 var(--fz20)/1 var(--lat);text-align:right;color:var(--gr)}
+details:not(.grp)[open]>summary::after{content:"−"}
+details:not(.grp)>*:not(summary){margin-top:0}
+details:not(.grp)>p:last-child{margin-bottom:var(--b)}
+/* ===== 取り込んだ記事（Noe）の図・表・コードの受け皿 ===== */
+.site nav,.site search,.hero .crumb,.hero .sample{display:none!important}.prose figure img{display:block;max-width:100%;height:auto}.prose figure video{display:block;width:100%;height:auto}.noe-table{overflow-x:auto;margin:0 0 28px}.noe-table table{border-collapse:collapse;width:100%;font-size:14px}.noe-table th,.noe-table td{border-bottom:1px solid var(--hair,#ddd);padding:8px 10px;text-align:left;vertical-align:top}.prose pre{overflow-x:auto;white-space:pre-wrap}
+/* ===== 色の役割を帯・冒頭の図へ ===== */
+.hero,.foot{color:var(--on-band,#fff)}.hero .crumb a,.hero .hmeta dd,.hero hgroup p,.foot .mark,.foot a,.foot small{color:var(--on-band,#fff)}.hero .crumb a{opacity:1}.hero h1 span{color:var(--hero-accent,var(--or))}.hero .poster svg [fill="#fff"]{fill:var(--on-band,#fff)}.hero .poster svg [stroke="#fff"]{stroke:var(--on-band,#fff)}.hero .poster svg circle{fill:var(--secondary,var(--or))}.hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}
+/* ===== 配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る ===== */
+:root{--band:#075056;--or:#FF5B04;--gr:light-dark(var(--band), color-mix(in srgb, var(--band) 45%, #ffffff))}
+</style>
+<script id="swiss-default-js">
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。 */
+(function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){
+/* ===== 1. 既定値と縦の吸着（Article Editor の DEF・snapSections） ===== */
+{
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true}};
+const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
+const r2=v=>Math.round(v*1000)/1000;
+if(article){
+S.lay.m=parseFloat(getComputedStyle(article.parentElement).getPropertyValue('--m'))||S.lay.m; /* 密度：ページの .art{--m:40} を活かす */
+root.dataset.mw=S.lay.mw;root.dataset.mal=S.lay.al;
+article.parentElement.style.setProperty('--m',S.lay.m);
+article.style.setProperty('--fhm',S.lay.h);
+}
+window.swissTypeState=()=>S.lay;
+window.swissTypeGrid=v=>{if(S.lay.gridSync)S.pg.B=v.q};
+function snapSections(){
+  const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3'+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':''))];
+  /* 吸着をやり直すあいだ画面が動かないように（クラやん 2026-12-08）：画面の上から3割の所の要素の位置を覚えて戻す。ブラウザのスクロール固定（overflow-anchor）はこの間だけ止める */
+  const de=document.documentElement,at=document.elementFromPoint(innerWidth/2,innerHeight*.3),an=at?{el:at,y:at.getBoundingClientRect().top}:null;de.style.overflowAnchor='none';
+  for(const e of els)e.style.marginTop='';
+  if(S.pg.snap){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;e.style.marginTop=r2(m+B-rem)+'px'}}}
+  if(an&&an.el.isConnected){const d=an.el.getBoundingClientRect().top-an.y;if(Math.abs(d)>.5)scrollBy(0,d)}requestAnimationFrame(()=>{de.style.overflowAnchor=''});
+  
+}
+const snapLater=()=>{clearTimeout(snapLater.k);snapLater.k=setTimeout(snapSections,90)};
+window.swissTypeRefresh=snapLater;
+addEventListener('load',snapLater);
+}
+/* ===== 2. 図の幅（figures） ===== */
+/* ---------- figures: room in grid columns → --xl / --xr ---------- */
+(()=>{
+  const de=document.documentElement,prose=document.querySelector('.prose');if(!prose)return;
+  const figs=()=>[...prose.querySelectorAll('figure')].filter(f=>!f.querySelector('audio'));
+  function ratio(f){const m=f.querySelector('img,video,svg,canvas,iframe');if(!m)return;
+    let w=0,h=0;
+    if(m.tagName.toLowerCase()==='svg'){const vb=m.viewBox&&m.viewBox.baseVal;if(vb&&vb.width){w=vb.width;h=vb.height}}
+    else{w=+m.getAttribute('width')||m.naturalWidth||m.videoWidth||0;h=+m.getAttribute('height')||m.naturalHeight||m.videoHeight||0}
+    if(w&&h)f.style.setProperty('--ar',`${w}/${h}`);
+    if(m.tagName==='IMG'&&m.naturalWidth&&!/\.svg|image\/svg/.test(m.currentSrc||m.src))f.style.setProperty('--nat',m.naturalWidth+'px')}
+  function layout(){
+    const mwp=+(de.dataset.mw??62),al=de.dataset.mal||'right',vw=de.clientWidth;
+    const grid=prose.parentElement,gs=getComputedStyle(grid),gr=grid.getBoundingClientRect();
+    const gl=gr.left+(parseFloat(gs.paddingLeft)||0),gw=gr.width-(parseFloat(gs.paddingLeft)||0)-(parseFloat(gs.paddingRight)||0);
+    const pr=prose.getBoundingClientRect(),rail=document.querySelector('.rail');
+    const railLeft=rail&&getComputedStyle(rail).position==='sticky'&&rail.getBoundingClientRect().right<=pr.left+1;
+    const tp=[...prose.querySelectorAll('section>p:not(.lead)')].find(p=>p.offsetWidth),fs=parseFloat(getComputedStyle(prose).fontSize)||16,mm=+getComputedStyle(grid).getPropertyValue('--m')||35;
+    const tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:mm*fs);
+    const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
+    const target=Math.max(tw,vw*mwp/100);
+    /* 幅と位置を、使ってよい範囲 [L,R] の中で決める */
+    const fit=(L,R)=>{
+      let W=Math.min(target,Math.max(tw,R-L));if(W<=tw+.5)return [tw,0];
+      let left=al==='center'?pr.left+tw/2-W/2:pr.left;left=Math.max(L,Math.min(left,R-W));
+      /* 右へ広げるときは、右端をいちばん近い段の端（本文の右端より右）にそろえる。段の外（画面の端）まで出るときはそろえない */
+      if(al!=='center'&&left+W<gl+gw-.5){const tr=pr.left+tw,ends=[];for(let i=1;i<=n;i++){const e=gl+i*step-G;if(e>=tr-.5&&e<=gl+gw+.5)ends.push(e)}
+        if(ends.length){const want=left+W,e=ends.reduce((p,c)=>Math.abs(c-want)<Math.abs(p-want)?c:p);W=Math.max(tw,e-left)}}
+      return [W,left-pr.left]};
+    const [mw,mx]=fit(railLeft?pr.left:gl,gl+gw);           /* コード・表: ページの余白の内側 */
+    const [fw,fx]=railLeft||target<=gw+.5?[mw,mx]:fit(0,vw); /* 図: ページの余白より広いときだけ画面の端まで（タブレット・スマホ） */
+    prose.dataset.mcap=target>(railLeft?gl+gw-pr.left:vw)+.5?'1':'';
+    prose.style.setProperty('--tw',Math.floor(tw)+'px');
+    prose.style.setProperty('--mw',Math.floor(mw)+'px');prose.style.setProperty('--mx',Math.round(mx)+'px');
+    prose.style.setProperty('--fw',Math.floor(fw)+'px');prose.style.setProperty('--fx',Math.round(fx)+'px');
+    prose.style.setProperty('--pl',Math.round(pr.left)+'px');de.style.setProperty('--vw',de.clientWidth+'px');
+    for(const f of figs())ratio(f);
+    /* キャプションはページの余白の内側に（図が画面の端まで出ても文字は端に付けない） */
+    for(const f of figs()){const r=f.getBoundingClientRect();f.style.setProperty('--cpl',Math.max(0,Math.round(gl-r.left))+'px');f.style.setProperty('--cpr',Math.max(0,Math.round(r.right-(gl+gw)))+'px')}
+  }
+  window.swissLayout=layout;
+  let t;const later=()=>{clearTimeout(t);t=setTimeout(layout,60)};
+  addEventListener('resize',later);addEventListener('orientationchange',later);
+  for(const f of figs())for(const m of f.querySelectorAll('img,video'))m.addEventListener(m.tagName==='IMG'?'load':'loadedmetadata',later);
+  layout();if(document.fonts)document.fonts.ready.then(layout);
+})();
+/* ===== 3. 表（plugins/table-fit） ===== */
+/*<plugin:table-fit>*/
+/* TableLayout — content-aware responsive table widths
+ * Canonical implementation for design-systems/information-design/components/table.
+ * Browser-only enhancement; semantic HTML table remains the source of truth.
+ */
+(function (root) {
+  "use strict";
+  if (root.TableLayout) return;
+
+  const DEFAULTS = {
+    mobileBreakpoint: 640, tabletBreakpoint: 1024,
+    mobileShortChars: 5, mobileMixedChars: 5,
+    mobileMaxWidth: 280, tabletMaxWidth: 420,
+    desktopMaxWidth: 560, cellPadding: 24, extraWidth: true
+  };
+  const PRESETS = {
+    id: { min: 56, max: 104, weight: 0.5 },
+    number: { min: 72, max: 128, weight: 0.5 },
+    date: { min: 104, max: 164, weight: 0.7 },
+    status: { min: 88, max: 152, weight: 0.7 },
+    text: { min: 144, max: 360, weight: 1 },
+    longText: { min: 224, max: 560, weight: 2 }
+  };
+  const segmenter = typeof Intl !== "undefined" && Intl.Segmenter
+    ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+
+  function graphemes(value) {
+    const text = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+    return segmenter ? Array.from(segmenter.segment(text), p => p.segment) : Array.from(text);
+  }
+  function cellText(cell) {
+    return String(cell && cell.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function percentile(values, ratio) {
+    if (!values.length) return 0;
+    const sorted = values.slice().sort((a, b) => a - b);
+    return sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * ratio) - 1)];
+  }
+  function makeMeasurer(table) {
+    const doc = table.ownerDocument;
+    const canvas = doc.createElement("canvas");
+    const ctx = canvas.getContext && canvas.getContext("2d");
+    const sample = table.querySelector("tbody td, thead th, td, th");
+    const style = sample && doc.defaultView.getComputedStyle(sample);
+    const font = style
+      ? [style.fontStyle, style.fontVariant, style.fontWeight, style.fontSize, style.fontFamily].join(" ")
+      : "14px sans-serif";
+    if (ctx) ctx.font = font;
+    const size = style ? parseFloat(style.fontSize) || 14 : 14;
+    return value => {
+      if (ctx) return ctx.measureText(String(value == null ? "" : value)).width;
+      return graphemes(value).reduce((sum, char) =>
+        sum + (/[^\u0000-\u00ff]/.test(char) ? size : size * 0.56), 0);
+    };
+  }
+  function readColumns(table) {
+    const cells = [], lengths = [];
+    Array.from(table.rows).forEach(row => {
+      const inHead = row.parentElement && row.parentElement.tagName === "THEAD";
+      let index = 0;
+      Array.from(row.cells).forEach(cell => {
+        const span = Math.max(1, cell.colSpan || 1);
+        if (span === 1) {
+          (cells[index] || (cells[index] = [])).push(cell);
+          if (!inHead) (lengths[index] || (lengths[index] = [])).push(graphemes(cellText(cell)).length);
+        }
+        index += span;
+      });
+    });
+    return { cells, lengths };
+  }
+  function calculate(table, options) {
+    const opts = Object.assign({}, DEFAULTS, options || {});
+    const read = readColumns(table);
+    const measure = makeMeasurer(table);
+    const win = table.ownerDocument.defaultView;
+    const viewport = opts.viewportWidth || (win && win.innerWidth) || 1024;
+    const device = viewport < opts.mobileBreakpoint ? "mobile"
+      : viewport < opts.tabletBreakpoint ? "tablet" : "desktop";
+    const columns = [];
+
+    for (let i = 0; i < read.cells.length; i++) {
+      const cells = read.cells[i] || [];
+      const body = cells.filter(cell => !(cell.parentElement && cell.parentElement.parentElement &&
+        cell.parentElement.parentElement.tagName === "THEAD"));
+      const values = body.map(cellText);
+      const lengths = values.map(value => graphemes(value).length);
+      const widths = values.map(measure);
+      const headers = cells.filter(cell => cell.parentElement && cell.parentElement.parentElement &&
+        cell.parentElement.parentElement.tagName === "THEAD");
+      const headerWidth = Math.max(0, ...headers.map(cell => measure(cellText(cell))));
+      const maxChars = Math.max(0, ...lengths);
+      const minChars = lengths.length ? Math.min(...lengths) : 0;
+      const avgWidth = widths.length ? widths.reduce((a, b) => a + b, 0) / widths.length : 0;
+      const p90Width = percentile(widths, 0.9);
+      const maxContentWidth = Math.max(0, ...widths);
+      const column = (opts.columns && opts.columns[i]) || {};
+      const type = PRESETS[column.type] ? column.type : "text";
+      const preset = PRESETS[type];
+      const padding = column.cellPadding == null ? opts.cellPadding : column.cellPadding;
+      let width, wrap = column.wrap !== false;
+
+      if (device === "mobile") {
+        if (!lengths.length) {
+          width = headerWidth + padding;
+          wrap = true;
+        } else {
+        const shortLimit = column.shortChars == null ? opts.mobileShortChars : column.shortChars;
+        const mixedLimit = column.mixedChars == null ? opts.mobileMixedChars : column.mixedChars;
+        if (maxChars <= shortLimit) {
+          width = Math.max(1, maxContentWidth) + padding;
+          wrap = false;
+        } else if (minChars <= mixedLimit) {
+          width = measure("あ".repeat(mixedLimit)) + padding;
+          wrap = true;
+        } else {
+          width = Math.min(maxContentWidth, opts.mobileMaxWidth - padding) + padding;
+          wrap = column.wrap !== false;
+        }
+        }
+      } else {
+        const min = column.minWidth == null ? preset.min : column.minWidth;
+        const max = column.maxWidth == null
+          ? Math.min(preset.max, device === "tablet" ? opts.tabletMaxWidth : opts.desktopMaxWidth)
+          : column.maxWidth;
+        const headerFloor = headerWidth + padding;
+        const contentTarget = Math.max(avgWidth * 1.3, p90Width, headerWidth) + padding;
+        width = Math.max(min, Math.min(max, contentTarget));
+        width = Math.max(width, Math.min(headerFloor, max));
+        wrap = column.wrap !== false;
+      }
+      if (column.width != null) width = column.width;
+      if (column.mobileWidth != null && device === "mobile") width = column.mobileWidth;
+      if (column.minWidth != null) width = Math.max(width, column.minWidth);
+      if (column.maxWidth != null) width = Math.min(width, column.maxWidth);
+
+      columns.push({
+        index: i, key: column.key || null, type, width,
+        minWidth: column.minWidth || 0,
+        maxWidth: column.maxWidth || (device === "tablet" ? Math.min(preset.max, opts.tabletMaxWidth) : device === "desktop" ? Math.min(preset.max, opts.desktopMaxWidth) : Infinity),
+        weight: column.weight || preset.weight, wrap,
+        maxChars, minChars,
+        avgChars: lengths.length ? lengths.reduce((a, b) => a + b, 0) / lengths.length : 0,
+        maxContentWidth, headerWidth
+      });
+    }
+
+    const container = table.parentElement;
+    const available = container ? container.clientWidth : viewport;
+    let total = columns.reduce((sum, col) => sum + col.width, 0);
+    if (opts.extraWidth && device !== "mobile" && available > total) {
+      let spare = available - total;
+      let active = columns.filter(col => col.width < col.maxWidth);
+      while (spare > 1 && active.length) {
+        const weightTotal = active.reduce((sum, col) => sum + col.weight, 0);
+        let used = 0;
+        active.forEach(col => {
+          const add = Math.min(spare * col.weight / weightTotal, col.maxWidth - col.width);
+          col.width += add;
+          used += add;
+        });
+        if (used < 0.5) break;
+        spare -= used;
+        active = active.filter(col => col.width + 0.5 < col.maxWidth);
+      }
+      total = columns.reduce((sum, col) => sum + col.width, 0);
+    }
+    return { device, viewportWidth: viewport, availableWidth: available, tableWidth: Math.max(total, available), columns };
+  }
+
+  function ensureStyle(doc) {
+    if (doc.getElementById("table-layout-style")) return;
+    const style = doc.createElement("style");
+    style.id = "table-layout-style";
+    style.textContent = [
+      "table[data-table-layout] { border-collapse: collapse; }",
+      "table[data-table-layout] th, table[data-table-layout] td { box-sizing: border-box; }",
+      "table[data-table-layout] .tl-wrap { white-space: normal !important; overflow-wrap: anywhere; word-break: normal; }",
+      "table[data-table-layout] .tl-nowrap { white-space: nowrap !important; }"
+    ].join("\n");
+    (doc.head || doc.documentElement).appendChild(style);
+  }
+  function apply(table, layout) {
+    if (!table || !layout) return layout;
+    const doc = table.ownerDocument;
+    ensureStyle(doc);
+    table.setAttribute("data-table-layout", layout.device);
+    table.style.tableLayout = "fixed";
+    table.style.width = layout.tableWidth + "px";
+    table.style.minWidth = "100%";
+
+    let group = table.querySelector("colgroup[data-table-layout]");
+    if (!group) {
+      group = doc.createElement("colgroup");
+      group.setAttribute("data-table-layout", "");
+      table.insertBefore(group, table.firstChild);
+    }
+    while (group.children.length < layout.columns.length) group.appendChild(doc.createElement("col"));
+    while (group.children.length > layout.columns.length) group.removeChild(group.lastChild);
+
+    layout.columns.forEach((column, index) => {
+      group.children[index].style.width = column.width + "px";
+      group.children[index].style.minWidth = column.width + "px";
+      Array.from(table.rows).forEach(row => {
+        let logicalIndex = 0;
+        Array.from(row.cells).forEach(cell => {
+          if (logicalIndex === index && (cell.colSpan || 1) === 1) {
+            const isHeader = row.parentElement && row.parentElement.tagName === "THEAD";
+            const shouldWrap = isHeader || column.wrap;
+            cell.classList.toggle("tl-wrap", shouldWrap);
+            cell.classList.toggle("tl-nowrap", !shouldWrap);
+          }
+          logicalIndex += Math.max(1, cell.colSpan || 1);
+        });
+      });
+    });
+    return layout;
+  }
+  function fit(table, options) {
+    const layout = calculate(table, options);
+    apply(table, layout);
+    return layout;
+  }
+  function auto(scope, options) {
+    const doc = scope && (scope.ownerDocument || scope) || root.document;
+    const selector = options && options.selector || "table";
+    const target = scope && scope.querySelectorAll ? scope : doc;
+    const tables = Array.from(target.querySelectorAll(selector));
+    const cleanups = [];
+    tables.forEach(table => {
+      let frame = 0, lastSignature = "";
+      const run = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const layout = calculate(table, options);
+          const signature = layout.device + ":" + layout.columns.map(col => Math.round(col.width)).join(",");
+          if (signature !== lastSignature) {
+            apply(table, layout);
+            lastSignature = signature;
+          }
+        });
+      };
+      run();
+      const Mutation = doc.defaultView && doc.defaultView.MutationObserver;
+      const Resize = doc.defaultView && doc.defaultView.ResizeObserver;
+      const mutation = Mutation ? new Mutation(records => {
+        const meaningful = records.some(record => {
+          if (record.target.closest && record.target.closest("colgroup[data-table-layout]")) return false;
+          const changed = [...Array.from(record.addedNodes || []), ...Array.from(record.removedNodes || [])];
+          return !changed.length || changed.some(node =>
+            !(node.nodeType === 1 && node.matches && node.matches("colgroup[data-table-layout]")));
+        });
+        if (meaningful) run();
+      }) : null;
+      if (mutation) mutation.observe(table, { subtree: true, childList: true, characterData: true });
+      const resize = Resize ? new Resize(run) : null;
+      if (resize && table.parentElement) resize.observe(table.parentElement);
+      if (doc.defaultView) doc.defaultView.addEventListener("resize", run, { passive: true });
+      cleanups.push(() => {
+        if (mutation) mutation.disconnect();
+        if (resize) resize.disconnect();
+        if (doc.defaultView) doc.defaultView.removeEventListener("resize", run);
+        if (frame) cancelAnimationFrame(frame);
+      });
+    });
+    return {
+      refit: () => tables.forEach(table => fit(table, options)),
+      destroy: () => cleanups.forEach(cleanup => cleanup())
+    };
+  }
+  root.TableLayout = { calculate, apply, fit, auto, version: "2.0.0" };
+  root.TableFit = root.TableLayout;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/*</plugin:table-fit>*/
+/* ===== 3b. 表を当てる ===== */
+/* 表：plugins/table-fit（TableLayout 2.0。古い TableFit の呼び方も使える） */TableFit.auto(document, { selector: '.tbl table, .noe-table table' });
+/* ===== 4. 画面幅からの文字と行送り（swiss-type） ===== */
+/* Responsive Type/Grid profile. 2026-12-06: Gyan, from Type/Grid Lab.
+   35 / 40 em are measure caps, not guaranteed glyph counts. Geometry is CSS px, not physical screen size. */
+function swissTypeCompute(vw,available,m=35,mode='balanced'){
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),A=Math.min(560,Math.max(0,available)),t=clamp((A-280)/280),desk=clamp((vw-1200)/240),legacy=mode==='legacy';
+ let fs,ls,L;
+ if(legacy){fs=clamp(14.5+1.5*(vw-360)/408,14.5,16);ls=.01+.02*(16/fs-1);const cpl=Math.min(available,m*fs)/fs;L=2*Math.round(fs*(1.55+.25*clamp((cpl-20)/16))/2)}
+ else{fs=Math.round(4*((mode==='readable'?16:14+2*t)+2*desk))/4;ls=.01*clamp((A-350)/210);const N=Math.min(available,m*fs)/(fs*(1+ls)),extra=2*clamp((m-35)/5)*clamp((N-30)/9);L=2*Math.round(((mode==='readable'?26+2*t:22+6*t)+4*desk+extra)/2)}
+ const q=L/2,measure=Math.min(available,m*fs);
+ return {fs,ls,L,q,measure,cpl:measure/(fs*(1+ls)),h2:legacy?42:Math.max(Math.ceil(36/q),Math.round(42/q))*q,h3:legacy?28:Math.max(Math.ceil(24/q),Math.round(28/q))*q};
+}
+(function(){const de=document.documentElement;let tm;
+function swissType(){
+ const vw=de.clientWidth||innerWidth,pr=document.querySelector('.prose'),grid=pr?.parentElement,rs=getComputedStyle(de),gs=grid?getComputedStyle(grid):rs;
+ const state=window.swissTypeState?.(),m=state?.m||parseFloat(gs.getPropertyValue('--m'))||35,mode=state?.type||rs.getPropertyValue('--type-profile').trim()||'balanced';
+ const n=+rs.getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
+ const available=Math.max(1,vw>1100?inner-3*(inner+G)/n:inner);
+ const v=swissTypeCompute(vw,available,m,mode);
+ for(const [k,val] of Object.entries({'--fs':v.fs+'px','--B':v.L+'px','--b':v.q+'px','--ls':v.ls.toFixed(4)+'em','--h2-line':v.h2+'px','--h3-line':v.h3+'px'}))de.style.setProperty(k,val);
+ de.dataset.cpl=v.cpl.toFixed(1);de.dataset.typeProfile=mode;window.swissTypeMetrics=v;
+ window.swissTypeGrid?.(v);
+ return v;
+}
+window.swissTypeCompute=swissTypeCompute;window.swissType=swissType;
+function refresh(){swissType();window.swissLayout?.();window.swissTypeRefresh?.()}
+function later(){clearTimeout(tm);tm=setTimeout(refresh,80)}
+addEventListener('resize',later);addEventListener('orientationchange',later);document.fonts?.ready.then(later);refresh();
+})();
+});
+</script>
+<style>
+@media(min-width:901px){.hero .poster{grid-row:1/2}}
+@media(max-width:900px){.hero .poster svg{height:100%}}
+.hero h1,.prose,.toc{overflow-wrap:anywhere}
+.toc li{break-inside:avoid}
+@media print{.rail,.poster{display:none}.hero,.hero hgroup p{background:white;color:black}.prose{grid-column:1/-1}tr,h2,h3{break-inside:avoid}}
+</style>
+<style id="page-css"></style></head>
+<body><header class="hero" id="top"><div class="wrap g12">
+<hgroup><h1>Swiss Default<span>.</span></h1><p>人間向け HTML の共通の土台。固定する所と、変えてよい所。</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
+<main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#fixed">固定する所</a></li><li><a href="#vary">変えてよい所</a></li><li><a href="#steps">情報の手順</a></li><li><a href="#use">使い方</a></li><li><a href="#palette">配色の選び方</a></li><li><a href="#check">確かめる</a></li></ol></nav></aside>
+<article class="prose" id="article"><p class="lead">人間向けの HTML は、どの AI が作っても同じ土台のスイスデザインにする。変えてよいのは決めたつまみだけ。AI はまず <a href="../ai/swiss-default.md">AI 用カード</a>を1枚読む。</p>
+<section id="fixed"><h2>固定する所</h2>
+<p>土台は Article Editor から書き出した CSS と JS。値を写して書き直さず、<a href="../../design-systems/visual-design/swiss-design/default/README.md">土台のファイル</a>をそのまま使う。</p>
+<div class="tbl" tabindex="0"><table>
+<caption>どの AI でも同じにする所</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">決まり</th></tr></thead>
+<tbody>
+<tr><th scope="row">グリッド</th><td>12段（スマホ 4段）。PC は目次 3｜本文 6｜注 3</td></tr>
+<tr><th scope="row">縦の単位</th><td>半行 <code>--b</code> の倍数。画面幅で変わる（PC 14px、スマホ 12px など）。14px に固定しない</td></tr>
+<tr><th scope="row">文字</th><td>Noto Sans JP ＋ Inter Tight。段階は 13 / 16 / 20 / 30 / 見出し大。新しいサイズを足さない</td></tr>
+<tr><th scope="row">組み</th><td>左揃え・右なりゆき。強調はサイズ・太さ・位置。影・グラデーション・角丸・飾りの枠なし</td></tr>
+<tr><th scope="row">色の役割</th><td>地・文字・補助・罫・面・主色・リンク・アクセント。アクセントは1画面に1点</td></tr>
+</tbody></table></div>
+</section>
+<section id="vary"><h2>変えてよい所</h2>
+<div class="tbl" tabindex="0"><table>
+<caption>バリエーションのつまみ</caption>
+<thead><tr><th scope="col">つまみ</th><th scope="col">範囲</th></tr></thead>
+<tbody>
+<tr><th scope="row">配色</th><td>毎回、内容に合わせて主色とアクセントを選ぶ（下の「配色の選び方」）</td></tr>
+<tr><th scope="row">冒頭の図</th><td>内容から作る（データの図・構造の図・巨大な文字）。無くてもよい</td></tr>
+<tr><th scope="row">密度</th><td>行長 35em / 40em</td></tr>
+<tr><th scope="row">ページの型</th><td>記事・報告・計画／マップ・比較表・汎用</td></tr>
+<tr><th scope="row">テーマ</th><td>ライト / ダーク。両方で読めること</td></tr>
+</tbody></table></div>
+</section>
+<section id="steps"><h2>情報の手順</h2>
+<ol>
+<li><strong>棚卸し</strong>：伝えることを全部書き出す。読者・目的・成功条件を1行ずつ。</li>
+<li><strong>1位は1つ</strong>：最初に気づくべき1つを決め、冒頭に置く。アクセントはここに使う。</li>
+<li><strong>内容の形を選ぶ</strong>：比べるなら表、順番なら手順、構成なら図、進み具合なら計画／マップ。</li>
+<li><strong>型に入れる</strong>：ページの型に入れ、土台のクラスで組む。</li>
+</ol>
+<p>判断の根拠は <a href="design-strategy.html">Design Strategy</a> の5原則：前提を先に伝える、重要度を守る、同時に見える印を区別する、読める・押せる条件を守る、判断材料を操作の位置に置く。</p>
+</section>
+<section id="use"><h2>使い方</h2>
+<div class="tbl" tabindex="0"><table>
+<caption>環境ごとの使い方</caption>
+<thead><tr><th scope="col">環境</th><th scope="col">使うもの</th></tr></thead>
+<tbody>
+<tr><th scope="row">CLI（Python が動く）</th><td>読み物・設計書は <code>scripts/article_html.py</code>。それ以外は土台のファイルを読み込む</td></tr>
+<tr><th scope="row">チャット</th><td><code>head-lite.html</code> を貼る。表があれば <code>table-fit.html</code> と <code>figures.html</code>、図・コードだけなら <code>figures.html</code> を足す</td></tr>
+</tbody></table></div>
+<aside class="note"><b>大きさ</b> 全部入りの <code>head.html</code> は約 39 KB、軽い版は約 20 KB。最新の値は土台の README の表。</aside>
+<p>見本：<a href="../../templates/swiss-default/example-compare.html">3つの案の比較表</a>（AI 用カードだけを読んで作ったページ）。</p>
+</section>
+<section id="palette"><h2>配色の選び方</h2>
+<ol>
+<li>内容の持つ色を探す。無ければ配色ライブラリ（Article Editor の深緑 #075056＋オレンジ #FF5B04 など）から選ぶ。</li>
+<li>主色（題の帯・リンクのもと）とアクセント（1点だけ）を1つずつ選ぶ。白地で主色の明暗差は 4.5:1 以上。</li>
+<li><code>:root</code> の <code>--band</code>・<code>--or</code> を上書きする。リンクの色は主色から自動で作られる。</li>
+<li>選んだ色と理由を <code>&lt;meta name="swiss:palette"&gt;</code> に残す。</li>
+</ol>
+</section>
+<section id="check"><h2>確かめる</h2>
+<p>スマホ 390px と PC 1280px、ライトとダークで開き、はみ出しと JS のエラーが無いことを見る。機械の確認（swiss-check）は Ph4 から。</p>
+<p><small>作成：クラやん（Claude Code）2026-12-13。AI 用の正本は spec/ai/swiss-default.md。</small></p>
+</section>
+</article></main>
+<script>{
+const links=[...document.querySelectorAll('.toc a')];
+function mark(){
+ const active=links.filter(a=>document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top<=innerHeight*.3).pop();
+ for(const a of links){a.classList.toggle('on',a===active);
+ if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+}</script></body></html>

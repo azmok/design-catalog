@@ -200,6 +200,7 @@ const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false
 const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
 const r2=v=>Math.round(v*1000)/1000;
 if(article){
+S.lay.m=parseFloat(getComputedStyle(article.parentElement).getPropertyValue('--m'))||S.lay.m; /* 密度：ページの .art{--m:40} を活かす */
 root.dataset.mw=S.lay.mw;root.dataset.mal=S.lay.al;
 article.parentElement.style.setProperty('--m',S.lay.m);
 article.style.setProperty('--fhm',S.lay.h);
