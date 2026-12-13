@@ -1,8 +1,16 @@
 # design-catalog
 
-サイト制作と AI エージェントの両方で引けるデザインパターンのカタログ。
+デザインパターンのカタログ。
 
-- 分類：情報デザイン（info）・視覚デザイン（visual）・フロー（flow）・モーション（motion）の4本の柱と、粒度のタグ
+- taxsonomy:
+  infomation (structure?) design
+  visual design
+    static
+      
+    dynamic
+      flow
+      motion
+      
 - ページの型と道具：[`templates/`](templates/)（例：ブログ記事エディタ、[Intelligent Report v1](templates/intelligent-report/)）
 - 人間用の仕様書：[`spec/human/`](spec/human/)
 - AI 用の仕様：[`spec/ai/SPEC.md`](spec/ai/SPEC.md)（AI エージェントは [`AGENTS.md`](AGENTS.md) から読む）
