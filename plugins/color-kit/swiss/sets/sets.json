@@ -1,0 +1,245 @@
+{
+ "note": "Swiss の「見本の組」（AI 用の説明）。描くのは sets.js（SwissSets.render）。refs は構図の型だけ借りた作品（sources.json の id）。写していない。文言は仮で、会社名・人名・ロゴは使わない。",
+ "rules": {
+  "body": "本文の字は墨（ink）",
+  "display": "大きい字と印は主色（primary）。紙との比が 3 未満なら墨",
+  "band": "帯とリンクは副色（secondary）",
+  "type": "字は Swiss Default（head-lite）の --lat（欧文）・--jp（和文）",
+  "figures": "図形は Form Kit（arcModule・dotMatrix）。新しい形は作っていない"
+ },
+ "sets": [
+  {
+   "id": "title-field",
+   "no": 1,
+   "name": "大きな題と色の面",
+   "what": "色の面（主色）と、紙の上の大きな題。下に小さい情報の段",
+   "refs": [
+    "bp-18464",
+    "bp-18584",
+    "bp-18561",
+    "sda-2024-sylvan-lanz-0"
+   ],
+   "roles": {
+    "paper": "地",
+    "ink": "題の2行目・情報",
+    "primary": "色の面・題の1行目（紙との比が3未満なら墨）",
+    "secondary": "使わない",
+    "onPrimary": "面の上の数字"
+   },
+   "area": "主色の面＝engine の area.primary ×1.15（18〜62%）。残りが紙",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "grid-rules",
+   "no": 2,
+   "name": "グリッドの段と細い罫",
+   "what": "段（縦 6／12）と行の細い罫を見せ、段に沿って小見出しと本文を置く",
+   "refs": [
+    "bp-17586",
+    "bp-15088",
+    "bp-17597",
+    "web-samsteiner-ch",
+    "web-raphaelahaefliger-ch"
+   ],
+   "roles": {
+    "paper": "地",
+    "ink": "見出し・本文・外の罫",
+    "primary": "短い帯1本（印）",
+    "secondary": "リンク",
+    "hair": "段と行の罫（墨の淡い段）"
+   },
+   "area": "紙がほぼ全部。主色は細い帯だけ（数％）",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "headline",
+   "no": 3,
+   "name": "見出しだけ",
+   "what": "3語を幅いっぱいに積む。2語目だけ主色。上と下に小さい情報",
+   "refs": [
+    "bp-18380",
+    "bp-15113",
+    "web-prty-jp",
+    "web-smehl-com"
+   ],
+   "roles": {
+    "paper": "地",
+    "ink": "1・3語目・情報",
+    "primary": "2語目（大きい字）",
+    "secondary": "使わない"
+   },
+   "area": "字の面だけ。主色は1語ぶん",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "article-hero",
+   "no": 4,
+   "name": "記事のヒーロー",
+   "what": "副色の帯に題、下に大きな番号（主色）と本文の段。横はわきにリンクの列",
+   "refs": [
+    "bp-15048",
+    "web-carinaguettler-com",
+    "web-skaladesign-ch"
+   ],
+   "roles": {
+    "paper": "本文の地",
+    "ink": "本文",
+    "primary": "大きな番号",
+    "secondary": "帯・リンク",
+    "onBand": "帯の上の字"
+   },
+   "area": "帯は高さの 40〜46%",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "web-first",
+   "no": 5,
+   "name": "Web の最初の画面",
+   "what": "ナビ・大きな題・ボタン（主色）・リンク（副色）。横は右に半円のモジュール（Form Kit）",
+   "refs": [
+    "web-hand-international",
+    "web-steiner-grafik-ch",
+    "web-dentsulab-tokyo",
+    "web-rikoutaku-work",
+    "web-studio-es-at"
+   ],
+   "roles": {
+    "paper": "地",
+    "ink": "ナビ・題・本文",
+    "primary": "ボタン・題の点・図形",
+    "secondary": "リンク・今いるナビ",
+    "onPrimary": "ボタンの字"
+   },
+   "area": "図形は横で幅の 1/3",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "data-table",
+   "no": 6,
+   "name": "表と数字",
+   "what": "大きな数字（主色）と表（罫は墨の淡い段）と棒グラフ（副色、最後だけ主色）",
+   "refs": [
+    "bp-17473",
+    "bp-17442",
+    "web-samsteiner-ch"
+   ],
+   "roles": {
+    "paper": "地",
+    "ink": "表の字・罫",
+    "primary": "大きな数字・強調の棒",
+    "secondary": "ほかの棒"
+   },
+   "area": "色は数字と棒だけ",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "arc-grid",
+   "no": 7,
+   "name": "半円のモジュールと題",
+   "what": "Form Kit の arc-module を段に置き、わきに題と説明",
+   "refs": [
+    "bp-18573",
+    "sda-2024-niki-paltenghi-4",
+    "web-blvdr-ch"
+   ],
+   "roles": {
+    "paper": "地",
+    "ink": "題・説明・一部の形",
+    "primary": "形の大半",
+    "secondary": "使わない"
+   },
+   "area": "図形の枠＝area.primary ×1.4（30〜70%）",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "dot-dates",
+   "no": 8,
+   "name": "点の行列と日付",
+   "what": "Form Kit の dot-matrix（主色、右へ薄く）と、副色の太い罫の下に3つの日付",
+   "refs": [
+    "bp-17686",
+    "sda-2023-1kilo-2",
+    "web-muscatgroup-co-jp"
+   ],
+   "roles": {
+    "paper": "地",
+    "ink": "日付",
+    "primary": "点",
+    "secondary": "太い罫"
+   },
+   "area": "点の面は高さの 42〜50%",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "color-ground",
+   "no": 9,
+   "name": "色の地に墨の字",
+   "what": "地を主色にして、字は墨（比 4.5 未満なら主色の上で読める色）。紙の色の正方形を1つ",
+   "refs": [
+    "bp-15123",
+    "bp-15010",
+    "bp-17473",
+    "web-marjetamorinc-ch"
+   ],
+   "roles": {
+    "paper": "小さな正方形",
+    "ink": "字（読めるとき）",
+    "primary": "地",
+    "secondary": "使わない",
+    "onPrimary": "字（墨が読めないとき）"
+   },
+   "area": "参考の 12% は地が色（model.usage.ground.color）。主色がほぼ全面",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  },
+  {
+   "id": "word-stack",
+   "no": 10,
+   "name": "縦に積む語の一覧",
+   "what": "同じ大きさの語を罫で区切って積む。4つ目だけ主色、番号は右揃え",
+   "refs": [
+    "bp-15019",
+    "bp-17468",
+    "bp-14917",
+    "web-mixer-ch"
+   ],
+   "roles": {
+    "paper": "地",
+    "ink": "語・番号・罫",
+    "primary": "1語（強調）",
+    "secondary": "強調した行の番号"
+   },
+   "area": "字の面だけ。主色は1語ぶん",
+   "sizes": [
+    "600x840",
+    "1440x900"
+   ]
+  }
+ ]
+}

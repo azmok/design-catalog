@@ -24,7 +24,7 @@
   <header class="top">
     <div class="k">design-catalog / plugins / color-kit / <b id="sty"></b></div>
     <h1>Swiss palette<br>engine<span>.</span></h1>
-    <p>お気に入りのポスターと、あずまが選んだ配色から「スイスらしい配色の分布」を数えて、主色・墨・紙を作る。色の計算は全部 Color Studio の式。点数は、その分布にどれだけ近いか。</p>
+    <p>2023年以降の受賞作（100 Beste Plakate・Swiss Design Awards）と最近のスイス・スタイルのサイト、お気に入りのポスター、あずまが選んだ配色から「スイスらしい配色の分布」を数えて、主色・墨・紙と面積の割合を作る。色の計算は全部 Color Studio の式。点数は、その分布にどれだけ近いか。</p>
   </header>
 </div>
 
@@ -101,13 +101,24 @@
   .ui input { font: 16px var(--jp); padding: 10px 12px; width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid; background: transparent; }
   .ui .tg { display: inline-block; font: 600 12px var(--lat); padding: 3px 10px; margin: 0 6px 6px 0; }
   .wait { font-size: 13px; color: var(--mute); }
+  .sets { display: grid; gap: 40px; }
+  .set { min-width: 0; border-top: 1px solid var(--hair); padding-top: 12px; }
+  .set h3 { font: 700 15px/1.4 var(--lat); margin: 0 0 2px; }
+  .set h3 span { color: var(--mute); font-weight: 600; margin-right: 8px; }
+  .set p { font-size: 12px; line-height: 1.6; color: var(--mute); margin: 0 0 10px; }
+  .set .two { display: grid; grid-template-columns: minmax(0, 0.714fr) minmax(0, 1.6fr); gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .set .two { grid-template-columns: 1fr; } .set .two .sv:first-child { max-width: 72%; } }
+  .sv { outline: 1px solid var(--hair); }
+  .sv svg { width: 100%; height: auto; display: block; }
+  .sv figcaption { font-size: 11px; color: var(--mute); padding: 4px 0 0; }
 </style>
 <div class="lab">
   <section class="pv" aria-labelledby="pvh">
     <h2 id="pvh">プレビュー</h2>
     <p class="now" id="now"></p>
     <div class="tabs" role="tablist" aria-label="見る形">
-      <button role="tab" id="t-poster" aria-selected="true" aria-controls="panel">ポスター 10種</button>
+      <button role="tab" id="t-sets" aria-selected="true" aria-controls="panel">見本の組 10種</button>
+      <button role="tab" id="t-poster" aria-selected="false" aria-controls="panel">ポスター 10種</button>
       <button role="tab" id="t-form" aria-selected="false" aria-controls="panel">図形 18種</button>
       <button role="tab" id="t-article" aria-selected="false" aria-controls="panel">記事の文字組み</button>
       <button role="tab" id="t-ui" aria-selected="false" aria-controls="panel">画面の部品</button>
@@ -159,7 +170,7 @@
 <div class="lab">
   <section class="sec">
     <h2>抽象化した中身</h2>
-    <p>参考にしたもの：お気に入りの画像（色を k-means で抜き出し、紙・墨・強い色に分けた）と、あずまが選んだ配色。ガラスと光の3枚（F01・F05・F06）は重みを半分、決めた Riso Federal は2倍にしている。</p>
+    <p>参考にしたもの：2023年以降のポスター 55・印刷物 8・Web の最初の画面 35（sources.json。新しいほど重い：2026 は 1.0、2023 は 0.7）、お気に入りの画像 F01〜F10（ガラスと光の3枚は重み半分）、あずまが選んだ配色（Riso Federal は2倍）。色は k-means で抜き出し、紙・墨・強い色に分けた。2023年以降の参考の画像は権利のため載せず、色だけ見せる。</p>
     <div class="model" id="model"></div>
     <div class="corp" id="corp"></div>
   </section>
@@ -181,6 +192,7 @@
 <script src="../../texture-kit/texture.js" data-src="texture-kit"></script>
 <script src="../../poster-kit/poster.js" data-src="poster-kit"></script>
 <script src="../../form-kit/form-kit.js" data-src="form-kit"></script>
+<script src="sets/sets.js" data-src="swiss-sets"></script>
 <script>
 {
   const D = JSON.parse(document.getElementById('data').textContent);
@@ -208,7 +220,7 @@
     const lbl = (bg, t) => `<i style="background:${bg};color:${best(bg, [p.ink, p.paper, '#FFFFFF', '#111111'])}">${t}</i>`;
     return `<article class="card${i === sel ? ' on' : ''}"><button class="pick" data-pick="${i}" aria-pressed="${i === sel}" aria-label="配色 ${i + 1} をプレビューで見る"><span class="strip">${lbl(p.paper, '紙')}${lbl(p.ink, '墨')}${lbl(p.primary, '主色')}${lbl(p.secondary, '副')}</span></button><div class="score"><b>${p.score}</b><span>らしさ</span></div><div class="hexes">紙 ${p.paper} · 墨 ${p.ink} · 主色 ${p.primary} · 副色${p.accent2 ? '' : '（墨の段）'} ${p.secondary}</div><div class="tone" title="主色の12段（Color Studio の scale）">${tone}</div><div class="parts">${parts}</div><p class="rel">${rel}</p><div class="btns"><button data-cs="${i}">Color Studio 用</button><button data-fk="${i}">Form Kit 用</button></div></article>`;
   }
-  let cur = [], sel = 0, tab = 'poster', job = 0;
+  let cur = [], sel = 0, tab = 'sets', job = 0;
   async function copy(text, btn) {
     const old = btn.textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'コピーした'; } catch (e) { btn.textContent = 'コピーできない'; }
@@ -235,7 +247,14 @@
     if (!p) { panel.innerHTML = ''; return; }
     $('#now').innerHTML = `配色 ${sel + 1}（らしさ ${p.score}）　${sample(p)}`;
     const r = roles(p), my = ++job;
-    if (tab === 'poster') {
+    if (tab === 'sets') {
+      if (!window.SwissSets || !D.sets) { panel.innerHTML = '<p class="wait">見本の組（sets/sets.js）を読み込めなかった。</p>'; return; }
+      const FK = window.FormKit || null, o = { area: p.area };
+      const fig = (id, w, h) => { try { return SwissSets.render(id, r, Object.assign({ w, h }, o), C, FK); } catch (e) { return '<span class="wait">描けなかった</span>'; } };
+      const pc = (x) => Math.round(x * 100);
+      panel.innerHTML = (p.area ? `<p class="now">この配色の面積の割合（参考の分布から）：紙 ${pc(p.area.paper)}%・墨 ${pc(p.area.ink)}%・主色 ${pc(p.area.primary)}%・副色 ${pc(p.area.secondary)}%。大きい字と印は主色（紙との比 ${C.contrast(r.paper, r.primary).toFixed(1)}${C.contrast(r.paper, r.primary) >= 3 ? '' : '。3 未満なので墨'}）。</p>` : '') +
+        `<div class="sets">${D.sets.sets.map((x) => `<section class="set"><h3><span>${String(x.no).padStart(2, '0')}</span>${esc(x.name)}</h3><p>${esc(x.what)}</p><div class="two"><figure class="sv" style="margin:0">${fig(x.id, 600, 840)}<figcaption>600×840</figcaption></figure><figure class="sv" style="margin:0">${fig(x.id, 1440, 900)}<figcaption>1440×900</figcaption></figure></div></section>`).join('')}</div>`;
+    } else if (tab === 'poster') {
       if (!window.PosterKit) { panel.innerHTML = '<p class="wait">Poster Kit を読み込めなかった。</p>'; return; }
       const tk = { background: r.paper, foreground: r.ink, primary: r.primary, secondary: r.secondary, tertiary: r.tintP, fourth: r.tintS, muted: r.mute };
       const list = Object.keys(PT).filter((t) => PT[t].photo !== 'plain'); // アップロード画像だけの型は、画像が無いと空になるので出さない
@@ -273,7 +292,7 @@
       </div>`;
     }
   }
-  for (const [id, name] of [['#t-poster', 'poster'], ['#t-form', 'form'], ['#t-article', 'article'], ['#t-ui', 'ui']]) {
+  for (const [id, name] of [['#t-sets', 'sets'], ['#t-poster', 'poster'], ['#t-form', 'form'], ['#t-article', 'article'], ['#t-ui', 'ui']]) {
     $(id).onclick = () => { tab = name; document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name))); preview(); };
   }
   const hue = $('#hue');
@@ -301,12 +320,20 @@
   const hist = m.relation.centers.map((c, i) => `<span>${c}°</span><em style="width:${pct(m.relation.bins[i] / Math.max(...m.relation.bins))}%"></em><span>${pct(m.relation.bins[i])}%</span>`).join('');
   $('#model').innerHTML = `<div><h3>紙と墨</h3>紙の明るさ ${m.paper.L.mean.toFixed(3)}（±${m.paper.L.sd.toFixed(3)}）・鮮やかさ ${m.paper.C.mean.toFixed(3)}<br>墨の明るさ ${m.ink.L.mean.toFixed(3)}・色付きの墨 ${pct(m.ink.coloredShare)}%・墨なし ${pct(m.ink.noneShare)}%</div>
     <div><h3>強い色</h3>明るさ ${m.accent.L.mean.toFixed(3)}（±${m.accent.L.sd.toFixed(3)}）・鮮やかさ ${m.accent.C.mean.toFixed(3)}（±${m.accent.C.sd.toFixed(3)}）<br>強い色の数：${Object.entries(m.accent.count).map(([k, v]) => `${k}色 ${v}件`).join('・')}</div>
-    <div><h3>色相の離れ方（主色と、墨・副色）</h3><div class="hist">${hist}</div></div>`;
+    <div><h3>色相の離れ方（主色と、墨・副色）</h3><div class="hist">${hist}</div></div>` + (m.usage ? (() => { const U = m.usage, A = U.area, by = U.areaByAccents;
+      const row = (k, n) => by[k] ? `<tr><td>${n}</td><td>${pct(by[k].paper)}%</td><td>${pct(by[k].ink)}%</td><td>${pct(by[k].primary)}%</td><td>${pct(by[k].secondary)}%</td><td>${by[k].n}</td></tr>` : '';
+      return `<div><h3>面積の割合（画像のある ${U.n} 件・重み付き）</h3>紙 ${pct(A.paper.mean)}%・墨 ${pct(A.ink.mean)}%・主色 ${pct(A.primary.mean)}%・副色 ${pct(A.secondary.mean)}%・その他 ${pct(A.other.mean)}%<div class="tbl" tabindex="0"><table><thead><tr><th>強い色</th><th>紙</th><th>墨</th><th>主色</th><th>副色</th><th>件</th></tr></thead><tbody>${row('0', '0色')}${row('1', '1色')}${row('2', '2色')}${row('3', '3色')}</tbody></table></div></div>
+      <div><h3>主色の使い方</h3>面・太い字 ${pct(U.primaryAs.surface)}%・細い字・線 ${pct(U.primaryAs.text)}%・決めない ${pct(U.primaryAs.unknown)}%</div>
+      <div><h3>墨と地</h3>墨は色なし ${pct(U.ink.neutral)}%・色付き ${pct(U.ink.colored)}%・なし ${pct(U.ink.none)}%<br>地は紙 ${pct(U.ground.paper)}%・色 ${pct(U.ground.color)}%・暗い ${pct(U.ground.dark)}%</div>`; })() : '');
   $('#corp').innerHTML = D.corpus.items.map((it) => {
-    const img = it.kind === 'chosen' ? `<div class="ph"><i style="background:${it.accents[0].hex}"></i><i style="background:${it.ink}"></i><i style="background:${it.paper};outline:1px solid var(--hair)"></i></div>` : `<img src="${D.refBase}${it.id}.jpg" alt="参照 ${it.id}" loading="lazy">`;
+    const ph = `<div class="ph"><i style="background:${it.accents.length ? it.accents[0].hex : it.paper}"></i><i style="background:${it.ink || it.paper}"></i><i style="background:${it.paper};outline:1px solid var(--hair)"></i></div>`;
+    const img = (it.kind === 'core' || it.kind === 'modern') ? `<img src="${D.refBase}${it.id}.jpg" alt="参照 ${it.id}" loading="lazy">` : ph; // 2023年以降の参考の画像はコミットしない（権利）。色だけ見せる
+    const kindJa = { core: '', modern: '重み 0.5', chosen: '選んだ配色・重み ' + it.w, poster: 'ポスター', print: '印刷物', web: 'Web' }[it.kind] || '';
+    const use = it.usage ? `地 ${{ paper: '紙', color: '色', dark: '暗い' }[it.usage.ground]}・主色 ${{ text: '細い字・線', surface: '面・太い字', unknown: '決めない' }[it.usage.primaryAs] || 'なし'}${it.fix ? '・黄ばみを直した' : ''}` : '';
     const bar = it.colors.length ? `<div class="bar">${it.colors.map((c) => `<i style="flex:${c.area};background:${c.hex}" title="${c.hex} ${pct(c.area)}%"></i>`).join('')}</div>` : '';
     const sw = (h) => `<i style="background:${h}"></i>`;
-    return `<div class="it">${img}<div><h3>${esc(it.id)}　${esc(it.title)}</h3>${bar}<div class="roles"><span>${sw(it.paper)}紙 ${it.paper}</span><span>${it.ink ? sw(it.ink) + '墨 ' + it.ink : '墨なし'}</span>${it.accents.map((a) => `<span>${sw(a.hex)}強い色 ${a.hex}</span>`).join('')}<span>${it.kind === 'modern' ? '重み 0.5' : it.kind === 'chosen' ? '選んだ配色・重み ' + it.w : ''}</span></div></div></div>`;
+    const head = it.url ? `<a href="${esc(it.url)}" rel="noopener" target="_blank">${esc(it.title)}</a>　<span style="color:var(--mute)">${esc(it.author)}・${esc(it.award)}・重み ${it.w}・${esc(it.swiss)}</span>` : esc(it.title);
+    return `<div class="it">${img}<div><h3>${esc(it.id)}　${head}</h3>${bar}<div class="roles"><span>${sw(it.paper)}紙 ${it.paper}</span><span>${it.ink ? sw(it.ink) + '墨 ' + it.ink : '墨なし'}</span>${it.accents.map((a) => `<span>${sw(a.hex)}強い色 ${a.hex}</span>`).join('')}<span>${kindJa}</span><span>${use}</span></div></div></div>`;
   }).join('');
   run();
 }

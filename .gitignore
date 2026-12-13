@@ -7,3 +7,6 @@ node_modules/
 .pytest_cache/
 *.swp
 *~
+
+# 参考画像（権利は各作者。数字だけ corpus.json に残す。2026-12-13）
+plugins/color-kit/swiss/_corpus-images/

@@ -3,8 +3,10 @@
  * 色の計算は core/cs-core.js（Color Studio の色のエンジン v3 の写し）だけを使う。ここで式を書き足さない。
  *
  *   const eng = ColorKit.create(model, CSCore);
- *   eng.generate({ hue: 25, accents: 1, ink: 'auto', seed: 7, n: 8 })  // → [{ paper, ink, primary, secondary, accent2?, inkMode, relations, score, parts, scales }]
+ *   eng.generate({ hue: 25, accents: 1, ink: 'auto', seed: 7, n: 8 })  // → [{ paper, ink, primary, secondary, accent2?, inkMode, relations, score, parts, scales, area }]
  *   accents：強い色の数（1 か 2）。1 のとき secondary は墨を明るくした段（2色刷りの型）
+ *   area：紙・墨・主色・副色の面積の割合（合計 1）。参考の面積の分布（model.usage.areaByAccents。強い色の数ごと）から作る。
+ *         accents 1 の参考は副色の面が無いので、副色は帯・リンクに使う分だけ（主色の 1/8）を置く
  *   eng.score(palette)        // → 0〜100 の「らしさ」と内訳
  *   eng.toColorStudio(p)      // → Color Studio のプリセット（sgcs-presets/v1 の1件）
  *   eng.toFormKit(p)          // → Form Kit の tokens
@@ -108,6 +110,21 @@
       return { total, parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, Math.round(v * 100)])) };
     }
 
+    // 面積の割合：参考の平均（強い色の数ごと）のまわりで少しゆらす。「その他」（写真・灰色など）は紙に足して、4つで合計 1 にする
+    function area(R, nAcc) {
+      const U = model.usage;
+      if (!U) return null;
+      const by = U.areaByAccents || {}, base = by[String(nAcc)] || {};
+      const sd = (k) => (U.area[k] ? U.area[k].sd : 0.05) * 0.35;
+      const v = {};
+      for (const k of ['paper', 'ink', 'primary', 'secondary']) v[k] = Math.max(0, normal(R, base[k] != null ? base[k] : U.area[k].mean, sd(k)));
+      if (nAcc < 2) v.secondary = v.primary / 8;
+      v.paper += Math.max(0, base.other != null ? base.other : U.area.other.mean);
+      v.ink = Math.max(v.ink, 0.04); v.primary = Math.max(v.primary, 0.05); // 字と印が読める分は残す
+      const t = v.paper + v.ink + v.primary + v.secondary;
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Math.round((x / t) * 1000) / 1000]));
+    }
+
     function generate(opts) {
       const o = Object.assign({ hue: null, accents: 1, ink: 'auto', seed: 1, n: 8, tries: 500 }, opts);
       const R = rng(o.seed);
@@ -126,6 +143,8 @@
         if (out.length >= o.n) break;
       }
       for (const p of out) p.scales = Object.fromEntries(['primary', 'secondary', 'ink'].filter((k) => p[k]).map((k) => [k, C.scale(p[k], p.paper)]));
+      const RA = rng(o.seed * 7 + 3);
+      for (const p of out) p.area = area(RA, p.accent2 ? 2 : 1);
       return out;
     }
 
@@ -138,7 +157,7 @@
     return { generate, score, toColorStudio, toFormKit, model };
   }
 
-  const API = { create, rng, version: '0.1.0' };
+  const API = { create, rng, version: '0.2.0' };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.ColorKit = API;
 })(typeof window !== 'undefined' ? window : globalThis);
