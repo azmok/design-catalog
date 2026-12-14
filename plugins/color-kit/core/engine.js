@@ -241,6 +241,8 @@
 
     function articleColors(p, bandPercent = 1) {
       const plan = mapping(p, {primary:bandPercent, secondary:0}, {primary:0, secondary:bandPercent});
+      // Choose from raw fractions even when both integer labels round to the same number.
+      if (plan.target) plan.swap = Number(p.area.secondary) > Number(p.area.primary);
       const role = plan.swap ? 'secondary' : 'primary';
       const t = textColors(p), band = p[role], on = plan.swap ? t.onBand : t.onPrimary;
       const mark = plan.swap ? p.primary : p.secondary;

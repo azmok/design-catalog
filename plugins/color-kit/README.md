@@ -91,20 +91,32 @@ eng.toFormKit(p);      // Form Kit の tokens
 
 | タブ | 使う部品 | 色の当て方 |
 |---|---|---|
-| 見本の組 10種（左端・最初に開く） | `swiss/sets/sets.js`。図形は Form Kit の arcModule・dotMatrix を枠に入れる。字は Swiss Default の --lat。大きな題と色の面・グリッドの段と細い罫・見出しだけ・記事のヒーロー・Web の最初の画面・表と数字・半円のモジュール・点の行列と日付・色の地に墨の字・縦に積む語。主色の面の大きさは `area` から | 本文＝墨、大きい字と印＝主色（紙との比 3 未満なら墨）、帯・リンク＝副色 |
-| ポスター 10種 | Poster Kit（`../poster-kit/poster.js`＋`../texture-kit/texture.js`）。アップロード画像だけの型は出さない。立体タイルは three.js を読まず SVG で描く | background＝紙・foreground＝墨・primary/secondary＝面積で割り当て・tertiary/fourth＝対応する淡い段・muted＝墨の段 |
-| 図形 18種 | Form Kit（`../form-kit/form-kit.js`） | `toFormKit` |
+| 見本の組 10種（左端・最初に開く） | `swiss/sets/sets.js`。図形は Form Kit の arcModule・dotMatrix を枠に入れる。字は Swiss Default の --lat。大きな題と色の面・グリッドの段と細い罫・見出しだけ・記事のヒーロー・Web の最初の画面・表と数字・半円のモジュール・点の行列と日付・色の地に墨の字・縦に積む語。主色の面の大きさは `area` から | 本文＝墨、大きい字と印＝主色（紙との比 3 未満なら墨）、帯＝広い色、リンク＝本文用の色 |
+| ポスター 10種 | Poster Kit（`../poster-kit/poster.js`＋`../texture-kit/texture.js`）。原画像のみの型にも既存の見本画像を表示。立体タイルは three.js を読まず SVG で描く | background＝紙・foreground＝墨・primary/secondary＝面積で割り当て・tertiary/fourth＝対応する淡い段・muted＝墨の段 |
+| 図形 18種 | Form Kit（`../form-kit/form-kit.js`） | `toFormKit` と area・step |
 | 記事の文字組み | Swiss Default の題の帯・本文・表・引用・注 | 帯＝推奨面積の広い色、文字は帯との比4.5以上。句点は他方の色、対比3未満なら見出しと同色 |
 | 画面の部品 | ボタン・リンク・札・お知らせ・入力・カード | 主色のボタンの字は、比の高いもの（墨・紙・白・黒） |
 
 役割の決まり：本文の文字は墨。記事の帯とポスターは推奨面積を参照。本文リンクは副色を基に紙との比を4.5以上に補正。
 
 
-### 記事とポスターの面積検証
+### 面積の確認と再現
 
-- 紙と墨を固定。主色・副色それぞれの面積率と推奨との差を二乗して足し、合計が小さい割り当てを選ぶ。同点は元の順、推奨がなければ主色を先にする。生成・保存・書き出しの色と比率は維持する。
-- 記事は帯を一つの面として比較。ResizeObserver で記事全体に対する帯の矩形比を更新する。文字を含む領域であり、記事全体の各色の画素率ではない。
-- ポスターは両案を150×210に描画。透明度の低い画素（α ≥ 250）をRGB距離40未満の最近色に分類し、それ以外はその他。分母は全画素。同色の重複や描画制限で比較不能なら推奨の広い色を第1枠に置く。図形や版面は伸縮しない。
+作品下の「面積」を開くと、推奨・推定・差・その他・紙と墨の対比を確認できる。画像の同色や読み込み制限は未測定。Matched は面積のみ。[全型の比較](../../spec/human/color-distribution.html) ／ [計算式・型別の制約とAPI](../../spec/ai/color-distribution.md)
+
+共通処理は core/distribution.js、Swiss 固有の描画は swiss/preview.js と sets/sets.js。Textastic ではリポジトリの相対パスを保って swiss/index.html を開く。既存の画像とJSを参照する。単体ファイルには `python3 plugins/color-kit/_src/standalone.py /tmp/swiss.html` でJSと参考画像を埋め込む。外部フォントはオフラインでは端末の代替書体になる。
+
+リポジトリ直下で実行。ブラウザ試験は Playwright、NumPy、Pillow と各ブラウザが必要。BROWSER に chromium / webkit / firefox、システム版を使う場合は EXECUTABLE に実行パス。FONT は Noto Sans JP の 400 と 700 を用意して 400 の woff パスを指定。OFFLINE=1 は外部フォントを使わない。旧版 ee42f85 のサーバーには COUNT=49 で現行 audit.py を実行。
+
+```sh
+python3 plugins/color-kit/_src/build.py --check
+node plugins/color-kit/swiss/regression.cjs --full
+node plugins/color-kit/swiss/distribution.cjs
+python3 -m http.server 8000 --bind 127.0.0.1
+# 別端末
+ROTATE=1 python3 plugins/color-kit/swiss/audit.py /tmp/swiss
+python3 plugins/color-kit/swiss/interaction.py /tmp/controls
+```
 
 ### 主色の指定と表示テーマ
 

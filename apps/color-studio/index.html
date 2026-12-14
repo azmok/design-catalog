@@ -185,12 +185,14 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
     const paper = g.background || '#F3F1EC', ink = g.foreground || '#111111';
     const accent = g.primary || '#E2462F';
     const second = g.secondary && g.secondary !== accent ? g.secondary : (g.fourth || mix(accent, ink, 0.35));
-    const vivid = chroma(accent) >= 0.25 ? accent : [accent, second].sort((a, b) => chroma(b) - chroma(a))[0];
+    const vivid = CUR.amount != null ? accent : chroma(accent) >= 0.25 ? accent : [accent, second].sort((a, b) => chroma(b) - chroma(a))[0];
     return { paper, ink, accent, second, vivid, soft: g.tertiary || mix(paper, accent, 0.18), fourth: g.fourth || mix(accent, paper, 0.4), muted: g.muted || mix(ink, paper, 0.4) };
   }
 
   /* ---------- 文字の補助 ---------- */
-  function text(x, y, s, opts = {}) { if (CUR.bare) return ''; return textRaw(x, y, s, opts); }
+  function text(x, y, s, opts = {}) { if (CUR.bare) return '';
+    if (CUR.readable && opts.fill===CUR.surface) opts={...opts,fill:CUR.readable};
+    return textRaw(x, y, s, opts); }
   function textRaw(x, y, s, { size = 14, weight = 400, fill = '#111', family = SANS, anchor = 'start', ls = 0, lh = 1.15, fit, italic } = {}) {
     const lines = String(s).split('\n');
     const fitAttr = fit ? ` textLength="${fit}" lengthAdjust="spacingAndGlyphs"` : '';
@@ -313,8 +315,8 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
     b += text(m + cw * 2 + 2, 30 + rowH + 78, '1.05 – 13 : 1', { size: 33, weight: 400, fill: c.accent, ls: -0.8 });
     b += text(m - 2, 30 + rowH * 3 + 10, 'farbe\nsystem', { size: 104, weight: 400, fill: c.ink, ls: -5, lh: 0.84 });
     // 色の塊：下の2行ぶん、右下を残す
-    const y0 = 30 + rowH * 4 + 10;
-    b += `<path d="M${m} ${y0}H${W - m}V${H - 34}H${m + cw * 2}V${y0 + rowH * 2 - 8}H${m}Z" fill="${c.accent}"/>`;
+    const y0 = o.amount == null ? 552 : Math.max(533, 806 - o.amount*W*H/540);
+    b += `<path d="M${m} ${y0}H${W - m}V${H - 34}H${m + cw * 2}V${o.amount == null ? y0 + rowH * 2 - 8 : 800}H${m}Z" fill="${c.accent}"/>`;
     b += `<g stroke="${mix(c.accent, c.ink, 0.25)}" stroke-opacity="0.45" stroke-width="0.6">` + Array.from({ length: cols - 1 }, (_, i) => `<line x1="${m + (i + 1) * cw}" x2="${m + (i + 1) * cw}" y1="${y0}" y2="${H - 34}"/>`).join('') + `</g>`;
     b += text(m, H - 18, 'design-catalog / color studio', { size: 6.5, fill: c.ink });
     b += text(m + cw, H - 18, 'sgcs engine v3', { size: 6.5, fill: c.ink });
@@ -324,7 +326,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
 
   /* ---------- 2. Swiss Arcs（半円と四分円のモジュール） ---------- */
   function swissArcs(g, o) {
-    const p = 'pk' + (++uid), c = palette(g), m = 34, gap = 8, cell = (W - m * 2 - gap * 3) / 4;
+    const p = 'pk' + (++uid), c = palette(g), m = 34, gap = o.amount == null ? 8 : Math.max(6, 42-o.amount*108), cell = (W - m * 2 - gap * 3) / 4;
     const C = (i, j) => ({ x: m + i * (cell + gap), y: m + j * (cell + gap) });
     const f = c.accent; let b = '';
     // 1マス＝cell。形は各マスの中に収める（大きい四分円だけ2×2）
@@ -360,7 +362,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
     b += text(W - m, 76, '12', { size: 54, weight: 700, fill: c.accent, anchor: 'end', ls: -2 });
     b += text(m - 3, 210, 'Colour\nscale', { size: 112, weight: 700, fill: c.ink, ls: -5, lh: 0.86 });
     // 右の色の面
-    b += `<rect x="438" y="120" width="132" height="318" fill="${c.accent}"/>`;
+    b += `<rect x="${570-(o.amount == null ? 132 : Math.min(168,132+o.amount*96))}" y="120" width="${o.amount == null ? 132 : Math.min(168,132+o.amount*96)}" height="318" fill="${c.accent}"/>`;
     b += text(450, 384, 'Contrast\nTone\nOrder', { size: 13, weight: 500, fill: onColor(c.accent, '#FFFFFF', c.ink), lh: 1.2 });
     // 写真（白黒に）
     b += `<defs><filter id="${p}-bw" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.15" intercept="-0.06"/><feFuncG type="linear" slope="1.15" intercept="-0.06"/><feFuncB type="linear" slope="1.15" intercept="-0.06"/></feComponentTransfer></filter><clipPath id="${p}-ph"><rect x="188" y="438" width="250" height="250"/></clipPath></defs>`;
@@ -403,7 +405,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
       const white = mix(c.paper, '#FFFFFF', 0.6), A = mat(c.vivid), Wm = mat(white);
       // 床：左上は白、斜めの境目から下は Primary
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-        const lower = j + i * 0.35 > 4.6;
+        const lower = j + i * 0.35 > (CUR.amount == null ? 4.6 : 8-10*CUR.amount);
         const hgt = TILE_MAP[j][i];
         const isBox = hgt > 0;
         const color = isBox ? (lower ? Wm : A) : (lower ? A : Wm);
@@ -423,7 +425,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
     const cols = 8, rows = 9, cw = W / cols, ch = H / rows, out = [];
     const white = mix(c.paper, '#FFFFFF', 0.6);
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const lower = j + i * 0.35 > 4.6, hgt = TILE_MAP[j][i], x = i * cw, y = j * ch;
+      const lower = j + i * 0.35 > (CUR.amount == null ? 4.6 : 8-10*CUR.amount), hgt = TILE_MAP[j][i], x = i * cw, y = j * ch;
       const base = lower ? c.vivid : white;
       out.push(`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${base}" stroke="${mix(base, '#000', 0.12)}" stroke-width="0.6"/>`);
       if (hgt) {
@@ -453,7 +455,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
   /* ---------- 5. Glass Tiles（すりガラスの角丸タイルと色の場） ---------- */
   function glass(g, o) {
     const p = 'pk' + (++uid), c = palette(g), cell = 100, gap = 8, x0 = -10, y0 = 230;
-    let b = `<defs><radialGradient id="${p}-field" cx="0.6" cy="0.72" r="0.62"><stop offset="0" stop-color="${c.accent}"/><stop offset="0.45" stop-color="${c.fourth}"/><stop offset="1" stop-color="${c.paper}" stop-opacity="0"/></radialGradient>` +
+    let b = `<defs><radialGradient id="${p}-field" cx="0.6" cy="0.72" r="${o.amount == null ? .62 : .42+o.amount}"><stop offset="0" stop-color="${c.accent}"/><stop offset="0.45" stop-color="${c.fourth}"/><stop offset="1" stop-color="${c.paper}" stop-opacity="0"/></radialGradient>` +
       `<radialGradient id="${p}-field2" cx="0.85" cy="0.85" r="0.45"><stop offset="0" stop-color="${c.second}" stop-opacity="0.85"/><stop offset="1" stop-color="${c.second}" stop-opacity="0"/></radialGradient>` +
       `<linearGradient id="${p}-hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
       `<filter id="${p}-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="22"/></filter>` +
@@ -486,7 +488,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
       `<linearGradient id="${p}-edge" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.86" stop-color="#fff" stop-opacity="0.0"/><stop offset="0.93" stop-color="#fff" stop-opacity="0.28"/><stop offset="1" stop-color="#000" stop-opacity="0.18"/></linearGradient>` +
       `<pattern id="${p}-ribs" width="24" height="${H}" patternUnits="userSpaceOnUse"><rect width="24" height="${H}" fill="url(#${p}-edge)"/></pattern></defs>`;
     b += `<g filter="url(#${p}-reed)"><g filter="url(#${p}-soft)"><rect x="-80" y="-80" width="${W + 160}" height="${H + 160}" fill="${deep}"/>` +
-      `<ellipse cx="160" cy="300" rx="210" ry="260" fill="${c.accent}"/><ellipse cx="420" cy="230" rx="170" ry="210" fill="${glow}"/>` +
+      `<ellipse cx="160" cy="300" rx="${o.amount == null ? 210 : 110+o.amount*350}" ry="260" fill="${c.accent}"/><ellipse cx="420" cy="230" rx="170" ry="210" fill="${glow}"/>` +
       `<ellipse cx="380" cy="600" rx="220" ry="150" fill="${c.second}" opacity="0.85"/><ellipse cx="120" cy="720" rx="200" ry="120" fill="${mix(c.ink, '#000', 0.4)}"/></g></g>`;
     b += `<rect width="${W}" height="${H}" fill="url(#${p}-ribs)"/>`;
     const fg = '#FFFFFF';
@@ -507,16 +509,16 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
   }
   function collage(g, o, dots) {
     const p = 'pk' + (++uid), c = palette(g);
-    const card = c.vivid, paper = mix(c.paper, '#BDBDBD', 0.45);
+    const card = c.vivid, paper = o.amount == null ? mix(c.paper, '#BDBDBD', 0.45) : c.paper;
     let b = '';
-    b += `<rect width="${W}" height="${H}" filter="url(#${p}-paper)" opacity="0.9"/>`;
+    b += `<rect width="${W}" height="${H}" filter="url(#${p}-paper)" opacity="${o.amount == null ? .9 : .22}"/>`;
     // 上の黒い帯（独自の記号）
     b += deco(`<path d="M0 0H${W}V36H330l-10 8H0Z" fill="#111"/>`) + text(14, 24, 'SGCS · TONE-TYPE →', { size: 12, fill: '#EDEDED', family: MONO, ls: 1 });
     b += deco(`<g fill="none" stroke="#EDEDED" stroke-width="1.2"><path d="M300 12h18v14h-18zM330 19h14"/><circle cx="360" cy="19" r="6"/></g>`);
     b += deco(`<g>` + Array.from({ length: 16 }, (_, i) => `<path d="M${400 + i * 10} 30l10-20h5l-10 20z" fill="#EDEDED"/>`).join('') + `</g>`) + text(588, 24, '12×', { size: 12, fill: '#EDEDED', family: MONO, anchor: 'end' });
     // 色の札と白抜きの大きい字
-    b += `<rect x="64" y="70" width="474" height="640" rx="18" fill="${card}"/>`;
-    b += text(84, 300, 'TONE', { size: 236, weight: 900, fill: '#FFFFFF', fit: 434, ls: -8 });
+    b += `<rect x="64" y="70" width="474" height="${o.amount == null ? 640 : Math.min(660,450+o.amount*580)}" rx="18" fill="${card}"/>`;
+    b += text(84, 300, 'TONE', { size: 236, weight: 900, fill: o.amount == null ? '#FFFFFF' : onColor(card,'#FFFFFF','#000000'), fit: 434, ls: -8 });
     const ink = onColor(card, '#FFFFFF', '#111111');
     b += text(408, 140, 'KYOTO DESIGN\nCATALOG\nCOLOUR STUDY', { size: 11, fill: ink, family: MONO, lh: 1.25, weight: 700 });
     b += text(90, 410, 'DESIGN CATALOG\nCOLOUR STUDIO\nENGINE V3', { size: 10, fill: ink, family: MONO, lh: 1.3, weight: 700 });
@@ -551,7 +553,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
     b += text(30, 760, '1', { size: 210, weight: 800, fill: letter }) + text(330, 760, '2', { size: 210, weight: 800, fill: letter });
     // 表紙用の透過版でも、人物の透明度を保ったまま画像にノイズを重ねる。
     const compositeNoise = CUR.clear && selectedNoise();
-    const portrait = `<image href="${src}" x="120" y="150" width="420" height="504" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-duo)"/>`;
+    const portrait = `<image href="${src}" x="120" y="150" width="${o.amount == null ? 420 : Math.min(450,290+o.amount*420)}" height="504" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-duo)"/>`;
     b += compositeNoise ? `<g filter="url(#${p}-${compositeNoise})">${portrait}</g>` : portrait;
     b += `<path d="M150 560 L470 560 L560 760 L60 760 Z" fill="${tone}" opacity="0.0"/>`;
     b += deco(`<rect x="456" y="610" width="114" height="116" fill="${tone}"/>`) + text(466, 632, 'COLOUR STUDIO\n— SGCS V3\nKYOTO\n12 STEPS', { size: 8.4, weight: 700, fill: onColor(tone), lh: 1.3 });
@@ -574,7 +576,7 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
       ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${lo[i].toFixed(3)} ${hi[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
     b += text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
     b += text(30, 128, 'JOURNAL · HERO IMAGE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 });
-    b += `<image href="${src}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
+    b += `<image href="${src}" x="0" y="${o.amount == null ? 0 : 145}" width="${W}" height="${o.amount == null ? H : Math.min(620,390+o.amount*700)}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
     b += text(30, 800, 'MONOTONE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 }) + text(570, 800, '12/26', { size: 13, weight: 700, fill: c.ink, family: MONO, anchor: 'end' });
     b += grainLayer(p, 'film', 0.35);
     return frame(p, b, g);
@@ -583,6 +585,10 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
   function plainPhoto(g, o) {
     /* 2色刷りの人物と大きい字と同じ「濃い色→Primary→地」のモノトーン。縦横比と透明度は保つ（あずま 2026-12-11） */
     const src = o.photo?.plain, p = 'pk' + (++uid);
+    if (o.original && src) {
+      const size = Math.min(1, .66 + (o.amount ?? .34));
+      return frame(p, `<image href="${esc(src)}" x="${W*(1-size)/2}" y="${H*(1-size)/2}" width="${W*size}" height="${H*size}" preserveAspectRatio="xMidYMid meet"/>`, g);
+    }
     const image = src ? duoFilter(p, palette(g)) + `<image href="${esc(src)}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-duo)"/>` : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="アップロード画像のみ" style="display:block;width:100%;height:auto">${image}</svg>`;
   }

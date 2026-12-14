@@ -99,7 +99,17 @@
     o = Object.assign({ w: 600, h: 600, cols: 6, rows: 8, seed: 5, blocks: 3, lines: true, tokens: null }, o);
     const t = T(o.tokens), R = rng(o.seed), cw = o.w / o.cols, ch = o.h / o.rows;
     let body = `<rect width="100%" height="100%" fill="${t.paper}"/>`;
-    for (let i = 0; i < o.blocks; i++) {
+    if (o.area) {
+      // Pack whole modules from opposite corners. Round cumulative boundaries once.
+      const n = o.cols * o.rows, a = o.area;
+      const first = Math.round(a.primary*n), last = Math.round((a.primary+a.ink)*n);
+      for (let i=0; i<n; i++) {
+        const x = Math.floor(i/o.rows)*cw, y = (o.rows-1-i%o.rows)*ch;
+        const fill = i<first ? t.primary : i<last ? t.ink :
+          i>=n-Math.round(a.secondary*n) ? t.secondary : t.paper;
+        body += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${fill}"/>`;
+      }
+    } else for (let i = 0; i < o.blocks; i++) {
       const sc = 1 + Math.floor(R() * (o.cols / 2)), sr = 1 + Math.floor(R() * (o.rows / 2.5));
       const c = Math.floor(R() * (o.cols - sc + 1)), r = Math.floor(R() * (o.rows - sr + 1));
       body += `<rect x="${f(c * cw)}" y="${f(r * ch)}" width="${f(sc * cw)}" height="${f(sr * ch)}" fill="${i === 0 ? t.primary : i === 1 ? t.ink : t.secondary}"/>`;
@@ -111,9 +121,9 @@
   // 有機的な形（ブロブ）。種で形が変わる（F03・F04）
   function blob(o) {
     o = Object.assign({ w: 600, h: 600, seed: 7, points: 7, irregular: 0.55, layers: 2, tokens: null }, o);
-    const t = T(o.tokens), cx = o.w / 2, cy = o.h / 2, r = Math.min(o.w, o.h) * 0.36;
+    const t = T(o.tokens), cx = o.w / 2, cy = o.h / 2, r = Math.min(o.w, o.h) * (o.radius ?? 0.36);
     let body = `<rect width="100%" height="100%" fill="${t.paper}"/>`;
-    const cols = [t.secondary, t.primary, t.glowA];
+    const cols = o.area ? [t.primary,t.secondary,t.ink] : [t.secondary, t.primary, t.glowA];
     for (let i = o.layers - 1; i >= 0; i--) {
       const d = smoothClosed(blobPoints(cx + i * r * 0.18, cy - i * r * 0.12, r * (1 - i * 0.18), o.points, o.irregular, o.seed + i * 31));
       body += `<path class="fk-blob" data-layer="${i}" d="${d}" fill="${cols[i % 3]}" ${i ? 'opacity="0.9"' : ''}/>`;
@@ -170,7 +180,17 @@
     o = Object.assign({ w: 600, h: 840, cols: 4, rows: 5, baseline: 7, fill: [2, 3, 3, 4], tokens: null }, o);
     const t = T(o.tokens), cw = o.w / o.cols, ch = o.h / o.rows;
     let body = `<rect width="100%" height="100%" fill="${t.paper}"/>`;
-    if (o.fill) {
+    if (o.area) {
+      const a = o.area;
+      const width = Math.max(a.primary,Math.min(.5,1-a.secondary-a.ink));
+      const h = o.h*a.primary/(width||1), y = (o.h-h)*.5;
+      const strip = o.w*(a.ink+a.secondary);
+      body += `<rect y="${y}" width="${o.w*width}" height="${h}" fill="${t.primary}"/>`;
+      if (strip) {
+        const side = Math.min(o.w*(1-width),strip*2);
+        if (side) body += `<rect x="${o.w-side}" y="${o.h*a.secondary*o.w/side}" width="${side}" height="${o.h*a.ink*o.w/side}" fill="${t.ink}"/><rect x="${o.w-side}" width="${side}" height="${o.h*a.secondary*o.w/side}" fill="${t.secondary}"/>`;
+      }
+    } else if (o.fill) {
       const [c0, r0, c1, r1] = o.fill;
       body += `<path d="M0 ${r0 * ch}H${o.w}V${r1 * ch}H${c0 * cw}V${(r1 + 0.75) * ch}H0Z" fill="${t.primary}" opacity="0.92"/>`;
     }
@@ -188,7 +208,9 @@
       if (o.fade === 'right') a = 1 - x / o.cols;
       if (o.fade === 'radial') a = Math.max(0, 1 - Math.hypot(x - o.cols / 2, y - o.rows / 2) / (o.cols / 2));
       if (a <= 0.02) continue;
-      dots += `<circle cx="${f(gx * (x + 0.5))}" cy="${f(gy * (y + 0.5))}" r="${o.r}" opacity="${f(a)}"/>`;
+      const rank = (x*o.rows+y+.5)/(o.cols*o.rows);
+      const a0 = o.area, fill = !a0 ? '' : `fill="${rank<a0.primary/(1-a0.paper)?t.primary:rank<(a0.primary+a0.ink)/(1-a0.paper)?t.ink:t.secondary}" `;
+      dots += `<circle ${fill}cx="${f(gx * (x + 0.5))}" cy="${f(gy * (y + 0.5))}" r="${o.r}" opacity="${f(a)}"/>`;
     }
     return svg(o.w, o.h, `<rect width="100%" height="100%" fill="${t.paper}"/><g fill="${o.color || t.ink}">${dots}</g>`);
   }
@@ -200,7 +222,7 @@
     let s = '';
     for (let y = 0; y < o.h; y += o.size) for (let x = 0; x < o.w; x += o.size)
       s += `<rect x="${x + 0.5}" y="${y + 0.5}" width="${o.size - 1}" height="${o.size - 1}" rx="${o.radius}"/>`;
-    return svg(o.w, o.h, `<rect width="100%" height="100%" fill="${t.paper}"/><g fill="none" stroke="${t.ink}" stroke-opacity="0.12">${s}</g>`);
+    return svg(o.w, o.h, `<rect width="100%" height="100%" fill="${t.paper}"/><g fill="none" stroke="${o.line || t.ink}" stroke-opacity="${o.line ? .8 : .12}">${s}</g>`);
   }
 
   // ---------- 3. 材質と光（material） ----------
@@ -245,7 +267,7 @@
     };
     const lit = figs[o.figure] || figs.plus;
     const cx = lit.reduce((s, p) => s + p[0], 0) / lit.length, cy = lit.reduce((s, p) => s + p[1], 0) / lit.length;
-    return glassTiles(Object.assign({}, o, { lit, glow: [(cx + 0.5) / o.cols, (cy + 0.5) / o.rows], spread: 0.34, radius: 12, gap: 6 }));
+    return glassTiles(Object.assign({}, o, { lit, glow: [(cx + 0.5) / o.cols, (cy + 0.5) / o.rows], spread: o.spread ?? 0.34, radius: 12, gap: 6 }));
   }
 
   // 縦縞ガラス（リーデッドガラス）。帯ごとに奥の景色を横に縮めて映す（F05）
@@ -300,7 +322,7 @@
     o = Object.assign({ w: 600, h: 600, tokens: null }, o);
     const t = T(o.tokens), u = o.w / 10;
     const body = `<rect width="100%" height="100%" fill="${t.paper}"/>` +
-      `<path d="${smoothClosed(blobPoints(o.w * 0.5, o.h * 0.62, o.w * 0.34, 7, 0.4, 11))}" fill="${t.primary}"/>` +
+      `<path d="${smoothClosed(blobPoints(o.w * 0.5, o.h * 0.62, o.w * (o.radius ?? 0.34), 7, 0.4, 11))}" fill="${t.primary}"/>` +
       `<g style="mix-blend-mode:multiply"><rect x="${u * 2}" y="${u * 1.4}" width="${u * 3.2}" height="${u * 4.6}" fill="${t.glowB}" opacity="0.45"/>` +
       `<rect x="${u * 4.4}" y="${u * 4.6}" width="${u * 3}" height="${u * 2.4}" fill="${t.glowB}" opacity="0.45"/></g>`;
     return svg(o.w, o.h, body);
@@ -336,7 +358,7 @@
   function shapeMask(o) {
     o = Object.assign({ w: 600, h: 600, image: null, seed: 4, tokens: null }, o);
     const t = T(o.tokens), id = uid('m');
-    const d = smoothClosed(blobPoints(o.w * 0.52, o.h * 0.55, o.w * 0.3, 6, 0.6, o.seed));
+    const d = smoothClosed(blobPoints(o.w * 0.52, o.h * 0.55, o.w * (o.radius ?? 0.3), 6, 0.6, o.seed));
     return svg(o.w, o.h, `<defs>${duotoneFilter(id + 'f', t.secondary, t.paper)}<clipPath id="${id}c"><path d="${d}"/></clipPath></defs>` +
       `<g filter="url(#${id}f)">${photoOrSample(o, o.w, o.h)}</g>` +
       `<g clip-path="url(#${id}c)"><rect width="100%" height="100%" fill="${t.glowA}" style="mix-blend-mode:multiply"/></g>` +
@@ -345,7 +367,7 @@
   // 文字と人物（形）の前後の差し込み：奥の文字 → 形 → 手前の文字（下半分だけ）（F02）
   function typeInterleave(o) {
     o = Object.assign({ w: 600, h: 800, text: ['SAI', 'SON', '17'], image: null, tokens: null }, o);
-    const t = T(o.tokens), id = uid('i'), fs = o.h * 0.24;
+    const t = T(o.tokens), id = uid('i'), fs = o.h * (o.fontRatio ?? .24);
     const lines = o.text.map((s, i) => `<text x="${o.w * 0.04}" y="${fs * (i + 1) * 0.96}" font-size="${fs}" font-weight="700" font-family="Inter, Helvetica Neue, Arial, sans-serif" letter-spacing="${-fs * 0.02}">${esc(s)}</text>`).join('');
     const fig = `M${o.w * 0.3} ${o.h}C${o.w * 0.3} ${o.h * 0.62} ${o.w * 0.36} ${o.h * 0.5} ${o.w * 0.5} ${o.h * 0.46}C${o.w * 0.42} ${o.h * 0.38} ${o.w * 0.42} ${o.h * 0.2} ${o.w * 0.55} ${o.h * 0.18}C${o.w * 0.7} ${o.h * 0.17} ${o.w * 0.72} ${o.h * 0.38} ${o.w * 0.62} ${o.h * 0.46}C${o.w * 0.78} ${o.h * 0.5} ${o.w * 0.84} ${o.h * 0.62} ${o.w * 0.86} ${o.h}Z`;
     return svg(o.w, o.h, `<defs>${duotoneFilter(id + 'f', t.secondary, t.paper)}<clipPath id="${id}c"><path d="${fig}"/></clipPath><clipPath id="${id}h"><rect y="${o.h * 0.5}" width="${o.w}" height="${o.h * 0.5}"/></clipPath></defs>` +
@@ -365,7 +387,7 @@
   // 縁に沿って縦に置く小さな字（F03・F04）
   function edgeText(o) {
     o = Object.assign({ w: 600, h: 600, left: 'WWW.EXAMPLE.COM', right: 'WWW.EXAMPLE.COM', top: 'INSTAGRAM', corner: '01', tokens: null }, o);
-    const t = T(o.tokens), s = o.w * 0.026, fam = 'font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700"';
+    const t = T(o.tokens), s = o.w * (o.fontRatio ?? .026), fam = 'font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700"';
     return svg(o.w, o.h, `<rect width="100%" height="100%" fill="${t.paper}"/><g fill="${t.ink}" font-size="${s}" ${fam} letter-spacing="${s * 0.12}">` +
       `<text transform="translate(${s * 1.6} ${o.h / 2}) rotate(-90)" text-anchor="middle">${esc(o.left)}</text>` +
       `<text transform="translate(${o.w - s * 1.6} ${o.h / 2}) rotate(90)" text-anchor="middle">${esc(o.right)}</text>` +
@@ -494,7 +516,39 @@
   function render(id, opts) {
     const def = FORMS.find((x) => x.id === id);
     if (!def) throw new Error(`FormKit: 無い形 ${id}`);
-    return def.render(opts || {});
+    if (!opts?.area) return def.render(opts || {});
+    const a = opts.area, t = T(opts.tokens);
+    // Color Kit supplies mapped roles, still in fractions. Keep original defaults for other clients.
+    const amount = Math.min(.65, Math.max(0, a.primary * (opts.step || 1)));
+    const radius = Math.sqrt(amount / Math.PI);
+    const options = {
+      'arc-module': {gap:Math.max(4,65-amount*60), empty:.15},
+      'color-field': {cols:10,rows:10,lines:false},
+      blob: {radius:Math.min(.41,Math.max(.14,radius))},
+      hatch: {stroke:Math.min(11, Math.max(1,14*amount/(Math.PI*.34**2)))},
+      marks: {weight:1+amount*2},
+      'module-grid': {baseline:0},
+      'dot-matrix': {r:Math.min(16,Math.max(1,Math.sqrt(600*300*(1-a.paper)*(opts.step||1)/(162*Math.PI)))),color:t.primary},
+      'tile-outline': {size:Math.max(32,80-100*amount),line:t.primary},
+      'glass-tiles': {spread:.38+amount},
+      'pixel-figure': {spread:.22+amount*.7},
+      reeded: {stripes:Math.round(14+36*amount),squeeze:.4+amount*.6},
+      extruded: {split:false,density:.3+amount,depth:8+amount*30},
+      overlap: {radius:Math.min(.4,Math.max(.16,radius))},
+      duotone: {dark:t.primary,scale:.52+.62*amount},
+      'shape-mask': {radius:.2+amount*.3},
+      'type-interleave': {fontRatio:.2+amount*.09},
+      'giant-type': {weight:amount>.24?800:500,crop:Math.min(.12,amount*.25)},
+      'edge-text': {fontRatio:.023+amount*.032}
+    };
+    const svg = def.render({...opts,...options[id]});
+    if (id==='marks') return svg.replace(/stroke-width="([\d.]+)"/g, (_,w)=>`stroke-width="${w*options.marks.weight}"`);
+    if (['duotone','shape-mask','reeded','glass-tiles','pixel-figure'].includes(id)) {
+      const z = id==='duotone' ? options.duotone.scale : Math.min(1,.55+amount);
+      const [,w,h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+      return svg.replace(/^(<svg[^>]+>)(.*)<\/svg>$/s, `$1<rect width="${w}" height="${h}" fill="${t.paper}"/><g transform="translate(${w*(1-z)/2} ${h*(1-z)/2}) scale(${z})">$2</g></svg>`);
+    }
+    return svg;
   }
 
   const API = { version: '0.2.0', PRESETS, FORMS, REFS, render, animate, duotoneFilter, smoothClosed, blobPoints, rng,

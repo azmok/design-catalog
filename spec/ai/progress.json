@@ -317,6 +317,12 @@
                 "active",
                 "流体の文字と背景",
                 "Flow Studioで6章の演出を試作。実機での可読性と操作の確認が残る。工程はFlow Studioで集計。"
+              ],
+              [
+                "D",
+                "active",
+                "Swiss Color Kit の面積検証",
+                "40種類の配分と実測を表示。線画と写真などは目標との差が残る。実機確認は未了。"
               ]
             ],
             "links": [
@@ -327,6 +333,10 @@
               [
                 "Favorite Forms",
                 "design-systems/visual-design/favorite-forms/README.md"
+              ],
+              [
+                "配分と実測",
+                "spec/human/color-distribution.html"
               ],
               [
                 "流体の計画",
