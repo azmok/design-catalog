@@ -1,0 +1,2484 @@
+{
+  "version": "1.1",
+  "phase": "03",
+  "counts": {
+    "axes": 13,
+    "groups": 67,
+    "options": 316,
+    "sources": 48
+  },
+  "scope": "Poster Atlas独自の制作分類。参照資料は軸単位。選択肢は網羅的・相互排他的ではない。",
+  "modes": {
+    "choice": "同じ対象と段階で主な状態を一つ記録。複数なら対象を分ける。",
+    "descriptor": "複数併記できる観察・調整項目。対立する値は別案に分け、量には数値と単位を付ける。",
+    "ordered": "元形からの操作順と変換中心を保存。同じ操作も繰り返せる。",
+    "observation": "制作後に観察する結果。制作指示に混ぜない。"
+  },
+  "presets": {
+    "A": {
+      "old": "Classic Swiss",
+      "ja": "スイスの整列と階層",
+      "axes": [
+        "grid",
+        "path",
+        "detail"
+      ]
+    },
+    "B": {
+      "old": "Macro Typography",
+      "ja": "巨大文字 / Oversized Type",
+      "axes": [
+        "scale",
+        "role"
+      ]
+    },
+    "C": {
+      "old": "Micro Typography",
+      "ja": "小サイズの情報群 / Small Type Blocks",
+      "axes": [
+        "scale",
+        "density",
+        "detail"
+      ]
+    },
+    "D": {
+      "old": "Negative Space",
+      "ja": "連続する余白",
+      "axes": [
+        "space",
+        "path"
+      ]
+    },
+    "E": {
+      "old": "Modular Typography",
+      "ja": "部品で作る文字",
+      "axes": [
+        "form"
+      ]
+    },
+    "F": {
+      "old": "Typographic Architecture",
+      "ja": "構造としての文字",
+      "axes": [
+        "role",
+        "space",
+        "image"
+      ]
+    },
+    "G": {
+      "old": "Deconstructed Typography",
+      "ja": "切断と再配置",
+      "axes": [
+        "operation",
+        "role"
+      ]
+    },
+    "H": {
+      "old": "Swiss New Wave",
+      "ja": "スイスの実験的組版",
+      "axes": [
+        "grid",
+        "operation",
+        "path"
+      ]
+    },
+    "I": {
+      "old": "Technical Editorial",
+      "ja": "図解と注釈",
+      "axes": [
+        "image",
+        "detail",
+        "density"
+      ]
+    },
+    "J": {
+      "old": "Typographic Texture",
+      "ja": "文字の反復面",
+      "axes": [
+        "role",
+        "operation",
+        "density"
+      ]
+    },
+    "K": {
+      "old": "Spatial Typography",
+      "ja": "空間内の文字",
+      "axes": [
+        "depth",
+        "scale"
+      ]
+    },
+    "L": {
+      "old": "Sculptural Swiss",
+      "ja": "彫刻と整列",
+      "axes": [
+        "surface",
+        "grid",
+        "role"
+      ]
+    }
+  },
+  "axes": [
+    {
+      "id": "grid",
+      "no": 1,
+      "ja": "整列",
+      "en": "Grid",
+      "definition": "揃える場所を先に決める。平面に引いた線は出力時に消しても、端や基線の共有は残る。",
+      "boundary": "01と07。版面を分割する格子と、一文字を組み立てる格子は別々に設定できる。",
+      "sources": [
+        "1",
+        "20",
+        "27",
+        "S6"
+      ],
+      "groups": [
+        {
+          "id": "grid.structure",
+          "ja": "版面の骨格",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "grid.structure.single-column",
+              "ja": "一段"
+            },
+            {
+              "id": "grid.structure.multicolumn",
+              "ja": "等幅多段"
+            },
+            {
+              "id": "grid.structure.asymmetric-columns",
+              "ja": "不等幅段組"
+            },
+            {
+              "id": "grid.structure.modular",
+              "ja": "格子"
+            },
+            {
+              "id": "grid.structure.hierarchical",
+              "ja": "階層別"
+            },
+            {
+              "id": "grid.structure.free",
+              "ja": "自由配置"
+            }
+          ],
+          "distinction": "等幅多段は紙面を同じ幅の列に分ける。格子は縦横に繰り返す単位を持つ。階層別では内容ごとに区画を変える。",
+          "experiment": "6列を維持し、横の区切りだけを8段追加。写真の上下端が何か所揃うか。"
+        },
+        {
+          "id": "grid.anchor",
+          "ja": "整列基準",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "grid.anchor.start",
+              "ja": "行頭"
+            },
+            {
+              "id": "grid.anchor.end",
+              "ja": "行末"
+            },
+            {
+              "id": "grid.anchor.center",
+              "ja": "中心"
+            },
+            {
+              "id": "grid.anchor.justify",
+              "ja": "両端"
+            },
+            {
+              "id": "grid.anchor.optical",
+              "ja": "光学補正"
+            }
+          ],
+          "distinction": "文字枠と字面の端はずれる。光学補正は基準を選んだ後に、丸い字や約物の見かけを微調整する。",
+          "experiment": "「Form」と「（造形）」を行頭で揃え、括弧だけを外へ出して左端を見る。"
+        },
+        {
+          "id": "grid.baseline",
+          "ja": "基線の共有",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "grid.baseline.none",
+              "ja": "なし"
+            },
+            {
+              "id": "grid.baseline.body",
+              "ja": "本文のみ"
+            },
+            {
+              "id": "grid.baseline.shared",
+              "ja": "共通"
+            },
+            {
+              "id": "grid.baseline.local",
+              "ja": "区画別"
+            }
+          ],
+          "distinction": "離れた列同士の高さを同期する仕組み。行送りの値そのものは08で決める。",
+          "experiment": "2列目の開始点を半行ずらし、段をまたぐ行の対応が追えるか。"
+        },
+        {
+          "id": "grid.span",
+          "ja": "区画の占有",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "grid.span.cell",
+              "ja": "単一区画"
+            },
+            {
+              "id": "grid.span.column-span",
+              "ja": "複数列"
+            },
+            {
+              "id": "grid.span.row-span",
+              "ja": "複数行"
+            },
+            {
+              "id": "grid.span.full-width",
+              "ja": "全幅"
+            },
+            {
+              "id": "grid.span.bleed",
+              "ja": "断ち落とし"
+            }
+          ],
+          "distinction": "全幅は版面内の端まで。断ち落としは仕上がりの端を越える。入稿時の塗り足し幅は印刷所の指定に従う。",
+          "experiment": "見出し枠の幅を2列から4列へ。文字サイズを保ち、改行だけを比較。"
+        },
+        {
+          "id": "grid.exception",
+          "ja": "規則の適用範囲",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "grid.exception.global",
+              "ja": "全面"
+            },
+            {
+              "id": "grid.exception.local",
+              "ja": "部分"
+            },
+            {
+              "id": "grid.exception.nested",
+              "ja": "入れ子"
+            },
+            {
+              "id": "grid.exception.breakout",
+              "ja": "意図的な逸脱"
+            }
+          ],
+          "distinction": "内側で独立した整列規則が繰り返されれば入れ子。単独で突き抜けるなら逸脱。",
+          "experiment": "本文のグリッドを保ち、見出しだけを半列移動。残る整列点を数える。"
+        }
+      ]
+    },
+    {
+      "id": "path",
+      "no": 2,
+      "ja": "視線と重心",
+      "en": "Visual Path",
+      "definition": "ここに記録するのは作者の意図。実際の視線は観察課題にも左右される。自然場面の眼球運動研究をポスターの固定的な読み順へ一般化しない。",
+      "boundary": "02と03。小さくても孤立した朱色の点が入口になり得る。",
+      "sources": [
+        "2",
+        "3",
+        "5",
+        "S17"
+      ],
+      "groups": [
+        {
+          "id": "path.balance",
+          "ja": "重心の構成",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "path.balance.bilateral",
+              "ja": "左右対称"
+            },
+            {
+              "id": "path.balance.asymmetrical",
+              "ja": "非対称均衡"
+            },
+            {
+              "id": "path.balance.radial",
+              "ja": "放射均衡"
+            },
+            {
+              "id": "path.balance.off-balance",
+              "ja": "片寄せ"
+            }
+          ],
+          "distinction": "物の位置だけでなく暗さや孤立も効く。同じ面積が同じ視覚的重さになるとは限らない。",
+          "experiment": "左右に同じ黒丸を置き、右だけを中央へ寄せる。どちらに傾いて感じるか。"
+        },
+        {
+          "id": "path.focus",
+          "ja": "注目点の構成",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "path.focus.single",
+              "ja": "一点"
+            },
+            {
+              "id": "path.focus.dual",
+              "ja": "双極"
+            },
+            {
+              "id": "path.focus.sequence",
+              "ja": "連鎖"
+            },
+            {
+              "id": "path.focus.polycentric",
+              "ja": "多中心"
+            },
+            {
+              "id": "path.focus.all-over",
+              "ja": "均質"
+            }
+          ],
+          "distinction": "双極では二点が競い、連鎖では読む順に強弱をつける。",
+          "experiment": "タイトルと日付を同じ太さから一方だけ太字に。最初に言えた語を記録。"
+        },
+        {
+          "id": "path.route",
+          "ja": "経路の形",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "path.route.vertical",
+              "ja": "垂直"
+            },
+            {
+              "id": "path.route.horizontal",
+              "ja": "水平"
+            },
+            {
+              "id": "path.route.diagonal",
+              "ja": "斜行"
+            },
+            {
+              "id": "path.route.zigzag",
+              "ja": "折返し"
+            },
+            {
+              "id": "path.route.loop",
+              "ja": "円環"
+            },
+            {
+              "id": "path.route.spokes",
+              "ja": "放射"
+            }
+          ],
+          "distinction": "各要素の中心を読む想定順につないだ軌跡。個々の文字の傾斜とは区別する。",
+          "experiment": "横組みのまま3段の見出しの起点だけを階段状に移す。"
+        },
+        {
+          "id": "path.cue",
+          "ja": "誘導の手掛かり",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "path.cue.line",
+              "ja": "線"
+            },
+            {
+              "id": "path.cue.gaze",
+              "ja": "視線"
+            },
+            {
+              "id": "path.cue.pointer",
+              "ja": "指標"
+            },
+            {
+              "id": "path.cue.continuity",
+              "ja": "連続輪郭"
+            },
+            {
+              "id": "path.cue.color-link",
+              "ja": "同色"
+            },
+            {
+              "id": "path.cue.numbering",
+              "ja": "番号"
+            }
+          ],
+          "distinction": "矢印や数字は方向を明示する。同色や連続輪郭は関連を示せても方向は一意に決まらない。",
+          "experiment": "二つの説明を結ぶ線に矢印を追加し、逆順に読む人が減るかを見る。"
+        },
+        {
+          "id": "path.rhythm",
+          "ja": "間隔のリズム",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "path.rhythm.regular",
+              "ja": "等間隔"
+            },
+            {
+              "id": "path.rhythm.alternating",
+              "ja": "交互"
+            },
+            {
+              "id": "path.rhythm.progressive",
+              "ja": "漸増"
+            },
+            {
+              "id": "path.rhythm.accelerating",
+              "ja": "加速"
+            },
+            {
+              "id": "path.rhythm.interrupted",
+              "ja": "中断"
+            }
+          ],
+          "distinction": "静止画の加速は、想定経路上で間隔が順に短くなる配置を指す。",
+          "experiment": "同じ5点の間隔を等間隔から4対3対2対1へ変え、進む方向を尋ねる。"
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "no": 3,
+      "ja": "尺度と階層",
+      "en": "Scale",
+      "definition": "判型、見出しと本文の比、見かけの字面を分けて記録する。ptやpxだけでは異なる書体の見えが揃わない。",
+      "boundary": "03と07。字面を大きくする操作と、線を太くする操作を分離する。",
+      "sources": [
+        "3",
+        "9",
+        "21",
+        "S22"
+      ],
+      "groups": [
+        {
+          "id": "scale.reference",
+          "ja": "尺度の分母",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "scale.reference.page",
+              "ja": "版面"
+            },
+            {
+              "id": "scale.reference.region",
+              "ja": "区画"
+            },
+            {
+              "id": "scale.reference.body",
+              "ja": "本文"
+            },
+            {
+              "id": "scale.reference.physical",
+              "ja": "実物"
+            }
+          ],
+          "distinction": "版面比には仕上がり寸法、区画比には親枠、本文比には本文の字面高を使う。実物基準ではmmを残す。",
+          "experiment": "字面高30mmをA4とA3の紙に置き、実寸と紙面比を比較。"
+        },
+        {
+          "id": "scale.hierarchy",
+          "ja": "階層数",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "scale.hierarchy.one",
+              "ja": "単一"
+            },
+            {
+              "id": "scale.hierarchy.two",
+              "ja": "二段"
+            },
+            {
+              "id": "scale.hierarchy.three",
+              "ja": "三段"
+            },
+            {
+              "id": "scale.hierarchy.multi",
+              "ja": "多段"
+            }
+          ],
+          "distinction": "意味の役割が四つでも、視覚的な段階が二つなら二段とする。",
+          "experiment": "同一原稿を大小二段から大中小三段へ。会場と日時が別階層に見えるか。"
+        },
+        {
+          "id": "scale.progression",
+          "ja": "サイズの系列",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "scale.progression.uniform",
+              "ja": "一定"
+            },
+            {
+              "id": "scale.progression.linear",
+              "ja": "等差"
+            },
+            {
+              "id": "scale.progression.geometric",
+              "ja": "等比"
+            },
+            {
+              "id": "scale.progression.jump",
+              "ja": "局所ジャンプ"
+            }
+          ],
+          "distinction": "等差は隣接差、等比は隣接比が一定。跳躍は一か所だけを大きく隔てる。",
+          "experiment": "12・18・24と12・18・27の見出し系列を比較。単位は同じにする。"
+        },
+        {
+          "id": "scale.extent",
+          "ja": "主役の収まり",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "scale.extent.inset",
+              "ja": "小さな挿入"
+            },
+            {
+              "id": "scale.extent.contained",
+              "ja": "枠内"
+            },
+            {
+              "id": "scale.extent.tangent",
+              "ja": "端接触"
+            },
+            {
+              "id": "scale.extent.cropped",
+              "ja": "一部裁断"
+            },
+            {
+              "id": "scale.extent.fragment",
+              "ja": "断片"
+            }
+          ],
+          "distinction": "紙面と字面の位置関係を記述。実際に切り取る処理は09。",
+          "experiment": "中央固定で字面高を版面の60%から110%へ。どの画が消えるか。"
+        },
+        {
+          "id": "scale.contrast",
+          "ja": "大小関係",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "scale.contrast.equal",
+              "ja": "同等"
+            },
+            {
+              "id": "scale.contrast.close",
+              "ja": "近接"
+            },
+            {
+              "id": "scale.contrast.stepped",
+              "ja": "段差"
+            },
+            {
+              "id": "scale.contrast.extreme",
+              "ja": "極端"
+            }
+          ],
+          "distinction": "主役と補足の見かけの字面高比を添える。分類境界は案件内で合意し、普遍的な閾値を置かない。",
+          "experiment": "本文を固定し見出しを本文の2倍から8倍へ。本文の存在に気づけるか。"
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "no": 4,
+      "ja": "余白と図地",
+      "en": "Negative Space",
+      "definition": "余白は無地の白に限らない。背景としてまとまって見える領域の形と、境界がどちらの形に属して見えるかを調べる。",
+      "boundary": "04と05。同じ空白面積でも、一つにつながる空白と細切れの空白では輪郭が違う。",
+      "sources": [
+        "27",
+        "36",
+        "S17",
+        "S15"
+      ],
+      "groups": [
+        {
+          "id": "space.location",
+          "ja": "余白の位置",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "space.location.margin",
+              "ja": "外周"
+            },
+            {
+              "id": "space.location.gutter",
+              "ja": "段間"
+            },
+            {
+              "id": "space.location.between-groups",
+              "ja": "群間"
+            },
+            {
+              "id": "space.location.enclosed",
+              "ja": "内包"
+            },
+            {
+              "id": "space.location.counter",
+              "ja": "字の内側"
+            }
+          ],
+          "distinction": "字の穴を利用した構図はここで記録。穴そのものの形状を設計するなら07。",
+          "experiment": "同じ空き幅を外周から二つの情報群の間へ移し、群の分かれ方を比較。"
+        },
+        {
+          "id": "space.topology",
+          "ja": "空白のつながり",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "space.topology.continuous",
+              "ja": "一続き"
+            },
+            {
+              "id": "space.topology.channel",
+              "ja": "通り道"
+            },
+            {
+              "id": "space.topology.island",
+              "ja": "孤立した穴"
+            },
+            {
+              "id": "space.topology.distributed",
+              "ja": "分散"
+            }
+          ],
+          "distinction": "通り道は離れた二辺を結ぶ空き。孤立した穴は外周へ抜けない。",
+          "experiment": "黒い二つの矩形の間を細い白線でつなぎ、背景が抜けて見えるか。"
+        },
+        {
+          "id": "space.boundary",
+          "ja": "境界の作り方",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "space.boundary.explicit",
+              "ja": "明示線"
+            },
+            {
+              "id": "space.boundary.edge",
+              "ja": "色面の端"
+            },
+            {
+              "id": "space.boundary.implied",
+              "ja": "暗示"
+            },
+            {
+              "id": "space.boundary.open",
+              "ja": "開いた輪郭"
+            }
+          ],
+          "distinction": "線がなくても複数の端が揃えば境界を推測できる。輪郭を開くと補完の余地が生まれる。",
+          "experiment": "情報枠の四辺を角だけに変えても同じ範囲に見えるか。"
+        },
+        {
+          "id": "space.figure",
+          "ja": "図地の読み",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "space.figure.stable",
+              "ja": "安定"
+            },
+            {
+              "id": "space.figure.reversible",
+              "ja": "反転可能"
+            },
+            {
+              "id": "space.figure.hidden-ground",
+              "ja": "地に隠す"
+            }
+          ],
+          "distinction": "反転可能とは同じ境界から二つの読みが交替すること。色を反転しただけでは該当しない。",
+          "experiment": "向かい合う二つの輪郭の隙間を壺の形に整え、両方の読みが出るか。"
+        },
+        {
+          "id": "space.function",
+          "ja": "余白の働き",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "space.function.isolation",
+              "ja": "孤立"
+            },
+            {
+              "id": "space.function.separation",
+              "ja": "分節"
+            },
+            {
+              "id": "space.function.lead-room",
+              "ja": "進行方向の空き"
+            },
+            {
+              "id": "space.function.second-image",
+              "ja": "二重像"
+            }
+          ],
+          "distinction": "空間で要素を強調するのか、群を分けるのかを記す。働きは重ねてよい。",
+          "experiment": "同じ大きさの矢印を左右に動かし、先端側の空きだけが広い案を比べる。"
+        }
+      ]
+    },
+    {
+      "id": "density",
+      "no": 5,
+      "ja": "密度と分布",
+      "en": "Density",
+      "definition": "情報項目数、塗り面積、輪郭量、探索の難しさを別にする。Rosenholtzらの研究は複数の混雑指標を比較している。ここでは実務向けの観察値を使う。",
+      "boundary": "05と04。黒ベタ一面は塗り面積が大きくても、情報単位は一つで済む。",
+      "sources": [
+        "4",
+        "S17",
+        "S16"
+      ],
+      "groups": [
+        {
+          "id": "density.unit",
+          "ja": "数える単位",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "density.unit.facts",
+              "ja": "意味項目"
+            },
+            {
+              "id": "density.unit.glyphs",
+              "ja": "文字"
+            },
+            {
+              "id": "density.unit.groups",
+              "ja": "視覚群"
+            },
+            {
+              "id": "density.unit.coverage",
+              "ja": "前景面積"
+            },
+            {
+              "id": "density.unit.edges",
+              "ja": "エッジ"
+            }
+          ],
+          "distinction": "「12月14日」は日付として1項目。文字や輪郭の数とは一致しない。比較する二案で単位を統一。",
+          "experiment": "同じ日付を数字表記と和文表記にし、項目数と字数をそれぞれ数える。"
+        },
+        {
+          "id": "density.distribution",
+          "ja": "局所分布",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "density.distribution.even",
+              "ja": "均一"
+            },
+            {
+              "id": "density.distribution.cluster",
+              "ja": "一点集中"
+            },
+            {
+              "id": "density.distribution.clusters",
+              "ja": "多島"
+            },
+            {
+              "id": "density.distribution.band",
+              "ja": "帯状"
+            },
+            {
+              "id": "density.distribution.gradient",
+              "ja": "勾配"
+            }
+          ],
+          "distinction": "版面を4×4に仮分割し、情報群は中心のセルに一度だけ計上。面積は重なった分を各セルに配分する。",
+          "experiment": "16項目を各セル1個から右下4セル各4個へ移す。総量と偏りを区別。"
+        },
+        {
+          "id": "density.grouping",
+          "ja": "群化の手段",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "density.grouping.proximity",
+              "ja": "近接"
+            },
+            {
+              "id": "density.grouping.similarity",
+              "ja": "類同"
+            },
+            {
+              "id": "density.grouping.common-region",
+              "ja": "共通領域"
+            },
+            {
+              "id": "density.grouping.connected",
+              "ja": "連結"
+            }
+          ],
+          "distinction": "距離、色・形、囲み、線がまとまりを作る。異なる手掛かりが矛盾する場合もある。",
+          "experiment": "等間隔の予定表で日付ごとに囲みを足し、同じ日の会場を探す。"
+        },
+        {
+          "id": "density.variation",
+          "ja": "細部の変動",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "density.variation.homogeneous",
+              "ja": "均質"
+            },
+            {
+              "id": "density.variation.color",
+              "ja": "色差"
+            },
+            {
+              "id": "density.variation.orientation",
+              "ja": "方向差"
+            },
+            {
+              "id": "density.variation.size",
+              "ja": "尺度差"
+            },
+            {
+              "id": "density.variation.mixed",
+              "ja": "混合"
+            }
+          ],
+          "distinction": "要素数を増やさずにも局所的な違いは増える。ここでの分類は論文の数理指標の再実装ではない。",
+          "experiment": "同じ16語の角度を揃えた案と散らした案で目的語を探す。"
+        },
+        {
+          "id": "density.load",
+          "ja": "探索の評価",
+          "mode": "observation",
+          "options": [
+            {
+              "id": "density.load.time",
+              "ja": "発見時間"
+            },
+            {
+              "id": "density.load.errors",
+              "ja": "読み違い"
+            },
+            {
+              "id": "density.load.omissions",
+              "ja": "見落とし"
+            },
+            {
+              "id": "density.load.rating",
+              "ja": "主観評価"
+            }
+          ],
+          "distinction": "混雑は結果として記録し、制作時の入力値と分ける。単独の自己評価を一般法則にしない。",
+          "experiment": "日時を探す課題を二案で実施。順序を入れ替え、秒数と誤答を別記。"
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "no": 6,
+      "ja": "文字の役割",
+      "en": "Typographic Role",
+      "definition": "文字列ごとに、何を伝え、どの距離で、どこまで読む必要があるかを決める。読ませる文字と見る文字は一枚に共存する。",
+      "boundary": "06と13。文字単体の役割は06。図版や別の記号と組んだ時に生まれる意味は13。",
+      "sources": [
+        "18",
+        "S14",
+        "S16",
+        "S22"
+      ],
+      "groups": [
+        {
+          "id": "role.message",
+          "ja": "情報の役目",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "role.message.identity",
+              "ja": "名称"
+            },
+            {
+              "id": "role.message.headline",
+              "ja": "見出し"
+            },
+            {
+              "id": "role.message.body",
+              "ja": "本文"
+            },
+            {
+              "id": "role.message.caption",
+              "ja": "注釈"
+            },
+            {
+              "id": "role.message.index",
+              "ja": "参照番号"
+            },
+            {
+              "id": "role.message.action",
+              "ja": "行動案内"
+            }
+          ],
+          "distinction": "同じ「01」でも展覧会の名前か図版番号かで役割は違う。削除した場合に失う情報を書く。",
+          "experiment": "「01」を作品名の隣から図の左上へ移し、何の番号に見えるか聞く。"
+        },
+        {
+          "id": "role.graphic",
+          "ja": "造形の役目",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "role.graphic.verbal",
+              "ja": "言語"
+            },
+            {
+              "id": "role.graphic.image",
+              "ja": "図像"
+            },
+            {
+              "id": "role.graphic.structure",
+              "ja": "骨組み"
+            },
+            {
+              "id": "role.graphic.frame",
+              "ja": "境界"
+            },
+            {
+              "id": "role.graphic.texture",
+              "ja": "表面模様"
+            }
+          ],
+          "distinction": "Fの横画で本文を支えるなら骨組み。小さなFを反復して面を作るなら模様。",
+          "experiment": "同じFの横画に日付を揃えた案と離した案で支えに見えるか確認。"
+        },
+        {
+          "id": "role.reading",
+          "ja": "必要な読み",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "role.reading.verbatim",
+              "ja": "全文必読"
+            },
+            {
+              "id": "role.reading.word",
+              "ja": "語の認識"
+            },
+            {
+              "id": "role.reading.glyph",
+              "ja": "字の認識"
+            },
+            {
+              "id": "role.reading.silhouette",
+              "ja": "輪郭のみ"
+            },
+            {
+              "id": "role.reading.nonverbal",
+              "ja": "非言語"
+            }
+          ],
+          "distinction": "正式名称・会場・日時には原文照合を課す。輪郭のみの要素が唯一の告知文にならないようにする。",
+          "experiment": "見出しを切断した後、初見での書き取りと輪郭の認識を別々に試す。"
+        },
+        {
+          "id": "role.distance",
+          "ja": "想定閲覧段階",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "role.distance.far",
+              "ja": "遠景"
+            },
+            {
+              "id": "role.distance.middle",
+              "ja": "中景"
+            },
+            {
+              "id": "role.distance.near",
+              "ja": "近景"
+            },
+            {
+              "id": "role.distance.zoom",
+              "ja": "拡大時"
+            }
+          ],
+          "distinction": "一瞬で識別する形、立ち止まって読む題、近づいて読む補足を分ける。実寸と閲覧距離は別途指定。",
+          "experiment": "同じ作品を横幅120px、360px、原寸で表示し、各段階で読めた語を記録。"
+        },
+        {
+          "id": "role.meaning",
+          "ja": "言葉と形の対応",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "role.meaning.literal",
+              "ja": "字義の図示"
+            },
+            {
+              "id": "role.meaning.reinforcement",
+              "ja": "対応の強調"
+            },
+            {
+              "id": "role.meaning.metaphor",
+              "ja": "比喩"
+            },
+            {
+              "id": "role.meaning.paradox",
+              "ja": "逆説"
+            },
+            {
+              "id": "role.meaning.arbitrary",
+              "ja": "任意"
+            }
+          ],
+          "distinction": "「波」を波形にする表現と、「沈黙」を密集させる逆説では、形が担う意味が異なる。",
+          "experiment": "「波」を「石」に置換し、形の解釈が変わるか尋ねる。"
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "no": 7,
+      "ja": "字形の構成",
+      "en": "Letterform",
+      "definition": "字そのものの構造と輪郭を扱う。可変フォントの軸はフォントに存在する場合に限り、その定義域を使う。",
+      "boundary": "07と09。書体が用意した幅軸と、完成字形の横方向の引き伸ばしは別処理。",
+      "sources": [
+        "6",
+        "9",
+        "21",
+        "S4",
+        "S21"
+      ],
+      "groups": [
+        {
+          "id": "form.construction",
+          "ja": "骨格の作り方",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "form.construction.written",
+              "ja": "筆記"
+            },
+            {
+              "id": "form.construction.typographic",
+              "ja": "活字由来"
+            },
+            {
+              "id": "form.construction.geometric",
+              "ja": "幾何作図"
+            },
+            {
+              "id": "form.construction.modular",
+              "ja": "部品組立"
+            },
+            {
+              "id": "form.construction.pixel",
+              "ja": "格子描画"
+            }
+          ],
+          "distinction": "幾何作図は各字で曲率を調整できる。部品組立では再利用する部品集合を明示する。",
+          "experiment": "F・o・mに同じ四分円を使い、個別に曲率を変えた案と比較。"
+        },
+        {
+          "id": "form.stroke",
+          "ja": "線の太細",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "form.stroke.monoline",
+              "ja": "ほぼ均一"
+            },
+            {
+              "id": "form.stroke.low-contrast",
+              "ja": "低対比"
+            },
+            {
+              "id": "form.stroke.high-contrast",
+              "ja": "高対比"
+            },
+            {
+              "id": "form.stroke.reverse-contrast",
+              "ja": "逆対比"
+            }
+          ],
+          "distinction": "平均の太さと、一字内の太線と細線の比を分ける。逆対比では通常太い方向と細い方向の関係が入れ替わる。",
+          "experiment": "平均の黒みを近づけて細い横画だけを細くし、縮小時の消失を確認。"
+        },
+        {
+          "id": "form.terminal",
+          "ja": "端部",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "form.terminal.flat",
+              "ja": "平端"
+            },
+            {
+              "id": "form.terminal.round",
+              "ja": "丸端"
+            },
+            {
+              "id": "form.terminal.angled",
+              "ja": "斜端"
+            },
+            {
+              "id": "form.terminal.serif",
+              "ja": "セリフ"
+            },
+            {
+              "id": "form.terminal.taper",
+              "ja": "はらい"
+            }
+          ],
+          "distinction": "線の終わりの局所形状。和文のはらいやうろこを欧文のセリフと同一視しない。",
+          "experiment": "縦画の太さを保ち、角端と丸端で情報欄の印象を比較。"
+        },
+        {
+          "id": "form.opening",
+          "ja": "内部と開口",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "form.opening.counter",
+              "ja": "閉じた穴"
+            },
+            {
+              "id": "form.opening.tight-aperture",
+              "ja": "狭い開口"
+            },
+            {
+              "id": "form.opening.open-aperture",
+              "ja": "広い開口"
+            },
+            {
+              "id": "form.opening.stencil",
+              "ja": "橋を残す"
+            }
+          ],
+          "distinction": "oのような閉じた内部と、cのように外へ開く部分を分ける。ステンシルの橋は内外を接続する。",
+          "experiment": "cの開口を狭め、小サイズでoと混同し始める条件を記録。"
+        },
+        {
+          "id": "form.variation",
+          "ja": "書体の可変軸",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "form.variation.wght",
+              "ja": "太さ"
+            },
+            {
+              "id": "form.variation.wdth",
+              "ja": "幅"
+            },
+            {
+              "id": "form.variation.slnt",
+              "ja": "傾斜"
+            },
+            {
+              "id": "form.variation.ital",
+              "ja": "イタリック"
+            },
+            {
+              "id": "form.variation.opsz",
+              "ja": "光学サイズ"
+            }
+          ],
+          "distinction": "slntは傾き、italはイタリックの切替に関わる。opszは使用サイズに適した字形調整。実表示サイズを直接指定する値ではない。",
+          "experiment": "フォントと描画サイズを固定し、対応フォントでopszだけを変更。線や字幅の変化を見る。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "no": 8,
+      "ja": "組版の細部",
+      "en": "Microtypography",
+      "definition": "行を組むときの細部。日本語と欧文で調整対象を分ける。W3Cの日本語組版資料は慣行と処理要件を参照するために使う。",
+      "boundary": "08と01。行送りは行の間隔。複数列で基線を共有するかは01。",
+      "sources": [
+        "7",
+        "8",
+        "20",
+        "24",
+        "S22"
+      ],
+      "groups": [
+        {
+          "id": "detail.spacing",
+          "ja": "横方向の間隔",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "detail.spacing.kerning",
+              "ja": "特定ペア"
+            },
+            {
+              "id": "detail.spacing.tracking",
+              "ja": "範囲全体"
+            },
+            {
+              "id": "detail.spacing.word-spacing",
+              "ja": "単語間"
+            },
+            {
+              "id": "detail.spacing.inter-script",
+              "ja": "和欧間"
+            }
+          ],
+          "distinction": "AVの二字だけならカーニング。単語全域の文字間ならトラッキング。欧文の単語間と和欧混植の境界も分ける。",
+          "experiment": "AVATARのAVだけを調整した案と、全字間を縮めた案を比べる。"
+        },
+        {
+          "id": "detail.vertical",
+          "ja": "行内と行間",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "detail.vertical.leading",
+              "ja": "行送り"
+            },
+            {
+              "id": "detail.vertical.baseline-shift",
+              "ja": "基線シフト"
+            },
+            {
+              "id": "detail.vertical.paragraph-gap",
+              "ja": "段落間"
+            },
+            {
+              "id": "detail.vertical.ruby-clearance",
+              "ja": "ルビの余地"
+            }
+          ],
+          "distinction": "隣接行の基線間距離と、特定の文字を上下へずらす量は単位が同じでも別項目。",
+          "experiment": "同じ3行で行送りだけを1.2emから1.6emにし、次行へ戻りやすいか。"
+        },
+        {
+          "id": "detail.breaking",
+          "ja": "改行の扱い",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "detail.breaking.wrap",
+              "ja": "自然折返し"
+            },
+            {
+              "id": "detail.breaking.manual",
+              "ja": "手動改行"
+            },
+            {
+              "id": "detail.breaking.kinsoku",
+              "ja": "禁則"
+            },
+            {
+              "id": "detail.breaking.hyphenation",
+              "ja": "分綴"
+            },
+            {
+              "id": "detail.breaking.no-break",
+              "ja": "分割禁止"
+            }
+          ],
+          "distinction": "禁則、分綴、分割禁止は併用可能。和文では開き括弧の行末や閉じ括弧の行頭を点検。",
+          "experiment": "「造形（Form）2026」を狭い列へ入れ、句読点と固有名詞の位置を見る。"
+        },
+        {
+          "id": "detail.punctuation",
+          "ja": "約物と揃え",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "detail.punctuation.font-default",
+              "ja": "標準字幅"
+            },
+            {
+              "id": "detail.punctuation.compression",
+              "ja": "約物詰め"
+            },
+            {
+              "id": "detail.punctuation.hanging",
+              "ja": "ぶら下げ"
+            },
+            {
+              "id": "detail.punctuation.optical-margin",
+              "ja": "光学的整列"
+            }
+          ],
+          "distinction": "約物の前後を縮める処理と行末から外へ出す処理を分ける。書体や環境で対応状況が異なる。",
+          "experiment": "句点が行末に来る文で、行内に収めた場合とぶら下げた場合の版面端を比較。"
+        },
+        {
+          "id": "detail.direction",
+          "ja": "組み方向",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "detail.direction.horizontal",
+              "ja": "横組み"
+            },
+            {
+              "id": "detail.direction.vertical",
+              "ja": "縦組み"
+            },
+            {
+              "id": "detail.direction.tate-chu-yoko",
+              "ja": "縦中横"
+            },
+            {
+              "id": "detail.direction.sideways",
+              "ja": "横倒し"
+            },
+            {
+              "id": "detail.direction.upright",
+              "ja": "正立"
+            }
+          ],
+          "distinction": "縦中横は縦組み中の一部を横組みにする処理。縦組みの約物や長音は行ごとの回転では再現できない。",
+          "experiment": "「ポスター12」を縦組みし、12を縦中横にした時の長音・数字の向きを照合。"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "no": 9,
+      "ja": "変形と反復",
+      "en": "Transformation",
+      "definition": "変形は順序つきで保存する。元の文字・図形を残し、どの範囲にどんな順で処理したかを追えるようにする。",
+      "boundary": "09と10。平面上のせん断と透視投影では、遠い側で平行線が収束するかが違う。",
+      "sources": [
+        "10",
+        "22",
+        "25",
+        "29",
+        "35",
+        "S3",
+        "S7"
+      ],
+      "groups": [
+        {
+          "id": "operation.affine",
+          "ja": "平面変換",
+          "mode": "ordered",
+          "options": [
+            {
+              "id": "operation.affine.translate",
+              "ja": "移動"
+            },
+            {
+              "id": "operation.affine.rotate",
+              "ja": "回転"
+            },
+            {
+              "id": "operation.affine.scale",
+              "ja": "拡縮"
+            },
+            {
+              "id": "operation.affine.skew",
+              "ja": "せん断"
+            },
+            {
+              "id": "operation.affine.reflect",
+              "ja": "反転"
+            }
+          ],
+          "distinction": "直線と平行関係を保つ変換。回転の中心、拡縮の縦横比、反転軸を保存。",
+          "experiment": "原点まわりに20度回転して右へ移動。順を逆にし、中心位置の差を見る。"
+        },
+        {
+          "id": "operation.boolean",
+          "ja": "形の演算",
+          "mode": "ordered",
+          "options": [
+            {
+              "id": "operation.boolean.union",
+              "ja": "合体"
+            },
+            {
+              "id": "operation.boolean.difference",
+              "ja": "型抜き"
+            },
+            {
+              "id": "operation.boolean.intersection",
+              "ja": "交差"
+            },
+            {
+              "id": "operation.boolean.exclude",
+              "ja": "重複除外"
+            },
+            {
+              "id": "operation.boolean.divide",
+              "ja": "分割"
+            }
+          ],
+          "distinction": "塗りのある二形状に対する演算。型抜きは前後の順番に依存する。",
+          "experiment": "Fと円の位置を固定し、合体と交差で残る領域を比較。"
+        },
+        {
+          "id": "operation.cut",
+          "ja": "切断と再構成",
+          "mode": "ordered",
+          "options": [
+            {
+              "id": "operation.cut.crop",
+              "ja": "外枠で切る"
+            },
+            {
+              "id": "operation.cut.slice",
+              "ja": "帯に分ける"
+            },
+            {
+              "id": "operation.cut.offset",
+              "ja": "部分移動"
+            },
+            {
+              "id": "operation.cut.delete",
+              "ja": "省略"
+            },
+            {
+              "id": "operation.cut.montage",
+              "ja": "異素材を接ぐ"
+            }
+          ],
+          "distinction": "切断線の本数・方向と、切断後の移動量は独立。モンタージュでは接いだ素材の意味も13で見る。",
+          "experiment": "同じ三分割の中央片だけを字幅の0%から15%へずらす。"
+        },
+        {
+          "id": "operation.repeat",
+          "ja": "複製の規則",
+          "mode": "ordered",
+          "options": [
+            {
+              "id": "operation.repeat.linear",
+              "ja": "直線"
+            },
+            {
+              "id": "operation.repeat.grid",
+              "ja": "格子"
+            },
+            {
+              "id": "operation.repeat.radial",
+              "ja": "放射"
+            },
+            {
+              "id": "operation.repeat.mirror",
+              "ja": "鏡像"
+            },
+            {
+              "id": "operation.repeat.iterative",
+              "ja": "段階変化"
+            }
+          ],
+          "distinction": "同じ元形の複製。個数、中心、間隔、各回での角度差や縮尺比を指定。",
+          "experiment": "同じ語を8個、直線と円周上に並べ、語と模様のどちらが先に見えるか。"
+        },
+        {
+          "id": "operation.warp",
+          "ja": "局所的な歪み",
+          "mode": "ordered",
+          "options": [
+            {
+              "id": "operation.warp.wave",
+              "ja": "波"
+            },
+            {
+              "id": "operation.warp.twist",
+              "ja": "ねじれ"
+            },
+            {
+              "id": "operation.warp.bulge",
+              "ja": "膨張"
+            },
+            {
+              "id": "operation.warp.envelope",
+              "ja": "包絡"
+            },
+            {
+              "id": "operation.warp.on-path",
+              "ja": "経路追従"
+            }
+          ],
+          "distinction": "経路に沿って一字ずつ回転するだけなら字の輪郭は保てる。包絡では輪郭自体が曲がり得る。",
+          "experiment": "同じ円弧へ文字を沿わせる案と、語全体を弓状に曲げる案を重ねる。"
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "no": 10,
+      "ja": "空間と投影",
+      "en": "Spatial Depth",
+      "definition": "カメラの投影、物体の前後、距離を暗示する手掛かりを分ける。投影と厚みを独立に設定して比較する。",
+      "boundary": "10と11。紙のように薄い文字を遠くまで並べるのは10。正面に一つ置いた文字の厚みは11。",
+      "sources": [
+        "11",
+        "12",
+        "30",
+        "S12",
+        "S13"
+      ],
+      "groups": [
+        {
+          "id": "depth.projection",
+          "ja": "投影方式",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "depth.projection.flat",
+              "ja": "平面配置"
+            },
+            {
+              "id": "depth.projection.orthographic",
+              "ja": "正投影"
+            },
+            {
+              "id": "depth.projection.oblique",
+              "ja": "斜投影"
+            },
+            {
+              "id": "depth.projection.perspective",
+              "ja": "透視投影"
+            }
+          ],
+          "distinction": "正投影と斜投影は平行投影の一種。透視では奥へ向かう平行線に消失点が生じる。",
+          "experiment": "平行な二本のレールを置き、カメラの投影だけを切替。奥側の間隔を計測。"
+        },
+        {
+          "id": "depth.view",
+          "ja": "視点",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "depth.view.front",
+              "ja": "正面"
+            },
+            {
+              "id": "depth.view.three-quarter",
+              "ja": "斜め"
+            },
+            {
+              "id": "depth.view.high-angle",
+              "ja": "俯瞰"
+            },
+            {
+              "id": "depth.view.low-angle",
+              "ja": "仰角"
+            },
+            {
+              "id": "depth.view.top",
+              "ja": "真上"
+            }
+          ],
+          "distinction": "視点の方向と投影方式を独立に記録。俯瞰でも正投影と透視投影の双方が可能。",
+          "experiment": "文字の厚みを固定し、目線を正面から上方30度へ。上面の見える量を確認。"
+        },
+        {
+          "id": "depth.layers",
+          "ja": "奥行きの配置",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "depth.layers.coplanar",
+              "ja": "同一面"
+            },
+            {
+              "id": "depth.layers.two-plane",
+              "ja": "二層"
+            },
+            {
+              "id": "depth.layers.multiplane",
+              "ja": "多層"
+            },
+            {
+              "id": "depth.layers.continuous",
+              "ja": "連続配置"
+            },
+            {
+              "id": "depth.layers.immersive",
+              "ja": "囲み"
+            }
+          ],
+          "distinction": "異なる距離にいくつの面を置くか。横に並べた三列と奥行きの三面を区別。",
+          "experiment": "F・o・r・mを同一面から等間隔の四面へ移し、読み順を見る。"
+        },
+        {
+          "id": "depth.cue",
+          "ja": "距離の手掛かり",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "depth.cue.occlusion",
+              "ja": "遮蔽"
+            },
+            {
+              "id": "depth.cue.relative-size",
+              "ja": "相対寸法"
+            },
+            {
+              "id": "depth.cue.convergence",
+              "ja": "収束"
+            },
+            {
+              "id": "depth.cue.texture-gradient",
+              "ja": "密度勾配"
+            },
+            {
+              "id": "depth.cue.defocus",
+              "ja": "ぼけ"
+            }
+          ],
+          "distinction": "遮蔽は前後を示すが距離の絶対値は決められない。縮尺による判断では実物が同程度の大きさという前提を確認。",
+          "experiment": "同じ大きさの文字を少し重ね、色と影を消して前後を答えられるか。"
+        },
+        {
+          "id": "depth.vanishing",
+          "ja": "消失点",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "depth.vanishing.none",
+              "ja": "なし"
+            },
+            {
+              "id": "depth.vanishing.one-point",
+              "ja": "一点"
+            },
+            {
+              "id": "depth.vanishing.two-point",
+              "ja": "二点"
+            },
+            {
+              "id": "depth.vanishing.three-point",
+              "ja": "三点"
+            }
+          ],
+          "distinction": "互いに直交する三方向のうち、有限の消失点に向かう方向を数える。点が画面外でも数える。",
+          "experiment": "箱の正面を画面に平行に置き、水平に回転。上辺を延長して交点を確認。"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "no": 11,
+      "ja": "物質と光",
+      "en": "Materiality",
+      "definition": "造形、面の性質、照明を別レイヤーとして記録する。「樹脂」は素材候補であり、粗さや光源の大きさまでは指定しない。",
+      "boundary": "11と12。赤い紙に赤い光を当てる場合と白い紙を赤で照らす場合は、同じ画素色でも原因が違う。",
+      "sources": [
+        "13",
+        "14",
+        "23",
+        "32",
+        "33",
+        "34",
+        "S9"
+      ],
+      "groups": [
+        {
+          "id": "surface.geometry",
+          "ja": "断面の形",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "surface.geometry.flat",
+              "ja": "平ら"
+            },
+            {
+              "id": "surface.geometry.emboss",
+              "ja": "浮き出し"
+            },
+            {
+              "id": "surface.geometry.deboss",
+              "ja": "くぼみ"
+            },
+            {
+              "id": "surface.geometry.extrude",
+              "ja": "押し出し"
+            },
+            {
+              "id": "surface.geometry.sculpture",
+              "ja": "独立彫刻"
+            }
+          ],
+          "distinction": "浮き出しとくぼみは基材との高低差。押し出しは輪郭に厚みを与える操作。基材への接続も記す。",
+          "experiment": "色と光源を固定し、同じmの高さを正から負へ反転。明暗の向きを見る。"
+        },
+        {
+          "id": "surface.edge",
+          "ja": "縁の処理",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "surface.edge.sharp",
+              "ja": "直角"
+            },
+            {
+              "id": "surface.edge.chamfer",
+              "ja": "面取り"
+            },
+            {
+              "id": "surface.edge.round",
+              "ja": "丸み"
+            },
+            {
+              "id": "surface.edge.stepped",
+              "ja": "段差"
+            }
+          ],
+          "distinction": "縁の幅、断面形状、分割数を記録。丸みが太すぎると内部の穴をふさぐ。",
+          "experiment": "同じ厚みで角の半径を線幅の0%から10%へ。縁の反射帯を見る。"
+        },
+        {
+          "id": "surface.material",
+          "ja": "素材の候補",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "surface.material.paper",
+              "ja": "紙"
+            },
+            {
+              "id": "surface.material.resin",
+              "ja": "樹脂"
+            },
+            {
+              "id": "surface.material.metal",
+              "ja": "金属"
+            },
+            {
+              "id": "surface.material.glass",
+              "ja": "ガラス"
+            },
+            {
+              "id": "surface.material.stone",
+              "ja": "石材"
+            },
+            {
+              "id": "surface.material.fabric",
+              "ja": "布"
+            }
+          ],
+          "distinction": "素材名は制作上の出発点。物理設定に移すときは反射、透過、微細形状を個別に指定する。",
+          "experiment": "同じmを紙と金属で比較。複数の性質が変わるため素材全体の比較として記録。"
+        },
+        {
+          "id": "surface.optics",
+          "ja": "光学特性",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "surface.optics.roughness",
+              "ja": "粗さ"
+            },
+            {
+              "id": "surface.optics.metalness",
+              "ja": "金属度"
+            },
+            {
+              "id": "surface.optics.transmission",
+              "ja": "透過"
+            },
+            {
+              "id": "surface.optics.ior",
+              "ja": "屈折率"
+            },
+            {
+              "id": "surface.optics.coat",
+              "ja": "上塗り"
+            }
+          ],
+          "distinction": "同時設定できる量。透過材の屈折と単純な不透明度を混同しない。実装や素材に応じて有効な量だけ使う。",
+          "experiment": "同じ照明下で粗さだけを上げ、反射像の鮮明さを比べる。"
+        },
+        {
+          "id": "surface.finish",
+          "ja": "表面の細部",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "surface.finish.smooth",
+              "ja": "滑面"
+            },
+            {
+              "id": "surface.finish.grain",
+              "ja": "紙目"
+            },
+            {
+              "id": "surface.finish.grooves",
+              "ja": "溝"
+            },
+            {
+              "id": "surface.finish.fiber",
+              "ja": "繊維"
+            },
+            {
+              "id": "surface.finish.halftone",
+              "ja": "網点"
+            }
+          ],
+          "distinction": "光を変える物理的な凹凸か、面に刷った印刷模様かを併記。網点の見た目だけで凹凸とは判断しない。",
+          "experiment": "光源を左右で切り替え、模様の明暗が反転するかを見る。"
+        },
+        {
+          "id": "surface.light",
+          "ja": "光源と影",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "surface.light.front",
+              "ja": "正面"
+            },
+            {
+              "id": "surface.light.raking",
+              "ja": "斜光"
+            },
+            {
+              "id": "surface.light.back",
+              "ja": "逆光"
+            },
+            {
+              "id": "surface.light.small-source",
+              "ja": "小光源"
+            },
+            {
+              "id": "surface.light.large-source",
+              "ja": "大光源"
+            }
+          ],
+          "distinction": "方向と見かけの大きさは別々に指定できる。遮蔽物と受け面の距離も影のぼけに影響する。",
+          "experiment": "光源中心と対象を固定。照度を揃えて発光面だけを拡大し、半影幅を比べる。"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "no": 12,
+      "ja": "色の関係",
+      "en": "Chromatic Relations",
+      "definition": "色を選ぶ段階と、色をどこに何割置くかを分ける。OKLCHで候補を記録し、最終出力の色域、背景、見かけの差を点検。",
+      "boundary": "12と05。朱色が5%という面積と、何か所に散るかという分布は異なる。",
+      "sources": [
+        "15",
+        "16",
+        "S18",
+        "S10"
+      ],
+      "groups": [
+        {
+          "id": "color.hue",
+          "ja": "色相の関係",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "color.hue.achromatic",
+              "ja": "無彩色"
+            },
+            {
+              "id": "color.hue.monochromatic",
+              "ja": "単一色相"
+            },
+            {
+              "id": "color.hue.analogous",
+              "ja": "類似"
+            },
+            {
+              "id": "color.hue.complementary",
+              "ja": "補色"
+            },
+            {
+              "id": "color.hue.split-complementary",
+              "ja": "分裂補色"
+            },
+            {
+              "id": "color.hue.triadic",
+              "ja": "三分割"
+            }
+          ],
+          "distinction": "色相環の種類を指定する。OKLCHで180度離れた候補が絵具の混色で中和するとは限らない。無彩色の色相角は比較しない。",
+          "experiment": "明度とクロマを揃えて隣接色と反対色を比較。色域外なら両案のクロマを下げる。"
+        },
+        {
+          "id": "color.lightness",
+          "ja": "明度構成",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "color.lightness.high-key",
+              "ja": "高明度中心"
+            },
+            {
+              "id": "color.lightness.low-key",
+              "ja": "低明度中心"
+            },
+            {
+              "id": "color.lightness.close",
+              "ja": "近接"
+            },
+            {
+              "id": "color.lightness.wide",
+              "ja": "広い明度差"
+            },
+            {
+              "id": "color.lightness.reverse",
+              "ja": "明暗反転"
+            }
+          ],
+          "distinction": "全体の明るさと局所的な明度差を別記。OKLCHのL差をそのまま可読性の合否に使わない。",
+          "experiment": "背景のLだけを変更。タイトルと注釈の両方を縮小して確認する。"
+        },
+        {
+          "id": "color.chroma",
+          "ja": "クロマの配分",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "color.chroma.muted",
+              "ja": "低クロマ"
+            },
+            {
+              "id": "color.chroma.vivid",
+              "ja": "高クロマ"
+            },
+            {
+              "id": "color.chroma.accent",
+              "ja": "一色集中"
+            },
+            {
+              "id": "color.chroma.equal",
+              "ja": "均質"
+            },
+            {
+              "id": "color.chroma.ramp",
+              "ja": "勾配"
+            }
+          ],
+          "distinction": "色相から独立して鮮やかさを扱う。出力可能な最大クロマは色相や明度で変わる。",
+          "experiment": "背景を固定して朱色のCを下げ、同じ面積でも注目度が変わるか。"
+        },
+        {
+          "id": "color.area",
+          "ja": "面積の比率",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "color.area.balanced",
+              "ja": "均等"
+            },
+            {
+              "id": "color.area.dominant",
+              "ja": "一色優位"
+            },
+            {
+              "id": "color.area.small-accent",
+              "ja": "微小差し色"
+            },
+            {
+              "id": "color.area.inverted",
+              "ja": "主従逆転"
+            }
+          ],
+          "distinction": "背景・主役・補足を重複のない可視マスクに分け、最終面積の合計を100%にする。影やグラデーションは役割マスクと実画素の集計を区別。",
+          "experiment": "同じ3色を70/25/5と25/70/5で比較。数値は見本であり推奨値ではない。"
+        },
+        {
+          "id": "color.function",
+          "ja": "色の役割",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "color.function.base",
+              "ja": "基調"
+            },
+            {
+              "id": "color.function.accent",
+              "ja": "強調"
+            },
+            {
+              "id": "color.function.qualitative",
+              "ja": "分類"
+            },
+            {
+              "id": "color.function.sequential",
+              "ja": "順序"
+            },
+            {
+              "id": "color.function.diverging",
+              "ja": "基準からの差"
+            }
+          ],
+          "distinction": "分類には大小の意味を与えず、順序には方向を、発散型には意味のある中立点を持たせる。後三者は情報可視化からの応用。",
+          "experiment": "同じカテゴリに同じ色を再利用。色を消した状態で文字や形から種別が分かるか。"
+        },
+        {
+          "id": "color.context",
+          "ja": "周囲との相互作用",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "color.context.adjacent",
+              "ja": "隣接"
+            },
+            {
+              "id": "color.context.isolated",
+              "ja": "隔離"
+            },
+            {
+              "id": "color.context.surround",
+              "ja": "囲み"
+            },
+            {
+              "id": "color.context.overlay",
+              "ja": "重ね"
+            }
+          ],
+          "distinction": "同一の色でも周囲で違って見える場合と、透過合成で実画素そのものが変わる場合を切り分ける。",
+          "experiment": "中央の2色を同じHEXで固定。囲む背景だけを変え、中央の画素値も照合。"
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "no": 13,
+      "ja": "文字と図像",
+      "en": "Image–Type Relations",
+      "definition": "図像と文字の位置、意味、どちらが情報を担うかを分けて記録。バルトの投錨と中継を出発点に、制作時の選択肢を追加した。",
+      "boundary": "13と06。文字が絵になる役割は06。文字が写真の意味を限定したり補ったりする関係は13。",
+      "sources": [
+        "17",
+        "18",
+        "S10",
+        "S14",
+        "S19"
+      ],
+      "groups": [
+        {
+          "id": "image.layout",
+          "ja": "図と字の配置",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "image.layout.type-only",
+              "ja": "文字のみ"
+            },
+            {
+              "id": "image.layout.juxtaposition",
+              "ja": "併置"
+            },
+            {
+              "id": "image.layout.overlay",
+              "ja": "重畳"
+            },
+            {
+              "id": "image.layout.wrap",
+              "ja": "回り込み"
+            },
+            {
+              "id": "image.layout.inset",
+              "ja": "内包"
+            },
+            {
+              "id": "image.layout.interlock",
+              "ja": "相互貫入"
+            }
+          ],
+          "distinction": "位置関係を記録。重なっていても言葉の意味と図の意味が連動するとは限らない。",
+          "experiment": "同じ写真と見出しを横並びから重畳へ。認識を妨げる箇所を見る。"
+        },
+        {
+          "id": "image.semantics",
+          "ja": "意味の結び方",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "image.semantics.anchorage",
+              "ja": "解釈を絞る"
+            },
+            {
+              "id": "image.semantics.relay",
+              "ja": "補い合う"
+            },
+            {
+              "id": "image.semantics.redundancy",
+              "ja": "反復"
+            },
+            {
+              "id": "image.semantics.counterpoint",
+              "ja": "対立"
+            },
+            {
+              "id": "image.semantics.independent",
+              "ja": "無関係"
+            }
+          ],
+          "distinction": "多義的な図の解釈を語で絞るのが投錨。双方が違う情報を出して全体を作るのが中継。単なる言い換えは反復。",
+          "experiment": "空の椅子に「指定席」と「彼はまだ来ない」を交互に添え、読み取れた物語を比較。"
+        },
+        {
+          "id": "image.fusion",
+          "ja": "輪郭の統合",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "image.fusion.separate",
+              "ja": "分離"
+            },
+            {
+              "id": "image.fusion.substitution",
+              "ja": "字の置換"
+            },
+            {
+              "id": "image.fusion.mask",
+              "ja": "字形マスク"
+            },
+            {
+              "id": "image.fusion.shared-contour",
+              "ja": "輪郭共有"
+            },
+            {
+              "id": "image.fusion.double-image",
+              "ja": "二重像"
+            }
+          ],
+          "distinction": "oを太陽に替えるのは置換。oの内側だけ写真を見せるのはマスク。二重像には二つの認識が必要。",
+          "experiment": "Formのoを円形の写真に置換。語としても写真としても識別できるか尋ねる。"
+        },
+        {
+          "id": "image.reference",
+          "ja": "図解の対応",
+          "mode": "descriptor",
+          "options": [
+            {
+              "id": "image.reference.caption",
+              "ja": "隣接説明"
+            },
+            {
+              "id": "image.reference.leader",
+              "ja": "引出線"
+            },
+            {
+              "id": "image.reference.key",
+              "ja": "番号照合"
+            },
+            {
+              "id": "image.reference.legend",
+              "ja": "凡例"
+            },
+            {
+              "id": "image.reference.dimension",
+              "ja": "寸法"
+            }
+          ],
+          "distinction": "どの説明がどこに対応するかを示す。数値には単位・測定根拠を付け、装飾として架空の寸法を混ぜない。",
+          "experiment": "同じ図に番号と引出線を別々に使い、指定部位と説明を結ぶ時間を比較。"
+        },
+        {
+          "id": "image.dominance",
+          "ja": "情報の依存先",
+          "mode": "choice",
+          "options": [
+            {
+              "id": "image.dominance.type-led",
+              "ja": "文字主導"
+            },
+            {
+              "id": "image.dominance.image-led",
+              "ja": "図主導"
+            },
+            {
+              "id": "image.dominance.interdependent",
+              "ja": "相互依存"
+            },
+            {
+              "id": "image.dominance.redundant",
+              "ja": "代替可能"
+            }
+          ],
+          "distinction": "面積で判定せず、片側を隠したときに主旨を復元できるかで判断。",
+          "experiment": "図だけ、文だけ、両方の順で別々の人に見せ、伝わった内容を比較。"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "1": {
+      "title": "BCcampus · Grid systems",
+      "url": "https://www.opentextbc.ca/graphicdesign/open/download?type=pdf#page=88",
+      "access": "page"
+    },
+    "2": {
+      "title": "Getty · Principles of Design",
+      "url": "https://www.getty.edu/education/teachers/building_lessons/principles_design.pdf#page=1",
+      "access": "page"
+    },
+    "3": {
+      "title": "Nielsen Norman Group · Visual Design Principles",
+      "url": "https://media.nngroup.com/media/articles/attachments/Principles_Visual_Design-A4.pdf#page=1",
+      "access": "page"
+    },
+    "4": {
+      "title": "Rosenholtz et al. · Measuring visual clutter",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18217832/",
+      "access": "page"
+    },
+    "5": {
+      "title": "Castelhano et al. · Viewing task and eye movement",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19757945/",
+      "access": "excerpt"
+    },
+    "6": {
+      "title": "Microsoft OpenType · slnt",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/otspec184/dvaraxistag_slnt",
+      "access": "page"
+    },
+    "7": {
+      "title": "Adobe · Kerning and tracking",
+      "url": "https://helpx.adobe.com/indesign/desktop/format-and-style-text/tabs-indents-and-spacing/about-kerning-and-tracking.html",
+      "access": "page"
+    },
+    "8": {
+      "title": "W3C · 日本語組版処理の要件",
+      "url": "https://www.w3.org/TR/jlreq/",
+      "access": "page"
+    },
+    "9": {
+      "title": "BCcampus · Typography",
+      "url": "https://www.opentextbc.ca/graphicdesign/open/download?type=pdf#page=66",
+      "access": "page"
+    },
+    "10": {
+      "title": "MDN · SVGTransform matrix",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/SVGTransform/matrix",
+      "access": "page"
+    },
+    "11": {
+      "title": "Blender · Cameras",
+      "url": "https://docs.blender.org/manual/en/5.4/render/cameras.html",
+      "access": "excerpt"
+    },
+    "12": {
+      "title": "OpenStax · Depth perception",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Psychology-OP.pdf#page=173",
+      "access": "page"
+    },
+    "13": {
+      "title": "Blender · Principled BSDF",
+      "url": "https://docs.blender.org/manual/en/5.1/render/shader_nodes/shader/principled.html",
+      "access": "excerpt"
+    },
+    "14": {
+      "title": "Blender · Light Objects",
+      "url": "https://docs.blender.org/manual/ja/3.0/render/lights/light_object.html",
+      "access": "excerpt"
+    },
+    "15": {
+      "title": "W3C · CSS Color 4",
+      "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261009/",
+      "access": "page"
+    },
+    "16": {
+      "title": "ColorBrewer · Color schemes",
+      "url": "https://colorbrewer2.org/learnmore/schemes.html",
+      "access": "page"
+    },
+    "17": {
+      "title": "Roland Barthes · Rhetoric of the Image",
+      "url": "https://pages.ucsd.edu/~bgoldfarb/cocu108/data/texts/barthes_rhetoric_of.pdf#page=6",
+      "access": "page"
+    },
+    "18": {
+      "title": "Cooper Hewitt · How Posters Work / Works",
+      "url": "https://www.cooperhewitt.org/wp-content/uploads/2015/02/Final-How-Posters-Work-Release-6-18-15.pdf#page=2",
+      "access": "page"
+    },
+    "20": {
+      "title": "Adobe · Baseline grid",
+      "url": "https://helpx.adobe.com/uk/indesign/desktop/layout-and-grid-tools/grids/use-a-baseline-grid.html",
+      "access": "page"
+    },
+    "21": {
+      "title": "Microsoft OpenType · fvar",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/otspec180/fvar",
+      "access": "page"
+    },
+    "22": {
+      "title": "Adobe · Pathfinder",
+      "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
+      "access": "page"
+    },
+    "23": {
+      "title": "Blender · Geometry",
+      "url": "https://docs.blender.org/manual/ja/latest/modeling/curves/properties/geometry.html",
+      "access": "excerpt"
+    },
+    "24": {
+      "title": "Adobe · Leading",
+      "url": "https://helpx.adobe.com/in_hi/indesign/desktop/format-and-style-text/character-formatting/adjust-line-spacing-with-leading.html",
+      "access": "page"
+    },
+    "25": {
+      "title": "Adobe · Repeat patterns",
+      "url": "https://helpx.adobe.com/illustrator/desktop/paint-and-fill/create-and-edit-patterns/repeat-patterns-overview.html",
+      "access": "page"
+    },
+    "27": {
+      "title": "Adobe · Margins",
+      "url": "https://helpx.adobe.com/indesign/desktop/create-and-organize-pages/create-documents/change-document-setup.html",
+      "access": "page"
+    },
+    "29": {
+      "title": "Adobe · Envelopes",
+      "url": "https://helpx.adobe.com/ca/illustrator/desktop/manage-objects/reshape-transform-objects/edit-the-contents-of-envelopes.html",
+      "access": "excerpt"
+    },
+    "30": {
+      "title": "Princeton · Taxonomy of Projections",
+      "url": "https://www.cs.princeton.edu/courses/archive/fall00/cs426/lectures/pipeline/pipeline.pdf#page=12",
+      "access": "excerpt"
+    },
+    "32": {
+      "title": "Three.js · MeshPhysicalMaterial",
+      "url": "https://archive.threejs.org/docs/api/en/materials/MeshPhysicalMaterial.html",
+      "access": "excerpt"
+    },
+    "33": {
+      "title": "PBRT · Area Lights",
+      "url": "https://www.pbr-book.org/4ed/Light_Sources/Area_Lights",
+      "access": "excerpt"
+    },
+    "34": {
+      "title": "Three.js · ExtrudeGeometry",
+      "url": "https://archive.threejs.org/docs/api/en/geometries/ExtrudeGeometry.html",
+      "access": "excerpt"
+    },
+    "35": {
+      "title": "Adobe · Type on a path",
+      "url": "https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/create-type-on-a-path.html",
+      "access": "excerpt"
+    },
+    "36": {
+      "title": "BCcampus · Negative space",
+      "url": "https://www.opentextbc.ca/graphicdesign/open/download?type=pdf#page=60",
+      "access": "excerpt"
+    },
+    "S3": {
+      "title": "MoMA · Hannah Höch, Watched",
+      "url": "https://www.moma.org/collection/works/38825",
+      "access": "phase02"
+    },
+    "S4": {
+      "title": "Letterform Archive · Inside Offset",
+      "url": "https://exhibitions.letterformarchive.org/bauhaus/walkthroughs/inside-offset-two-experimental-bauhaus-alphabets",
+      "access": "phase02"
+    },
+    "S6": {
+      "title": "Letterform Archive · Legacies of Swiss Style I",
+      "url": "https://letterformarchive.org/news/legacies-of-swiss-style-tyografische-monatsblatter/",
+      "access": "phase02"
+    },
+    "S7": {
+      "title": "Letterform Archive · Legacies of Swiss Style II",
+      "url": "https://letterformarchive.org/news/from-the-collection-legacies-of-swiss-style-part-2-wolfgang-weingart/",
+      "access": "phase02"
+    },
+    "S9": {
+      "title": "Whitney · Robert Indiana, LOVE",
+      "url": "https://whitney.org/collection/works/1787",
+      "access": "phase02"
+    },
+    "S10": {
+      "title": "Poster House · Made in Japan（PDF）",
+      "url": "https://posterhouse.org/wp-content/uploads/2022/05/PH_Exh_MadeinJapan_Archive.pdf#page=20",
+      "access": "phase02"
+    },
+    "S12": {
+      "title": "MoMA · Information Landscapes",
+      "url": "https://www.moma.org/collection/works/199050?page=1",
+      "access": "phase02"
+    },
+    "S13": {
+      "title": "MIT · David Small, Information Landscapes（PDF内の節）",
+      "url": "https://acg.media.mit.edu/projects/thesis/DSThesis.pdf#page=25",
+      "access": "phase02"
+    },
+    "S14": {
+      "title": "Poetry Foundation · Concrete or Pattern Poetry",
+      "url": "https://www.poetryfoundation.org/education/glossary/concrete-poetry",
+      "access": "phase02"
+    },
+    "S15": {
+      "title": "Cooper Hewitt · Ellen Lupton, How Posters Work",
+      "url": "https://www.cooperhewitt.org/publications/how-posters-work/",
+      "access": "phase02"
+    },
+    "S16": {
+      "title": "Cooper Hewitt · 展示の14の切り口（PDF）",
+      "url": "https://www.cooperhewitt.org/wp-content/uploads/2015/02/How-Posters-Work-Release-2-10-15.pdf#page=1",
+      "access": "phase02"
+    },
+    "S17": {
+      "title": "Wagemans et al. · A Century of Gestalt Psychology I",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/",
+      "access": "phase02"
+    },
+    "S18": {
+      "title": "Albers Foundation · One Color Becomes Two ほか",
+      "url": "https://www.albersfoundation.org/learning/workshops",
+      "access": "phase02"
+    },
+    "S19": {
+      "title": "University of Reading · Christopher Burke, Isotype（PDF）",
+      "url": "https://centaur.reading.ac.uk/16340/1/IDJ-Burke2010.pdf#page=4",
+      "access": "phase02"
+    },
+    "S21": {
+      "title": "Letterform Archive · De-Centering the Latin Letter",
+      "url": "https://letterformarchive.org/news/de-centering-the-latin-letter-in-typography-education/",
+      "access": "phase02"
+    },
+    "S22": {
+      "title": "Jost Hochuli · Detail in Typography, p.7（抜粋PDF）",
+      "url": "https://jarrettfuller.com/Graphic-Design-Readings/PDF/hochuli-Jost-H-Detail-in-Typography%20scribd%20-%2064-page.pdf#page=7",
+      "access": "phase02"
+    }
+  },
+  "example": {
+    "presets": "BCDHI",
+    "settings": [
+      {
+        "target": "title",
+        "option": "scale.contrast.extreme",
+        "value": 8,
+        "unit": "body-height"
+      },
+      {
+        "target": "caption",
+        "option": "density.distribution.cluster",
+        "value": null,
+        "unit": null
+      },
+      {
+        "target": "page",
+        "option": "space.topology.continuous",
+        "value": null,
+        "unit": null
+      },
+      {
+        "target": "duplicate",
+        "option": "operation.affine.rotate",
+        "value": 12,
+        "unit": "deg"
+      },
+      {
+        "target": "caption",
+        "option": "image.reference.key",
+        "value": null,
+        "unit": null
+      }
+    ]
+  }
+}

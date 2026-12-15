@@ -1,0 +1,371 @@
+{
+  "phase": "03",
+  "status": "proposed",
+  "categories": [
+    {
+      "id": "01",
+      "name": "Swiss Grid & Geometry",
+      "count": 5
+    },
+    {
+      "id": "02",
+      "name": "Experimental Typography",
+      "count": 4
+    },
+    {
+      "id": "03",
+      "name": "Technical Editorial & Generative Forms",
+      "count": 8
+    },
+    {
+      "id": "04",
+      "name": "Parametric Relief & Layers",
+      "count": 5
+    },
+    {
+      "id": "05",
+      "name": "Optical Waves & Distortion",
+      "count": 7
+    },
+    {
+      "id": "06",
+      "name": "Fluid Gradients & Color Fields",
+      "count": 5
+    },
+    {
+      "id": "07",
+      "name": "Portrait & Graphic Collage",
+      "count": 5
+    },
+    {
+      "id": "08",
+      "name": "Fashion & Sports Advertising",
+      "count": 3
+    },
+    {
+      "id": "09",
+      "name": "Web & Brand Design",
+      "count": 6
+    },
+    {
+      "id": "10",
+      "name": "Neumorphic UI",
+      "count": 2
+    },
+    {
+      "id": "11",
+      "name": "Motion & Particles",
+      "count": 1
+    }
+  ],
+  "items": [
+    {
+      "ref": "R01",
+      "category": "03",
+      "feature": "蛍光色と透過リボン",
+      "presets": "BIJ"
+    },
+    {
+      "ref": "R02",
+      "category": "03",
+      "feature": "積層から粒子への遷移",
+      "presets": "IJ"
+    },
+    {
+      "ref": "R03",
+      "category": "03",
+      "feature": "等高線と立体曲面",
+      "presets": "IK"
+    },
+    {
+      "ref": "R04",
+      "category": "03",
+      "feature": "粒子と曲面の重なり",
+      "presets": "IJL"
+    },
+    {
+      "ref": "R05",
+      "category": "03",
+      "feature": "ねじれた積層体",
+      "presets": "BL"
+    },
+    {
+      "ref": "R06",
+      "category": "05",
+      "feature": "反復する紙のひだ",
+      "presets": "BJ"
+    },
+    {
+      "ref": "R07",
+      "category": "03",
+      "feature": "十字軸と淡い波",
+      "presets": "IK"
+    },
+    {
+      "ref": "R08",
+      "category": "03",
+      "feature": "積層曲面と図版番号",
+      "presets": "BIJ"
+    },
+    {
+      "ref": "R09",
+      "category": "05",
+      "feature": "赤い稜線と巨大文字",
+      "presets": "BJ"
+    },
+    {
+      "ref": "R10",
+      "category": "05",
+      "feature": "線画の歪みと凝縮書体",
+      "presets": "BG"
+    },
+    {
+      "ref": "R11",
+      "category": "06",
+      "feature": "半透明の色面",
+      "presets": "D"
+    },
+    {
+      "ref": "R12",
+      "category": "01",
+      "feature": "建築写真と段組",
+      "presets": "A"
+    },
+    {
+      "ref": "R13",
+      "category": "01",
+      "feature": "半円の反復",
+      "presets": "AE"
+    },
+    {
+      "ref": "R14",
+      "category": "05",
+      "feature": "文字を横切るひだ",
+      "presets": "BG"
+    },
+    {
+      "ref": "R15",
+      "category": "05",
+      "feature": "ガラスによる屈折",
+      "presets": "BKL"
+    },
+    {
+      "ref": "R16",
+      "category": "04",
+      "feature": "立体リボンと構造図",
+      "presets": "BIL"
+    },
+    {
+      "ref": "R17",
+      "category": "04",
+      "feature": "折り重なる帯",
+      "presets": "FIL"
+    },
+    {
+      "ref": "R18",
+      "category": "08",
+      "feature": "靴の広角パース",
+      "presets": "K"
+    },
+    {
+      "ref": "R19",
+      "category": "04",
+      "feature": "等高線状の高低差",
+      "presets": "FIL"
+    },
+    {
+      "ref": "R20",
+      "category": "04",
+      "feature": "溝と透過素材",
+      "presets": "FIL"
+    },
+    {
+      "ref": "R21",
+      "category": "07",
+      "feature": "顔と縦文字のマスク",
+      "presets": "BG"
+    },
+    {
+      "ref": "R22",
+      "category": "08",
+      "feature": "人物と煙の浮遊",
+      "presets": "K"
+    },
+    {
+      "ref": "R23",
+      "category": "08",
+      "feature": "靴の誇張と円環",
+      "presets": "K"
+    },
+    {
+      "ref": "R24",
+      "category": "03",
+      "feature": "発光する網点と座標",
+      "presets": "IJ"
+    },
+    {
+      "ref": "R25",
+      "category": "04",
+      "feature": "白い浮き彫り",
+      "presets": "HL"
+    },
+    {
+      "ref": "R26",
+      "category": "06",
+      "feature": "流体色面と分割見出し",
+      "presets": "BD"
+    },
+    {
+      "ref": "R27",
+      "category": "06",
+      "feature": "円弧と暖色の階調",
+      "presets": "D"
+    },
+    {
+      "ref": "R28",
+      "category": "09",
+      "feature": "線の波形を使ったWeb画面",
+      "presets": "DJ"
+    },
+    {
+      "ref": "R29",
+      "category": "09",
+      "feature": "線の波形を使ったWeb画面",
+      "presets": "DJ",
+      "identicalTo": "R28"
+    },
+    {
+      "ref": "R30",
+      "category": "05",
+      "feature": "青い線幅の変調",
+      "presets": "J"
+    },
+    {
+      "ref": "R31",
+      "category": "05",
+      "feature": "青い線幅の変調",
+      "presets": "J",
+      "identicalTo": "R30"
+    },
+    {
+      "ref": "R32",
+      "category": "10",
+      "feature": "淡色の立体コントロール",
+      "presets": "L"
+    },
+    {
+      "ref": "R33",
+      "category": "07",
+      "feature": "網点ポートレート",
+      "presets": "H"
+    },
+    {
+      "ref": "R34",
+      "category": "10",
+      "feature": "押し込みと浮き出し",
+      "presets": "L"
+    },
+    {
+      "ref": "R35",
+      "category": "07",
+      "feature": "人物と赤い数字",
+      "presets": "BH"
+    },
+    {
+      "ref": "R36",
+      "category": "07",
+      "feature": "人物の多重露光と色面",
+      "presets": "K"
+    },
+    {
+      "ref": "R37",
+      "category": "07",
+      "feature": "切り抜きと幾何図形",
+      "presets": "D"
+    },
+    {
+      "ref": "R38",
+      "category": "09",
+      "feature": "半透明タイルのブランド画面",
+      "presets": "DE"
+    },
+    {
+      "ref": "R39",
+      "category": "01",
+      "feature": "建築写真と段組",
+      "presets": "A"
+    },
+    {
+      "ref": "R40",
+      "category": "01",
+      "feature": "半円の反復",
+      "presets": "AE"
+    },
+    {
+      "ref": "R41",
+      "category": "01",
+      "feature": "朱の円と縦文字",
+      "presets": "BH"
+    },
+    {
+      "ref": "R42",
+      "category": "11",
+      "feature": "粒子で描く脳のアニメーション",
+      "presets": "J"
+    },
+    {
+      "ref": "R43",
+      "category": "02",
+      "feature": "文字の立体投影",
+      "presets": "BK"
+    },
+    {
+      "ref": "R44",
+      "category": "06",
+      "feature": "階調背景と線のロゴ",
+      "presets": "D"
+    },
+    {
+      "ref": "R45",
+      "category": "02",
+      "feature": "斜行する書体見本",
+      "presets": "BI"
+    },
+    {
+      "ref": "R46",
+      "category": "02",
+      "feature": "断片化した文字と余白",
+      "presets": "BG"
+    },
+    {
+      "ref": "R47",
+      "category": "06",
+      "feature": "色面をまたぐ折り構造",
+      "presets": "EK"
+    },
+    {
+      "ref": "R48",
+      "category": "02",
+      "feature": "黒地の分割文字",
+      "presets": "BG"
+    },
+    {
+      "ref": "R49",
+      "category": "09",
+      "feature": "淡い帯のヒーロー画面",
+      "presets": "KL"
+    },
+    {
+      "ref": "R50",
+      "category": "09",
+      "feature": "ガラス状の帯と見出し",
+      "presets": "KL"
+    },
+    {
+      "ref": "R51",
+      "category": "09",
+      "feature": "白い曲面のヒーロー画面",
+      "presets": "KL"
+    }
+  ]
+}

@@ -54,6 +54,7 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
+| 2026-12-15 | Poster Atlas | A〜L・13軸・67小分類・316候補と51点の分析 | [研究と索引](design-systems/visual-design/poster-studio/README.md) · [図版](spec/human/poster-studio/poster-atlas.html) · [辞典](spec/human/poster-studio/poster-atlas-phase03.html) | — |
 | 2026-12-13 | Swiss Color Kit 面積検証 | 同じ4色で3配分、40種類・縦横50点を比較 | [比較と実測](spec/human/color-distribution.html) | — |
 | 2026-12-13 | Swiss Palette Engine | スイスらしい配色を分布から作るエンジン（color-kit の swiss）。2023年以降の受賞作・最近のスイス・スタイルのサイト 98 件を足して作り直した（2026-12-13 18:20）。主色の色相・強い色の数・墨を選んで作り、らしさの点数と面積の割合・Color Studio 用と Form Kit 用のコピー。選んだ配色（作った案・参考の配色）を見本の組 10種（図形と文字の組。縦と横）・ポスター・図形・記事・画面の部品のタブで見られる。気に入った配色はこのブラウザに保存でき、全部消すボタン付き。抽象化した中身（面積・主色の使い方）も見られる | [`plugins/color-kit/swiss/index.html`](plugins/color-kit/swiss/index.html)（説明 [`plugins/color-kit/README.md`](plugins/color-kit/README.md)） | [開く](https://claude.ai/artifact/Pt4KBpSMiE3qn3EXYs5Aji) |
 | 2026-12-13 | Swiss Layouts（レイアウトの型） | 報告以外の HTML で選ぶ6つの型（記事・大余白・モジュール・巨大文字・左右分割・索引カード）。同じ中身・配色の切り替え・ランダム・ダーク | [`index.html`](templates/swiss-layouts/index.html)（AI 用 [`patterns.json`](templates/swiss-layouts/patterns.json)） | [開く](https://claude.ai/artifact/AGausRKRcVyuQQBicSwRGN) |
