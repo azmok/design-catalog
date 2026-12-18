@@ -603,7 +603,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 
 <section id="b">
 <h2>仕組み：全部を1本の値でつなぐ</h2>
-<p>見え方を決めるのは、ノードの見かけの大きさ <b>ρ（ロー）＝直径 ÷ 画面の短い辺</b> だけ。時間（アニメーションの経過）では決めない。だから途中で止めても、戻しても、同じ ρ なら同じ絵になる。</p>
+<p>見え方を決めるのは、ノードの見かけの大きさ <b>ρ（ロー）＝直径 ÷ 画面の短い辺</b> と祖先の大きさ・カメラ位置。時間では決めない。同じカメラ状態なら同じ絵になり、現在地の判定だけは直前の状態も使う。</p>
 <ol>
 <li><b>子が育つ。</b>親の ρ が 0.45 から 1.1 に上がるあいだに、子は親の芯（最終位置までの 22%）・小さめ（30%）から、最終の位置と大きさまで育つ。</li>
 <li><b>親が透ける。</b>子を持つ親は、ρ 0.6 から 1.6 で 14% の濃さまで薄くなり、背景として残る。さらに深く潜ると（ρ 3〜7）消える。</li>
@@ -611,7 +611,8 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li><b>同じ式を全部の段で。</b>子の位置と大きさは「親の半径を1とした値」で持ち、親の育ち具合を掛けてたどる。何段あっても、段ごとの作りは要らない。</li>
 <li><b>引けば逆にたどる。</b>引く処理は別に作らない。ρ が下がれば、子は親の芯へ縮み、親が濃く戻る。</li>
 </ol>
-<p>数学のフラクタル（どこを拡大しても同じ形が無限に出る）ではない。扱うのは段の数も子の数もばらばらな実データの木で、<b>同じ遷移を再帰的に使うから「フラクタルのように」感じる</b>。いちばん下の段（葉）では潜るのが止まる。階層・いまの段・パンくずは情報の決まり（<a href="abstraction-levels.html">抽象度の階段</a>）、ズーム・重なり合う切り替え・飛び方は動きの決まり（この型）として分けてある。</p>
+<p>数学的なフラクタルは異なる縮尺の自己相似性（近似・統計的なものも含む）が特徴。ここで扱うのは段の数も子の数もばらばらな有限の実データの木で、<b>同じ遷移を再帰的に使うから「フラクタルのように」感じる</b>。いちばん下の段（葉）では潜るのが止まる。階層・いまの段・パンくずは情報の決まり（<a href="abstraction-levels.html">抽象度の階段</a>）、ズーム・重なり合う切り替え・飛び方は動きの決まり（この型）として分けてある。</p>
+<div class="tbl" tabindex="0"><table><caption>独立して決める3つの設計軸</caption><thead><tr><th scope="col">軸</th><th scope="col">役割</th></tr></thead><tbody><tr><th scope="row">Semantic Zoom</th><td>拡大に応じて見える情報が変わる。</td></tr><tr><th scope="row">Recursive Spatial Navigation</th><td>有限の親子関係を各階層で同じ操作で探る。</td></tr><tr><th scope="row">Continuous transition</th><td>透明度・位置・大きさを連続変化させる。点群や自己相似の形は任意。</td></tr></tbody></table></div>
 <aside class="note"><b>1</b> 段の値は連続で出す。「段 2.37」は、2段目の中で3段目が 37% 育った状態。画面の中心にあるものをたどって数える。</aside>
 </section>
 
@@ -627,8 +628,9 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <tr><th scope="row">パンくず・Esc・Home</th><td>上の段・全体へ戻る</td></tr>
 <tr><th scope="row">動きの切り替え</th><td>飛ぶアニメーションの入れ切り。端末の「動きの軽減」は初期値にだけ使い、ボタンは常に出す</td></tr>
 </tbody></table></div>
+<p>通常は指やカーソルの下を固定する。最上位への最後の引きだけは全体の中心へ連続的に戻る。葉ではその葉自身の拡大上限で止まり、透明な要素は選択しない。パンくずと一覧はキーボードでも操作でき、階層の変更時に現在地を伝える。キャンセルされた入力はタップに変換しない。</p>
+<p>実データを入れるときは一意の ID と有限の親子関係を使い、循環や重複を検出する。カタログの taxonomy.json の全葉への移動と復帰を計算テストで検証した。</p>
 </section>
-
 <section id="d">
 <h2>いつ使うか</h2>
 <ul>
@@ -662,7 +664,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li>Charles &amp; Ray Eames（1977）『Powers of Ten』：同じ場所から 10 倍ずつ寄る・引くことで、入れ子の大きさを1本の連続した動きで見せた（<a href="https://www.loc.gov/exhibits/eames/science.html">米国議会図書館の展示</a>）。</li>
 <li>Shneiderman（1996）『The Eyes Have It』：Overview first, zoom and filter, then details-on-demand（<a href="https://drum.lib.umd.edu/items/155a868e-fb83-4115-9899-9187ea8c0498">UMD</a>）。</li>
 </ul>
-<p class="t-note">作成：クラやん（Claude Code）2026-12-19</p>
+<p class="t-note">作成：クラやん（Claude Code）2026-12-19 · 独立レビュー・追記：Gやん（Codex）2026-12-19</p>
 </section>
 </article></main>
 <script>{

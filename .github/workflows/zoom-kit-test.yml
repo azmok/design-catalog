@@ -1,0 +1,35 @@
+# zoom-kit の再帰階層・ブラウザ操作を確認する（Gやん / Codex 2026-12-19）
+name: zoom-kit-test
+on:
+  pull_request:
+    paths:
+      - 'plugins/zoom-kit/**'
+      - 'spec/ai/taxonomy.json'
+      - '.github/workflows/zoom-kit-test.yml'
+permissions:
+  contents: read
+jobs:
+  zoom-kit-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+          run_install: false
+      - name: Model and taxonomy tests
+        run: node --test plugins/zoom-kit/recursive-zoom.test.cjs
+      - name: Install browser test dependencies in a temporary directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/zoom-qa"
+          printf '{"private":true}\n' > "$RUNNER_TEMP/zoom-qa/package.json"
+          pnpm --dir "$RUNNER_TEMP/zoom-qa" add --save-exact playwright@1.62.1
+          pnpm --dir "$RUNNER_TEMP/zoom-qa" exec playwright install --with-deps chromium
+      - name: Browser interaction tests
+        env:
+          PLAYWRIGHT: ${{ runner.temp }}/zoom-qa/node_modules/playwright
+        run: node plugins/zoom-kit/check.cjs

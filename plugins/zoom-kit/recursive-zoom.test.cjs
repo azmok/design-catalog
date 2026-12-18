@@ -93,3 +93,81 @@ test('ズームの基準点：指の下の世界の点が動かない', () => {
   const v2 = z.zoomAt(v, 1.7, px, py)
   assert.ok(Math.abs(v2.cx + (px - W / 2) / v2.scale - wx) < 1e-9 && Math.abs(v2.cy + (py - H / 2) / v2.scale - wy) < 1e-9)
 })
+
+// Gやん (Codex independent review, 2026-12-19): uneven hierarchies and boundary cases.
+test('uneven tree: active shallow leaf stops at its own limit', () => {
+  const z = RZ.create(RZ.layout(mk('root', [mk('shallow'), mk('deep', [mk('b', [mk('c', [mk('d')])])])])))
+  let v = z.frame(z.nodes.get('shallow'), 1.5, { w: W, h: H }); z.solve(v)
+  assert.equal(z.active.id, 'shallow')
+  for (let i = 0; i < 30; i++) { v = z.zoomAt(v, 1.4, W/2, H/2); z.solve(v) }
+  assert.ok(Math.abs(z.solve(v).get('shallow').rho - z.options.maxRho) < 1e-9)
+  const out = z.zoomAt(v, 0.9, W/2, H/2)
+  assert.ok(out.scale < v.scale)
+})
+
+test('root recovery: off-centre zoom-out restores a fully revealed centred overview', () => {
+  const z = RZ.create(sample())
+  let v = z.frame(z.nodes.get('A2'), 1.5, { w: W, h: H }); z.solve(v)
+  for (let i = 0; i < 100; i++) { v = z.zoomAt(v, 0.83, 20, 20); z.solve(v) }
+  assert.equal(z.active.id, 'root')
+  assert.equal(v.cx, z.root.x); assert.equal(v.cy, z.root.y)
+  assert.equal(z.solve(v).get('root').grow, 1)
+  assert.ok(z.solve(v).get('A').opacity > 0.99)
+})
+
+test('hit testing skips invisible and clipped nodes', () => {
+  const z = RZ.create(RZ.layout(mk('root', [mk('parent', [{id:'child',x:.75,y:0,r:.1}])])))
+  const p = z.nodes.get('parent')
+  const v = z.frame(p, 8, { w: W, h: H })
+  const s = z.solve(v)
+  assert.equal(s.get('parent').opacity, 0)
+  // A ring-parent with a small child leaves a blank area in the viewport.
+  assert.equal(z.pick(1, 1), null)
+})
+
+test('overlap prefers eligible child and keeps the existing eligible path', () => {
+  const tree = {id:'root',children:[
+    {id:'small',x:0,y:0,r:.1}, {id:'large',x:.1,y:0,r:.4}
+  ]}
+  const z = RZ.create(tree)
+  const v = {cx:0,cy:0,scale: H*1.5/(2*.4),w:W,h:H}
+  z.solve(v)
+  assert.equal(z.active.id, 'large')
+})
+
+test('invalid trees and invalid options fail predictably before navigation', () => {
+  const loop = mk('loop'); loop.children=[loop]
+  assert.throws(()=>RZ.layout(loop), /finite tree/)
+  assert.throws(()=>RZ.create(mk('root',[mk('same'),mk('same')])), /unique/)
+  assert.throws(()=>RZ.create({id:'root',children:[{id:'a',x:1,r:.5}]}), /inside parent/)
+  assert.throws(()=>RZ.create(mk('root'), {emerge:[1,1]}), /invalid range/)
+  assert.throws(()=>RZ.create(mk('root'), {exit:2}), /inconsistent/)
+})
+
+test('invalid gesture deltas do not corrupt the camera; fast pointer changes preserve finite values', () => {
+  const z=RZ.create(sample()), v=z.overview({w:W,h:H}); z.solve(v)
+  for(const k of [0,-1,Infinity,NaN]) assert.deepEqual(z.zoomAt(v,k,200,200),v)
+})
+
+test('real catalog taxonomy: every actual leaf can be entered and returned from', () => {
+  const tax = require('../../spec/ai/taxonomy.json')
+  const root = {id:'catalog',name:'Design Catalog',children:tax.pillars.map(p=>({
+    id:p.id,name:p.name,children:p.branches.map((b,i)=>({
+      id:p.id+'/'+i,name:b.name,children:(b.children||[]).map((g,j)=>({
+        id:p.id+'/'+i+'/'+j,name:g.name,children:(g.entries||[]).map((id,k)=>({id:p.id+'/'+i+'/'+j+'/'+k,name:id}))
+      }))
+    }))
+  }))}
+  const z=RZ.create(RZ.layout(root)), overview=z.overview({w:390,h:844})
+  const leaves=[...z.nodes.values()].filter(n=>!(n.children||[]).length)
+  assert.ok(leaves.length>20)
+  for(const n of leaves){
+    z.solve(overview)
+    const target=z.flight(overview,n).at(1)
+    z.solve(target)
+    assert.equal(z.active.id,n.id, 'enter '+n.id)
+    z.solve(z.flight(target,root).at(1))
+    assert.equal(z.active.id,root.id)
+  }
+  console.log('Taxonomy nodes:', z.nodes.size, 'leaves:', leaves.length)
+})

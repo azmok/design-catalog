@@ -54,11 +54,42 @@ fs.mkdirSync(shots, { recursive: true })
   for (let k = 0; k < 22; k++) { await pinch(195, 422, 220, 90); seq.push(await st()) }
   pin.outPath = [...new Set(seq.slice(22).map(s => s.active))]; pin.final = seq.at(-1)
   await p.screenshot({ path: path.join(shots, 'pinch-end.png') })
+  // Codex review: reduced motion is only the initial preference; keyboard and controls remain usable.
+  const reduced = await b.newContext({ viewport:{width:390,height:844}, reducedMotion:'reduce',hasTouch:true })
+  const rp = await reduced.newPage()
+  rp.on('pageerror', e => errs.push('reduced ' + e.message))
+  await rp.goto(url)
+  await rp.waitForFunction(() => window.rz && rz.z.active.id === 'root' && document.querySelector('#kids button'))
+  const checks = []
+  if (await rp.locator('#motion').getAttribute('aria-pressed') !== 'false') checks.push('reduced motion initial setting')
+  await rp.locator('#kids button').first().focus()
+  await rp.keyboard.press('Enter')
+  await rp.waitForFunction(() => rz.z.active.id === 'atlas' && document.activeElement?.getAttribute('aria-current') === 'location')
+  if (await rp.evaluate(() => rz.flying)) checks.push('reduced motion should not fly')
+  await rp.keyboard.press('Home')
+  await rp.waitForFunction(() => rz.z.active.id === 'root')
+  await rp.locator('#motion').click()
+  await rp.locator('#kids button').first().click()
+  await rp.waitForFunction(() => rz.flying)
+  await rp.locator('#motion').click()
+  if (await rp.evaluate(() => rz.flying)) checks.push('motion toggle did not stop flight')
+  await rp.keyboard.press('Home')
+  await rp.waitForFunction(() => rz.z.active.id === 'root')
+  await rp.locator('#lang').click()
+  if (await rp.locator('#in').getAttribute('aria-label') !== 'Zoom in') checks.push('translated a11y name')
+  // Actual CDP pointer cancel: a cancelled touch cannot enter a node.
+  const rc = await reduced.newCDPSession(rp)
+  const at = await rp.evaluate(() => { const s=rz.z.solve(rz.view).get('atlas'); return {x:s.sx,y:s.sy} })
+  await rc.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...at,id:1}]})
+  await rc.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]})
+  if (await rp.evaluate(() => rz.flying || rz.z.active.id !== 'root')) checks.push('cancelled pointer entered node')
+  await reduced.close()
   await b.close()
-  const bad = []
+  const bad = [...checks]
   for (const r of out) {
     if (r.overflow.length) bad.push(`${r.name}: はみ出し ${r.overflow.join(', ')}`)
     if (r.overview.active !== 'root' || r.home.active !== 'root') bad.push(`${r.name}: 全体に戻らない`)
+    if (r.wheelIn.active === 'root') bad.push(`${r.name}: ホイールの階層遷移不良`)
     if (r.afterTap?.active !== r.tapTarget) bad.push(`${r.name}: タップで入れない`)
     if (r.afterKid.chain.split('>').length !== 3) bad.push(`${r.name}: 一覧から入れない`)
   }

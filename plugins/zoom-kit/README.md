@@ -46,8 +46,16 @@ Node：`const RecursiveZoom = require('./recursive-zoom.js')`。
 ## 確かめ方
 
 ```sh
-node --test plugins/zoom-kit/recursive-zoom.test.cjs   # 計算の試験（9件）
+node --test plugins/zoom-kit/recursive-zoom.test.cjs   # 計算の試験（16件）
 node plugins/zoom-kit/check.cjs [画面写真の置き場所]      # 見本のブラウザ確認（Playwright・Chromium）
 ```
 
 `check.cjs` は 390px・1280px × ライト・ダークで、全体 → ホイールで寄る → 一覧から入る → 画面のタップで入る → 途中まで引く → Esc → Home と動かし、段・パンくず・はみ出し・エラーを見る。スマホ幅ではタッチのピンチ（CDP の `Input.dispatchTouchEvent`）だけで、いちばん下の段まで入って全体まで戻れることを見る。問題があれば終了コード 1。（2026-12-19 クラやん：どちらも通過）
+
+## 独立レビュー（Gやん・Codex、2026-12-19）
+
+- 情報の抽象度、再帰階層、動きは独立に設計する。数学的自己相似性は任意。
+- 一意の文字列 ID と有限の木を渡す。重複・循環・共有ノード・親からはみ出す幾何を拒否する。幾何は create 時に固定する。
+- 最上位の最後の引きは全体中心へ連続的に戻す。現在の葉の拡大上限、透明な要素の選択禁止、重なる候補の判定を追加。
+- 現行 taxonomy.json から実データを組み立て、130ノード・86葉すべての到達と復帰を確認（計算テスト）。
+- ブラウザの追加検証は Chromium 実体のある環境で行う。iPad/Safari 実機・実測 FPS は未確認。
