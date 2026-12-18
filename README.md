@@ -71,7 +71,7 @@ python scripts/validate.py
 |---|---|---|---|---|
 | 2026-12-18 | Dynamic Phase 04 | 波・スクロール・押下の比較。ファイルを開き、上部の「一覧」で選ぶ | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [検証結果](spec/human/progress/2026-12-18-motion-phase04.html) | — |
 | 2026-12-18 | Dynamic Phase 03 | 9×9の波を再生・停止し、中央から四隅への時間差を比べる。Phase 04 で操作を更新 | [Modular Wave](spec/human/motion/modular-wave.html) · [検証結果](spec/human/progress/2026-12-18-motion-phase03.html) | — |
-| 2026-12-18 | Swiss Form Kit（スイスデザイン SVG 24種） | 純粋幾何12種＋文字×図形レイアウト12種・10配色・日英・ダーク/ライト・文字編集・グリッド補助線・Raindrop/Pinterest照合フィルタ・SVG保存 | [`plugins/form-kit/swiss/index.html`](plugins/form-kit/swiss/index.html)（正本 [`swiss-forms.js`](plugins/form-kit/swiss/swiss-forms.js)・AI用 [`spec.json`](plugins/form-kit/swiss/spec.json)） | — |
+| 2026-12-18 | Swiss Form Kit（スイス＆あずま特選 SVG 34種） | 純粋図形17種＋文字×図形レイアウト17種・12配色・Raindrop/Pinterest特選10種タブ・日英・ダーク/ライト・文字編集・グリッド補助線・SVG保存 | [`plugins/form-kit/swiss/index.html`](plugins/form-kit/swiss/index.html)（正本 [`swiss-forms.js`](plugins/form-kit/swiss/swiss-forms.js)・AI用 [`spec.json`](plugins/form-kit/swiss/spec.json)） | — |
 | 2026-12-18 | Dynamic Phase 02 | B11 の波を3地点で比べる静止図。デモ実装前の設計資料 | [図入り仕様](spec/human/progress/2026-12-18-motion-phase02.html) · [判定条件](spec/human/progress/2026-12-18-motion-phase02.html#qa) | — |
 | 2026-12-15 | Poster Atlas | A〜L・13軸・67小分類・316候補と51点の分析 | [研究と索引](design-systems/visual-design/poster-studio/README.md) · [図版](spec/human/poster-studio/poster-atlas.html) · [辞典](spec/human/poster-studio/poster-atlas-phase03.html) | — |
 | 2026-12-13 | Swiss Color Kit 面積検証 | 同じ4色で3配分、40種類・縦横50点を比較 | [比較と実測](spec/human/color-distribution.html) | — |
