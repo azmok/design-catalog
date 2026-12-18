@@ -292,6 +292,7 @@ def discovery(browser):
         ('記事を読み終えたか',''),('task progress',''),('mark as read',''),('download progress',''),
         ('save button success',''),('読み込み中',''),('impression',''),('map zoom',''),
         ('順次表示','b11'),('記事の読了',''),('ボタンで送信',''),('article','e04'),
+        ('保存ボタンの押した感じ','c03'),('送信ボタンをタップ','c03'),('save button press','c03'),
     ]
     for locale in ['ja','en']:
         page=visit(browser,route='',locale=locale,viewport={'width':390,'height':844},

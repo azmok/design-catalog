@@ -540,7 +540,9 @@ function matchPurposes(raw) {
   const completion=['読了','読み終','読み切','完読','完了','作業進捗','作業の進捗','処理の進捗','タスクの進捗','task progress','completion','complete','completed','finished reading','read receipt','mark as read'];
   if (completion.some(term=>contains(q,term))) return {ids:[],hint:'completion'};
   const unavailable=['保存','送信','ダウンロード','アップロード','処理状況','通信','ロード中','読み込み','ローディング','loading','download','upload','saving','saved','save','submit','success'];
-  if (unavailable.some(term=>contains(q,term))) return {ids:[],hint:'outOfScope'};
+  // A press itself is covered even on a save or submit button. The result of saving is not.
+  const pressing=['押し','押す','押さ','押下','押せ','手応え','タップ','クリック','触れ','離す','離し','press','pressed','pressing','tap','click','release'];
+  if (unavailable.some(term=>contains(q,term)) && !pressing.some(term=>contains(q,term))) return {ids:[],hint:'outOfScope'};
   const matches=ids.filter(id=>{
     const item=purposes[id];
     return [id,item.title,...item.terms].some(term=>contains(q,term));
