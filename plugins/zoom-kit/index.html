@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>入れ子ズーム — Recursive Zoom</title>
 <meta name="description" content="ピンチ・ホイール・タップだけで、全体からいちばん下の段まで連続して潜り、同じ道を戻る見本（架空データ）">
-<meta name="author" content="クラやん（Claude Code）2026-12-19">
+<meta name="author" content="クラやん（Claude Code）・Gやん（Codex review）2026-12-19">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -72,7 +72,7 @@ footer.ui{left:0;right:0;bottom:0;padding:calc(var(--b)*2) calc(var(--b)*3);disp
 </header>
 <footer class="ui">
   <nav id="kids" aria-label="この中にあるもの"></nav>
-  <div class="gauge" aria-live="polite">
+  <div class="gauge">
     <div class="scale" id="ticks"></div>
     <div class="bar"><i id="fill"></i></div>
     <div class="ends"><span data-t="high">抽象度 高い</span><span><span data-t="level">段</span> <b id="lv">1.00</b></span><span data-t="low">低い</span></div>
@@ -81,7 +81,7 @@ footer.ui{left:0;right:0;bottom:0;padding:calc(var(--b)*2) calc(var(--b)*3);disp
     <button id="out" aria-label="引く">−</button><output id="mag">1.0×</output><button id="in" aria-label="寄る">+</button>
   </div>
 </footer>
-<p class="credit">クラやん · 2026-12-19 · zoom-kit</p>
+<p class="credit">クラやん · Gやん review · 2026-12-19</p>
 <p class="sr" id="live" aria-live="polite"></p>
 
 <script src="recursive-zoom.js"></script>
@@ -91,10 +91,10 @@ footer.ui{left:0;right:0;bottom:0;padding:calc(var(--b)*2) calc(var(--b)*3);disp
 const T = {
   ja: { kicker:'見本 · 架空データ', title:'入れ子ズーム', motion:'動き', theme:'ライト', themeOff:'ダーク', lang:'EN', high:'抽象度 高い', low:'低い', level:'段',
     levels:['全体','プロジェクト','モジュール','タスク','手順'], all:'全体', inside:'この中', leaf:'いちばん下の段', entered:'入った：' ,
-    steps:['調べる','試す','確かめる','出す'], step:'手順' },
+    steps:['調べる','試す','確かめる','出す'], step:'手順', canvas:'入れ子の空間。ピンチ・ホイールで潜る、タップで中に入る', crumbs:'いまの場所', kids:'この中にあるもの', zoomIn:'寄る', zoomOut:'引く' },
   en: { kicker:'Sample · fictional data', title:'Recursive Zoom', motion:'Motion', theme:'Light', themeOff:'Dark', lang:'日本語', high:'Abstract', low:'Concrete', level:'Level',
     levels:['All','Projects','Modules','Tasks','Steps'], all:'All', inside:'Inside', leaf:'Deepest level', entered:'Entered: ',
-    steps:['Research','Prototype','Review','Ship'], step:'Step' },
+    steps:['Research','Prototype','Review','Ship'], step:'Step', canvas:'Nested space. Pinch or wheel to zoom; tap to enter', crumbs:'Current location', kids:'Children', zoomIn:'Zoom in', zoomOut:'Zoom out' },
 }
 const PROJECTS = [
   ['atlas','Atlas',['Survey','Tiles','Labels','Search']],
@@ -111,10 +111,12 @@ function build(lang){
 
 // ---- 状態 ----
 const q = new URLSearchParams(location.search)
-let lang = q.get('lang') === 'en' ? 'en' : (localStorage.getItem('rz.lang') || 'ja')
-let light = localStorage.getItem('rz.light') === '1'
+const read = key => { try { return localStorage.getItem(key) } catch { return null } }
+const save = (key, value) => { try { localStorage.setItem(key, value) } catch {} }
+let lang = q.get('lang') === 'en' || read('rz.lang') === 'en' ? 'en' : 'ja'
+let light = read('rz.light') === '1'
 const prefersReduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-let motion = localStorage.getItem('rz.motion') ? localStorage.getItem('rz.motion') === '1' : !prefersReduce
+let motion = read('rz.motion') ? read('rz.motion') === '1' : !prefersReduce
 
 const canvas = document.getElementById('stage'), ctx = canvas.getContext('2d')
 let W = innerWidth, H = innerHeight, dpr = 1
@@ -154,6 +156,7 @@ let colors = []
 function readColors(){ colors = ['--l0','--l1','--l2','--l3','--l4'].map(css); colors.ink = css('--ink'); colors.mute = css('--mute'); colors.or = css('--or') }
 function draw(){
   states = z.solve(view)
+  if (!ctx) { ui(); return } // Canvas が使えなくても DOM の一覧・パンくずで探索できる
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, W, H)
   const list = [...states.values()].filter(s => s.opacity > 0.01 && s.onScreen && s.sr > 1.2).sort((a, b) => a.node.depth - b.node.depth)
@@ -182,16 +185,21 @@ function draw(){
     const fz = big ? 12 : Math.max(12, Math.min(20, 10 + s.sr / 12))
     ctx.font = `${chain.has(s.node) ? 600 : 500} ${fz}px "Inter Tight","Noto Sans JP",system-ui,sans-serif`
     const text = s.node.name, w = ctx.measureText(text).width
+    const kids = (s.node.children || []).length, labelFont = ctx.font
+    const countFont = `400 ${Math.max(10, fz * 0.6)}px "Inter Tight",system-ui,sans-serif`
+    const countText = kids && !big ? String(kids).padStart(2, '0') : ''
+    ctx.font = countFont
+    const countW = countText ? ctx.measureText(countText).width + 2 : 0
+    ctx.font = labelFont
     const x = s.sx - w / 2, y = big ? Math.max(top + fz + 8, s.sy - s.sr - 8) : s.sy + fz / 3
-    const rect = [x - 4, y - fz, w + 8, fz + 6]
-    if (y + 6 > bottom || y - fz < top || x + w < 0 || x > W) continue
+    const rect = [x - 4, y - fz * 1.5, w + countW + 8, fz * 1.5 + 6]
+    if (y + 6 > bottom || rect[1] < top || rect[0] < 0 || rect[0] + rect[2] > W) continue
     if (placed.some(r => r[0] < rect[0] + rect[2] && rect[0] < r[0] + r[2] && r[1] < rect[1] + rect[3] && rect[1] < r[1] + r[3])) continue
     placed.push(rect)
     ctx.globalAlpha = Math.min(1, s.opacity * 1.4)
     ctx.fillStyle = chain.has(s.node) && big ? colors.or : colors.ink
     ctx.fillText(text, x, y)
-    const kids = (s.node.children || []).length
-    if (kids && !big){ ctx.font = `400 ${Math.max(10, fz * 0.6)}px "Inter Tight",system-ui,sans-serif`; ctx.fillStyle = colors.mute; ctx.fillText(String(kids).padStart(2, '0'), x + w + 2, y - fz * 0.45) }
+    if (countText){ ctx.font = countFont; ctx.fillStyle = colors.mute; ctx.fillText(countText, x + w + 2, y - fz * 0.45) }
   }
   ctx.globalAlpha = 1
   ui()
@@ -208,11 +216,14 @@ function ui(){
   document.getElementById('mag').textContent = `${(view.scale / base).toFixed(view.scale / base < 10 ? 1 : 0)}×`
   if (a === lastActive && lastLang === lang) return
   lastActive = a; lastLang = lang
+  const focused = document.activeElement
+  const moveFocus = focused?.closest('#crumbs, #kids')
   const crumbs = document.getElementById('crumbs'); crumbs.textContent = ''
-  for (const n of z.chain){ const li = document.createElement('li'), b = document.createElement('button'); b.textContent = n.parent ? n.name : t.all; b.onclick = () => go(n); li.append(b); crumbs.append(li) }
+  for (const n of z.chain){ const li = document.createElement('li'), b = document.createElement('button'); b.textContent = n.parent ? n.name : t.all; b.onclick = () => go(n); if (n === a) b.setAttribute('aria-current', 'location'); li.append(b); crumbs.append(li) }
   const kids = document.getElementById('kids'); kids.textContent = ''
   if ((a.children || []).length){ for (const c of a.children){ const b = document.createElement('button'); b.textContent = c.name; b.onclick = () => go(c); kids.append(b) } }
   else { const s = document.createElement('span'); s.textContent = t.leaf; kids.append(s) }
+  if (moveFocus) crumbs.lastElementChild?.firstElementChild?.focus({ preventScroll: true })
   document.getElementById('live').textContent = t.entered + z.chain.map(n => n.parent ? n.name : t.all).join(' / ')
 }
 function texts(){
@@ -220,12 +231,14 @@ function texts(){
   document.documentElement.lang = lang
   for (const el of document.querySelectorAll('[data-t]')) if (t[el.dataset.t]) el.textContent = t[el.dataset.t]
   document.getElementById('theme').textContent = light ? t.themeOff : t.theme
+  for (const [id, key] of [['stage','canvas'],['crumbs','crumbs'],['kids','kids'],['in','zoomIn'],['out','zoomOut']]) document.getElementById(id).setAttribute('aria-label', t[key])
   document.getElementById('ticks').innerHTML = t.levels.map(l => `<b>${l}</b>`).join('')
 }
 
 // ---- 飛ぶ（クリック・タップ・パンくず・キー）。指で触ったら止まる ----
 function go(n){
   if (!n) return
+  z.solve(view) // 直前の入力が描画される前でも現在位置から飛ぶ
   const f = z.flight(view, n)
   if (!motion){ view = f.at(1); dirty = true; return }
   flying = { f, t0: performance.now() }
@@ -243,13 +256,12 @@ function loop(now){
 }
 
 // ---- 入力：ピンチ・ドラッグ・ホイール・タップ・キー ----
-const pts = new Map(); let gesture = null, downAt = null
+const pts = new Map(); let downAt = null
 function zoomAt(k, x, y){ view = z.zoomAt(view, k, x, y); dirty = true }
 function pan(dx, dy){ view = { ...view, cx: view.cx - dx / view.scale, cy: view.cy - dy / view.scale }; dirty = true }
 canvas.addEventListener('pointerdown', e => {
   stop(); canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY })
   downAt = pts.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null
-  gesture = null
 })
 canvas.addEventListener('pointermove', e => {
   const p = pts.get(e.pointerId); if (!p) return
@@ -269,7 +281,7 @@ canvas.addEventListener('pointermove', e => {
 function up(e){
   if (!pts.has(e.pointerId)) return
   pts.delete(e.pointerId)
-  if (downAt && pts.size === 0 && performance.now() - downAt.t < 350){
+  if (e.type === 'pointerup' && downAt && pts.size === 0 && performance.now() - downAt.t < 350){
     const n = z.pick(e.clientX, e.clientY)
     if (n && n !== z.active && !(z.active && isAncestor(n, z.active))) go(n)
     else if (!n && z.active.parent) { /* 何も無い所のタップは何もしない */ }
@@ -277,15 +289,16 @@ function up(e){
   downAt = null
 }
 const isAncestor = (a, b) => { for (let x = b.parent; x; x = x.parent) if (x === a) return true; return false }
-canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up)
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up)
 canvas.addEventListener('wheel', e => {
   e.preventDefault(); stop()
-  const k = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0016))
+  const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1)
+  const k = Math.exp(Math.max(-4, Math.min(4, -delta * (e.ctrlKey ? 0.012 : 0.0016))))
   zoomAt(k, e.clientX, e.clientY)
 }, { passive: false })
 let gs = 1
 addEventListener('gesturestart', e => { e.preventDefault(); stop(); gs = 1 })
-addEventListener('gesturechange', e => { e.preventDefault(); zoomAt(e.scale / gs, e.clientX || W / 2, e.clientY || H / 2); gs = e.scale })
+addEventListener('gesturechange', e => { e.preventDefault(); if (pts.size < 2) zoomAt(e.scale / gs, e.clientX ?? W / 2, e.clientY ?? H / 2); gs = e.scale })
 addEventListener('gestureend', e => e.preventDefault())
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return
@@ -300,10 +313,10 @@ addEventListener('keydown', e => {
 })
 document.getElementById('in').onclick = () => { stop(); zoomAt(1.35, W / 2, H / 2) }
 document.getElementById('out').onclick = () => { stop(); zoomAt(1 / 1.35, W / 2, H / 2) }
-document.getElementById('motion').onclick = (e) => { motion = !motion; e.currentTarget.setAttribute('aria-pressed', String(motion)); localStorage.setItem('rz.motion', motion ? '1' : '0') }
-document.getElementById('theme').onclick = () => { light = !light; localStorage.setItem('rz.light', light ? '1' : '0'); applyTheme() }
+document.getElementById('motion').onclick = (e) => { motion = !motion; if (!motion) stop(); e.currentTarget.setAttribute('aria-pressed', String(motion)); save('rz.motion', motion ? '1' : '0') }
+document.getElementById('theme').onclick = () => { light = !light; save('rz.light', light ? '1' : '0'); applyTheme() }
 document.getElementById('lang').onclick = () => {
-  lang = lang === 'ja' ? 'en' : 'ja'; localStorage.setItem('rz.lang', lang)
+  lang = lang === 'ja' ? 'en' : 'ja'; save('rz.lang', lang)
   // 同じ id のまま名前だけ入れ替える（位置と段は保つ）
   const fresh = build(lang), names = new Map(); (function w(n){ names.set(n.id, n.name); (n.children || []).forEach(w) })(fresh)
   for (const n of z.nodes.values()) n.name = names.get(n.id) || n.name
