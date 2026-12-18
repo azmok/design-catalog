@@ -13,7 +13,7 @@ const out = join(here, '..', 'spec.json');
 
 const spec = {
   id: 'swiss-form-kit',
-  name: 'Swiss Form Kit（スイスデザイン SVG コレクション 20種）',
+  name: 'Swiss Form Kit（スイスデザイン SVG コレクション 24種）',
   version: K.version,
   authored_by: 'おジェ (Antigravity)',
   authored_date: '2026-12-18',
@@ -29,16 +29,36 @@ const spec = {
     geometry: K.FORMS.filter((x) => x.category === 'geometry').length,
     layout: K.FORMS.filter((x) => x.category === 'layout').length,
     presets: Object.keys(K.PRESETS).length,
+    from_azuma_refs: K.FORMS.filter((x) => x.raindrop || x.pinterest).length,
   },
   tokens: {
     keys: ['paper', 'ink', 'primary', 'secondary', 'accent', 'mute', 'hair'],
     presets: K.PRESETS,
   },
   sources_researched: [
+    'Raindrop MCP (api.raindrop.io/rest/v2/ai/mcp): 57 bookmarks / 43 tags reviewed (7 key design references attached below)',
+    'Pinterest public design boards (jp.pinterest.com/indexlove/_profile/): de_swiss, de_abstractgraphic, de_topology, de_duo, de_ja_mag, de_fav',
     'Pinterest MCP (sunkimk/pinterest-mcp): Josef Müller-Brockmann Beethoven/Strawinsky/Musica Viva, Tristan Cognet, Lunar Opulence, STILL Neo-Swiss, Swiss Manifesto Quad, Bauhaus Elements',
     'Awwwards MCP (INSANE0777/Awwwards-mcp): The Content Architecture (SOTD Dec 2026), booleanSequence, Brutalism/Minimal collections',
     'Web / History: swissstyleposters.com Composition Library, Poster House The Swiss Grid, Richard Paul Lohse, Armin Hofmann, Karl Gerstner, Wim Crouwel',
     'Repository references: design-systems/visual-design/favorite-forms/references/F07-F10, Poster Atlas taxonomy',
+  ],
+  raindrop_refs: [
+    { id: '1955017955', ref: 'rikoutaku.work/about' },
+    { id: '1787370724', ref: 'marijanapav.com/stamps' },
+    { id: '1787362351', ref: 'contentarchitecture.dev' },
+    { id: '1787371006', ref: 'sanrita.ca/en' },
+    { id: '1668360679', ref: 'malvah.co/studio' },
+    { id: '1652559318', ref: 'dentsulab.tokyo/en/about/' },
+    { id: '1860374754', ref: 'marioroudil.com' },
+  ],
+  pinterest_boards: [
+    { board: 'de_swiss', url: 'https://www.pinterest.com/indexlove/de_swiss/' },
+    { board: 'de_abstractgraphic', url: 'https://www.pinterest.com/indexlove/de_abstractgraphic/' },
+    { board: 'de_topology', url: 'https://www.pinterest.com/indexlove/de_topology/' },
+    { board: 'de_duo', url: 'https://www.pinterest.com/indexlove/de_duo/' },
+    { board: 'de_ja_mag', url: 'https://www.pinterest.com/indexlove/de_ja_mag/' },
+    { board: 'de_fav', url: 'https://www.pinterest.com/indexlove/de_fav/' },
   ],
   forms: K.FORMS.map(({ render, ...meta }) => meta),
   rules: [

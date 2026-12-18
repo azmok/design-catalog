@@ -1,58 +1,105 @@
-# Swiss Form Kit — スイスデザイン SVG コレクション（20種）
+# Swiss Form Kit (`plugins/form-kit/swiss/`)
 
-> おジェ（Antigravity）・2026-12-18。既存の `plugins/form-kit/form-kit.js` を壊さず、`kits-plan.md` の将来構造に沿って `plugins/form-kit/swiss/` に独立新設。
+スイスデザイン（International Typographic Style）の図形・タイポグラフィ構図をゼロ依存の純 SVG で生成する独立モジュール。既存の [`plugins/form-kit/form-kit.js`](../form-kit.js) には手を触れず、後方互換を保ったまま別モジュールとして運用する。
 
-スイス・モダニズム（International Typographic Style）の巨匠（Josef Müller-Brockmann・Richard Paul Lohse・Armin Hofmann・Karl Gerstner・Wim Crouwel）の数理造形と、Pinterest MCP・Awwwards MCP（SOTD 2026）・既存カタログ参照（F07〜F10）から再設計した **20種の純粋 SVG コレクション**。
+- **Version**: `1.1.0`
+- **Maintainer**: おジェ (Antigravity) · 2026-12-18
+- **Specimen UI**: [`index.html`](index.html)
+- **Single Source of Truth**: [`swiss-forms.js`](swiss-forms.js)
+- **AI Spec**: [`spec.json`](spec.json)（`tools/export-spec.mjs` で自動生成）
 
-- 見本帳（人間用）：[`index.html`](index.html)（日英切替・ライト/ダーク・8配色・文字ライブ編集・グリッド補助線・SVGコピー／`.svg`保存）
-- 正本コード：[`swiss-forms.js`](swiss-forms.js)（依存なし・`window.SwissFormKit` / CommonJS 両対応）
-- AI 用データ：[`spec.json`](spec.json)（`node plugins/form-kit/swiss/tools/export-spec.mjs` で正本から自動生成）
+---
 
-## 構成（計20種）
+## ファイル構成
 
-### Part A：純粋スイス幾何・構造図形（01–10）
+| ファイル | 役割 |
+|---|---|
+| `swiss-forms.js` | 全 24 種 SVG ジェネレーター + 10 配色プリセット + コントラスト補助関数（UMD / CommonJS / `window.SwissFormKit`） |
+| `index.html` | ブラウザ確認用スペックシート（10 配色切替・Raindrop/Pinterest 照合フィルタ・日英切替・Light/Dark・文字リアルタイム編集・グリッド補助線・SVG コピー/保存） |
+| `spec.json` | AI・他アプリ向けの機械可読メタ仕様（`export-spec.mjs` から自動書き出し） |
+| `tools/export-spec.mjs` | `spec.json` の再生成および `--check` 整合性検証 |
+| `test.mjs` | Node 組み込みテストランナーによる構造・240 通りのレンダリング・XSS エスケープ検証 |
 
-| No | ID | 名前 | 主な造形原理 |
-|---|---|---|---|
-| 01 | `beethoven-arcs` | 等比同心円弧 | 1:2:4:8:16 等比数列・11.25°モジュール・画面外中心 |
-| 02 | `musica-viva-bars` | 斜交ダイナミック・バー | 45°斜交軸・階段状カットエッジ・大余白 |
-| 03 | `lunar-phases` | 満ち欠けモジュラー円弧 | 直径完全一致・極細スリット・位相リズム |
-| 04 | `truchet-ribbons` | 多重同心トルシェ・リボン | 4重同心1/4円弧・白スリット連結・非対称の抜け |
-| 05 | `lohse-vortex` | 系統的回転正方形 | 内接縮小比 `1/(cosθ+sinθ)`・一定角ステップ |
-| 06 | `gestalt-cutout` | ゲシュタルト切欠き円 | 見えない中央黄金矩形・図と地の反転・閉合 |
-| 07 | `split-inversion` | 境界反転コンポジション | 断ち落とし大円・境界線上での色反転・1px十字線 |
-| 08 | `halftone-field` | 数理ハーフトーン勾配 | 客観的ドット成長曲線・閾値2色切替 |
-| 09 | `kinetic-slits` | 等差スリット波動 | 連続バー幅変調・単色＋1帯アクセント |
-| 10 | `quarter-op-grid` | クォーター・オプティカル格子 | 2トーン格子・1/4円連続結合・回転ルール |
+---
 
-### Part B：文字×図形レイアウト構図（11–20）
+## v1.1.0 の調査ソース
 
-| No | ID | 名前 | 主な造形原理 |
-|---|---|---|---|
-| 11 | `zurich-grid-poster` | チューリッヒ・グリッドポスター | 4段非対称グリッド・タイト行間見出し・スイスクロス |
-| 12 | `simplicity-arcs-type` | 巨大半円×全幅タイポ | 上部45%半円モジュール・深い余白・下端ビッグタイポ |
-| 13 | `kelman-visible-grid` | 可視ベースライン＆モジュール罫 | 8uベースライン罫・4×6赤モジュール枠・L字色面 |
-| 14 | `strawinsky-diagonal` | 斜交軸タイポグラフィ | 28°斜交直交グリッド・軸線吸着見出し・同角度情報表 |
-| 15 | `orbit-type-split` | 同心軌道タイポ分割 | Awwwards SOTD 2026着想・明暗2分割・同心円textPath |
-| 16 | `quad-specimen-sheet` | 4象限標本シート | 1px黒枠4象限標本・黄金比・4連番号カード |
-| 17 | `still-bleed-poster` | ネオスイス断ち落とし構図 | 対角断ち落とし大円・最終行色強調・境界色反転円 |
-| 18 | `beethoven-analysis-plate` | 数理幾何学・解析図版 | 赤コンストラクション線・11.25°放射目盛り・比率注釈 |
-| 19 | `macro-numeral-index` | 超巨大数字×多段索引 | スケール対比12:1・巨大数字クロップ・構造テーブル |
-| 20 | `monogram-tile-system` | モノグラム格子システム | 3×4セル1字構成・反転塗り＋幾何記号挿入 |
+1. **Raindrop MCP**（`api.raindrop.io/rest/v2/ai/mcp`）: ブックマーク 57 件 / 43 タグを確認し、実サイトの造形・組版構造 7 件（`1955017955` rikoutaku.work/about、`1787370724` marijanapav.com/stamps、`1787362351` contentarchitecture.dev、`1787371006` sanrita.ca/en、`1668360679` malvah.co/studio、`1652559318` dentsulab.tokyo/en/about/、`1860374754` marioroudil.com）を参照。
+2. **Pinterest 公開デザインボード**（`jp.pinterest.com/indexlove/_profile/` のデザイン系 6 ボードのみ）: `de_swiss`、`de_abstractgraphic`、`de_topology`、`de_duo`、`de_ja_mag`、`de_fav`。
+3. **Awwwards / Pinterest MCP & 歴史的参照**: Josef Müller-Brockmann、Richard Paul Lohse、Armin Hofmann、Wim Crouwel、Awwwards SOTD 2026（`The Content Architecture` 等）。
 
-## 使い方
+---
+
+## コレクション一覧（全 24 種 = 12 Geometry + 12 Layout）
+
+### Part A — 純粋スイス幾何・構造図形（12 種）
+
+| No | ID | 日本語名 | English Name | Ref |
+|---|---|---|---|---|
+| 01 | `beethoven-arcs` | 等比同心円弧 | Beethoven Ratio Arcs | — |
+| 02 | `musica-viva-bars` | 斜交ダイナミック・バー | Oblique Rhythm Bars | — |
+| 03 | `lunar-phases` | 満ち欠けモジュラー円弧 | Zero-Gap Lunar Matrix | — |
+| 04 | `truchet-ribbons` | 多重同心トルシェ・リボン | Polyphonic Truchet Weave | — |
+| 05 | `lohse-vortex` | 系統的回転正方形 | Lohse Systematic Vortex | — |
+| 06 | `gestalt-cutout` | ゲシュタルト切欠き円 | Negative Closure Cutout | Pinterest |
+| 07 | `split-inversion` | 境界反転コンポジション | Neo-Swiss Split Inversion | — |
+| 08 | `halftone-field` | 数理ハーフトーン勾配 | Objective Halftone Ramp | — |
+| 09 | `kinetic-slits` | 等差スリット波動 | Optical Slit Modulation | — |
+| 10 | `quarter-op-grid` | クォーター・オプティカル格子 | Swiss Quarter Panels | — |
+| 11 | `field-sphere-waves` | スイス・ウェーブ帯場 | Field Sphere Optical Waves | Raindrop / Pinterest |
+| 12 | `topology-ribbon-mesh` | トポロジー・リボンメッシュ | Parametric Ruled Mesh | Raindrop / Pinterest |
+
+### Part B — 文字×図形レイアウト構図（12 種）
+
+| No | ID | 日本語名 | English Name | Ref |
+|---|---|---|---|---|
+| 13 | `zurich-grid-poster` | チューリッヒ・グリッドポスター | Zürich 4-Col Grid Poster | Pinterest |
+| 14 | `simplicity-arcs-type` | 巨大半円×全幅タイポ | Simplicity Arcs & Giant Type | Pinterest |
+| 15 | `kelman-visible-grid` | 可視ベースライン＆モジュール罫 | Visible Baseline Grid System | — |
+| 16 | `strawinsky-diagonal` | 斜交軸タイポグラフィ | Oblique Axis Typography (28°) | — |
+| 17 | `orbit-type-split` | 同心軌道タイポ分割 | Awwwards Concentric Orbit Split | Raindrop |
+| 18 | `quad-specimen-sheet` | 4象限標本シート | Swiss Manifesto Quad Sheet | — |
+| 19 | `still-bleed-poster` | ネオスイス断ち落とし構図 | Neo-Swiss Bleed & Invert Poster | — |
+| 20 | `beethoven-analysis-plate` | 数理幾何学・解析図版 | Geometric Analysis Plate | — |
+| 21 | `macro-numeral-index` | 超巨大数字×多段索引 | Macro Numeral & Micro Index | — |
+| 22 | `monogram-tile-system` | モノグラム格子システム | Crouwel / Vignelli Letter Grid | — |
+| 23 | `fade-stack-editorial` | 段階フェード・スタック組版 | Gradated Editorial Stack | Raindrop / Pinterest |
+| 24 | `utilitarian-edge-grid` | エッジ計数マニフェスト | Utilitarian Edge Tension | Raindrop / Pinterest |
+
+---
+
+## カラープリセット（全 10 種）
+
+`zurich-red` · `international-mono` · `tonhalle-blue` · `basel-ochre` · `riso-federal` · `bauhaus-triad` · `nocturne-swiss` · `emerald-signal` · `cobalt-sphere` · `volcanic-acid`
+
+---
+
+## JavaScript API
 
 ```js
-const svg = SwissFormKit.render('beethoven-arcs', {
-  tokens: SwissFormKit.PRESETS['zurich-red'],
-  seed: 2,
+// Browser: window.SwissFormKit / Node: require('./swiss-forms.js')
+const svg = SwissFormKit.render('field-sphere-waves', {
+  w: 600,
+  h: 750,
+  tokens: SwissFormKit.PRESETS['cobalt-sphere'],
+  seed: 3,
+  title: 'SWISS GRID',
+  subtitle: 'Modular geometry and objective proportion',
+  kicker: 'ZÜRICH · 1955–2026',
+  number: '11',
   gridOverlay: false,
 });
 ```
 
-## 検証
+---
 
-```sh
+## 検証・再生成コマンド
+
+```bash
+# spec.json の再生成と整合チェック
+node plugins/form-kit/swiss/tools/export-spec.mjs
 node plugins/form-kit/swiss/tools/export-spec.mjs --check
+
+# ユニットテスト実行（24種×10配色=240パターン・XSS・未知ID）
 node --test plugins/form-kit/swiss/test.mjs
 ```
