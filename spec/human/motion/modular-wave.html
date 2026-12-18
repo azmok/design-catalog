@@ -54,7 +54,7 @@ label,#position,#state{font-weight:700}
 #percent{font-size:clamp(2.8rem,5vw,4.75rem);font-weight:700;letter-spacing:-.06em;line-height:1.07}
 #percent small{font-size:.56em;letter-spacing:-.04em;margin-left:.06em}
 #clock{color:var(--sub);font-size:.9rem;letter-spacing:.02em}
-input{display:block;width:100%;height:46px;appearance:none;-webkit-appearance:none;background:transparent;margin:0;--fill:0%;--track:linear-gradient(to right,var(--accent) var(--fill),var(--line) var(--fill));touch-action:pan-y pinch-zoom}
+input[type=range]{display:block;width:100%;height:46px;appearance:none;-webkit-appearance:none;background:transparent;margin:0;--fill:0%;--track:linear-gradient(to right,var(--accent) var(--fill),var(--line) var(--fill));touch-action:pan-y pinch-zoom}
 input::-webkit-slider-runnable-track{background:var(--track);height:4px}
 input::-moz-range-track{background:var(--track);height:4px}
 input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;background:var(--accent);border-radius:50%;margin-top:-9px;border:2px solid var(--paper)}
@@ -114,8 +114,6 @@ nav a[aria-current]{box-shadow:inset 0 -3px var(--accent);color:var(--accent);ba
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,30px)}
 .cards a{display:flex;flex-direction:column;border-top:3px solid var(--accent);gap:7px;line-height:1.5}
 .cards svg{background:var(--stage);display:block;width:100%;margin-bottom:10px}
-.cards strong{font-size:clamp(1.45rem,2.4vw,1.9rem);line-height:1.1;letter-spacing:-.045em}
-.cards strong::after{content:'↗';float:right;font-size:.85em;color:var(--accent)}
 .cards span:last-child{color:var(--sub)}
 @media(hover:hover){nav a:hover,.cards a:hover svg,.endlinks a:hover{background:var(--line)}}
 #meter{position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid var(--line);padding-bottom:8px}
@@ -144,13 +142,44 @@ article p{max-width:36em;line-height:1.85}
 @media(max-width:800px){
   article section{grid-template-columns:100%}
   .print b{font-size:30vw}
-  .cards{grid-template-columns:100%}
-  .cards a{display:grid;grid-template-columns:29% 1fr;gap:4px 14px;padding:12px 0 0}
-  .cards svg{grid-row:1/4;height:100%;margin:0}
-  .cards strong{font-size:1.26rem}
-  .cards span:last-child{font-size:.92rem}
 }
-@media(max-width:370px){nav a{font-size:.76rem}.cards a{gap:4px 8px}.cards strong{font-size:1.1rem}}
+@media(max-width:370px){nav a{font-size:.76rem}}
+#view-all .intro{margin-bottom:clamp(16px,2vw,24px)}
+#view-all h1{font-size:clamp(2rem,6vw,4.6rem);line-height:1.18;letter-spacing:-.055em}
+#view-all .intro p{font-size:clamp(.94rem,1.5vw,1.12rem)}
+.lookup{display:flex;align-items:center;border:1px solid var(--sub);padding:0 4px 0 14px;gap:10px;border-radius:4px}
+.lookup:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.lookup svg{fill:none;stroke:var(--sub);stroke-width:1.9;width:20px;height:20px;flex:none}
+#query{cursor:text;font:inherit;font-size:max(16px,1rem);min-width:0;flex:1;min-height:50px;color:inherit;background:transparent;border:0;outline:none;padding:6px 0;line-height:1.5}
+#query::placeholder{color:var(--sub);opacity:1}
+#query::-webkit-search-cancel-button{display:none}
+#clearSearch{min-height:44px}
+#matchesCount{color:var(--sub);font-size:.86rem;display:block;padding:12px 0 10px}
+#notice{margin-bottom:16px;max-width:42em}
+#suggestions{display:flex;gap:10px;flex-wrap:wrap}
+#suggestions button{border:1px solid var(--line);color:var(--accent);font-size:.94rem;padding:6px 12px}
+.cards strong{position:relative;padding-right:1.15em;font-size:clamp(1.25rem,2vw,1.58rem);line-height:1.34;letter-spacing:-.035em}
+.cards strong::after{content:'';position:absolute;right:4px;top:.36em;width:.47em;height:.47em;border:solid var(--accent);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.cards a .meta{font-size:.78rem;letter-spacing:.015em}
+.cards.single{grid-template-columns:minmax(0,1fr)}
+@media(min-width:801px){
+  .cards.single a{display:grid;grid-template-columns:38% 1fr;gap:12px 32px;align-content:center;padding:22px 0;grid-template-rows:1fr auto 1fr}
+  .cards.single svg{grid-row:1/4;margin:0}
+  .cards.single .meta{align-self:end}
+  .cards.single strong{font-size:clamp(1.5rem,3vw,2.1rem)}
+  .cards.single .why{max-width:36em}
+}
+@media(max-width:800px){
+  .cards{grid-template-columns:100%;gap:14px}
+  .cards a{display:grid;padding:12px 0 0;grid-template-columns:minmax(76px,27%) minmax(0,1fr);gap:5px 12px}
+  .cards svg{grid-row:1/4;height:100%;margin:0;min-height:90px;max-height:180px;align-self:center}
+  .cards strong{font-size:1.08rem}
+  .cards a .meta{font-size:.73rem}
+  .cards span:last-child{font-size:.875rem}
+  .cards.single a{display:flex}
+  .cards.single svg{height:clamp(130px,24vh,220px);margin-bottom:10px}
+  .cards.single strong{font-size:1.38rem}
+}
 </style>
 </head>
 <body>
@@ -174,18 +203,27 @@ article p{max-width:36em;line-height:1.85}
   <a href="#e04" id="nav-e04" data-copy="scroll"></a>
   <a href="#c03" id="nav-c03" data-copy="press"></a>
 </nav>
-<main id="view-all" hidden>
+<main id="view-all">
   <div class="intro">
     <div class="meta" data-copy="compare"></div>
-    <h1>Motion Atlas</h1>
-    <p data-copy="compareLead"></p>
+    <h1 data-copy="purposeHeading"></h1>
+    <p id="queryLabel" data-copy="compareLead"></p>
   </div>
-  <div class="cards">
+  <div role="search">
+    <div class="lookup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+      <input id="query" type="search" autocomplete="off" maxlength="140" enterkeyhint="search" aria-labelledby="queryLabel" aria-controls="matches">
+      <button id="clearSearch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true"><span id="matchesCount"></span><p id="notice" hidden></p></div>
+  <div id="suggestions" hidden><button data-example="b11"></button><button data-example="e04"></button><button data-example="c03"></button></div>
+  <div class="cards" id="matches">
     <a href="#b11">
       <svg viewBox="0 0 300 174" aria-hidden="true">
         <g id="sample" transform="translate(30,4) scale(.75)"></g>
       </svg>
-      <span class="meta" data-copy="typeB"></span><strong>Modular Wave</strong><span data-copy="taskB"></span>
+      <span class="meta"></span><strong></strong><span class="why"></span>
     </a>
     <a href="#e04">
       <svg viewBox="0 0 300 174" aria-hidden="true">
@@ -194,7 +232,7 @@ article p{max-width:36em;line-height:1.85}
         <text x="81" y="103" fill="#37308e" font-size="72" font-weight="bold" letter-spacing="-5">50%</text>
         <path stroke="#888ceb" stroke-width="5" d="M83 123h135M83 136h104M83 149h127M83 162h70"/>
       </svg>
-      <span class="meta" data-copy="typeE"></span><strong>Scroll Progress</strong><span data-copy="taskE"></span>
+      <span class="meta"></span><strong></strong><span class="why"></span>
     </a>
     <a href="#c03">
       <svg viewBox="0 0 300 174" aria-hidden="true">
@@ -202,7 +240,7 @@ article p{max-width:36em;line-height:1.85}
         <circle cx="150" cy="82" r="22" fill="#f7d700"/>
         <path stroke="#25205f" stroke-width="3" fill="#fff" d="M150 81l42 23-19 5 12 24-11 5-11-24-13 15Z"/>
       </svg>
-      <span class="meta" data-copy="typeC"></span><strong>Press / Release</strong><span data-copy="taskC"></span>
+      <span class="meta"></span><strong></strong><span class="why"></span>
     </a>
   </div>
 </main>
@@ -254,7 +292,7 @@ article p{max-width:36em;line-height:1.85}
     </section>
   </div>
 </main>
-<main id="view-b11">
+<main id="view-b11" hidden>
   <div class="intro">
     <div class="meta" data-copy="category"></div>
     <h1>Modular Wave</h1>
@@ -423,12 +461,17 @@ document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause() 
 window.addEventListener('pagehide',pause);
 // Every route is part of the downloaded HTML. Keep demo state when switching.
 Object.assign(copy.ja, {
-  all:'一覧',wave:'波',scroll:'スクロール',press:'押す',menu:'動きの見本',
-  compare:'動きの見本　/　3つの操作',compareLead:'何を操作すると、何が動く？　見本を選んで比べてみよう。',
+  all:'探す',wave:'波',scroll:'スクロール',press:'押す',menu:'動きの見本',
+  compare:'MOTION ATLAS　/　目的から探す',purposeHeading:'何を伝えたい？',
+  compareLead:'目的を選ぶか、キーワードで絞り込んでみよう。',prompt:'例　時間差、現在地、ボタン',clear:'検索をクリア',
+  found:n=>'見本 '+n+'件',several:'複数の目的に当てはまります。試したい見本を選んでください。',
+  noMatch:'該当する見本がありません。下の目的から選んでみてください。',
+  clarify:'どの進み具合ですか？　記事の現在地なら「記事の現在地を伝えたい」を選べます。作業の進捗は未収録です。',
+  outOfScope:'この目的に合う見本は未収録です。今試せる目的を下から選べます。',
+  completion:'読了や作業の完了を示す見本は未収録です。ページの現在地だけでは、完了したかどうかは分かりません。',
   typeB:'B11　時間と順序',typeE:'E04　スクロール',typeC:'C03　押す・離す',
-  taskB:'つまみを動かして、波の山を中央から四隅へ送る。',taskE:'ページを上下して、上端のバーと現在地を見比べる。',taskC:'ボタンの外と中で指を離して、実行回数を比べる。',
   scrollLead:'下へスクロールして、上端のバーが半分まで伸びたら、少し上へ戻ってみよう。',
-  location:'ページ内の位置',whole:'全体を表示中',backTop:'先頭へ戻る ↑',backAll:'一覧へ戻る',
+  location:'ページ内の位置',whole:'全体を表示中',backTop:'先頭へ戻る ↑',backAll:'検索に戻る',
   s1:'どこから始まる？',p1:'ページのいちばん上では0%。そこから下へ移動した距離に合わせて、上端のバーが伸びます。指を止めるとバーも止まります。',
   s2:'来た道を戻ってみる',p2:'上へ戻ると、数字も小さくなります。たとえば75%から50%に戻れば、バーの長さも画面の半分に戻ります。',
   s3:'同じ場所でも数字が変わる？',p3:'画面を横向きにすると、文字の折り返しや一度に見える範囲が変わります。ページの長さが変わるたびに、現在地を計算し直します。',
@@ -439,12 +482,17 @@ Object.assign(copy.ja, {
   times:n=>'合計'+n+'回。'
 });
 Object.assign(copy.en, {
-  all:'All',wave:'Wave',scroll:'Scroll',press:'Press',menu:'Motion examples',
-  compare:'MOTION STUDIES　/　03 INPUTS',compareLead:'Pick an example and compare how each movement responds to your input.',
+  all:'Find',wave:'Wave',scroll:'Scroll',press:'Press',menu:'Motion examples',
+  compare:'MOTION ATLAS　/　FIND BY PURPOSE',purposeHeading:'What do you want to show?',
+  compareLead:'Choose a goal or narrow the list with a keyword.',prompt:'Try sequence, scroll or press',clear:'Clear search',
+  found:n=>n+(n===1?' example':' examples'),several:'More than one goal matches. Choose an example to try.',
+  noMatch:'No matches. Choose one of the goals below.',
+  clarify:'Which kind of progress? Choose page position for scrolling. Task progress is not available yet.',
+  outOfScope:'This goal is not covered yet. Choose an available example below.',
+  completion:'No example tracks completion yet. Scroll position alone cannot confirm that someone finished reading or completed a task.',
   typeB:'B11　TIMING',typeE:'E04　SCROLL',typeC:'C03　PRESS & RELEASE',
-  taskB:'Scrub through the wave from center to corners.',taskE:'Scroll in both directions and follow the bar at the top.',taskC:'Release inside and outside the button. Watch the count.',
   scrollLead:'Scroll down. When the bar at the top reaches halfway, scroll back up a little.',
-  location:'Page position',whole:'Entire page in view',backTop:'Back to top ↑',backAll:'All examples',
+  location:'Page position',whole:'Entire page in view',backTop:'Back to top ↑',backAll:'Back to search',
   s1:'Where does it start?',p1:'At the top of this page the indicator reads 0%. As you scroll down, the bar grows in proportion to the distance you cover. Stop scrolling and the bar stops too.',
   s2:'Retrace your steps',p2:'Scroll back up and the number drops. Go from 75% back to 50% and the bar shrinks to half its full width again.',
   s3:'Same place, new number?',p3:'Turn your phone sideways. The lines wrap differently and the visible area changes. Whenever the page length changes, the bar recalculates your position.',
@@ -454,6 +502,105 @@ Object.assign(copy.en, {
   states:['Ready','Pressed','Outside','Canceled','Activated'],results:['Press the button to begin.','Release inside to count one action.','Move back inside to restore the press.','Canceled. The count stays the same.','One action registered.'],
   times:n=>'Total '+n+'.'
 });
+
+// Local lookup only. Each record points to one demo and a provisional taxonomy group.
+const purposes = {
+  b11:{
+    group:['info','Content Presentation','Sequence'],
+    title:'Modular Wave',
+    ja:['順番に動かしたい','中心からの距離で動き出す時刻をずらし、波が広がる順番を見せます。'],
+    en:['Show a sequence','Delay each block by its distance from the center to reveal the order of movement.'],
+    terms:['順番','順に','順々','順次','バラバラ','一つずつ','一個ずつ','順序','次々','時間差','時差','タイミング','遅延','連鎖','伝播','広が','広げ','波','ずらし','ずらす','段階的','ブロック','stagger','staggered','cascade','ripple','wave','sequence','sequential','timing','delay','delayed','order','one by one']
+  },
+  e04:{
+    group:['info','Information Architecture','Navigation'],
+    title:'Scroll Progress',
+    ja:['記事の現在地を伝えたい','ページのどこにいるかを、上下の移動に合わせてバーと数字で示します。'],
+    en:['Show page position','A bar and a percentage follow the reader in both directions on the page.'],
+    terms:['現在地','現在位置','今どこ','どこまで','どこにいる','スクロール','ページ内','ページの位置','読み進','記事','ページ位置','ページの進捗','読書位置','どの辺','どのへん','article','reading indicator','scroll','scrolling','scrolled','page position','reading position','reading progress','where am i','how far','where i am','where the reader is','navigation']
+  },
+  c03:{
+    group:['info','UI Elements','Buttons'],
+    title:'Press / Release',
+    ja:['押した手応えを返したい','押した瞬間にボタンが沈みます。外で離した場合と、中で離した場合の違いを試せます。'],
+    en:['Give press feedback','The button sinks on press. Release inside to act, or outside to cancel.'],
+    terms:['押し','押す','押さ','ボタンの反応','タッチ','ボタンを離す','押せ','押下','ボタン','クリック','タップ','触れ','離す','離し','手応え','フィードバック','取り消','取消','キャンセル','press','pressed','pressing','release','click','tap','button','buttons','cancel','feedback']
+  }
+};
+const finder=$('query');
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{S}\s]+/gu,' ').trim();
+function contains(text,term) {
+  const word=normalize(term);
+  return /^[a-z0-9 ]+$/.test(word) ? (' '+text+' ').includes(' '+word+' ') : text.includes(word);
+}
+function matchPurposes(raw) {
+  const q=normalize(raw);
+  const ids=Object.keys(purposes);
+  if (!raw.trim()) return {ids};
+  const completion=['読了','読み終','読み切','完読','完了','作業進捗','作業の進捗','処理の進捗','タスクの進捗','task progress','completion','complete','completed','finished reading','read receipt','mark as read'];
+  if (completion.some(term=>contains(q,term))) return {ids:[],hint:'completion'};
+  const unavailable=['保存','送信','ダウンロード','アップロード','処理状況','通信','ロード中','読み込み','ローディング','loading','download','upload','saving','saved','save','submit','success'];
+  if (unavailable.some(term=>contains(q,term))) return {ids:[],hint:'outOfScope'};
+  const matches=ids.filter(id=>{
+    const item=purposes[id];
+    return [id,item.title,...item.terms].some(term=>contains(q,term));
+  });
+  const ambiguous=['進捗','進行状況','進み具合','プログレス','progress'].some(term=>contains(q,term));
+  return {ids:matches,hint:!matches.length ? (ambiguous?'clarify':'noMatch') : matches.length>1?'several':''};
+}
+function filterCards() {
+  const t=copy[root.lang];
+  const {ids,hint}=matchPurposes(finder.value);
+  for (const link of document.querySelectorAll('#matches a')) {
+    const id=link.hash.slice(1);
+    link.hidden=!ids.includes(id);
+    setText(link.querySelector('strong'),purposes[id][root.lang][0]);
+    setText(link.querySelector('.why'),purposes[id][root.lang][1]);
+    setText(link.querySelector('.meta'),id.toUpperCase()+'  /  '+purposes[id].title);
+  }
+  $('matches').classList.toggle('single',ids.length===1);
+  $('clearSearch').hidden=!finder.value;
+  $('suggestions').hidden=!!ids.length;
+  setText($('matchesCount'),t.found(ids.length));
+  setText($('notice'),hint?t[hint]:'');
+  $('notice').hidden=!hint;
+}
+function localizeSearch() {
+  const t=copy[root.lang];
+  finder.placeholder=t.prompt;
+  $('clearSearch').setAttribute('aria-label',t.clear);
+  for (const b of $('suggestions').querySelectorAll('button')) {
+    setText(b,purposes[b.dataset.example][root.lang][0]);
+  }
+  filterCards();
+}
+function resetSearch() {
+  finder.value='';
+  filterCards();
+  finder.focus({preventScroll:true});
+}
+finder.addEventListener('input',e=>{if (!e.isComposing) filterCards()});
+finder.addEventListener('compositionend',filterCards);
+finder.addEventListener('keydown',e=>{
+  if (e.isComposing || e.keyCode===229) return;
+  if (e.key==='Escape') { e.preventDefault(); resetSearch() }
+  if (e.key==='Enter') {
+    e.preventDefault();
+    filterCards();
+    const links=$('matches').querySelectorAll('a:not([hidden])');
+    if (links.length===1) links[0].click();
+    else if (links.length) links[0].focus();
+    else $('suggestions').querySelector('button').focus();
+  }
+});
+$('clearSearch').onclick=resetSearch;
+for (const b of $('suggestions').querySelectorAll('button')) {
+  b.onclick=()=>{
+    finder.value=b.textContent;
+    filterCards();
+    $('matches').querySelector('a:not([hidden])').focus();
+  };
+}
 
 // E04 reads only the document scroll root. Both the bar and text follow the same measurement.
 let current = '';
@@ -554,7 +701,7 @@ const positions = new Map();
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 function route() {
   const hash=location.hash.slice(1);
-  const next=routes.includes(hash)?hash:'b11';
+  const next=routes.includes(hash)?hash:'all';
   if (current===next) return;
   if (current) {
     positions.set(current,window.scrollY);
@@ -591,6 +738,7 @@ function display() {
   $('lang').textContent = root.lang==='ja' ? 'EN' : '日本語';
   $('lang').setAttribute('aria-label',root.lang==='ja' ? 'EN · Switch to English' : '日本語に切り替え');
   $('switcher').setAttribute('aria-label',t.menu);
+  localizeSearch();
   showPress(pressState);
   updateMeter();
   draw();

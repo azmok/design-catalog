@@ -4,7 +4,7 @@ A versatile design catalog for information and visual design.
 
 ## 進捗を探す
 
-**Dynamic の現在地**　[3件の一覧](spec/human/motion/modular-wave.html#all) · [Phase 04 の検証記録](spec/human/progress/2026-12-18-motion-phase04.html) ｜ HTML 1枚で比較。動きの軽減がオンでも再生と5地点の選択を使える。
+**Dynamic の現在地**　[目的から探す](spec/human/motion/modular-wave.html#all) · [Phase 05 の検証記録](spec/human/progress/2026-12-18-motion-phase05.html) ｜ 3つの目的から選ぶか、日英のキーワードで絞り込む。
 
 | 見たい範囲 | 進捗ファイル | 分かること |
 | --- | --- | --- |
@@ -69,7 +69,8 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
-| 2026-12-18 | Dynamic Phase 04 | 波・スクロール・押下の比較。ファイルを開き、上部の「一覧」で選ぶ | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [検証結果](spec/human/progress/2026-12-18-motion-phase04.html) | — |
+| 2026-12-18 | Dynamic Phase 05 | 目的から動きの見本を探す。HTMLを1枚ダウンロードして開く。検索語の例は「時間差」「現在地」「タップ」 | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [検証結果](spec/human/progress/2026-12-18-motion-phase05.html) | — |
+| 2026-12-18 | Dynamic Phase 04 | 波・スクロール・押下の比較。ファイルを開き、上部の「探す」で選ぶ | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [検証結果](spec/human/progress/2026-12-18-motion-phase04.html) | — |
 | 2026-12-18 | Dynamic Phase 03 | 9×9の波を再生・停止し、中央から四隅への時間差を比べる。Phase 04 で操作を更新 | [Modular Wave](spec/human/motion/modular-wave.html) · [検証結果](spec/human/progress/2026-12-18-motion-phase03.html) | — |
 | 2026-12-18 | Swiss Form Kit（スイスデザイン SVG 24種） | 純粋幾何12種＋文字×図形レイアウト12種・10配色・日英・ダーク/ライト・文字編集・グリッド補助線・Raindrop/Pinterest照合フィルタ・SVG保存 | [`plugins/form-kit/swiss/index.html`](plugins/form-kit/swiss/index.html)（正本 [`swiss-forms.js`](plugins/form-kit/swiss/swiss-forms.js)・AI用 [`spec.json`](plugins/form-kit/swiss/spec.json)） | — |
 | 2026-12-18 | Dynamic Phase 02 | B11 の波を3地点で比べる静止図。デモ実装前の設計資料 | [図入り仕様](spec/human/progress/2026-12-18-motion-phase02.html) · [判定条件](spec/human/progress/2026-12-18-motion-phase02.html#qa) | — |
