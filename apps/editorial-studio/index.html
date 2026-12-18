@@ -100,6 +100,25 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
 }
 .category-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.category-tabs button[aria-pressed=true],.texture-gallery button[aria-pressed=true]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}.visual-details{margin:12px 0;border-top:1px solid var(--line);padding-top:10px}.visual-details summary{font-weight:700;cursor:pointer;min-height:36px}.visual-control{display:grid;grid-template-columns:1fr auto;gap:5px;margin:10px 0;font-size:12px}.visual-control input,.visual-control select{grid-column:1/-1;width:100%;min-height:36px}.visual-control output{font-variant-numeric:tabular-nums}.texture-gallery{max-height:330px;overflow:auto;margin:10px 0}.texture-family{margin-bottom:10px}.texture-family>b{font-size:12px}.texture-family>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.texture-family button{min-width:0;padding:3px;background:var(--panel);display:grid;gap:3px}.texture-family svg{width:100%;height:auto}.texture-family small{font-size:9px}.live svg#art-preview{width:100%;max-height:none;display:block;overflow:hidden}.visual-details input[type=file]{max-width:100%}
 [data-slot]{display:contents}
+
+/* Editable area budgets: native numeric inputs plus touch/keyboard boundaries. */
+.area-edit-bar{position:relative;overflow:visible!important;margin:14px 10px;width:calc(100% - 20px);height:34px;border-radius:3px}#area-config .area-edit-bar{height:34px}#area-config .area-edit-legend,.area-edit-legend{grid-template-columns:repeat(auto-fit,minmax(182px,1fr))}
+.area-edit-bar>i{min-width:0;flex:none;pointer-events:none}
+.area-handle{position:absolute;z-index:3;top:-8px;height:50px;width:24px;min-width:0;padding:0;transform:translateX(-50%);background:transparent;border:0;cursor:ew-resize;touch-action:none}
+.area-handle::after{content:'';display:block;width:5px;height:100%;margin:auto;background:#fff;border:1px solid #505050;border-radius:5px;box-shadow:0 1px 6px #0005}
+.area-handle:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.area-profile,.area-locks{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:8px 0}
+.area-profile label,.area-locks label{display:grid;gap:3px;flex:1;min-width:100px;font-size:11px}
+.area-profile select,.area-locks select{width:100%;min-height:34px;font-size:12px}
+.area-profile button{min-height:34px;padding:5px 8px;font-size:11px}
+.area-edit-legend>div{min-width:0}
+.area-edit-legend input{width:57px;min-width:0;min-height:32px;text-align:right;padding:3px;font-variant-numeric:tabular-nums}
+.area-edit-legend label{display:flex;align-items:center;gap:2px}
+.area-results{display:grid;gap:5px;margin:8px 0}
+.area-results>div{display:grid;grid-template-columns:12px 1fr 52px 62px;gap:6px;align-items:center;font-size:11px}
+.area-results i{height:12px;border:1px solid #8885}
+.area-results small,.area-results b{text-align:right;font-variant-numeric:tabular-nums}
+.area-warning{color:var(--ink);border-left:3px solid #d99730;padding-left:8px;font-size:12px}
 </style></head><body data-view="studio" data-config="closed" data-studio-split="off"><header class="app-header"><div class="brand"><span class="brandmark">C/</span><div><h1>COLOR / STUDIO</h1><small>GENERATIVE COLOR SYSTEM · 02.9</small></div></div><nav class="tabs" aria-label="作業モード"><button id="studio-tab" data-view-tab="studio" aria-pressed="true" aria-label="Color Studio">Color<span class="tab-long"> Studio</span></button></nav><div class="header-tools"><button id="undo" aria-label="取り消し" title="取り消し（⌘Z）"><svg class="hist-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button><button id="redo" aria-label="やり直し" title="やり直し（⇧⌘Z）"><svg class="hist-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button><button id="theme" aria-label="ダークテーマへ" title="テーマ切り替え">☾</button><div data-slot="header-actions">
 <button id="article-toolbar-toggle" type="button" aria-label="ツールバー" title="ツールバー" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 8h4m-4 4h4m-4 4h4"/></svg></button>
 <button id="article-properties-toggle" type="button" aria-label="プロパティパネル" title="プロパティパネル" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16m3-11h4m-4 3h4m-4 3h4"/></svg></button>
@@ -2995,8 +3014,14 @@ AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels()})
     b += text(m + cw * 2 + 2, 30 + rowH + 78, '1.05 – 13 : 1', { size: 33, weight: 400, fill: c.accent, ls: -0.8 });
     b += text(m - 2, 30 + rowH * 3 + 10, 'farbe\nsystem', { size: 104, weight: 400, fill: c.ink, ls: -5, lh: 0.84 });
     // 色の塊：下の2行ぶん、右下を残す
-    const y0 = o.amount == null ? 552 : Math.max(533, 806 - o.amount*W*H/540);
-    b += `<path d="M${m} ${y0}H${W - m}V${H - 34}H${m + cw * 2}V${o.amount == null ? y0 + rowH * 2 - 8 : 800}H${m}Z" fill="${c.accent}"/>`;
+    const y0 = o.amount == null ? 552 : Math.max(533, 800 - o.amount*W*H/540);
+    const areaPath = `M${m} ${y0}H${W - m}V${H - 34}H${m + cw * 2}V${o.amount == null ? y0 + rowH * 2 - 8 : 800}H${m}Z`;
+    b += `<path d="${areaPath}" fill="${c.accent}"/>`;
+    // Color Kit splits only this existing accent shape; outside callers retain the original.
+    if (o.areaRoles && c.accent !== c.second && o.accentSplit < 1) {
+      const split = m + (W - m * 2) * Math.max(0, Math.min(1, o.accentSplit));
+      b += `<defs><clipPath id="${p}-area"><path d="${areaPath}"/></clipPath></defs><rect x="${split}" y="${y0}" width="${W-m-split}" height="${H-y0}" clip-path="url(#${p}-area)" fill="${c.second}"/>`;
+    }
     b += `<g stroke="${mix(c.accent, c.ink, 0.25)}" stroke-opacity="0.45" stroke-width="0.6">` + Array.from({ length: cols - 1 }, (_, i) => `<line x1="${m + (i + 1) * cw}" x2="${m + (i + 1) * cw}" y1="${y0}" y2="${H - 34}"/>`).join('') + `</g>`;
     b += text(m, H - 18, 'design-catalog / color studio', { size: 6.5, fill: c.ink });
     b += text(m + cw, H - 18, 'sgcs engine v3', { size: 6.5, fill: c.ink });
@@ -3008,7 +3033,7 @@ AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels()})
   function swissArcs(g, o) {
     const p = 'pk' + (++uid), c = palette(g), m = 34, gap = o.amount == null ? 8 : Math.max(6, 42-o.amount*108), cell = (W - m * 2 - gap * 3) / 4;
     const C = (i, j) => ({ x: m + i * (cell + gap), y: m + j * (cell + gap) });
-    const f = c.accent; let b = '';
+    let f = c.accent; let b = '';
     // 1マス＝cell。形は各マスの中に収める（大きい四分円だけ2×2）
     const sh = {
       Q: (x, y, s, corner) => { const pts = { br: [x + s, y + s, `M${x + s} ${y + s}H${x}A${s} ${s} 0 0 1 ${x + s} ${y}Z`], tl: [x, y, `M${x} ${y}H${x + s}A${s} ${s} 0 0 1 ${x} ${y + s}Z`], tr: [x + s, y, `M${x + s} ${y}V${y + s}A${s} ${s} 0 0 1 ${x} ${y}Z`], bl: [x, y + s, `M${x} ${y + s}V${y}A${s} ${s} 0 0 1 ${x + s} ${y + s}Z`] }; return `<path d="${pts[corner][2]}" fill="${f}"/>`; },
@@ -3020,7 +3045,8 @@ AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels()})
     };
     const big = cell * 2 + gap, A = C(0, 0);
     b += sh.Q(A.x, A.y, big, 'br');
-    [['N', 2, 0], ['S', 3, 0], ['O', 2, 1], ['L', 3, 1], ['U', 0, 2], ['U', 1, 2], ['Q', 2, 2, 'tr'], ['S', 2, 3], ['Q', 3, 3, 'tl']].forEach(([k, i, j, cn]) => { const { x, y } = C(i, j); b += k === 'Q' ? sh.Q(x, y, cell, cn) : sh[k](x, y, cell); });
+    [['N', 2, 0], ['S', 3, 0], ['O', 2, 1], ['L', 3, 1], ['U', 0, 2], ['U', 1, 2], ['Q', 2, 2, 'tr'], ['S', 2, 3], ['Q', 3, 3, 'tl']].forEach(([k, i, j, cn],index,shapes) => { const { x, y } = C(i, j); if(o.areaRoles && c.accent!==c.second)f=index>=Math.ceil(shapes.length*o.accentSplit)?c.second:c.accent; b += k === 'Q' ? sh.Q(x, y, cell, cn) : sh[k](x, y, cell); });
+    f=o.areaRoles?c.ink:c.accent;
     const ty = m + (cell + gap) * 4 + 26;
     b += text(m, ty, 'Order in colour —\ncontrast first,\nhue second.', { size: 14.5, fill: f, lh: 1.12 });
     b += text(m + (cell + gap) * 2, ty, 'Farbe:', { size: 21, weight: 600, fill: f });
@@ -3305,7 +3331,103 @@ AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels()})
   root.PosterKit = { version: '1.2', W, H, TYPES, render, field, CLEAR, halftone, placeholders: { building: () => svgURL(buildingSVG()), person: () => svgURL(personSVG()) } };
 })(typeof window !== 'undefined' ? window : globalThis);
 
-/*</plugin:poster-kit>*/</script><script>(()=>{'use strict';const $=id=>document.getElementById(id);
+/*</plugin:poster-kit>*/</script><script data-plugin="color-area">/*<plugin:color-area>*/
+// Color Kit: editable area budgets. All shares are integer percentages, keyed by
+// immutable swatch IDs (not display roles). Rendering and UI are consumer concerns.
+(function (root) {
+  'use strict';
+  const idsFor = count => ['white','black',...['primary','secondary'].slice(0,count)];
+  const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
+  function normalize(values, ids) {
+    const a=ids.map(id=>Number(values?.[id]));
+    if (!a.length || a.some(v=>!Number.isFinite(v)||v<0) || !a.some(v=>v>0)) return null;
+    const total=a.reduce((s,v)=>s+v,0);if(!Number.isFinite(total))return null;const exact=a.map(v=>v*100/total), whole=exact.map(Math.floor);
+    const order=ids.map((_,i)=>i).sort((i,j)=>(exact[j]-whole[j])-(exact[i]-whole[i])||i-j);
+    for(let i=0,n=100-whole.reduce((s,v)=>s+v,0);i<n;i++) whole[order[i]]++;
+    return Object.fromEntries(ids.map((id,i)=>[id,whole[i]]));
+  }
+  function boundary(values,ids,index,delta) {
+    const a=ids[index],b=ids[index+1], out={...values};
+    if (!a||!b||!Number.isFinite(delta)) return out;
+    const d=clamp(Math.round(delta),-out[a],out[b]);
+    out[a]+=d; out[b]-=d; return out;
+  }
+  function setShare(values,ids,id,value) {
+    if(!ids.includes(id)||!Number.isFinite(value)) return {...values};
+    const n=clamp(Math.round(value),0,100),rest=ids.filter(k=>k!==id);
+    if(!rest.length) return {[id]:100};
+    const sum=rest.reduce((s,k)=>s+values[k],0), exact=rest.map(k=>(100-n)*(sum?values[k]/sum:1/rest.length)), whole=exact.map(Math.floor);
+    const order=rest.map((_,i)=>i).sort((i,j)=>(exact[j]-whole[j])-(exact[i]-whole[i])||i-j);
+    for(let i=0,r=100-n-whole.reduce((s,v)=>s+v,0);i<r;i++) whole[order[i]]++;
+    return Object.fromEntries(ids.map(k=>[k,k===id?n:whole[rest.indexOf(k)]]));
+  }
+  function settings(value,count) {
+    const ids=idsFor(count), p=value&&typeof value==='object'?value:{};
+    const profile=['studio','swiss','personal'].includes(p.profile)?p.profile:'studio';
+    const target=p.count===count?normalize(p.target,ids):null;
+    return {profile,count,target,background:ids.includes(p.background)?p.background:null,foreground:ids.includes(p.foreground)?p.foreground:null};
+  }
+  function plan(swatches,target,locks,C) {
+    const ids=Object.keys(swatches), weights=normalize(target,ids);
+    if(!weights) throw Error('Invalid area target');
+    const ranked=[...ids].sort((a,b)=>weights[b]-weights[a]||ids.indexOf(a)-ids.indexOf(b));
+    const background=ids.includes(locks?.background)?locks.background:ranked[0];
+    const cr=id=>C.contrast(swatches[background],swatches[id]);
+    const remaining=ranked.filter(id=>id!==background);
+    const neutral=remaining.filter(id=>['white','black'].includes(id)&&weights[id]>0&&cr(id)>=4.5).sort((a,b)=>cr(b)-cr(a));
+    const readable=remaining.filter(id=>weights[id]>0&&cr(id)>=4.5);
+    const foreground=ids.includes(locks?.foreground)?locks.foreground:neutral[0]||readable[0]||[...remaining].sort((a,b)=>cr(b)-cr(a))[0]||background;
+    const accents=ranked.filter(id=>id!==background&&id!==foreground&&weights[id]>0);
+    return {swatches:{...swatches},target:weights,background,foreground,accents,contrast:cr(foreground),warnings:[
+      ...(cr(foreground)<4.5?['文字と背景のコントラストが4.5:1未満']:[]),
+      ...(weights[background]===0||weights[foreground]===0?['0%の色が背景または文字に必要']:[])
+    ]};
+  }
+  function tokens(p,original={}) {
+    const c=id=>p.swatches[id], bg=c(p.background), fg=c(p.foreground), a=c(p.accents[0])||bg, b=c(p.accents[1])||a;
+    return {...original,background:bg,foreground:fg,primary:a,secondary:b,tertiary:b,fourth:b,muted:fg};
+  }
+  function measure(rgba,p,C) {
+    if(!rgba?.length) return null;
+    const groups=[];
+    for(const [id,hex] of Object.entries(p.swatches)){
+      const h=hex.toUpperCase(), g=groups.find(x=>x.hex===h);
+      if(g){g.ids.push(id);g.target+=p.target[id]}else groups.push({hex:h,ids:[id],target:p.target[id],ref:C.lab(h),n:0});
+    }
+    let other=0;const cache=new Map(),n=rgba.length/4;
+    for(let i=0;i<rgba.length;i+=4){
+      if(rgba[i+3]<250){other++;continue}
+      const key=(rgba[i]<<16)+(rgba[i+1]<<8)+rgba[i+2];
+      let k=cache.get(key);
+      if(k===undefined){
+        const v=C.lab('#'+key.toString(16).padStart(6,'0'));
+        const ds=groups.map(g=>Math.hypot(...v.map((a,j)=>a-g.ref[j])));
+        const min=Math.min(...ds);k=min<.055&&ds.indexOf(min)===ds.lastIndexOf(min)?ds.indexOf(min):-1;cache.set(key,k);
+      }
+      if(k<0)other++;else groups[k].n++;
+    }
+    const result=groups.map(({hex,ids,target,n:count})=>({hex,ids,target,actual:count/n*100,delta:count/n*100-target}));
+    return {groups:result,other:other/n*100,error:(result.reduce((s,g)=>s+Math.abs(g.delta),0)+other/n*100)/2};
+  }
+  // Profiles keep reference statistics distinct from design recommendations.
+  // Swiss: color-kit/swiss/model.json, usage.areaByAccents (n=44/38/18).
+  // Personal: form-kit/swiss/research/color-patterns-data.json, flat=true,
+  // sources pinterest/drive/raindrop, one or two accents >=2% (n=18/30/37).
+  const profiles={
+    swiss:[[.6114,.1587,0,0,44,.23],[.3524,.0625,.4183,0,38,.1668],[.278,.1288,.2825,.1253,18,.1855]],
+    personal:[[.676628,.178950,0,0,18,.144422],[.481873,.069087,.278640,0,30,.170400],[.360773,.100249,.261895,.127527,37,.149557]]
+  };
+  function recommend(profile,count,dark=false) {
+    const a=profiles[profile]?.[count];if(!a)return null;
+    const values={white:a[dark?1:0],black:a[dark?0:1],primary:a[2],secondary:a[3]};
+    return {target:normalize(values,idsFor(count)),samples:a[4],excludedOther:a[5]*100};
+  }
+  const API={idsFor,normalize,boundary,setShare,settings,plan,tokens,measure,recommend};
+  if(typeof module!=='undefined'&&module.exports)module.exports=API;
+  root.ColorArea=Object.freeze(API);
+})(typeof window!=='undefined'?window:globalThis);
+
+/*</plugin:color-area>*/</script><script>(()=>{'use strict';const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const rad=h=>h*Math.PI/180;const norm=h=>(h%360+360)%360;
 const lin=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4;const gam=x=>x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;
 const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16)/255);const hex=a=>'#'+a.map(x=>Math.round(clamp(x)*255).toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -3318,7 +3440,7 @@ const strategies={Swiss:{t:15,h:150,l:.72,c:.62},Editorial:{t:30,h:32,l:.67,c:.5
 const presets=[['Indigo','#37308E'],['Vermilion','#F0524B'],['Gold','#D5B45B'],['Petrol','#236D60'],['Navy','#243C55'],['Lime','#D8F53D'],['Pink','#FF49A8'],['Plum','#633D66'],['Cobalt','#2858C8']];
 // 色のエンジン v3（クラやん 2026-12-06）：段は「紙（地）との WCAG 2 の比」で決める。基準 3.0（8段目）・4.6（9段目）・8.0（11段目）が必ず段に乗る
 const STEPS=12,targets=[1.05,1.10,1.18,1.28,1.45,1.70,2.2,3.0,4.6,5.8,8.0,13];
-const clone=x=>JSON.parse(JSON.stringify(x));const initial=()=>({count:2,primary:'#37308E',secondary:'#D5B45B',strategy:'Swiss',t:15,neutral:'Soft',neutralCustom:[null,null],mode:'neutral',dark:false,pattern:0,visual:null,slots:[8,1,6],manual:[false,false,false]});let S=initial(),hist=[],future=[],target=0,role=0,frame=0,drag=null,fieldKey='',fieldImage=null,generated=null,rec=[],currentView='studio';
+const clone=x=>JSON.parse(JSON.stringify(x));const initial=()=>({count:2,primary:'#37308E',secondary:'#D5B45B',strategy:'Swiss',t:15,neutral:'Soft',neutralCustom:[null,null],mode:'neutral',dark:false,pattern:0,visual:null,slots:[8,1,6],manual:[false,false,false],areaEdit:null});let S=initial(),hist=[],future=[],target=0,role=0,frame=0,drag=null,fieldKey='',fieldImage=null,generated=null,rec=[],currentView='studio';
 const colorOK=x=>typeof x==='string'&&/^#[\da-f]{6}$/i.test(x);const hueDist=(a,b)=>Math.min(norm(a-b),norm(b-a));const gaussian=(x,m,w)=>Math.exp(-(((x-m)/w)**2)); // replaced below to avoid unary exponent ambiguity
 function apca(t,b){const Y=h=>{const y=rgb(h).reduce((v,x,i)=>v+x**2.4*[.2126729,.7151522,.072175][i],0);return y>.022?y:y+(.022-y)**1.414};const yt=Y(t),yb=Y(b);if(Math.abs(yb-yt)<.0005)return 0;if(yb>yt){const s=(yb**.56-yt**.57)*1.14;return s<.1?0:(s-.027)*100}const s=(yb**.65-yt**.62)*1.14;return s>-.1?0:-(s+.027)*100}
 const lc=(t,b)=>Math.abs(apca(t,b));const isDarkBg=bg=>lum(bg)<.18;
@@ -3398,11 +3520,84 @@ function sgcsArtAreas(i,g){i=sgcsPatternIndex(i);if(i>=10)return [];let counts=s
 
 function roundedAreas(rows){const merged=new Map();for(const x of rows){const k=x.h.toUpperCase(),prior=merged.get(k);if(prior){prior.v+=x.v;prior.label+=' / '+x.label}else merged.set(k,{...x,h:k})}const result=[...merged.values()].filter(x=>x.v>0),total=result.reduce((s,x)=>s+x.v,0)||1;let used=0;for(const x of result){const exact=x.v/total*100;x.p=Math.floor(exact);x.frac=exact-x.p;used+=x.p}const ordered=[...result].sort((a,b)=>b.frac-a.frac);for(let i=0;i<100-used;i++)ordered[i%ordered.length].p++;return result}
 function areaStrength(h,paper){const [L,C]=lch(lab(h)),[b]=lch(lab(paper));return .2+L+2*C+.5*Math.abs(L-b)}
-function recommendedAreas(g,count,mode,t,dark){const u=clamp(t/100),paper=dark?g.black:g.white,inkColor=dark?g.white:g.black;const f=count?({neutral:.78,type:.85,surface:.32,tonal:.44,duo:.32}[mode]||.78)-({neutral:.30,type:.23,surface:.14,tonal:.20,duo:.14}[mode]||.3)*u:1;const base=count?f*100:100,inkShare=Math.min(base*.42,10+5*u),rows=[{label:dark?'Black / 地':'White / 地',h:paper,v:base-inkShare},{label:dark?'White / 文字':'Black / 文字',h:inkColor,v:inkShare}];if(count===1)rows.push({label:'Primary系',h:g.primary,v:100-base});if(count===2){let a=1/areaStrength(g.primary,paper),b=1/areaStrength(g.secondary,paper);if(mode==='surface'||mode==='tonal')a*=2.8;const share=a/(a+b);rows.push({label:'Primary系',h:g.primary,v:(100-base)*share},{label:'Secondary系',h:g.secondary,v:(100-base)*(1-share)})}return roundedAreas(rows)}
+function recommendedAreas(g,count,mode,t,dark){const u=clamp(t/100),paper=dark?g.black:g.white,inkColor=dark?g.white:g.black;const f=count?({neutral:.78,type:.85,surface:.32,tonal:.44,duo:.32}[mode]||.78)-({neutral:.30,type:.23,surface:.14,tonal:.20,duo:.14}[mode]||.3)*u:1;const base=count?f*100:100,inkShare=Math.min(base*.42,10+5*u),rows=[{label:dark?'Black / 地':'White / 地',h:paper,v:base-inkShare},{label:dark?'White / 文字':'Black / 文字',h:inkColor,v:inkShare}];if(count===1)rows.push({label:'Primary系',h:g.primary,v:100-base});if(count===2){let a=1/areaStrength(g.primary,paper),b=1/areaStrength(g.secondary,paper);if(mode==='surface'||mode==='tonal')a*=2.8;const share=a/(a+b);rows.push({label:'Primary系',h:g.primary,v:(100-base)*share},{label:'Secondary系',h:g.secondary,v:(100-base)*(1-share)})}return rows}
 const ART_LABELS={background:'Paper',foreground:'Ink',primary:'Primary',secondary:'Secondary',tertiary:'Tertiary',fourth:'Fourth'};
 function areaBar(rows){return '<div class="area-bar" role="img" aria-label="'+rows.map(x=>x.label+' '+x.p+'%').join('、')+'">'+rows.map(x=>'<i style="width:'+x.p+'%;background:'+x.h+'" title="'+x.label+' '+x.p+'%"></i>').join('')+'</div><div class="area-legend">'+rows.map(x=>'<div><i style="background:'+x.h+'"></i><span>'+x.label+'<small>'+x.h+'</small></span><b>'+x.p+'%</b></div>').join('')+'</div>'}
-function areaMarkup(g){const target=recommendedAreas(g,S.count,S.mode,S.t,S.dark),v=sgVisual(S.visual),flat=false;const actual=flat?roundedAreas(sgcsArtAreas(S.pattern,g).map(x=>({...x,label:ART_LABELS[x.k]}))):[];return '<div class="area-title"><b>推奨配分</b><small>ページ設計の目安 / 100%</small></div>'+areaBar(target)+(flat?'<div class="area-title"><b>現在の図形</b><small>面積の近似 / 100%</small></div>'+areaBar(actual):'<p class="muted">ポスターの実際の面積はまだ測っていない。推奨配分は参照値。</p>')+'<p class="muted area-note">推奨はページ設計予算。図形計測は未加工のClassic図版のみ。記事全体の実測ではない。</p>'}
-let sgPortrait='',sgCategory='classic',sgTexBg={image:'',size:''};function renderArea(g){const markup=areaMarkup(g);$('area-studio').innerHTML=markup;$('area-config').innerHTML=markup;const v=sgVisual(S.visual);for(const el of document.querySelectorAll('[data-visual]')){if(document.activeElement!==el)el.value=v[el.dataset.visual];const out=document.getElementById(el.id+'-out');if(out)out.textContent=v[el.dataset.visual]}sgTexBg=v.texture<0?{image:'',size:''}:{image:'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">'+sgTexture(g,v,'page')+'</svg>')+'")',size:'600px 360px'};applyLiveBg()}
+const Area=window.ColorArea, AreaMath={lab,contrast};
+const areaNames={white:'White',black:'Black',primary:'Primary',secondary:'Secondary'};
+let areaActual=null,areaDrag=null,areaFrame=0;
+function areaPlan(g){
+ const edit=Area.settings(S.areaEdit,S.count),ids=Area.idsFor(S.count);
+ const swatches=Object.fromEntries(ids.map(id=>[id,g[id]]));
+ const profile=Area.recommend(edit.profile,S.count,S.dark),legacy=recommendedAreas(g,S.count,S.mode,S.t,S.dark);
+ const target=edit.target||profile?.target||Area.normalize(Object.fromEntries(legacy.map((v,i)=>[(S.dark?['black','white','primary','secondary']:ids)[i],v.v])),ids);
+ return {...Area.plan(swatches,target,edit,AreaMath),edit,profile};
+}
+function areaSignature(p){return JSON.stringify([p.swatches,p.target,p.background,p.foreground])}
+function areaReport(){
+ if(!generated)return '';
+ const plan=areaPlan(generated),current=areaActual?.signature===areaSignature(plan)&&areaActual.type===P.type?areaActual:null;
+ if(!current)return '<p class="muted">選択中のポスターを計測中…</p>';
+ if(!current.result)return '<p class="muted">計測できない画像です。目標値のみ表示しています。</p>';
+ const r=current.result;
+ return '<div class="area-title"><b>選択中のポスター · 実測</b><small>240px ラスター近似</small></div>'+
+ '<div class="area-bar area-measured">'+r.groups.map(x=>'<i style="width:'+x.actual+'%;background:'+x.hex+'"></i>').join('')+'<i style="width:'+r.other+'%;background:repeating-linear-gradient(135deg,#a6a6a6 0 3px,#d8d8d8 3px 6px)"></i></div>'+
+ '<div class="area-results">'+r.groups.map(x=>'<div><i style="background:'+x.hex+'"></i><span>'+x.ids.map(id=>areaNames[id]).join(' / ')+'</span><b>'+x.actual.toFixed(1)+'%</b><small>'+ (x.delta>=0?'+':'')+x.delta.toFixed(1)+' pt</small></div>').join('')+
+ '<div><i style="background:#aaa"></i><span>その他・透明</span><b>'+r.other.toFixed(1)+'%</b><small>分類外</small></div></div>'+
+ '<p class="muted">目標との総差 '+r.error.toFixed(1)+' pt · '+(r.error>5?'構図を維持し、近似配分を表示':'目標に近い配分')+'。写真・階調・ノイズは分類外になる場合があります。</p>';
+}
+function refreshAreaReport(){for(const el of document.querySelectorAll('[data-area-report]'))el.innerHTML=areaReport()}
+function areaMarkup(g){
+ const p=areaPlan(g),ids=Object.keys(p.swatches),target=p.target,e=p.edit;
+ const role=id=>[p.background===id?'背景':null,p.foreground===id?'文字':null,p.accents.includes(id)?'アクセント':null].filter(Boolean).join(' / ')||'未使用';
+ let at=0;const handles=ids.slice(0,-1).map((id,i)=>{at+=target[id];const min=at-target[id],max=at+target[ids[i+1]];return '<button type="button" class="area-handle" data-area-boundary="'+i+'" role="slider" aria-label="'+areaNames[id]+' / '+areaNames[ids[i+1]]+' の境界" aria-valuemin="'+min+'" aria-valuemax="'+max+'" aria-valuenow="'+at+'" style="left:'+at+'%"></button>'}).join('');
+ const select=(k,label)=>'<label>'+label+'<select data-area-lock="'+k+'"><option value="">自動</option>'+ids.map(id=>'<option value="'+id+'"'+(e[k]===id?' selected':'')+'>'+areaNames[id]+'</option>').join('')+'</select></label>';
+ return '<div class="area-title"><b>面積配分</b><small>合計 100%</small></div><div class="area-profile"><label>推奨基準<select data-area-profile><option value="studio"'+(e.profile==='studio'?' selected':'')+'>Studio（従来）</option><option value="swiss"'+(e.profile==='swiss'?' selected':'')+'>Swiss（一般）</option><option value="personal"'+(e.profile==='personal'?' selected':'')+'>My collection</option></select></label><button type="button" data-area-reset>推奨に戻す</button></div>'+
+ (p.profile?'<small class="muted">参考 '+p.profile.samples+'作品 · その他を除き再正規化'+(e.profile==='personal'?'（お気に入り・平坦色・明るい地）':'')+'</small>':'')+
+ '<div class="area-bar area-edit-bar" aria-label="面積配分を調整">'+ids.map(id=>'<i data-area-segment="'+id+'" style="width:'+target[id]+'%;background:'+p.swatches[id]+'"></i>').join('')+handles+'</div>'+
+ '<div class="area-legend area-edit-legend">'+ids.map(id=>'<div><i style="background:'+p.swatches[id]+'"></i><span>'+areaNames[id]+'<small>'+p.swatches[id]+' · '+role(id)+'</small></span><label><input aria-label="'+areaNames[id]+' 面積パーセント" data-area-share="'+id+'" type="number" inputmode="numeric" min="0" max="100" step="1" value="'+target[id]+'">%</label></div>').join('')+'</div>'+
+ '<div class="area-locks">'+select('background','背景色')+select('foreground','文字色')+'</div>'+
+ '<p class="muted area-note">境界をドラッグすると隣の色だけ増減。数値入力は他の色に比例配分。背景は最大面積の色、文字は読みやすい色を自動選択。</p>'+
+ (p.warnings.length?'<p class="area-warning">'+p.warnings.join(' · ')+'</p>':'')+
+ '<div data-area-report>'+areaReport()+'</div>';
+}
+function paintAreaEditors(g){for(const id of ['area-studio','area-config'])$(id).innerHTML=areaMarkup(g)}
+function setAreaTarget(target){S.areaEdit={...Area.settings(S.areaEdit,S.count),target}}
+function updateAreaDrag(){
+ if(areaFrame)return;
+ areaFrame=requestAnimationFrame(()=>{areaFrame=0;paintAreaEditors(generated);syncHistUI();if(!posterTimer)posterTimer=setTimeout(()=>{posterTimer=0;updatePoster(false)},35)});
+}
+function bindAreaEditor(el){
+ el.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('[data-area-boundary]');if(!h||!e.isPrimary||e.button!==0)return;
+  e.preventDefault();e.stopPropagation();const p=areaPlan(generated);
+  areaDrag={root:el,id:e.pointerId,index:+h.dataset.areaBoundary,x:e.clientX,width:h.parentElement.getBoundingClientRect().width,start:p.target,ids:Object.keys(p.target),changed:false};el.setPointerCapture(e.pointerId);
+ });
+ el.addEventListener('pointermove',e=>{
+  const d=areaDrag;if(!d||d.root!==el||d.id!==e.pointerId)return;
+  e.preventDefault();e.stopPropagation();const next=Area.boundary(d.start,d.ids,d.index,(e.clientX-d.x)/Math.max(1,d.width)*100);
+  if(JSON.stringify(next)===JSON.stringify(areaPlan(generated).target))return;
+  if(!d.changed){saveHistory();d.changed=true}setAreaTarget(next);updateAreaDrag();
+ });
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(event,e=>{
+  const d=areaDrag;if(!d||d.root!==el||d.id!==e.pointerId)return;
+  areaDrag=null;if(areaFrame){cancelAnimationFrame(areaFrame);areaFrame=0}if(d.changed){render();bridge(true)}
+ });
+ el.addEventListener('keydown',e=>{
+  const h=e.target.closest('[data-area-boundary]');if(!h||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  e.preventDefault();const p=areaPlan(generated),i=+h.dataset.areaBoundary,ids=Object.keys(p.target);
+  const delta=e.key==='Home'?-100:e.key==='End'?100:(e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1)*(e.shiftKey?5:1);
+  change(()=>setAreaTarget(Area.boundary(p.target,ids,i,delta)),{aut:false});el.querySelector('[data-area-boundary="'+i+'"]')?.focus();
+ });
+ el.addEventListener('change',e=>{
+  const t=e.target,p=areaPlan(generated);
+  if(t.matches('[data-area-share]')&&t.value!==''){change(()=>setAreaTarget(Area.setShare(p.target,Object.keys(p.target),t.dataset.areaShare,Number(t.value))),{aut:false});el.querySelector('[data-area-share="'+t.dataset.areaShare+'"]')?.focus()}
+  if(t.matches('[data-area-profile]'))change(()=>{S.areaEdit={...p.edit,profile:t.value,target:null}},{aut:false});
+  if(t.matches('[data-area-lock]'))change(()=>{S.areaEdit={...p.edit,[t.dataset.areaLock]:t.value||null}},{aut:false});
+ });
+ el.addEventListener('click',e=>{if(e.target.closest('[data-area-reset]'))change(()=>{S.areaEdit={...Area.settings(S.areaEdit,S.count),target:null}},{aut:false})});
+}
+let sgPortrait='',sgCategory='classic',sgTexBg={image:'',size:''};function renderArea(g){paintAreaEditors(g);const v=sgVisual(S.visual);for(const el of document.querySelectorAll('[data-visual]')){if(document.activeElement!==el)el.value=v[el.dataset.visual];const out=document.getElementById(el.id+'-out');if(out)out.textContent=v[el.dataset.visual]}sgTexBg=v.texture<0?{image:'',size:''}:{image:'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">'+sgTexture(g,v,'page')+'</svg>')+'")',size:'600px 360px'};applyLiveBg()}
 
 function saveHistory(){hist.push(clone(S));if(hist.length>80)hist.shift();future=[]}
 function change(fn,{aut=true}={}){saveHistory();fn();if(aut)auto();render();bridge(true)}
@@ -3457,7 +3652,7 @@ function applyTexture(id){change(()=>S.visual={...sgVisual(S.visual),...(id===-1
 $('texture-gallery').closest('details').addEventListener('toggle',e=>{if(e.target.open)renderTextureGallery()});$('texture-select').onchange=e=>applyTexture(+e.target.value);$('texture-gallery').onclick=e=>{const b=e.target.closest('[data-tex]');if(b)applyTexture(+b.dataset.tex)};
 for(const el of document.querySelectorAll('[data-visual]')){let started=false;el.addEventListener('input',()=>{if(!started){saveHistory();started=true}S.visual={...sgVisual(S.visual),[el.dataset.visual]:el.type==='range'?+el.value:el.value};queue()});el.addEventListener('change',()=>{if(!started){saveHistory();S.visual={...sgVisual(S.visual),[el.dataset.visual]:el.type==='range'?+el.value:el.value}}started=false;render();bridge(true)})}
 
-$('count').onchange=e=>change(()=>{S.count=+e.target.value;role=0;target=0});$('strategy').onchange=e=>change(()=>{S.strategy=e.target.value;S.t=strategies[S.strategy].t});$('tension').onpointerdown=saveHistory;$('tension').onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))saveHistory()};$('tension').oninput=e=>{S.t=+e.target.value;auto();queue()};$('tension').onchange=()=>{render();bridge(true)};$('mode').onchange=e=>change(()=>S.mode=e.target.value,{aut:false});$('theme').onclick=()=>change(()=>S.dark=!S.dark,{aut:false});$('neutral').onclick=e=>{const edit=e.target.closest('[data-neutral-edit]'),b=e.target.closest('[data-neutral]'),reset=e.target.closest('[data-neutral-auto]');if(edit){if(S.neutral!==edit.dataset.kind)change(()=>{S.neutral=edit.dataset.kind;S.neutralCustom=[null,null]},{aut:false});openColorPicker(+edit.dataset.neutralEdit?'black':'white')}else if(reset||b){change(()=>{if(b)S.neutral=b.dataset.neutral;S.neutralCustom=[null,null]},{aut:false})}else if(!e.target.closest('input')){const card=e.target.closest('[data-neutral-card]');if(card&&card.dataset.neutralCard!==S.neutral)change(()=>{S.neutral=card.dataset.neutralCard;S.neutralCustom=[null,null]},{aut:false})}};function selectSeed(h,i=target){if(i>=S.count||!colorOK(h))return;target=i;change(()=>{S[i===0?'primary':'secondary']=h.toUpperCase()},{aut:i===0})}
+$('count').onchange=e=>change(()=>{S.count=+e.target.value;S.areaEdit=Area.settings(S.areaEdit,S.count);role=0;target=0});$('strategy').onchange=e=>change(()=>{S.strategy=e.target.value;S.t=strategies[S.strategy].t});$('tension').onpointerdown=saveHistory;$('tension').onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))saveHistory()};$('tension').oninput=e=>{S.t=+e.target.value;auto();queue()};$('tension').onchange=()=>{render();bridge(true)};$('mode').onchange=e=>change(()=>S.mode=e.target.value,{aut:false});$('theme').onclick=()=>change(()=>S.dark=!S.dark,{aut:false});$('neutral').onclick=e=>{const edit=e.target.closest('[data-neutral-edit]'),b=e.target.closest('[data-neutral]'),reset=e.target.closest('[data-neutral-auto]');if(edit){if(S.neutral!==edit.dataset.kind)change(()=>{S.neutral=edit.dataset.kind;S.neutralCustom=[null,null]},{aut:false});openColorPicker(+edit.dataset.neutralEdit?'black':'white')}else if(reset||b){change(()=>{if(b)S.neutral=b.dataset.neutral;S.neutralCustom=[null,null]},{aut:false})}else if(!e.target.closest('input')){const card=e.target.closest('[data-neutral-card]');if(card&&card.dataset.neutralCard!==S.neutral)change(()=>{S.neutral=card.dataset.neutralCard;S.neutralCustom=[null,null]},{aut:false})}};function selectSeed(h,i=target){if(i>=S.count||!colorOK(h))return;target=i;change(()=>{S[i===0?'primary':'secondary']=h.toUpperCase()},{aut:i===0})}
 $('seeds').onclick=e=>{const edit=e.target.closest('[data-edit]'),seed=e.target.closest('[data-seed]');if(edit)openPicker(+edit.dataset.edit);else if(seed){target=+seed.dataset.seed;render();$('seeds').querySelector('[data-seed="'+target+'"]')?.focus({preventScroll:true})}};
 for(const id of ['seeds','neutral']){const el=$(id);el.addEventListener('input',e=>{if(e.target.matches('[data-hex-key]')){e.target.setCustomValidity('');e.target.removeAttribute('aria-invalid')}});el.addEventListener('change',e=>{if(e.target.matches('[data-hex-key]'))commitHex(e.target)});el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-hex-key]')){e.preventDefault();commitHex(e.target);if(!e.target.getAttribute('aria-invalid'))e.target.blur()}})}
 $('primary-presets').innerHTML=presets.map(([n,h])=>`<button data-preset="${h}" aria-pressed="false">${sw(h)}<small>${n}</small></button>`).join('');
@@ -3520,7 +3715,7 @@ for(const el of document.querySelectorAll('input[type="range"]'))sgRangeReset(el
 
 /* Portable palette presets. Whitelist state fields, never import arbitrary CSS/HTML. */
 const PRESET_KEY='sgcs-custom-presets-v1',PRESET_FORMAT='sgcs-presets/v1',PRESET_MAX=200;
-function validatedConfig(p){if(!p||typeof p!=='object'||!colorOK(p.primary)||!colorOK(p.secondary)||![0,1,2].includes(p.count)||!Object.hasOwn(strategies,p.strategy)||!['Pure','Soft','Warm','Cool'].includes(p.neutral)||!['neutral','type','surface','tonal','duo'].includes(p.mode)||typeof p.dark!=='boolean'||!Number.isFinite(p.t)||p.t<0||p.t>100||!Array.isArray(p.slots)||p.slots.length!==3||!p.slots.every(v=>Number.isInteger(v)&&v>=0&&v<STEPS)||!Array.isArray(p.manual)||p.manual.length!==3||!p.manual.every(v=>typeof v==='boolean'))throw Error('配色設定の形式が不正');const nc=p.neutralCustom??[null,null];if(!Array.isArray(nc)||nc.length!==2||!nc.every(v=>v===null||colorOK(v)))throw Error('Neutral設定が不正');if(p.count<2&&(p.mode==='duo'||strategies[p.strategy].dual)||p.count===0&&p.mode!=='neutral')throw Error('色ファミリーと戦略・配色モデルが一致しない');return {count:p.count,primary:p.primary.toUpperCase(),secondary:p.secondary.toUpperCase(),strategy:p.strategy,t:p.t,neutral:p.neutral,neutralCustom:nc.map(v=>v===null?null:v.toUpperCase()),mode:p.mode,dark:p.dark,pattern:sgcsPatternIndex(p.pattern),visual:sgVisual(p.visual),slots:[...p.slots],manual:[...p.manual]}}
+function validatedConfig(p){if(!p||typeof p!=='object'||!colorOK(p.primary)||!colorOK(p.secondary)||![0,1,2].includes(p.count)||!Object.hasOwn(strategies,p.strategy)||!['Pure','Soft','Warm','Cool'].includes(p.neutral)||!['neutral','type','surface','tonal','duo'].includes(p.mode)||typeof p.dark!=='boolean'||!Number.isFinite(p.t)||p.t<0||p.t>100||!Array.isArray(p.slots)||p.slots.length!==3||!p.slots.every(v=>Number.isInteger(v)&&v>=0&&v<STEPS)||!Array.isArray(p.manual)||p.manual.length!==3||!p.manual.every(v=>typeof v==='boolean'))throw Error('配色設定の形式が不正');const nc=p.neutralCustom??[null,null];if(!Array.isArray(nc)||nc.length!==2||!nc.every(v=>v===null||colorOK(v)))throw Error('Neutral設定が不正');if(p.count<2&&(p.mode==='duo'||strategies[p.strategy].dual)||p.count===0&&p.mode!=='neutral')throw Error('色ファミリーと戦略・配色モデルが一致しない');return {count:p.count,primary:p.primary.toUpperCase(),secondary:p.secondary.toUpperCase(),strategy:p.strategy,t:p.t,neutral:p.neutral,neutralCustom:nc.map(v=>v===null?null:v.toUpperCase()),mode:p.mode,dark:p.dark,pattern:sgcsPatternIndex(p.pattern),visual:sgVisual(p.visual),slots:[...p.slots],manual:[...p.manual],areaEdit:Area.settings(p.areaEdit,p.count)}}
 function presetName(n){if(typeof n!=='string'||!n.trim()||n.trim().length>80)throw Error('プリセット名は1〜80文字');return n.trim()}
 function presetRecord(p){return {name:presetName(p?.name),config:validatedConfig(p?.config)}}
 function mergePresets(old,incoming){const list=old.map(presetRecord);let added=0,skipped=0;for(const p of incoming.map(presetRecord)){if(list.some(x=>x.name===p.name&&JSON.stringify(x.config)===JSON.stringify(p.config))){skipped++;continue}let name=p.name,i=2;while(list.some(x=>x.name===name)){const suffix=' ('+i+++')';name=p.name.slice(0,80-suffix.length)+suffix}if(list.length>=PRESET_MAX)throw Error('登録上限200件');list.push({name,config:p.config});added++}return {list,added,skipped}}
@@ -3536,7 +3731,8 @@ async function importCustom(file){if(!file)return;try{if(file.size>2*1024*1024)t
 $('custom-save').onclick=saveCustom;$('custom-name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveCustom()}};$('custom-list').onclick=e=>{const load=e.target.closest('[data-load]'),del=e.target.closest('[data-remove]');if(load)loadCustom(+load.dataset.load);if(del){const i=+del.dataset.remove,p=customPresets[i];if(p&&confirm('「'+p.name+'」を削除する？')){customPresets.splice(i,1);const saved=persistPresets();renderPresets();presetStatus(saved?'削除した':'このセッションで削除。端末保存不可。')}}};$('custom-export').onclick=exportCustom;$('custom-import').onclick=()=>$('custom-file').click();$('custom-file').onchange=async e=>{await importCustom(e.target.files[0]);e.target.value=''};
 renderPresets();
 
-try{const p=JSON.parse(localStorage.getItem('sgcs-studio-v2'));if(p&&colorOK(p.primary)&&colorOK(p.secondary)&&[0,1,2].includes(p.count)&&strategies[p.strategy]&&['Pure','Soft','Warm','Cool'].includes(p.neutral)&&['neutral','type','surface','tonal','duo'].includes(p.mode)&&Array.isArray(p.slots)&&p.slots.length===3&&p.slots.every(v=>Number.isInteger(v)&&v>=0&&v<STEPS)&&Array.isArray(p.manual)&&p.manual.length===3&&Number.isFinite(p.t)){S={...initial(),...p,t:clamp(p.t,0,100)};delete S.locked;S.pattern=sgcsPatternIndex(p.pattern);S.visual=sgVisual(p.visual);S.neutralCustom=Array.isArray(p.neutralCustom)&&p.neutralCustom.length===2?p.neutralCustom.map(v=>colorOK(v)?v.toUpperCase():null):[null,null];rec=S.count===2?recommendations():[]}}catch{}if((S.count===1&&strategies[S.strategy].dual)||S.count===0){S.strategy='Swiss';S.t=15}if(S.count<2&&S.mode==='duo')S.mode='neutral';if(S.count===0)S.mode='neutral';if(!rec.length&&S.count===2)auto();
+try{const p=JSON.parse(localStorage.getItem('sgcs-studio-v2'));if(p&&colorOK(p.primary)&&colorOK(p.secondary)&&[0,1,2].includes(p.count)&&strategies[p.strategy]&&['Pure','Soft','Warm','Cool'].includes(p.neutral)&&['neutral','type','surface','tonal','duo'].includes(p.mode)&&Array.isArray(p.slots)&&p.slots.length===3&&p.slots.every(v=>Number.isInteger(v)&&v>=0&&v<STEPS)&&Array.isArray(p.manual)&&p.manual.length===3&&Number.isFinite(p.t)){S={...initial(),...p,t:clamp(p.t,0,100)};delete S.locked;S.pattern=sgcsPatternIndex(p.pattern);S.visual=sgVisual(p.visual);S.areaEdit=Area.settings(p.areaEdit,p.count);S.neutralCustom=Array.isArray(p.neutralCustom)&&p.neutralCustom.length===2?p.neutralCustom.map(v=>colorOK(v)?v.toUpperCase():null):[null,null];rec=S.count===2?recommendations():[]}}catch{}if((S.count===1&&strategies[S.strategy].dual)||S.count===0){S.strategy='Swiss';S.t=15}if(S.count<2&&S.mode==='duo')S.mode='neutral';if(S.count===0)S.mode='neutral';if(!rec.length&&S.count===2)auto();
+for(const id of ['area-studio','area-config'])bindAreaEditor($(id));
 const POSTER_KEY='sgcs-poster-v1',PHOTO={},PHOTO_FIELDS=['person','building','plain'];let photoVersion=0,P={type:'swiss-grid',pattern:'',noise:'film',surfaceNoise:'film',surfaceOpacity:.08,surfacePattern:''},PX={},posterBare='',posterFig='',posterTimer=0,posterKey='',posterSVG='',posterConfig=null,posterField='',posterRun=0,threeState='',thumbKey='',thumbRun=0;
 // PX：差し込み口 setPosterExtra で足された値（Editorial Studio の記事の先頭の絵など）。知らない値も消さずに残す
 try{const q=JSON.parse(localStorage.getItem(POSTER_KEY));if(q&&typeof q==='object')for(const k of Object.keys(q)){if(Object.hasOwn(P,k)){if(typeof q[k]===typeof P[k])P[k]=q[k]}else PX[k]=q[k]}}catch{}
@@ -3544,7 +3740,7 @@ if(!window.PosterKit||!PosterKit.TYPES[P.type])P.type='swiss-grid';
 if(P.noise==='default')P.noise='film';
 function savePoster(){try{localStorage.setItem(POSTER_KEY,JSON.stringify({...P,...PX}))}catch{}}
 let threeP=null;function loadThree(){if(window.THREE)return Promise.resolve(true);if(threeState==='fail')return Promise.resolve(false);return threeP||(threeP=new Promise(ok=>{const sc=document.createElement('script'),to=setTimeout(()=>{threeState='fail';ok(false)},10000);sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>{clearTimeout(to);threeState=window.THREE?'ok':'fail';ok(!!window.THREE)};sc.onerror=()=>{clearTimeout(to);threeState='fail';ok(false)};document.head.append(sc)}))}
-function schedulePoster(force){clearTimeout(posterTimer);posterTimer=setTimeout(()=>updatePoster(force),90)}
+function schedulePoster(force){clearTimeout(posterTimer);posterTimer=setTimeout(()=>{posterTimer=0;updatePoster(force)},90)}
 function surfaceStyle(){if(!generated||!window.TextureKit)return {image:'',size:''};const st=TextureKit.surface({bg:generated.background,noise:P.surfaceNoise||null,noiseOpacity:P.surfaceOpacity,pattern:P.surfacePattern||null});return st.backgroundImage==='none'?{image:'',size:''}:{image:st.backgroundImage,size:st.backgroundSize}}
 // ページの背景：クラやんのノイズ・パターン（上）と、Gやんの96種のテクスチャ（下）を重ねる
 function syncTexNote(){const n=$('surface-tex-note');if(!n)return;const id=sgVisual(S.visual).texture;n.hidden=id<0;if(id<0){n.textContent='';return}const name=$('texture-select')?.querySelector(`option[value="${id}"]`)?.textContent||'';n.innerHTML=`下の「Texture / Noise — 96 presets」の <b>${esc(name)}</b> も、ページの背景に重なっている。<button type="button" id="surface-tex-off">なしにする</button>`}
@@ -3552,31 +3748,65 @@ function applyLiveBg(){syncTexNote();const a=surfaceStyle(),b=typeof sgTexBg==='
 // 記事のヒーロー画像はプライマリーの濃淡のモノトーン（あずま 2026-12-09）：段（紙との比で12段）の一番濃い段と一番淡い段
 const heroMono=()=>{try{const st=scale(generated.primary).filter(h=>/^#[0-9a-f]{6}$/i.test(h)).sort((a,b)=>lab(a)[0]-lab(b)[0]);return st.length>1?[st[0],st[st.length-1]]:null}catch{return null}};
 const posterOpts=()=>({photo:{...PHOTO},pattern:P.pattern||null,noise:P.noise,mono:heroMono()});
+function areaPosterOptions(p){
+ const sum=p.accents.reduce((s,id)=>s+p.target[id],0);
+ return {amount:Math.min(.65,sum/100),accentSplit:sum?p.target[p.accents[0]]/sum:1,areaRoles:true};
+}
+async function rasterArea(svg,p,width=240){
+ try{
+  const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(svg);await im.decode();
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=Math.round(width*PosterKit.H/PosterKit.W);
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,canvas.width,canvas.height);
+  return Area.measure(ctx.getImageData(0,0,canvas.width,canvas.height).data,p,AreaMath);
+ }catch{return null}
+}
+async function fitAreaPoster(type,g,opts,p,run,fast){
+ let best=null;
+ // Photos/3D are more costly; use a single amount there. Flat designs search
+ // several bounded sizes without altering their underlying composition.
+ const amounts=[opts.amount];
+ if(!fast&&['swiss-grid','swiss-arcs','swiss-photo','glass','reeded'].includes(type))
+  for(const amount of [0,.12,.3,.5,.65])if(!amounts.some(x=>Math.abs(x-amount)<.02))amounts.push(amount);
+ for(const amount of amounts){
+  if(run!==posterRun)return null;
+  const svg=await PosterKit.render(type,g,{...opts,amount});
+  if(run!==posterRun)return null;
+  if(!best){best={svg,amount,result:null};$('art-preview').innerHTML=svg}
+  const result=await rasterArea(svg,p,fast?120:140);
+  if(result&&(!best.result||result.error<best.result.error))best={svg,amount,result};
+ }
+ if(run!==posterRun)return null;
+ best.result=await rasterArea(best.svg,p,240);return best;
+}
 async function updatePoster(force){
  if(!generated||!window.PosterKit)return;
- const sf=applyLiveBg(),g=generated,config={...P},type=config.type,opts=posterOpts();
- const key=JSON.stringify([g.background,g.foreground,g.primary,g.secondary,g.tertiary,g.fourth,g.muted,config,photoVersion]);
+ const sf=applyLiveBg(),p=areaPlan(generated),g=Area.tokens(p,generated),config={...P},type=config.type,opts={...posterOpts(),...areaPosterOptions(p)},fast=!!areaDrag;
+ const key=JSON.stringify([areaSignature(p),config,photoVersion,fast]);
  if(key!==posterKey){
-  posterKey=key;
+  posterKey=key;areaActual=null;refreshAreaReport();
   const run=++posterRun,three=type!=='tiles'||!!window.THREE;
   if(!three&&threeState!=='fail')loadThree().then(ok=>{if(ok){posterKey='';thumbKey='';schedulePoster(true)}});
   try{
-   const svg=await PosterKit.render(type,g,{...opts,three});
-   const bare=type==='plain-photo'?svg:await PosterKit.render(type,g,{...opts,three,bare:true});
-   const fig=PosterKit.CLEAR[type]?await PosterKit.render(type,g,{...opts,three,bare:true,clear:false}):bare;
+   const fit=await fitAreaPoster(type,g,{...opts,three},p,run,fast);
+   if(!fit||run!==posterRun)return;
+   const svg=fit.svg,drawing={...opts,three,amount:fit.amount},keepGround=p.swatches[p.background].toUpperCase()!==generated.background.toUpperCase();
+   $('art-preview').innerHTML=svg;
+   areaActual={signature:areaSignature(p),type,result:fit.result};refreshAreaReport();
+   if(fast)return;
+   const bare=type==='plain-photo'?svg:await PosterKit.render(type,g,{...drawing,bare:true,...(keepGround?{clear:false}:{})});
+   const fig=PosterKit.CLEAR[type]?await PosterKit.render(type,g,{...drawing,bare:true,clear:false}):bare;
    if(run!==posterRun)return;
    posterSVG=svg;posterBare=bare;posterFig=fig;posterConfig=config;
-   posterField=PosterKit.field(type,g,{bare:true});
-   $('art-preview').innerHTML=svg;
+   posterField=keepGround?PosterKit.field(type,g,{bare:false}):PosterKit.field(type,g,{bare:true});
    $('art-preview').setAttribute('aria-label','ポスター：'+PosterKit.TYPES[type].label);
-   $('poster-status').textContent=type==='plain-photo'&&!opts.photo.plain?'表示する画像を選んでください。':type==='tiles'&&!three?(threeState==='fail'?'three.js を読めなかったので SVG で描いた（ネットにつながると立体になる）。':'three.js を読み込み中。いったん SVG で描いた。'):'写真はこの画面の中だけで使い、保存しない。';
+   $('poster-status').textContent=type==='plain-photo'&&!opts.photo.plain?'表示する画像を選んでください。':type==='tiles'&&!three?(threeState==='fail'?'three.js を読めなかったので SVG で描いた。':'three.js を読み込み中。いったん SVG で描いた。'):'選択中の構図に合わせて面積比を近似しています。';
   }catch(e){
    if(run!==posterRun)return;
-   posterKey='';$('poster-status').textContent='ポスターを描けなかった：'+e.message;
+   posterKey='';areaActual={signature:areaSignature(p),type,result:null};refreshAreaReport();$('poster-status').textContent='ポスターを描けなかった：'+e.message;
   }
-  renderThumbs();
+  if(!fast)renderThumbs();
  }
- csEmit('poster',posterOut(sf),{force:!!force});
+ if(!fast)csEmit('poster',posterOut(sf),{force:!!force});
 }
 // 表示中のSVGと、その描画に使った設定を一緒に渡す。
 const posterOut=sf=>({svg:posterSVG,bare:posterBare,fig:posterFig,field:posterField,surface:sf,config:posterConfig||{...P}});
@@ -3592,10 +3822,10 @@ function renderSwatches(){const g=generated;if(!g||!window.TextureKit)return;con
  $('set-noise').innerHTML='<legend>ポスターのノイズ</legend>'+[['none','なし'],...NOISE_OPTS].map(([k,l])=>radio('poster-noise',k,l,k==='none'?null:nz(k,.22),P.noise===k)).join('');
  $('set-surface-noise').innerHTML='<legend>ページの背景のノイズ</legend>'+[['','なし'],...NOISE_OPTS].map(([k,l])=>radio('surface-noise',k,l,k?nz(k,Math.max(.14,P.surfaceOpacity)):null,P.surfaceNoise===k)).join('');
  $('set-surface-pattern').innerHTML='<legend>ページの背景のパターン</legend>'+PAT_OPTS.map(([k,l])=>radio('surface-pattern',k,l,k?pat(k):null,P.surfacePattern===k)).join('')}
-async function renderThumbs(){const g=generated;if(!g||!window.PosterKit)return;const key=JSON.stringify([g.background,g.foreground,g.primary,g.secondary,g.tertiary,g.fourth,P.pattern,P.noise,photoVersion]);
+async function renderThumbs(){if(!generated||!window.PosterKit)return;const p=areaPlan(generated),g=Area.tokens(p,generated);const key=JSON.stringify([areaSignature(p),P.pattern,P.noise,photoVersion]);
  renderSwatches();
  const set=$('set-type');for(const r of set.querySelectorAll('input'))r.checked=r.value===P.type;if(key===thumbKey)return;thumbKey=key;const run=++thumbRun;
- const types=Object.entries(PosterKit.TYPES),opts=posterOpts();if(!set.querySelector('input'))set.innerHTML='<legend>ポスター</legend>'+types.map(([k,t])=>radio('poster-type',k,t.label,{img:''},P.type===k)).join('');
+ const types=Object.entries(PosterKit.TYPES),opts={...posterOpts(),...areaPosterOptions(p)};if(!set.querySelector('input'))set.innerHTML='<legend>ポスター</legend>'+types.map(([k,t])=>radio('poster-type',k,t.label,{img:''},P.type===k)).join('');
  for(const [k] of types){const three=k==='tiles'?!!window.THREE:true;const svg=await PosterKit.render(k,g,{...opts,three});if(run!==thumbRun)return;const im=set.querySelector(`input[value="${k}"]+.pv img`);if(im)im.src=svgImg(svg)}}
 document.getElementById('poster-config').addEventListener('change',e=>{const t=e.target;if(t.type!=='radio')return;const map={'poster-type':'type','poster-pattern':'pattern','poster-noise':'noise','surface-noise':'surfaceNoise','surface-pattern':'surfacePattern'};const k=map[t.name];if(!k)return;P[k]=t.value;savePoster();if(k==='type'&&t.value==='tiles')loadThree().then(()=>{thumbKey='';schedulePoster(true)});schedulePoster(true)});
 $('poster-config').addEventListener('click',e=>{if(e.target.id==='surface-tex-off')applyTexture(-1)});$('surface-opacity').value=P.surfaceOpacity;$('surface-opacity').addEventListener('input',e=>{P.surfaceOpacity=+e.target.value;savePoster();applyLiveBg();schedulePoster(true)});
@@ -3638,7 +3868,7 @@ $('photo-reset').addEventListener('click',()=>{
  let swallow=0;addEventListener('click',e=>{if(swallow&&Date.now()<swallow&&panel.contains(e.target)){e.preventDefault();e.stopPropagation()}swallow=0},true);
  // 移動：縦にまっすぐ以外で動かし始めたら
  let st=null;
- panel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||splitOn()||e.button>0||e.target.closest('input,select,textarea,[contenteditable],summary'))return;const r=panel.getBoundingClientRect();st={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode:'wait'}});
+ panel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||splitOn()||e.button>0||e.target.closest('input,select,textarea,[contenteditable],summary,[data-area-boundary]'))return;const r=panel.getBoundingClientRect();st={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode:'wait'}});
  panel.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
   if(st.mode==='wait'){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)>=Math.abs(dy)*.9){st.mode='drag';try{panel.setPointerCapture(e.pointerId)}catch{}B.classList.add('panel-dragging')}else{st=null;return}}
   e.preventDefault();apply({x:st.r.left+dx,y:st.r.top+dy,w:st.r.width,h:st.r.height},false)});
@@ -3646,7 +3876,7 @@ $('photo-reset').addEventListener('click',()=>{
  panel.addEventListener('pointerup',endDrag);
  // タッチ：パネルの状態を idle → wait → dragging / scrolling で持つ。斜め・横と決まったら touchmove を止め、パネルのスクロールもロック
  let ts=null;const setState=v=>{panel.dataset.state=v};setState('idle');
- panel.addEventListener('touchstart',e=>{if(splitOn()||e.touches.length!==1||e.target.closest('input,select,textarea,[contenteditable],summary')){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,r:panel.getBoundingClientRect(),top:panel.scrollTop,mode:'wait'};setState('wait')},{passive:true});
+ panel.addEventListener('touchstart',e=>{if(splitOn()||e.touches.length!==1||e.target.closest('input,select,textarea,[contenteditable],summary,[data-area-boundary]')){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,r:panel.getBoundingClientRect(),top:panel.scrollTop,mode:'wait'};setState('wait')},{passive:true});
  panel.addEventListener('touchmove',e=>{if(!ts)return;if(e.touches.length!==1){if(ts.mode==='drag'&&e.cancelable)e.preventDefault();return}const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
   if(ts.mode==='wait'){if(Math.hypot(dx,dy)<10)return
    if(Math.abs(dx)>=Math.abs(dy)*.9){ts.mode='drag';setState('dragging');B.classList.add('panel-dragging');panel.scrollTop=ts.top}else{ts.mode='scroll';setState('scrolling');return}}
@@ -3674,6 +3904,7 @@ function syncHistUI(){const t=histTarget?.();$('undo').disabled=t?!t.canUndo:!hi
 window.ColorStudio=Object.freeze({version:'1.0',
  on(n,f){if(typeof f==='function'){if(!csOn.has(n))csOn.set(n,[]);csOn.get(n).push(f)}return this},
  getState(){return {tokens:generated,dark:S.dark,poster:posterOut(applyLiveBg())}},
+ getAreaState(){if(!generated)return null;const p=areaPlan(generated);return {plan:p,measurement:areaActual?.signature===areaSignature(p)&&areaActual.type===P.type?areaActual.result:null}},
  addView(o){const id=String(o?.id||'');if(!/^[a-z][\w-]*$/.test(id)||id==='studio'||id==='split'||VIEWS[id])throw Error('addView: id が使えない：'+id);VIEWS[id]={...o};splitEnabled[id]=false;
   const b=document.createElement('button');b.id=id+'-tab';b.dataset.viewTab=id;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',String(o.label||id));if(o.tab)b.innerHTML=o.tab;else b.textContent=String(o.label||id);b.onclick=()=>switchView(id);document.querySelector('.app-header .tabs').append(b);
   if(o.el&&!o.el.isConnected)document.querySelector('[data-slot="views"]').append(o.el);

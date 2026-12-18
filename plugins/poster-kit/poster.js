@@ -159,8 +159,14 @@
     b += text(m + cw * 2 + 2, 30 + rowH + 78, '1.05 – 13 : 1', { size: 33, weight: 400, fill: c.accent, ls: -0.8 });
     b += text(m - 2, 30 + rowH * 3 + 10, 'farbe\nsystem', { size: 104, weight: 400, fill: c.ink, ls: -5, lh: 0.84 });
     // 色の塊：下の2行ぶん、右下を残す
-    const y0 = o.amount == null ? 552 : Math.max(533, 806 - o.amount*W*H/540);
-    b += `<path d="M${m} ${y0}H${W - m}V${H - 34}H${m + cw * 2}V${o.amount == null ? y0 + rowH * 2 - 8 : 800}H${m}Z" fill="${c.accent}"/>`;
+    const y0 = o.amount == null ? 552 : Math.max(533, 800 - o.amount*W*H/540);
+    const areaPath = `M${m} ${y0}H${W - m}V${H - 34}H${m + cw * 2}V${o.amount == null ? y0 + rowH * 2 - 8 : 800}H${m}Z`;
+    b += `<path d="${areaPath}" fill="${c.accent}"/>`;
+    // Color Kit splits only this existing accent shape; outside callers retain the original.
+    if (o.areaRoles && c.accent !== c.second && o.accentSplit < 1) {
+      const split = m + (W - m * 2) * Math.max(0, Math.min(1, o.accentSplit));
+      b += `<defs><clipPath id="${p}-area"><path d="${areaPath}"/></clipPath></defs><rect x="${split}" y="${y0}" width="${W-m-split}" height="${H-y0}" clip-path="url(#${p}-area)" fill="${c.second}"/>`;
+    }
     b += `<g stroke="${mix(c.accent, c.ink, 0.25)}" stroke-opacity="0.45" stroke-width="0.6">` + Array.from({ length: cols - 1 }, (_, i) => `<line x1="${m + (i + 1) * cw}" x2="${m + (i + 1) * cw}" y1="${y0}" y2="${H - 34}"/>`).join('') + `</g>`;
     b += text(m, H - 18, 'design-catalog / color studio', { size: 6.5, fill: c.ink });
     b += text(m + cw, H - 18, 'sgcs engine v3', { size: 6.5, fill: c.ink });
@@ -172,7 +178,7 @@
   function swissArcs(g, o) {
     const p = 'pk' + (++uid), c = palette(g), m = 34, gap = o.amount == null ? 8 : Math.max(6, 42-o.amount*108), cell = (W - m * 2 - gap * 3) / 4;
     const C = (i, j) => ({ x: m + i * (cell + gap), y: m + j * (cell + gap) });
-    const f = c.accent; let b = '';
+    let f = c.accent; let b = '';
     // 1マス＝cell。形は各マスの中に収める（大きい四分円だけ2×2）
     const sh = {
       Q: (x, y, s, corner) => { const pts = { br: [x + s, y + s, `M${x + s} ${y + s}H${x}A${s} ${s} 0 0 1 ${x + s} ${y}Z`], tl: [x, y, `M${x} ${y}H${x + s}A${s} ${s} 0 0 1 ${x} ${y + s}Z`], tr: [x + s, y, `M${x + s} ${y}V${y + s}A${s} ${s} 0 0 1 ${x} ${y}Z`], bl: [x, y + s, `M${x} ${y + s}V${y}A${s} ${s} 0 0 1 ${x + s} ${y + s}Z`] }; return `<path d="${pts[corner][2]}" fill="${f}"/>`; },
@@ -184,7 +190,8 @@
     };
     const big = cell * 2 + gap, A = C(0, 0);
     b += sh.Q(A.x, A.y, big, 'br');
-    [['N', 2, 0], ['S', 3, 0], ['O', 2, 1], ['L', 3, 1], ['U', 0, 2], ['U', 1, 2], ['Q', 2, 2, 'tr'], ['S', 2, 3], ['Q', 3, 3, 'tl']].forEach(([k, i, j, cn]) => { const { x, y } = C(i, j); b += k === 'Q' ? sh.Q(x, y, cell, cn) : sh[k](x, y, cell); });
+    [['N', 2, 0], ['S', 3, 0], ['O', 2, 1], ['L', 3, 1], ['U', 0, 2], ['U', 1, 2], ['Q', 2, 2, 'tr'], ['S', 2, 3], ['Q', 3, 3, 'tl']].forEach(([k, i, j, cn],index,shapes) => { const { x, y } = C(i, j); if(o.areaRoles && c.accent!==c.second)f=index>=Math.ceil(shapes.length*o.accentSplit)?c.second:c.accent; b += k === 'Q' ? sh.Q(x, y, cell, cn) : sh[k](x, y, cell); });
+    f=o.areaRoles?c.ink:c.accent;
     const ty = m + (cell + gap) * 4 + 26;
     b += text(m, ty, 'Order in colour —\ncontrast first,\nhue second.', { size: 14.5, fill: f, lh: 1.12 });
     b += text(m + (cell + gap) * 2, ty, 'Farbe:', { size: 21, weight: 600, fill: f });

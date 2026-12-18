@@ -3,7 +3,7 @@
   "name": "Color Studio / SGCS",
   "version": "3.0",
   "status": "experimental",
-  "updated": "2026-12-10",
+  "updated": "2026-12-18",
   "author": "Gやん",
   "sourceEditor": {
     "path": "templates/blog-article-editor/index.html",
@@ -77,6 +77,19 @@
       "texture": "12 families × 8 presets = 96; SVG pattern/feTurbulence, background only; spacing, grain size, opacity, intensity, rotation, softness, color source and blend; applicability differs by family",
       "portrait": "embedded transparent grayscale NASA sample, local single image upload, mono/duotone/dot-screen/original and alpha/oval/rect; no AI extraction",
       "persistence": "visual settings in localStorage and preset JSON; uploaded photo bytes excluded from palette presets"
+    },
+    "areaEdit": {
+      "state": "{profile,count,target,background,foreground}; target: integer percentages keyed by immutable white, black, primary, secondary IDs; null means recommended; locks null means auto",
+      "profiles": [
+        "studio (legacy recommendation)",
+        "swiss (general corpus weighted areaByAccents)",
+        "personal (flat light-ground favorites from Pinterest, Drive, Raindrop)"
+      ],
+      "handle": "adjacent-only transfer; keyboard arrows/Home/End; numeric input proportional redistribution",
+      "roleAssignment": "largest share background; neutral readable foreground prior to other colors; individually lockable; contrast warning",
+      "coverage": "selected full poster SVG raster at 240px width, OKLab threshold 0.055; duplicate swatches grouped; other included; error = half L1 distance in percentage points",
+      "scope": "Color Studio poster previews and Editorial Studio generated poster output; thumbnails role-adapted but not fitted individually; existing Article Editor semantic palette unchanged; Form Kit adapter pending",
+      "persistence": "studio state and preset JSON, backward compatible"
     }
   },
   "strategies": [
@@ -338,6 +351,10 @@
       "poster-kit": {
         "from": "plugins/poster-kit/poster.js",
         "marker": "<script data-plugin=\"poster-kit\">"
+      },
+      "color-area": {
+        "from": "plugins/color-kit/core/area-editor.js",
+        "marker": "<script data-plugin=\"color-area\">"
       }
     },
     "used_by": [
@@ -360,7 +377,8 @@
         "getPosterExtra": "(key)",
         "setPosterExtra": "(key, value) sgcs-poster-v1 に足す値（Color Studio の値の名前は使えない）",
         "setPhoto": "(kind, dataURL | null)",
-        "setPosterType": "(type)"
+        "setPosterType": "(type)",
+        "getAreaState": "() → {plan, measurement} | null; stale/failed measurement is null"
       },
       "properties": {
         "version": "\"1.0\""
