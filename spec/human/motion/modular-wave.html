@@ -16,7 +16,7 @@ function savePref(key,value) {
   try { document.cookie = key+'='+value+'; Max-Age=31536000; Path=/; SameSite=Lax' } catch {}
 }
 const dark = matchMedia('(prefers-color-scheme: dark)');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
 root.lang = readPref('waveLang') || (/^ja/i.test(navigator.languages?.[0] || navigator.language) ? 'ja' : 'en');
 root.dataset.theme = readPref('waveTheme') || (dark.matches ? 'dark' : 'light');
 </script>
@@ -59,16 +59,15 @@ input::-webkit-slider-runnable-track{background:var(--track);height:4px}
 input::-moz-range-track{background:var(--track);height:4px}
 input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;background:var(--accent);border-radius:50%;margin-top:-9px;border:2px solid var(--paper)}
 input::-moz-range-thumb{width:18px;height:18px;background:var(--accent);border-radius:50%;border:2px solid var(--paper)}
-.stops,.transport{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stops,.transport{display:grid;gap:8px}
 .stops button,.transport button{border-color:var(--line)}
 .stops button[aria-pressed=true]{background:var(--stage);border:2px solid var(--accent);color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .transport{margin-top:12px;grid-template-columns:1.55fr 1fr}
 .transport button{min-height:52px}
 #toggle{background:var(--accent);color:var(--inverse);border-color:var(--accent)}
 #note{margin-top:16px;font-size:.94rem;line-height:1.55;min-height:3.1em}
-#still{font-size:.9rem;margin:14px 0}
-[data-still] .stops{grid-template-columns:repeat(auto-fit,minmax(max(44px,3.1rem),1fr));gap:6px}
-[data-still] .stops button{padding-inline:1px;font-size:.9rem}
+.stops{grid-template-columns:repeat(auto-fit,minmax(max(44px,3.1rem),1fr));gap:6px}
+.stops button{padding-inline:1px;font-size:.9rem}
 aside{margin-top:clamp(20px,3vw,40px);border-top:1px solid var(--ink)}
 aside h2{font-size:.94rem;margin:14px 0 10px}
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px)}
@@ -107,6 +106,51 @@ details p{max-width:44em;color:var(--sub);margin:0 0 1em}
 }
 @media(max-width:359px){.transport button{gap:5px;padding-inline:3px}.brand{font-size:.69rem}.readout{gap:2px}#clock{font-size:.79rem}}
 @media(forced-colors:active){input{appearance:auto}button{border:1px solid ButtonText}}
+a{color:inherit;text-decoration:none}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+nav a,.endlinks a{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;font-size:clamp(.8rem,1.55vw,1rem);font-weight:650;line-height:1.4;padding:.35em .12em}
+nav a{color:var(--sub)}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--accent);color:var(--accent);background:var(--stage)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,30px)}
+.cards a{display:flex;flex-direction:column;border-top:3px solid var(--accent);gap:7px;line-height:1.5}
+.cards svg{background:var(--stage);display:block;width:100%;margin-bottom:10px}
+.cards strong{font-size:clamp(1.45rem,2.4vw,1.9rem);line-height:1.1;letter-spacing:-.045em}
+.cards strong::after{content:'↗';float:right;font-size:.85em;color:var(--accent)}
+.cards span:last-child{color:var(--sub)}
+@media(hover:hover){nav a:hover,.cards a:hover svg,.endlinks a:hover{background:var(--line)}}
+#meter{position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid var(--line);padding-bottom:8px}
+#meter .row{margin-top:6px;font-weight:bold}
+#track{background:var(--stage);height:6px}
+#fill{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+article section{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(18px,4vw,48px);border-top:1px solid var(--line);padding:clamp(26px,6vh,80px) 0}
+.print{background:#37308e;color:#f7d700;aspect-ratio:1.3;position:relative;overflow:hidden;display:flex;align-items:end}
+.print span{position:absolute;top:6%;left:5%;font-weight:700;font-size:1rem}
+.print b{font-size:min(15vw,180px);letter-spacing:-.085em;line-height:1.04;margin-left:-.04em}
+article section:nth-child(2) .print{background:#f7d700;color:#25205f;align-items:center;justify-content:flex-end}
+article section:nth-child(3) .print{background:#888ceb;color:#16133f;justify-content:center}
+article section:nth-child(4) .print{background:#25205f;color:#fafaff;justify-content:flex-end}
+article h2{font-size:clamp(1.4rem,2.7vw,2rem);margin:0 0 .4em;letter-spacing:-.035em;line-height:1.4}
+article p{max-width:36em;line-height:1.85}
+.endlinks{border-top:1px solid var(--line);padding-block:12px;color:var(--accent)}
+.endlinks a{text-decoration:underline;text-underline-offset:.25em}
+.pressArea{display:grid;place-items:center;min-height:clamp(220px,36vh,400px);padding:32px 16px;background:var(--stage)}
+#tryPress{width:min(76%,290px);border:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#tryPress span{display:grid;place-items:center;width:100%;min-height:92px;padding:10px;background:#37308e;color:#fff;font-size:1.45rem;line-height:1.25;border-radius:6px;box-shadow:0 5px #25205f;transition:transform 120ms ease-out;pointer-events:none}
+#tryPress[data-down] span{transform:translateY(2px);transition-duration:80ms;outline:3px solid #f7d700;outline-offset:-6px;box-shadow:0 3px #25205f}
+#results h2{font-size:1rem;margin:0}
+#pressState{font-weight:bold;color:var(--accent)}
+#count{font:bold clamp(4rem,9vw,7rem)/1.1 Arial;letter-spacing:-.065em;border-bottom:1px solid var(--line);margin:.14em 0}
+#pressKeys{color:var(--sub);font-size:.88rem;margin-top:1.2em}
+@media(max-width:800px){
+  article section{grid-template-columns:100%}
+  .print b{font-size:30vw}
+  .cards{grid-template-columns:100%}
+  .cards a{display:grid;grid-template-columns:29% 1fr;gap:4px 14px;padding:12px 0 0}
+  .cards svg{grid-row:1/4;height:100%;margin:0}
+  .cards strong{font-size:1.26rem}
+  .cards span:last-child{font-size:.92rem}
+}
+@media(max-width:370px){nav a{font-size:.76rem}.cards a{gap:4px 8px}.cards strong{font-size:1.1rem}}
 </style>
 </head>
 <body>
@@ -120,7 +164,97 @@ details p{max-width:44em;color:var(--sub);margin:0 0 1em}
     </button>
   </div>
 </header>
-<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+          <g id="unit"><path fill="#37308e" d="M-14 0 0 8V24L-14 16Z"/><path fill="#25205f" d="M0 8 14 0V16L0 24Z"/><path fill="#888ceb" d="M-14 0 0 -8 14 0 0 8Z"/></g>
+          <g id="origin"><use href="#unit"/><path fill="#f7d700" d="M-14 0 0 -8 14 0 0 8Z"/><circle r="3" fill="#141225"/></g>
+        </defs></svg>
+<nav id="switcher">
+  <a href="#all" id="nav-all" data-copy="all"></a>
+  <a href="#b11" id="nav-b11" data-copy="wave"></a>
+  <a href="#e04" id="nav-e04" data-copy="scroll"></a>
+  <a href="#c03" id="nav-c03" data-copy="press"></a>
+</nav>
+<main id="view-all" hidden>
+  <div class="intro">
+    <div class="meta" data-copy="compare"></div>
+    <h1>Motion Atlas</h1>
+    <p data-copy="compareLead"></p>
+  </div>
+  <div class="cards">
+    <a href="#b11">
+      <svg viewBox="0 0 300 174" aria-hidden="true">
+        <g id="sample" transform="translate(30,4) scale(.75)"></g>
+      </svg>
+      <span class="meta" data-copy="typeB"></span><strong>Modular Wave</strong><span data-copy="taskB"></span>
+    </a>
+    <a href="#e04">
+      <svg viewBox="0 0 300 174" aria-hidden="true">
+        <path fill="#fff" d="M69 24H231V174H69Z"/><path fill="#dddffb" d="M69 24H231V32H69Z"/>
+        <path fill="#37308e" d="M69 24H150V32H69Z"/><path fill="#f7d700" d="M150 24h8v8h-8Z"/>
+        <text x="81" y="103" fill="#37308e" font-size="72" font-weight="bold" letter-spacing="-5">50%</text>
+        <path stroke="#888ceb" stroke-width="5" d="M83 123h135M83 136h104M83 149h127M83 162h70"/>
+      </svg>
+      <span class="meta" data-copy="typeE"></span><strong>Scroll Progress</strong><span data-copy="taskE"></span>
+    </a>
+    <a href="#c03">
+      <svg viewBox="0 0 300 174" aria-hidden="true">
+        <rect x="68" y="59" width="164" height="70" rx="6" fill="#25205f"/><rect x="68" y="47" width="164" height="70" rx="6" fill="#37308e"/>
+        <circle cx="150" cy="82" r="22" fill="#f7d700"/>
+        <path stroke="#25205f" stroke-width="3" fill="#fff" d="M150 81l42 23-19 5 12 24-11 5-11-24-13 15Z"/>
+      </svg>
+      <span class="meta" data-copy="typeC"></span><strong>Press / Release</strong><span data-copy="taskC"></span>
+    </a>
+  </div>
+</main>
+<main id="view-e04" hidden>
+  <div id="meter">
+    <div id="track" aria-hidden="true"><i id="fill"></i></div>
+    <div class="row"><span class="meta">E04</span><span id="scrollValue"></span></div>
+  </div>
+  <div class="intro">
+    <div class="meta" data-copy="typeE"></div>
+    <h1>Scroll Progress</h1>
+    <p data-copy="scrollLead"></p>
+  </div>
+  <article>
+    <section>
+      <div class="print" aria-hidden="true"><span>01</span><b>Start.</b></div>
+      <div><h2 data-copy="s1"></h2><p data-copy="p1"></p></div>
+    </section>
+    <section>
+      <div class="print" aria-hidden="true"><span>02</span><b>Back.</b></div>
+      <div><h2 data-copy="s2"></h2><p data-copy="p2"></p></div>
+    </section>
+    <section>
+      <div class="print" aria-hidden="true"><span>03</span><b>Shift.</b></div>
+      <div><h2 data-copy="s3"></h2><p data-copy="p3"></p></div>
+    </section>
+    <section>
+      <div class="print" aria-hidden="true"><span>04</span><b>End.</b></div>
+      <div><h2 data-copy="s4"></h2><p data-copy="p4"></p></div>
+    </section>
+  </article>
+  <div class="row endlinks"><button id="toStart" data-copy="backTop"></button><a href="#all" data-copy="backAll"></a></div>
+</main>
+<main id="view-c03" hidden>
+  <div class="intro">
+    <div class="meta" data-copy="typeC"></div>
+    <h1>Press / Release</h1>
+    <p data-copy="pressLead"></p>
+  </div>
+  <div class="lab">
+    <div class="pressArea">
+      <button id="tryPress" aria-describedby="pressHelp"><span data-copy="try"></span></button>
+    </div>
+    <section id="results">
+      <div class="row"><h2 data-copy="total"></h2><span id="pressState"></span></div>
+      <div id="count">0</div>
+      <p id="pressHelp" role="status"></p>
+      <p id="pressKeys" data-copy="keys"></p>
+    </section>
+  </div>
+</main>
+<main id="view-b11">
   <div class="intro">
     <div class="meta" data-copy="category"></div>
     <h1>Modular Wave</h1>
@@ -130,10 +264,6 @@ details p{max-width:44em;color:var(--sub);margin:0 0 1em}
     <figure aria-hidden="true">
       <span class="corner">09 × 09</span>
       <svg viewBox="0 0 320 232">
-        <defs>
-          <g id="unit"><path fill="#37308e" d="M-14 0 0 8V24L-14 16Z"/><path fill="#25205f" d="M0 8 14 0V16L0 24Z"/><path fill="#888ceb" d="M-14 0 0 -8 14 0 0 8Z"/></g>
-          <g id="origin"><use href="#unit"/><path fill="#f7d700" d="M-14 0 0 -8 14 0 0 8Z"/><circle r="3" fill="#141225"/></g>
-        </defs>
         <g id="blocks"></g>
       </svg>
       <span class="corner">B11 / 01</span>
@@ -142,9 +272,8 @@ details p{max-width:44em;color:var(--sub);margin:0 0 1em}
       <div class="row"><span id="position" data-copy="position"></span><span id="state" role="status" aria-atomic="true"></span></div>
       <div class="row readout"><span id="percent"><span id="value">0</span><small>%</small></span><span id="clock"></span></div>
       <input type="range" id="seek" aria-labelledby="position" min="0" max="100" step="1" value="0">
-      <p id="still" data-copy="still" hidden></p>
       <div class="stops" role="group" aria-labelledby="position">
-        <button hidden>0%</button><button>25%</button><button>50%</button><button>75%</button><button hidden>100%</button>
+        <button>0%</button><button>25%</button><button>50%</button><button>75%</button><button>100%</button>
       </div>
       <div class="transport">
         <button id="toggle">
@@ -175,27 +304,25 @@ const $ = id => document.getElementById(id);
 const copy = {
   ja: {
     category:'B11　時間と順序　/　波の伝わり方', intro:'25%、50%、75%と順に選んで、波の山が黄色い中央から四隅へ移る様子を追ってみよう。',
-    position:'波の再生位置', reset:'先頭へ', still:'動きを軽減中。5枚の静止画から選べます。',
+    position:'波の再生位置', reset:'先頭へ',
     state:['開始前','再生中','一時停止','終了'], verb:['再生','一時停止','再開','もう一度'],
     lift:'元の高さからの上昇量（最大24）', center:'中央', third:'中心から3マス', corners:'四隅',
     how:'なぜ、波に見える？',
     explain:'81個のブロックは、どれもその場で上下します。中心から1マス離れるごとに、動き始めが375ミリ秒ずれます。この時間差が、外へ広がる波に見えます。',
     tips:'つまみを選んで矢印キーを押すと、1%ずつ移動します。Home で先頭、End で最後に移動します。',
     notes:['再生するか、つまみを動かしてみよう。','中央が頂点。3マス先のブロックは、まだ元の高さです。','中央は元の高さに戻り、3マス先が頂点です。','波が四隅に届きました。頂点を少し過ぎて、下がり始めたところです。','波が通り過ぎ、全体が平らに戻りました。'],
-    flat:'開始前。すべてのブロックが同じ高さです。',
     between:['中央から盛り上がり始めます。','中央が下がり、外側が上がります。','波の山が四隅に向かいます。','四隅が下がり、平らに戻ります。'],
     theme:['ダークに切り替え','ライトに切り替え']
   },
   en: {
     category:'B11　TIMING & SEQUENCE　/　CASCADE', intro:'Select 25%, 50% and 75% to follow the crest from the yellow center to the four corners.',
-    position:'Wave position', reset:'Reset', still:'Reduced motion is on. Choose one of five still frames.',
+    position:'Wave position', reset:'Reset',
     state:['Ready','Playing','Paused','Finished'], verb:['Play','Pause','Resume','Replay'],
     lift:'Height above the starting plane (max. 24)', center:'Center', third:'3 cells out', corners:'Corners',
     how:'Why does it look like a wave?',
     explain:'All 81 blocks move straight up and down. Each additional cell of distance from the center delays the motion by 375 milliseconds. That delay creates the outward ripple.',
     tips:'Focus the slider and press an arrow key to move by 1%. Home goes to the start and End goes to the finish.',
     notes:['Press play or drag the slider.','The center peaks. The blocks three cells out have yet to rise.','The center is back at rest. The crest is three cells out.','The corners have just passed their peak and are starting to fall.','The wave has passed. All blocks are level again.'],
-    flat:'Before the wave, all blocks are level.',
     between:['The center rises first.','The center falls as the outer blocks rise.','The crest travels toward the corners.','The corners drop back to rest.'],
     theme:['Switch to dark mode','Switch to light mode']
   }
@@ -253,7 +380,7 @@ function draw() {
     const selected = String(ms===i*1125);
     if (b.getAttribute('aria-pressed')!==selected) b.setAttribute('aria-pressed',selected);
   });
-  const note = reduced.matches && !ms ? t.flat : ms%1125===0 ? t.notes[ms/1125] :
+  const note = playing && !ms ? t.between[0] : ms%1125===0 ? t.notes[ms/1125] :
     t.between[Math.floor(ms/1125)];
   setText($('note'),note);
 }
@@ -277,7 +404,7 @@ function tick(now) {
   draw();
 }
 $('toggle').onclick = () => {
-  if (reduced.matches || document.hidden) return;
+  if (document.hidden) return;
   if (playing) return pause();
   if (ms===duration) ms = 0;
   start = performance.now()-ms;
@@ -294,20 +421,164 @@ seek.onkeydown = e => {
 seek.oninput = () => move(seek.valueAsNumber);
 document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause() });
 window.addEventListener('pagehide',pause);
-function motionMode() {
-  const still = reduced.matches;
-  const focused = document.activeElement;
-  stop();
-  if (still) {
-    const low = Math.floor(ms/1125);
-    ms = (low + (ms-low*1125>562.5 ? 1 : 0))*1125;
+// Every route is part of the downloaded HTML. Keep demo state when switching.
+Object.assign(copy.ja, {
+  all:'一覧',wave:'波',scroll:'スクロール',press:'押す',menu:'動きの見本',
+  compare:'動きの見本　/　3つの操作',compareLead:'何を操作すると、何が動く？　見本を選んで比べてみよう。',
+  typeB:'B11　時間と順序',typeE:'E04　スクロール',typeC:'C03　押す・離す',
+  taskB:'つまみを動かして、波の山を中央から四隅へ送る。',taskE:'ページを上下して、上端のバーと現在地を見比べる。',taskC:'ボタンの外と中で指を離して、実行回数を比べる。',
+  scrollLead:'下へスクロールして、上端のバーが半分まで伸びたら、少し上へ戻ってみよう。',
+  location:'ページ内の位置',whole:'全体を表示中',backTop:'先頭へ戻る ↑',backAll:'一覧へ戻る',
+  s1:'どこから始まる？',p1:'ページのいちばん上では0%。そこから下へ移動した距離に合わせて、上端のバーが伸びます。指を止めるとバーも止まります。',
+  s2:'来た道を戻ってみる',p2:'上へ戻ると、数字も小さくなります。たとえば75%から50%に戻れば、バーの長さも画面の半分に戻ります。',
+  s3:'同じ場所でも数字が変わる？',p3:'画面を横向きにすると、文字の折り返しや一度に見える範囲が変わります。ページの長さが変わるたびに、現在地を計算し直します。',
+  s4:'100%で分かること',p4:'最後までスクロールすると100%になります。途中を飛ばしても結果は同じ。示しているのは、ページのどこにいるかです。',
+  pressLead:'「試す」を押したまま、外へずらして離そう。次はボタンの中で離して、回数の違いを見てみよう。',
+  try:'試す',total:'実行回数',keys:'キーボードでは、Tab でボタンに移動し、Space または Enter で実行できます。',
+  states:['待機中','押下中','範囲外','取り消し','実行'],results:['ボタンを押してみよう。','中で離すと1回実行します。','中に戻せば、押した状態に戻ります。','操作を取り消しました。回数は変わりません。','1回実行しました。'],
+  times:n=>'合計'+n+'回。'
+});
+Object.assign(copy.en, {
+  all:'All',wave:'Wave',scroll:'Scroll',press:'Press',menu:'Motion examples',
+  compare:'MOTION STUDIES　/　03 INPUTS',compareLead:'Pick an example and compare how each movement responds to your input.',
+  typeB:'B11　TIMING',typeE:'E04　SCROLL',typeC:'C03　PRESS & RELEASE',
+  taskB:'Scrub through the wave from center to corners.',taskE:'Scroll in both directions and follow the bar at the top.',taskC:'Release inside and outside the button. Watch the count.',
+  scrollLead:'Scroll down. When the bar at the top reaches halfway, scroll back up a little.',
+  location:'Page position',whole:'Entire page in view',backTop:'Back to top ↑',backAll:'All examples',
+  s1:'Where does it start?',p1:'At the top of this page the indicator reads 0%. As you scroll down, the bar grows in proportion to the distance you cover. Stop scrolling and the bar stops too.',
+  s2:'Retrace your steps',p2:'Scroll back up and the number drops. Go from 75% back to 50% and the bar shrinks to half its full width again.',
+  s3:'Same place, new number?',p3:'Turn your phone sideways. The lines wrap differently and the visible area changes. Whenever the page length changes, the bar recalculates your position.',
+  s4:'What does 100% tell you?',p4:'You reached the bottom. You get the same result if you skip straight to the end. The percentage tells you where you are on the page.',
+  pressLead:'Hold “Try it”, drag outside and release. Then release inside the button. Compare the count.',
+  try:'Try it',total:'Actions',keys:'Use Tab to focus the button. Press Space or Enter to try it.',
+  states:['Ready','Pressed','Outside','Canceled','Activated'],results:['Press the button to begin.','Release inside to count one action.','Move back inside to restore the press.','Canceled. The count stays the same.','One action registered.'],
+  times:n=>'Total '+n+'.'
+});
+
+// E04 reads only the document scroll root. Both the bar and text follow the same measurement.
+let current = '';
+function measure(top,range) {
+  if (range<=2) return null;
+  const fraction = Math.max(0,Math.min(1,top/range));
+  const percent = top<=1 ? 0 : top>=range-1 ? 100 : Math.min(99,Math.max(1,Math.round(fraction*100)));
+  return {fraction,percent};
+}
+function updateMeter() {
+  if (current!=='e04') return;
+  const el = document.scrollingElement;
+  const pos = measure(el.scrollTop,el.scrollHeight-el.clientHeight);
+  const t = copy[root.lang];
+  $('track').hidden = !pos;
+  $('fill').style.transform = 'scaleX('+(pos?.fraction || 0)+')';
+  setText($('scrollValue'),pos ? t.location+' '+pos.percent+'%' : t.whole);
+}
+for (const event of ['scroll','resize','pageshow','load']) {
+  window.addEventListener(event,updateMeter,{passive:true});
+}
+const observer = new ResizeObserver(updateMeter);
+observer.observe(document.body);
+observer.observe($('view-e04'));
+$('toStart').onclick = () => {
+  window.scrollTo(0,0);
+  $('nav-e04').focus({preventScroll:true});
+  updateMeter();
+};
+
+// C03 keeps the hit area stationary. Only a valid native click changes the count.
+const target = $('tryPress');
+let count=0, pressState=0, pointer=null, key='', validRelease=false;
+function showPress(state) {
+  pressState=state;
+  const t=copy[root.lang];
+  target.toggleAttribute('data-down',state===1);
+  setText($('pressState'),t.states[state]);
+  setText($('count'),String(count));
+  setText($('pressHelp'),t.results[state]+(state>=3 ? ' '+t.times(count) : ''));
+}
+function cancelPress() {
+  if (pointer!==null || key || validRelease) showPress(3);
+  pointer=null;
+  key='';
+  validRelease=false;
+}
+function inside(e) {
+  const b=target.getBoundingClientRect();
+  return e.clientX>=b.left && e.clientX<b.right && e.clientY>=b.top && e.clientY<b.bottom;
+}
+target.onpointerdown=e=>{
+  if (!e.isPrimary || e.button!==0 || pointer!==null || key || target.disabled) return;
+  validRelease=false;
+  pointer=e.pointerId;
+  target.setPointerCapture(pointer);
+  showPress(1);
+};
+target.onpointermove=e=>{
+  if (pointer===e.pointerId) showPress(inside(e)?1:2);
+};
+target.onpointerup=e=>{
+  if (pointer!==e.pointerId) return;
+  pointer=null;
+  validRelease=inside(e) && !target.disabled;
+  showPress(validRelease?0:3);
+};
+target.onpointercancel=target.onlostpointercapture=e=>{
+  if (pointer===e.pointerId) cancelPress();
+};
+target.onkeydown=e=>{
+  if (!['Enter',' '].includes(e.key)) return;
+  if (e.repeat || pointer!==null || key) { e.preventDefault(); return }
+  validRelease=false;
+  key=e.key;
+  showPress(1);
+};
+target.onkeyup=e=>{
+  if (e.key!==key) return;
+  key='';
+  if (pressState===1) showPress(0);
+};
+target.onclick=e=>{
+  if (target.disabled || (e.detail>0 && (!validRelease || !inside(e)))) return;
+  validRelease=false;
+  count++;
+  showPress(4);
+};
+target.onblur=cancelPress;
+window.addEventListener('blur',cancelPress);
+new MutationObserver(()=>{ if (target.disabled) cancelPress() }).observe(target,{attributes:true,attributeFilter:['disabled']});
+document.addEventListener('visibilitychange',()=>{ if (document.hidden) cancelPress() });
+window.addEventListener('pagehide',cancelPress);
+
+// Hash navigation also works from file:// without a server or a second download.
+const routes=['all','b11','e04','c03'];
+const positions = new Map();
+if ('scrollRestoration' in history) history.scrollRestoration='manual';
+function route() {
+  const hash=location.hash.slice(1);
+  const next=routes.includes(hash)?hash:'b11';
+  if (current===next) return;
+  if (current) {
+    positions.set(current,window.scrollY);
+    pause();
+    cancelPress();
   }
-  $('controls').toggleAttribute('data-still',still);
-  seek.hidden = document.querySelector('.transport').hidden = $('tips').hidden = still;
-  $('still').hidden = stops[0].hidden = stops[4].hidden = !still;
-  draw();
-  if (still && [seek,$('toggle'),$('reset')].includes(focused)) stops[ms/1125].focus({preventScroll:true});
-  if (!still && [stops[0],stops[4]].includes(focused)) seek.focus({preventScroll:true});
+  const initial=!current;
+  current=next;
+  for (const name of routes) {
+    $('view-'+name).hidden=name!==current;
+    const link=$('nav-'+name);
+    if (name===current) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title=current==='all' ? 'Motion Atlas' : $('view-'+current).querySelector('h1').textContent+' · Motion Atlas';
+  if (!initial) $('nav-'+current).focus({preventScroll:true});
+  window.scrollTo(0,positions.get(current) || 0);
+  updateMeter();
+}
+window.addEventListener('hashchange',route);
+for (const block of blocks) {
+  const cell=block.el.cloneNode(false);
+  cell.setAttribute('y',block.base-height(1125,block.distance));
+  $('sample').append(cell);
 }
 function display() {
   const t = copy[root.lang];
@@ -319,6 +590,9 @@ function display() {
   $('lang').lang = root.lang==='ja' ? 'en' : 'ja';
   $('lang').textContent = root.lang==='ja' ? 'EN' : '日本語';
   $('lang').setAttribute('aria-label',root.lang==='ja' ? 'EN · Switch to English' : '日本語に切り替え');
+  $('switcher').setAttribute('aria-label',t.menu);
+  showPress(pressState);
+  updateMeter();
   draw();
 }
 $('lang').onclick = () => {
@@ -337,10 +611,9 @@ dark.addEventListener('change',()=>{
     display();
   }
 });
-reduced.addEventListener('change',motionMode);
 seek.setAttribute('aria-valuetext','0%');
 display();
-motionMode();
+route();
 </script>
 </body>
 </html>

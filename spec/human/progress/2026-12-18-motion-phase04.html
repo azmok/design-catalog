@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic 04 — 3件の比較</title>
+<style>
+:root{color-scheme:light dark;--ink:#151532;--bg:#fafafa;--key:#37308e;--line:#c5c6d8}
+@media(prefers-color-scheme:dark){:root{--ink:#fafaff;--bg:#141423;--key:#b7baff;--line:#47475c}}
+body{max-width:760px;margin:auto;padding:2rem 5vw;font:1rem/1.75 Arial,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--ink)}
+header{border-top:5px solid var(--key);padding-top:12px;font-weight:bold;color:var(--key);font-size:.82rem;letter-spacing:.05em}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.1;letter-spacing:-.054em;margin:1.5rem 0 .75rem}
+h2{font-size:1.35rem;margin:2rem 0 0}
+a{color:var(--key);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
+a:first-child{font-weight:bold}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:11em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+dt{color:var(--key);font-weight:bold}
+dd{margin:0}
+nav{border-bottom:1px solid var(--line);padding-bottom:10px}
+@media(max-width:620px){dl div{display:block}dt{margin-bottom:4px}}
+</style></head>
+<body><header>MOTION ATLAS　/　04　　 2026.12.18　JST</header>
+<main>
+<h1>3つの動きを比べる</h1>
+<p>「動きの軽減」がオンでも、波を再生しながら5地点のキーフレームを選べる。今後の見本も操作は常に表示し、最初に動かすタイミングは見る人が決める。</p>
+<nav><a href="../motion/modular-wave.html#all">一覧へ</a><a href="../motion/modular-wave.html#b11">B11 波</a><a href="../motion/modular-wave.html#e04">E04 スクロール</a><a href="../motion/modular-wave.html#c03">C03 押す</a></nav>
+<h2>何を試せるか</h2>
+<dl>
+<div><dt>B11　時間</dt><dd>100%を選び、「もう一度」で再生。つまみを動かすと停止し、その位置から再開できる。0・25・50・75・100%をいつでも選べる。</dd></div>
+<div><dt>E04　位置</dt><dd>ページを下に進み、上に戻る。上端のバーと数値が一緒に戻る。記事の読了やタスクの完了は判定しない。</dd></div>
+<div><dt>C03　実行</dt><dd>押したまま外へずらして離す。回数は増えない。次は外から中へ戻して離す。1回だけ増える。</dd></div>
+</dl>
+<h2>自動試験</h2>
+<p>Playwright と Chromium 158.0.8127.0。日英、明暗、軽減のオン・オフ、文字サイズ100・200%、5画面で検証。横幅320・390・768・1280pxと横向き844×390pxを使った。</p>
+<dl>
+<div><dt>共通　部分確認</dt><dd>波の5地点と一覧・スクロール・押下の計640状態。横あふれ、操作領域の重なり、44px未満の操作は各0件。</dd></div>
+<div><dt>B11-01〜03　合格</dt><dd>全81個が往復で一致。50%からの再開は目標2.25秒に対し約2.26秒。動きの軽減を有効にしても再生、つまみ、5地点を操作でき、再生途中での設定変更でも停止しない。</dd></div>
+<div><dt>E04-01　合格</dt><dd>0 → 50 → 100 → 25%と移動してバーと数字が一致。高さ変更時の再計算と、履歴からの位置復帰を確認。移動可能量が2px以下の計算は全体表示。</dd></div>
+<div><dt>C03-01　合格</dt><dd>外で離す、中で離す、取消、Space、Enter で0 → 1 → 1 → 2 → 3回。押下中の無効化、キーリピートでも二重加算なし。</dd></div>
+</dl>
+<h2>残る確認と次の候補</h2>
+<p>iPhoneの旧版で静止画のみになる画面を確認。修正版の実機縦横、ピンチ拡大、VoiceOver、実際の表示速度は模擬試験の対象外。次の候補は、目的からこの3件を探せるかの確認。正式なカタログへの追加は0件。</p>
+<nav><a href="2026-12-18-motion-phase03.html">前回の記録</a><a href="../../ai/motion-demo-spec.md">仕様</a><a href="../../../scripts/check_modular_wave.py">試験コード</a></nav>
+</main></body></html>
