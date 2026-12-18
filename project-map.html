@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project Map — 計画と現在地</title>
-<meta name="map-input" content="design-catalog 707a879b83a89e04309c4d2a92736a90665014371f1c6487de020f9e0d705ddf">
+<meta name="map-input" content="design-catalog 5fde58ad573e3ff6ba95f6528567f2fa69170333a9332812b7157a323ae34d7a">
 <style>
 :root{color-scheme:light;--paper:#fafafb;--ink:#15151a;--sub:#60616b;--rule:#dbdce2;--violet:#483dc5;--soft:#edecfc;--good:#176e4b;--warm:#94480a;--panel:white}
 :root[data-theme=dark]{color-scheme:dark;--paper:#0d0d11;--ink:#f4f3fa;--sub:#b4b5bf;--rule:#35353d;--violet:#b2abff;--soft:#232039;--good:#83dcad;--warm:#ffc083;--panel:#16161b}
@@ -96,11 +96,11 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 </style></head>
 <body><main id="top">
 <header>
-<div class="top">WORKSPACE　/　2026.12.13 JST<button id="theme" aria-label="明暗を切り替え">◐ 明暗</button></div>
+<div class="top">WORKSPACE　/　2026.12.18 JST<button id="theme" aria-label="明暗を切り替え">◐ 明暗</button></div>
 <h1>Project Map</h1>
 <div class="lead">
 <h2>Design Catalog<br>情報と視覚の進捗</h2>
-<p>情報デザインは次の調査テーマを選ぶ段階。視覚デザインは既存の資料と試作を使って、基礎と動きの調査を計画する。</p>
+<p>情報デザインはフェーズ2のテーマが決まり、成果物の困りごとから型を取る。視覚デザインはフェーズ1の担当が決まり、基礎の調査に入る。</p>
 <div class="links"><a href="#information">情報デザイン ↓</a><a href="#visual">視覚デザイン ↓</a><a href="#catalog">カタログの計画 ↓</a><a href="#flow">流体の検証 ↓</a><a href="#relations">関係図 ↓</a><a href="https://github.com/azmok/ai-brains/blob/main/project-map.html">全体のマップ（ai-brains） ↗</a></div>
 </div></header>
 <nav aria-label="マップの操作">
@@ -119,9 +119,9 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <summary><span class="title"><b>Design Catalog</b><em>計画あり · 9項目</em></span>
 <span class="now">情報と視覚の2領域を個別に追跡。共通の工程はここで確認。</span><span class="expand" aria-hidden="true"></span></summary>
 <div class="detail">
-<p class="role">設計の型を集め、記事やアプリで再利用する。共通基盤の工程は両領域で一度だけ数える。</p><div class="track"><div><small>PAST　完了</small><i></i>分類を2領域・9分類に更新。</div><div><small>NOW　現在</small><i></i>情報と視覚の2領域を個別に追跡。共通の工程はここで確認。</div><div><small>NEXT　次</small><i></i>次に調べる用途と視覚表現を決める。</div></div>
-<div class="action"><strong>次の一手</strong>あずま ｜ 各領域の候補を確認し、着手するテーマを選ぶ。</div>
-<div class="phases"><h3>共通の計画　2026-12-13</h3><p class="note">完了 3　未定 1。両領域に関わる基盤やツール。</p><details class="row done">
+<p class="role">設計の型を集め、記事やアプリで再利用する。共通基盤の工程は両領域で一度だけ数える。</p><div class="track"><div><small>PAST　完了</small><i></i>分類を2領域・9分類に更新。</div><div><small>NOW　現在</small><i></i>情報と視覚の2領域を個別に追跡。共通の工程はここで確認。</div><div><small>NEXT　次</small><i></i>情報フェーズ2の最初の課題（Project Map の読者テスト）と、視覚フェーズ1の分担の境目を決める。</div></div>
+<div class="action"><strong>次の一手</strong>あずま ｜ 報告・Project Map・記事で困ったことを挙げる。クラやん・おジェ ｜ 視覚フェーズ1の分担の境目を決める。</div>
+<div class="phases"><h3>共通の計画　2026-12-18</h3><p class="note">完了 3　未定 1。両領域に関わる基盤やツール。</p><details class="row done">
 <summary><small>01</small><b>分類と仕様 v0</b><span>完了</span></summary>
 <p>チャットのクラやん ｜ 4本の柱と粒度、JSON Schema、初期データ36件、検証スクリプト、AI 用と人間用の仕様書</p></details>
 <details class="row done">
@@ -158,19 +158,19 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <summary>
 <small>Information Design</small>
 <strong>情報デザイン</strong>
-<span class="domain-count">調査計画 3項目　完了 1　未定 1　未着手 1</span>
-<span>フェーズ1完了。フェーズ2のテーマは未定。</span>
+<span class="domain-count">調査計画 3項目　完了 1　準備済み 1　未着手 1</span>
+<span>フェーズ1完了。フェーズ2のテーマは「成果物の困りごとから型を取る」に決定（12月18日）。</span>
 <span class="domain-next">次の担当　あずま</span>
 </summary>
 <div class="domain-body">
 <p class="note">Structure / Language / Representation / Flow</p>
-<div class="action"><strong>次の判断</strong>用途から調べる候補を選ぶ。例として、進捗マップで次の担当者がすぐ分かるかを確かめる。</div>
+<div class="action"><strong>次の判断</strong>報告・Project Map・記事で困ったことを挙げる。最初の課題は、進捗マップで次の担当者がすぐ分かるかを読者に試してもらうこと。</div>
 <h3>調査計画</h3><p class="note">台帳の工程を開くと、担当と内容を確認できる。</p><details class="row done">
 <summary><small>01</small><b>情報デザイン フェーズ1</b><span>完了</span></summary>
 <p>Claude Code（クラやん） ｜ Raindrop の15件を撮って読み取り（research/info-design-phase-1.md）、構造（IA）7・レイアウト8・セクション12・UI 要素8 の Pattern 35件を作った（31件 stable・4件 draft。stable はあずまの OK 2026-12-12）。既存36件の summary・why を埋め、12件に実例を付けた</p></details>
-<details class="row undecided">
-<summary><small>02</small><b>情報デザイン フェーズ2</b><span>未定</span></summary>
-<p>あずま（決める） ｜ 中身は未定。候補（2026-12-13 のあずまとクラやんの相談）：お気に入りのサイトではなく用途（伝えたい中身）から手本を集める・あずまの成果物（報告・プロジェクトマップ・記事）で困ったことから型を取る・情報の項目に「表す関係」、視覚の項目に「使う手段」を書いて結ぶ。お気に入りのサイトは視覚デザインの柱で使う</p></details>
+<details class="row ready">
+<summary><small>02</small><b>情報デザイン フェーズ2</b><span>準備済み</span></summary>
+<p>あずま（困りごとを挙げる）・型にする担当は未定 ｜ テーマ決定（あずま 2026-12-18）：あずまの成果物（報告・プロジェクトマップ・記事）で困ったことから型を取る。最初の課題は Design Strategy の具体例2（Project Map で次の担当がすぐ分かるか）の読者テスト。ほかの候補のうち、用途から手本を集める案は後回し。情報の「表す関係」と視覚の「使う手段」を結ぶ欄は、視覚デザイン フェーズ1で項目が入ってから足す</p></details>
 <details class="row todo">
 <summary><small>03</small><b>フロー フェーズ1</b><span>未着手</span></summary>
 <p>未定 ｜ 実例がまだ無い</p></details>
@@ -187,19 +187,19 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <summary>
 <small>Visual Design</small>
 <strong>視覚デザイン</strong>
-<span class="domain-count">調査計画 2項目　未着手 2</span>
-<span>基礎と動きの調査は未着手。形や流体の試作あり。</span>
-<span class="domain-next">次の担当　未定</span>
+<span class="domain-count">調査計画 2項目　未着手 1　準備済み 1</span>
+<span>フェーズ1（静止側）の担当が決定（12月18日）。調査は未着手。形や流体の試作あり。動き側のリーダーはGやん。</span>
+<span class="domain-next">次の担当　クラやん（主導）</span>
 </summary>
 <div class="domain-body">
 <p class="note">Foundations / Imagery / Style / Motion / Simulation</p>
-<div class="action"><strong>次の判断</strong>候補は、文字組みの原則を整理するか、スクロール演出の実例を比較するか。着手順は未決定。</div>
+<div class="action"><strong>次の判断</strong>クラやんが原則・文字組み・グリッド・Token・色、おジェがStyle・Imageryを受け持ち、Gやんが独立レビュー。最初に分担の境目を決める。</div>
 <h3>調査計画</h3><p class="note">台帳の工程を開くと、担当と内容を確認できる。</p><details class="row todo">
 <summary><small>01</small><b>モーション フェーズ1</b><span>未着手</span></summary>
 <p>未定 ｜ Raindrop の動きの実例（animation 11件・transition 6件・scroll animation 7件）から Pattern を作る</p></details>
-<details class="row todo">
-<summary><small>02</small><b>視覚デザイン フェーズ1</b><span>未着手</span></summary>
-<p>未定 ｜ 原則・Token・スタイルの中身。文字組みの気付きは情報デザイン フェーズ1でメモされる</p></details>
+<details class="row ready">
+<summary><small>02</small><b>視覚デザイン フェーズ1</b><span>準備済み</span></summary>
+<p>クラやん（主導）・おジェ（Style・Imagery）・Gやん（独立レビュー） ｜ 原則・Token・スタイルの中身。担当決定（あずま 2026-12-18）：Principles・Typography・Grid Systems・Tokens・Color はクラやん、Style・Imagery はおジェが Kits × Styles（#007）のレシピから進め、Gやんが独立レビュー。文字組みの気付きは情報デザイン フェーズ1でメモされる</p></details>
 <h3>登録状況</h3>
 <p>視覚デザイン 0件 · 実例付き 0件 · 承認済み 0件</p>
 <h3>関連資料と検証</h3><p class="note">既存の資料と試作を下に掲載。カタログへの登録状況はデータの件数で確認できる。</p><details class="row done">
