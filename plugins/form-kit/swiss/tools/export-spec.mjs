@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const K = require(join(here, '..', 'swiss-forms.js'));
+const B = require(join(here, '..', 'balance.js'));
 const out = join(here, '..', 'spec.json');
 
 const spec = {
@@ -17,12 +18,36 @@ const spec = {
   version: K.version,
   authored_by: 'おジェ (Antigravity)',
   authored_date: '2026-12-18',
+  color_balance_by: 'クラやん (Claude Code) 2026-12-18（v1.2.0：配色の外の色をなくす・比率の型・バランス合わせ）',
   generated_from: 'plugins/form-kit/swiss/swiss-forms.js（手で直さない。tools/export-spec.mjs で書き出す）',
   code: {
     plugin: 'plugins/form-kit/swiss/swiss-forms.js',
     page: 'plugins/form-kit/swiss/index.html',
     global: 'window.SwissFormKit',
-    render: 'SwissFormKit.render(id, { w, h, tokens, seed, title, subtitle, kicker, number, gridOverlay }) -> SVG string',
+    render: 'SwissFormKit.render(id, { w, h, tokens, seed, title, subtitle, kicker, number, gridOverlay, area, arrange }) -> SVG string',
+    balance: 'plugins/form-kit/swiss/balance.js（window.SwissBalance：measure・compare・optimize）',
+    options: {
+      area: '形の大きさのつまみ 0.6〜1.4（既定 1）。主な形の大きさだけを変える',
+      arrange: 'Object.keys(ARRANGEMENTS) のどれか。配色の役割を入れ替える（文字と紙の明暗差 4.5 未満は arrangeOk が弾く）',
+      seed: '1 以上の整数に直す（数でない・0 以下は 1）',
+      null_undefined: '既定値を上書きしない',
+    },
+  },
+  color_balance: {
+    doc: 'spec/ai/color-patterns.md',
+    formula: 'share_k = (1 - r) * r^(k - 1) / (1 - r^4)（k は面積の順位 1〜4。役割の順は型の order）',
+    roles: B.FOLD,
+    patterns: B.PATTERNS,
+    form_pattern: B.FORM_PATTERN,
+    areas: B.AREAS,
+    arrangements: K.ARRANGEMENTS,
+    verdicts: {
+      constrained: '配色の外が 1% 超、または墨と紙の明暗差 4.5 未満',
+      matched: '4つの役割すべてで |実際 − 目標| ≤ tol',
+      approximate: 'すべて ≤ 2 × tol',
+      off: 'それ以外',
+    },
+    palette_purity: 'fill・stroke は配色の7色だけ。opacity での薄め・#fff などの固定色は使わない（mask の白黒とグリッド補助線は除く）',
   },
   counts: {
     total: K.FORMS.length,
@@ -66,6 +91,7 @@ const spec = {
     '偶然のランダム配置ではなく、等比数列・内接比・斜交軸・隙間ゼロ円弧など数理秩序で構成する',
     '文字は textLength で引き伸ばさず、タイトな字間と行間・グリッド軸線への吸着で組む',
     '装飾用途の SVG は aria-hidden="true"。見本帳では日英切替とライト/ダーク両対応を保つ',
+    '色は配色の7色だけで塗る。地の上の文字色は onT（紙と墨のうち明暗差の大きいほう）で選ぶ（v1.2.0）',
   ],
 };
 

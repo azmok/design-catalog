@@ -134,12 +134,32 @@
     border-bottom: 1px solid var(--ink);
     background: var(--bg);
   }
-  @media (min-width: 960px) {
-    .controls {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+  /* 今の配色（スクロールしても上に残る） */
+  .nowbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 8px 0;
+    background: var(--bg);
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .nowbar .now-name { font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+  .nowbar .now-sw { display: flex; gap: 3px; flex-wrap: wrap; }
+  .nowbar .tok { display: inline-flex; align-items: center; gap: 3px; color: var(--mute); }
+  .nowbar .tok i { width: 14px; height: 14px; display: inline-block; border: 1px solid rgba(128,128,128,0.5); }
+  .nowbar .now-ctrl { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-left: auto; }
+  .nowbar button { font-size: 11px; padding: 5px 8px; min-height: 28px; }
+  .nowbar .now-prog { color: var(--mute); min-width: 7em; }
+  @media (max-width: 600px) {
+    .nowbar .now-ctrl { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; }
+    .nowbar .now-ctrl .chips { flex-wrap: nowrap; }
+    .nowbar .now-ctrl > * { flex-shrink: 0; }
   }
   .ctrl-row {
     display: flex;
@@ -308,6 +328,24 @@
     border: 1px solid var(--hair);
     color: var(--ink);
   }
+  /* 色の面積の比率と判定（各 SVG の下） */
+  .meter { margin: 8px 0 0; font-family: var(--mono); font-size: 10.5px; }
+  .meter .bar { display: flex; height: 10px; border: 1px solid var(--hair); margin: 2px 0 4px; }
+  .meter .bar span { display: block; height: 100%; }
+  .meter .bar-lbl { display: flex; justify-content: space-between; color: var(--mute); }
+  .meter table { width: 100%; border-collapse: collapse; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .meter th, .meter td { text-align: right; padding: 2px 3px; border-bottom: 1px solid var(--hair); font-weight: 500; }
+  .meter th:first-child, .meter td:first-child { text-align: left; }
+  .meter th { color: var(--mute); font-weight: 600; }
+  .meter td.bad { color: var(--or); font-weight: 700; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 6px; }
+  .badge { font-weight: 700; padding: 2px 6px; border: 1px solid currentColor; letter-spacing: 0.04em; }
+  .badge.matched { color: #1E7A3C; }
+  .badge.approximate { color: #8A6A00; }
+  .badge.off, .badge.constrained { color: var(--or); }
+  html[data-theme="dark"] .badge.matched { color: #5FD08A; }
+  html[data-theme="dark"] .badge.approximate { color: #E8C450; }
+  .verdict .why { color: var(--mute); }
   .actions {
     margin-top: auto;
     display: flex;
@@ -424,6 +462,18 @@
     </div>
   </section>
 
+  <div class="nowbar" id="nowbar" aria-live="polite">
+    <span class="now-name" id="now-name"></span>
+    <span class="now-sw" id="now-sw"></span>
+    <span class="now-ctrl">
+      <span data-i18n="lblBalance">比率</span>
+      <button type="button" id="btn-balance" aria-pressed="true" data-i18n="btnBalance">バランス合わせ</button>
+      <span data-i18n="lblPattern">型</span>
+      <span class="chips" id="patterns"></span>
+      <span class="now-prog" id="now-prog"></span>
+    </span>
+  </div>
+
   <div class="sec-head">
     <h2 id="sec-title">全24種コレクション</h2>
     <span class="count" id="sec-count">24 items</span>
@@ -432,7 +482,7 @@
 
   <footer class="colophon">
     <span>Swiss Form Kit · plugins/form-kit/swiss/swiss-forms.js</span>
-    <span>Authored by おジェ (Antigravity) · 2026-12-18</span>
+    <span>Authored by おジェ (Antigravity) · 2026-12-18 / 配色の比率と判定：クラやん (Claude Code) · 2026-12-18</span>
   </footer>
 </div>
 
@@ -449,6 +499,7 @@
 </dialog>
 
 <script src="swiss-forms.js"></script>
+<script src="balance.js"></script>
 <script>
 (function () {
   const K = window.SwissFormKit;
@@ -480,6 +531,21 @@
       actCopy: 'SVG コピー',
       actCopied: 'コピー完了',
       actDl: '.svg 保存',
+      lblBalance: '比率',
+      btnBalance: 'バランス合わせ',
+      lblPattern: '型',
+      patAuto: '自動',
+      measuring: '測っています',
+      done: '測り終えた',
+      actual: '実際',
+      target: '目標',
+      diff: '差',
+      roles: { paper: '紙', ink: '墨', primary: '主色', secondary: '副色' },
+      verdicts: { matched: '一致', approximate: '近い', off: 'ずれ', constrained: '制約' },
+      outside: '配色の外',
+      arrange: '割り当て',
+      size: '大きさ',
+      tokens: { paper: '紙', ink: '墨', primary: '主', secondary: '副', accent: 'ア', mute: '灰', hair: '罫' },
     },
     en: {
       kicker: 'INTERNATIONAL TYPOGRAPHIC STYLE · SVG COLLECTION',
@@ -506,6 +572,21 @@
       actCopy: 'Copy SVG',
       actCopied: 'Copied',
       actDl: 'Download .svg',
+      lblBalance: 'Ratio',
+      btnBalance: 'Balance',
+      lblPattern: 'Pattern',
+      patAuto: 'Auto',
+      measuring: 'Measuring',
+      done: 'Measured',
+      actual: 'Actual',
+      target: 'Target',
+      diff: 'Δ',
+      roles: { paper: 'Paper', ink: 'Ink', primary: 'Primary', secondary: 'Secondary' },
+      verdicts: { matched: 'Matched', approximate: 'Approximate', off: 'Off', constrained: 'Constrained' },
+      outside: 'Off-palette',
+      arrange: 'Roles',
+      size: 'Size',
+      tokens: { paper: 'P', ink: 'I', primary: '1', secondary: '2', accent: 'A', mute: 'M', hair: 'H' },
     },
   };
 
@@ -518,6 +599,30 @@
   let customNum = '';
   const seeds = {};
   let activeZoomDef = null;
+  const B = window.SwissBalance;
+  let balanceOn = true;
+  let patternMode = 'auto';
+  let gen = 0;
+  const plans = new Map(); // 合わせた結果のキャッシュ（配色・図形・シード・文字・型ごと）
+
+  async function raster(svg, side) {
+    const m = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+    const w = +m[1], h = +m[2];
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const sc = side / Math.max(w, h);
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(w * sc));
+    cv.height = Math.max(1, Math.round(h * sc));
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    return ctx.getImageData(0, 0, cv.width, cv.height);
+  }
+
+  function planKey(def) {
+    return [presetKey, def.id, seeds[def.id] || 1, customTitle, customNum, patternMode].join('|');
+  }
 
   $('#ver').textContent = K.version;
 
@@ -533,6 +638,7 @@
     $('#btn-lang').textContent = lang === 'ja' ? 'EN' : 'JA';
     $('#btn-lang').setAttribute('aria-pressed', String(lang === 'en'));
     renderFilters();
+    renderNowbar();
     renderGrid();
   }
 
@@ -549,7 +655,106 @@
     if (customNum.trim()) {
       o.number = customNum.trim();
     }
+    const plan = balanceOn && plans.get(planKey(def));
+    if (plan) {
+      o.tokens = plan.tokens;
+      o.area = plan.area;
+    }
     return o;
+  }
+
+  const pct = (x) => (x * 100).toFixed(1);
+
+  function renderNowbar() {
+    const p = K.PRESETS[presetKey];
+    $('#now-name').textContent = p.name;
+    $('#now-sw').innerHTML = B.TOKENS.map((k) => `<span class="tok" title="${k} ${p[k]}"><i style="background:${p[k]}"></i>${t('tokens')[k]}</span>`).join('');
+    $('#btn-balance').setAttribute('aria-pressed', String(balanceOn));
+    const box = $('#patterns');
+    box.innerHTML = '';
+    for (const id of ['auto'].concat(B.PATTERNS.map((x) => x.id))) {
+      const pat = B.PATTERNS.find((x) => x.id === id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = id === 'auto' ? t('patAuto') : lang === 'ja' ? pat.ja : pat.name;
+      if (pat) btn.title = `${pat.name} · r=${pat.r} · ${pat.note}`;
+      btn.setAttribute('aria-pressed', String(id === patternMode));
+      btn.onclick = () => {
+        patternMode = id;
+        renderNowbar();
+        renderGrid();
+      };
+      box.appendChild(btn);
+    }
+  }
+
+  function meterHtml(def, m, cmp, plan) {
+    const tok = plan ? plan.tokens : K.PRESETS[presetKey];
+    const col = { paper: tok.paper, ink: tok.ink, primary: tok.primary, secondary: tok.secondary };
+    const bar = (share, off) =>
+      `<div class="bar">${B.ROLES.map((r) => `<span style="width:${share[r] * 100}%;background:${col[r]}"></span>`).join('')}` +
+      (off ? `<span style="width:${off * 100}%;background:repeating-linear-gradient(45deg,#888 0 2px,transparent 2px 4px)"></span>` : '') +
+      '</div>';
+    const pat = B.PATTERNS.find((x) => x.id === cmp.pattern);
+    const rows = B.ROLES.map((r) => {
+      const bad = Math.abs(cmp.delta[r]) > pat.tol[r];
+      const d = cmp.delta[r] * 100;
+      return `<tr><td>${t('roles')[r]}</td><td>${pct(m.share[r])}</td><td>${pct(cmp.target[r])}</td><td class="${bad ? 'bad' : ''}">${d >= 0 ? '+' : ''}${d.toFixed(1)}</td></tr>`;
+    }).join('');
+    const why = plan ? `${t('arrange')}: ${plan.arrange} · ${t('size')}: ${plan.area}` : '';
+    return (
+      `<div class="bar-lbl"><span>${t('actual')}</span><span>${t('outside')} ${pct(m.off)}%</span></div>${bar(m.share, m.off)}` +
+      `<div class="bar-lbl"><span>${t('target')} · ${lang === 'ja' ? pat.ja : pat.name} (r=${pat.r})</span></div>${bar(cmp.target, 0)}` +
+      `<table><thead><tr><th></th><th>${t('actual')}%</th><th>${t('target')}%</th><th>${t('diff')}</th></tr></thead><tbody>${rows}</tbody></table>` +
+      `<div class="verdict"><span class="badge ${cmp.verdict}">${t('verdicts')[cmp.verdict]}</span><span class="why">${why}</span></div>`
+    );
+  }
+
+  // 1枚ずつ：合わせる（バランスがオンのとき）→ 今の絵を測る → カードを描き直す
+  async function measureAll(list, keep) {
+    const my = keep ? gen : ++gen; // keep：1枚だけ測り直す（全体の測りを止めない）
+    let n = 0;
+    if (!keep) $('#now-prog').textContent = `${t('measuring')} 0/${list.length}`;
+    for (const def of list) {
+      if (my !== gen) return;
+      const card = document.querySelector(`.card[data-id="${def.id}"]`);
+      if (!card) continue;
+      const key = planKey(def);
+      if (balanceOn && !plans.has(key)) {
+        const base = Object.assign(buildOptsRaw(def), { tokens: K.PRESETS[presetKey] });
+        plans.set(key, await B.optimize(K, def.id, base, raster, patternMode));
+        if (my !== gen) return;
+        setStage(card, def);
+      }
+      const plan = balanceOn ? plans.get(key) : null;
+      const o = buildOpts(def);
+      const tok = K.arrange(o.tokens, 'base');
+      const m = B.measure(await raster(K.render(def.id, Object.assign({}, o, { gridOverlay: false })), 200), tok);
+      if (my !== gen) return;
+      const pid = plan ? plan.pattern : patternMode === 'auto' ? B.FORM_PATTERN[def.id] : patternMode;
+      const cmp = B.compare(m, pid, tok);
+      card.querySelector('.meter').innerHTML = meterHtml(def, m, cmp, plan);
+      card.dataset.verdict = cmp.verdict;
+      n++;
+      if (!keep) $('#now-prog').textContent = `${t('measuring')} ${n}/${list.length}`;
+    }
+    if (!keep) $('#now-prog').textContent = `${t('done')} ${n}/${list.length}`;
+  }
+
+  function buildOptsRaw(def) {
+    const keep = balanceOn;
+    balanceOn = false;
+    const o = buildOpts(def);
+    balanceOn = keep;
+    return o;
+  }
+
+  function setStage(card, def) {
+    const st = card.querySelector('.stage');
+    st.innerHTML = K.render(def.id, buildOpts(def));
+    const ns = st.querySelector('svg');
+    ns.removeAttribute('width');
+    ns.removeAttribute('height');
   }
 
   function renderPresets() {
@@ -563,6 +768,7 @@
       btn.onclick = () => {
         presetKey = key;
         renderPresets();
+        renderNowbar();
         renderGrid();
       };
       box.appendChild(btn);
@@ -650,6 +856,7 @@
       card.innerHTML =
         `<div class="card-top"><span class="card-id"><span class="card-no">${def.no}</span>${srcTags}</span><span class="card-cat">${def.family}</span></div>` +
         `<div class="stage" title="Click to zoom">${svgStr}</div>` +
+        `<div class="meter" aria-live="polite"></div>` +
         `<h3>${lang === 'ja' ? def.name : def.nameEn}</h3>` +
         `<div class="en-sub">${lang === 'ja' ? def.nameEn : def.name} · ${def.id}</div>` +
         `<p class="origin">${def.origin}</p>` +
@@ -667,17 +874,15 @@
       card.querySelector('.stage').onclick = () => openZoom(def);
       card.querySelector('[data-act="seed"]').onclick = () => {
         seeds[def.id] = ((seeds[def.id] || 1) % 8) + 1;
-        const st = card.querySelector('.stage');
-        st.innerHTML = K.render(def.id, buildOpts(def));
-        const ns = st.querySelector('svg');
-        ns.removeAttribute('width');
-        ns.removeAttribute('height');
+        setStage(card, def);
+        measureAll([def], true);
       };
       card.querySelector('[data-act="copy"]').onclick = (e) => copySvg(def, e.currentTarget);
       card.querySelector('[data-act="dl"]').onclick = () => downloadSvg(def);
 
       grid.appendChild(card);
     }
+    measureAll(list);
   }
 
   $('#btn-lang').onclick = () => {
@@ -689,6 +894,11 @@
     document.documentElement.dataset.theme = theme;
     $('#btn-theme').textContent = theme === 'light' ? 'DARK' : 'LIGHT';
     $('#btn-theme').setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+  $('#btn-balance').onclick = () => {
+    balanceOn = !balanceOn;
+    renderNowbar();
+    renderGrid();
   };
   $('#btn-grid').onclick = () => {
     showGrid = !showGrid;
