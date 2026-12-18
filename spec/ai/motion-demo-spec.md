@@ -1,6 +1,14 @@
 # Dynamic　個別デモの仕様
 
-2026-12-18 ｜ Phase 02 · v1 ｜ 設計済み・実装前
+2026-12-18 ｜ Phase 02 · v1 の設計と Phase 03 の実装記録
+
+## Phase 03　B11 単独デモ
+
+- [実装](../human/motion/modular-wave.html) · [検証記録](../human/progress/2026-12-18-motion-phase03.html) · [自動試験](../../scripts/check_modular_wave.py)
+- 依存なしの単独 HTML。下記の座標と再生規則で描画し、中央、3マス先、四隅の上昇量も表示する。タブ復帰後は停止。動きの軽減中は静止画5段階のみ。
+- Playwright と Chromium を用意し、リポジトリ直下で `python scripts/check_modular_wave.py` を実行する。既存ブラウザの実行ファイルは環境変数 `CHROMIUM` で指定できる。
+- B11-01〜03 を Chromium で確認。共通01・02のブラウザ拡大と iPhone Safari 実機検証は未完。E04・C03、一覧、カタログ登録は今回の対象外。
+- 以下は Phase 02 時点の設計記録。実装状況は上記を参照。
 
 ## 01　見本を開いたときの約束
 

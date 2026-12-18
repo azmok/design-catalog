@@ -1,0 +1,38 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic 03 — B11 の試験記録</title>
+<style>
+:root{color-scheme:light dark;--ink:#151532;--bg:#fafafa;--key:#37308e;--line:#c5c6d8}
+@media(prefers-color-scheme:dark){:root{--ink:#fafaff;--bg:#141423;--key:#b7baff;--line:#47475c}}
+body{max-width:760px;margin:auto;padding:2rem 5vw;font:1rem/1.75 Arial,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--ink)}
+header{border-top:5px solid var(--key);padding-top:12px;font-weight:bold;color:var(--key);font-size:.82rem;letter-spacing:.05em}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.1;letter-spacing:-.054em;margin:1.5rem 0 .75rem}
+h2{font-size:1.35rem;margin:2rem 0 0}
+a{color:var(--key);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
+a:first-child{font-weight:bold}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:11em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+dt{color:var(--key);font-weight:bold}
+dd{margin:0}
+nav{border-bottom:1px solid var(--line);padding-bottom:10px}
+@media(max-width:620px){dl div{display:block}dt{margin-bottom:4px}}
+</style></head>
+<body><header>MOTION ATLAS　/　03　　 2026.12.18　JST</header>
+<main>
+<h1>B11　Modular Wave</h1>
+<p>9×9の波を動かせる単独デモを実装。ブラウザでの自動試験を終え、iPhone Safari の実機確認が残っている。</p>
+<nav><a href="../motion/modular-wave.html">波を試す</a><a href="2026-12-18-motion-phase02.html#b11">前回の設計図</a><a href="../../../scripts/check_modular_wave.py">試験コード</a></nav>
+<h2>25% → 50% → 75%</h2>
+<p>中央が24まで上がる。次に中央が戻り、3マス先が24になる。四隅は約3.246秒で頂点に達し、75%の時点で23.23まで下がる。</p>
+<h2>試験結果</h2>
+<p>Playwright と Chromium 158.0.8127.0 を使用。幅320・390・768・1280pxと横向き844×390pxで、日英、明暗、動きの軽減、文字サイズを切り替えた。</p>
+<dl><div><dt>共通 01　部分確認</dt><dd>320状態で横あふれ、操作の重なり、44px未満のボタンは各0件。文字を200%にして検証。ブラウザ自体の拡大は未確認。</dd></div>
+<div><dt>共通 02　部分確認</dt><dd>Tab、矢印、Home、End、Enter、Spaceとタッチの模擬操作を確認。実機は未確認。</dd></div>
+<div><dt>B11-01　合格</dt><dd>1%刻みで往復。全81個が枠内で形は一致。高さの最大誤差は0.000057未満。許容値0.1。</dd></div>
+<div><dt>B11-02　合格</dt><dd>50%で2秒間静止。再開から終了まで目標2.250秒に対し約2.253秒。ページ非表示と復帰の模擬後も停止。</dd></div>
+<div><dt>B11-03　合格</dt><dd>再生中に動き軽減を有効化。5段階の静止画と説明に切り替わった。37.5%は25%へ移り、解除後も停止。</dd></div>
+</dl>
+<p>幅390pxで1回再生したとき、全編で約4.506秒。描画コールバックは平均で毎秒約60回。端末の実描画速度は未計測。</p>
+<h2>残る確認と次の工程</h2>
+<p>iPhone Safari の縦横でつまみと縦スクロール、ピンチ拡大、タブ復帰、VoiceOver、視差効果を減らす設定を確認する。端末とブラウザの版も記録する。</p>
+<p>次の Phase 04 は E04 のスクロールと C03 の押下を追加して3件を比較する予定。今回のカタログ登録は0件。</p>
+</main></body></html>
