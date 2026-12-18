@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="swiss:layout" content="P03 modular-catalog">
+<meta name="swiss:palette" content="band=#111111 or=#D92B2B International Typographic Style specimen sheet">
+<title>Swiss Form Kit — スイスデザイン SVG コレクション（20種）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F0;
+    --surface: #FFFFFF;
+    --ink: #111111;
+    --mute: #63615C;
+    --hair: #D4D1C8;
+    --or: #D92B2B;
+    --sans: 'Inter Tight', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --b: 14px;
+  }
+  html[data-theme="dark"] {
+    --bg: #0E0F12;
+    --surface: #16181D;
+    --ink: #F2F1EC;
+    --mute: #9A9DA6;
+    --hair: #2A2D35;
+    --or: #FF4D2E;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 var(--sans);
+    letter-spacing: -0.005em;
+  }
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 3vw, 40px) 72px;
+  }
+
+  /* Top Swiss utility bar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .topbar .crumb { color: var(--mute); }
+  .topbar .crumb b { color: var(--ink); font-weight: 700; }
+  .topbar .toggles { display: flex; gap: 6px; align-items: center; }
+
+  /* Hero */
+  header.hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+    padding: 36px 0 28px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .hero-main { grid-column: span 8; }
+  .hero-side {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px solid var(--hair);
+    padding-left: 20px;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--or);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 5.6vw, 68px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+  }
+  h1 .dot { color: var(--or); }
+  .lead {
+    margin: 16px 0 0;
+    max-width: 46em;
+    color: var(--mute);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    border-top: 1px solid var(--hair);
+    padding-top: 12px;
+    margin-top: 16px;
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .stat-lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  /* Controls toolbar */
+  .controls {
+    display: grid;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ink);
+    background: var(--bg);
+  }
+  @media (min-width: 960px) {
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .ctrl-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mute);
+    min-width: 64px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font: 600 12px/1 var(--sans);
+    padding: 8px 12px;
+    min-height: 32px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--hair);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  button:hover { border-color: var(--ink); }
+  button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .sw {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border: 1px solid rgba(128,128,128,0.45);
+    flex-shrink: 0;
+  }
+  .text-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  input[type="text"] {
+    font: 500 13px/1.2 var(--sans);
+    padding: 6px 10px;
+    min-height: 32px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--hair);
+    width: 168px;
+  }
+  input[type="text"].short { width: 72px; font-family: var(--mono); }
+  input[type="text"]:focus { outline: 2px solid var(--or); outline-offset: -1px; }
+
+  /* Section header */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sec-head .count {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mute);
+  }
+
+  /* Grid of 20 cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 28px 20px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid var(--ink);
+    padding-top: 10px;
+    min-width: 0;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .card-no { font-weight: 700; color: var(--or); }
+  .card-cat { color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .card h3 {
+    margin: 12px 0 2px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .card .en-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mute);
+    margin-bottom: 8px;
+  }
+  .card .origin {
+    font-size: 12px;
+    color: var(--mute);
+    margin: 0 0 8px;
+    line-height: 1.45;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 12px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border: 1px solid var(--hair);
+    color: var(--ink);
+  }
+  .actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--hair);
+  }
+  .actions button {
+    font-size: 11px;
+    padding: 6px 9px;
+    min-height: 30px;
+  }
+
+  /* Modal zoom */
+  dialog {
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+    max-width: min(94vw, 720px);
+    width: 100%;
+  }
+  dialog::backdrop { background: rgba(10, 11, 14, 0.78); }
+  .dlg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .dlg-body {
+    padding: 16px;
+    display: grid;
+    place-items: center;
+  }
+  .dlg-body svg {
+    width: 100%;
+    max-height: 76vh;
+    height: auto;
+    border: 1px solid var(--hair);
+    display: block;
+  }
+
+  footer.colophon {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hair);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mute);
+  }
+
+  @media (max-width: 860px) {
+    .hero-main, .hero-side { grid-column: span 12; }
+    .hero-side { border-left: 0; border-top: 1px solid var(--hair); padding-left: 0; padding-top: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="crumb">design-catalog / plugins / form-kit / <b>swiss</b> · v<span id="ver">1.0.0</span></div>
+    <div class="toggles">
+      <button id="btn-lang" type="button" aria-pressed="false">EN</button>
+      <button id="btn-theme" type="button" aria-pressed="false">DARK</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-main">
+      <div class="kicker" data-i18n="kicker">INTERNATIONAL TYPOGRAPHIC STYLE · SVG COLLECTION</div>
+      <h1>Swiss Form Kit<span class="dot">.</span></h1>
+      <p class="lead" data-i18n="lead">
+        Josef Müller-Brockmann・Richard Paul Lohse・Armin Hofmann・Wim Crouwel の造形原理と、Pinterest・Awwwards SOTD 2026・既存カタログ参照から再設計したスイスデザイン SVG コレクション20種。純粋な幾何図形10種と、文字×図形レイアウト構図10種を依存なしの純SVGで生成します。
+      </p>
+    </div>
+    <div class="hero-side">
+      <div style="font-size:13px;color:var(--mute);line-height:1.55" data-i18n="sideNote">
+        すべてのSVGはカラープリセット・シード値・見出し文字をリアルタイムに変更可能。カードをクリックすると大画面で確認、そのままコピーまたは .svg ダウンロードできます。
+      </div>
+      <div class="stats">
+        <div><div class="stat-num">20</div><div class="stat-lbl" data-i18n="statTotal">SVG FORMS</div></div>
+        <div><div class="stat-num">10+10</div><div class="stat-lbl" data-i18n="statSplit">GEO / TYPE</div></div>
+        <div><div class="stat-num">8</div><div class="stat-lbl" data-i18n="statPal">PALETTES</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Controls">
+    <div class="ctrl-row">
+      <span class="ctrl-label" data-i18n="lblPalette">Palette</span>
+      <div class="chips" id="presets"></div>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label" data-i18n="lblFilter">Category</span>
+      <div class="chips" id="filters"></div>
+      <button id="btn-grid" type="button" aria-pressed="false" data-i18n="btnGrid">グリッド補助線</button>
+      <button id="btn-shuffle-all" type="button" data-i18n="btnShuffleAll">すべて再生成</button>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label" data-i18n="lblText">Type Edit</span>
+      <div class="text-inputs">
+        <input type="text" id="in-title" placeholder="Title (use / for newline)" aria-label="Title override">
+        <input type="text" id="in-num" class="short" placeholder="01" maxlength="3" aria-label="Number override">
+        <button id="btn-reset-text" type="button" data-i18n="btnReset">既定文字に戻す</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2 id="sec-title">全20種コレクション</h2>
+    <span class="count" id="sec-count">20 items</span>
+  </div>
+  <main class="grid" id="grid"></main>
+
+  <footer class="colophon">
+    <span>Swiss Form Kit · plugins/form-kit/swiss/swiss-forms.js</span>
+    <span>Authored by おジェ (Antigravity) · 2026-12-18</span>
+  </footer>
+</div>
+
+<dialog id="zoom">
+  <div class="dlg-head">
+    <span id="dlg-title"></span>
+    <div style="display:flex;gap:6px">
+      <button id="dlg-copy" type="button">Copy SVG</button>
+      <button id="dlg-dl" type="button">.svg</button>
+      <button id="dlg-close" type="button">Close</button>
+    </div>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<script src="swiss-forms.js"></script>
+<script>
+(function () {
+  const K = window.SwissFormKit;
+  const $ = (s) => document.querySelector(s);
+
+  const I18N = {
+    ja: {
+      kicker: 'INTERNATIONAL TYPOGRAPHIC STYLE · SVG COLLECTION',
+      lead: 'Josef Müller-Brockmann・Richard Paul Lohse・Armin Hofmann・Wim Crouwel の造形原理と、Pinterest・Awwwards SOTD 2026・既存カタログ参照から再設計したスイスデザイン SVG コレクション20種。純粋な幾何図形10種と、文字×図形レイアウト構図10種を依存なしの純SVGで生成します。',
+      sideNote: 'すべてのSVGはカラープリセット・シード値・見出し文字をリアルタイムに変更可能。図をクリックすると大画面で確認、そのままコピーまたは .svg ダウンロードできます。',
+      statTotal: 'SVG 総数',
+      statSplit: '図形 / 文字組',
+      statPal: '配色',
+      lblPalette: '配色',
+      lblFilter: '分類',
+      lblText: '文字編集',
+      btnGrid: 'グリッド補助線',
+      btnShuffleAll: 'すべて再生成',
+      btnReset: '既定に戻す',
+      catAll: 'すべて (20)',
+      catGeo: '純粋幾何図形 (10)',
+      catLayout: '文字×図形レイアウト (10)',
+      secAll: '全20種コレクション',
+      secGeo: 'Part A — 純粋スイス幾何・構造図形（10種）',
+      secLayout: 'Part B — 文字×図形レイアウト構図（10種）',
+      actSeed: 'バリエーション',
+      actCopy: 'SVG コピー',
+      actCopied: 'コピー完了',
+      actDl: '.svg 保存',
+    },
+    en: {
+      kicker: 'INTERNATIONAL TYPOGRAPHIC STYLE · SVG COLLECTION',
+      lead: '20 Swiss Design SVG compositions rebuilt from first principles — Josef Müller-Brockmann, Richard Paul Lohse, Armin Hofmann, Wim Crouwel, Pinterest references, and Awwwards SOTD 2026. 10 pure geometric structures and 10 typographic grid layouts with zero dependencies.',
+      sideNote: 'Switch palettes, shuffle mathematical seeds, or override typography live. Click any piece to inspect full-scale, copy raw SVG, or download an .svg file.',
+      statTotal: 'SVG FORMS',
+      statSplit: 'GEO / TYPE',
+      statPal: 'PALETTES',
+      lblPalette: 'Palette',
+      lblFilter: 'Category',
+      lblText: 'Type Edit',
+      btnGrid: 'Grid Guides',
+      btnShuffleAll: 'Shuffle All',
+      btnReset: 'Reset Copy',
+      catAll: 'All (20)',
+      catGeo: 'Pure Geometry (10)',
+      catLayout: 'Type + Form Layouts (10)',
+      secAll: 'All 20 Swiss Forms',
+      secGeo: 'Part A — Pure Swiss Geometry & Structures (10)',
+      secLayout: 'Part B — Type × Form Grid Layouts (10)',
+      actSeed: 'Variant',
+      actCopy: 'Copy SVG',
+      actCopied: 'Copied',
+      actDl: 'Download .svg',
+    },
+  };
+
+  let lang = 'ja';
+  let theme = 'light';
+  let presetKey = 'zurich-red';
+  let filter = 'all';
+  let showGrid = false;
+  let customTitle = '';
+  let customNum = '';
+  const seeds = {};
+  let activeZoomDef = null;
+
+  $('#ver').textContent = K.version;
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || key;
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    $('#btn-lang').textContent = lang === 'ja' ? 'EN' : 'JA';
+    $('#btn-lang').setAttribute('aria-pressed', String(lang === 'en'));
+    renderFilters();
+    renderGrid();
+  }
+
+  function buildOpts(def) {
+    const o = {
+      tokens: K.PRESETS[presetKey],
+      seed: seeds[def.id] || 1,
+      gridOverlay: showGrid,
+      ariaLabel: `${def.no} ${def.nameEn}`,
+    };
+    if (customTitle.trim()) {
+      o.title = customTitle.trim().replace(/\s*\/\s*/g, '\n');
+    }
+    if (customNum.trim()) {
+      o.number = customNum.trim();
+    }
+    return o;
+  }
+
+  function renderPresets() {
+    const box = $('#presets');
+    box.innerHTML = '';
+    for (const [key, p] of Object.entries(K.PRESETS)) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(key === presetKey));
+      btn.innerHTML = `<span class="sw" style="background:${p.paper}"></span><span class="sw" style="background:${p.primary}"></span>${p.name}`;
+      btn.onclick = () => {
+        presetKey = key;
+        renderPresets();
+        renderGrid();
+      };
+      box.appendChild(btn);
+    }
+  }
+
+  function renderFilters() {
+    const box = $('#filters');
+    box.innerHTML = '';
+    const defs = [
+      ['all', t('catAll')],
+      ['geometry', t('catGeo')],
+      ['layout', t('catLayout')],
+    ];
+    for (const [key, label] of defs) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.setAttribute('aria-pressed', String(key === filter));
+      btn.onclick = () => {
+        filter = key;
+        renderFilters();
+        renderGrid();
+      };
+      box.appendChild(btn);
+    }
+  }
+
+  function downloadSvg(def) {
+    const svg = K.render(def.id, buildOpts(def));
+    const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `swiss-${def.no}-${def.id}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function copySvg(def, btn) {
+    const svg = K.render(def.id, buildOpts(def));
+    try {
+      await navigator.clipboard.writeText(svg);
+      const prev = btn.textContent;
+      btn.textContent = t('actCopied');
+      setTimeout(() => (btn.textContent = prev), 1200);
+    } catch {
+      btn.textContent = 'Error';
+    }
+  }
+
+  function openZoom(def) {
+    activeZoomDef = def;
+    $('#dlg-title').textContent = `${def.no} · ${lang === 'ja' ? def.name : def.nameEn} (${def.id})`;
+    $('#dlg-body').innerHTML = K.render(def.id, buildOpts(def));
+    const s = $('#dlg-body svg');
+    s.removeAttribute('width');
+    s.removeAttribute('height');
+    $('#zoom').showModal();
+  }
+
+  function renderGrid() {
+    const list = K.FORMS.filter((d) => filter === 'all' || d.category === filter);
+    $('#sec-title').textContent = filter === 'all' ? t('secAll') : filter === 'geometry' ? t('secGeo') : t('secLayout');
+    $('#sec-count').textContent = `${list.length} items`;
+
+    const grid = $('#grid');
+    grid.innerHTML = '';
+    for (const def of list) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.id = def.id;
+      const svgStr = K.render(def.id, buildOpts(def));
+      card.innerHTML =
+        `<div class="card-top"><span class="card-no">${def.no}</span><span class="card-cat">${def.family}</span></div>` +
+        `<div class="stage" title="Click to zoom">${svgStr}</div>` +
+        `<h3>${lang === 'ja' ? def.name : def.nameEn}</h3>` +
+        `<div class="en-sub">${lang === 'ja' ? def.nameEn : def.name} · ${def.id}</div>` +
+        `<p class="origin">${def.origin}</p>` +
+        `<div class="tags">${def.principles.map((p) => `<span class="tag">${p}</span>`).join('')}</div>` +
+        `<div class="actions">` +
+        `<button type="button" data-act="seed">${t('actSeed')}</button>` +
+        `<button type="button" data-act="copy">${t('actCopy')}</button>` +
+        `<button type="button" data-act="dl">${t('actDl')}</button>` +
+        `</div>`;
+
+      const svgEl = card.querySelector('.stage svg');
+      svgEl.removeAttribute('width');
+      svgEl.removeAttribute('height');
+
+      card.querySelector('.stage').onclick = () => openZoom(def);
+      card.querySelector('[data-act="seed"]').onclick = () => {
+        seeds[def.id] = ((seeds[def.id] || 1) % 8) + 1;
+        const st = card.querySelector('.stage');
+        st.innerHTML = K.render(def.id, buildOpts(def));
+        const ns = st.querySelector('svg');
+        ns.removeAttribute('width');
+        ns.removeAttribute('height');
+      };
+      card.querySelector('[data-act="copy"]').onclick = (e) => copySvg(def, e.currentTarget);
+      card.querySelector('[data-act="dl"]').onclick = () => downloadSvg(def);
+
+      grid.appendChild(card);
+    }
+  }
+
+  $('#btn-lang').onclick = () => {
+    lang = lang === 'ja' ? 'en' : 'ja';
+    applyI18n();
+  };
+  $('#btn-theme').onclick = () => {
+    theme = theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    $('#btn-theme').textContent = theme === 'light' ? 'DARK' : 'LIGHT';
+    $('#btn-theme').setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+  $('#btn-grid').onclick = () => {
+    showGrid = !showGrid;
+    $('#btn-grid').setAttribute('aria-pressed', String(showGrid));
+    renderGrid();
+  };
+  $('#btn-shuffle-all').onclick = () => {
+    for (const d of K.FORMS) seeds[d.id] = ((seeds[d.id] || 1) % 8) + 1;
+    renderGrid();
+  };
+  $('#in-title').oninput = (e) => {
+    customTitle = e.target.value;
+    renderGrid();
+  };
+  $('#in-num').oninput = (e) => {
+    customNum = e.target.value;
+    renderGrid();
+  };
+  $('#btn-reset-text').onclick = () => {
+    customTitle = '';
+    customNum = '';
+    $('#in-title').value = '';
+    $('#in-num').value = '';
+    renderGrid();
+  };
+  $('#dlg-close').onclick = () => $('#zoom').close();
+  $('#zoom').onclick = (e) => { if (e.target === $('#zoom')) $('#zoom').close(); };
+  $('#dlg-copy').onclick = (e) => activeZoomDef && copySvg(activeZoomDef, e.currentTarget);
+  $('#dlg-dl').onclick = () => activeZoomDef && downloadSvg(activeZoomDef);
+
+  renderPresets();
+  applyI18n();
+})();
+</script>
+</body>
+</html>
