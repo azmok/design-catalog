@@ -4,15 +4,15 @@ A versatile design catalog for information and visual design.
 
 ## 進捗を探す
 
-**Dynamic の現在地**　[2026-12-18-motion.html](spec/human/progress/2026-12-18-motion.html) ｜ 仮分類の検証を一巡。次は B11 の操作と完成条件を決める。
+**Dynamic の現在地**　[2026-12-18-motion-phase02.html](spec/human/progress/2026-12-18-motion-phase02.html) ｜ 個別デモ3件の仕様を作成。次は B11 の単独制作とスマホ検証。
 
 | 見たい範囲 | 進捗ファイル | 分かること |
 | --- | --- | --- |
 | 全プロジェクト | [全体マップ（ai-brains・要アクセス権）](https://github.com/azmok/ai-brains/blob/main/project-map.html) | リポジトリをまたぐ案件と担当 |
 | このリポジトリ | [Project Map](project-map.html) | Design Catalog・Flow Studio・Editorial Studio・Noe Shiftica の工程 |
 | デザイン領域・分類 | [情報と視覚の全体像](spec/human/overview.html) · [進捗データ](spec/ai/progress.json) | 領域ごとの進み具合と登録件数 |
-| Dynamic の調査 | [日付別の記録](spec/human/progress/) · [当初の計画](spec/ai/motion-catalog-plan.md) | 分類の検証とデモ制作を分けて確認 |
-| 個別の見本 | [B11・E04・C03 の進捗](spec/human/progress/2026-12-18-motion.html#demos) | 触り方・確認点・着手状況 |
+| Dynamic の調査 | [日付別の記録](spec/human/progress/) · [仮分類の検証](spec/human/progress/2026-12-18-motion.html) · [当初の計画](spec/ai/motion-catalog-plan.md) | 分類の検証とデモ制作を分けて確認 |
+| 個別の見本 | [B11 波](spec/human/progress/2026-12-18-motion-phase02.html#b11) · [E04 現在地](spec/human/progress/2026-12-18-motion-phase02.html#e04) · [C03 押下](spec/human/progress/2026-12-18-motion-phase02.html#c03) · [AI用仕様](spec/ai/motion-demo-spec.md) | 操作・動きを減らした表示・完成の判定 |
 | Flow Studio | [工程表](apps/flow-studio/plan.html) · [計画データ](apps/flow-studio/plan.json) | 流体と文字の試作工程 |
 
 日付別の記録はその時点のスナップショット。HTML はダウンロードしてブラウザで開くと読める。新しい記録は `spec/human/progress/YYYY-MM-DD-テーマ.html` に置き、上の最新リンクと個別の見本へのリンクを更新する。
@@ -69,6 +69,7 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
+| 2026-12-18 | Dynamic Phase 02 | B11 の波を3地点で比べる静止図。デモ実装前の設計資料 | [図入り仕様](spec/human/progress/2026-12-18-motion-phase02.html) · [判定条件](spec/human/progress/2026-12-18-motion-phase02.html#qa) | — |
 | 2026-12-15 | Poster Atlas | A〜L・13軸・67小分類・316候補と51点の分析 | [研究と索引](design-systems/visual-design/poster-studio/README.md) · [図版](spec/human/poster-studio/poster-atlas.html) · [辞典](spec/human/poster-studio/poster-atlas-phase03.html) | — |
 | 2026-12-13 | Swiss Color Kit 面積検証 | 同じ4色で3配分、40種類・縦横50点を比較 | [比較と実測](spec/human/color-distribution.html) | — |
 | 2026-12-13 | Swiss Palette Engine | スイスらしい配色を分布から作るエンジン（color-kit の swiss）。2023年以降の受賞作・最近のスイス・スタイルのサイト 98 件を足して作り直した（2026-12-13 18:20）。主色の色相・強い色の数・墨を選んで作り、らしさの点数と面積の割合・Color Studio 用と Form Kit 用のコピー。選んだ配色（作った案・参考の配色）を見本の組 10種（図形と文字の組。縦と横）・ポスター・図形・記事・画面の部品のタブで見られる。気に入った配色はこのブラウザに保存でき、全部消すボタン付き。抽象化した中身（面積・主色の使い方）も見られる | [`plugins/color-kit/swiss/index.html`](plugins/color-kit/swiss/index.html)（説明 [`plugins/color-kit/README.md`](plugins/color-kit/README.md)） | [開く](https://claude.ai/artifact/Pt4KBpSMiE3qn3EXYs5Aji) |
