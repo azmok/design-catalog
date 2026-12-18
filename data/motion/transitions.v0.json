@@ -1,0 +1,39 @@
+[
+  {
+    "id": "motion-trans-001",
+    "name": "中身が変わるズーム（ピンチで潜る）",
+    "pillar": "motion",
+    "branch": "Transitions",
+    "granularity": "component",
+    "summary": "ピンチ・トラックパッドのピンチ（Ctrl＋ホイール）・ダブルタップ・＋−ボタンで拡大縮小し、指やカーソルの下の位置を動かさずに段を移る。段が変わると、ラベル・目盛り・メモの出し方が切り替わる。",
+    "when": "抽象度の階段（info-content-034）を画面で動かすとき。",
+    "why": "拡大の基準点がずれると、読み手は見ていた場所を見失う。段の切り替わりが見えないと、拡大が「大きくなるだけ」に見える。",
+    "avoid": "ページ全体の拡大（ブラウザのズーム）を奪う作り。縦スクロールを止める作り（touch-action は pan-y にして縦はページに任せる）。動きの軽減の設定を無視した長いアニメーション。",
+    "related": [
+      {
+        "id": "info-content-034",
+        "relation": "part-of"
+      }
+    ],
+    "facets": {
+      "page_type": [
+        "media",
+        "dashboard",
+        "docs"
+      ],
+      "interactive": true,
+      "tone": "productive"
+    },
+    "references": [
+      {
+        "url": "spec/human/ai-releases/timeline.html",
+        "note": "Pointer Events で2本指のピンチ、wheel の ctrlKey、Safari の gesturechange、dblclick、＋−キーに対応。動きの軽減ではアニメーションを切る"
+      },
+      {
+        "url": "https://mrl.cs.nyu.edu/publications/jvlc-96-pad/jvlc-96-pad.pdf",
+        "note": "Bederson ほか『Pad++』1996：semantic zooming で、データを幾何学的でない形で拡大する"
+      }
+    ],
+    "status": "review"
+  }
+]

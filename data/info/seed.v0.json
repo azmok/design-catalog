@@ -1139,5 +1139,76 @@
     },
     "legacy_no": 38,
     "status": "draft"
+  },
+  {
+    "id": "info-content-034",
+    "name": "抽象度の階段（セマンティックズーム）",
+    "pillar": "info",
+    "branch": "Content Presentation",
+    "granularity": "component",
+    "summary": "同じ中身を、抽象度の段（全体→中間→細部）で持ち、拡大・縮小で段を行き来させる。上の段ほど情報を減らして形を見せ、下の段ほど名前・日付・メモを足す。いまの段と、その上の段（パンくず）を常に見せる。",
+    "when": "項目が多く、全体の形（増え方・偏り・時期）と個々の中身の両方を伝えたいとき。時系列・地図・階層のある資料・長い報告の要約と本文。",
+    "why": "全部を同じ細かさで出すと、全体の形が埋もれる。全体だけだと中身が確かめられない。段の行き来ができないと、読み手は「いまどの高さで見ているか」を失う。",
+    "avoid": "項目が少なく1画面で全部読めるとき。拡大しても中身が増えない（ただ大きくなるだけの）ズーム。操作でしか下の段に行けない作り（ボタン・キーボードの代わりが無いもの）。",
+    "related": [
+      {
+        "id": "info-ia-004",
+        "relation": "contains"
+      },
+      {
+        "id": "motion-trans-001",
+        "relation": "next"
+      }
+    ],
+    "facets": {
+      "page_type": [
+        "media",
+        "docs",
+        "dashboard",
+        "report"
+      ],
+      "intent": "understand",
+      "material": "number",
+      "interactive": true,
+      "modifier": false,
+      "form": "structure"
+    },
+    "references": [
+      {
+        "url": "spec/human/ai-releases/timeline.html",
+        "note": "3大AI リリース年表。全体（2年）→半年→四半期→月の4段。ピンチ・Ctrl＋ホイール・ボタン・キーで行き来し、段の表示とパンくずを常に出す（クラやん 2026-12-18）"
+      },
+      {
+        "url": "https://drum.lib.umd.edu/items/155a868e-fb83-4115-9899-9187ea8c0498",
+        "note": "Shneiderman 1996『The Eyes Have It』の Visual Information-Seeking Mantra：overview first, zoom and filter, then details-on-demand"
+      },
+      {
+        "url": "https://www.cs.umd.edu/projects/hcil/jazz/learn/papers/siggraph-93-origpad.pdf",
+        "note": "Perlin & Fox 1993『Pad』：拡大の度合いで表示する中身を変える semantic zooming の原典"
+      },
+      {
+        "url": "https://worrydream.com/LadderOfAbstraction/",
+        "note": "Bret Victor 2011『Up and Down the Ladder of Abstraction』：抽象度の階段を上り下りできる操作が理解を作る"
+      },
+      {
+        "url": "spec/ai/abstraction-levels.md",
+        "note": "このカタログでの決まり（AI 用）。人間用は spec/human/abstraction-levels.html"
+      }
+    ],
+    "variants": [
+      {
+        "name": "時系列：年→半年→四半期→月",
+        "note": "見えている月数で段を決める（端末の幅に左右されない）"
+      },
+      {
+        "name": "地図・図面：全体→地区→建物",
+        "note": "同じ考え方を場所に使う"
+      },
+      {
+        "name": "文章（動かない媒体）：結論→要点→本文→出典",
+        "note": "操作が無い紙面・記事では、見出しの段と目次で同じ階段を作る"
+      }
+    ],
+    "status": "review"
   }
 ]

@@ -69,6 +69,7 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
+| 2026-12-18 | 3大AI リリース年表 2025–2026 ＋ Noe Shiftica 記事 ＋ 抽象度の階段 | OpenAI・Anthropic・Google の86件の年表。各社ロゴ＋企業カラーの線、ピンチ・ボタンで「全体→半年→四半期→月」の4段に潜るセマンティックズーム（段の目盛りとパンくず付き）。同じデータで Editorial Studio 組版の記事。抽象度の階段を情報を伝えるときの標準にした決まりと根拠（苫米地・Shneiderman・Perlin & Fox・Bret Victor） | [年表](spec/human/ai-releases/timeline.html) · [記事](spec/human/ai-releases/article.html) · [抽象度の階段](spec/human/abstraction-levels.html)（AI用 [`abstraction-levels.md`](spec/ai/abstraction-levels.md)・[`ai-releases-2025-2026.json`](spec/ai/ai-releases-2025-2026.json)） | [年表](https://claude.ai/artifact/KNiU9sN4oGUA4pcnPoRTfn) · [記事](https://claude.ai/artifact/XpXEPnq9UvQo4BfHBEhkK8) |
 | 2026-12-18 | Swiss Form Kit v1.3 配色の比率と判定 | 全34種で配色の外の色をなくし、好きなデザイン 237 枚から出した5つの型（等比の式）と比べて、各図の下に紙・墨・主色・副色の比率と判定（一致・近い・ずれ・制約）。上に残る今の配色・型の切り替え・バランス合わせ（色の割り当て＋形の大きさ） | [見本帳](plugins/form-kit/swiss/index.html) · [型の説明](spec/human/color-patterns.html)（AI用 [`color-patterns.md`](spec/ai/color-patterns.md)・正本 [`balance.js`](plugins/form-kit/swiss/balance.js)） | [開く](https://claude.ai/artifact/L9BrCkbvjZMFTWRCWpTSKg) |
 | 2026-12-18 | Dynamic Phase 05 | 目的から動きの見本を探す。HTMLを1枚ダウンロードして開く。検索語の例は「時間差」「現在地」「タップ」 | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [検証結果](spec/human/progress/2026-12-18-motion-phase05.html) | — |
 | 2026-12-18 | Dynamic Phase 04 | 波・スクロール・押下の比較。ファイルを開き、上部の「探す」で選ぶ | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [検証結果](spec/human/progress/2026-12-18-motion-phase04.html) | — |
