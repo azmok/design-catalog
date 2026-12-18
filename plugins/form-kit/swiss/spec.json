@@ -1,0 +1,407 @@
+{
+  "id": "swiss-form-kit",
+  "name": "Swiss Form Kit（スイスデザイン SVG コレクション 20種）",
+  "version": "1.0.0",
+  "authored_by": "おジェ (Antigravity)",
+  "authored_date": "2026-12-18",
+  "generated_from": "plugins/form-kit/swiss/swiss-forms.js（手で直さない。tools/export-spec.mjs で書き出す）",
+  "code": {
+    "plugin": "plugins/form-kit/swiss/swiss-forms.js",
+    "page": "plugins/form-kit/swiss/index.html",
+    "global": "window.SwissFormKit",
+    "render": "SwissFormKit.render(id, { w, h, tokens, seed, title, subtitle, kicker, number, gridOverlay }) -> SVG string"
+  },
+  "counts": {
+    "total": 20,
+    "geometry": 10,
+    "layout": 10,
+    "presets": 8
+  },
+  "tokens": {
+    "keys": [
+      "paper",
+      "ink",
+      "primary",
+      "secondary",
+      "accent",
+      "mute",
+      "hair"
+    ],
+    "presets": {
+      "zurich-red": {
+        "name": "Zürich Red",
+        "paper": "#F4F2EC",
+        "ink": "#111111",
+        "primary": "#D92B2B",
+        "secondary": "#1C3D8C",
+        "accent": "#E6A817",
+        "mute": "#6E6C66",
+        "hair": "#D4D0C7"
+      },
+      "international-mono": {
+        "name": "International Mono",
+        "paper": "#F7F6F2",
+        "ink": "#0E0E0E",
+        "primary": "#E53924",
+        "secondary": "#2B2B2B",
+        "accent": "#E53924",
+        "mute": "#6A6A6A",
+        "hair": "#D8D6D0"
+      },
+      "tonhalle-blue": {
+        "name": "Tonhalle Blue",
+        "paper": "#F2EFE9",
+        "ink": "#0F1A2E",
+        "primary": "#0B5698",
+        "secondary": "#D8432E",
+        "accent": "#5C90C4",
+        "mute": "#5D6B7D",
+        "hair": "#D2D5DC"
+      },
+      "basel-ochre": {
+        "name": "Basel Ochre",
+        "paper": "#F0C22B",
+        "ink": "#101010",
+        "primary": "#101010",
+        "secondary": "#D63324",
+        "accent": "#FAF7EE",
+        "mute": "#4A3E12",
+        "hair": "#C79F1E"
+      },
+      "riso-federal": {
+        "name": "Riso Federal (Noe)",
+        "paper": "#F4F1EA",
+        "ink": "#23365E",
+        "primary": "#F15060",
+        "secondary": "#3D5588",
+        "accent": "#6FA3DC",
+        "mute": "#68738A",
+        "hair": "#D3D0C8"
+      },
+      "bauhaus-triad": {
+        "name": "Bauhaus Triad",
+        "paper": "#EFECE4",
+        "ink": "#161616",
+        "primary": "#D72B30",
+        "secondary": "#1F4E9A",
+        "accent": "#E8B524",
+        "mute": "#5E5B54",
+        "hair": "#CFCBC1"
+      },
+      "nocturne-swiss": {
+        "name": "Nocturne Swiss",
+        "paper": "#101114",
+        "ink": "#F2F1EC",
+        "primary": "#FF4D2E",
+        "secondary": "#4B7BFF",
+        "accent": "#F2C94C",
+        "mute": "#9296A0",
+        "hair": "#2A2D34"
+      },
+      "emerald-signal": {
+        "name": "Emerald Signal",
+        "paper": "#F3F1EA",
+        "ink": "#0B3D32",
+        "primary": "#FF5B2E",
+        "secondary": "#146652",
+        "accent": "#7BB8A6",
+        "mute": "#566E67",
+        "hair": "#CFD6D2"
+      }
+    }
+  },
+  "sources_researched": [
+    "Pinterest MCP (sunkimk/pinterest-mcp): Josef Müller-Brockmann Beethoven/Strawinsky/Musica Viva, Tristan Cognet, Lunar Opulence, STILL Neo-Swiss, Swiss Manifesto Quad, Bauhaus Elements",
+    "Awwwards MCP (INSANE0777/Awwwards-mcp): The Content Architecture (SOTD Dec 2026), booleanSequence, Brutalism/Minimal collections",
+    "Web / History: swissstyleposters.com Composition Library, Poster House The Swiss Grid, Richard Paul Lohse, Armin Hofmann, Karl Gerstner, Wim Crouwel",
+    "Repository references: design-systems/visual-design/favorite-forms/references/F07-F10, Poster Atlas taxonomy"
+  ],
+  "forms": [
+    {
+      "id": "beethoven-arcs",
+      "no": "01",
+      "name": "等比同心円弧",
+      "nameEn": "Beethoven Ratio Arcs",
+      "category": "geometry",
+      "family": "Mathematical Arc",
+      "origin": "Josef Müller-Brockmann (1955) · Pinterest解析図",
+      "principles": [
+        "等比数列 1:2:4:8:16",
+        "11.25°角度モジュール",
+        "画面外中心オフセット"
+      ]
+    },
+    {
+      "id": "musica-viva-bars",
+      "no": "02",
+      "name": "斜交ダイナミック・バー",
+      "nameEn": "Oblique Rhythm Bars",
+      "category": "geometry",
+      "family": "Diagonal Progression",
+      "origin": "Josef Müller-Brockmann Musica Viva · Pinterest",
+      "principles": [
+        "45°斜交軸",
+        "階段状カットエッジ",
+        "大余白の緊張感"
+      ]
+    },
+    {
+      "id": "lunar-phases",
+      "no": "03",
+      "name": "満ち欠けモジュラー円弧",
+      "nameEn": "Zero-Gap Lunar Matrix",
+      "category": "geometry",
+      "family": "Modular Arc",
+      "origin": "Swiss Modular Posters · Pinterest",
+      "principles": [
+        "直径完全一致",
+        "極細スリット",
+        "位相リズム"
+      ]
+    },
+    {
+      "id": "truchet-ribbons",
+      "no": "04",
+      "name": "多重同心トルシェ・リボン",
+      "nameEn": "Polyphonic Truchet Weave",
+      "category": "geometry",
+      "family": "Serial Weave",
+      "origin": "Beethoven Homage · Pinterest / Truchet",
+      "principles": [
+        "4重同心1/4円弧",
+        "白スリット連結",
+        "非対称の抜け"
+      ]
+    },
+    {
+      "id": "lohse-vortex",
+      "no": "05",
+      "name": "系統的回転正方形",
+      "nameEn": "Lohse Systematic Vortex",
+      "category": "geometry",
+      "family": "Concrete Art",
+      "origin": "Richard Paul Lohse / Max Bill · swissstyleposters",
+      "principles": [
+        "内接縮小比 1/(cosθ+sinθ)",
+        "一定回転角ステップ",
+        "3色交互反転"
+      ]
+    },
+    {
+      "id": "gestalt-cutout",
+      "no": "06",
+      "name": "ゲシュタルト切欠き円",
+      "nameEn": "Negative Closure Cutout",
+      "category": "geometry",
+      "family": "Negative Space",
+      "origin": "Tristan Cognet · Pinterest",
+      "principles": [
+        "見えない中央黄金矩形",
+        "図と地の反転",
+        "閉合の錯視"
+      ]
+    },
+    {
+      "id": "split-inversion",
+      "no": "07",
+      "name": "境界反転コンポジション",
+      "nameEn": "Neo-Swiss Split Inversion",
+      "category": "geometry",
+      "family": "Neo-Swiss",
+      "origin": "Neo-Swiss / Bauhaus · Pinterest",
+      "principles": [
+        "フレーム断ち落とし大円",
+        "境界線上での色反転",
+        "1px十字構築線"
+      ]
+    },
+    {
+      "id": "halftone-field",
+      "no": "08",
+      "name": "数理ハーフトーン勾配",
+      "nameEn": "Objective Halftone Ramp",
+      "category": "geometry",
+      "family": "Dot Progression",
+      "origin": "Swiss Editorial / Maxime Heckel",
+      "principles": [
+        "客観的ドット成長曲線",
+        "閾値2色切替",
+        "正方形格子吸着"
+      ]
+    },
+    {
+      "id": "kinetic-slits",
+      "no": "09",
+      "name": "等差スリット波動",
+      "nameEn": "Optical Slit Modulation",
+      "category": "geometry",
+      "family": "Optical Rhythm",
+      "origin": "Armin Hofmann / Poster Atlas 05",
+      "principles": [
+        "連続バー幅変調",
+        "単色＋1帯アクセント",
+        "静的光学モーション"
+      ]
+    },
+    {
+      "id": "quarter-op-grid",
+      "no": "10",
+      "name": "クォーター・オプティカル格子",
+      "nameEn": "Swiss Quarter Panels",
+      "category": "geometry",
+      "family": "Modular Tile",
+      "origin": "Karl Gerstner / swissstyleposters",
+      "principles": [
+        "2トーン格子",
+        "1/4円連続結合",
+        "系統的回転ルール"
+      ]
+    },
+    {
+      "id": "zurich-grid-poster",
+      "no": "11",
+      "name": "チューリッヒ・グリッドポスター",
+      "nameEn": "Zürich 4-Col Grid Poster",
+      "category": "layout",
+      "family": "Classic Swiss",
+      "origin": "F08 (Swiss grid — Zürich) · Müller-Brockmann",
+      "principles": [
+        "4段非対称グリッド",
+        "タイト行間極太見出し",
+        "スイスクロス＋ドット行列"
+      ]
+    },
+    {
+      "id": "simplicity-arcs-type",
+      "no": "12",
+      "name": "巨大半円×全幅タイポ",
+      "nameEn": "Simplicity Arcs & Giant Type",
+      "category": "layout",
+      "family": "Classic Swiss",
+      "origin": "F09 (Swiss Design — Simplicity)",
+      "principles": [
+        "上部45%半円モジュール",
+        "中央の深い余白",
+        "下端全幅ビッグタイポ"
+      ]
+    },
+    {
+      "id": "kelman-visible-grid",
+      "no": "13",
+      "name": "可視ベースライン＆モジュール罫",
+      "nameEn": "Visible Baseline Grid System",
+      "category": "layout",
+      "family": "Grid as Ornament",
+      "origin": "F10 (Stephen Kelman — typografie schweizer)",
+      "principles": [
+        "8uベースライン罫の可視化",
+        "4×6赤モジュール枠",
+        "L字色面吸着"
+      ]
+    },
+    {
+      "id": "strawinsky-diagonal",
+      "no": "14",
+      "name": "斜交軸タイポグラフィ",
+      "nameEn": "Oblique Axis Typography (28°)",
+      "category": "layout",
+      "family": "Dynamic Swiss",
+      "origin": "Josef Müller-Brockmann Strawinsky (1955) · Pinterest",
+      "principles": [
+        "28°斜交直交グリッド",
+        "軸線へ吸着する見出し",
+        "同角度プログラム表"
+      ]
+    },
+    {
+      "id": "orbit-type-split",
+      "no": "15",
+      "name": "同心軌道タイポ分割",
+      "nameEn": "Awwwards Concentric Orbit Split",
+      "category": "layout",
+      "family": "Contemporary Web",
+      "origin": "Awwwards SOTD 2026 (The Content Architecture)",
+      "principles": [
+        "明暗2分割ヒーロー",
+        "同心円textPath軌道",
+        "等幅マイクロUI"
+      ]
+    },
+    {
+      "id": "quad-specimen-sheet",
+      "no": "16",
+      "name": "4象限標本シート",
+      "nameEn": "Swiss Manifesto Quad Sheet",
+      "category": "layout",
+      "family": "Editorial Index",
+      "origin": "Swiss International Style · Pinterest",
+      "principles": [
+        "1px黒枠の4象限標本",
+        "黄金比・対角スラッシュ",
+        "4連番号カード"
+      ]
+    },
+    {
+      "id": "still-bleed-poster",
+      "no": "17",
+      "name": "ネオスイス断ち落とし構図",
+      "nameEn": "Neo-Swiss Bleed & Invert Poster",
+      "category": "layout",
+      "family": "Neo-Swiss",
+      "origin": "Neo-Swiss Graphic · Pinterest",
+      "principles": [
+        "対角断ち落とし大円",
+        "最終行アクセント強調",
+        "境界色反転円＋1px十字"
+      ]
+    },
+    {
+      "id": "beethoven-analysis-plate",
+      "no": "18",
+      "name": "数理幾何学・解析図版",
+      "nameEn": "Geometric Analysis Plate",
+      "category": "layout",
+      "family": "Technical Editorial",
+      "origin": "Kimberly Elam / Müller-Brockmann · Pinterest",
+      "principles": [
+        "赤コンストラクション線",
+        "11.25°放射角度目盛り",
+        "比率数値インライン注釈"
+      ]
+    },
+    {
+      "id": "macro-numeral-index",
+      "no": "19",
+      "name": "超巨大数字×多段索引",
+      "nameEn": "Macro Numeral & Micro Index",
+      "category": "layout",
+      "family": "Macro / Micro Type",
+      "origin": "Poster Atlas Preset B+C · swissstyleposters",
+      "principles": [
+        "スケール対比 12:1",
+        "巨大数字クロップ",
+        "2段構造テーブル"
+      ]
+    },
+    {
+      "id": "monogram-tile-system",
+      "no": "20",
+      "name": "モノグラム格子システム",
+      "nameEn": "Crouwel / Vignelli Letter Grid",
+      "category": "layout",
+      "family": "Modular Typography",
+      "origin": "Wim Crouwel / Massimo Vignelli · swissstyleposters",
+      "principles": [
+        "3×4セル1字構成",
+        "反転塗り＋幾何記号挿入",
+        "シード系統シフト"
+      ]
+    }
+  ],
+  "rules": [
+    "既存の plugins/form-kit/form-kit.js とは分離し、後方互換を壊さない",
+    "偶然のランダム配置ではなく、等比数列・内接比・斜交軸・隙間ゼロ円弧など数理秩序で構成する",
+    "文字は textLength で引き伸ばさず、タイトな字間と行間・グリッド軸線への吸着で組む",
+    "装飾用途の SVG は aria-hidden=\"true\"。見本帳では日英切替とライト/ダーク両対応を保つ"
+  ]
+}
