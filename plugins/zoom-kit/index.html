@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>入れ子ズーム — Recursive Zoom</title>
+<meta name="description" content="ピンチ・ホイール・タップだけで、全体からいちばん下の段まで連続して潜り、同じ道を戻る見本（架空データ）">
+<meta name="author" content="クラやん（Claude Code）・Gやん（Codex review）2026-12-19">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f5f8ff;--mute:#8d93a3;--hair:#ffffff26;--soft:#ffffff0f;--or:#f2d8ba;
+  --l1:#f2d8ba;--l2:#a7d5ff;--l3:#c4b5ec;--l4:#b8e8f0;--l0:#f5f8ff;
+  --fz12:12px;--fz13:13px;--fz16:16px;--b:7px;font-family:"Inter Tight","Noto Sans JP",system-ui,sans-serif}
+:root.light{color-scheme:light;--bg:#f6f5f1;--ink:#111317;--mute:#5d6270;--hair:#0000001f;--soft:#0000000a;--or:#b3541e;
+  --l1:#a4581f;--l2:#1f5f99;--l3:#5b4a9e;--l4:#1d7a86;--l0:#111317}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px;min-width:36px;padding:0 calc(var(--b)*1.5)}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.ui{position:fixed;z-index:2;pointer-events:none}
+.ui>*{pointer-events:auto}
+header.ui{top:0;left:0;right:0;padding:calc(var(--b)*2) calc(var(--b)*3);display:grid;grid-template-columns:1fr auto;gap:var(--b) calc(var(--b)*3);align-items:start;
+  padding-top:max(calc(var(--b)*2),env(safe-area-inset-top))}
+h1{margin:0;font-size:var(--fz13);font-weight:500;letter-spacing:.02em}
+h1 span{color:var(--mute);font-weight:400}
+#crumbs{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:0;padding:0;list-style:none;font-size:var(--fz16);font-weight:500}
+#crumbs li{display:flex;align-items:center}
+#crumbs li+li::before{content:"/";color:var(--mute);padding:0 2px}
+#crumbs button{padding:0 6px;min-height:32px}
+#crumbs li:last-child button{color:var(--or)}
+.tools{display:flex;gap:2px;font-size:var(--fz12);color:var(--mute)}
+.tools button[aria-pressed="true"]{color:var(--ink)}
+footer.ui{left:0;right:0;bottom:0;padding:calc(var(--b)*2) calc(var(--b)*3);display:grid;grid-template-columns:1fr auto;grid-template-areas:"kids kids" "gauge zoom";gap:calc(var(--b)*2);align-items:end;
+  padding-bottom:max(calc(var(--b)*2),env(safe-area-inset-bottom))}
+#kids{grid-area:kids;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;font-size:var(--fz13);margin:0 calc(var(--b)*-1.5)}
+#kids::-webkit-scrollbar{display:none}
+#kids button{white-space:nowrap;box-shadow:inset 0 0 0 1px var(--hair);margin-right:4px}
+#kids span{color:var(--mute);padding:0 calc(var(--b)*1.5);display:flex;align-items:center;white-space:nowrap}
+.gauge{grid-area:gauge;font-size:var(--fz12);color:var(--mute);min-width:0}
+.gauge .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:6px;position:relative;max-width:520px;box-shadow:inset 0 -1px 0 var(--hair);padding-bottom:6px}
+.gauge .scale b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gauge .scale b.on{color:var(--ink)}
+.gauge .bar{position:relative;max-width:520px;height:2px;background:var(--hair)}
+.gauge .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--or);width:0}
+.gauge .ends{display:flex;justify-content:space-between;max-width:520px;margin-top:4px}
+#lv{font-variant-numeric:tabular-nums;color:var(--ink)}
+.zoom{grid-area:zoom;display:flex;align-items:center;font-size:var(--fz13);box-shadow:inset 0 0 0 1px var(--hair)}
+.zoom output{min-width:5.2em;text-align:center;font-variant-numeric:tabular-nums}
+.credit{position:fixed;right:calc(var(--b)*3);top:50%;transform:rotate(90deg) translateX(50%);transform-origin:right top;font-size:10px;color:var(--mute);z-index:1;opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){
+  header.ui{padding-left:calc(var(--b)*2);padding-right:calc(var(--b)*2)}
+  footer.ui{padding-left:calc(var(--b)*2);padding-right:calc(var(--b)*2)}
+  footer.ui{grid-template-columns:1fr auto;grid-template-areas:"kids zoom" "gauge gauge";align-items:center}
+  #kids{margin:0}
+  .credit{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="入れ子の空間。ピンチ・ホイールで潜る、タップで中に入る"></canvas>
+<header class="ui">
+  <h1><span data-t="kicker">見本 · 架空データ</span>　<span data-t="title" style="color:var(--ink)">入れ子ズーム</span></h1>
+  <div class="tools">
+    <button id="motion" aria-pressed="true" data-t="motion">動き</button>
+    <button id="theme" aria-pressed="false" data-t="theme">ライト</button>
+    <button id="lang" data-t="lang">EN</button>
+  </div>
+  <ol id="crumbs" aria-label="いまの場所"></ol>
+</header>
+<footer class="ui">
+  <nav id="kids" aria-label="この中にあるもの"></nav>
+  <div class="gauge">
+    <div class="scale" id="ticks"></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="ends"><span data-t="high">抽象度 高い</span><span><span data-t="level">段</span> <b id="lv">1.00</b></span><span data-t="low">低い</span></div>
+  </div>
+  <div class="zoom">
+    <button id="out" aria-label="引く">−</button><output id="mag">1.0×</output><button id="in" aria-label="寄る">+</button>
+  </div>
+</footer>
+<p class="credit">クラやん · Gやん review · 2026-12-19</p>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script src="recursive-zoom.js"></script>
+<script>
+'use strict'
+// ---- 架空のデータ：4つのプロジェクト → モジュール → タスク → 手順（4段）----
+const T = {
+  ja: { kicker:'見本 · 架空データ', title:'入れ子ズーム', motion:'動き', theme:'ライト', themeOff:'ダーク', lang:'EN', high:'抽象度 高い', low:'低い', level:'段',
+    levels:['全体','プロジェクト','モジュール','タスク','手順'], all:'全体', inside:'この中', leaf:'いちばん下の段', entered:'入った：' ,
+    steps:['調べる','試す','確かめる','出す'], step:'手順', canvas:'入れ子の空間。ピンチ・ホイールで潜る、タップで中に入る', crumbs:'いまの場所', kids:'この中にあるもの', zoomIn:'寄る', zoomOut:'引く' },
+  en: { kicker:'Sample · fictional data', title:'Recursive Zoom', motion:'Motion', theme:'Light', themeOff:'Dark', lang:'日本語', high:'Abstract', low:'Concrete', level:'Level',
+    levels:['All','Projects','Modules','Tasks','Steps'], all:'All', inside:'Inside', leaf:'Deepest level', entered:'Entered: ',
+    steps:['Research','Prototype','Review','Ship'], step:'Step', canvas:'Nested space. Pinch or wheel to zoom; tap to enter', crumbs:'Current location', kids:'Children', zoomIn:'Zoom in', zoomOut:'Zoom out' },
+}
+const PROJECTS = [
+  ['atlas','Atlas',['Survey','Tiles','Labels','Search']],
+  ['harbor','Harbor',['Docks','Cargo','Tides','Ledger','Crew']],
+  ['signal','Signal',['Inbox','Relay','Digest']],
+  ['orbit','Orbit',['Launch','Telemetry','Return','Archive','Crew','Fuel']],
+]
+function build(lang){
+  const t=T[lang]
+  return { id:'root', name:t.all, children: PROJECTS.map(([id,name,mods],pi)=>({ id, name, children: mods.map((m,mi)=>({ id:`${id}/${mi}`, name:m,
+    children: t.steps.slice(0, 2 + ((pi+mi)%3)).map((s,ti)=>({ id:`${id}/${mi}/${ti}`, name:s,
+      children: [0,1,2].slice(0, 2 + ((pi+mi+ti)%2)).map(k=>({ id:`${id}/${mi}/${ti}/${k}`, name:`${t.step} ${k+1}` })) })) })) })) }
+}
+
+// ---- 状態 ----
+const q = new URLSearchParams(location.search)
+const read = key => { try { return localStorage.getItem(key) } catch { return null } }
+const save = (key, value) => { try { localStorage.setItem(key, value) } catch {} }
+let lang = q.get('lang') === 'en' || read('rz.lang') === 'en' ? 'en' : 'ja'
+let light = read('rz.light') === '1'
+const prefersReduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+let motion = read('rz.motion') ? read('rz.motion') === '1' : !prefersReduce
+
+const canvas = document.getElementById('stage'), ctx = canvas.getContext('2d')
+let W = innerWidth, H = innerHeight, dpr = 1
+let tree = RecursiveZoom.layout(build(lang)), z = RecursiveZoom.create(tree)
+let view = null, states = null, flying = null, dirty = true
+
+// 点の並び（ノードごとに決まった乱数で作り、毎フレーム使い回す）
+function rng(seed){ let x = 2166136261; for (const c of seed) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 100000) / 100000 } }
+const dotCache = new Map()
+function dots(n){
+  let d = dotCache.get(n.id); if (d) return d
+  const r = rng(n.id), out = [], kind = n.depth, N = [0, 1400, 900, 520, 260][kind] || 200
+  for (let i = 0; i < N; i++){
+    let a = r() * Math.PI * 2, rad
+    if (kind === 1){ const ring = [0.98, 0.86, 0.72][i % 3]; rad = ring + (r() - 0.5) * 0.05; a += Math.sin(rad * 9) * 0.06 }      // 膜：同心の輪
+    else if (kind === 2){ const t = i / N; a = t * Math.PI * 14; rad = 0.18 + 0.8 * t + (r() - 0.5) * 0.03 }                       // 渦
+    else if (kind === 3){ const g = Math.ceil(Math.sqrt(N)); const gx = (i % g) / (g - 1) * 2 - 1, gy = Math.floor(i / g) / (g - 1) * 2 - 1; if (gx*gx + gy*gy > 1) continue; out.push([gx * 0.94, gy * 0.94, r()]); continue } // 格子
+    else { rad = i % 5 === 0 ? r() * 0.3 : 0.92 + (r() - 0.5) * 0.06 }                                                                // 輪と芯
+    out.push([Math.cos(a) * rad, Math.sin(a) * rad, r()])
+  }
+  // 少ない点で描くときも全体に散らばるよう、並びを混ぜる
+  for (let i = out.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [out[i], out[j]] = [out[j], out[i]] }
+  dotCache.set(n.id, out); return out
+}
+
+function resize(){
+  W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1)
+  canvas.width = W * dpr; canvas.height = H * dpr
+  if (!view) view = z.overview({ w: W, h: H })
+  else { view = { ...view, w: W, h: H } }
+  dirty = true
+}
+
+// ---- 描く ----
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim()
+let colors = []
+function readColors(){ colors = ['--l0','--l1','--l2','--l3','--l4'].map(css); colors.ink = css('--ink'); colors.mute = css('--mute'); colors.or = css('--or') }
+function draw(){
+  states = z.solve(view)
+  if (!ctx) { ui(); return } // Canvas が使えなくても DOM の一覧・パンくずで探索できる
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  ctx.clearRect(0, 0, W, H)
+  const list = [...states.values()].filter(s => s.opacity > 0.01 && s.onScreen && s.sr > 1.2).sort((a, b) => a.node.depth - b.node.depth)
+  const chain = new Set(z.chain)
+  for (const s of list){
+    const pts = dots(s.node), col = colors[s.node.depth] || colors.ink
+    const count = Math.min(pts.length, Math.max(24, Math.round(s.sr * 2.4)))
+    const size = Math.max(light ? 1.3 : 0.9, Math.min(2.2, s.sr / 90))
+    ctx.fillStyle = col
+    const boost = light ? 1.7 : 1
+    for (let i = 0; i < count; i++){
+      const p = pts[i], x = s.sx + p[0] * s.sr, y = s.sy + p[1] * s.sr
+      if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue
+      ctx.globalAlpha = Math.min(1, s.opacity * (0.45 + 0.55 * p[2]) * boost)
+      ctx.fillRect(x - size / 2, y - size / 2, size, size)
+    }
+  }
+  ctx.globalAlpha = 1
+  // ラベル：大きいものから置き、重なるものと上下の操作の帯にかかるものは出さない
+  const top = document.querySelector('header.ui').getBoundingClientRect().bottom, bottom = document.querySelector('footer.ui').getBoundingClientRect().top
+  const placed = []
+  // 中身の名前を先に置き、中に入った親（縁の上の小さな名前）は空いていれば置く
+  const labels = list.filter(s => s.node.parent && s.opacity > 0.28 && s.sr > 16).sort((a, b) => (a.grow > 0.5) - (b.grow > 0.5) || b.sr - a.sr)
+  for (const s of labels){
+    const big = s.grow > 0.5   // 中身が出てきた → ラベルは縁の上に小さく
+    const fz = big ? 12 : Math.max(12, Math.min(20, 10 + s.sr / 12))
+    ctx.font = `${chain.has(s.node) ? 600 : 500} ${fz}px "Inter Tight","Noto Sans JP",system-ui,sans-serif`
+    const text = s.node.name, w = ctx.measureText(text).width
+    const kids = (s.node.children || []).length, labelFont = ctx.font
+    const countFont = `400 ${Math.max(10, fz * 0.6)}px "Inter Tight",system-ui,sans-serif`
+    const countText = kids && !big ? String(kids).padStart(2, '0') : ''
+    ctx.font = countFont
+    const countW = countText ? ctx.measureText(countText).width + 2 : 0
+    ctx.font = labelFont
+    const x = s.sx - w / 2, y = big ? Math.max(top + fz + 8, s.sy - s.sr - 8) : s.sy + fz / 3
+    const rect = [x - 4, y - fz * 1.5, w + countW + 8, fz * 1.5 + 6]
+    if (y + 6 > bottom || rect[1] < top || rect[0] < 0 || rect[0] + rect[2] > W) continue
+    if (placed.some(r => r[0] < rect[0] + rect[2] && rect[0] < r[0] + r[2] && r[1] < rect[1] + rect[3] && rect[1] < r[1] + r[3])) continue
+    placed.push(rect)
+    ctx.globalAlpha = Math.min(1, s.opacity * 1.4)
+    ctx.fillStyle = chain.has(s.node) && big ? colors.or : colors.ink
+    ctx.fillText(text, x, y)
+    if (countText){ ctx.font = countFont; ctx.fillStyle = colors.mute; ctx.fillText(countText, x + w + 2, y - fz * 0.45) }
+  }
+  ctx.globalAlpha = 1
+  ui()
+}
+
+// ---- 画面の部品：パンくず・中身の一覧・段の目盛り・倍率 ----
+let lastActive = null, lastLang = null
+function ui(){
+  const t = T[lang], a = z.active, lv = z.level
+  document.getElementById('lv').textContent = lv.toFixed(2)
+  document.getElementById('fill').style.width = `${Math.min(100, (lv / 4) * 100)}%`
+  ;[...document.querySelectorAll('#ticks b')].forEach((b, i) => b.classList.toggle('on', Math.round(lv) === i))
+  const base = z.overview({ w: W, h: H }).scale
+  document.getElementById('mag').textContent = `${(view.scale / base).toFixed(view.scale / base < 10 ? 1 : 0)}×`
+  if (a === lastActive && lastLang === lang) return
+  lastActive = a; lastLang = lang
+  const focused = document.activeElement
+  const moveFocus = focused?.closest('#crumbs, #kids')
+  const crumbs = document.getElementById('crumbs'); crumbs.textContent = ''
+  for (const n of z.chain){ const li = document.createElement('li'), b = document.createElement('button'); b.textContent = n.parent ? n.name : t.all; b.onclick = () => go(n); if (n === a) b.setAttribute('aria-current', 'location'); li.append(b); crumbs.append(li) }
+  const kids = document.getElementById('kids'); kids.textContent = ''
+  if ((a.children || []).length){ for (const c of a.children){ const b = document.createElement('button'); b.textContent = c.name; b.onclick = () => go(c); kids.append(b) } }
+  else { const s = document.createElement('span'); s.textContent = t.leaf; kids.append(s) }
+  if (moveFocus) crumbs.lastElementChild?.firstElementChild?.focus({ preventScroll: true })
+  document.getElementById('live').textContent = t.entered + z.chain.map(n => n.parent ? n.name : t.all).join(' / ')
+}
+function texts(){
+  const t = T[lang]
+  document.documentElement.lang = lang
+  for (const el of document.querySelectorAll('[data-t]')) if (t[el.dataset.t]) el.textContent = t[el.dataset.t]
+  document.getElementById('theme').textContent = light ? t.themeOff : t.theme
+  for (const [id, key] of [['stage','canvas'],['crumbs','crumbs'],['kids','kids'],['in','zoomIn'],['out','zoomOut']]) document.getElementById(id).setAttribute('aria-label', t[key])
+  document.getElementById('ticks').innerHTML = t.levels.map(l => `<b>${l}</b>`).join('')
+}
+
+// ---- 飛ぶ（クリック・タップ・パンくず・キー）。指で触ったら止まる ----
+function go(n){
+  if (!n) return
+  z.solve(view) // 直前の入力が描画される前でも現在位置から飛ぶ
+  const f = z.flight(view, n)
+  if (!motion){ view = f.at(1); dirty = true; return }
+  flying = { f, t0: performance.now() }
+}
+function stop(){ flying = null }
+
+function loop(now){
+  if (flying){
+    const t = Math.min(1, (now - flying.t0) / flying.f.duration)
+    view = flying.f.at(t); dirty = true
+    if (t >= 1) flying = null
+  }
+  if (dirty){ dirty = false; draw() }
+  requestAnimationFrame(loop)
+}
+
+// ---- 入力：ピンチ・ドラッグ・ホイール・タップ・キー ----
+const pts = new Map(); let downAt = null
+function zoomAt(k, x, y){ view = z.zoomAt(view, k, x, y); dirty = true }
+function pan(dx, dy){ view = { ...view, cx: view.cx - dx / view.scale, cy: view.cy - dy / view.scale }; dirty = true }
+canvas.addEventListener('pointerdown', e => {
+  stop(); canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  downAt = pts.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null
+})
+canvas.addEventListener('pointermove', e => {
+  const p = pts.get(e.pointerId); if (!p) return
+  const before = [...pts.values()].map(v => ({ ...v }))
+  p.x = e.clientX; p.y = e.clientY
+  const now = [...pts.values()]
+  if (now.length === 1){ pan(now[0].x - before[0].x, now[0].y - before[0].y) }
+  else if (now.length >= 2){
+    const [a0, b0] = before, [a1, b1] = now
+    const d0 = Math.hypot(a0.x - b0.x, a0.y - b0.y), d1 = Math.hypot(a1.x - b1.x, a1.y - b1.y)
+    const m0 = { x: (a0.x + b0.x) / 2, y: (a0.y + b0.y) / 2 }, m1 = { x: (a1.x + b1.x) / 2, y: (a1.y + b1.y) / 2 }
+    pan(m1.x - m0.x, m1.y - m0.y)
+    if (d0 > 0) zoomAt(d1 / d0, m1.x, m1.y)
+  }
+  if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) downAt = null
+})
+function up(e){
+  if (!pts.has(e.pointerId)) return
+  pts.delete(e.pointerId)
+  if (e.type === 'pointerup' && downAt && pts.size === 0 && performance.now() - downAt.t < 350){
+    const n = z.pick(e.clientX, e.clientY)
+    if (n && n !== z.active && !(z.active && isAncestor(n, z.active))) go(n)
+    else if (!n && z.active.parent) { /* 何も無い所のタップは何もしない */ }
+  }
+  downAt = null
+}
+const isAncestor = (a, b) => { for (let x = b.parent; x; x = x.parent) if (x === a) return true; return false }
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up)
+canvas.addEventListener('wheel', e => {
+  e.preventDefault(); stop()
+  const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1)
+  const k = Math.exp(Math.max(-4, Math.min(4, -delta * (e.ctrlKey ? 0.012 : 0.0016))))
+  zoomAt(k, e.clientX, e.clientY)
+}, { passive: false })
+let gs = 1
+addEventListener('gesturestart', e => { e.preventDefault(); stop(); gs = 1 })
+addEventListener('gesturechange', e => { e.preventDefault(); if (pts.size < 2) zoomAt(e.scale / gs, e.clientX ?? W / 2, e.clientY ?? H / 2); gs = e.scale })
+addEventListener('gestureend', e => e.preventDefault())
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return
+  const k = e.key
+  if (k === '+' || k === '=') { stop(); zoomAt(1.25, W / 2, H / 2) }
+  else if (k === '-' || k === '_') { stop(); zoomAt(0.8, W / 2, H / 2) }
+  else if (k === 'Escape' || k === 'Backspace') { if (z.active.parent) go(z.active.parent); else go(z.root) }
+  else if (k === 'Home' || k === '0') go(z.root)
+  else if (k.startsWith('Arrow')) { stop(); const s = 60; pan(k === 'ArrowLeft' ? s : k === 'ArrowRight' ? -s : 0, k === 'ArrowUp' ? s : k === 'ArrowDown' ? -s : 0) }
+  else return
+  e.preventDefault()
+})
+document.getElementById('in').onclick = () => { stop(); zoomAt(1.35, W / 2, H / 2) }
+document.getElementById('out').onclick = () => { stop(); zoomAt(1 / 1.35, W / 2, H / 2) }
+document.getElementById('motion').onclick = (e) => { motion = !motion; if (!motion) stop(); e.currentTarget.setAttribute('aria-pressed', String(motion)); save('rz.motion', motion ? '1' : '0') }
+document.getElementById('theme').onclick = () => { light = !light; save('rz.light', light ? '1' : '0'); applyTheme() }
+document.getElementById('lang').onclick = () => {
+  lang = lang === 'ja' ? 'en' : 'ja'; save('rz.lang', lang)
+  // 同じ id のまま名前だけ入れ替える（位置と段は保つ）
+  const fresh = build(lang), names = new Map(); (function w(n){ names.set(n.id, n.name); (n.children || []).forEach(w) })(fresh)
+  for (const n of z.nodes.values()) n.name = names.get(n.id) || n.name
+  texts(); lastActive = null; dirty = true
+}
+function applyTheme(){ document.documentElement.classList.toggle('light', light); document.getElementById('theme').setAttribute('aria-pressed', String(light)); readColors(); texts(); dirty = true }
+addEventListener('resize', resize)
+
+document.getElementById('motion').setAttribute('aria-pressed', String(motion))
+applyTheme(); resize(); requestAnimationFrame(loop)
+// 試験用：外から状態を読む
+window.rz = { get z(){ return z }, get view(){ return view }, go: (id) => go(z.nodes.get(id)), get flying(){ return !!flying } }
+</script>
+</body>
+</html>

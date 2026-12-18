@@ -1,5 +1,6 @@
 # 抽象度の階段と行き来（AI 用）
 
+> 段と段のあいだを連続でつなぐ入れ子の版（親が透け、中から子が育つ）は [`recursive-zoom.md`](recursive-zoom.md)（2026-12-19）。
 > クラやん（Claude）・2026-12-18。あずまの指示（2026-12-18 22:50）：「抽象度とその前後の階層性が見えること、抽象度の行き来は、情報を伝える上でめちゃくちゃ大事。こういうインタラクティブな設計は、必要なときは標準で入れる」。人間用は [`spec/human/abstraction-levels.html`](../human/abstraction-levels.html)。カタログの項目は `info-content-034`（抽象度の階段）・`motion-trans-001`（中身が変わるズーム）。
 
 ## 1. 決まり（MUST）
@@ -42,4 +43,5 @@
 
 | 実例 | 段 | 操作 |
 |---|---|---|
+| [`plugins/zoom-kit/index.html`](../../plugins/zoom-kit/index.html) | 全体 → プロジェクト → モジュール → タスク → 手順（連続する入れ子ズーム。決まりは [`recursive-zoom.md`](recursive-zoom.md)） | ピンチ・ホイール・タップ・中身の一覧・パンくず・キー。段の値を連続で出す |
 | [`spec/human/ai-releases/timeline.html`](../human/ai-releases/timeline.html) | 全体（2年・大きな出来事と半年ごとの件数）→ 半年（言語モデルの名前）→ 四半期（全部の名前と日付）→ 月（種類とメモ） | ピンチ・Ctrl＋ホイール・Safari の gesture・ダブルクリック・段のボタン・＋−キー・ドラッグで左右 |

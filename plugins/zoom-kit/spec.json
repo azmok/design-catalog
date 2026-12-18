@@ -1,0 +1,40 @@
+{
+  "name": "zoom-kit / RecursiveZoom",
+  "version": "1.1.0",
+  "author": "クラやん（Claude Code）2026-12-19",
+  "reviewer": "Gやん（Codex）2026-12-19",
+  "purpose": "連続する入れ子ズーム（Continuous Semantic Zoom & Recursive Spatial Navigation）の計算。描き方に依存しない",
+  "rules": "spec/ai/recursive-zoom.md",
+  "human": "spec/human/recursive-zoom.html",
+  "catalog": ["motion-trans-002", "info-content-035"],
+  "source": "plugins/zoom-kit/recursive-zoom.js",
+  "demo": "plugins/zoom-kit/index.html",
+  "rho": "ノードの直径 ÷ 画面の短い辺。1 で画面いっぱい。祖先のρとカメラ位置から描画を決定し、現在地のみヒステリシスを使う",
+  "options": {
+    "emerge": { "default": [0.45, 1.1], "meaning": "親の ρ がこの幅を進むあいだに、子が親の中から育つ" },
+    "recede": { "default": [0.6, 1.6], "meaning": "子を持つノードが、この幅で backdrop の濃さまで薄くなる" },
+    "backdrop": { "default": 0.14, "meaning": "子が出たあとに親が残す透明度。0 にしない（いまどの中かの手がかり）" },
+    "vanish": { "default": [3, 7], "meaning": "さらに深く潜ったとき、背景に残った親が消える幅" },
+    "core": { "default": 0.22, "meaning": "子が出始める位置（最終の位置までの距離の割合）" },
+    "seed": { "default": 0.3, "meaning": "子が出始める大きさ（最終の大きさの割合）" },
+    "enter": { "default": 1.0, "meaning": "画面の中心を含む子の ρ がこれを超えたら、その子が「いまの段」" },
+    "exit": { "default": 0.8, "meaning": "いまの段は、ρ がこれを下回るまで段を譲らない（ちらつき止め）" },
+    "target": { "default": 1.15, "meaning": "タップ・クリックで飛ぶ先の ρ（enter より大きい）" },
+    "rootVisible": { "default": false, "meaning": "根（全体）そのものを描くか" },
+    "minRho": { "default": 1.1, "meaning": "根のρの下限（既定値で子が育ち切る）。最後の引きで全体中心へ戻す。" },
+    "maxRho": { "default": 4, "meaning": "葉のρの上限。現在の葉を狙う場合はその葉自身を基準にする。" },
+    "duration": { "default": [520, 260], "meaning": "飛ぶ時間（ms）：基本＋1段ごとの追加" }
+  },
+  "api": {
+    "RecursiveZoom.layout(tree)": "x・y・r の無い子を親の中に並べる（1つは中央、2つは左右、3つ以上は輪）。tree を返す",
+    "RecursiveZoom.create(tree, options)": "z を返す",
+    "z.solve(view)": "view={cx,cy,scale,w,h}。Map(id → {node,wx,wy,wr,sx,sy,sr,rho,grow,reveal,opacity,onScreen})。いまの段も更新する",
+    "z.active / z.chain / z.level": "いまの段のノード／根からの道筋（パンくず）／連続した段の値",
+    "z.zoomAt(view, k, x, y)": "通常は点(x,y)を固定して拡大縮小。全体への最後の引きは中心へ戻す。現在の葉ごとの上限。",
+    "z.pick(x, y)": "その点にある、描画対象で透明でない最深ノード。同じ深さは中心が近いもの。",
+    "z.flight(view, node)": "{duration, at(t)}。t=0→1 で view を返す。別の枝へは共通の親を経由",
+    "z.frame(node, rho)": "node の ρ が rho になるカメラ",
+    "z.overview(view)": "全体のカメラ"
+  },
+  "tree": "{ id, name?, children?: [...], x?, y?, r? }。x・y・r は親の半径を 1 とした値。一意の非空文字列ID、循環・共有なし、子は親の範囲内。幾何を変える場合はcreateし直す。"
+}

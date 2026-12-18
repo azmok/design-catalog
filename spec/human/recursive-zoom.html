@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>連続する入れ子ズーム</title>
+<meta name="swiss:layout" content="P01 記事。決まり・図・根拠を上から読み通す参照資料のため（抽象度の階段と同じ棚に並べる）">
+<!-- Swiss Default（生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない）。<head> に丸ごと貼る。使い方：README.md -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="swiss-default">
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。フォントは head.html の link（または同じ link をページに置く） */
+/* ===== base：変数・文字の段階・グリッドの土台 ===== */
+/* VOICE  everyday reading — calm, exact; one loud orange point per screen
+   IDEA   a Neue Grafik article spread on the web: 12 columns, text in 6, notes in 3, a hanging rail in 3; every vertical measure a multiple of 14px
+   PICTURE the deep-sea-green title band with an orange circle and white grid bars (a Swiss poster), then the grid itself as a figure
+   COLOUR white paper, near-black ink, Deep Sea Green #075056 (band, links), Blaze Orange #FF5B04 (one mark: circle, active TOC, focus); night = black paper, teal-lightened green
+   TYPE   Noto Sans JP for all running text, Inter Tight for Latin display and numerals; sizes 13 / 16 / 20 / 30 / display, line-heights 21 / 28 / 28 / 42 / round(1.05em)
+   LAYOUT laptop: band (title 9 cols, poster 3), then rail 3 | text 6 | notes 3. tablet: text 8 with notes inline. phone: one column, 20px gutters */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1314);--ink:light-dark(#111,#eef1f1);--mute:light-dark(#5b6466,#9aa5a6);--hair:light-dark(#d5dada,#2b3335);--soft:light-dark(#f2f5f5,#161d1e);--gr:light-dark(#075056,#5fb3ae);--band:#075056;--or:#ff5b04;--B:28px;--b:14px;--G:28px;--pad:max(20px,4vw);--jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--lat:"Inter Tight","Noto Sans JP","Hiragino Sans",Arial,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--cols:12}
+@media(max-width:700px){:root{--cols:4;--G:16px}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-family:var(--jp);scroll-padding-top:var(--B);-webkit-text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs,16px)/var(--B,28px) var(--jp);letter-spacing:var(--ls,.01em);overflow-x:clip;font-kerning:normal;line-break:strict;overflow-wrap:anywhere}
+.wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--G)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--or) 30%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 文字の大きさ（クラやん 2026-12-08）：本文（--fs）を px で決め、ほかは本文の何倍（rem）。倍率は画面ごとの今の見た目（PC 本文 16.75px・iPad 16px・スマホ 14.5px のときの px ÷ 本文） */
+html{font-size:var(--fs,16px)}
+:root{--fz11:0.6567rem;--fz12:0.7164rem;--fz13:0.7761rem;--fz13_5:0.8060rem;--fz14:0.8358rem;--fz15:0.8955rem;--fz16:0.9552rem;--fz20:1.1940rem;--fz22:1.3134rem;--fz30:1.7910rem;--fz40:2.3881rem;--fz84:5.0149rem;}
+@media(min-width:701px) and (max-width:1100px){:root{--fz11:0.6875rem;--fz12:0.7500rem;--fz13:0.8125rem;--fz13_5:0.8438rem;--fz14:0.8750rem;--fz15:0.9375rem;--fz16:1.0000rem;--fz20:1.2500rem;--fz22:1.3750rem;--fz30:1.8750rem;--fz40:2.5000rem;--fz84:5.2500rem;}}
+@media(max-width:700px){:root{--fz11:0.7586rem;--fz12:0.8276rem;--fz13:0.8966rem;--fz13_5:0.9310rem;--fz14:0.9655rem;--fz15:1.0345rem;--fz16:1.1034rem;--fz20:1.3793rem;--fz22:1.5172rem;--fz30:2.0690rem;--fz40:2.7586rem;--fz84:5.7931rem;}}
+/* ===== 題の帯（.hero） ===== */
+.hero{background:var(--band);color:#fff;padding-block:var(--B) calc(var(--B)*3)}
+.hero .g12{row-gap:var(--B)}
+.crumb{grid-column:1/-1}
+.crumb ol{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;padding:0;list-style:none;font:500 var(--fz13)/28px var(--lat)}
+.crumb li+li::before{content:"/";margin-right:10px;opacity:.5}
+.crumb a{color:#fff;text-decoration:none;opacity:.8}.crumb a:hover{opacity:1;text-decoration:underline}
+.hero hgroup{grid-column:1/10;margin:0}
+.hero h1{margin:0;font:900 clamp(var(--fz40),6.6vw,var(--fz84))/1.08 var(--jp);line-height:round(up,1.08em,14px);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance}
+.hero h1 span{color:var(--or)}
+.hero hgroup p{margin:var(--B) 0 0;max-width:34em;font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";color:rgba(255,255,255,.88)}
+.poster{grid-column:10/-1;grid-row:2/4;align-self:stretch;min-height:280px}
+.poster svg{width:100%;height:100%;display:block}
+#hp-file{display:block;width:100%;font-size:12px;margin:0 0 8px}
+.hmeta{grid-column:1/10;display:flex;flex-wrap:wrap;gap:var(--b) calc(var(--G)*2);margin:0;font:500 var(--fz13)/21px var(--lat)}
+.hmeta div{display:grid;grid-template-rows:auto auto;align-content:start;gap:0}
+.hmeta dt{opacity:.65}
+.hmeta dd{margin:0;font-weight:700;font-size:var(--fz14);color:#fff;font-variant-numeric:tabular-nums}
+.sample{grid-column:1/-1;font-size:var(--fz12);line-height:21px;opacity:.6;margin:0}
+@media(max-width:900px){.hero hgroup,.hmeta{grid-column:1/-1}.poster{grid-column:1/-1;grid-row:auto;height:220px;min-height:0}}
+/* ===== 記事の段組み（.art・目次・本文の段） ===== */
+.art{padding-block:calc(var(--B)*3) calc(var(--B)*2);align-items:start}
+.rail{grid-column:1/4;position:sticky;top:var(--B);font:500 var(--fz13)/21px var(--lat)}
+.rail h2{font:700 var(--fz13)/21px var(--lat);margin:0 0 var(--b);color:var(--mute);letter-spacing:0}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:grid;grid-template-columns:2.2em 1fr;padding-block:7px;color:var(--mute);text-decoration:none;box-shadow:inset 0 1px 0 var(--hair)}
+.toc a::before{content:counter(t);font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--or)}
+.rail address{font-style:normal;margin-top:var(--B);color:var(--mute)}
+.rail address b{display:block;color:var(--ink)}
+.rail menu{display:flex;flex-wrap:wrap;gap:8px;margin:var(--b) 0 0;padding:0;list-style:none}
+.chip{font:700 var(--fz12)/1 var(--lat);height:28px;padding:0 10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.prose{grid-column:4/10}
+@media(max-width:1100px){.rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}.toc ol{columns:2;column-gap:var(--G)}.prose{grid-column:1/9}}
+@media(max-width:700px){.prose{grid-column:1/-1}.toc ol{columns:1}}
+@media(min-width:701px) and (max-width:1100px){.rail,.prose{grid-column:3/11}}
+/* ===== layout：行長とメディアの幅 ===== */
+/* ---------- layout: text measure in em, media width in % of the window ---------- */
+/* 本文の行長は em（和文 1em ≒ 1字）。メディア（図・画像・動画・コード・表）は、画面の向きに関係なく
+   「画面の幅の data-mw %」。本文の左端から右へ広げ（data-mal="center" なら本文の中心に）、右端は近い段の端にそろえる。
+   本文より狭くはしない。上限は PC で本文の左端〜右端の段、タブレット・スマホでは
+   図は画面の端（100% で端から端まで）、コードと表はページの余白の内側。図は画面の高さにも収める。
+   --mw/--mx（コード・表の幅と本文の左端からのずれ）と --fw/--fx（図）は JS が px で計算する */
+.art{--m:35}
+.prose{--measure:calc(var(--m)*1em);--fhm:2}
+.prose :where(p,ul,ol,dl,blockquote,h2,h3,h4,h5,h6,details,hr,form,address,math[display=block]),.prose figcaption,.prose figure:has(audio){max-width:var(--measure)}
+/* PC: 本文の箱は 4〜12段。文字は --measure まで伸び、上限は右端の段まで。注は右の3段に浮かせる */
+@media(min-width:1101px){.prose{grid-column:4/-1}
+  .prose .note{width:calc((100% + var(--G))/3 - var(--G));margin:0 0 var(--b) var(--G)}}
+/* タブレット・スマホ: 目次と本文を --measure の幅で中央に（上限は画面の幅） */
+@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*var(--fs,16px));justify-self:stretch;margin-left:auto;margin-right:auto}}
+/* メディアの箱 */
+.prose :is(figure:not(:has(audio)),pre,.tbl){
+  box-sizing:border-box;width:var(--mw,100%);max-width:none;margin-left:var(--mx,0px);margin-right:0;clear:right}
+/* 図は画面の高さ × 縦横比と元の幅でも止め、メディアの箱の中で中央に（:is(.fig) はメディアの箱より強くするため） */
+.prose :is(figure,.fig):not(:has(audio)){
+  --H:calc(100svh - 2*var(--fhm)*var(--B));
+  --W:min(var(--fw,100%),calc(var(--H)*var(--ar,16/9)),var(--nat,100000px));
+  width:var(--W);margin-left:calc(var(--fx,0px) + (var(--fw,100%) - var(--W))/2)}
+.prose figure>figcaption{padding-inline:var(--cpl,0px) var(--cpr,0px)}
+.prose figure :is(img,video,canvas,iframe,svg){width:100%;max-width:none}
+.prose figure picture{width:100%}
+.prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
+/* ===== prose：本文の要素（見出し・表・注・コード…） ===== */
+/* ---------- prose: every element on the 14px half-line ---------- */
+.prose>*:first-child{margin-top:0}
+.prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}.prose .lead{margin:0 0 var(--B);hanging-punctuation:allow-end}
+.prose section{position:relative}
+.prose h2{font:700 var(--fz30)/var(--h2-line,42px) var(--jp);letter-spacing:-.02em;font-feature-settings:"palt";margin:calc(var(--B)*4) 0 var(--B);text-wrap:balance}
+.prose section:first-child>h2{margin-top:0}
+.prose h3{font:700 var(--fz20)/var(--h3-line,28px) var(--jp);letter-spacing:-.01em;font-feature-settings:"palt";margin:calc(var(--B)*2) 0 var(--b)}
+.prose h4,.prose h5{font:700 var(--fz16)/var(--B,28px) var(--jp);margin:var(--B) 0 0}
+.prose h5{color:var(--mute)}
+.prose h6{font:700 var(--fz13)/var(--B,28px) var(--lat);color:var(--mute);margin:var(--B) 0 0}
+.prose h4+p,.prose h5+p,.prose h6+p{margin-top:0}
+.lead{font:500 calc(var(--fs,16px)*1.25)/var(--B,28px) var(--jp);font-feature-settings:"palt"}
+.prose a,.spec a{color:var(--gr);text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:4px}
+.prose a:hover,.spec a:hover{text-decoration-thickness:4px}
+.prose a:visited{color:color-mix(in srgb,var(--gr) 70%,var(--ink))}
+strong,b{font-weight:700}
+em:not(.ui *){font-style:normal;font-weight:500;text-emphasis:filled sesame;text-emphasis-color:var(--or);-webkit-text-emphasis:filled sesame;-webkit-text-emphasis-color:var(--or)}
+i,cite,var,dfn{font-style:normal}
+i{font-family:var(--lat);font-style:italic}
+cite{font-weight:500}
+dfn{font-weight:700;box-shadow:inset 0 -1px 0 currentColor}
+var{font-family:var(--mono);font-size:.9em;color:var(--gr);font-style:italic}
+mark{background:color-mix(in srgb,var(--or) 22%,transparent);color:inherit;padding:0 .1em}
+small:not(.ui *){font-size:var(--fz13);line-height:21px;color:var(--mute)}
+s,del{color:var(--mute);text-decoration-thickness:1.5px}
+ins{text-decoration:none;box-shadow:inset 0 -2px 0 var(--gr)}
+u{text-decoration:underline wavy var(--or) 1.5px;text-underline-offset:4px}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:4px;cursor:help}
+q{quotes:"「" "」" "『" "』"}
+code,kbd,samp{font-family:var(--mono);font-size:.875em}
+code{background:var(--soft);padding:.1em .35em}
+kbd{display:inline-block;line-height:1.3;padding:0 .4em;border:1.5px solid var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+samp{color:var(--gr)}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;font-family:var(--lat)}
+sup{top:-.55em}sub{bottom:-.25em}
+sup a{text-decoration:none!important;font-weight:700;padding-inline:1px}
+ruby rt{font-size:.5em;color:var(--mute)}
+bdi,bdo{font-family:var(--lat)}
+hr{border:0;height:var(--B);margin:var(--B) 0;background:linear-gradient(var(--ink),var(--ink)) left center/calc(100%/6*1) 2px no-repeat}
+.prose ul,.prose ol,.spec ul,.spec ol{margin:0 0 var(--B);padding-left:1.6em}
+.prose li,.spec li{margin:0}
+.prose li::marker,.spec li::marker{color:var(--mute);font-family:var(--lat);font-weight:700}
+.prose ul>li::marker,.spec ul>li::marker{content:"– "}
+.prose li>ul,.prose li>ol{margin-bottom:0}
+dl:not(.ui *){margin:0 0 var(--B)}
+.prose dl,.spec dl.def{display:grid;grid-template-columns:8em minmax(0,1fr);column-gap:var(--G)}
+.prose dt,.spec dl.def dt{font-weight:700;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
+.prose dd,.spec dl.def dd{margin:0;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
+blockquote{margin:var(--B) 0;padding:0 0 0 var(--G);box-shadow:inset 3px 0 0 var(--gr)}
+blockquote p{font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";margin:0 0 var(--b)!important}
+blockquote footer{font-size:var(--fz13);line-height:21px;color:var(--mute)}
+pre:not(.ui *){margin:0 0 var(--B);padding:var(--b) var(--G) var(--b) var(--b);background:var(--soft);font:var(--fz13_5)/21px var(--mono);overflow-x:auto;tab-size:2;box-shadow:inset 3px 0 0 var(--ink)}
+pre code{background:none;padding:0;font-size:inherit}
+pre .c{color:var(--mute)}pre .k{color:var(--gr);font-weight:700}
+figure{margin:var(--B) 0}
+figcaption{font:400 var(--fz13)/21px var(--jp);color:var(--mute);margin-top:var(--b)}
+figcaption b{color:var(--ink);font-family:var(--lat);margin-right:.4em}
+img,svg,video,canvas,picture{max-width:100%;display:block}
+.ui svg{max-width:none}
+search{display:block}
+video{width:100%;height:auto;aspect-ratio:16/9;background:var(--band)}
+audio{width:100%;display:block}
+img{height:auto}
+math{font-size:1.15em}
+math[display=block]{margin:var(--B) 0;padding:var(--b) 0;box-shadow:inset 0 1px 0 var(--hair),inset 0 -1px 0 var(--hair)}
+/* tables */
+.tbl{overflow-x:auto;margin:0 0 var(--B)}
+table{width:100%;border-collapse:collapse;font-size:var(--fz14);line-height:21px;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font:700 var(--fz13)/21px var(--lat);color:var(--mute);padding-bottom:7px}
+th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;box-shadow:inset 0 -1px 0 var(--hair)}
+thead th{font-family:var(--lat);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+tbody th{font-weight:700}
+tfoot td,tfoot th{color:var(--mute);box-shadow:none;font-size:var(--fz13)}
+td.n,th.n{text-align:right;white-space:nowrap}
+/* 表の文字は語のまとまりで折る（1文字ずつ縦に並ばないように）。見出しの行は折らない。入り切らないときは表ごと横スクロール（クラやん 2026-12-08） */
+.tbl th,.tbl td{word-break:keep-all;word-break:auto-phrase;line-break:strict}.tbl thead th{white-space:nowrap}.tbl td.n{white-space:normal}
+col.hl{background:color-mix(in srgb,var(--gr) 7%,transparent)}
+/* sidenotes: float into columns 10–12 */
+.note{float:right;clear:right;width:calc(50% - var(--G)/2);margin:0 calc(-50% - var(--G)/2) var(--b) 0;font:400 var(--fz13)/21px var(--jp);color:var(--mute);position:relative}
+.note b{color:var(--ink);font-family:var(--lat)}
+.note+p{margin-top:0}
+@media(max-width:1100px){.note{float:none;width:auto;margin:0 0 var(--B);padding-left:var(--b);box-shadow:inset 2px 0 0 var(--hair)}}
+details:not(.grp){margin:0 0 var(--B);box-shadow:inset 0 1px 0 var(--hair),inset 0 -1px 0 var(--hair)}
+details:not(.grp)>summary{cursor:pointer;font-weight:700;padding:7px 0;list-style:none;display:grid;grid-template-columns:1fr 1.4em;align-items:center}
+details:not(.grp)>summary::-webkit-details-marker{display:none}
+details:not(.grp)>summary::after{content:"+";font:500 var(--fz20)/1 var(--lat);text-align:right;color:var(--gr)}
+details:not(.grp)[open]>summary::after{content:"−"}
+details:not(.grp)>*:not(summary){margin-top:0}
+details:not(.grp)>p:last-child{margin-bottom:var(--b)}
+/* ===== 取り込んだ記事（Noe）の図・表・コードの受け皿 ===== */
+.site nav,.site search,.hero .crumb,.hero .sample{display:none!important}.prose figure img{display:block;max-width:100%;height:auto}.prose figure video{display:block;width:100%;height:auto}.noe-table{overflow-x:auto;margin:0 0 28px}.noe-table table{border-collapse:collapse;width:100%;font-size:14px}.noe-table th,.noe-table td{border-bottom:1px solid var(--hair,#ddd);padding:8px 10px;text-align:left;vertical-align:top}.prose pre{overflow-x:auto;white-space:pre-wrap}
+/* ===== 色の役割を帯・冒頭の図へ ===== */
+.hero,.foot{color:var(--on-band,#fff)}.hero .crumb a,.hero .hmeta dd,.hero hgroup p,.foot .mark,.foot a,.foot small{color:var(--on-band,#fff)}.hero .crumb a{opacity:1}.hero h1 span{color:var(--hero-accent,var(--or))}.hero .poster svg [fill="#fff"]{fill:var(--on-band,#fff)}.hero .poster svg [stroke="#fff"]{stroke:var(--on-band,#fff)}.hero .poster svg circle{fill:var(--secondary,var(--or))}.hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}
+/* ===== 配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る ===== */
+:root{--band:#075056;--or:#FF5B04;--gr:light-dark(var(--band), color-mix(in srgb, var(--band) 45%, #ffffff))}
+</style>
+<script id="swiss-default-js">
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。 */
+(function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){
+/* ===== 1. 既定値と縦の吸着（Article Editor の DEF・snapSections） ===== */
+{
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true}};
+const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
+const r2=v=>Math.round(v*1000)/1000;
+if(article){
+S.lay.m=parseFloat(getComputedStyle(article.parentElement).getPropertyValue('--m'))||S.lay.m; /* 密度：ページの .art{--m:40} を活かす */
+root.dataset.mw=S.lay.mw;root.dataset.mal=S.lay.al;
+article.parentElement.style.setProperty('--m',S.lay.m);
+article.style.setProperty('--fhm',S.lay.h);
+}
+window.swissTypeState=()=>S.lay;
+window.swissTypeGrid=v=>{if(S.lay.gridSync)S.pg.B=v.q};
+function snapSections(){
+  const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3'+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':''))];
+  /* 吸着をやり直すあいだ画面が動かないように（クラやん 2026-12-08）：画面の上から3割の所の要素の位置を覚えて戻す。ブラウザのスクロール固定（overflow-anchor）はこの間だけ止める */
+  const de=document.documentElement,at=document.elementFromPoint(innerWidth/2,innerHeight*.3),an=at?{el:at,y:at.getBoundingClientRect().top}:null;de.style.overflowAnchor='none';
+  for(const e of els)e.style.marginTop='';
+  if(S.pg.snap){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;e.style.marginTop=r2(m+B-rem)+'px'}}}
+  if(an&&an.el.isConnected){const d=an.el.getBoundingClientRect().top-an.y;if(Math.abs(d)>.5)scrollBy(0,d)}requestAnimationFrame(()=>{de.style.overflowAnchor=''});
+  
+}
+const snapLater=()=>{clearTimeout(snapLater.k);snapLater.k=setTimeout(snapSections,90)};
+window.swissTypeRefresh=snapLater;
+addEventListener('load',snapLater);
+}
+/* ===== 2. 図の幅（figures） ===== */
+/* ---------- figures: room in grid columns → --xl / --xr ---------- */
+(()=>{
+  const de=document.documentElement,prose=document.querySelector('.prose');if(!prose)return;
+  const figs=()=>[...prose.querySelectorAll('figure')].filter(f=>!f.querySelector('audio'));
+  function ratio(f){const m=f.querySelector('img,video,svg,canvas,iframe');if(!m)return;
+    let w=0,h=0;
+    if(m.tagName.toLowerCase()==='svg'){const vb=m.viewBox&&m.viewBox.baseVal;if(vb&&vb.width){w=vb.width;h=vb.height}}
+    else{w=+m.getAttribute('width')||m.naturalWidth||m.videoWidth||0;h=+m.getAttribute('height')||m.naturalHeight||m.videoHeight||0}
+    if(w&&h)f.style.setProperty('--ar',`${w}/${h}`);
+    if(m.tagName==='IMG'&&m.naturalWidth&&!/\.svg|image\/svg/.test(m.currentSrc||m.src))f.style.setProperty('--nat',m.naturalWidth+'px')}
+  function layout(){
+    const mwp=+(de.dataset.mw??62),al=de.dataset.mal||'right',vw=de.clientWidth;
+    const grid=prose.parentElement,gs=getComputedStyle(grid),gr=grid.getBoundingClientRect();
+    const gl=gr.left+(parseFloat(gs.paddingLeft)||0),gw=gr.width-(parseFloat(gs.paddingLeft)||0)-(parseFloat(gs.paddingRight)||0);
+    const pr=prose.getBoundingClientRect(),rail=document.querySelector('.rail');
+    const railLeft=rail&&getComputedStyle(rail).position==='sticky'&&rail.getBoundingClientRect().right<=pr.left+1;
+    const tp=[...prose.querySelectorAll('section>p:not(.lead)')].find(p=>p.offsetWidth),fs=parseFloat(getComputedStyle(prose).fontSize)||16,mm=+getComputedStyle(grid).getPropertyValue('--m')||35;
+    const tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:mm*fs);
+    const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
+    const target=Math.max(tw,vw*mwp/100);
+    /* 幅と位置を、使ってよい範囲 [L,R] の中で決める */
+    const fit=(L,R)=>{
+      let W=Math.min(target,Math.max(tw,R-L));if(W<=tw+.5)return [tw,0];
+      let left=al==='center'?pr.left+tw/2-W/2:pr.left;left=Math.max(L,Math.min(left,R-W));
+      /* 右へ広げるときは、右端をいちばん近い段の端（本文の右端より右）にそろえる。段の外（画面の端）まで出るときはそろえない */
+      if(al!=='center'&&left+W<gl+gw-.5){const tr=pr.left+tw,ends=[];for(let i=1;i<=n;i++){const e=gl+i*step-G;if(e>=tr-.5&&e<=gl+gw+.5)ends.push(e)}
+        if(ends.length){const want=left+W,e=ends.reduce((p,c)=>Math.abs(c-want)<Math.abs(p-want)?c:p);W=Math.max(tw,e-left)}}
+      return [W,left-pr.left]};
+    const [mw,mx]=fit(railLeft?pr.left:gl,gl+gw);           /* コード・表: ページの余白の内側 */
+    const [fw,fx]=railLeft||target<=gw+.5?[mw,mx]:fit(0,vw); /* 図: ページの余白より広いときだけ画面の端まで（タブレット・スマホ） */
+    prose.dataset.mcap=target>(railLeft?gl+gw-pr.left:vw)+.5?'1':'';
+    prose.style.setProperty('--tw',Math.floor(tw)+'px');
+    prose.style.setProperty('--mw',Math.floor(mw)+'px');prose.style.setProperty('--mx',Math.round(mx)+'px');
+    prose.style.setProperty('--fw',Math.floor(fw)+'px');prose.style.setProperty('--fx',Math.round(fx)+'px');
+    prose.style.setProperty('--pl',Math.round(pr.left)+'px');de.style.setProperty('--vw',de.clientWidth+'px');
+    for(const f of figs())ratio(f);
+    /* キャプションはページの余白の内側に（図が画面の端まで出ても文字は端に付けない） */
+    for(const f of figs()){const r=f.getBoundingClientRect();f.style.setProperty('--cpl',Math.max(0,Math.round(gl-r.left))+'px');f.style.setProperty('--cpr',Math.max(0,Math.round(r.right-(gl+gw)))+'px')}
+  }
+  window.swissLayout=layout;
+  let t;const later=()=>{clearTimeout(t);t=setTimeout(layout,60)};
+  addEventListener('resize',later);addEventListener('orientationchange',later);
+  for(const f of figs())for(const m of f.querySelectorAll('img,video'))m.addEventListener(m.tagName==='IMG'?'load':'loadedmetadata',later);
+  layout();if(document.fonts)document.fonts.ready.then(layout);
+})();
+/* ===== 3. 表（plugins/table-fit） ===== */
+/*<plugin:table-fit>*/
+/* TableLayout — content-aware responsive table widths
+ * Canonical implementation for design-systems/information-design/components/table.
+ * Browser-only enhancement; semantic HTML table remains the source of truth.
+ */
+(function (root) {
+  "use strict";
+  if (root.TableLayout) return;
+
+  const DEFAULTS = {
+    mobileBreakpoint: 640, tabletBreakpoint: 1024,
+    mobileShortChars: 5, mobileMixedChars: 5,
+    mobileMaxWidth: 280, tabletMaxWidth: 420,
+    desktopMaxWidth: 560, cellPadding: 24, extraWidth: true
+  };
+  const PRESETS = {
+    id: { min: 56, max: 104, weight: 0.5 },
+    number: { min: 72, max: 128, weight: 0.5 },
+    date: { min: 104, max: 164, weight: 0.7 },
+    status: { min: 88, max: 152, weight: 0.7 },
+    text: { min: 144, max: 360, weight: 1 },
+    longText: { min: 224, max: 560, weight: 2 }
+  };
+  const segmenter = typeof Intl !== "undefined" && Intl.Segmenter
+    ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+
+  function graphemes(value) {
+    const text = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+    return segmenter ? Array.from(segmenter.segment(text), p => p.segment) : Array.from(text);
+  }
+  function cellText(cell) {
+    return String(cell && cell.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function percentile(values, ratio) {
+    if (!values.length) return 0;
+    const sorted = values.slice().sort((a, b) => a - b);
+    return sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * ratio) - 1)];
+  }
+  function makeMeasurer(table) {
+    const doc = table.ownerDocument;
+    const canvas = doc.createElement("canvas");
+    const ctx = canvas.getContext && canvas.getContext("2d");
+    const sample = table.querySelector("tbody td, thead th, td, th");
+    const style = sample && doc.defaultView.getComputedStyle(sample);
+    const font = style
+      ? [style.fontStyle, style.fontVariant, style.fontWeight, style.fontSize, style.fontFamily].join(" ")
+      : "14px sans-serif";
+    if (ctx) ctx.font = font;
+    const size = style ? parseFloat(style.fontSize) || 14 : 14;
+    return value => {
+      if (ctx) return ctx.measureText(String(value == null ? "" : value)).width;
+      return graphemes(value).reduce((sum, char) =>
+        sum + (/[^\u0000-\u00ff]/.test(char) ? size : size * 0.56), 0);
+    };
+  }
+  function readColumns(table) {
+    const cells = [], lengths = [];
+    Array.from(table.rows).forEach(row => {
+      const inHead = row.parentElement && row.parentElement.tagName === "THEAD";
+      let index = 0;
+      Array.from(row.cells).forEach(cell => {
+        const span = Math.max(1, cell.colSpan || 1);
+        if (span === 1) {
+          (cells[index] || (cells[index] = [])).push(cell);
+          if (!inHead) (lengths[index] || (lengths[index] = [])).push(graphemes(cellText(cell)).length);
+        }
+        index += span;
+      });
+    });
+    return { cells, lengths };
+  }
+  function calculate(table, options) {
+    const opts = Object.assign({}, DEFAULTS, options || {});
+    const read = readColumns(table);
+    const measure = makeMeasurer(table);
+    const win = table.ownerDocument.defaultView;
+    const viewport = opts.viewportWidth || (win && win.innerWidth) || 1024;
+    const device = viewport < opts.mobileBreakpoint ? "mobile"
+      : viewport < opts.tabletBreakpoint ? "tablet" : "desktop";
+    const columns = [];
+
+    for (let i = 0; i < read.cells.length; i++) {
+      const cells = read.cells[i] || [];
+      const body = cells.filter(cell => !(cell.parentElement && cell.parentElement.parentElement &&
+        cell.parentElement.parentElement.tagName === "THEAD"));
+      const values = body.map(cellText);
+      const lengths = values.map(value => graphemes(value).length);
+      const widths = values.map(measure);
+      const headers = cells.filter(cell => cell.parentElement && cell.parentElement.parentElement &&
+        cell.parentElement.parentElement.tagName === "THEAD");
+      const headerWidth = Math.max(0, ...headers.map(cell => measure(cellText(cell))));
+      const maxChars = Math.max(0, ...lengths);
+      const minChars = lengths.length ? Math.min(...lengths) : 0;
+      const avgWidth = widths.length ? widths.reduce((a, b) => a + b, 0) / widths.length : 0;
+      const p90Width = percentile(widths, 0.9);
+      const maxContentWidth = Math.max(0, ...widths);
+      const column = (opts.columns && opts.columns[i]) || {};
+      const type = PRESETS[column.type] ? column.type : "text";
+      const preset = PRESETS[type];
+      const padding = column.cellPadding == null ? opts.cellPadding : column.cellPadding;
+      let width, wrap = column.wrap !== false;
+
+      if (device === "mobile") {
+        if (!lengths.length) {
+          width = headerWidth + padding;
+          wrap = true;
+        } else {
+        const shortLimit = column.shortChars == null ? opts.mobileShortChars : column.shortChars;
+        const mixedLimit = column.mixedChars == null ? opts.mobileMixedChars : column.mixedChars;
+        if (maxChars <= shortLimit) {
+          width = Math.max(1, maxContentWidth) + padding;
+          wrap = false;
+        } else if (minChars <= mixedLimit) {
+          width = measure("あ".repeat(mixedLimit)) + padding;
+          wrap = true;
+        } else {
+          width = Math.min(maxContentWidth, opts.mobileMaxWidth - padding) + padding;
+          wrap = column.wrap !== false;
+        }
+        }
+      } else {
+        const min = column.minWidth == null ? preset.min : column.minWidth;
+        const max = column.maxWidth == null
+          ? Math.min(preset.max, device === "tablet" ? opts.tabletMaxWidth : opts.desktopMaxWidth)
+          : column.maxWidth;
+        const headerFloor = headerWidth + padding;
+        const contentTarget = Math.max(avgWidth * 1.3, p90Width, headerWidth) + padding;
+        width = Math.max(min, Math.min(max, contentTarget));
+        width = Math.max(width, Math.min(headerFloor, max));
+        wrap = column.wrap !== false;
+      }
+      if (column.width != null) width = column.width;
+      if (column.mobileWidth != null && device === "mobile") width = column.mobileWidth;
+      if (column.minWidth != null) width = Math.max(width, column.minWidth);
+      if (column.maxWidth != null) width = Math.min(width, column.maxWidth);
+
+      columns.push({
+        index: i, key: column.key || null, type, width,
+        minWidth: column.minWidth || 0,
+        maxWidth: column.maxWidth || (device === "tablet" ? Math.min(preset.max, opts.tabletMaxWidth) : device === "desktop" ? Math.min(preset.max, opts.desktopMaxWidth) : Infinity),
+        weight: column.weight || preset.weight, wrap,
+        maxChars, minChars,
+        avgChars: lengths.length ? lengths.reduce((a, b) => a + b, 0) / lengths.length : 0,
+        maxContentWidth, headerWidth
+      });
+    }
+
+    const container = table.parentElement;
+    const available = container ? container.clientWidth : viewport;
+    let total = columns.reduce((sum, col) => sum + col.width, 0);
+    if (opts.extraWidth && device !== "mobile" && available > total) {
+      let spare = available - total;
+      let active = columns.filter(col => col.width < col.maxWidth);
+      while (spare > 1 && active.length) {
+        const weightTotal = active.reduce((sum, col) => sum + col.weight, 0);
+        let used = 0;
+        active.forEach(col => {
+          const add = Math.min(spare * col.weight / weightTotal, col.maxWidth - col.width);
+          col.width += add;
+          used += add;
+        });
+        if (used < 0.5) break;
+        spare -= used;
+        active = active.filter(col => col.width + 0.5 < col.maxWidth);
+      }
+      total = columns.reduce((sum, col) => sum + col.width, 0);
+    }
+    return { device, viewportWidth: viewport, availableWidth: available, tableWidth: Math.max(total, available), columns };
+  }
+
+  function ensureStyle(doc) {
+    if (doc.getElementById("table-layout-style")) return;
+    const style = doc.createElement("style");
+    style.id = "table-layout-style";
+    style.textContent = [
+      "table[data-table-layout] { border-collapse: collapse; }",
+      "table[data-table-layout] th, table[data-table-layout] td { box-sizing: border-box; }",
+      "table[data-table-layout] .tl-wrap { white-space: normal !important; overflow-wrap: anywhere; word-break: normal; }",
+      "table[data-table-layout] .tl-nowrap { white-space: nowrap !important; }"
+    ].join("\n");
+    (doc.head || doc.documentElement).appendChild(style);
+  }
+  function apply(table, layout) {
+    if (!table || !layout) return layout;
+    const doc = table.ownerDocument;
+    ensureStyle(doc);
+    table.setAttribute("data-table-layout", layout.device);
+    table.style.tableLayout = "fixed";
+    table.style.width = layout.tableWidth + "px";
+    table.style.minWidth = "100%";
+
+    let group = table.querySelector("colgroup[data-table-layout]");
+    if (!group) {
+      group = doc.createElement("colgroup");
+      group.setAttribute("data-table-layout", "");
+      table.insertBefore(group, table.firstChild);
+    }
+    while (group.children.length < layout.columns.length) group.appendChild(doc.createElement("col"));
+    while (group.children.length > layout.columns.length) group.removeChild(group.lastChild);
+
+    layout.columns.forEach((column, index) => {
+      group.children[index].style.width = column.width + "px";
+      group.children[index].style.minWidth = column.width + "px";
+      Array.from(table.rows).forEach(row => {
+        let logicalIndex = 0;
+        Array.from(row.cells).forEach(cell => {
+          if (logicalIndex === index && (cell.colSpan || 1) === 1) {
+            const isHeader = row.parentElement && row.parentElement.tagName === "THEAD";
+            const shouldWrap = isHeader || column.wrap;
+            cell.classList.toggle("tl-wrap", shouldWrap);
+            cell.classList.toggle("tl-nowrap", !shouldWrap);
+          }
+          logicalIndex += Math.max(1, cell.colSpan || 1);
+        });
+      });
+    });
+    return layout;
+  }
+  function fit(table, options) {
+    const layout = calculate(table, options);
+    apply(table, layout);
+    return layout;
+  }
+  function auto(scope, options) {
+    const doc = scope && (scope.ownerDocument || scope) || root.document;
+    const selector = options && options.selector || "table";
+    const target = scope && scope.querySelectorAll ? scope : doc;
+    const tables = Array.from(target.querySelectorAll(selector));
+    const cleanups = [];
+    tables.forEach(table => {
+      let frame = 0, lastSignature = "";
+      const run = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const layout = calculate(table, options);
+          const signature = layout.device + ":" + layout.columns.map(col => Math.round(col.width)).join(",");
+          if (signature !== lastSignature) {
+            apply(table, layout);
+            lastSignature = signature;
+          }
+        });
+      };
+      run();
+      const Mutation = doc.defaultView && doc.defaultView.MutationObserver;
+      const Resize = doc.defaultView && doc.defaultView.ResizeObserver;
+      const mutation = Mutation ? new Mutation(records => {
+        const meaningful = records.some(record => {
+          if (record.target.closest && record.target.closest("colgroup[data-table-layout]")) return false;
+          const changed = [...Array.from(record.addedNodes || []), ...Array.from(record.removedNodes || [])];
+          return !changed.length || changed.some(node =>
+            !(node.nodeType === 1 && node.matches && node.matches("colgroup[data-table-layout]")));
+        });
+        if (meaningful) run();
+      }) : null;
+      if (mutation) mutation.observe(table, { subtree: true, childList: true, characterData: true });
+      const resize = Resize ? new Resize(run) : null;
+      if (resize && table.parentElement) resize.observe(table.parentElement);
+      if (doc.defaultView) doc.defaultView.addEventListener("resize", run, { passive: true });
+      cleanups.push(() => {
+        if (mutation) mutation.disconnect();
+        if (resize) resize.disconnect();
+        if (doc.defaultView) doc.defaultView.removeEventListener("resize", run);
+        if (frame) cancelAnimationFrame(frame);
+      });
+    });
+    return {
+      refit: () => tables.forEach(table => fit(table, options)),
+      destroy: () => cleanups.forEach(cleanup => cleanup())
+    };
+  }
+  root.TableLayout = { calculate, apply, fit, auto, version: "2.0.0" };
+  root.TableFit = root.TableLayout;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/*</plugin:table-fit>*/
+/* ===== 3b. 表を当てる ===== */
+/* 表：plugins/table-fit（TableLayout 2.0。古い TableFit の呼び方も使える） */TableFit.auto(document, { selector: '.tbl table, .noe-table table' });
+/* ===== 4. 画面幅からの文字と行送り（swiss-type） ===== */
+/* Responsive Type/Grid profile. 2026-12-06: Gyan, from Type/Grid Lab.
+   35 / 40 em are measure caps, not guaranteed glyph counts. Geometry is CSS px, not physical screen size. */
+function swissTypeCompute(vw,available,m=35,mode='balanced'){
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),A=Math.min(560,Math.max(0,available)),t=clamp((A-280)/280),desk=clamp((vw-1200)/240),legacy=mode==='legacy';
+ let fs,ls,L;
+ if(legacy){fs=clamp(14.5+1.5*(vw-360)/408,14.5,16);ls=.01+.02*(16/fs-1);const cpl=Math.min(available,m*fs)/fs;L=2*Math.round(fs*(1.55+.25*clamp((cpl-20)/16))/2)}
+ else{fs=Math.round(4*((mode==='readable'?16:14+2*t)+2*desk))/4;ls=.01*clamp((A-350)/210);const N=Math.min(available,m*fs)/(fs*(1+ls)),extra=2*clamp((m-35)/5)*clamp((N-30)/9);L=2*Math.round(((mode==='readable'?26+2*t:22+6*t)+4*desk+extra)/2)}
+ const q=L/2,measure=Math.min(available,m*fs);
+ return {fs,ls,L,q,measure,cpl:measure/(fs*(1+ls)),h2:legacy?42:Math.max(Math.ceil(36/q),Math.round(42/q))*q,h3:legacy?28:Math.max(Math.ceil(24/q),Math.round(28/q))*q};
+}
+(function(){const de=document.documentElement;let tm;
+function swissType(){
+ const vw=de.clientWidth||innerWidth,pr=document.querySelector('.prose'),grid=pr?.parentElement,rs=getComputedStyle(de),gs=grid?getComputedStyle(grid):rs;
+ const state=window.swissTypeState?.(),m=state?.m||parseFloat(gs.getPropertyValue('--m'))||35,mode=state?.type||rs.getPropertyValue('--type-profile').trim()||'balanced';
+ const n=+rs.getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
+ const available=Math.max(1,vw>1100?inner-3*(inner+G)/n:inner);
+ const v=swissTypeCompute(vw,available,m,mode);
+ for(const [k,val] of Object.entries({'--fs':v.fs+'px','--B':v.L+'px','--b':v.q+'px','--ls':v.ls.toFixed(4)+'em','--h2-line':v.h2+'px','--h3-line':v.h3+'px'}))de.style.setProperty(k,val);
+ de.dataset.cpl=v.cpl.toFixed(1);de.dataset.typeProfile=mode;window.swissTypeMetrics=v;
+ window.swissTypeGrid?.(v);
+ return v;
+}
+window.swissTypeCompute=swissTypeCompute;window.swissType=swissType;
+function refresh(){swissType();window.swissLayout?.();window.swissTypeRefresh?.()}
+function later(){clearTimeout(tm);tm=setTimeout(refresh,80)}
+addEventListener('resize',later);addEventListener('orientationchange',later);document.fonts?.ready.then(later);refresh();
+})();
+});
+</script>
+<style>
+@media(min-width:901px){.hero .poster{grid-row:1/2}}
+@media(max-width:900px){.hero .poster svg{height:100%}}
+.hero h1,.prose,.toc{overflow-wrap:anywhere}
+.toc li{break-inside:avoid}
+@media print{.rail,.poster{display:none}.hero,.hero hgroup p{background:white;color:black}.prose{grid-column:1/-1}tr,h2,h3{break-inside:avoid}}
+</style>
+<style id="page-css"></style></head>
+<body><header class="hero" id="top"><div class="wrap g12">
+<hgroup><h1>連続する入れ子ズーム<span>.</span></h1><p>近づくと親が透け、中から子が育つ。ピンチだけで、どの段にも入れて、どの段からも出られる。</p></hgroup><figure class="poster" data-diagram aria-hidden="true"><svg viewBox="0 0 280 360" preserveAspectRatio="xMidYMid meet"><circle cx="140.0" cy="190.0" r="128.0" style="fill:none;stroke:#fff;stroke-width:2;opacity:0.9" stroke-dasharray="4 6"/><circle cx="175.2" cy="136.2" r="53.8" style="fill:none;stroke:#fff;stroke-width:2;opacity:0.7" stroke-dasharray="4 6"/><circle cx="190.0" cy="113.7" r="22.6" style="fill:none;stroke:#fff;stroke-width:2;opacity:0.55" stroke-dasharray="4 6"/><circle cx="196.2" cy="104.2" r="9.5" style="fill:none;stroke:#fff;stroke-width:2;opacity:0.45" /><circle cx="198.8" cy="100.2" r="5.6" style="fill:#FF5B04"/></svg></figure></div></header>
+<main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#a">結論：近づくと親が透け、中から子が育つ</a></li><li><a href="#b">仕組み：全部を1本の値でつなぐ</a></li><li><a href="#c">操作：ピンチだけでも、タップでも同じ道</a></li><li><a href="#d">いつ使うか</a></li><li><a href="#e">止まった媒体では：入れ子の予告と拡大のコマ</a></li><li><a href="#f">根拠</a></li></ol></nav></aside>
+<article class="prose" id="article"><section id="a">
+<h2>結論：近づくと親が透け、中から子が育つ</h2>
+<p>入れ物に近づくと、<b>入れ物が透けて、中から子が育って出てくる。ある大きさを超えたら、その子が新しい「いまの段」になる。</b>引けば同じ道を逆にたどる。これがどの段でも同じ式で繰り返すので、全体から細部まで、1つの連続した立体を探検している感覚になる。</p>
+<p>タップは、同じ道をカメラが自動で進むだけ。<b>ピンチだけで全部の段に入れて、全部の段から出られる。</b>ai-brains の Project Universe で、あずまが「めちゃくちゃ分かりやすくて没入できる」と言った操作を、どこでも使える型にした（あずま 2026-12-19）。</p>
+<p><a href="../../plugins/zoom-kit/index.html">触れる見本</a>（架空データ・4段）・AI 用の決まり <a href="../ai/recursive-zoom.md"><code>spec/ai/recursive-zoom.md</code></a>・計算の部品 <a href="../../plugins/zoom-kit/README.md"><code>plugins/zoom-kit/</code></a>・カタログの項目 <code>motion-trans-002</code>（動き）と <code>info-content-035</code>（止まった媒体）。</p>
+<figure>
+<svg viewBox="0 0 424 516" role="img" aria-label="Harbor に寄っていく途中。ρ 0.4、0.7、1.0、1.6。親が透け、子が親の芯から育って出てくる" font-family="Inter Tight, Noto Sans JP, sans-serif"><g transform="translate(0,0)"><rect width="200" height="200" fill="none" stroke="currentColor" stroke-opacity=".25"/><clipPath id="d0"><rect width="200" height="200"/></clipPath><g clip-path="url(#d0)"><circle cx="30.7" cy="30.7" r="40.0" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.5" opacity="1.00"/><circle cx="100.0" cy="100.0" r="40.0" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5" opacity="1.00"/><circle cx="30.7" cy="169.3" r="40.0" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.5" opacity="1.00"/><circle cx="-38.7" cy="100.0" r="40.0" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.5" opacity="1.00"/></g><text x="0" y="220" font-size="13" font-weight="600" fill="currentColor">ρ 0.4</text><text x="0" y="238" font-size="11" fill="currentColor" opacity=".65">親 100% ・ 子が育った 0%</text></g><g transform="translate(224,0)"><rect width="200" height="200" fill="none" stroke="currentColor" stroke-opacity=".25"/><clipPath id="d1"><rect width="200" height="200"/></clipPath><g clip-path="url(#d1)"><circle cx="-21.3" cy="-21.3" r="70.0" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.5" opacity="0.98"/><circle cx="100.0" cy="100.0" r="70.0" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5" opacity="0.98"/><circle cx="-21.3" cy="221.3" r="70.0" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.5" opacity="0.98"/><circle cx="100.0" cy="82.6" r="9.8" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.33"/><circle cx="116.5" cy="94.6" r="9.8" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.33"/><circle cx="110.2" cy="114.1" r="9.8" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.33"/><circle cx="89.8" cy="114.1" r="9.8" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.33"/><circle cx="83.5" cy="94.6" r="9.8" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.33"/></g><text x="0" y="220" font-size="13" font-weight="600" fill="currentColor">ρ 0.7</text><text x="0" y="238" font-size="11" fill="currentColor" opacity=".65">親 98% ・ 子が育った 33%</text></g><g transform="translate(0,270)"><rect width="200" height="200" fill="none" stroke="currentColor" stroke-opacity=".25"/><clipPath id="d2"><rect width="200" height="200"/></clipPath><g clip-path="url(#d2)"><circle cx="-73.3" cy="-73.3" r="100.0" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.5" opacity="0.70"/><circle cx="100.0" cy="100.0" r="100.0" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5" opacity="0.70"/><circle cx="-73.3" cy="273.3" r="100.0" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.5" opacity="0.70"/><circle cx="100.0" cy="50.6" r="25.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.94"/><circle cx="147.0" cy="84.7" r="25.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.94"/><circle cx="129.0" cy="140.0" r="25.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.94"/><circle cx="71.0" cy="140.0" r="25.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.94"/><circle cx="53.0" cy="84.7" r="25.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="0.94"/></g><text x="0" y="220" font-size="13" font-weight="600" fill="currentColor">ρ 1.0</text><text x="0" y="238" font-size="11" fill="currentColor" opacity=".65">親 70% ・ 子が育った 94%</text></g><g transform="translate(224,270)"><rect width="200" height="200" fill="none" stroke="currentColor" stroke-opacity=".25"/><clipPath id="d3"><rect width="200" height="200"/></clipPath><g clip-path="url(#d3)"><circle cx="100.0" cy="100.0" r="160.0" fill="currentColor" fill-opacity="0.02" stroke="currentColor" stroke-width="1.5" opacity="0.14"/><circle cx="100.0" cy="16.8" r="42.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="1.00"/><circle cx="179.1" cy="74.3" r="42.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="1.00"/><circle cx="148.9" cy="167.3" r="42.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="1.00"/><circle cx="51.1" cy="167.3" r="42.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="1.00"/><circle cx="20.9" cy="74.3" r="42.1" fill="none" fill-opacity="0" stroke="#ff5b04" stroke-width="1.5" opacity="1.00"/></g><text x="0" y="220" font-size="13" font-weight="600" fill="currentColor">ρ 1.6</text><text x="0" y="238" font-size="11" fill="currentColor" opacity=".65">親 14% ・ 子が育った 100%</text></g></svg>
+<figcaption>Harbor に寄っていく途中のコマ。ρ（直径 ÷ 画面の短い辺）が上がるにつれて、親（灰色）は透け、子（橙）は親の芯から小さく生まれて、最終の位置まで育つ。ρ 1.0 で親が画面いっぱい。ここで段が1つ上がる。</figcaption>
+</figure>
+</section>
+
+<section id="b">
+<h2>仕組み：全部を1本の値でつなぐ</h2>
+<p>見え方を決めるのは、ノードの見かけの大きさ <b>ρ（ロー）＝直径 ÷ 画面の短い辺</b> と祖先の大きさ・カメラ位置。時間では決めない。同じカメラ状態なら同じ絵になり、現在地の判定だけは直前の状態も使う。</p>
+<ol>
+<li><b>子が育つ。</b>親の ρ が 0.45 から 1.1 に上がるあいだに、子は親の芯（最終位置までの 22%）・小さめ（30%）から、最終の位置と大きさまで育つ。</li>
+<li><b>親が透ける。</b>子を持つ親は、ρ 0.6 から 1.6 で 14% の濃さまで薄くなり、背景として残る。さらに深く潜ると（ρ 3〜7）消える。</li>
+<li><b>段が上がる。</b>画面の中心を含む子の ρ が 1.0 を超えたら、その子が「いまの段」。戻るときは 0.8 を下回るまで譲らない（しきい値の上で指が揺れても、段が行ったり来たりしない）。</li>
+<li><b>同じ式を全部の段で。</b>子の位置と大きさは「親の半径を1とした値」で持ち、親の育ち具合を掛けてたどる。何段あっても、段ごとの作りは要らない。</li>
+<li><b>引けば逆にたどる。</b>引く処理は別に作らない。ρ が下がれば、子は親の芯へ縮み、親が濃く戻る。</li>
+</ol>
+<p>数学的なフラクタルは異なる縮尺の自己相似性（近似・統計的なものも含む）が特徴。ここで扱うのは段の数も子の数もばらばらな有限の実データの木で、<b>同じ遷移を再帰的に使うから「フラクタルのように」感じる</b>。いちばん下の段（葉）では潜るのが止まる。階層・いまの段・パンくずは情報の決まり（<a href="abstraction-levels.html">抽象度の階段</a>）、ズーム・重なり合う切り替え・飛び方は動きの決まり（この型）として分けてある。</p>
+<div class="tbl" tabindex="0"><table><caption>独立して決める3つの設計軸</caption><thead><tr><th scope="col">軸</th><th scope="col">役割</th></tr></thead><tbody><tr><th scope="row">Semantic Zoom</th><td>拡大に応じて見える情報が変わる。</td></tr><tr><th scope="row">Recursive Spatial Navigation</th><td>有限の親子関係を各階層で同じ操作で探る。</td></tr><tr><th scope="row">Continuous transition</th><td>透明度・位置・大きさを連続変化させる。点群や自己相似の形は任意。</td></tr></tbody></table></div>
+<aside class="note"><b>1</b> 段の値は連続で出す。「段 2.37」は、2段目の中で3段目が 37% 育った状態。画面の中心にあるものをたどって数える。</aside>
+</section>
+
+<section id="c">
+<h2>操作：ピンチだけでも、タップでも同じ道</h2>
+<div class="tbl" tabindex="0"><table><caption>入力と、そのとき起きること</caption>
+<thead><tr><th scope="col">入力</th><th scope="col">起きること</th></tr></thead>
+<tbody>
+<tr><th scope="row">ピンチ・トラックパッドのピンチ・ホイール</th><td>指・カーソルの下の点を固定して寄る・引く。2本指の中点の動きは移動</td></tr>
+<tr><th scope="row">タップ・クリック</th><td>そのノードへ、同じ道を自動で飛ぶ。倍率は対数で変え、行き先の点を画面の中心へまっすぐ寄せる。別の枝へは、共通の親まで引いてから潜る</td></tr>
+<tr><th scope="row">飛んでいる途中に触る</th><td>その場で止まり、人の操作に渡す</td></tr>
+<tr><th scope="row">中身の一覧のボタン</th><td>いまの段の子へ飛ぶ。ピンチができない人の代わり</td></tr>
+<tr><th scope="row">パンくず・Esc・Home</th><td>上の段・全体へ戻る</td></tr>
+<tr><th scope="row">動きの切り替え</th><td>飛ぶアニメーションの入れ切り。端末の「動きの軽減」は初期値にだけ使い、ボタンは常に出す</td></tr>
+</tbody></table></div>
+<p>通常は指やカーソルの下を固定する。最上位への最後の引きだけは全体の中心へ連続的に戻る。葉ではその葉自身の拡大上限で止まり、透明な要素は選択しない。パンくずと一覧はキーボードでも操作でき、階層の変更時に現在地を伝える。キャンセルされた入力はタップに変換しない。</p>
+<p>実データを入れるときは一意の ID と有限の親子関係を使い、循環や重複を検出する。カタログの taxonomy.json の全葉への移動と復帰を計算テストで検証した。</p>
+</section>
+<section id="d">
+<h2>いつ使うか</h2>
+<ul>
+<li>中身が入れ子で、3段以上ある（案件 → モジュール → タスク、地域 → 都市 → 建物、本 → 章 → 節）</li>
+<li>全体の形と1つの中身を、同じ画面で行き来したい</li>
+<li>居場所を空間の位置で覚えてほしい（地図・宇宙・マインドマップ・探索の道具）</li>
+</ul>
+<p>入れ子が1〜2段だけなら、開閉や一覧で足りる。ページの一部に小さく置くなら、<a href="abstraction-levels.html">抽象度の階段</a>の「段を切り替えるズーム」のほうが軽い。正確な数の比較が主なら、表やグラフのほうが速い。</p>
+</section>
+
+<section id="e">
+<h2>止まった媒体では：入れ子の予告と拡大のコマ</h2>
+<p>動かない媒体（記事・印刷・PDF）でも、同じ関係を見せられる。</p>
+<ol>
+<li><b>入れ子の予告</b>：親の形の中に、子をうっすら描いておく。「この中にまだある」が一目で分かる。</li>
+<li><b>拡大のコマ</b>：同じ場所を、一定の倍率で寄せたコマで並べる。各コマに、次のコマの範囲を枠で示す（Eames『Powers of Ten』の考え方）。</li>
+<li><b>パンくずを見出しに</b>：各コマの下に「いまの段」を言葉で書く。</li>
+</ol>
+<figure>
+<svg viewBox="0 0 424 516" role="img" aria-label="拡大のコマ。全体、Harbor、Cargo、調べるの順に寄る。各コマの枠は、次のコマの範囲" font-family="Inter Tight, Noto Sans JP, sans-serif"><g transform="translate(0,0)"><rect width="200" height="200" fill="none" stroke="currentColor" stroke-opacity=".25"/><clipPath id="c0"><rect width="200" height="200"/></clipPath><g clip-path="url(#c0)"><circle cx="100.0" cy="40.2" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="100.0" y="44.2" font-size="9" text-anchor="middle" fill="currentColor">Atlas</text><circle cx="159.8" cy="100.0" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="159.8" y="104.0" font-size="9" text-anchor="middle" fill="currentColor">Harbor</text><circle cx="100.0" cy="159.8" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="100.0" y="163.8" font-size="9" text-anchor="middle" fill="currentColor">Signal</text><circle cx="40.2" cy="100.0" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="40.2" y="104.0" font-size="9" text-anchor="middle" fill="currentColor">Orbit</text><rect x="129.8" y="70.0" width="60.0" height="60.0" fill="none" stroke="#ff5b04" stroke-width="2"/></g><text x="0" y="220" font-size="13" font-weight="600" fill="currentColor">01　全体</text><text x="0" y="238" font-size="11" fill="currentColor" opacity=".65">段 1 ・ プロジェクトが見える</text></g><g transform="translate(224,0)"><rect width="200" height="200" fill="none" stroke="currentColor" stroke-opacity=".25"/><clipPath id="c1"><rect width="200" height="200"/></clipPath><g clip-path="url(#c1)"><circle cx="-99.3" cy="-99.3" r="115.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.61"/><circle cx="100.0" cy="100.0" r="115.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.61"/><circle cx="-99.3" cy="299.3" r="115.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.61"/><circle cx="100.0" cy="40.2" r="30.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="100.0" y="44.2" font-size="9" text-anchor="middle" fill="currentColor">Docks</text><circle cx="156.9" cy="81.5" r="30.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="156.9" y="85.5" font-size="9" text-anchor="middle" fill="currentColor">Cargo</text><circle cx="135.1" cy="148.4" r="30.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="135.1" y="152.4" font-size="9" text-anchor="middle" fill="currentColor">Tides</text><circle cx="64.9" cy="148.4" r="30.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="64.9" y="152.4" font-size="9" text-anchor="middle" fill="currentColor">Ledger</text><circle cx="43.1" cy="81.5" r="30.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="43.1" y="85.5" font-size="9" text-anchor="middle" fill="currentColor">Crew</text><rect x="130.6" y="55.2" width="52.6" height="52.6" fill="none" stroke="#ff5b04" stroke-width="2"/></g><text x="0" y="220" font-size="13" font-weight="600" fill="currentColor">02　Harbor</text><text x="0" y="238" font-size="11" fill="currentColor" opacity=".65">段 2 ・ モジュールが見える</text></g><g transform="translate(0,270)"><rect width="200" height="200" fill="none" stroke="currentColor" stroke-opacity=".25"/><clipPath id="c2"><rect width="200" height="200"/></clipPath><g clip-path="url(#c2)"><circle cx="-116.4" cy="170.3" r="437.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.12"/><circle cx="100.0" cy="100.0" r="115.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.61"/><circle cx="100.0" cy="40.2" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="100.0" y="44.2" font-size="9" text-anchor="middle" fill="currentColor">調べる</text><circle cx="159.8" cy="100.0" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="159.8" y="104.0" font-size="9" text-anchor="middle" fill="currentColor">試す</text><circle cx="100.0" cy="159.8" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="100.0" y="163.8" font-size="9" text-anchor="middle" fill="currentColor">確かめる</text><circle cx="40.2" cy="100.0" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="40.2" y="104.0" font-size="9" text-anchor="middle" fill="currentColor">出す</text><rect x="70.0" y="10.2" width="60.0" height="60.0" fill="none" stroke="#ff5b04" stroke-width="2"/></g><text x="0" y="220" font-size="13" font-weight="600" fill="currentColor">03　Cargo</text><text x="0" y="238" font-size="11" fill="currentColor" opacity=".65">段 3 ・ タスクが見える</text></g><g transform="translate(224,270)"><rect width="200" height="200" fill="none" stroke="currentColor" stroke-opacity=".25"/><clipPath id="c3"><rect width="200" height="200"/></clipPath><g clip-path="url(#c3)"><circle cx="100.0" cy="299.3" r="383.3" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.15"/><circle cx="100.0" cy="100.0" r="115.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.61"/><circle cx="299.3" cy="299.3" r="115.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.61"/><circle cx="-99.3" cy="299.3" r="115.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.61"/><circle cx="40.2" cy="100.0" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="40.2" y="104.0" font-size="9" text-anchor="middle" fill="currentColor">手順 1</text><circle cx="159.8" cy="100.0" r="34.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1.00"/><text x="159.8" y="104.0" font-size="9" text-anchor="middle" fill="currentColor">手順 2</text></g><text x="0" y="220" font-size="13" font-weight="600" fill="currentColor">04　調べる</text><text x="0" y="238" font-size="11" fill="currentColor" opacity=".65">段 4 ・ 手順が見える</text></g></svg>
+<figcaption>拡大のコマ。橙の枠が次のコマの範囲。点線の円は、中に入った親（背景として残る）。図は見本と同じ計算の部品から作った。</figcaption>
+</figure>
+</section>
+
+<section id="f">
+<h2>根拠</h2>
+<ul>
+<li>Perlin・Fox（1993）『Pad』：拡大の度合いで中身を変える semantic zooming（<a href="https://www.cs.umd.edu/projects/hcil/jazz/learn/papers/siggraph-93-origpad.pdf">SIGGRAPH 93</a>）。</li>
+<li>Furnas・Bederson（1995）『Space-Scale Diagrams: Understanding Multiscale Interfaces』：倍率を空間と同じ1本の軸として扱い、ズームの道筋を図で設計する（<a href="https://www.cs.umd.edu/projects/hcil/jazz/learn/papers/chi-95-spacescale.pdf">CHI 95</a>）。「全部を ρ 1本でつなぐ」はこの考え方。</li>
+<li>van Wijk・Nuij（2003）『Smooth and Efficient Zooming and Panning』：離れた場所へは、いったん引いてから寄るほうが効率がよい（<a href="https://doi.org/10.1109/INFVIS.2003.1249004">IEEE InfoVis 2003</a>）。「共通の親まで引いてから潜る」はこの考え方の簡略版。</li>
+<li>Charles &amp; Ray Eames（1977）『Powers of Ten』：同じ場所から 10 倍ずつ寄る・引くことで、入れ子の大きさを1本の連続した動きで見せた（<a href="https://www.loc.gov/exhibits/eames/science.html">米国議会図書館の展示</a>）。</li>
+<li>Shneiderman（1996）『The Eyes Have It』：Overview first, zoom and filter, then details-on-demand（<a href="https://drum.lib.umd.edu/items/155a868e-fb83-4115-9899-9187ea8c0498">UMD</a>）。</li>
+</ul>
+<p class="t-note">作成：クラやん（Claude Code）2026-12-19 · 独立レビュー・追記：Gやん（Codex）2026-12-19</p>
+</section>
+</article></main>
+<script>{
+const links=[...document.querySelectorAll('.toc a')];
+function mark(){
+ const active=links.filter(a=>document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top<=innerHeight*.3).pop();
+ for(const a of links){a.classList.toggle('on',a===active);
+ if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+}</script></body></html>
