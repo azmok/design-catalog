@@ -15,9 +15,9 @@
 - [ ] Color Studio に Noe の配色プリセット5つを読み込む：Color Studio の「JSON読込」で `specs/palettes/noe-duo.sgcs-presets.json` を選ぶ（担当：あずま。プリセットは端末ごとの保存なので、使う端末ごとに1回）。
 - [ ] Modular Wave の実WebGL・iPhone/iPad Safari検証、負荷・タッチ操作・静的フォールバック確認。
 - [ ] Plastic Human の個々のシーンの実ブラウザ分析（本体直接アクセスは前回失敗）。
-- [ ] LP 全体と Journal の独立HTML試作。Editorial Studio の現行設定をエクスポートして反映。
+- [ ] LP 全体と Journal の独立HTML試作。Editorial Studio の現行設定をエクスポートして反映。Journal（ブログ一覧）は実データで作り、検索・カテゴリ・タグ・レスポンシブを残す（PR #44 から）。
 - [ ] スクロール演出を少数のセクションに絞って比較・レビュー。
-- [ ] あずま承認後に本番 Next.js へ移植する。
+- [ ] あずま承認後に本番 Next.js へ移植する。先に Next.js・Payload CMS への移植範囲・技術選択・受入条件を決め、本番は別作業として実装する（PR #44 から）。
 
 ## 更新規約
 決定は decisions.md、未完了作業はこのファイル、会話資料は conversations、試作は prototypes、確定前の仕様は specs に保存。研究・提案・承認済み・実装済みを混同しない。
