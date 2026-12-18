@@ -1,0 +1,42 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic 05 — 目的から動きの見本を探す</title>
+<style>
+:root{color-scheme:light dark;--ink:#151532;--bg:#fafafa;--key:#37308e;--line:#c5c6d8}
+@media(prefers-color-scheme:dark){:root{--ink:#fafaff;--bg:#141423;--key:#b7baff;--line:#47475c}}
+body{max-width:760px;margin:auto;padding:2rem 5vw;font:1rem/1.75 Arial,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--ink)}
+header{border-top:5px solid var(--key);padding-top:12px;font-weight:bold;color:var(--key);font-size:.82rem;letter-spacing:.05em}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.1;letter-spacing:-.054em;margin:1.5rem 0 .75rem}
+h2{font-size:1.35rem;margin:2rem 0 0}
+a{color:var(--key);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
+a:first-child{font-weight:bold}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:11em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+dt{color:var(--key);font-weight:bold}
+dd{margin:0}
+nav{border-bottom:1px solid var(--line);padding-bottom:10px}
+@media(max-width:620px){dl div{display:block}dt{margin-bottom:4px}}
+</style></head>
+<body><header>MOTION ATLAS　/　05　　 2026.12.18　JST</header>
+<main>
+<h1>何を伝えたい？</h1>
+<p>見本の名前を知らなくても、最初の画面で目的を選べる。選んだカードから、そのまま実際の動きを試せる。今回の対象は前回の3件。</p>
+<nav><a href="../motion/modular-wave.html#all">目的から探す</a><a href="2026-12-18-motion-phase04.html">前回の記録</a></nav>
+<h2>検索の例</h2>
+<dl>
+<div><dt>「時間差」</dt><dd><a href="../motion/modular-wave.html#b11">B11　順番に動かしたい</a><br>中央から外へ動く順序を再生して、5地点で比べる。</dd></div>
+<div><dt>「どこまで読んだか」</dt><dd><a href="../motion/modular-wave.html#e04">E04　記事の現在地を伝えたい</a><br>ページを上に戻すと数値が下がる。「読了」や「作業完了」は未収録と表示する。</dd></div>
+<div><dt>「タップ」</dt><dd><a href="../motion/modular-wave.html#c03">C03　押した手応えを返したい</a><br>押した瞬間と操作が成立した瞬間を区別する。</dd></div>
+<div><dt>「保存ボタンの押した感じ」</dt><dd><a href="../motion/modular-wave.html#c03">C03　押した手応えを返したい</a><br>保存や送信のボタンでも、押す・タップの語があれば押下の見本を出す。「保存できたか」は未収録と表示する。</dd></div>
+</dl>
+<h2>検証結果</h2>
+<p>Playwright と Chromium 158。端末内の登録語を照合。入力した語句は外部に送らない。</p>
+<dl>
+<div><dt>検索　合格</dt><dd>40通りの入力を日英両画面で確認。複数件、該当なし、空欄、全角の記号を含む。情報設計上の仮の参照先3件は、すべて既存の分類表に存在した。</dd></div>
+<div><dt>操作　合格</dt><dd>検索後に見本を開き、戻ると絞り込みが残る。言語・テーマ切替、Enter、Esc、クリアとタッチ入力を確認。動きの軽減を有効にしても、波の操作と5地点の選択を維持。</dd></div>
+<div><dt>画面　合格</dt><dd>12状態 × 5画面 × 日英 × 明暗 × 動きの軽減オン・オフ × 文字サイズ100・200%で計960状態。横あふれ・操作領域の重なり・44px未満の操作は各0件。</dd></div>
+</dl>
+<h2>次に確かめること</h2>
+<p>初見で「記事の途中にいることを読者に伝えたい」とき、どのカードを最初に選ぶか。自動試験で確認したのは操作と検索の結果まで。人による探しやすさ、iPhone Safari実機、VoiceOver、ブラウザ自体の200%拡大は未確認。</p>
+<p>正式なカタログへの追加は0件。次に増やす候補は、現在地と混同しやすい「作業の進捗」。</p>
+<nav><a href="../../ai/motion-demo-spec.md">仕様</a><a href="../../../scripts/check_modular_wave.py">試験コード</a></nav>
+</main></body></html>

@@ -1,15 +1,15 @@
 """Run with Python and Playwright. Set CHROMIUM to a local executable if needed."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import os, math, itertools, time
+import os, math, itertools, time, json
 
 url = (Path(__file__).resolve().parents[1] / "spec/human/motion/modular-wave.html").resolve().as_uri()
 errors = []
-def visit(browser, **kwargs):
+def visit(browser, route='#b11', **kwargs):
     page = browser.new_page(**kwargs)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.set_default_timeout(7000)
-    page.goto(url)
+    page.goto(url+route)
     return page
 
 def check_layout(page):
@@ -50,6 +50,13 @@ def layout(browser):
                     page.evaluate("v=>{location.hash=v;route()}",view)
                     issues=check_layout(page)
                     assert not issues,(lang,theme,motion,w,scale,view,issues)
+                    if view=='all':
+                        for query in ['wave','progress','button scroll','map zoom']:
+                            page.evaluate("q=>{finder.value=q;finder.dispatchEvent(new Event('input'))}",query)
+                            issues=check_layout(page)
+                            assert not issues,(lang,theme,motion,w,scale,query,issues)
+                            count+=1
+                        page.evaluate("()=>{finder.value='';finder.dispatchEvent(new Event('input'))}")
                     if view!='b11':
                         count+=1
                 assert page.locator('#toggle:visible,#reset:visible,#seek:visible,.stops button:visible').count()==8
@@ -267,10 +274,75 @@ def examples(browser,mode):
     page.close()
     print(mode,'scroll, history and button OK')
 
+def discovery(browser):
+    # Labels are provisional. Check each one against the project's taxonomy,
+    # without adding entries to the catalog.
+    data=json.loads((Path(__file__).resolve().parents[1]/'spec/ai/taxonomy.json').read_text())
+    paths={(p['id'],b['name'],g['name']) for p in data['pillars']
+           for b in p['branches'] for g in b.get('children',[])}
+    cases=[
+        ('順番に動かしたい','b11'),('時間差で表示','b11'),('波を広げる','b11'),
+        ('stagger','b11'),('one by one','b11'),('Ｂ１１','b11'),('Modular Wave','b11'),
+        ('記事の現在地を伝えたい','e04'),('どこまで読んだか','e04'),('スクロール位置','e04'),
+        ('How far have I scrolled?','e04'),('page position','e04'),('Ｅ０４','e04'),('Scroll Progress','e04'),
+        ('押した手応えを返したい','c03'),('押下を取り消す','c03'),('ボタンの反応','c03'),
+        ('tap feedback','c03'),('press / release','c03'),('Ｃ０３','c03'),('click','c03'),
+        ('波とボタン','b11 c03'),('scroll or press','e04 c03'),(' ','b11 e04 c03'),
+        ('進捗',''),('progress',''),('タスクの完了率',''),('読了を判定したい',''),
+        ('記事を読み終えたか',''),('task progress',''),('mark as read',''),('download progress',''),
+        ('save button success',''),('読み込み中',''),('impression',''),('map zoom',''),
+        ('順次表示','b11'),('記事の読了',''),('ボタンで送信',''),('article','e04'),
+        ('保存ボタンの押した感じ','c03'),('送信ボタンをタップ','c03'),('save button press','c03'),
+    ]
+    for locale in ['ja','en']:
+        page=visit(browser,route='',locale=locale,viewport={'width':390,'height':844},
+                   has_touch=True,is_mobile=True,reduced_motion='reduce')
+        assert page.locator('#view-all').is_visible()
+        groups=page.evaluate('Object.values(purposes).map(p=>p.group)')
+        assert len(groups)==3 and all(tuple(g) in paths for g in groups)
+        for query,expected in cases:
+            page.fill('#query',query)
+            visible=page.locator('#matches a:visible').evaluate_all("links=>links.map(a=>a.hash.slice(1)).join(' ')")
+            assert visible==expected,(query,visible,expected)
+            assert page.is_visible('#suggestions')== (not expected)
+        page.fill('#query','progress')
+        page.tap('#suggestions [data-example=e04]')
+        assert page.locator('#matches a:visible').count()==1
+        saved=page.input_value('#query')
+        page.tap('#lang')
+        page.tap('#theme')
+        assert page.input_value('#query')==saved
+        page.tap('#matches a:visible')
+        page.wait_for_selector('#meter')
+        page.go_back()
+        page.wait_for_selector('#query')
+        assert page.input_value('#query')==saved
+        page.tap('#clearSearch')
+        assert page.locator('#matches a:visible').count()==3
+        page.fill('#query','feedback')
+        page.press('#query','Enter')
+        page.wait_for_selector('#tryPress')
+        page.tap('#tryPress')
+        assert page.inner_text('#count')=='1'
+        page.tap('#nav-all')
+        page.wait_for_selector('#query')
+        assert page.input_value('#query')=='feedback'
+        page.press('#query','Escape')
+        assert page.input_value('#query')==''
+        page.tap('#matches a[href="#b11"]')
+        page.wait_for_selector('#toggle')
+        page.tap('#toggle')
+        page.wait_for_timeout(180)
+        assert 0<int(page.inner_text('#value'))<100
+        page.close()
+    print('Lookup',len(cases),'cases in both languages, three taxonomy paths, history, clear, Enter, Escape and touch OK')
+
+
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
     print('Chromium',browser.version)
     page=visit(browser,locale='ja',viewport={'width':1280,'height':900})
+    discovery(browser)
     geometry(page)
     controls(page)
     page.close()
