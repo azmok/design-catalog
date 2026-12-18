@@ -4,7 +4,7 @@ A versatile design catalog for information and visual design.
 
 ## 進捗を探す
 
-**Dynamic の現在地**　[B11 を試す](spec/human/motion/modular-wave.html) · [Phase 03 の検証記録](spec/human/progress/2026-12-18-motion-phase03.html) ｜ 単独デモを実装。iPhone Safari 実機の確認が残る。
+**Dynamic の現在地**　[3件の一覧](spec/human/motion/modular-wave.html#all) · [Phase 04 の検証記録](spec/human/progress/2026-12-18-motion-phase04.html) ｜ HTML 1枚で比較。動きの軽減がオンでも再生と5地点の選択を使える。
 
 | 見たい範囲 | 進捗ファイル | 分かること |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ A versatile design catalog for information and visual design.
 | このリポジトリ | [Project Map](project-map.html) | Design Catalog・Flow Studio・Editorial Studio・Noe Shiftica の工程 |
 | デザイン領域・分類 | [情報と視覚の全体像](spec/human/overview.html) · [進捗データ](spec/ai/progress.json) | 領域ごとの進み具合と登録件数 |
 | Dynamic の調査 | [日付別の記録](spec/human/progress/) · [仮分類の検証](spec/human/progress/2026-12-18-motion.html) · [当初の計画](spec/ai/motion-catalog-plan.md) | 分類の検証とデモ制作を分けて確認 |
-| 個別の見本 | [B11 波](spec/human/motion/modular-wave.html) · [設計図](spec/human/progress/2026-12-18-motion-phase02.html#b11) · [E04 現在地](spec/human/progress/2026-12-18-motion-phase02.html#e04) · [C03 押下](spec/human/progress/2026-12-18-motion-phase02.html#c03) · [AI用仕様](spec/ai/motion-demo-spec.md) | 操作・動きを減らした表示・完成の判定 |
+| 個別の見本 | [B11 波](spec/human/motion/modular-wave.html#b11) · [E04 現在地](spec/human/motion/modular-wave.html#e04) · [C03 押下](spec/human/motion/modular-wave.html#c03) · [仕様](spec/ai/motion-demo-spec.md) | 時間、スクロール、押下と実行の違い |
 | Flow Studio | [工程表](apps/flow-studio/plan.html) · [計画データ](apps/flow-studio/plan.json) | 流体と文字の試作工程 |
 
 日付別の記録はその時点のスナップショット。HTML はダウンロードしてブラウザで開くと読める。新しい記録は `spec/human/progress/YYYY-MM-DD-テーマ.html` に置き、上の最新リンクと個別の見本へのリンクを更新する。
@@ -69,7 +69,8 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
-| 2026-12-18 | Dynamic Phase 03 | 9×9の波を再生・停止し、中央から四隅への時間差を比べる。動きの軽減時は5段階の静止画 | [Modular Wave](spec/human/motion/modular-wave.html) · [検証結果](spec/human/progress/2026-12-18-motion-phase03.html) | — |
+| 2026-12-18 | Dynamic Phase 04 | 波・スクロール・押下の比較。ファイルを開き、上部の「一覧」で選ぶ | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [検証結果](spec/human/progress/2026-12-18-motion-phase04.html) | — |
+| 2026-12-18 | Dynamic Phase 03 | 9×9の波を再生・停止し、中央から四隅への時間差を比べる。Phase 04 で操作を更新 | [Modular Wave](spec/human/motion/modular-wave.html) · [検証結果](spec/human/progress/2026-12-18-motion-phase03.html) | — |
 | 2026-12-18 | Swiss Form Kit（スイスデザイン SVG 24種） | 純粋幾何12種＋文字×図形レイアウト12種・10配色・日英・ダーク/ライト・文字編集・グリッド補助線・Raindrop/Pinterest照合フィルタ・SVG保存 | [`plugins/form-kit/swiss/index.html`](plugins/form-kit/swiss/index.html)（正本 [`swiss-forms.js`](plugins/form-kit/swiss/swiss-forms.js)・AI用 [`spec.json`](plugins/form-kit/swiss/spec.json)） | — |
 | 2026-12-18 | Dynamic Phase 02 | B11 の波を3地点で比べる静止図。デモ実装前の設計資料 | [図入り仕様](spec/human/progress/2026-12-18-motion-phase02.html) · [判定条件](spec/human/progress/2026-12-18-motion-phase02.html#qa) | — |
 | 2026-12-15 | Poster Atlas | A〜L・13軸・67小分類・316候補と51点の分析 | [研究と索引](design-systems/visual-design/poster-studio/README.md) · [図版](spec/human/poster-studio/poster-atlas.html) · [辞典](spec/human/poster-studio/poster-atlas-phase03.html) | — |
