@@ -1210,5 +1210,86 @@
       }
     ],
     "status": "review"
+  },
+  {
+    "id": "info-content-035",
+    "name": "現在地つきの階層進捗（複数プロジェクトの俯瞰）",
+    "pillar": "info",
+    "branch": "Content Presentation",
+    "granularity": "section",
+    "summary": "並行する複数のプロジェクトとその枝・葉を、字下げのツリーで1画面に並べる。葉は状態（見極め中・作るだけ・済み・待ち・止まり）で持ち、親は子から集計する。今触っている枝（最大3本）だけ開いて上の帯に出し、ほかは1行に畳む。各枝に「どこで止めたか・次に何をするか」のメモを持つ。",
+    "when": "プロジェクトが並行し、それぞれの階層の深さが違い、今どこで何をしているかを見失いやすいとき。監督画面・進み具合の報告・Project Map の3つ目の図。",
+    "why": "段ごとに進み具合を％で出すと深さが違って比べられず、全部を同じ細かさで開くと今の枝が埋もれる。止めた場所の記録が無いと、切り替えるたびに前の作業に注意が残り、戻るときに迷う。",
+    "avoid": "推測の％を出すこと。treemap や sunburst を毎日の確認に使うこと（構造の問いと移動が遅い）。時間・依存・階層を1枚の図に詰めること。3D だけで済ませ、同じ中身の 2D の一覧を付けないこと。",
+    "related": [
+      {
+        "id": "info-content-022",
+        "relation": "contains"
+      },
+      {
+        "id": "info-content-015",
+        "relation": "contains"
+      },
+      {
+        "id": "info-content-034",
+        "relation": "next"
+      },
+      {
+        "id": "info-ia-004",
+        "relation": "contains"
+      },
+      {
+        "id": "motion-trans-001",
+        "relation": "next"
+      }
+    ],
+    "facets": {
+      "page_type": [
+        "dashboard",
+        "report"
+      ],
+      "intent": "understand",
+      "material": "text",
+      "interactive": true,
+      "modifier": false,
+      "form": "structure"
+    },
+    "references": [
+      {
+        "url": "spec/ai/hierarchical-progress.md",
+        "note": "このカタログでの決まり（AI 用）。情報／視覚 × 2D／3D に分けている。人間用は spec/human/hierarchical-progress.html（クラやん 2026-12-19）"
+      },
+      {
+        "url": "https://ics.uci.edu/~kobsa/papers/2004-InfoVis-kobsa.pdf",
+        "note": "Kobsa 2004：5つのツリー可視化と Windows Explorer の比較。Explorer が正確さ・速さ・満足度で好成績"
+      },
+      {
+        "url": "https://arxiv.org/abs/1908.01277",
+        "note": "Woodburn ほか 2019：量のある階層で treemap・icicle・sunburst 系を比較。treemap が遅く好まれず、icicle がわずかに好まれた"
+      },
+      {
+        "url": "https://basecamp.com/shapeup/3.4-chapter-12",
+        "note": "Shape Up のヒルチャート：見極め中（上り）と作るだけ（下り）で進み具合を見せる"
+      },
+      {
+        "url": "https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html",
+        "note": "Leroy & Glomb 2018：切り替え前の ready-to-resume プランが注意の残りを減らす"
+      }
+    ],
+    "variants": [
+      {
+        "name": "2D：今の帯＋インデントツリー＋詳細",
+        "note": "毎日の確認の標準"
+      },
+      {
+        "name": "2D：icicle で量の配分",
+        "note": "どこに作業が多いかを見るときだけ。構造の確認はツリー"
+      },
+      {
+        "name": "3D：空間で眺めて近づく",
+        "note": "探索用。同じ中身の 2D の一覧へいつでも切り替えられること"
+      }
+    ],
+    "status": "draft"
   }
 ]

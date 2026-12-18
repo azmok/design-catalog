@@ -23,6 +23,7 @@
 | `spec/ai/SPEC.md` | この文書 |
 | `spec/human/` | 人間用の仕様書 |
 | `spec/ai/abstraction-levels.md` | 抽象度の階段と行き来の決まり（情報が多いときの標準。人間用 `spec/human/abstraction-levels.html`） |
+| `spec/ai/hierarchical-progress.md` | 階層のある進み具合を俯瞰する決まり（複数プロジェクトの現在地。情報／視覚 × 2D／3D。人間用 `spec/human/hierarchical-progress.html`） |
 | `templates/<name>/` | ページの型と編集の道具。`index.html`（人間用）・`README.md`（人間用の説明）・`spec.json`（AI 用の仕様）の3点で置く |
 
 ## 2. Taxonomy
