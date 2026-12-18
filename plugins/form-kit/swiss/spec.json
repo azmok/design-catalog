@@ -1,7 +1,7 @@
 {
   "id": "swiss-form-kit",
-  "name": "Swiss Form Kit（スイスデザイン SVG コレクション 24種）",
-  "version": "1.1.0",
+  "name": "Swiss Form Kit（スイスデザイン＆あずま特選 SVG コレクション 34種）",
+  "version": "1.2.0",
   "authored_by": "おジェ (Antigravity)",
   "authored_date": "2026-12-18",
   "generated_from": "plugins/form-kit/swiss/swiss-forms.js（手で直さない。tools/export-spec.mjs で書き出す）",
@@ -12,11 +12,12 @@
     "render": "SwissFormKit.render(id, { w, h, tokens, seed, title, subtitle, kicker, number, gridOverlay }) -> SVG string"
   },
   "counts": {
-    "total": 24,
-    "geometry": 12,
-    "layout": 12,
-    "presets": 10,
-    "from_azuma_refs": 8
+    "total": 34,
+    "geometry": 17,
+    "layout": 17,
+    "curated": 10,
+    "presets": 12,
+    "from_azuma_refs": 18
   },
   "tokens": {
     "keys": [
@@ -128,11 +129,31 @@
         "accent": "#C8F900",
         "mute": "#62656E",
         "hair": "#D2D4CC"
+      },
+      "neural-aurora": {
+        "name": "Neural Aurora",
+        "paper": "#EFEAE4",
+        "ink": "#12131A",
+        "primary": "#3B28FF",
+        "secondary": "#FF4F8B",
+        "accent": "#00B8B0",
+        "mute": "#67646E",
+        "hair": "#D6D0C8"
+      },
+      "electric-mag": {
+        "name": "Electric Mag",
+        "paper": "#F5F4EE",
+        "ink": "#121216",
+        "primary": "#E61C5D",
+        "secondary": "#1B36D1",
+        "accent": "#F2E205",
+        "mute": "#5F5D66",
+        "hair": "#D5D3CA"
       }
     }
   },
   "sources_researched": [
-    "Raindrop MCP (api.raindrop.io/rest/v2/ai/mcp): 57 bookmarks / 43 tags reviewed (7 key design references attached below)",
+    "Raindrop MCP (api.raindrop.io/rest/v2/ai/mcp): 57 bookmarks / 43 tags reviewed (16 key design references attached below)",
     "Pinterest public design boards (jp.pinterest.com/indexlove/_profile/): de_swiss, de_abstractgraphic, de_topology, de_duo, de_ja_mag, de_fav",
     "Pinterest MCP (sunkimk/pinterest-mcp): Josef Müller-Brockmann Beethoven/Strawinsky/Musica Viva, Tristan Cognet, Lunar Opulence, STILL Neo-Swiss, Swiss Manifesto Quad, Bauhaus Elements",
     "Awwwards MCP (INSANE0777/Awwwards-mcp): The Content Architecture (SOTD Dec 2026), booleanSequence, Brutalism/Minimal collections",
@@ -145,6 +166,22 @@
       "ref": "rikoutaku.work/about"
     },
     {
+      "id": "1860376057",
+      "ref": "astrocartography.asknovaastrology.com/where-should-i-live"
+    },
+    {
+      "id": "1860374754",
+      "ref": "marioroudil.com"
+    },
+    {
+      "id": "1860374067",
+      "ref": "teletech.events/archive"
+    },
+    {
+      "id": "1787371006",
+      "ref": "sanrita.ca/en"
+    },
+    {
       "id": "1787370724",
       "ref": "marijanapav.com/stamps"
     },
@@ -153,8 +190,8 @@
       "ref": "contentarchitecture.dev"
     },
     {
-      "id": "1787371006",
-      "ref": "sanrita.ca/en"
+      "id": "1787361263",
+      "ref": "tympanus.net/codrops/2026/07/09/building-an-interactive-wave-propagation-cube-grid-with-three-js/"
     },
     {
       "id": "1668360679",
@@ -165,8 +202,28 @@
       "ref": "dentsulab.tokyo/en/about/"
     },
     {
-      "id": "1860374754",
-      "ref": "marioroudil.com"
+      "id": "1652558156",
+      "ref": "prty.jp"
+    },
+    {
+      "id": "1652558022",
+      "ref": "bascule.co.jp"
+    },
+    {
+      "id": "1639179006",
+      "ref": "payloadcms.com"
+    },
+    {
+      "id": "1631885941",
+      "ref": "subtract-ds.com/service"
+    },
+    {
+      "id": "1631878784",
+      "ref": "ium.jp/projects/203/"
+    },
+    {
+      "id": "1631874701",
+      "ref": "ds-k.site/about/"
     }
   ],
   "pinterest_boards": [
@@ -381,8 +438,120 @@
       ]
     },
     {
-      "id": "zurich-grid-poster",
+      "id": "neural-halftone-aura",
       "no": "13",
+      "name": "ニューラル発光オーラ",
+      "nameEn": "Neural Halftone Aura",
+      "category": "geometry",
+      "family": "Generative Aura",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_abstractgraphic#01, de_fav#37 · Raindrop 1860376057",
+      "pinterest": [
+        "indexlove/de_abstractgraphic#01",
+        "indexlove/de_fav#37"
+      ],
+      "raindrop": [
+        "1860376057"
+      ],
+      "principles": [
+        "3層放射グラデーションぼかし",
+        "指数関数ハーフトーン網点",
+        "同心計測円と四隅トリム"
+      ]
+    },
+    {
+      "id": "topographic-contour-field",
+      "no": "14",
+      "name": "流体トポグラフィ等高線",
+      "nameEn": "Topographic Contour Field",
+      "category": "geometry",
+      "family": "Topographic Field",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_abstractgraphic#02 · Raindrop 1787361263",
+      "pinterest": [
+        "indexlove/de_abstractgraphic#02"
+      ],
+      "raindrop": [
+        "1787361263"
+      ],
+      "principles": [
+        "スカラー場マーチングスクエアズ等高線",
+        "主・従線幅リズム",
+        "サミット標高十字"
+      ]
+    },
+    {
+      "id": "cosmos-orbital-particles",
+      "no": "15",
+      "name": "コスモス軌道粒子場",
+      "nameEn": "Cosmos Orbital Particles",
+      "category": "geometry",
+      "family": "Particle Topology",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_topology#01/#02/#03 · Raindrop 1652558156",
+      "pinterest": [
+        "indexlove/de_topology#01",
+        "indexlove/de_topology#02",
+        "indexlove/de_topology#03"
+      ],
+      "raindrop": [
+        "1652558156"
+      ],
+      "principles": [
+        "軌道リング＋対角潮流325粒子",
+        "三角分布ラジアル散布",
+        "放射光雲ステージ"
+      ]
+    },
+    {
+      "id": "illusion-diagonal-capsules",
+      "no": "16",
+      "name": "斜交グラデーション・カプセル",
+      "nameEn": "Illusion Diagonal Capsules",
+      "category": "geometry",
+      "family": "Optical Gradient",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_fav#45/#38, de_duo#01 · Raindrop 1860374067",
+      "pinterest": [
+        "indexlove/de_fav#45",
+        "indexlove/de_fav#38",
+        "indexlove/de_duo#01"
+      ],
+      "raindrop": [
+        "1860374067"
+      ],
+      "principles": [
+        "45°斜交フェードカプセル",
+        "直交透過層の重なり",
+        "発光エッジグラデーション"
+      ]
+    },
+    {
+      "id": "isometric-prism-lattice",
+      "no": "17",
+      "name": "等角プリズム立体格子",
+      "nameEn": "Isometric Prism Lattice",
+      "category": "geometry",
+      "family": "Isometric Geometry",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_fav#54/#58, de_swiss#02 · Raindrop 1787361263",
+      "pinterest": [
+        "indexlove/de_fav#54",
+        "indexlove/de_fav#58",
+        "indexlove/de_swiss#02"
+      ],
+      "raindrop": [
+        "1787361263"
+      ],
+      "principles": [
+        "30°真等角投影3面陰影",
+        "画家アルゴリズム奥行き描画",
+        "破線境界バウンディング"
+      ]
+    },
+    {
+      "id": "zurich-grid-poster",
+      "no": "18",
       "name": "チューリッヒ・グリッドポスター",
       "nameEn": "Zürich 4-Col Grid Poster",
       "category": "layout",
@@ -399,7 +568,7 @@
     },
     {
       "id": "simplicity-arcs-type",
-      "no": "14",
+      "no": "19",
       "name": "巨大半円×全幅タイポ",
       "nameEn": "Simplicity Arcs & Giant Type",
       "category": "layout",
@@ -416,7 +585,7 @@
     },
     {
       "id": "kelman-visible-grid",
-      "no": "15",
+      "no": "20",
       "name": "可視ベースライン＆モジュール罫",
       "nameEn": "Visible Baseline Grid System",
       "category": "layout",
@@ -430,7 +599,7 @@
     },
     {
       "id": "strawinsky-diagonal",
-      "no": "16",
+      "no": "21",
       "name": "斜交軸タイポグラフィ",
       "nameEn": "Oblique Axis Typography (28°)",
       "category": "layout",
@@ -444,7 +613,7 @@
     },
     {
       "id": "orbit-type-split",
-      "no": "17",
+      "no": "22",
       "name": "同心軌道タイポ分割",
       "nameEn": "Awwwards Concentric Orbit Split",
       "category": "layout",
@@ -461,7 +630,7 @@
     },
     {
       "id": "quad-specimen-sheet",
-      "no": "18",
+      "no": "23",
       "name": "4象限標本シート",
       "nameEn": "Swiss Manifesto Quad Sheet",
       "category": "layout",
@@ -475,7 +644,7 @@
     },
     {
       "id": "still-bleed-poster",
-      "no": "19",
+      "no": "24",
       "name": "ネオスイス断ち落とし構図",
       "nameEn": "Neo-Swiss Bleed & Invert Poster",
       "category": "layout",
@@ -489,7 +658,7 @@
     },
     {
       "id": "beethoven-analysis-plate",
-      "no": "20",
+      "no": "25",
       "name": "数理幾何学・解析図版",
       "nameEn": "Geometric Analysis Plate",
       "category": "layout",
@@ -503,7 +672,7 @@
     },
     {
       "id": "macro-numeral-index",
-      "no": "21",
+      "no": "26",
       "name": "超巨大数字×多段索引",
       "nameEn": "Macro Numeral & Micro Index",
       "category": "layout",
@@ -517,7 +686,7 @@
     },
     {
       "id": "monogram-tile-system",
-      "no": "22",
+      "no": "27",
       "name": "モノグラム格子システム",
       "nameEn": "Crouwel / Vignelli Letter Grid",
       "category": "layout",
@@ -531,7 +700,7 @@
     },
     {
       "id": "fade-stack-editorial",
-      "no": "23",
+      "no": "28",
       "name": "段階フェード・スタック組版",
       "nameEn": "Gradated Editorial Stack",
       "category": "layout",
@@ -552,7 +721,7 @@
     },
     {
       "id": "utilitarian-edge-grid",
-      "no": "24",
+      "no": "29",
       "name": "エッジ計数マニフェスト",
       "nameEn": "Utilitarian Edge Tension",
       "category": "layout",
@@ -569,6 +738,128 @@
         "両端アンカー巨大カウンター",
         "縦軸貫通＋多色セグメントバー",
         "12放射スリット記号"
+      ]
+    },
+    {
+      "id": "duotone-inline-poster",
+      "no": "30",
+      "name": "デュオトーン多重線タイポ",
+      "nameEn": "Duotone Inline Split Poster",
+      "category": "layout",
+      "family": "Duotone Editorial",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_duo#06, de_fav#38/#62 · Raindrop 1860374754",
+      "pinterest": [
+        "indexlove/de_duo#06",
+        "indexlove/de_fav#38",
+        "indexlove/de_fav#62"
+      ],
+      "raindrop": [
+        "1860374754"
+      ],
+      "principles": [
+        "斜交2色分割と中間透かし面",
+        "多重ワイヤーライン活字",
+        "対角スラッシュ＋下部2連見本"
+      ]
+    },
+    {
+      "id": "tokyo-mag-editorial",
+      "no": "31",
+      "name": "和文マガジン縦横グリッド",
+      "nameEn": "Tokyo Magazine Editorial Grid",
+      "category": "layout",
+      "family": "Japanese Magazine",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_ja_mag#02/#04/#05, de_fav#14/#69 · Raindrop 1631885941, 1631878784",
+      "pinterest": [
+        "indexlove/de_ja_mag#02",
+        "indexlove/de_ja_mag#04",
+        "indexlove/de_ja_mag#05",
+        "indexlove/de_fav#14",
+        "indexlove/de_fav#69"
+      ],
+      "raindrop": [
+        "1631885941",
+        "1631878784"
+      ],
+      "principles": [
+        "外周アクセント枠＋可視6列罫",
+        "環境非依存の和文縦組み柱",
+        "蛍光帯見出し＋特集窓2連"
+      ]
+    },
+    {
+      "id": "isometric-kinetic-poster",
+      "no": "32",
+      "name": "立体斜交タイポポスター",
+      "nameEn": "Isometric Kinetic Poster",
+      "category": "layout",
+      "family": "Isometric Type",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_fav#54/#58 · Raindrop 1787361263, 1652558022",
+      "pinterest": [
+        "indexlove/de_fav#54",
+        "indexlove/de_fav#58"
+      ],
+      "raindrop": [
+        "1787361263",
+        "1652558022"
+      ],
+      "principles": [
+        "30°浮遊モノリススラブ",
+        "面内クリップ＋斜交歪みタイポ",
+        "暗背景マイクロ索引対比"
+      ]
+    },
+    {
+      "id": "edge-crop-manifesto",
+      "no": "33",
+      "name": "四辺クロップ実験タイポ",
+      "nameEn": "Edge-Crop Experimental Type",
+      "category": "layout",
+      "family": "Experimental Swiss",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_fav#40/#15/#28/#72 · Raindrop 1787370724",
+      "pinterest": [
+        "indexlove/de_fav#40",
+        "indexlove/de_fav#15",
+        "indexlove/de_fav#28",
+        "indexlove/de_fav#72"
+      ],
+      "raindrop": [
+        "1787370724"
+      ],
+      "principles": [
+        "四隅端裁ち巨大活字フレーム",
+        "中央静寂サンクチュアリ保護",
+        "2段マイクロ索引組版"
+      ]
+    },
+    {
+      "id": "studio-spec-sheet",
+      "no": "34",
+      "name": "デジタルスタジオ仕様グリッド",
+      "nameEn": "Digital Studio Spec Sheet",
+      "category": "layout",
+      "family": "Studio System",
+      "curated": true,
+      "origin": "Pinterest indexlove/de_swiss#07/#08, de_fav#11/#12 · Raindrop 1631874701, 1639179006, 1631885941",
+      "pinterest": [
+        "indexlove/de_swiss#07",
+        "indexlove/de_swiss#08",
+        "indexlove/de_fav#11",
+        "indexlove/de_fav#12"
+      ],
+      "raindrop": [
+        "1631874701",
+        "1639179006",
+        "1631885941"
+      ],
+      "principles": [
+        "実色HEX連動4連スウォッチ",
+        "2×2ベントー矢印カード",
+        "下端全幅ビッグスタジオロゴ"
       ]
     }
   ],

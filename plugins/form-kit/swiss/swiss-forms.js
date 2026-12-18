@@ -1,14 +1,14 @@
-/* Swiss Form Kit v1.1.0 — スイスデザイン SVG 図形・文字レイアウトコレクション（全24種・10配色）
+/* Swiss Form Kit v1.2.0 — スイスデザイン＆あずま特選 SVG コレクション（全34種・12配色）
  * おジェ（Antigravity）・2026-12-18
  * 依存ゼロ。すべての部品は純粋な SVG 文字列を返す。
- * - Part A (01–12): 純粋幾何・構造図形（文字なし・背景/ヒーロー/グラフィック素材）
- * - Part B (13–24): 文字×図形レイアウト構図（タイトル・番号・キャプション編集可能）
+ * - Part A (01–17): 純粋幾何・構造・ジェネラティブ図形（文字なし・背景/ヒーロー/グラフィック素材）
+ * - Part B (18–34): 文字×図形レイアウト構図（タイトル・番号・キャプション編集可能）
  * 正本はこの1本。AI 用 spec.json は tools/export-spec.mjs でここから自動生成する。
  */
 (function (root) {
   'use strict';
 
-  // ---------- カラープリセット（10種） ----------
+  // ---------- カラープリセット（12種） ----------
   const PRESETS = {
     'zurich-red': {
       name: 'Zürich Red',
@@ -110,10 +110,30 @@
       mute: '#62656E',
       hair: '#D2D4CC',
     },
+    'neural-aurora': {
+      name: 'Neural Aurora',
+      paper: '#EFEAE4',
+      ink: '#12131A',
+      primary: '#3B28FF',
+      secondary: '#FF4F8B',
+      accent: '#00B8B0',
+      mute: '#67646E',
+      hair: '#D6D0C8',
+    },
+    'electric-mag': {
+      name: 'Electric Mag',
+      paper: '#F5F4EE',
+      ink: '#121216',
+      primary: '#E61C5D',
+      secondary: '#1B36D1',
+      accent: '#F2E205',
+      mute: '#5F5D66',
+      hair: '#D5D3CA',
+    },
   };
 
   // ---------- 共通ユーティリティ ----------
-  const FONT_SANS = "'Inter Tight', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif";
+  const FONT_SANS = "'Inter Tight', 'Inter', 'Noto Sans JP', 'Noto Sans CJK JP', 'Helvetica Neue', Helvetica, Arial, sans-serif";
   const FONT_MONO = "'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, monospace";
 
   const T = (tok) => Object.assign({}, PRESETS['zurich-red'], tok || {});
@@ -811,8 +831,511 @@
     return wrapSvg(o.w, o.h, body, o);
   }
 
+  // 13. ニューラル発光オーラ — Neural Glow & Halftone Field (de_abstractgraphic#01, Raindrop 1860376057)
+  function neuralHalftoneAura(o) {
+    o = Object.assign({ w: 600, h: 750, seed: 1, tokens: null }, o);
+    const t = T(o.tokens);
+    const R = rng(o.seed);
+    const id = uid('na');
+    const fx = o.w * (0.48 + (R() - 0.5) * 0.14);
+    const fy = o.h * (0.50 + (R() - 0.5) * 0.14);
+    const sx = fx - 44 + (R() - 0.5) * 32;
+    const sy = fy - 128 + (R() - 0.5) * 28;
+    const ax = fx + 46 + (R() - 0.5) * 30;
+    const ay = fy + 64 + (R() - 0.5) * 28;
+
+    const defs =
+      `<defs>` +
+      `<clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath>` +
+      `<filter id="${id}f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>` +
+      `<radialGradient id="${id}g1" cx="50%" cy="50%" r="50%">` +
+      `<stop offset="0%" stop-color="${t.primary}" stop-opacity="0.92"/>` +
+      `<stop offset="52%" stop-color="${t.primary}" stop-opacity="0.38"/>` +
+      `<stop offset="100%" stop-color="${t.primary}" stop-opacity="0"/></radialGradient>` +
+      `<radialGradient id="${id}g2" cx="50%" cy="50%" r="50%">` +
+      `<stop offset="0%" stop-color="${t.secondary}" stop-opacity="0.88"/>` +
+      `<stop offset="55%" stop-color="${t.secondary}" stop-opacity="0.32"/>` +
+      `<stop offset="100%" stop-color="${t.secondary}" stop-opacity="0"/></radialGradient>` +
+      `<radialGradient id="${id}g3" cx="50%" cy="50%" r="50%">` +
+      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.82"/>` +
+      `<stop offset="55%" stop-color="${t.accent}" stop-opacity="0.22"/>` +
+      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>` +
+      `</defs>`;
+
+    let aura = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
+    // 構造計測円と軸線
+    aura += `<g stroke="${t.hair}" stroke-width="0.9" fill="none">`;
+    [118, 192, 268].forEach((r) => {
+      aura += `<circle cx="${f(fx)}" cy="${f(fy)}" r="${r}"/>`;
+    });
+    aura += `<line x1="${f(fx)}" y1="48" x2="${f(fx)}" y2="${o.h - 48}"/>`;
+    aura += `<line x1="48" y1="${f(fy)}" x2="${o.w - 48}" y2="${f(fy)}"/>`;
+    aura += `</g>`;
+
+    // ぼかし発光オーラ3層
+    aura += `<g filter="url(#${id}f)">`;
+    aura += `<ellipse cx="${f(fx)}" cy="${f(fy)}" rx="158" ry="188" fill="url(#${id}g1)"/>`;
+    aura += `<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="110" ry="118" fill="url(#${id}g2)"/>`;
+    aura += `<ellipse cx="${f(ax)}" cy="${f(ay)}" rx="116" ry="112" fill="url(#${id}g3)"/>`;
+    aura += `<circle cx="${f(fx - 8)}" cy="${f(fy + 10)}" r="34" fill="${mixHex(t.paper, '#FFFFFF', 0.65)}" opacity="0.65"/>`;
+    aura += `</g>`;
+
+    // 精密ハーフトーン格子（中心に向かって指数的にドット径が成長）
+    let dots = '';
+    const cols = 21;
+    const rows = 25;
+    const x0 = 64;
+    const y0 = 96;
+    const dx = (o.w - 128) / (cols - 1);
+    const dy = (o.h - 192) / (rows - 1);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const gx = x0 + c * dx;
+        const gy = y0 + r * dy;
+        const d = Math.hypot((gx - fx) / 145, (gy - fy) / 172);
+        if (d > 1.38) continue;
+        const amp = Math.exp(-d * d * 1.48);
+        const rad = 0.65 + amp * 4.8;
+        const col = d < 0.42 ? mixHex(t.paper, '#FFFFFF', 0.4) : d < 0.88 ? t.primary : t.ink;
+        const op = clamp(0.22 + amp * 0.78, 0.22, 0.96);
+        dots += `<circle cx="${f(gx)}" cy="${f(gy)}" r="${f(rad)}" fill="${col}" opacity="${f(op)}"/>`;
+      }
+    }
+
+    // 計測ノード円＋四隅登録マーク
+    let ticks = `<circle cx="${f(fx)}" cy="${f(fy - 118)}" r="3.2" fill="${t.ink}"/><circle cx="${f(fx)}" cy="${f(fy + 192)}" r="3.2" fill="${t.ink}"/>`;
+    const m = 34;
+    ticks += `<g stroke="${t.mute}" stroke-width="1" fill="none">`;
+    [
+      [m, m, 1, 1],
+      [o.w - m, m, -1, 1],
+      [m, o.h - m, 1, -1],
+      [o.w - m, o.h - m, -1, -1],
+    ].forEach(([tx, ty, kx, ky]) => {
+      ticks += `<path d="M${tx} ${ty + ky * 12}V${ty}H${tx + kx * 12}"/>`;
+    });
+    ticks += `</g>`;
+
+    const body = `${defs}<g clip-path="url(#${id}c)">${aura}${dots}${ticks}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // 等高線マーチングスクエアズ共通抽出ヘルパ（チェーン連結してSVG軽量化）
+  function contourPaths(grid, cols, rows, x0, y0, cw, rh, level) {
+    const segs = [];
+    const interp = (ax, ay, av, bx, by, bv) => {
+      if (Math.abs(bv - av) < 1e-9) return [ax, ay];
+      const k = clamp((level - av) / (bv - av), 0, 1);
+      return [ax + (bx - ax) * k, ay + (by - ay) * k];
+    };
+    const TABLE = {
+      0: [],
+      1: [[3, 2]],
+      2: [[2, 1]],
+      3: [[3, 1]],
+      4: [[1, 0]],
+      5: [[3, 0], [1, 2]],
+      6: [[2, 0]],
+      7: [[3, 0]],
+      8: [[0, 3]],
+      9: [[0, 2]],
+      10: [[0, 1], [2, 3]],
+      11: [[0, 1]],
+      12: [[1, 3]],
+      13: [[1, 2]],
+      14: [[2, 3]],
+      15: [],
+    };
+    const w1 = cols + 1;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const v0 = grid[r * w1 + c];
+        const v1 = grid[r * w1 + c + 1];
+        const v2 = grid[(r + 1) * w1 + c + 1];
+        const v3 = grid[(r + 1) * w1 + c];
+        let code = (v0 >= level ? 8 : 0) | (v1 >= level ? 4 : 0) | (v2 >= level ? 2 : 0) | (v3 >= level ? 1 : 0);
+        if (code === 0 || code === 15) continue;
+        let pairs = TABLE[code];
+        if (code === 5 || code === 10) {
+          const avg = (v0 + v1 + v2 + v3) * 0.25;
+          if (avg < level) pairs = code === 5 ? [[3, 2], [1, 0]] : [[0, 3], [2, 1]];
+        }
+        const px = x0 + c * cw;
+        const py = y0 + r * rh;
+        const edgePt = (e) => {
+          if (e === 0) return interp(px, py, v0, px + cw, py, v1);
+          if (e === 1) return interp(px + cw, py, v1, px + cw, py + rh, v2);
+          if (e === 2) return interp(px + cw, py + rh, v2, px, py + rh, v3);
+          return interp(px, py + rh, v3, px, py, v0);
+        };
+        for (const [eA, eB] of pairs) {
+          segs.push([edgePt(eA), edgePt(eB)]);
+        }
+      }
+    }
+    if (!segs.length) return '';
+    const keyOf = (pt) => `${Math.round(pt[0] * 10)},${Math.round(pt[1] * 10)}`;
+    const adj = new Map();
+    segs.forEach(([a, b], i) => {
+      const ka = keyOf(a);
+      const kb = keyOf(b);
+      if (!adj.has(ka)) adj.set(ka, []);
+      if (!adj.has(kb)) adj.set(kb, []);
+      adj.get(ka).push({ i, p: a, q: b, kq: kb });
+      adj.get(kb).push({ i, p: b, q: a, kq: ka });
+    });
+    const used = new Uint8Array(segs.length);
+    let dAll = '';
+    for (let i = 0; i < segs.length; i++) {
+      if (used[i]) continue;
+      used[i] = 1;
+      const chain = [segs[i][0], segs[i][1]];
+      let curKey = keyOf(segs[i][1]);
+      while (true) {
+        const list = adj.get(curKey) || [];
+        const nxt = list.find((e) => !used[e.i]);
+        if (!nxt) break;
+        used[nxt.i] = 1;
+        chain.push(nxt.q);
+        curKey = nxt.kq;
+      }
+      curKey = keyOf(segs[i][0]);
+      while (true) {
+        const list = adj.get(curKey) || [];
+        const nxt = list.find((e) => !used[e.i]);
+        if (!nxt) break;
+        used[nxt.i] = 1;
+        chain.unshift(nxt.q);
+        curKey = nxt.kq;
+      }
+      dAll += `M${f(chain[0][0])} ${f(chain[0][1])}`;
+      for (let k = 1; k < chain.length; k++) {
+        dAll += `L${f(chain[k][0])} ${f(chain[k][1])}`;
+      }
+    }
+    return dAll;
+  }
+
+  // 14. 流体トポグラフィ等高線 — Topographic Contour Field (de_abstractgraphic#02, Raindrop 1787361263)
+  function topographicContourField(o) {
+    o = Object.assign({ w: 600, h: 750, seed: 1, tokens: null }, o);
+    const t = T(o.tokens);
+    const R = rng(o.seed);
+    const id = uid('tp');
+    const m = 32;
+    const iw = o.w - m * 2;
+    const ih = o.h - m * 2;
+    const cols = 42;
+    const rows = 52;
+    const cw = iw / cols;
+    const rh = ih / rows;
+
+    const peaks = [
+      [0.28 + (R() - 0.5) * 0.08, 0.30 + (R() - 0.5) * 0.08, 1.15, 0.16, 0.15],
+      [0.72 + (R() - 0.5) * 0.08, 0.68 + (R() - 0.5) * 0.08, 1.05, 0.17, 0.16],
+      [0.74 + (R() - 0.5) * 0.08, 0.24 + (R() - 0.5) * 0.08, 0.68, 0.18, 0.16],
+      [0.32 + (R() - 0.5) * 0.08, 0.76 + (R() - 0.5) * 0.08, -0.52, 0.18, 0.17],
+    ];
+    const phase = R() * Math.PI * 2;
+    const grid = new Float32Array((cols + 1) * (rows + 1));
+    let mn = Infinity;
+    let mx = -Infinity;
+    for (let r = 0; r <= rows; r++) {
+      const v = r / rows;
+      for (let c = 0; c <= cols; c++) {
+        const u = c / cols;
+        let val = 0.08 * Math.sin(u * 5.2 + v * 3.4 + phase);
+        for (const [pu, pv, amp, sx, sy] of peaks) {
+          const du = (u - pu) / sx;
+          const dv = (v - pv) / sy;
+          val += amp * Math.exp(-0.5 * (du * du + dv * dv));
+        }
+        grid[r * (cols + 1) + c] = val;
+        if (val < mn) mn = val;
+        if (val > mx) mx = val;
+      }
+    }
+    const span = mx - mn || 1;
+    for (let i = 0; i < grid.length; i++) grid[i] = (grid[i] - mn) / span;
+
+    let paths = '';
+    const levels = 18;
+    for (let li = 0; li < levels; li++) {
+      const lv = 0.08 + (li / (levels - 1)) * 0.84;
+      const d = contourPaths(grid, cols, rows, m, m, cw, rh, lv);
+      if (!d) continue;
+      const major = li % 4 === 0;
+      const col = major ? t.primary : li % 2 === 0 ? t.ink : t.mute;
+      const sw = major ? 1.6 : 0.75;
+      const op = major ? 0.92 : 0.58;
+      paths += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"/>`;
+    }
+
+    // サミット十字マーカー
+    let markers = '';
+    peaks.slice(0, 2).forEach(([pu, pv]) => {
+      const px = m + pu * iw;
+      const py = m + pv * ih;
+      markers += `<path d="M${f(px - 6)} ${f(py)}H${f(px + 6)}M${f(px)} ${f(py - 6)}V${f(py + 6)}" stroke="${t.primary}" stroke-width="1.2"/>`;
+    });
+
+    const wash =
+      `<defs>` +
+      `<clipPath id="${id}c"><rect x="${m}" y="${m}" width="${iw}" height="${ih}"/></clipPath>` +
+      `<radialGradient id="${id}w" cx="48%" cy="48%" r="60%">` +
+      `<stop offset="0%" stop-color="${t.primary}" stop-opacity="0.11"/>` +
+      `<stop offset="100%" stop-color="${t.paper}" stop-opacity="0"/></radialGradient>` +
+      `</defs>`;
+    const body =
+      `${wash}<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
+      `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="url(#${id}w)"/>` +
+      `<g clip-path="url(#${id}c)">${paths}${markers}</g>` +
+      `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="none" stroke="${t.ink}" stroke-width="1.1"/>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // 15. コスモス軌道粒子場 — Cosmos Orbital Particles (de_topology#01/#02/#03, Raindrop 1652558156)
+  function cosmosOrbitalParticles(o) {
+    o = Object.assign({ w: 600, h: 750, seed: 1, tokens: null }, o);
+    const t = T(o.tokens);
+    const R = rng(o.seed);
+    const id = uid('co');
+    const isDarkPaper = lum(t.paper) < 0.25;
+    const m = isDarkPaper ? 0 : 20;
+    const iw = o.w - m * 2;
+    const ih = o.h - m * 2;
+    const bg = isDarkPaper ? t.paper : t.ink;
+    const fgLight = onColor(bg, '#F5F4EE', t.paper);
+    const cx = o.w * 0.5;
+    const cy = o.h * 0.49;
+    const rad = 136;
+
+    const defs =
+      `<defs>` +
+      `<clipPath id="${id}c"><rect x="${m}" y="${m}" width="${iw}" height="${ih}"/></clipPath>` +
+      `<radialGradient id="${id}g1" cx="72%" cy="28%" r="48%">` +
+      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.28"/>` +
+      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>` +
+      `<radialGradient id="${id}g2" cx="28%" cy="74%" r="48%">` +
+      `<stop offset="0%" stop-color="${t.primary}" stop-opacity="0.28"/>` +
+      `<stop offset="100%" stop-color="${t.primary}" stop-opacity="0"/></radialGradient>` +
+      `</defs>`;
+
+    let g = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
+    g += `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="${bg}"/>`;
+    g += `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="url(#${id}g1)"/>`;
+    g += `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="url(#${id}g2)"/>`;
+
+    // 軌道ガイド円環
+    g += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rad}" fill="none" stroke="${fgLight}" stroke-width="0.9" opacity="0.34"/>`;
+    g += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rad + 14}" fill="none" stroke="${t.accent}" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.45"/>`;
+
+    // リング周辺粒子 135点
+    const cols = [fgLight, t.accent, t.primary, t.secondary];
+    for (let i = 0; i < 135; i++) {
+      const a = (i / 135) * Math.PI * 2 + (R() - 0.5) * 0.08;
+      const spread = (R() + R() - 1) * 20;
+      const rr = rad + spread;
+      const px = cx + rr * Math.cos(a);
+      const py = cy + rr * Math.sin(a);
+      const pr = 0.8 + R() * 1.9;
+      const col = i % 5 === 0 ? t.accent : i % 7 === 0 ? t.primary : fgLight;
+      const op = clamp(0.92 - Math.abs(spread) / 26, 0.2, 0.95);
+      g += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(pr)}" fill="${col}" opacity="${f(op)}"/>`;
+    }
+
+    // 対角スパイラル潮流粒子 190点
+    const tilt = ((o.seed % 2 === 0 ? 1 : -1) * Math.PI) / 4.2;
+    const cosT = Math.cos(tilt);
+    const sinT = Math.sin(tilt);
+    for (let i = 0; i < 190; i++) {
+      const u = -1 + (2 * i) / 189;
+      const lx = u * 268;
+      const ly = Math.sin(u * 2.75) * 86 + (R() + R() - 1) * (14 + Math.abs(u) * 44);
+      const px = cx + lx * cosT - ly * sinT;
+      const py = cy + lx * sinT + ly * cosT;
+      const pr = 0.85 + R() * 2.25;
+      const col = cols[Math.floor(R() * cols.length)];
+      const op = clamp(0.88 - Math.abs(u) * 0.42, 0.18, 0.9);
+      g += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(pr)}" fill="${col}" opacity="${f(op)}"/>`;
+    }
+
+    // ステージ内コーナートリム
+    const tm = m + 16;
+    g += `<g stroke="${fgLight}" stroke-width="0.9" opacity="0.45" fill="none">`;
+    g += `<path d="M${tm} ${tm + 10}V${tm}H${tm + 10}"/>`;
+    g += `<path d="M${o.w - tm - 10} ${tm}H${o.w - tm}V${tm + 10}"/>`;
+    g += `<path d="M${tm} ${o.h - tm - 10}V${o.h - tm}H${tm + 10}"/>`;
+    g += `<path d="M${o.w - tm - 10} ${o.h - tm}H${o.w - tm}V${o.h - tm - 10}"/>`;
+    g += `</g>`;
+
+    const body = `${defs}<g clip-path="url(#${id}c)">${g}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // 16. 斜交グラデーション・カプセル — Illusion Diagonal Capsules (de_fav#45/#38, Raindrop 1860374067)
+  function illusionDiagonalCapsules(o) {
+    o = Object.assign({ w: 600, h: 750, seed: 1, tokens: null }, o);
+    const t = T(o.tokens);
+    const R = rng(o.seed);
+    const id = uid('ic');
+    const isDarkPaper = lum(t.paper) < 0.25;
+    const m = isDarkPaper ? 0 : 22;
+    const iw = o.w - m * 2;
+    const ih = o.h - m * 2;
+    const bg = isDarkPaper ? t.paper : t.ink;
+    const fg = onColor(bg, '#F5F4EE', t.paper);
+    const ang = o.seed % 2 === 0 ? 45 : -45;
+    const cx = o.w * 0.5;
+    const cy = o.h * 0.5;
+
+    const specs = [
+      { y: -210, x: -250, len: 310, h: 46, c: t.primary },
+      { y: -152, x: -90, len: 350, h: 46, c: t.secondary },
+      { y: -94, x: -280, len: 380, h: 50, c: t.primary },
+      { y: -32, x: -120, len: 390, h: 48, c: t.accent },
+      { y: 28, x: -260, len: 410, h: 50, c: t.primary },
+      { y: 90, x: -70, len: 340, h: 46, c: t.secondary },
+      { y: 148, x: -230, len: 350, h: 48, c: t.primary },
+      { y: 206, x: -140, len: 290, h: 44, c: t.accent },
+    ];
+
+    let defs = `<defs><clipPath id="${id}c"><rect x="${m}" y="${m}" width="${iw}" height="${ih}"/></clipPath>`;
+    specs.forEach((sp, i) => {
+      const tip = mixHex(sp.c, '#FFFFFF', 0.22);
+      defs +=
+        `<linearGradient id="${id}g${i}" x1="0%" y1="0%" x2="100%" y2="0%">` +
+        `<stop offset="0%" stop-color="${sp.c}" stop-opacity="0"/>` +
+        `<stop offset="68%" stop-color="${sp.c}" stop-opacity="0.88"/>` +
+        `<stop offset="100%" stop-color="${tip}" stop-opacity="0.98"/>` +
+        `</linearGradient>`;
+    });
+    const crossCol = mixHex(t.primary, t.secondary, 0.45);
+    defs +=
+      `<linearGradient id="${id}gx" x1="0%" y1="0%" x2="100%" y2="0%">` +
+      `<stop offset="0%" stop-color="${crossCol}" stop-opacity="0"/>` +
+      `<stop offset="72%" stop-color="${crossCol}" stop-opacity="0.62"/>` +
+      `<stop offset="100%" stop-color="${fg}" stop-opacity="0.72"/>` +
+      `</linearGradient></defs>`;
+
+    let inner = '';
+    // 細ガイド線
+    for (let i = -4; i <= 4; i++) {
+      const gy = cy + i * 58;
+      inner += `<line x1="${cx - 460}" y1="${gy}" x2="${cx + 460}" y2="${gy}" stroke="${fg}" stroke-width="0.6" opacity="0.14"/>`;
+    }
+    specs.forEach((sp, i) => {
+      const shift = Math.round((R() - 0.5) * 40);
+      inner += `<rect x="${cx + sp.x + shift}" y="${cy + sp.y - sp.h / 2}" width="${sp.len}" height="${sp.h}" rx="${sp.h / 2}" ry="${sp.h / 2}" fill="url(#${id}g${i})"/>`;
+    });
+
+    // 直交カプセル（光学的奥行き）
+    let cross = '';
+    [-92, 0, 92].forEach((oy, idx) => {
+      const len = 280 + idx * 36;
+      cross += `<rect x="${cx - len / 2}" y="${cy + oy - 22}" width="${len}" height="44" rx="22" ry="22" fill="url(#${id}gx)" opacity="0.68"/>`;
+    });
+
+    const stage =
+      `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
+      `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="${bg}"/>` +
+      `<g clip-path="url(#${id}c)">` +
+      `<g transform="rotate(${ang} ${f(cx)} ${f(cy)})">${inner}</g>` +
+      `<g transform="rotate(${ang + 90} ${f(cx)} ${f(cy)})">${cross}</g>` +
+      `</g>`;
+    return wrapSvg(o.w, o.h, `${defs}${stage}`, o);
+  }
+
+  // 17. 等角プリズム立体格子 — Isometric Prism Lattice (de_fav#54/#58, de_swiss#02, Raindrop 1787361263)
+  function isometricPrismLattice(o) {
+    o = Object.assign({ w: 600, h: 750, seed: 1, tokens: null }, o);
+    const t = T(o.tokens);
+    const R = rng(o.seed);
+    const id = uid('ip');
+    const cos30 = 0.8660254;
+    const sin30 = 0.5;
+    const u = 42;
+    const ox = o.w * 0.5;
+    const oy = o.h * 0.62;
+    const pt = (gx, gy, gz) => [ox + (gx - gy) * u * cos30, oy + (gx + gy) * u * sin30 - gz * u];
+
+    // 5x5 建築的階段ハイトマップ
+    const mode = (o.seed || 1) % 3;
+    const heights = [];
+    for (let gx = 0; gx < 5; gx++) {
+      heights[gx] = [];
+      for (let gy = 0; gy < 5; gy++) {
+        let hv = 1.0;
+        if (mode === 1) {
+          hv = 0.9 + (4 - gx) * 0.65 + (4 - gy) * 0.55;
+        } else if (mode === 2) {
+          const dist = Math.abs(gx - 2) + Math.abs(gy - 2);
+          hv = 4.6 - dist * 0.82;
+        } else {
+          hv = (gx === 1 || gy === 1) ? 4.2 - Math.abs(gx - gy) * 0.45 : 1.2 + ((gx + gy) % 2) * 0.9;
+        }
+        heights[gx][gy] = f(clamp(hv + (R() - 0.5) * 0.45, 0.7, 5.2));
+      }
+    }
+
+    // 外周ワイヤーフレーム境界立方体
+    let wire = `<g stroke="${t.hair}" stroke-width="0.9" stroke-dasharray="4 4" fill="none">`;
+    const corners = [
+      [-2.3, -2.3, 0], [2.7, -2.3, 0], [2.7, 2.7, 0], [-2.3, 2.7, 0],
+      [-2.3, -2.3, 5.6], [2.7, -2.3, 5.6], [2.7, 2.7, 5.6], [-2.3, 2.7, 5.6],
+    ].map(([x, y, z]) => pt(x, y, z));
+    [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7],
+    ].forEach(([a, b]) => {
+      wire += `<line x1="${f(corners[a][0])}" y1="${f(corners[a][1])}" x2="${f(corners[b][0])}" y2="${f(corners[b][1])}"/>`;
+    });
+    wire += `</g>`;
+
+    const poly = (pts) => pts.map((p) => `${f(p[0])},${f(p[1])}`).join(' ');
+    const colTopHi = t.accent;
+    const colTopLo = mixHex(t.paper, '#FFFFFF', 0.35);
+    const colLeftHi = t.primary;
+    const colLeftLo = t.secondary;
+    const colRight = t.ink;
+
+    let cubes = '';
+    for (let sum = 0; sum <= 8; sum++) {
+      for (let gx = 0; gx <= 4; gx++) {
+        const gy = sum - gx;
+        if (gy < 0 || gy > 4) continue;
+        const h = heights[gx][gy];
+        const x0 = gx - 2.2;
+        const x1 = x0 + 0.92;
+        const y0 = gy - 2.2;
+        const y1 = y0 + 0.92;
+        const tCol = h > 3.6 ? colTopHi : colTopLo;
+        const lCol = (gx + gy) % 3 === 0 ? colLeftHi : colLeftLo;
+        const rCol = colRight;
+
+        // Top face (z = h)
+        const fTop = [pt(x0, y0, h), pt(x1, y0, h), pt(x1, y1, h), pt(x0, y1, h)];
+        // Left face (y = y1)
+        const fLeft = [pt(x0, y1, h), pt(x1, y1, h), pt(x1, y1, 0), pt(x0, y1, 0)];
+        // Right face (x = x1)
+        const fRight = [pt(x1, y0, h), pt(x1, y1, h), pt(x1, y1, 0), pt(x1, y0, 0)];
+
+        cubes += `<polygon points="${poly(fLeft)}" fill="${lCol}" stroke="${t.ink}" stroke-width="0.9" stroke-linejoin="round"/>`;
+        cubes += `<polygon points="${poly(fRight)}" fill="${rCol}" stroke="${t.ink}" stroke-width="0.9" stroke-linejoin="round"/>`;
+        cubes += `<polygon points="${poly(fTop)}" fill="${tCol}" stroke="${t.ink}" stroke-width="0.9" stroke-linejoin="round"/>`;
+      }
+    }
+
+    const body =
+      `<defs><clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath></defs>` +
+      `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
+      `<g clip-path="url(#${id}c)">${wire}${cubes}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
   // =========================================================================
-  // PART B: 文字×図形レイアウト構図（13–24）
+  // PART B: 文字×図形レイアウト構図（18–34）
   // =========================================================================
 
   // 11. チューリッヒ・グリッドポスター — 6-Col Asymmetric (F08)
@@ -1783,9 +2306,494 @@
     return wrapSvg(o.w, o.h, body, o);
   }
 
-  // ---------- 全24種メタデータ登録 ----------
+  // 30. デュオトーン多重線タイポ — Duotone Inline Split Poster (de_duo#06, de_fav#38/#62, Raindrop 1860374754)
+  function duotoneInlinePoster(o) {
+    o = Object.assign(
+      {
+        w: 600,
+        h: 750,
+        title: 'DUO\nTONE',
+        subtitle: 'LIMITED COLOUR SCHEMES IN GRAPHIC DESIGN',
+        kicker: 'CURATED SERIES',
+        number: '30',
+        seed: 1,
+        tokens: null,
+      },
+      o
+    );
+    const t = T(o.tokens);
+    const id = uid('dt');
+    const stageH = 626;
+    const midCol = mixHex(t.primary, t.secondary, 0.45);
+    const onMid = onColor(midCol, '#F8F7F2', '#111111');
+    const onTop = onColor(t.primary, '#F8F7F2', '#111111');
+    const shift = ((o.seed || 1) % 3) * 24 - 24;
+
+    const defs =
+      `<defs>` +
+      `<clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath>` +
+      `<linearGradient id="${id}g1" x1="0%" y1="0%" x2="100%" y2="100%">` +
+      `<stop offset="0%" stop-color="${t.primary}"/>` +
+      `<stop offset="100%" stop-color="${mixHex(t.primary, t.ink, 0.16)}"/></linearGradient>` +
+      `<linearGradient id="${id}g2" x1="100%" y1="100%" x2="0%" y2="0%">` +
+      `<stop offset="0%" stop-color="${t.secondary}"/>` +
+      `<stop offset="100%" stop-color="${mixHex(t.secondary, t.ink, 0.18)}"/></linearGradient>` +
+      `</defs>`;
+
+    // 上部斜交デュオトーン分割面＋中央重なりウェッジ
+    let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
+    s += `<polygon points="0,0 ${o.w},0 ${o.w},${268 + shift} 0,${520 + shift}" fill="url(#${id}g1)"/>`;
+    s += `<polygon points="0,${460 - shift} ${o.w},${195 - shift} ${o.w},${stageH} 0,${stageH}" fill="url(#${id}g2)"/>`;
+    s += `<polygon points="0,${460 - shift} ${o.w},${195 - shift} ${o.w},${268 + shift} 0,${520 + shift}" fill="${midCol}" opacity="0.88"/>`;
+
+    // 上部右メタテキスト
+    s += txt(o.w - 32, 42, o.kicker || 'CURATED SERIES', 9.5, { mono: true, wt: 700, ls: 0.08, fill: onTop, anchor: 'end' });
+    s += txt(32, 42, `NO. ${String(o.number || '').trim() || '30'}`, 9.5, { mono: true, wt: 700, ls: 0.08, fill: onTop });
+
+    // 多重アウトライン（インライン）見出し文字
+    const raw = (o.title != null && String(o.title).trim()) ? String(o.title).trim() : 'DUO\nTONE';
+    let lines = raw.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 3);
+    if (lines.length === 1 && lines[0].includes(' ') && lines[0].length > 6) {
+      const parts = lines[0].split(/\s+/);
+      const half = Math.ceil(parts.length / 2);
+      lines = [parts.slice(0, half).join(' '), parts.slice(half).join(' ')];
+    }
+    const longest = lines.reduce((a, b) => (b.length > a.length ? b : a), '');
+    const fs = Math.min(fitFont(longest, 450, 146, 0.65), 146);
+    const lh = fs * 0.96;
+    const totalH = (lines.length - 1) * lh;
+    const y0 = stageH * 0.54 - totalH * 0.5 + fs * 0.34;
+    const cx = o.w * 0.5;
+
+    lines.forEach((ln, i) => {
+      const ly = y0 + i * lh;
+      const up = esc(ln.toUpperCase());
+      s += `<text x="${f(cx + 5)}" y="${f(ly + 5)}" font-family="${FONT_SANS}" font-size="${f(fs)}" font-weight="900" letter-spacing="${f(-0.04 * fs)}" text-anchor="middle" fill="${t.ink}" opacity="0.28">${up}</text>`;
+      s += `<text x="${f(cx)}" y="${f(ly)}" font-family="${FONT_SANS}" font-size="${f(fs)}" font-weight="900" letter-spacing="${f(-0.04 * fs)}" text-anchor="middle" fill="none" stroke="${onMid}" stroke-width="5.2" stroke-linejoin="round">${up}</text>`;
+      s += `<text x="${f(cx)}" y="${f(ly)}" font-family="${FONT_SANS}" font-size="${f(fs)}" font-weight="900" letter-spacing="${f(-0.04 * fs)}" text-anchor="middle" fill="none" stroke="${t.secondary}" stroke-width="2.3" stroke-linejoin="round">${up}</text>`;
+      s += `<text x="${f(cx)}" y="${f(ly)}" font-family="${FONT_SANS}" font-size="${f(fs)}" font-weight="900" letter-spacing="${f(-0.04 * fs)}" text-anchor="middle" fill="none" stroke="${onMid}" stroke-width="0.95">${up}</text>`;
+    });
+
+    // 対角スラッシュ線＋ホローリング2点
+    s += `<line x1="490" y1="150" x2="112" y2="548" stroke="${onMid}" stroke-width="1.3" opacity="0.92"/>`;
+    s += `<circle cx="132" cy="186" r="7" fill="none" stroke="${onMid}" stroke-width="1.4"/>`;
+    s += `<circle cx="468" cy="498" r="7" fill="none" stroke="${onMid}" stroke-width="1.4"/>`;
+
+    // 下部紙面エキシビション・インデックス（2連幾何見本サムネ＋本文）
+    s += `<line x1="28" y1="${stageH}" x2="${o.w - 28}" y2="${stageH}" stroke="${t.ink}" stroke-width="1.5"/>`;
+    const cards = [
+      [32, t.primary, t.secondary],
+      [o.w - 116, t.secondary, t.accent],
+    ];
+    cards.forEach(([bx, c1, c2]) => {
+      s += `<rect x="${bx}" y="${stageH + 18}" width="84" height="88" fill="${c1}" stroke="${t.ink}" stroke-width="1"/>`;
+      s += `<polygon points="${bx},${stageH + 68} ${bx + 84},${stageH + 40} ${bx + 84},${stageH + 106} ${bx},${stageH + 106}" fill="${c2}"/>`;
+      s += `<circle cx="${bx + 42}" cy="${stageH + 62}" r="14" fill="none" stroke="${onColor(c1, '#F8F7F2', '#111111')}" stroke-width="1.5"/>`;
+    });
+    const sub = String(o.subtitle || 'LIMITED COLOUR SCHEMES IN GRAPHIC DESIGN').trim();
+    const br = sub.lastIndexOf(' ', 28);
+    const s1 = sub.length > 28 && br > 10 ? sub.slice(0, br) : sub.slice(0, 28);
+    const s2 = sub.length > 28 && br > 10 ? sub.slice(br + 1, 60) : sub.slice(28, 60);
+    s += txt(o.w * 0.5, stageH + 44, s1, 10, { mono: true, wt: 700, ls: 0.04, fill: t.ink, anchor: 'middle' });
+    if (s2) s += txt(o.w * 0.5, stageH + 62, s2, 10, { mono: true, wt: 600, ls: 0.04, fill: t.mute, anchor: 'middle' });
+    s += txt(o.w * 0.5, stageH + 92, 'SWISS / DUOTONE SYSTEM SPECIMEN', 8.5, { mono: true, wt: 500, ls: 0.08, fill: t.mute, anchor: 'middle' });
+
+    const body = `${defs}<g clip-path="url(#${id}c)">${s}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // 31. 和文マガジン縦横グリッド — Tokyo Magazine Editorial Grid (de_ja_mag#02/#04/#05, de_fav#14/#69, Raindrop 1631885941)
+  function tokyoMagEditorial(o) {
+    o = Object.assign(
+      {
+        w: 600,
+        h: 750,
+        title: 'TOKYO GRID',
+        subtitle: '空間と構造の設計',
+        kicker: 'VISUAL ARCHITECTURE · VOL.02',
+        number: '02',
+        seed: 1,
+        tokens: null,
+      },
+      o
+    );
+    const t = T(o.tokens);
+    const id = uid('tm');
+    const bdr = 16;
+    const m = 34;
+    const iw = o.w - m * 2;
+    const numLabel = String(o.number || '').trim() || '02';
+
+    let s = `<rect width="${o.w}" height="${o.h}" fill="${t.accent}"/>`;
+    s += `<rect x="${bdr}" y="${bdr}" width="${o.w - bdr * 2}" height="${o.h - bdr * 2}" fill="${t.paper}" stroke="${t.ink}" stroke-width="1.2"/>`;
+
+    // シアン/セカンダリのマガジン構造罫線（6列×8行）
+    s += `<g stroke="${t.secondary}" stroke-width="0.6" opacity="0.26" fill="none">`;
+    for (let c = 0; c <= 6; c++) {
+      const gx = m + (iw * c) / 6;
+      s += `<line x1="${f(gx)}" y1="${bdr}" x2="${f(gx)}" y2="${o.h - bdr}"/>`;
+    }
+    for (let r = 1; r < 9; r++) {
+      const gy = bdr + ((o.h - bdr * 2) * r) / 9;
+      s += `<line x1="${bdr}" y1="${f(gy)}" x2="${o.w - bdr}" y2="${f(gy)}"/>`;
+    }
+    s += `</g>`;
+
+    // 上部英字マストヘッド
+    s += txt(m, 44, o.kicker || 'VISUAL ARCHITECTURE', 9.5, { mono: true, wt: 700, ls: 0.08, fill: t.mute });
+    s += txt(o.w - m, 44, `NO.${numLabel} · 2026`, 9.5, { mono: true, wt: 700, ls: 0.08, fill: t.ink, anchor: 'end' });
+    const rawTitle = (o.title != null && String(o.title).trim()) ? String(o.title).trim() : 'TOKYO GRID';
+    const mastLine = rawTitle.split('\n')[0];
+    const mFs = Math.min(fitFont(mastLine, iw, 62, 0.56), 62);
+    s += txt(m, 110, mastLine, mFs, { wt: 900, ls: -0.045, fill: t.ink });
+    s += `<line x1="${m}" y1="126" x2="${o.w - m}" y2="126" stroke="${t.ink}" stroke-width="1.5"/>`;
+
+    // 中段左：建築的ビジュアルウィンドウ2枚
+    const winX = m;
+    const winW = 336;
+    // Window 1（幾何グラフィック風景）
+    s += `<rect x="${winX}" y="142" width="${winW}" height="194" fill="${t.secondary}" stroke="${t.ink}" stroke-width="1.2"/>`;
+    s += `<circle cx="${winX + 210}" cy="220" r="64" fill="${t.primary}"/>`;
+    s += `<circle cx="${winX + 210}" cy="220" r="36" fill="${t.accent}"/>`;
+    s += `<rect x="${winX}" y="274" width="${winW}" height="62" fill="${t.ink}" opacity="0.88"/>`;
+    s += `<line x1="${winX + 16}" y1="292" x2="${winX + winW - 16}" y2="292" stroke="${t.paper}" stroke-width="0.9" opacity="0.5"/>`;
+    s += `<rect x="${winX + 12}" y="152" width="66" height="18" fill="${t.accent}"/>`;
+    s += txt(winX + 18, 165, 'FIG. A', 9, { mono: true, wt: 700, fill: onColor(t.accent, '#FAF9F4', '#111111') });
+
+    // Window 2（段階建築モジュール）
+    s += `<rect x="${winX}" y="352" width="${winW}" height="132" fill="${mixHex(t.paper, t.ink, 0.08)}" stroke="${t.ink}" stroke-width="1.2"/>`;
+    for (let i = 0; i < 6; i++) {
+      const bw = 42;
+      const bh = 32 + ((i + (o.seed || 1)) % 4) * 20;
+      const col = i === 4 ? t.primary : i % 2 === 0 ? t.ink : t.mute;
+      s += `<rect x="${winX + 20 + i * 50}" y="${484 - bh}" width="${bw}" height="${bh}" fill="${col}"/>`;
+    }
+    s += txt(winX + 14, 372, 'MODULAR ELEVATION', 9, { mono: true, wt: 700, ls: 0.06, fill: t.ink });
+
+    // 中段右：和文縦書き見出しカラム（手動1文字積上げで環境非依存）
+    const subRaw = (o.subtitle != null && String(o.subtitle).trim()) ? String(o.subtitle).trim() : '空間と構造の設計';
+    const hasJp = /[^\x00-\x7F]/.test(subRaw);
+    const vText = (hasJp ? subRaw.replace(/\s+/g, '') : '空間と構造の設計').slice(0, 8);
+    const vX = o.w - m - 34;
+    const vY0 = 170;
+    const vStep = 38;
+    s += `<rect x="${vX - 88}" y="144" width="6" height="336" fill="${t.primary}"/>`;
+    for (let i = 0; i < vText.length; i++) {
+      s += txt(vX, vY0 + i * vStep, vText[i], 26, { wt: 800, fill: t.ink, anchor: 'middle' });
+    }
+    const subCol = '現代造形特集';
+    for (let i = 0; i < subCol.length; i++) {
+      s += txt(vX - 50, 174 + i * 26, subCol[i], 14, { wt: 700, fill: t.mute, anchor: 'middle' });
+    }
+
+    // 下部：ハイライター帯付き特集リスト＋VOLバッジ＋8放射アスタリスク
+    s += `<line x1="${m}" y1="504" x2="${o.w - m}" y2="504" stroke="${t.ink}" stroke-width="1.5"/>`;
+    const listItems = [
+      ['01', hasJp ? '縦横グリッドと現代建築造形' : subRaw.slice(0, 26)],
+      ['02', '構造から立ち上がるタイポグラフィ'],
+      ['03', '情報設計と誌面のリズム'],
+    ];
+    listItems.forEach(([idx, label], i) => {
+      const ry = 538 + i * 54;
+      const hiW = Math.min(340, 120 + label.length * 10);
+      s += `<rect x="${m + 34}" y="${ry - 12}" width="${hiW}" height="14" fill="${t.accent}" opacity="0.88"/>`;
+      s += txt(m, ry, idx, 12, { mono: true, wt: 700, fill: t.primary });
+      s += txt(m + 36, ry, label, 15, { wt: 800, fill: t.ink });
+    });
+
+    // 右下巨大アスタリスク＋VOL.番号
+    const ax = o.w - m - 46;
+    const ay = 656;
+    for (let k = 0; k < 4; k++) {
+      const ang = (k * Math.PI) / 4;
+      const dx = Math.cos(ang) * 28;
+      const dy = Math.sin(ang) * 28;
+      s += `<line x1="${f(ax - dx)}" y1="${f(ay - dy)}" x2="${f(ax + dx)}" y2="${f(ay + dy)}" stroke="${t.primary}" stroke-width="6.5"/>`;
+    }
+    s += txt(o.w - m, 560, `VOL.${numLabel}`, 34, { wt: 900, ls: -0.04, fill: t.ink, anchor: 'end' });
+    s += txt(o.w - m, 582, 'EDITORIAL SPECIMEN', 8.5, { mono: true, wt: 600, ls: 0.08, fill: t.mute, anchor: 'end' });
+
+    const body = `<defs><clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath></defs><g clip-path="url(#${id}c)">${s}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // 32. 立体斜交タイポポスター — Isometric Kinetic Poster (de_fav#54/#58, Raindrop 1787361263/1652558022)
+  function isometricKineticPoster(o) {
+    o = Object.assign(
+      {
+        w: 600,
+        h: 750,
+        title: 'FURETU\nSYSTEM',
+        subtitle: 'SPATIAL KINETIC TYPE SPECIMEN',
+        kicker: 'AXONOMETRIC TYPE · 32',
+        number: '32',
+        seed: 1,
+        tokens: null,
+      },
+      o
+    );
+    const t = T(o.tokens);
+    const id = uid('ik');
+    const isDarkPaper = lum(t.paper) < 0.25;
+    const bg = isDarkPaper ? t.paper : t.ink;
+    const fg = onColor(bg, '#F5F4EE', t.paper);
+    const slabCol = isDarkPaper ? '#F2F0EA' : t.paper;
+    const slabInk = onColor(slabCol, '#F5F4EE', '#111111');
+    const numLabel = String(o.number || '').trim() || '32';
+
+    const defs =
+      `<defs>` +
+      `<clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath>` +
+      `<clipPath id="${id}s"><polygon points="186,246 484,97 484,502 186,651"/></clipPath>` +
+      `</defs>`;
+
+    let s = `<rect width="${o.w}" height="${o.h}" fill="${bg}"/>`;
+
+    // 背景 等角ワイヤーフレームキューブ網
+    s += `<g stroke="${t.mute}" stroke-width="0.7" opacity="0.34" fill="none">`;
+    for (let i = -2; i <= 6; i++) {
+      const y0 = 120 + i * 96;
+      s += `<line x1="0" y1="${y0}" x2="${o.w}" y2="${y0 - 300}"/>`;
+      s += `<line x1="0" y1="${y0 - 120}" x2="${o.w}" y2="${y0 + 180}"/>`;
+    }
+    s += `</g>`;
+
+    // 3Dモノリススラブ本体（左側面・天面・前面）
+    s += `<polygon points="154,230 186,246 186,651 154,635" fill="${t.primary}"/>`;
+    s += `<polygon points="154,230 452,81 484,97 186,246" fill="${t.accent}"/>`;
+    s += `<polygon points="186,246 484,97 484,502 186,651" fill="${slabCol}"/>`;
+
+    // スラブ面上に斜交射影された巨大タイポグラフィ（外クリップ×内skewYで安全分離）
+    const raw = (o.title != null && String(o.title).trim()) ? String(o.title).trim() : 'FURETU\nSYSTEM';
+    const lines = raw.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 3);
+    const longest = lines.reduce((a, b) => (b.length > a.length ? b : a), '');
+    const fs = Math.min(fitFont(longest, 248, 78, 0.6), 78);
+    const lh = fs * 0.96;
+
+    let face = '';
+    face += `<line x1="20" y1="36" x2="278" y2="36" stroke="${slabInk}" stroke-width="1.2"/>`;
+    face += txt(20, 26, `2026 / ${numLabel}`, 10, { mono: true, wt: 700, ls: 0.08, fill: t.primary });
+    lines.forEach((ln, i) => {
+      face += txt(20, 128 + i * lh, ln.toUpperCase(), fs, {
+        wt: 900,
+        ls: -0.045,
+        fill: i === lines.length - 1 && lines.length > 1 ? t.primary : slabInk,
+      });
+    });
+    face += `<rect x="20" y="346" width="120" height="8" fill="${t.primary}"/>`;
+    face += txt(298 - 20, 354, 'GRID 30°', 9.5, { mono: true, wt: 700, fill: t.mute, anchor: 'end' });
+
+    s += `<g clip-path="url(#${id}s)"><g transform="translate(186, 246) skewY(-26.565)">${face}</g></g>`;
+
+    // 外周ダークスペースの水平マイクロタイポ
+    s += txt(32, 46, o.kicker || 'AXONOMETRIC TYPE · 32', 10, { mono: true, wt: 700, ls: 0.08, fill: fg });
+    s += txt(o.w - 32, 46, `SPEC / ${numLabel}`, 10, { mono: true, wt: 700, ls: 0.08, fill: t.accent, anchor: 'end' });
+    s += `<line x1="32" y1="62" x2="170" y2="62" stroke="${t.primary}" stroke-width="2"/>`;
+    s += txt(32, 96, String(o.seed || 1).padStart(2, '0'), 42, { wt: 900, ls: -0.04, fill: fg });
+
+    // 左下アイソメトリック・小アイコン＋キャプション
+    s += `<polygon points="32,642 48,634 64,642 48,650" fill="${t.accent}"/>`;
+    s += `<polygon points="32,642 48,650 48,668 32,660" fill="${t.primary}"/>`;
+    s += `<polygon points="48,650 64,642 64,660 48,668" fill="${fg}" opacity="0.75"/>`;
+    s += txt(32, 702, String(o.subtitle || 'SPATIAL KINETIC TYPE SPECIMEN').trim().slice(0, 42), 10, { mono: true, wt: 600, ls: 0.05, fill: fg });
+
+    const body = `${defs}<g clip-path="url(#${id}c)">${s}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // 33. 四辺クロップ実験タイポ — Edge-Crop Experimental Type (de_fav#40/#15/#28/#72, Raindrop 1787370724)
+  function edgeCropManifesto(o) {
+    o = Object.assign(
+      {
+        w: 600,
+        h: 750,
+        title: 'GRAPHIC',
+        subtitle: 'graphic discourse:\na tale of two forms',
+        kicker: 'JOURNAL FOR GRAPHIC DESIGN',
+        number: '18',
+        seed: 1,
+        tokens: null,
+      },
+      o
+    );
+    const t = T(o.tokens);
+    const id = uid('ec');
+    const numLabel = String(o.number || '').trim() || '18';
+    const raw = (o.title != null && String(o.title).trim()) ? String(o.title).trim() : 'GRAPHIC';
+    const letters = raw.replace(/[^A-Za-z0-9]/g, '').toUpperCase() || 'GRAPHIC';
+    const shift = (o.seed || 1) - 1;
+    const ch = (i) => letters[(i + shift) % letters.length];
+
+    let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
+
+    // 四辺端に食い込む巨大クロップ活字（中央 [145..455] x [200..535] は完全保護）
+    s += txt(-28, 128, ch(0), 245, { wt: 900, fill: t.ink });
+    s += txt(o.w + 28, 124, ch(1), 232, { wt: 900, fill: t.primary, anchor: 'end' });
+    s += txt(-26, 790, ch(2), 248, { wt: 900, fill: t.ink });
+    s += txt(o.w + 26, 790, ch(3), 248, { wt: 900, fill: t.primary, anchor: 'end' });
+
+    // 左辺中段のタイポグラフィック・バー＆スラッシュ（x < 126 の安全圏）
+    s += `<rect x="0" y="302" width="102" height="22" fill="${t.ink}"/>`;
+    s += `<rect x="0" y="336" width="76" height="22" fill="${t.primary}"/>`;
+    s += `<polygon points="18,488 78,402 104,402 44,488" fill="${t.ink}"/>`;
+
+    // 右辺垂直マイクロ見出し（回転は内gのみ）
+    s += `<g transform="rotate(90 ${o.w - 22} 225)">${txt(o.w - 22, 225, o.kicker || 'JOURNAL FOR GRAPHIC DESIGN', 8.5, { mono: true, wt: 600, ls: 0.14, fill: t.mute })}</g>`;
+
+    // 中央静寂サンクチュアリ内の精密スイス組版（x: 158..454, y: 205..525）
+    const cx0 = 158;
+    const cxMid = 310;
+    s += `<line x1="${cx0}" y1="204" x2="454" y2="204" stroke="${t.ink}" stroke-width="1.2"/>`;
+    s += txt(cx0, 232, 'IN THIS', 10, { mono: true, wt: 700, ls: 0.08, fill: t.ink });
+    s += txt(cx0, 248, 'ISSUE', 10, { mono: true, wt: 700, ls: 0.08, fill: t.ink });
+
+    s += txt(cxMid, 228, 'JAN', 9.5, { mono: true, wt: 600, ls: 0.12, fill: t.mute });
+    s += txt(cxMid, 244, 'FEB', 9.5, { mono: true, wt: 600, ls: 0.12, fill: t.mute });
+    s += txt(cxMid, 260, `'${numLabel}`, 10.5, { mono: true, wt: 700, ls: 0.12, fill: t.primary });
+
+    // センターピース本文
+    const subLines = String(o.subtitle || 'graphic discourse:\na tale of two forms')
+      .trim()
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .slice(0, 3);
+    const subSafe = subLines.length ? subLines : ['graphic discourse:', 'a tale of two forms'];
+    subSafe.forEach((ln, i) => {
+      const fSize = Math.min(fitFont(ln, 286, 20, 0.54), 20);
+      s += txt(cx0, 326 + i * 26, ln, fSize, { wt: 800, ls: -0.025, fill: t.ink });
+    });
+    s += `<rect x="${cx0}" y="402" width="132" height="3.5" fill="${t.primary}"/>`;
+
+    // 下段2列インデックス表
+    s += `<line x1="${cx0}" y1="436" x2="454" y2="436" stroke="${t.hair}" stroke-width="1"/>`;
+    s += txt(cx0, 456, 'FEATURES', 9, { mono: true, wt: 700, ls: 0.08, fill: t.ink });
+    const leftSpec = ['Müller-Brockmann', 'Armin Hofmann', 'Richard Paul Lohse'];
+    const rightSpec = ['Wim Crouwel', 'Massimo Vignelli', 'Karl Gerstner'];
+    leftSpec.forEach((nm, i) => {
+      s += txt(cx0, 476 + i * 15, nm, 9, { wt: 500, fill: t.mute });
+    });
+    rightSpec.forEach((nm, i) => {
+      s += txt(cxMid, 476 + i * 15, nm, 9, { wt: 500, fill: t.mute });
+    });
+    s += `<line x1="${cx0}" y1="528" x2="454" y2="528" stroke="${t.ink}" stroke-width="1.2"/>`;
+
+    const body = `<defs><clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath></defs><g clip-path="url(#${id}c)">${s}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // 34. デジタルスタジオ仕様グリッド — Digital Studio Spec Sheet (de_swiss#07/#08, de_fav#11/#12, Raindrop 1631874701/1639179006)
+  function studioSpecSheet(o) {
+    o = Object.assign(
+      {
+        w: 600,
+        h: 750,
+        title: 'DESIGN\nSTUDIO',
+        subtitle: 'Digital systems uniting Swiss clarity with kinetic precision.',
+        kicker: 'DESIGN SYSTEM SPEC',
+        number: '04',
+        seed: 1,
+        tokens: null,
+      },
+      o
+    );
+    const t = T(o.tokens);
+    const id = uid('ds');
+    const m = 28;
+    const iw = o.w - m * 2;
+    const numLabel = String(o.number || '').trim() || '04';
+    const isDarkPaper = lum(t.paper) < 0.25;
+    const cardBg = mixHex(t.paper, '#FFFFFF', isDarkPaper ? 0.08 : 0.62);
+
+    let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
+
+    // 上部ユーティリティバー
+    s += txt(m, 44, `• ${o.kicker || 'DESIGN SYSTEM SPEC'}`, 10, { mono: true, wt: 700, ls: 0.06, fill: t.ink });
+    s += `<rect x="${o.w - m - 122}" y="28" width="52" height="22" fill="none" stroke="${t.ink}" stroke-width="1"/>`;
+    s += txt(o.w - m - 96, 43, 'GRID', 9, { mono: true, wt: 700, fill: t.ink, anchor: 'middle' });
+    s += `<rect x="${o.w - m - 64}" y="28" width="64" height="22" fill="${t.ink}"/>`;
+    s += txt(o.w - m - 32, 43, `SPEC ${numLabel}`, 9, { mono: true, wt: 700, fill: onColor(t.ink, '#F8F7F2', '#111111'), anchor: 'middle' });
+    s += `<line x1="${m}" y1="62" x2="${o.w - m}" y2="62" stroke="${t.ink}" stroke-width="1.2"/>`;
+
+    // ライブ配色スウォッチバー 4連（現在プリセットの実HEX＋Aa/Bb）
+    const swGap = 8;
+    const swW = (iw - swGap * 3) / 4;
+    const swatches = [
+      ['INK', t.ink, 'Aa'],
+      ['PRIMARY', t.primary, 'Bb'],
+      ['SECOND', t.secondary, 'Aa'],
+      ['ACCENT', t.accent, 'Bb'],
+    ];
+    swatches.forEach(([role, col, glyph], i) => {
+      const sx = m + i * (swW + swGap);
+      const sy = 76;
+      const fgSw = onColor(col, '#F8F7F2', '#111111');
+      s += `<rect x="${f(sx)}" y="${sy}" width="${f(swW)}" height="82" fill="${col}" stroke="${t.ink}" stroke-width="1"/>`;
+      s += txt(sx + 10, sy + 20, role, 8.5, { mono: true, wt: 600, ls: 0.08, fill: fgSw, opacity: 0.72 });
+      s += txt(sx + 10, sy + 36, col.toUpperCase(), 11, { mono: true, wt: 700, fill: fgSw });
+      s += txt(sx + swW - 10, sy + 70, glyph, 22, { wt: 800, ls: -0.03, fill: fgSw, anchor: 'end' });
+    });
+
+    // 中段リード文＋2x2 ベントー・アローカード
+    s += txt(m, 188, '• SYSTEM OVERVIEW', 9.5, { mono: true, wt: 700, ls: 0.06, fill: t.primary });
+    const subStr = String(o.subtitle || 'Digital systems uniting Swiss clarity with kinetic precision.').trim();
+    const midBreak = subStr.lastIndexOf(' ', 44);
+    const sub1 = subStr.length > 44 && midBreak > 18 ? subStr.slice(0, midBreak) : subStr.slice(0, 44);
+    const sub2 = subStr.length > 44 && midBreak > 18 ? subStr.slice(midBreak + 1, 90) : subStr.slice(44, 90);
+    s += txt(m, 212, sub1, 14.5, { wt: 700, ls: -0.02, fill: t.ink });
+    if (sub2) s += txt(m, 232, sub2, 14.5, { wt: 700, ls: -0.02, fill: t.ink });
+
+    const cards = [
+      ['01 · CONCEPT', 'Modular Grid'],
+      ['02 · TYPE', 'Objective Scale'],
+      ['03 · FORM', 'Kinetic Surface'],
+      ['04 · TOKENS', 'Palette Matrix'],
+    ];
+    const cw = (iw - 12) / 2;
+    const ch = 104;
+    const cy0 = 258;
+    cards.forEach(([eyebrow, heading], i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const bx = m + col * (cw + 12);
+      const by = cy0 + row * (ch + 12);
+      s += `<rect x="${f(bx)}" y="${by}" width="${f(cw)}" height="${ch}" fill="${cardBg}" stroke="${t.hair}" stroke-width="1"/>`;
+      s += txt(bx + 16, by + 26, eyebrow, 9, { mono: true, wt: 600, ls: 0.06, fill: t.mute });
+      s += txt(bx + 16, by + 54, heading, 18, { wt: 800, ls: -0.03, fill: t.ink });
+      // 右下スクエア矢印バッジ
+      const ax = bx + cw - 38;
+      const ay = by + ch - 36;
+      const onArrow = onColor(t.ink, '#F8F7F2', '#111111');
+      s += `<rect x="${f(ax)}" y="${ay}" width="24" height="24" fill="${i === 1 ? t.primary : t.ink}"/>`;
+      const arrowStroke = i === 1 ? onColor(t.primary, '#F8F7F2', '#111111') : onArrow;
+      s += `<path d="M${f(ax + 6)} ${ay + 12}H${f(ax + 17)}M${f(ax + 13)} ${ay + 8}L${f(ax + 18)} ${ay + 12}L${f(ax + 13)} ${ay + 16}" fill="none" stroke="${arrowStroke}" stroke-width="1.6" stroke-linecap="square"/>`;
+    });
+
+    // 下段：端から端まで張る巨大スタジオワードマーク
+    s += `<line x1="${m}" y1="504" x2="${o.w - m}" y2="504" stroke="${t.ink}" stroke-width="1.5"/>`;
+    const rawTitle = (o.title != null && String(o.title).trim()) ? String(o.title).trim() : 'DESIGN\nSTUDIO';
+    let tLines = rawTitle.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 2);
+    if (tLines.length === 1 && tLines[0].includes(' ') && tLines[0].length > 9) {
+      const words = tLines[0].split(/\s+/);
+      const half = Math.ceil(words.length / 2);
+      tLines = [words.slice(0, half).join(' '), words.slice(half).join(' ')];
+    }
+    const longest = tLines.reduce((a, b) => (b.length > a.length ? b : a), '');
+    const tFs = Math.min(fitFont(longest, iw - 28, tLines.length === 1 ? 102 : 84, 0.58), tLines.length === 1 ? 102 : 84);
+    const tLh = tFs * 0.92;
+    const baseStartY = tLines.length === 1 ? 662 : 602;
+    tLines.forEach((ln, i) => {
+      s += txt(m, baseStartY + i * tLh, ln.toUpperCase(), tFs, { wt: 900, ls: -0.05, fill: t.ink });
+    });
+    s += `<rect x="${o.w - m - 22}" y="518" width="22" height="22" fill="${t.primary}"/>`;
+
+    const body = `<defs><clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath></defs><g clip-path="url(#${id}c)">${s}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // ---------- 全34種メタデータ登録 ----------
   const FORMS = [
-    // Part A: 純粋幾何・構造図形 (12)
+    // Part A: 純粋幾何・構造・ジェネラティブ図形 (17)
     {
       id: 'beethoven-arcs',
       no: '01',
@@ -1923,11 +2931,81 @@
       principles: ['42本媒介変数ルーリング曲面', '3色帯グラデーション', '四隅テクニカル記号'],
       render: topologyRibbonMesh,
     },
+    {
+      id: 'neural-halftone-aura',
+      no: '13',
+      name: 'ニューラル発光オーラ',
+      nameEn: 'Neural Halftone Aura',
+      category: 'geometry',
+      family: 'Generative Aura',
+      curated: true,
+      origin: 'Pinterest indexlove/de_abstractgraphic#01, de_fav#37 · Raindrop 1860376057',
+      pinterest: ['indexlove/de_abstractgraphic#01', 'indexlove/de_fav#37'],
+      raindrop: ['1860376057'],
+      principles: ['3層放射グラデーションぼかし', '指数関数ハーフトーン網点', '同心計測円と四隅トリム'],
+      render: neuralHalftoneAura,
+    },
+    {
+      id: 'topographic-contour-field',
+      no: '14',
+      name: '流体トポグラフィ等高線',
+      nameEn: 'Topographic Contour Field',
+      category: 'geometry',
+      family: 'Topographic Field',
+      curated: true,
+      origin: 'Pinterest indexlove/de_abstractgraphic#02 · Raindrop 1787361263',
+      pinterest: ['indexlove/de_abstractgraphic#02'],
+      raindrop: ['1787361263'],
+      principles: ['スカラー場マーチングスクエアズ等高線', '主・従線幅リズム', 'サミット標高十字'],
+      render: topographicContourField,
+    },
+    {
+      id: 'cosmos-orbital-particles',
+      no: '15',
+      name: 'コスモス軌道粒子場',
+      nameEn: 'Cosmos Orbital Particles',
+      category: 'geometry',
+      family: 'Particle Topology',
+      curated: true,
+      origin: 'Pinterest indexlove/de_topology#01/#02/#03 · Raindrop 1652558156',
+      pinterest: ['indexlove/de_topology#01', 'indexlove/de_topology#02', 'indexlove/de_topology#03'],
+      raindrop: ['1652558156'],
+      principles: ['軌道リング＋対角潮流325粒子', '三角分布ラジアル散布', '放射光雲ステージ'],
+      render: cosmosOrbitalParticles,
+    },
+    {
+      id: 'illusion-diagonal-capsules',
+      no: '16',
+      name: '斜交グラデーション・カプセル',
+      nameEn: 'Illusion Diagonal Capsules',
+      category: 'geometry',
+      family: 'Optical Gradient',
+      curated: true,
+      origin: 'Pinterest indexlove/de_fav#45/#38, de_duo#01 · Raindrop 1860374067',
+      pinterest: ['indexlove/de_fav#45', 'indexlove/de_fav#38', 'indexlove/de_duo#01'],
+      raindrop: ['1860374067'],
+      principles: ['45°斜交フェードカプセル', '直交透過層の重なり', '発光エッジグラデーション'],
+      render: illusionDiagonalCapsules,
+    },
+    {
+      id: 'isometric-prism-lattice',
+      no: '17',
+      name: '等角プリズム立体格子',
+      nameEn: 'Isometric Prism Lattice',
+      category: 'geometry',
+      family: 'Isometric Geometry',
+      curated: true,
+      origin: 'Pinterest indexlove/de_fav#54/#58, de_swiss#02 · Raindrop 1787361263',
+      pinterest: ['indexlove/de_fav#54', 'indexlove/de_fav#58', 'indexlove/de_swiss#02'],
+      raindrop: ['1787361263'],
+      principles: ['30°真等角投影3面陰影', '画家アルゴリズム奥行き描画', '破線境界バウンディング'],
+      render: isometricPrismLattice,
+    },
 
-    // Part B: 文字×図形レイアウト構図 (12)
+    // Part B: 文字×図形レイアウト構図 (17)
     {
       id: 'zurich-grid-poster',
-      no: '13',
+      no: '18',
       name: 'チューリッヒ・グリッドポスター',
       nameEn: 'Zürich 4-Col Grid Poster',
       category: 'layout',
@@ -1939,7 +3017,7 @@
     },
     {
       id: 'simplicity-arcs-type',
-      no: '14',
+      no: '19',
       name: '巨大半円×全幅タイポ',
       nameEn: 'Simplicity Arcs & Giant Type',
       category: 'layout',
@@ -1951,7 +3029,7 @@
     },
     {
       id: 'kelman-visible-grid',
-      no: '15',
+      no: '20',
       name: '可視ベースライン＆モジュール罫',
       nameEn: 'Visible Baseline Grid System',
       category: 'layout',
@@ -1962,7 +3040,7 @@
     },
     {
       id: 'strawinsky-diagonal',
-      no: '16',
+      no: '21',
       name: '斜交軸タイポグラフィ',
       nameEn: 'Oblique Axis Typography (28°)',
       category: 'layout',
@@ -1973,7 +3051,7 @@
     },
     {
       id: 'orbit-type-split',
-      no: '17',
+      no: '22',
       name: '同心軌道タイポ分割',
       nameEn: 'Awwwards Concentric Orbit Split',
       category: 'layout',
@@ -1985,7 +3063,7 @@
     },
     {
       id: 'quad-specimen-sheet',
-      no: '18',
+      no: '23',
       name: '4象限標本シート',
       nameEn: 'Swiss Manifesto Quad Sheet',
       category: 'layout',
@@ -1996,7 +3074,7 @@
     },
     {
       id: 'still-bleed-poster',
-      no: '19',
+      no: '24',
       name: 'ネオスイス断ち落とし構図',
       nameEn: 'Neo-Swiss Bleed & Invert Poster',
       category: 'layout',
@@ -2007,7 +3085,7 @@
     },
     {
       id: 'beethoven-analysis-plate',
-      no: '20',
+      no: '25',
       name: '数理幾何学・解析図版',
       nameEn: 'Geometric Analysis Plate',
       category: 'layout',
@@ -2018,7 +3096,7 @@
     },
     {
       id: 'macro-numeral-index',
-      no: '21',
+      no: '26',
       name: '超巨大数字×多段索引',
       nameEn: 'Macro Numeral & Micro Index',
       category: 'layout',
@@ -2029,7 +3107,7 @@
     },
     {
       id: 'monogram-tile-system',
-      no: '22',
+      no: '27',
       name: 'モノグラム格子システム',
       nameEn: 'Crouwel / Vignelli Letter Grid',
       category: 'layout',
@@ -2040,7 +3118,7 @@
     },
     {
       id: 'fade-stack-editorial',
-      no: '23',
+      no: '28',
       name: '段階フェード・スタック組版',
       nameEn: 'Gradated Editorial Stack',
       category: 'layout',
@@ -2053,7 +3131,7 @@
     },
     {
       id: 'utilitarian-edge-grid',
-      no: '24',
+      no: '29',
       name: 'エッジ計数マニフェスト',
       nameEn: 'Utilitarian Edge Tension',
       category: 'layout',
@@ -2064,6 +3142,76 @@
       principles: ['両端アンカー巨大カウンター', '縦軸貫通＋多色セグメントバー', '12放射スリット記号'],
       render: utilitarianEdgeGrid,
     },
+    {
+      id: 'duotone-inline-poster',
+      no: '30',
+      name: 'デュオトーン多重線タイポ',
+      nameEn: 'Duotone Inline Split Poster',
+      category: 'layout',
+      family: 'Duotone Editorial',
+      curated: true,
+      origin: 'Pinterest indexlove/de_duo#06, de_fav#38/#62 · Raindrop 1860374754',
+      pinterest: ['indexlove/de_duo#06', 'indexlove/de_fav#38', 'indexlove/de_fav#62'],
+      raindrop: ['1860374754'],
+      principles: ['斜交2色分割と中間透かし面', '多重ワイヤーライン活字', '対角スラッシュ＋下部2連見本'],
+      render: duotoneInlinePoster,
+    },
+    {
+      id: 'tokyo-mag-editorial',
+      no: '31',
+      name: '和文マガジン縦横グリッド',
+      nameEn: 'Tokyo Magazine Editorial Grid',
+      category: 'layout',
+      family: 'Japanese Magazine',
+      curated: true,
+      origin: 'Pinterest indexlove/de_ja_mag#02/#04/#05, de_fav#14/#69 · Raindrop 1631885941, 1631878784',
+      pinterest: ['indexlove/de_ja_mag#02', 'indexlove/de_ja_mag#04', 'indexlove/de_ja_mag#05', 'indexlove/de_fav#14', 'indexlove/de_fav#69'],
+      raindrop: ['1631885941', '1631878784'],
+      principles: ['外周アクセント枠＋可視6列罫', '環境非依存の和文縦組み柱', '蛍光帯見出し＋特集窓2連'],
+      render: tokyoMagEditorial,
+    },
+    {
+      id: 'isometric-kinetic-poster',
+      no: '32',
+      name: '立体斜交タイポポスター',
+      nameEn: 'Isometric Kinetic Poster',
+      category: 'layout',
+      family: 'Isometric Type',
+      curated: true,
+      origin: 'Pinterest indexlove/de_fav#54/#58 · Raindrop 1787361263, 1652558022',
+      pinterest: ['indexlove/de_fav#54', 'indexlove/de_fav#58'],
+      raindrop: ['1787361263', '1652558022'],
+      principles: ['30°浮遊モノリススラブ', '面内クリップ＋斜交歪みタイポ', '暗背景マイクロ索引対比'],
+      render: isometricKineticPoster,
+    },
+    {
+      id: 'edge-crop-manifesto',
+      no: '33',
+      name: '四辺クロップ実験タイポ',
+      nameEn: 'Edge-Crop Experimental Type',
+      category: 'layout',
+      family: 'Experimental Swiss',
+      curated: true,
+      origin: 'Pinterest indexlove/de_fav#40/#15/#28/#72 · Raindrop 1787370724',
+      pinterest: ['indexlove/de_fav#40', 'indexlove/de_fav#15', 'indexlove/de_fav#28', 'indexlove/de_fav#72'],
+      raindrop: ['1787370724'],
+      principles: ['四隅端裁ち巨大活字フレーム', '中央静寂サンクチュアリ保護', '2段マイクロ索引組版'],
+      render: edgeCropManifesto,
+    },
+    {
+      id: 'studio-spec-sheet',
+      no: '34',
+      name: 'デジタルスタジオ仕様グリッド',
+      nameEn: 'Digital Studio Spec Sheet',
+      category: 'layout',
+      family: 'Studio System',
+      curated: true,
+      origin: 'Pinterest indexlove/de_swiss#07/#08, de_fav#11/#12 · Raindrop 1631874701, 1639179006, 1631885941',
+      pinterest: ['indexlove/de_swiss#07', 'indexlove/de_swiss#08', 'indexlove/de_fav#11', 'indexlove/de_fav#12'],
+      raindrop: ['1631874701', '1639179006', '1631885941'],
+      principles: ['実色HEX連動4連スウォッチ', '2×2ベントー矢印カード', '下端全幅ビッグスタジオロゴ'],
+      render: studioSpecSheet,
+    },
   ];
 
   function render(id, opts) {
@@ -2073,7 +3221,7 @@
   }
 
   const API = {
-    version: '1.1.0',
+    version: '1.2.0',
     PRESETS,
     FORMS,
     render,
