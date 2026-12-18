@@ -123,3 +123,14 @@ python3 plugins/color-kit/swiss/interaction.py /tmp/controls
 - ピッカーまたは HEX 入力（3桁・6桁、# 省略可）で主色を固定。Enter またはフォーカスを外して確定。Esc で入力を戻す。「作り直す」や崩し幅の変更でも固定を維持。「固定を解除」、色相変更、「任せる」で従来の生成に戻る。
 - `eng.generate({primary:'#37308E'})` は指定値を優先。OKLCH の色相から残りの色を生成し、指定色を含めて採点する。無彩色の基準角は0°。紙との対比が3未満でも指定色を補正せず、該当案に警告する。本文・帯の文字・リンクの判定は継続。
 - 操作画面の自動／ライト／ダークを切り替える。自動は端末設定に追従。保存可能な場合は localStorage の color-kit.theme に選択を記録。生成色とプレビューの色には影響しない。
+
+## 面積編集コア（2026-12-18）
+
+`core/area-editor.js` は Color Studio・Editorial Studio のポスター用面積編集エンジン。UI/描画に依存しない。ブラウザでは `ColorArea`、Node では CommonJS。
+
+- `idsFor(count)` は white / black / primary / secondary の不変IDを返す。
+- `normalize(values,ids)` は合計100の整数へ最大剰余法で正規化。 `boundary(values,ids,index,delta)` は隣接2色で移譲、`setShare(values,ids,id,value)` は残りを比例配分。
+- `plan(swatches,target,locks,CSCore)` は固定可能な背景・文字・アクセントの役割とコントラスト警告を返す。色の値はそのまま。 `tokens(plan,original)` で描画側へ渡す一時トークンに変換。
+- `measure(rgba,plan,CSCore)` は OKLab 距離0.055未満の最寄りの色を分類し、同色はグループ化する。未分類・透明をその他として含め、各色の目標との差と合計誤差（L1/2）を返す。
+- `recommend(profile,count,dark)`：Swiss は既存 `swiss/model.json` の重み付き観測 n=44/38/18（0/1/2有彩色）。My collection は Form Kit の `swiss/research/color-patterns-data.json` 全237件のうち Pinterest・Drive・Raindrop から抽出された平坦色かつ明るい地の85件 n=18/30/37。各有彩色が2%以上を判定閾値として分類。他の色を除外して100%に再正規化した参考値で、美しさの保証や新規分析ではない。
+- 既存の `distribution.js`、Swiss 見本帳・Form Kit の既存APIは未変更。次段階で adapter を共有し、各描画形式に面積実測を展開する。
