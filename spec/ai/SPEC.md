@@ -23,6 +23,7 @@
 | `spec/ai/SPEC.md` | この文書 |
 | `spec/human/` | 人間用の仕様書 |
 | `spec/ai/abstraction-levels.md` | 抽象度の階段と行き来の決まり（情報が多いときの標準。人間用 `spec/human/abstraction-levels.html`） |
+| `spec/ai/recursive-zoom.md` | 連続する入れ子ズーム（親が透け、中から子が育つ。ピンチだけで全段に出入り）の決まり。人間用 `spec/human/recursive-zoom.html`、計算の部品 `plugins/zoom-kit/` |
 | `templates/<name>/` | ページの型と編集の道具。`index.html`（人間用）・`README.md`（人間用の説明）・`spec.json`（AI 用の仕様）の3点で置く |
 
 ## 2. Taxonomy

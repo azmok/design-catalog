@@ -13,6 +13,10 @@
       {
         "id": "info-content-034",
         "relation": "part-of"
+      },
+      {
+        "id": "motion-trans-002",
+        "relation": "alternative"
       }
     ],
     "facets": {
@@ -32,6 +36,76 @@
       {
         "url": "https://mrl.cs.nyu.edu/publications/jvlc-96-pad/jvlc-96-pad.pdf",
         "note": "Bederson ほか『Pad++』1996：semantic zooming で、データを幾何学的でない形で拡大する"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "motion-trans-002",
+    "name": "連続する入れ子ズーム（親が透け、中から子が育つ）",
+    "pillar": "motion",
+    "branch": "Transitions",
+    "granularity": "component",
+    "summary": "近づくと入れ物が透け、中から子が育って出てくる。子が画面いっぱい（ρ＝直径÷画面の短い辺が1）を超えたら、その子が「いまの段」になる。引けば同じ道を逆にたどる。透明度・子の見え方・大きさ・位置をすべて ρ だけで決め、同じ式をどの段でも繰り返す。タップは同じ道をカメラが自動で進むだけで、ピンチだけでも全部の段に入って出られる。",
+    "when": "中身が3段以上の入れ子で、全体の形と1つの中身を同じ画面で行き来したいとき。居場所を空間の位置で覚えてほしい地図・案件の宇宙・マインドマップ・探索の道具。",
+    "why": "段を差し替えるだけのズームでは、親と子の関係が見えない。子が親の中から育つ様子そのものが「この中にこれがある」を伝え、どこにいるかを見失わない。時間ではなく ρ で決めるので、途中で止めても戻しても同じ絵になり、指の動きと絵がずれない。",
+    "avoid": "入れ子が1〜2段だけのとき（開閉や一覧で足りる）。段ごとに別の作りを書くこと（同じ式を再帰で使う）。引く処理を別に作ること。しきい値ちょうどで段が行ったり来たりする作り（enter と exit の差で止める）。離れた枝へ瞬間移動する飛び方（共通の親まで引いてから潜る）。ピンチでしか入れない作り（中身の一覧のボタンとキーを用意する）。",
+    "related": [
+      {
+        "id": "motion-trans-001",
+        "relation": "alternative"
+      },
+      {
+        "id": "info-content-034",
+        "relation": "part-of"
+      },
+      {
+        "id": "info-content-035",
+        "relation": "alternative"
+      }
+    ],
+    "facets": {
+      "page_type": [
+        "dashboard",
+        "saas",
+        "portfolio",
+        "docs"
+      ],
+      "interactive": true,
+      "tone": "expressive",
+      "form": "structure",
+      "intent": "understand"
+    },
+    "references": [
+      {
+        "url": "plugins/zoom-kit/index.html",
+        "note": "見本（架空データ・4段）。計算の正本は plugins/zoom-kit/recursive-zoom.js。ピンチ・ホイール・タップ・一覧・キーで行き来し、パンくずと連続した段の値を出す（クラやん 2026-12-19）"
+      },
+      {
+        "url": "spec/ai/recursive-zoom.md",
+        "note": "このカタログでの決まり（AI 用）。人間用は spec/human/recursive-zoom.html"
+      },
+      {
+        "url": "https://www.cs.umd.edu/projects/hcil/jazz/learn/papers/chi-95-spacescale.pdf",
+        "note": "Furnas & Bederson 1995『Space-Scale Diagrams』：倍率を空間と同じ軸として扱い、ズームの道筋を設計する"
+      },
+      {
+        "url": "https://doi.org/10.1109/INFVIS.2003.1249004",
+        "note": "van Wijk & Nuij 2003『Smooth and Efficient Zooming and Panning』：離れた場所へは引いてから寄る"
+      },
+      {
+        "url": "https://www.cs.umd.edu/projects/hcil/jazz/learn/papers/siggraph-93-origpad.pdf",
+        "note": "Perlin & Fox 1993『Pad』：semantic zooming の原典"
+      }
+    ],
+    "variants": [
+      {
+        "name": "点群・3D（WebGL）",
+        "note": "ρ の代わりに「カメラの距離 ÷ そのノードがちょうど収まる距離」の逆数を使う。ai-brains の Project Universe が元"
+      },
+      {
+        "name": "2D（Canvas・SVG）",
+        "note": "plugins/zoom-kit の見本。描き方は部品に入れず、solve の結果で描く"
       }
     ],
     "status": "review"
