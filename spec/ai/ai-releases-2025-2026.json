@@ -22,7 +22,7 @@
     {"c":"openai","d":"2025-05-16","t":"Codex（クラウド）","k":"code"},
     {"c":"openai","d":"2025-07-17","t":"ChatGPT エージェント","k":"app"},
     {"c":"openai","d":"2025-08-05","t":"gpt-oss","k":"model","n":"オープンウェイト（重みを公開したモデル）","s":"https://help.openai.com/en/articles/9624314-model-release-notes"},
-    {"c":"openai","d":"2025-08-07","t":"GPT-5","k":"model"},
+    {"c":"openai","d":"2025-08-07","t":"GPT-5","k":"model","big":1},
     {"c":"openai","d":"2025-09-15","t":"GPT-5-Codex","k":"code","s":"https://help.openai.com/en/articles/9624314-model-release-notes"},
     {"c":"openai","d":"2025-09-30","t":"Sora 2","k":"media"},
     {"c":"openai","d":"2025-10-21","t":"ChatGPT Atlas","k":"app","n":"ChatGPT入りのブラウザ"},
@@ -74,7 +74,7 @@
     {"c":"anthropic","d":"2026-12-17","t":"Sheets・Whiteboards・Motion","k":"app","n":"正式版に","s":"https://claude.com/changelog"},
 
     {"c":"google","d":"2025-02-05","t":"Gemini 2.0 Flash","k":"model","n":"一般提供","s":"https://ai.google.dev/gemini-api/docs/changelog"},
-    {"c":"google","d":"2025-03-25","t":"Gemini 2.5 Pro","k":"model","n":"試験公開","s":"https://ai.google.dev/gemini-api/docs/changelog"},
+    {"c":"google","d":"2025-03-25","t":"Gemini 2.5 Pro","k":"model","big":1,"n":"試験公開","s":"https://ai.google.dev/gemini-api/docs/changelog"},
     {"c":"google","d":"2025-05-20","t":"Veo 3 / Imagen 4","k":"media","n":"Google I/O で発表"},
     {"c":"google","d":"2025-06-17","t":"Gemini 2.5 一般提供","k":"model","s":"https://ai.google.dev/gemini-api/docs/changelog"},
     {"c":"google","d":"2025-06-25","t":"Gemini CLI","k":"code"},

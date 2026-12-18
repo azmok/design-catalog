@@ -389,6 +389,12 @@
             },
             {
               "name": "Fade"
+            },
+            {
+              "name": "Semantic zoom",
+              "entries": [
+                "motion-trans-001"
+              ]
             }
           ]
         },

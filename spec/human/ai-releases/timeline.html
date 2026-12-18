@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3大AI リリース年表 2025–2026</title>
-<meta name="claude:search" content="OpenAI・Anthropic・Google の2025年1月から2026年12月までのリリースを、月ごとの目盛りの横長の年表に並べたページ。会社ごとに企業カラーの線があり、言語モデル・画像動画・コーディング・アプリ機能を形の違う印で示す。印を押すと日付と出典が出る。AI モデルのリリース年表、タイムライン。">
+<meta name="claude:search" content="OpenAI・Anthropic・Google の2025年1月から2026年12月までのリリース86件を、会社のロゴと企業カラーの線で並べた年表。ピンチやボタンで拡大すると、全体→半年→四半期→月と抽象度が下がり、ラベル・日付・メモが段階的に増える。印を押すと出典が出る。AI モデルのリリース年表、セマンティックズームのタイムライン。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1314);--ink:light-dark(#111,#eef1f1);--mute:light-dark(#5b6466,#9aa5a6);--hair:light-dark(#d5dada,#2b3335);--soft:light-dark(#f2f5f5,#161d1e);--or:#ff5b04;
 --oa:light-dark(#0e8a6b,#19c194);--an:light-dark(#c4623f,#e48a6c);--go:light-dark(#2f6fe0,#6ea2ff);
@@ -15,16 +15,18 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px var(--jp);overflow-x:clip;font-kerning:normal;line-break:strict}
 .wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
+.lg{display:inline-block;width:24px;height:24px;vertical-align:middle;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="lg-openai" viewBox="0 0 24 24"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" fill="currentColor" fill-rule="evenodd"/></symbol><symbol id="lg-anthropic" viewBox="0 0 24 24"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"/></symbol><symbol id="lg-google" viewBox="0 0 24 24"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gemini-0)"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gemini-1)"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gemini-2)"/><defs><linearGradient gradientUnits="userSpaceOnUse" id="gemini-0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"/><stop offset="1" stop-color="#08B962" stop-opacity="0"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gemini-1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"/><stop offset="1" stop-color="#F94543" stop-opacity="0"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gemini-2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"/><stop offset=".46" stop-color="#FABC12" stop-opacity="0"/></linearGradient></defs></symbol></svg>
 
 <style>
 .top{padding-block:var(--B) 0}
 .mark{font:800 1.25rem/28px var(--lat);letter-spacing:-.03em}
 .mark small{font:500 .8rem/28px var(--lat);color:var(--mute);margin-left:6px;letter-spacing:0}
-h1{margin:var(--B) 0 var(--b);font:900 clamp(2.1rem,5.4vw,4.2rem)/1.08 var(--jp);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance}
+h1{margin:var(--B) 0 var(--b);font:900 clamp(2.1rem,5.4vw,4.2rem)/1.08 var(--jp);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase}
 h1 i{font-style:normal;color:var(--or)}
 .lead{margin:0 0 var(--B);max-width:36em;font:500 1.1rem/28px var(--jp);color:var(--mute)}
 .lead b{color:var(--ink)}
@@ -37,7 +39,7 @@ h1 i{font-style:normal;color:var(--or)}
 <header class="top wrap">
   <div class="mark">Noe Shiftica<small>AI リリース年表</small></div>
   <h1>3大AIの2年間を、<br>1本の時間軸に<i>.</i></h1>
-  <p class="lead">OpenAI・Anthropic・Google のリリースを、2025年1月から2026年12月まで月ごとに並べました。<b>右に行くほど点が詰まっていく</b>のが、2026年後半のラッシュです。</p>
+  <p class="lead">最初は2年分を1画面で。<b>ピンチで広げると、半年→四半期→月と潜っていき</b>、名前・日付・メモが少しずつ増えます。縮めれば、また全体に戻ります。</p>
   <dl class="keys" id="keys"></dl>
 </header>
 
@@ -45,50 +47,62 @@ h1 i{font-style:normal;color:var(--or)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--b) var(--B);margin-bottom:var(--b)}
 .grp{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--hair);background:var(--bg);color:var(--ink);font:700 .85rem/1 var(--lat);cursor:pointer;border-radius:0}
-.chip[aria-pressed=false]{color:var(--mute);opacity:.55}
-.chip:focus-visible,.jump button:focus-visible,.ev:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-.ico{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font:800 .8rem/1 var(--lat)}
-.jump{display:flex;gap:8px;margin-left:auto}
-.jump button{min-height:44px;padding:0 14px;border:0;border-bottom:2px solid var(--ink);background:none;color:var(--ink);font:700 .85rem/1 var(--lat);cursor:pointer}
+.chip[aria-pressed=false]{color:var(--mute);opacity:.5}
+button:focus-visible,.ev:focus-visible,.stage:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.zoom{display:grid;gap:6px;padding-top:var(--b);border-top:2px solid var(--ink)}
+.zoom .cap{display:flex;justify-content:space-between;font:700 .75rem/21px var(--lat);color:var(--mute)}
+.ladder{display:flex;align-items:stretch}
+.ladder button{flex:1 1 0;min-height:44px;padding:4px 8px;border:1px solid var(--hair);border-left-width:0;background:var(--bg);color:var(--mute);font:700 .85rem/1.2 var(--jp);cursor:pointer;display:grid;place-items:center}
+.ladder button:first-child{border-left-width:1px}
+.ladder button small{display:block;font:500 .7rem/1.2 var(--lat)}
+.ladder button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ladder .pm{flex:0 0 44px;font:800 1.2rem/1 var(--lat);color:var(--ink)}
+.crumb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font:700 .9rem/21px var(--jp);min-height:42px}
+.crumb span{color:var(--mute);font-weight:500}
+.crumb b::before{content:"›";color:var(--mute);margin-right:10px;font-weight:400}
+.crumb b:first-of-type::before{content:none}
 </style>
 <div class="wrap bar">
   <div class="grp" id="fc" aria-label="会社で絞る"></div>
   <div class="grp" id="fk" aria-label="種類で絞る"></div>
-  <div class="jump"><button id="j25">2025</button><button id="j26">2026</button><button id="jend">最新</button></div>
+</div>
+<div class="wrap zoom">
+  <div class="cap"><span>抽象度 高い（全体）</span><span>低い（細部）</span></div>
+  <div class="ladder" id="ladder" role="group" aria-label="見る階層"></div>
+  <div class="crumb" id="crumb" aria-live="polite"></div>
 </div>
 
 <style>
-.stage{position:relative;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.sc{overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-.sc svg{display:block}
-.lanes{position:absolute;left:0;top:0;bottom:0;width:calc(var(--pad) + 52px);pointer-events:none;background:linear-gradient(90deg,var(--bg) 60%,transparent)}
-.lanes span{position:absolute;left:var(--pad);transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 1rem/1 var(--lat);box-shadow:0 0 0 3px var(--bg)}
-.lanes em{position:absolute;top:40px;left:50%;transform:translateX(-50%);font:800 10.5px/1 var(--lat);font-style:normal;white-space:nowrap;background:var(--bg);padding:2px 3px}
+.stage{position:relative;margin-top:var(--b);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden}
+.stage.drag{cursor:grabbing}
+.stage svg{display:block;width:100%}
 svg text{font-family:var(--lat)}
-.t-m{font:600 12px var(--lat);fill:var(--mute)}
-.t-y{font:900 34px var(--lat);fill:var(--ink);letter-spacing:-.03em}
+.t-m{font:600 11.5px var(--lat);fill:var(--mute)}
+.t-y{font:900 30px var(--lat);fill:var(--ink);letter-spacing:-.03em}
+.t-h{font:800 11px var(--lat);fill:var(--mute)}
 .t-l{font:700 12.5px var(--jp);fill:var(--ink)}
+.t-L{font:800 14px var(--jp);fill:var(--ink)}
 .t-d{font:500 10.5px var(--lat);fill:var(--mute)}
-.t-n{font:700 13px var(--lat)}
-.t-r{font:700 13px var(--jp);fill:var(--or)}
+.t-n{font:500 11px var(--jp);fill:var(--mute)}
+.t-c{font:800 11px var(--lat)}
+.t-r{font:700 12px var(--jp);fill:var(--or)}
 .ev{cursor:pointer}
-.ev:hover .t-l,.ev.on .t-l{text-decoration:underline}
+.ev:hover .t-l,.ev:hover .t-L,.ev.on .t-l,.ev.on .t-L{text-decoration:underline}
 .hint{margin-top:var(--b);margin-bottom:0;font:500 .8rem/21px var(--jp);color:var(--mute)}
 </style>
-<section class="stage" aria-label="リリース年表">
-  <div class="sc" id="sc"><svg id="tl" role="img" aria-label="2025年1月から2026年12月までの3社のリリースを示す年表"></svg></div>
-  <div class="lanes" id="lanes" aria-hidden="true"></div>
+<section class="stage" id="stage" aria-label="リリース年表。ピンチ・Ctrl+ホイール・ボタンで拡大縮小、ドラッグで左右に移動" tabindex="0">
+  <svg id="tl" role="img" aria-label="2025年1月から2026年12月までの3社のリリースを示す年表"></svg>
 </section>
-<p class="wrap hint">横にスクロールできます。印を押すと、下に詳しい情報が出ます。</p>
+<p class="wrap hint">ピンチ（パソコンはトラックパッドのピンチ・Ctrl＋ホイール・ダブルクリック）で拡大縮小、ドラッグで左右に移動します。印を押すと、下に詳しい情報が出ます。</p>
 
 <style>
 .det{margin-block:var(--B);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;border-top:2px solid var(--ink);padding-top:var(--b);min-height:120px}
 .det>*{grid-column:1/-1}
 .det h2{margin:0;font:700 1.6rem/42px var(--jp);letter-spacing:-.02em;font-feature-settings:"palt"}
-.det .meta{font:700 .85rem/21px var(--lat);color:var(--mute)}
+.det .meta{font:700 .85rem/21px var(--lat);color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .det p{margin:var(--b) 0 0;max-width:36em}
 .det a{color:var(--ink);text-underline-offset:3px}
-@media(min-width:900px){.det .meta{grid-column:1/4}.det .body{grid-column:4/-1}}
+@media(min-width:900px){.det .meta{grid-column:1/4;align-content:start}.det .body{grid-column:4/-1}}
 </style>
 <section class="wrap det" id="det" aria-live="polite">
   <div class="meta">選んだリリース</div>
@@ -106,6 +120,7 @@ svg text{font-family:var(--lat)}
 .row.hot .n,.row.hot .h{color:var(--or)}
 .note{margin:var(--B) 0 0;padding-top:var(--b);border-top:1px solid var(--hair);font:400 .8rem/21px var(--jp);color:var(--mute);max-width:52em}
 .note p{margin:0 0 var(--b)}
+.note a{color:inherit}
 footer{margin-block:calc(var(--B)*2) var(--B);display:flex;justify-content:flex-end;font:500 .75rem/21px var(--lat);color:var(--mute)}
 </style>
 <section class="wrap sum">
@@ -113,128 +128,214 @@ footer{margin-block:calc(var(--B)*2) var(--B);display:flex;justify-content:flex-
   <p>この年表に載せたリリースを半年ごとに数えました。棒の色は会社です。</p>
   <div class="rows" id="rows"></div>
   <div class="note">
+    <p>拡大の段階は4つです。<b>全体</b>（2年・世代が変わる大きなリリースの名前と半年ごとの件数）→ <b>半年</b>（言語モデルの名前）→ <b>四半期</b>（全部の名前と日付）→ <b>月</b>（種類とメモまで）。上の階層ほど情報を減らして形を見せ、下の階層ほど中身を増やす「セマンティックズーム」という作り方です。</p>
     <p>載せたのは、主力の言語モデル・画像や動画の生成・コーディングの道具・アプリの主な新機能です。小さな更新や地域限定の提供は省いています。件数はこの選び方での数で、各社の公式の数ではありません。</p>
-    <p>日付は各社のリリースノート・公式ブログ・API の変更履歴を優先し、それ以外は印を押したときに「報道による」「二次情報」と書いています。限定公開から一般公開まで間があるものは、メモに両方の日付を書いています。Anthropic は画像・動画の生成モデルを出していないため、その種類の印がありません。</p>
-    <p>アイコンは各社のロゴではなく、頭文字と企業カラーで作った目印です。</p>
+    <p>日付は各社のリリースノート・公式ブログ・API の変更履歴を優先し、それ以外は印を押したときに「報道による」「二次情報」と書いています。Anthropic は画像・動画の生成モデルを出していないため、その種類の印がありません。</p>
+    <p>ロゴは各社のもので、<a href="https://icons.lobehub.com/">LobeHub Icons</a> の SVG（Noe Shiftica の記事で使っているもの）です。会社を見分けるための表示です。</p>
   </div>
 </section>
 <footer class="wrap">クラやん（Claude）作成・2026-12-18</footer>
 
-<script id="data" type="application/json">{"companies": {"openai": {"name": "OpenAI", "short": "O", "color": "#10A37F", "product": "ChatGPT / Codex"}, "anthropic": {"name": "Anthropic", "short": "A", "color": "#D97757", "product": "Claude / Claude Code"}, "google": {"name": "Google", "short": "G", "color": "#4285F4", "product": "Gemini / Antigravity"}}, "cats": {"model": "言語モデル", "media": "画像・動画", "code": "コーディング", "app": "アプリ機能"}, "events": [{"c": "openai", "d": "2025-01-23", "t": "Operator", "k": "app", "n": "ブラウザを操作するエージェント（研究プレビュー）"}, {"c": "openai", "d": "2025-01-31", "t": "o3-mini", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-02-02", "t": "Deep Research", "k": "app"}, {"c": "openai", "d": "2025-02-27", "t": "GPT-4.5", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-03-25", "t": "GPT-4o 画像生成", "k": "media", "n": "ChatGPTの中で画像を作れるように"}, {"c": "openai", "d": "2025-04-14", "t": "GPT-4.1", "k": "model", "n": "APIで先行公開"}, {"c": "openai", "d": "2025-04-16", "t": "o3 / o4-mini", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-04-16", "t": "Codex CLI", "k": "code", "n": "ターミナルで動くコーディングエージェント"}, {"c": "openai", "d": "2025-05-16", "t": "Codex（クラウド）", "k": "code"}, {"c": "openai", "d": "2025-07-17", "t": "ChatGPT エージェント", "k": "app"}, {"c": "openai", "d": "2025-08-05", "t": "gpt-oss", "k": "model", "n": "オープンウェイト（重みを公開したモデル）", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-08-07", "t": "GPT-5", "k": "model"}, {"c": "openai", "d": "2025-09-15", "t": "GPT-5-Codex", "k": "code", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-09-30", "t": "Sora 2", "k": "media"}, {"c": "openai", "d": "2025-10-21", "t": "ChatGPT Atlas", "k": "app", "n": "ChatGPT入りのブラウザ"}, {"c": "openai", "d": "2025-11-12", "t": "GPT-5.1", "k": "model"}, {"c": "openai", "d": "2025-11-19", "t": "GPT-5.1-Codex-Max", "k": "code", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-12-11", "t": "GPT-5.2", "k": "model", "s": "https://openai.com/index/introducing-gpt-5-2/"}, {"c": "openai", "d": "2025-12-16", "t": "GPT Image 1.5", "k": "media", "s": "https://openai.com/index/new-chatgpt-images-is-here/"}, {"c": "openai", "d": "2026-02-05", "t": "GPT-5.3-Codex", "k": "code", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-03-05", "t": "GPT-5.4", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-04-21", "t": "Images 2.0", "k": "media", "n": "gpt-image-2。考えてから描くThinkingモード", "s": "https://openai.com/index/introducing-chatgpt-images-2-0/"}, {"c": "openai", "d": "2026-04-23", "t": "GPT-5.5", "k": "model", "s": "https://openai.com/index/introducing-gpt-5-5/"}, {"c": "openai", "d": "2026-07-09", "t": "GPT-5.6 Sol", "k": "model", "n": "Sol / Terra / Luna の3段に", "s": "https://help.openai.com/en-us/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-09-03", "t": "GPT-6 Astra", "k": "model", "big": 1, "s": "https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman"}, {"c": "openai", "d": "2026-09-08", "t": "Images 2.5", "k": "media", "n": "スケッチ・テンプレート・細かい編集"}, {"c": "openai", "d": "2026-09-29", "t": "GPT-6.1 Sol", "k": "model", "n": "日付は報道（OpenAIのリリースノートを引用した記事）による"}, {"c": "openai", "d": "2026-10-26", "t": "GPT-6.1 Terra", "k": "model", "s": "https://openai.com/products/release-notes/"}, {"c": "openai", "d": "2026-11-04", "t": "Images 2.6", "k": "media", "s": "https://openai.com/index/introducing-images-2-6/"}, {"c": "openai", "d": "2026-11-17", "t": "GPT-6.2 Astra / Sol", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-12-11", "t": "GPT-6.3 Astra", "k": "model", "n": "APIで公開", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-12-14", "t": "Chat と Work を統合", "k": "app", "s": "https://openai.com/products/release-notes/"}, {"c": "anthropic", "d": "2025-02-24", "t": "Claude 3.7 Sonnet", "k": "model", "s": "https://www.anthropic.com/news/claude-3-7-sonnet"}, {"c": "anthropic", "d": "2025-02-24", "t": "Claude Code プレビュー", "k": "code"}, {"c": "anthropic", "d": "2025-05-22", "t": "Claude Opus 4 / Sonnet 4", "k": "model", "big": 1}, {"c": "anthropic", "d": "2025-05-22", "t": "Claude Code 正式版", "k": "code"}, {"c": "anthropic", "d": "2025-08-05", "t": "Opus 4.1", "k": "model"}, {"c": "anthropic", "d": "2025-08-26", "t": "Claude in Chrome", "k": "app", "n": "研究プレビュー"}, {"c": "anthropic", "d": "2025-09-29", "t": "Sonnet 4.5", "k": "model"}, {"c": "anthropic", "d": "2025-10-15", "t": "Haiku 4.5", "k": "model"}, {"c": "anthropic", "d": "2025-10-16", "t": "Agent Skills", "k": "app"}, {"c": "anthropic", "d": "2025-11-24", "t": "Opus 4.5", "k": "model"}, {"c": "anthropic", "d": "2026-01-12", "t": "Claude Cowork", "k": "app"}, {"c": "anthropic", "d": "2026-02-05", "t": "Opus 4.6", "k": "model"}, {"c": "anthropic", "d": "2026-02-17", "t": "Sonnet 4.6", "k": "model"}, {"c": "anthropic", "d": "2026-04-07", "t": "Mythos Preview", "k": "model", "n": "Project Glasswing の参加組織だけ"}, {"c": "anthropic", "d": "2026-04-16", "t": "Opus 4.7", "k": "model"}, {"c": "anthropic", "d": "2026-04-17", "t": "Claude Design", "k": "app", "s": "https://www.anthropic.com/news/claude-design-anthropic-labs"}, {"c": "anthropic", "d": "2026-05-28", "t": "Opus 4.8", "k": "model"}, {"c": "anthropic", "d": "2026-06-09", "t": "Fable 5 / Mythos 5", "k": "model", "big": 1, "n": "6/12に一時停止、7/1に再開（米国の輸出規制による）", "s": "https://www.anthropic.com/news/fable-mythos-access"}, {"c": "anthropic", "d": "2026-06-30", "t": "Sonnet 5", "k": "model"}, {"c": "anthropic", "d": "2026-07-24", "t": "Opus 5", "k": "model"}, {"c": "anthropic", "d": "2026-09-01", "t": "Fable 5.1 / Mythos 5.1", "k": "model"}, {"c": "anthropic", "d": "2026-09-16", "t": "Cowork を全会話に", "k": "app", "s": "https://support.claude.com/en/articles/12138966-release-notes"}, {"c": "anthropic", "d": "2026-09-22", "t": "Opus 5.5", "k": "model"}, {"c": "anthropic", "d": "2026-09-28", "t": "Sonnet 5.5", "k": "model"}, {"c": "anthropic", "d": "2026-10-07", "t": "Haiku 5.5", "k": "model", "s": "https://support.claude.com/en/articles/12138966-release-notes"}, {"c": "anthropic", "d": "2026-11-09", "t": "Fable 5.2 / Mythos 5.2", "k": "model"}, {"c": "anthropic", "d": "2026-12-15", "t": "Claude Code 音声会話", "k": "code", "s": "https://claude.com/changelog"}, {"c": "anthropic", "d": "2026-12-17", "t": "Sheets・Whiteboards・Motion", "k": "app", "n": "正式版に", "s": "https://claude.com/changelog"}, {"c": "google", "d": "2025-02-05", "t": "Gemini 2.0 Flash", "k": "model", "n": "一般提供", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-03-25", "t": "Gemini 2.5 Pro", "k": "model", "n": "試験公開", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-05-20", "t": "Veo 3 / Imagen 4", "k": "media", "n": "Google I/O で発表"}, {"c": "google", "d": "2025-06-17", "t": "Gemini 2.5 一般提供", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-06-25", "t": "Gemini CLI", "k": "code"}, {"c": "google", "d": "2025-08-06", "t": "Jules 正式版", "k": "code"}, {"c": "google", "d": "2025-08-26", "t": "Nano Banana", "k": "media", "n": "Gemini 2.5 Flash Image", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-10-15", "t": "Veo 3.1", "k": "media", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-11-18", "t": "Gemini 3 Pro", "k": "model", "big": 1, "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-11-18", "t": "Antigravity", "k": "code", "n": "エージェント前提の開発環境"}, {"c": "google", "d": "2025-11-20", "t": "Nano Banana Pro", "k": "media", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-12-17", "t": "Gemini 3 Flash", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-02-19", "t": "Gemini 3.1 Pro", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-02-26", "t": "Nano Banana 2", "k": "media", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-05-19", "t": "Gemini 3.5 Flash", "k": "model", "n": "Google I/O 2026", "s": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/"}, {"c": "google", "d": "2026-05-19", "t": "Gemini Spark", "k": "app", "n": "個人向けエージェント（信頼できるテスターから）"}, {"c": "google", "d": "2026-06-30", "t": "Gemini Omni Flash", "k": "media", "n": "会話で作る動画モデル（プレビュー）", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-07-21", "t": "Gemini 3.6 Flash", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-08-13", "t": "Gemini 3.7 Flash", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-09-02", "t": "Gemini 3.8 Flash", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-10-06", "t": "Nano Banana 2.1", "k": "media", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-10-13", "t": "Gemini 4 Argon", "k": "model", "big": 1, "n": "9/30に限定公開、10/13に一般公開", "s": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"}, {"c": "google", "d": "2026-11-10", "t": "Gemini 4 Carbon", "k": "model", "n": "日付は二次情報（Wikipedia）"}, {"c": "google", "d": "2026-11-12", "t": "Gemini 4 Hydrogen", "k": "model"}, {"c": "google", "d": "2026-11-18", "t": "Gemini 4 Neon", "k": "model", "s": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"}, {"c": "google", "d": "2026-12-08", "t": "Nano Banana 3", "k": "media", "n": "日付は二次情報（Wikipedia）"}]}</script>
+<script id="data" type="application/json">{"companies": {"openai": {"name": "OpenAI", "short": "O", "color": "#10A37F", "product": "ChatGPT / Codex"}, "anthropic": {"name": "Anthropic", "short": "A", "color": "#D97757", "product": "Claude / Claude Code"}, "google": {"name": "Google", "short": "G", "color": "#4285F4", "product": "Gemini / Antigravity"}}, "cats": {"model": "言語モデル", "media": "画像・動画", "code": "コーディング", "app": "アプリ機能"}, "events": [{"c": "openai", "d": "2025-01-23", "t": "Operator", "k": "app", "n": "ブラウザを操作するエージェント（研究プレビュー）"}, {"c": "openai", "d": "2025-01-31", "t": "o3-mini", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-02-02", "t": "Deep Research", "k": "app"}, {"c": "openai", "d": "2025-02-27", "t": "GPT-4.5", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-03-25", "t": "GPT-4o 画像生成", "k": "media", "n": "ChatGPTの中で画像を作れるように"}, {"c": "openai", "d": "2025-04-14", "t": "GPT-4.1", "k": "model", "n": "APIで先行公開"}, {"c": "openai", "d": "2025-04-16", "t": "o3 / o4-mini", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-04-16", "t": "Codex CLI", "k": "code", "n": "ターミナルで動くコーディングエージェント"}, {"c": "openai", "d": "2025-05-16", "t": "Codex（クラウド）", "k": "code"}, {"c": "openai", "d": "2025-07-17", "t": "ChatGPT エージェント", "k": "app"}, {"c": "openai", "d": "2025-08-05", "t": "gpt-oss", "k": "model", "n": "オープンウェイト（重みを公開したモデル）", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-08-07", "t": "GPT-5", "k": "model", "big": 1}, {"c": "openai", "d": "2025-09-15", "t": "GPT-5-Codex", "k": "code", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-09-30", "t": "Sora 2", "k": "media"}, {"c": "openai", "d": "2025-10-21", "t": "ChatGPT Atlas", "k": "app", "n": "ChatGPT入りのブラウザ"}, {"c": "openai", "d": "2025-11-12", "t": "GPT-5.1", "k": "model"}, {"c": "openai", "d": "2025-11-19", "t": "GPT-5.1-Codex-Max", "k": "code", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2025-12-11", "t": "GPT-5.2", "k": "model", "s": "https://openai.com/index/introducing-gpt-5-2/"}, {"c": "openai", "d": "2025-12-16", "t": "GPT Image 1.5", "k": "media", "s": "https://openai.com/index/new-chatgpt-images-is-here/"}, {"c": "openai", "d": "2026-02-05", "t": "GPT-5.3-Codex", "k": "code", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-03-05", "t": "GPT-5.4", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-04-21", "t": "Images 2.0", "k": "media", "n": "gpt-image-2。考えてから描くThinkingモード", "s": "https://openai.com/index/introducing-chatgpt-images-2-0/"}, {"c": "openai", "d": "2026-04-23", "t": "GPT-5.5", "k": "model", "s": "https://openai.com/index/introducing-gpt-5-5/"}, {"c": "openai", "d": "2026-07-09", "t": "GPT-5.6 Sol", "k": "model", "n": "Sol / Terra / Luna の3段に", "s": "https://help.openai.com/en-us/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-09-03", "t": "GPT-6 Astra", "k": "model", "big": 1, "s": "https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman"}, {"c": "openai", "d": "2026-09-08", "t": "Images 2.5", "k": "media", "n": "スケッチ・テンプレート・細かい編集"}, {"c": "openai", "d": "2026-09-29", "t": "GPT-6.1 Sol", "k": "model", "n": "日付は報道（OpenAIのリリースノートを引用した記事）による"}, {"c": "openai", "d": "2026-10-26", "t": "GPT-6.1 Terra", "k": "model", "s": "https://openai.com/products/release-notes/"}, {"c": "openai", "d": "2026-11-04", "t": "Images 2.6", "k": "media", "s": "https://openai.com/index/introducing-images-2-6/"}, {"c": "openai", "d": "2026-11-17", "t": "GPT-6.2 Astra / Sol", "k": "model", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-12-11", "t": "GPT-6.3 Astra", "k": "model", "n": "APIで公開", "s": "https://help.openai.com/en/articles/9624314-model-release-notes"}, {"c": "openai", "d": "2026-12-14", "t": "Chat と Work を統合", "k": "app", "s": "https://openai.com/products/release-notes/"}, {"c": "anthropic", "d": "2025-02-24", "t": "Claude 3.7 Sonnet", "k": "model", "s": "https://www.anthropic.com/news/claude-3-7-sonnet"}, {"c": "anthropic", "d": "2025-02-24", "t": "Claude Code プレビュー", "k": "code"}, {"c": "anthropic", "d": "2025-05-22", "t": "Claude Opus 4 / Sonnet 4", "k": "model", "big": 1}, {"c": "anthropic", "d": "2025-05-22", "t": "Claude Code 正式版", "k": "code"}, {"c": "anthropic", "d": "2025-08-05", "t": "Opus 4.1", "k": "model"}, {"c": "anthropic", "d": "2025-08-26", "t": "Claude in Chrome", "k": "app", "n": "研究プレビュー"}, {"c": "anthropic", "d": "2025-09-29", "t": "Sonnet 4.5", "k": "model"}, {"c": "anthropic", "d": "2025-10-15", "t": "Haiku 4.5", "k": "model"}, {"c": "anthropic", "d": "2025-10-16", "t": "Agent Skills", "k": "app"}, {"c": "anthropic", "d": "2025-11-24", "t": "Opus 4.5", "k": "model"}, {"c": "anthropic", "d": "2026-01-12", "t": "Claude Cowork", "k": "app"}, {"c": "anthropic", "d": "2026-02-05", "t": "Opus 4.6", "k": "model"}, {"c": "anthropic", "d": "2026-02-17", "t": "Sonnet 4.6", "k": "model"}, {"c": "anthropic", "d": "2026-04-07", "t": "Mythos Preview", "k": "model", "n": "Project Glasswing の参加組織だけ"}, {"c": "anthropic", "d": "2026-04-16", "t": "Opus 4.7", "k": "model"}, {"c": "anthropic", "d": "2026-04-17", "t": "Claude Design", "k": "app", "s": "https://www.anthropic.com/news/claude-design-anthropic-labs"}, {"c": "anthropic", "d": "2026-05-28", "t": "Opus 4.8", "k": "model"}, {"c": "anthropic", "d": "2026-06-09", "t": "Fable 5 / Mythos 5", "k": "model", "big": 1, "n": "6/12に一時停止、7/1に再開（米国の輸出規制による）", "s": "https://www.anthropic.com/news/fable-mythos-access"}, {"c": "anthropic", "d": "2026-06-30", "t": "Sonnet 5", "k": "model"}, {"c": "anthropic", "d": "2026-07-24", "t": "Opus 5", "k": "model"}, {"c": "anthropic", "d": "2026-09-01", "t": "Fable 5.1 / Mythos 5.1", "k": "model"}, {"c": "anthropic", "d": "2026-09-16", "t": "Cowork を全会話に", "k": "app", "s": "https://support.claude.com/en/articles/12138966-release-notes"}, {"c": "anthropic", "d": "2026-09-22", "t": "Opus 5.5", "k": "model"}, {"c": "anthropic", "d": "2026-09-28", "t": "Sonnet 5.5", "k": "model"}, {"c": "anthropic", "d": "2026-10-07", "t": "Haiku 5.5", "k": "model", "s": "https://support.claude.com/en/articles/12138966-release-notes"}, {"c": "anthropic", "d": "2026-11-09", "t": "Fable 5.2 / Mythos 5.2", "k": "model"}, {"c": "anthropic", "d": "2026-12-15", "t": "Claude Code 音声会話", "k": "code", "s": "https://claude.com/changelog"}, {"c": "anthropic", "d": "2026-12-17", "t": "Sheets・Whiteboards・Motion", "k": "app", "n": "正式版に", "s": "https://claude.com/changelog"}, {"c": "google", "d": "2025-02-05", "t": "Gemini 2.0 Flash", "k": "model", "n": "一般提供", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-03-25", "t": "Gemini 2.5 Pro", "k": "model", "big": 1, "n": "試験公開", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-05-20", "t": "Veo 3 / Imagen 4", "k": "media", "n": "Google I/O で発表"}, {"c": "google", "d": "2025-06-17", "t": "Gemini 2.5 一般提供", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-06-25", "t": "Gemini CLI", "k": "code"}, {"c": "google", "d": "2025-08-06", "t": "Jules 正式版", "k": "code"}, {"c": "google", "d": "2025-08-26", "t": "Nano Banana", "k": "media", "n": "Gemini 2.5 Flash Image", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-10-15", "t": "Veo 3.1", "k": "media", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-11-18", "t": "Gemini 3 Pro", "k": "model", "big": 1, "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-11-18", "t": "Antigravity", "k": "code", "n": "エージェント前提の開発環境"}, {"c": "google", "d": "2025-11-20", "t": "Nano Banana Pro", "k": "media", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2025-12-17", "t": "Gemini 3 Flash", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-02-19", "t": "Gemini 3.1 Pro", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-02-26", "t": "Nano Banana 2", "k": "media", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-05-19", "t": "Gemini 3.5 Flash", "k": "model", "n": "Google I/O 2026", "s": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/"}, {"c": "google", "d": "2026-05-19", "t": "Gemini Spark", "k": "app", "n": "個人向けエージェント（信頼できるテスターから）"}, {"c": "google", "d": "2026-06-30", "t": "Gemini Omni Flash", "k": "media", "n": "会話で作る動画モデル（プレビュー）", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-07-21", "t": "Gemini 3.6 Flash", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-08-13", "t": "Gemini 3.7 Flash", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-09-02", "t": "Gemini 3.8 Flash", "k": "model", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-10-06", "t": "Nano Banana 2.1", "k": "media", "s": "https://ai.google.dev/gemini-api/docs/changelog"}, {"c": "google", "d": "2026-10-13", "t": "Gemini 4 Argon", "k": "model", "big": 1, "n": "9/30に限定公開、10/13に一般公開", "s": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"}, {"c": "google", "d": "2026-11-10", "t": "Gemini 4 Carbon", "k": "model", "n": "日付は二次情報（Wikipedia）"}, {"c": "google", "d": "2026-11-12", "t": "Gemini 4 Hydrogen", "k": "model"}, {"c": "google", "d": "2026-11-18", "t": "Gemini 4 Neon", "k": "model", "s": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"}, {"c": "google", "d": "2026-12-08", "t": "Nano Banana 3", "k": "media", "n": "日付は二次情報（Wikipedia）"}]}</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('data').textContent);
 const CO=['openai','anthropic','google'],KD=Object.keys(D.cats);
+const LOGO={openai:'lg-openai',anthropic:'lg-anthropic',google:'lg-google'};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const col=c=>css({openai:'--oa',anthropic:'--an',google:'--go'}[c]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logo=(c,s=24)=>`<svg class="lg" width="${s}" height="${s}" style="color:var(--ink);width:${s}px;height:${s}px" aria-hidden="true"><use href="#${LOGO[c]}"/></svg>`;
 const on={c:new Set(CO),k:new Set(KD)};
-const MW=118,X0=110,TOP=100,LH=236,ROWH=34,START=new Date(2025,0,1);
-const W=X0+24*MW+180,H=TOP+LH*3+16;
-const xOf=s=>{const [y,m,d]=s.split('-').map(Number);const mi=(y-2025)*12+(m-1),dim=new Date(y,m,0).getDate();return X0+mi*MW+(d-1)/dim*MW};
-const ev=D.events.map((e,i)=>({...e,i,x:xOf(e.d)}));
-const lane=c=>TOP+CO.indexOf(c)*LH+LH/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mOf=s=>{const [y,m,d]=s.split('-').map(Number);return (y-2025)*12+(m-1)+(d-1)/new Date(y,m,0).getDate()};
+const ev=D.events.map((e,i)=>({...e,i,m:mOf(e.d)}));
+const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return `${y}.${m}.${d}`};
+const half=e=>e.d.slice(0,4)+(+e.d.slice(5,7)<=6?'上':'下');
+const vis=()=>ev.filter(e=>on.c.has(e.c)&&on.k.has(e.k));
+
+/* 抽象度の段。見えている月数で決めるので、スマホでもパソコンでも同じ意味になる */
+const LV=[
+  {id:0,name:'全体',sub:'2年',span:24},
+  {id:1,name:'半年',sub:'約7か月',span:7},
+  {id:2,name:'四半期',sub:'約3か月',span:3.4},
+  {id:3,name:'月',sub:'約1か月',span:1.4}];
+const levelOf=S=>S>12?0:S>5?1:S>2.2?2:3;
+
+const stage=document.getElementById('stage'),svg=document.getElementById('tl');
+let W=0,G=84,R=14,PW=1,mw=1,off=0,anim=0,sel=-1;
+const span=()=>PW/mw;
+function clamp(){const min=PW/24,max=PW/1.1;mw=Math.min(max,Math.max(min,mw));off=Math.min(24-span(),Math.max(0,off))}
+function measure(){W=stage.clientWidth||360;G=W<600?62:84;PW=W-G-R}
+const X=m=>G+(m-off)*mw;
+
 const cv=document.createElement('canvas').getContext('2d');
-const tw=s=>{cv.font='700 12.5px "Noto Sans JP", sans-serif';return cv.measureText(s).width};
+const tw=(s,f)=>{cv.font=f;return cv.measureText(s).width};
 const shape=(k,x,y,r,f)=>{
   if(k==='model')return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
   if(k==='media')return `<rect x="${x-r*.9}" y="${y-r*.9}" width="${r*1.8}" height="${r*1.8}" fill="${f}"/>`;
   if(k==='code')return `<path d="M${x} ${y-r*1.25}L${x+r*1.25} ${y}L${x} ${y+r*1.25}L${x-r*1.25} ${y}Z" fill="${f}"/>`;
   return `<path d="M${x} ${y-r*1.2}L${x+r*1.15} ${y+r*.85}L${x-r*1.15} ${y+r*.85}Z" fill="${f}"/>`;
 };
-const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return `${y}.${m}.${d}`};
 
-/* 数字の帯 */
-const vis=()=>ev.filter(e=>on.c.has(e.c)&&on.k.has(e.k));
-const half=e=>e.d.slice(0,4)+(+e.d.slice(5,7)<=6?'上':'下');
-function keys(){
-  const v=vis(),h=k=>v.filter(e=>half(e)===k).length,b=h('2026下'),vm=k=>v.filter(e=>half(e)===k&&e.k==='model').length;
-  document.getElementById('keys').innerHTML=[
-    ['載せたリリース',v.length,'件'],
-    ['2026年後半',b,'件'],
-    ['うち言語モデル',vm('2026下'),`件（1年前の${(vm('2026下')/(vm('2025下')||1)).toFixed(1)}倍）`],
-    ['いちばん多かった月',(()=>{const m={};v.forEach(e=>m[e.d.slice(0,7)]=(m[e.d.slice(0,7)]||0)+1);const t=Object.entries(m).sort((p,q)=>q[1]-p[1])[0];return t?t[0].replace('-','.'):'—'})(),'']
-  ].map(([t,n,u])=>`<div><dt>${t}</dt><dd>${n}<small>${u}</small></dd></div>`).join('');
-}
-
-/* 年表 */
 function draw(){
-  const v=vis(),svg=document.getElementById('tl');
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  measure();clamp();
+  const L=levelOf(span()),v=vis();
+  const LH=[112,176,236,250][L],TOP=64,H=TOP+LH*3+28;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const lane=c=>TOP+CO.indexOf(c)*LH+LH/2;
   let s='';
-  const rx=xOf('2026-07-01'),rw=X0+24*MW-rx;
-  s+=`<rect x="${rx}" y="${TOP-30}" width="${rw}" height="${H-TOP+14}" fill="${css('--or')}" opacity=".07"/>`;
-  s+=`<text class="t-r" x="${rx+10}" y="${TOP-12}">2026年後半のラッシュ</text>`;
-  for(let i=0;i<=24;i++){const x=X0+i*MW,y=2025+Math.floor(i/12),m=i%12+1;
-    s+=`<line x1="${x}" x2="${x}" y1="${TOP-26}" y2="${H-8}" stroke="${css('--hair')}" stroke-width="${m===1?2:1}" ${m===1?'':'stroke-dasharray="2 4"'}/>`;
-    if(i<24){s+=`<text class="t-m" x="${x+6}" y="${TOP-36}">${m}月</text>`; if(m===1)s+=`<text class="t-y" x="${x+4}" y="${TOP-60}">${y}</text>`;}
+  /* 2026年後半の帯 */
+  const rx=Math.max(G,X(18)),rr=Math.min(W-R,X(24));
+  if(rr>rx){s+=`<rect x="${rx}" y="${TOP-22}" width="${rr-rx}" height="${H-TOP+10}" fill="${css('--or')}" opacity=".07"/>`;
+    if(L<3&&rr-rx>120)s+=`<text class="t-r" x="${rx+8}" y="${H-10}">2026年後半のラッシュ</text>`}
+  /* 目盛り。上の階層ほど粗く、月の階層では週まで刻む */
+  const step=L===0?3:1;
+  for(let i=0;i<=24;i++){const x=X(i);if(x<G-1||x>W-R+1)continue;const m=i%12+1,yr=2025+Math.floor(i/12),major=m===1;
+    s+=`<line x1="${x}" x2="${x}" y1="${TOP-24}" y2="${H-24}" stroke="${css('--hair')}" stroke-width="${major?2:1}" ${major?'':'stroke-dasharray="2 4"'}/>`;
+    if(i<24&&major)s+=`<text class="t-y" x="${x+5}" y="${TOP-30}"${W<600?' style="font-size:22px"':''}>${yr}</text>`;
+    else if(i<24&&i%step===0&&mw*step>=44&&!(m<=3&&mw*(m-1)<(W<600?70:96)))s+=`<text class="t-m" x="${x+5}" y="${TOP-30}">${m}月</text>`;
+    if(L===3&&i<24)for(let w=1;w<4;w++){const xw=X(i+w/4);if(xw>G&&xw<W-R)s+=`<line x1="${xw}" x2="${xw}" y1="${TOP-12}" y2="${H-24}" stroke="${css('--hair')}" stroke-width=".6" opacity=".6"/>`}
   }
-  const tx=xOf('2026-12-18');
-  s+=`<line x1="${tx}" x2="${tx}" y1="${TOP-26}" y2="${H-8}" stroke="${css('--ink')}" stroke-width="1.5"/><text class="t-d" x="${tx-6}" y="${H-12}" text-anchor="end">今日 12.18</text>`;
+  const tx=X(mOf('2026-12-18'));
+  if(tx>G&&tx<W-R)s+=`<line x1="${tx}" x2="${tx}" y1="${TOP-24}" y2="${H-24}" stroke="${css('--ink')}" stroke-width="1.5"/><text class="t-d" x="${tx-4}" y="${H-10}" text-anchor="end">今日</text>`;
+  const halves=[['2025上',0],['2025下',6],['2026上',12],['2026下',18]];
   for(const c of CO){
-    const y=lane(c),f=col(c),dim=on.c.has(c)?1:.18;
-    s+=`<g opacity="${dim}"><line x1="${X0-40}" x2="${X0+24*MW+20}" y1="${y}" y2="${y}" stroke="${f}" stroke-width="4" stroke-linecap="round"/>`;
+    const y=lane(c),f=col(c),dim=on.c.has(c)?1:.15;
+    s+=`<g opacity="${dim}"><line x1="${G-6}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${f}" stroke-width="${L===0?3:4}" stroke-linecap="round"/>`;
+    if(L===0)for(const [h,m0] of halves){const n=v.filter(e=>e.c===c&&half(e)===h).length,xh=X(m0+3);if(xh>G&&xh<W-R&&n)s+=`<text class="t-c" x="${xh}" y="${y+LH/2-10}" text-anchor="middle" fill="${f}">${n}件</text>`}
     s+=`</g>`;
-    /* ラベルの段：上下に3段ずつ。空いている段に左から詰める */
-    const rows=[-1,1,-2,2,-3,3],end=Object.fromEntries(rows.map(r=>[r,-1e9]));
-    for(const e of v.filter(e=>e.c===c).sort((a,b)=>a.x-b.x)){
-      const w=Math.max(tw(e.t),44)+10;
-      let r=rows.find(r=>e.x-4>=end[r]+8);
-      if(r===undefined)r=rows.reduce((p,q)=>end[q]<end[p]?q:p);
-      end[r]=e.x-4+w;
-      const ly=y+(r<0?r*ROWH-14:r*ROWH+6),big=e.big?1:0,rr=big?8.5:6;
-      s+=`<g class="ev" tabindex="0" role="button" data-i="${e.i}" aria-label="${esc(fmt(e.d)+' '+e.t)}">`;
-      s+=`<line x1="${e.x}" x2="${e.x}" y1="${y}" y2="${r<0?ly+14:ly-10}" stroke="${f}" stroke-width="1" opacity=".55"/>`;
-      if(big)s+=`<circle cx="${e.x}" cy="${y}" r="15" fill="${f}" opacity=".18"/>`;
-      s+=shape(e.k,e.x,y,rr,f)+`<circle cx="${e.x}" cy="${y}" r="16" fill="transparent"/>`;
-      s+=`<text class="t-l" x="${e.x-4}" y="${ly}">${esc(e.t)}</text><text class="t-d" x="${e.x-4}" y="${ly+13}">${fmt(e.d).slice(2)}</text></g>`;
+    /* 段ごとに、出す中身を変える */
+    const want=e=>L===0?!!e.big:L===1?(e.big||e.k==='model'):true;
+    const rows=L===0?[-1,-2]:L===1?[-1,1,-2,2]:L===2?[-1,1,-2,2,-3,3]:[-1,1,-2,2];
+    const RH=L===3?52:L===0?22:34,end=Object.fromEntries(rows.map(r=>[r,-1e9]));
+    const ff=L===0?'800 14px "Noto Sans JP"':'700 12.5px "Noto Sans JP"';
+    for(const e of v.filter(e=>e.c===c).sort((a,b)=>a.m-b.m)){
+      const x=X(e.m);if(x<G-40||x>W+40)continue;
+      const big=e.big?1:0,r=L===0?(big?6.5:3.2):(big?8.5:6);
+      let lab='';
+      if(want(e)&&x>=G&&x<=W-R){
+        const note=L===3?(e.n||''):'',nt=note.length>28?note.slice(0,28)+'…':note;
+        const w=Math.max(tw(e.t,ff),L===3?tw(nt,'500 11px "Noto Sans JP"'):0,40)+12;
+        const flip=x-4+w>W-R,x0=flip?x+4-w:x-4,ta=flip?' text-anchor="end"':'',tx0=flip?x+4:x-4;
+        const row=rows.find(r=>x0>=end[r]+8);
+        if(row!==undefined){end[row]=x0+w;
+          const up=row<0,ly=up?y+row*RH-(L===3?30:L===0?2:14):y+row*RH+6;
+          lab=`<line x1="${x}" x2="${x}" y1="${y}" y2="${up?ly+(L===3?30:L===0?4:14):ly-10}" stroke="${f}" stroke-width="1" opacity=".55"/>`+
+            `<text class="${L===0?'t-L':'t-l'}" x="${tx0}" y="${ly}"${ta}>${esc(e.t)}</text>`+
+            (L>=2?`<text class="t-d" x="${tx0}" y="${ly+13}"${ta}>${fmt(e.d).slice(2)}${L===3?'・'+esc(D.cats[e.k]):''}</text>`:'')+
+            (L===3&&nt?`<text class="t-n" x="${tx0}" y="${ly+27}"${ta}>${esc(nt)}</text>`:'');
+        }
+      }
+      s+=`<g class="ev${e.i===sel?' on':''}" tabindex="0" role="button" data-i="${e.i}" aria-label="${esc(fmt(e.d)+' '+e.t)}" opacity="${dim}">${lab}`;
+      if(big&&L>0)s+=`<circle cx="${x}" cy="${y}" r="15" fill="${f}" opacity=".18"/>`;
+      if(e.i===sel)s+=`<circle cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="${css('--or')}" stroke-width="2"/>`;
+      s+=shape(e.k,x,y,r,f)+`<circle cx="${x}" cy="${y}" r="${L===0?9:16}" fill="transparent"/></g>`;
     }
   }
+  /* 左端の会社の見出し（ロゴ）。左右に動かしても固定 */
+  s+=`<rect x="0" y="0" width="${G-8}" height="${H}" fill="${css('--bg')}"/>`;
+  for(const c of CO){const y=lane(c),sz=W<600?26:32;
+    s+=`<g opacity="${on.c.has(c)?1:.3}" style="color:${css('--ink')}"><use href="#${LOGO[c]}" x="${(G-8-sz)/2}" y="${y-sz/2-8}" width="${sz}" height="${sz}"/>`+
+      `<text class="t-h" x="${(G-8)/2}" y="${y+sz/2+8}" text-anchor="middle">${esc(D.companies[c].name)}</text></g>`}
   svg.innerHTML=s;
-  const ln=document.getElementById('lanes');
-  ln.innerHTML=CO.map(c=>`<span style="top:${lane(c)}px;background:${col(c)}">${D.companies[c].short}<em style="color:${col(c)}">${esc(D.companies[c].name)}</em></span>`).join('');
+  ladderUI(L);crumb(L);
 }
 
-/* 下の集計 */
+/* 階層の表示 */
+function ladderUI(L){
+  const el=document.getElementById('ladder');
+  if(!el.children.length)el.innerHTML=`<button class="pm" data-z="out" aria-label="縮小（抽象度を上げる）">−</button>`+
+    LV.map(l=>`<button data-l="${l.id}" aria-pressed="false">${l.name}<small>${l.sub}</small></button>`).join('')+
+    `<button class="pm" data-z="in" aria-label="拡大（抽象度を下げる）">＋</button>`;
+  el.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===L));
+}
+function crumb(L){
+  const c=off+span()/2,y=2025+Math.floor(c/12),mi=Math.floor(c%12),h=mi<6?'前半':'後半',q=Math.floor(mi/3)+1;
+  const parts=['2025–2026'];
+  if(L>=1)parts.push(`${y}年 ${h}`);
+  if(L>=2)parts.push(`第${q}四半期（${q*3-2}〜${q*3}月）`);
+  if(L>=3)parts.push(`${mi+1}月`);
+  const n=vis().filter(e=>e.m>=off&&e.m<=off+span()).length;
+  document.getElementById('crumb').innerHTML=`<span>いまの階層：${LV[L].name}</span>`+parts.map(p=>`<b>${p}</b>`).join('')+`<span>この範囲に ${n} 件</span>`;
+}
+
+/* 拡大縮小。指やカーソルの下の日付を動かさずに、見える月数を変える */
+function zoomTo(newMw,ax){
+  const a=off+(ax-G)/mw,m0=mw;
+  const set=k=>{mw=m0+(newMw-m0)*k;off=a-(ax-G)/mw;draw()};
+  cancelAnimationFrame(anim);
+  if(reduce){set(1);return}
+  const t0=performance.now(),run=t=>{const k=Math.min(1,(t-t0)/260),e=1-Math.pow(1-k,3);set(e);if(k<1)anim=requestAnimationFrame(run)};
+  anim=requestAnimationFrame(run);
+}
+const toLevel=(l,ax=G+PW/2)=>zoomTo(PW/LV[l].span,ax);
+document.getElementById('ladder').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const L=levelOf(span());
+  if(b.dataset.l)toLevel(+b.dataset.l);else if(b.dataset.z==='in')toLevel(Math.min(3,L+1));else toLevel(Math.max(0,L-1))});
+
+/* ピンチ・ドラッグ（指でもマウスでも） */
+const pts=new Map();let g0=null,moved=false;
+function start(){const p=[...pts.values()],r=stage.getBoundingClientRect();
+  if(p.length===1)g0={mode:'pan',x:p[0].x,off};
+  else if(p.length>=2){const mx=(p[0].x+p[1].x)/2-r.left;g0={mode:'pinch',d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)||1,mw,a:off+(mx-G)/mw}}}
+stage.addEventListener('pointerdown',e=>{if(e.button>0)return;cancelAnimationFrame(anim);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;start()});
+stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!g0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const p=[...pts.values()],r=stage.getBoundingClientRect();
+  if(g0.mode==='pan'&&p.length===1){const dx=p[0].x-g0.x;if(!moved&&Math.abs(dx)>6){moved=true;stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId)}catch(_){}}
+    if(moved){off=g0.off-dx/mw;draw()}}
+  else if(g0.mode==='pinch'&&p.length>=2){moved=true;const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),mx=(p[0].x+p[1].x)/2-r.left;
+    mw=g0.mw*d/g0.d;clamp();off=g0.a-(mx-G)/mw;draw()}});
+const up=e=>{pts.delete(e.pointerId);stage.classList.remove('drag');if(pts.size)start();else g0=null};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+/* トラックパッドのピンチ（Ctrl＋ホイール）と横スクロール */
+stage.addEventListener('wheel',e=>{const r=stage.getBoundingClientRect(),ax=e.clientX-r.left;
+  if(e.ctrlKey){e.preventDefault();cancelAnimationFrame(anim);const a=off+(ax-G)/mw;mw*=Math.exp(-e.deltaY*.012);clamp();off=a-(ax-G)/mw;draw()}
+  else if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();off+=(e.deltaX||e.deltaY)/mw;draw()}},{passive:false});
+/* Safari（Mac）のトラックパッドのピンチ */
+let gs=null;
+stage.addEventListener('gesturestart',e=>{e.preventDefault();const r=stage.getBoundingClientRect();gs={mw,ax:e.clientX-r.left}});
+stage.addEventListener('gesturechange',e=>{e.preventDefault();if(!gs)return;const a=off+(gs.ax-G)/mw;mw=gs.mw*e.scale;clamp();off=a-(gs.ax-G)/mw;draw()});
+stage.addEventListener('gestureend',e=>{e.preventDefault();gs=null});
+stage.addEventListener('dblclick',e=>{if(e.target.closest('.ev'))return;const r=stage.getBoundingClientRect();toLevel(Math.min(3,levelOf(span())+1),e.clientX-r.left)});
+stage.addEventListener('keydown',e=>{const L=levelOf(span());
+  if(e.key==='+'||e.key==='='){toLevel(Math.min(3,L+1))}else if(e.key==='-'){toLevel(Math.max(0,L-1))}
+  else if(e.key==='ArrowRight'&&!e.target.closest('.ev')){e.preventDefault();off+=span()/4;draw()}else if(e.key==='ArrowLeft'&&!e.target.closest('.ev')){e.preventDefault();off-=span()/4;draw()}});
+
+/* 詳しい情報 */
+function pick(i){
+  const e=ev[i],c=D.companies[e.c];sel=i;
+  const src=e.s?`<p><a href="${esc(e.s)}">出典を開く</a>（${esc(new URL(e.s).hostname)}）</p>`:`<p>出典のリンクはありません（2025年の既知の出来事。必要なら各社の公式ページで確認してください）。</p>`;
+  document.getElementById('det').innerHTML=`<div class="meta">${logo(e.c,28)}<span>${esc(c.name)}<br>${fmt(e.d)}・${esc(D.cats[e.k])}</span></div><div class="body"><h2>${esc(e.t)}</h2>${e.n?`<p>${esc(e.n)}</p>`:''}${src}</div>`;
+  draw();
+}
+svg.addEventListener('click',e=>{if(moved)return;const g=e.target.closest('.ev');if(g)pick(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.ev');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
+
+/* 数字・絞り込み・集計 */
+function keys(){
+  const v=vis(),h=k=>v.filter(e=>half(e)===k).length,b=h('2026下'),vm=k=>v.filter(e=>half(e)===k&&e.k==='model').length;
+  const m={};v.forEach(e=>m[e.d.slice(0,7)]=(m[e.d.slice(0,7)]||0)+1);const t=Object.entries(m).sort((p,q)=>q[1]-p[1])[0];
+  document.getElementById('keys').innerHTML=[['載せたリリース',v.length,'件'],['2026年後半',b,'件'],['うち言語モデル',vm('2026下'),`件（1年前の${(vm('2026下')/(vm('2025下')||1)).toFixed(1)}倍）`],['いちばん多かった月',t?t[0].replace('-','.'):'—','']]
+    .map(([a,n,u])=>`<div><dt>${a}</dt><dd>${n}<small>${u}</small></dd></div>`).join('');
+}
+const SH={model:'●',media:'■',code:'◆',app:'▲'};
+function chips(){
+  document.getElementById('fc').innerHTML=CO.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${on.c.has(c)}">${logo(c,22)}${esc(D.companies[c].name)}</button>`).join('');
+  document.getElementById('fk').innerHTML=KD.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${on.k.has(k)}"><span aria-hidden="true">${SH[k]}</span>${esc(D.cats[k])}</button>`).join('');
+}
 function rows(){
   const v=vis(),hs=['2025上','2025下','2026上','2026下'],lab={'2025上':'2025年 前半','2025下':'2025年 後半','2026上':'2026年 前半','2026下':'2026年 後半'};
   const max=Math.max(1,...hs.map(h=>v.filter(e=>half(e)===h).length));
   document.getElementById('rows').innerHTML=hs.map(h=>{const a=v.filter(e=>half(e)===h);
-    return `<div class="row${h==='2026下'?' hot':''}"><span class="h">${lab[h]}</span><span class="bars" style="width:${a.length/max*100}%">${CO.map(c=>{const n=a.filter(e=>e.c===c).length;return n?`<i style="width:${n/a.length*100}%;background:${col(c)}" title="${esc(D.companies[c].name)} ${n}件"></i>`:''}).join('')}</span><span class="n">${a.length}</span></div>`}).join('');
+    return `<div class="row${h==='2026下'?' hot':''}"><span class="h">${lab[h]}</span><span class="bars" style="width:${a.length/max*100}%">${CO.map(c=>{const n=a.filter(e=>e.c===c).length;return n?`<i style="width:${n/(a.length||1)*100}%;background:${col(c)}" title="${esc(D.companies[c].name)} ${n}件"></i>`:''}).join('')}</span><span class="n">${a.length}</span></div>`}).join('');
 }
-
-/* 詳しい情報 */
-function pick(i){
-  const e=ev[i],c=D.companies[e.c];
-  document.querySelectorAll('.ev.on').forEach(g=>g.classList.remove('on'));
-  document.querySelector(`.ev[data-i="${i}"]`)?.classList.add('on');
-  const src=e.s?`<p><a href="${esc(e.s)}">出典を開く</a>（${esc(new URL(e.s).hostname)}）</p>`:`<p>出典のリンクはありません（2025年の既知の出来事。必要なら各社の公式ページで確認してください）。</p>`;
-  document.getElementById('det').innerHTML=`<div class="meta"><span class="ico" style="background:${col(e.c)}">${c.short}</span> ${esc(c.name)}<br>${fmt(e.d)}・${esc(D.cats[e.k])}</div><div class="body"><h2>${esc(e.t)}</h2>${e.n?`<p>${esc(e.n)}</p>`:''}${src}</div>`;
-}
-document.getElementById('tl').addEventListener('click',e=>{const g=e.target.closest('.ev');if(g)pick(+g.dataset.i)});
-document.getElementById('tl').addEventListener('keydown',e=>{const g=e.target.closest('.ev');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
-
-/* 絞り込み */
-const SH={model:'●',media:'■',code:'◆',app:'▲'};
-function chips(){
-  document.getElementById('fc').innerHTML=CO.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${on.c.has(c)}"><span class="ico" style="background:${col(c)}">${D.companies[c].short}</span>${esc(D.companies[c].name)}</button>`).join('');
-  document.getElementById('fk').innerHTML=KD.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${on.k.has(k)}"><span aria-hidden="true">${SH[k]}</span>${esc(D.cats[k])}</button>`).join('');
-}
-document.querySelector('.bar').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;
-  const [set,val]=b.dataset.c?[on.c,b.dataset.c]:[on.k,b.dataset.k];
-  set.has(val)?(set.size>1&&set.delete(val)):set.add(val);
-  all();
-});
-const sc=document.getElementById('sc');
-const go=x=>sc.scrollTo({left:x,behavior:'smooth'});
-document.getElementById('j25').onclick=()=>go(0);
-document.getElementById('j26').onclick=()=>go(xOf('2026-01-01')-80);
-document.getElementById('jend').onclick=()=>go(W);
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&!e.target.closest('.ev'))sc.scrollBy({left:MW*2});if(e.key==='ArrowLeft'&&!e.target.closest('.ev'))sc.scrollBy({left:-MW*2})});
+document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  const [set,val]=b.dataset.c?[on.c,b.dataset.c]:[on.k,b.dataset.k];set.has(val)?(set.size>1&&set.delete(val)):set.add(val);all()});
 function all(){chips();keys();draw();rows()}
-all();
+measure();mw=PW/24;off=0;all();
 document.fonts?.ready.then(draw);
+const resize=new ResizeObserver(()=>{const s=span(),c=off+s/2;measure();mw=PW/s;off=c-s/2;draw()});resize.observe(stage);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
 new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 addEventListener('claude:export',e=>e.detail.setRows?.('#tl',ev.map(x=>({日付:x.d,会社:D.companies[x.c].name,名前:x.t,種類:D.cats[x.k],メモ:x.n||'',出典:x.s||''}))));
