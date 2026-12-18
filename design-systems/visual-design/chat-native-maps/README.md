@@ -8,3 +8,5 @@
 ## 実装規則
 既存 Intelligent Report の意味トークン、文字サイズ、余白スケールを再利用する。参照画像から厳密なCSS値は断定しない。初期候補は本文16–17px、見出し22–28px、補足13–15px、16pxモバイル余白、最大744px。背景と文字の高コントラスト、状態色＋形＋語句、自然な和文改行、余白と整列を優先。ライトテーマも意味を保持して再計算。装飾用のカード乱立・強い影・過剰なグラデーション禁止。 
 情報契約は [Project Map](../../information-design/components/project-map/spec.md)。実装は [template](../../../templates/project-map/index.html)。正式な報告生成器は変更しない。
+## 階層の図（2026-12-19・draft）
+Project Map の3つ目の図（階層の進み具合）の 2D の見た目は [hierarchical-progress.md §4](../../../spec/ai/hierarchical-progress.md#4-視覚デザイン2d)。字下げは1字分でグリッドに乗せる、状態は形＋語＋色、現在地の行だけ太字＋ピン、畳んだ行は補足の灰色。3D の見た目は [Spatial Maps](../spatial-maps/README.md)。
