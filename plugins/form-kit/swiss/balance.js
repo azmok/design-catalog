@@ -7,8 +7,8 @@
  *    面積は「順位ごとに一定の比 r で減る」等比の式  share_k = (1 − r) r^(k−1) / (1 − r^4)  に合う（誤差の中央値 2.3 ポイント）。
  *    型ごとに、色の順位（order）と r が決まる。tol は参考の真ん中半分（四分位）の幅の半分。ただし 5〜10 ポイント（5 は Color Kit の「複雑な作品」の許容と同じ）。
  * 2. measure：SVG を絵にした画素を、配色の7色に分ける（OKLab の距離 0.055 未満。Color Kit の distribution.js と同じ）。
- *    2色の境目のぼかし（2色を結ぶ線の上の色で、まわりに違う色がある画素）は、その2色に割って数える。
- *    2色の間の色でも、上下左右が同じ色の「面」（透明度で薄めた灰色など）と、どれでもない色は「配色の外」。
+ *    境目のぼかし（2〜3色を sRGB のまま混ぜて作れる色で、まわりに違う色がある画素）は、元の色に割って数える。
+ *    混ざりの色でも、上下左右が同じ色の「面」（透明度で薄めた灰色など）と、どれでもない色は「配色の外」。
  *    7色は4つの役割にまとめる：紙＝paper＋hair、墨＝ink＋mute、主色＝primary、副色＝secondary＋accent。
  * 3. verdict：配色の外が 1% を超える・文字の明暗差が 4.5 未満 → 制約（constrained）。
  *    全部の役割が tol の中 → 一致（matched）、tol の2倍の中 → 近い（approximate）、それ以外 → ずれ（off）。
@@ -63,6 +63,10 @@
     'zurich-grid-poster': 'block', 'simplicity-arcs-type': 'block', 'kelman-visible-grid': 'block', 'strawinsky-diagonal': 'field',
     'orbit-type-split': 'ink', 'quad-specimen-sheet': 'airy', 'still-bleed-poster': 'block', 'beethoven-analysis-plate': 'airy',
     'macro-numeral-index': 'block', 'monogram-tile-system': 'block', 'fade-stack-editorial': 'airy', 'utilitarian-edge-grid': 'airy',
+    // v1.2.0 の特選10種（おジェ）：12配色で測って一番近かった型
+    'neural-halftone-aura': 'airy', 'topographic-contour-field': 'airy', 'cosmos-orbital-particles': 'ink',
+    'illusion-diagonal-capsules': 'ink', 'isometric-prism-lattice': 'airy', 'duotone-inline-poster': 'tritone',
+    'tokyo-mag-editorial': 'block', 'isometric-kinetic-poster': 'ink', 'edge-crop-manifesto': 'airy', 'studio-spec-sheet': 'airy',
   };
 
   // ---------- 色の計算（sRGB → OKLab） ----------
@@ -125,9 +129,52 @@
 
   // ---------- 測る ----------
   const NEAR = 0.055; // 配色の色とみなす OKLab の距離（distribution.js と同じ）
-  const EDGE = 0.03; // 2色を結ぶ線からの距離がこれ未満なら「境目のぼかし」
+  const EDGE = 0.03; // 2〜3色の混ざりで作った色との OKLab の差がこれ未満なら「境目のぼかし」
 
   // img：canvas の ImageData（data と width）か、RGBA の配列（そのときは境目の確かめを飛ばす）
+  // 境目のぼかしか：ブラウザは sRGB のまま色を混ぜるので、2色（線分）か3色（三角形）の sRGB の混ざりで
+  // その画素を作れて、作った色との OKLab の差が EDGE 未満なら、境目として元の色に分ける
+  function mixOf(r, g, b, L, uniq) {
+    const P = [r / 255, g / 255, b / 255];
+    const C = uniq.map((u) => hexRgb(u.hex).map((v) => v / 255));
+    const n = C.length;
+    const err = (m) => {
+      const M = lab(m[0] * 255, m[1] * 255, m[2] * 255);
+      return Math.hypot(L[0] - M[0], L[1] - M[1], L[2] - M[2]);
+    };
+    let best = null;
+    for (let a = 0; a < n; a++)
+      for (let b2 = a + 1; b2 < n; b2++) {
+        const A = C[a], B = C[b2];
+        const v = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
+        const vv = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+        if (!vv) continue;
+        const tt = ((P[0] - A[0]) * v[0] + (P[1] - A[1]) * v[1] + (P[2] - A[2]) * v[2]) / vv;
+        if (tt <= 0 || tt >= 1) continue;
+        const d = err([A[0] + tt * v[0], A[1] + tt * v[1], A[2] + tt * v[2]]);
+        if (d < EDGE && (!best || d < best.d)) best = { k: [a, b2], w: [1 - tt, tt], d };
+      }
+    if (best) return [best.k, best.w];
+    for (let a = 0; a < n; a++)
+      for (let b2 = a + 1; b2 < n; b2++)
+        for (let c = b2 + 1; c < n; c++) {
+          const A = C[a], B = C[b2], Z = C[c];
+          const u = [A[0] - Z[0], A[1] - Z[1], A[2] - Z[2]];
+          const v = [B[0] - Z[0], B[1] - Z[1], B[2] - Z[2]];
+          const q = [P[0] - Z[0], P[1] - Z[1], P[2] - Z[2]];
+          const dot = (x, y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+          const uu = dot(u, u), uv = dot(u, v), vv = dot(v, v), det = uu * vv - uv * uv;
+          if (Math.abs(det) < 1e-9) continue;
+          const wa = (dot(q, u) * vv - dot(q, v) * uv) / det;
+          const wb = (dot(q, v) * uu - dot(q, u) * uv) / det;
+          const wc = 1 - wa - wb;
+          if (wa <= 0 || wb <= 0 || wc <= 0) continue;
+          const d = err([Z[0] + wa * u[0] + wb * v[0], Z[1] + wa * u[1] + wb * v[1], Z[2] + wa * u[2] + wb * v[2]]);
+          if (d < EDGE && (!best || d < best.d)) best = { k: [a, b2, c], w: [wa, wb, wc], d };
+        }
+    return best ? [best.k, best.w] : null;
+  }
+
   function measure(img, tokens) {
     const rgba = img && img.data ? img.data : img;
     const W = img && img.data ? img.width : 0;
@@ -155,39 +202,18 @@
           const d = Math.hypot(L[0] - u[0], L[1] - u[1], L[2] - u[2]);
           if (d < bd) (bd = d), (best = j);
         }
-        if (bd < NEAR) hit = [best, -1, 1];
-        else {
-          // 2色の混ざり（境目のぼかし）か：線分 A–B への距離と位置
-          let bb = null;
-          for (let a = 0; a < n; a++)
-            for (let b = a + 1; b < n; b++) {
-              const A = uniq[a].lab, B = uniq[b].lab;
-              const v = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
-              const vv = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
-              if (!vv) continue;
-              const tt = ((L[0] - A[0]) * v[0] + (L[1] - A[1]) * v[1] + (L[2] - A[2]) * v[2]) / vv;
-              if (tt <= 0 || tt >= 1) continue;
-              const d = Math.hypot(L[0] - A[0] - tt * v[0], L[1] - A[1] - tt * v[1], L[2] - A[2] - tt * v[2]);
-              if (d < EDGE && (!bb || d < bb[3])) bb = [a, b, 1 - tt, d];
-            }
-          hit = bb ? [bb[0], bb[1], bb[2]] : null;
-        }
+        if (bd < NEAR) hit = [[best], [1]];
+        else hit = mixOf(rgba[i], rgba[i + 1], rgba[i + 2], L, uniq);
         cache.set(id, hit);
       }
-      if (!hit) {
-        off++;
-        const q = ((rgba[i] >> 4) << 8) | ((rgba[i + 1] >> 4) << 4) | (rgba[i + 2] >> 4);
-        offCols.set(q, (offCols.get(q) || 0) + 1);
-      } else if (hit[1] < 0) tokenCount[hit[0]]++;
-      else if (W && flat(rgba, i, W, id)) {
-        // 2色の間の色でも、まわりが全部同じ色なら「面」：透明度で薄めた色など（配色の外）
+      if (!hit || (hit[0].length > 1 && W && flat(rgba, i, W, id))) {
+        // 配色の外。2〜3色の間の色でも、まわりが全部同じ色なら「面」：透明度で薄めた色など
         off++;
         const q = ((rgba[i] >> 4) << 8) | ((rgba[i + 1] >> 4) << 4) | (rgba[i + 2] >> 4);
         offCols.set(q, (offCols.get(q) || 0) + 1);
       } else {
-        edge++;
-        tokenCount[hit[0]] += hit[2];
-        tokenCount[hit[1]] += 1 - hit[2];
+        if (hit[0].length > 1) edge++;
+        hit[0].forEach((j, k) => (tokenCount[j] += hit[1][k]));
       }
     }
     const T = total || 1;
@@ -288,7 +314,7 @@
     return best;
   }
 
-  const API = { version: '1.0.0', ROLES, TOKENS, FOLD, PATTERNS, FORM_PATTERN, AREAS, law, roleMap, targetFor, measure, compare, nearest, candidates, optimize, contrast, labHex };
+  const API = { version: '1.1.0', ROLES, TOKENS, FOLD, PATTERNS, FORM_PATTERN, AREAS, law, roleMap, targetFor, measure, compare, nearest, candidates, optimize, contrast, labHex };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.SwissBalance = API;
 })(typeof window !== 'undefined' ? window : globalThis);

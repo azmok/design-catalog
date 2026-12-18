@@ -73,7 +73,7 @@ body = f"""
 </section>
 <section id="check"><h2>見本帳の判定</h2>
 <ol>
-<li><strong>配色の外</strong>：配色の7色でも、2色の境目のぼかしでもない色。透明度で薄めた灰色の面もここに入る。1% を超えたら「制約」。</li>
+<li><strong>配色の外</strong>：配色の7色でも、2〜3色の境目のぼかしでもない色。透明度で薄めた灰色の面もここに入る。1% を超えたら「制約」。</li>
 <li><strong>一致</strong>：紙・墨・主色・副色の4つとも、型の目標との差が許容の中。</li>
 <li><strong>近い</strong>：差が許容の2倍の中。</li>
 <li><strong>ずれ</strong>：それ以外。</li>
@@ -82,11 +82,11 @@ body = f"""
 </section>
 <section id="result"><h2>結果</h2>
 <div class="table-wrap"><table><thead><tr><th></th><th>一致</th><th>近い</th><th>ずれ</th><th>制約</th></tr></thead><tbody>
-<tr><td>直す前の色（同じ測り方）</td><td colspan="3">配色の外が 1% 超：240 枚中 13 枚（最大 13.9%）</td><td>13</td></tr>
-<tr><td>合わせる前</td><td>46</td><td>66</td><td>128</td><td>0</td></tr>
-<tr><td>合わせた後（自動）</td><td>73</td><td>98</td><td>69</td><td>0</td></tr>
+<tr><td>直す前の色（同じ測り方）</td><td colspan="3">配色の外が 1% 超：408 枚中 27 枚（最大 17.1%）</td><td>27</td></tr>
+<tr><td>合わせる前</td><td>97</td><td>108</td><td>203</td><td>0</td></tr>
+<tr><td>合わせた後（自動）</td><td>158</td><td>137</td><td>113</td><td>0</td></tr>
 </tbody></table></div>
-<p>ずれが残るのは8図形（musica-viva-bars・truchet-ribbons・lohse-vortex・split-inversion・kinetic-slits・quarter-op-grid・still-bleed-poster・beethoven-analysis-plate）。黒を2〜4割の「面」に使う構図で、好みの5つの型のどれにも近くない。好みのデザインでは、黒は字か地のどちらかだった。</p>
+<p>34図形×12配色＝408枚で測った。ずれが12配色の7割以上で残るのは10図形（musica-viva-bars・lohse-vortex・split-inversion・kinetic-slits・quarter-op-grid・still-bleed-poster・beethoven-analysis-plate・duotone-inline-poster・tokyo-mag-editorial・studio-spec-sheet）。多くは黒か2色を2〜4割の「面」に使う構図で、好みの5つの型のどれにも近くない。好みのデザインでは、黒は字か地のどちらかだった。</p>
 </section>
 <section id="forms"><h2>図形ごとの型</h2>
 <div class="table-wrap"><table><thead><tr><th>型</th><th>図形</th></tr></thead><tbody>{form_rows}</tbody></table></div>

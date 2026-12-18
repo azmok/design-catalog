@@ -69,10 +69,10 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
-| 2026-12-18 | Swiss Form Kit v1.2 配色の比率と判定 | 配色の外の色をなくし、好きなデザイン 237 枚から出した5つの型（等比の式）と比べて、各図の下に紙・墨・主色・副色の比率と判定（一致・近い・ずれ・制約）。上に残る今の配色・型の切り替え・バランス合わせ（色の割り当て＋形の大きさ） | [見本帳](plugins/form-kit/swiss/index.html) · [型の説明](spec/human/color-patterns.html)（AI用 [`color-patterns.md`](spec/ai/color-patterns.md)・正本 [`balance.js`](plugins/form-kit/swiss/balance.js)） | [開く](https://claude.ai/artifact/L9BrCkbvjZMFTWRCWpTSKg) |
+| 2026-12-18 | Swiss Form Kit v1.3 配色の比率と判定 | 全34種で配色の外の色をなくし、好きなデザイン 237 枚から出した5つの型（等比の式）と比べて、各図の下に紙・墨・主色・副色の比率と判定（一致・近い・ずれ・制約）。上に残る今の配色・型の切り替え・バランス合わせ（色の割り当て＋形の大きさ） | [見本帳](plugins/form-kit/swiss/index.html) · [型の説明](spec/human/color-patterns.html)（AI用 [`color-patterns.md`](spec/ai/color-patterns.md)・正本 [`balance.js`](plugins/form-kit/swiss/balance.js)） | [開く](https://claude.ai/artifact/L9BrCkbvjZMFTWRCWpTSKg) |
 | 2026-12-18 | Dynamic Phase 04 | 波・スクロール・押下の比較。ファイルを開き、上部の「一覧」で選ぶ | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [検証結果](spec/human/progress/2026-12-18-motion-phase04.html) | — |
 | 2026-12-18 | Dynamic Phase 03 | 9×9の波を再生・停止し、中央から四隅への時間差を比べる。Phase 04 で操作を更新 | [Modular Wave](spec/human/motion/modular-wave.html) · [検証結果](spec/human/progress/2026-12-18-motion-phase03.html) | — |
-| 2026-12-18 | Swiss Form Kit（スイスデザイン SVG 24種） | 純粋幾何12種＋文字×図形レイアウト12種・10配色・日英・ダーク/ライト・文字編集・グリッド補助線・Raindrop/Pinterest照合フィルタ・SVG保存 | [`plugins/form-kit/swiss/index.html`](plugins/form-kit/swiss/index.html)（正本 [`swiss-forms.js`](plugins/form-kit/swiss/swiss-forms.js)・AI用 [`spec.json`](plugins/form-kit/swiss/spec.json)） | — |
+| 2026-12-18 | Swiss Form Kit（スイス＆あずま特選 SVG 34種） | 純粋図形17種＋文字×図形レイアウト17種・12配色・Raindrop/Pinterest特選10種タブ・日英・ダーク/ライト・文字編集・グリッド補助線・SVG保存 | [`plugins/form-kit/swiss/index.html`](plugins/form-kit/swiss/index.html)（正本 [`swiss-forms.js`](plugins/form-kit/swiss/swiss-forms.js)・AI用 [`spec.json`](plugins/form-kit/swiss/spec.json)） | — |
 | 2026-12-18 | Dynamic Phase 02 | B11 の波を3地点で比べる静止図。デモ実装前の設計資料 | [図入り仕様](spec/human/progress/2026-12-18-motion-phase02.html) · [判定条件](spec/human/progress/2026-12-18-motion-phase02.html#qa) | — |
 | 2026-12-15 | Poster Atlas | A〜L・13軸・67小分類・316候補と51点の分析 | [研究と索引](design-systems/visual-design/poster-studio/README.md) · [図版](spec/human/poster-studio/poster-atlas.html) · [辞典](spec/human/poster-studio/poster-atlas-phase03.html) | — |
 | 2026-12-13 | Swiss Color Kit 面積検証 | 同じ4色で3配分、40種類・縦横50点を比較 | [比較と実測](spec/human/color-distribution.html) | — |
