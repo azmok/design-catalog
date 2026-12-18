@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使わないと決めていたChatGPTを、いま毎日開いている——3大AIの2年分を1本の線に並べてみた</title>
+<meta name="claude:search" content="Noe Shiftica のブログ記事。OpenAI・Anthropic・Google の2025〜2026年のリリースを時間軸に並べ、AIの評価が数か月でひっくり返る理由と、試し直し方をまとめた読み物。濃い緑の帯の見出しと左の目次、スイス風の組版。AI比較、リリースラッシュ、ChatGPT、Claude、Gemini。">
+<meta name="description" content="一度は使うのをやめたChatGPTに、なぜ戻ってきたのか。3大AIの2年分・86件のリリースを1本の時間軸に並べると、AIの評価を「会社」で決めてはいけない理由が見えてきました。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+/* Editorial Studio（azmok/design-catalog apps/editorial-studio）の記事タイポグラフィ
+   2026-12-11 main 24f756e の「保存されている状態」を実測して書き起こしたもの。
+   そのまま :root に入れて使う。値を変えるときは references/rules.md の理由を読んでから。 */
+
+:root{
+  color-scheme:light dark;
+  /* 色（記事エディターと同じ） */
+  --bg:light-dark(#fff,#0f1314);
+  --ink:light-dark(#111,#eef1f1);
+  --mute:light-dark(#5b6466,#9aa5a6);
+  --hair:light-dark(#d5dada,#2b3335);
+  --soft:light-dark(#f2f5f5,#161d1e);
+  --band:#075056;           /* ヒーローの帯 */
+  --or:#ff5b04;             /* 小さな点・アクセントだけ */
+
+  /* 書体 */
+  --jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --lat:"Inter Tight","Noto Sans JP","Hiragino Sans",Arial,system-ui,sans-serif;   /* ラベル・数字・表の見出し */
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* 行送りのグリッド（b＝半行、B＝1行＝2b）。行の高さと余白は全部この倍数 */
+  --b:14px; --B:28px;      /* 既定。swiss-type.js が --fs と一緒に決める */
+  --G:28px;                 /* 段間（＝行送り） */
+  --pad:max(20px,4vw);      /* 画面の左右 */
+  --cols:12;
+  --measure:35em;           /* 本文の行長（全角で約35字） */
+  --ls:.01em;               /* 本文の字間 */
+
+  --fs:16px;                /* 本文の文字サイズ。scripts/swiss-type.js が画面幅から計算して上書きする */
+  --h2-line:42px; --h3-line:28px;
+}
+html{font-size:var(--fs,16px)}   /* rem ＝ 本文の大きさ。--fz* は本文の何倍か */
+/* 文字の段の倍率（PC 1101px〜／タブレット 701–1100／スマホ 〜700） */
+:root{--fz11:.6567rem;--fz12:.7164rem;--fz13:.7761rem;--fz14:.8358rem;--fz15:.8955rem;--fz16:.9552rem;
+  --fz20:1.194rem;--fz22:1.3134rem;--fz30:1.791rem;--fz40:2.3881rem;--fz84:5.0149rem}
+@media(min-width:701px) and (max-width:1100px){:root{--fz11:.6875rem;--fz12:.75rem;--fz13:.8125rem;--fz14:.875rem;--fz15:.9375rem;
+  --fz16:1rem;--fz20:1.25rem;--fz22:1.375rem;--fz30:1.875rem;--fz40:2.5rem;--fz84:5.25rem}}
+@media(max-width:700px){:root{--cols:4;--G:16px;--fz11:.7586rem;--fz12:.8276rem;--fz14:.9655rem;--fz13:.8966rem;--fz15:1.0345rem;
+  --fz16:1.1034rem;--fz20:1.3793rem;--fz22:1.5172rem;--fz30:2.069rem;--fz40:2.7586rem;--fz84:5.7931rem}}
+/* スクリプトが動かないときの段（記事エディターの書き出しと同じ値。--m 35・balanced） */
+/* Typography profile: balanced; exact responsive calculation: swiss-type.js. CSS-only fallback uses viewport steps. */
+:root{--type-profile:balanced;}
+:root{--fs:14px;--B:22px;--b:11px;--ls:0.0000em;--h2-line:44px;--h3-line:33px;}
+@media(min-width:320px){:root{--fs:14px;--B:22px;--b:11px;--ls:0.0000em;--h2-line:44px;--h3-line:33px;}}
+@media(min-width:360px){:root{--fs:14.25px;--B:22px;--b:11px;--ls:0.0000em;--h2-line:44px;--h3-line:33px;}}
+@media(min-width:390px){:root{--fs:14.5px;--B:24px;--b:12px;--ls:0.0000em;--h2-line:48px;--h3-line:24px;}}
+@media(min-width:430px){:root{--fs:14.75px;--B:24px;--b:12px;--ls:0.0019em;--h2-line:48px;--h3-line:24px;}}
+@media(min-width:500px){:root{--fs:15.25px;--B:26px;--b:13px;--ls:0.0052em;--h2-line:39px;--h3-line:26px;}}
+@media(min-width:560px){:root{--fs:15.75px;--B:28px;--b:14px;--ls:0.0079em;--h2-line:42px;--h3-line:28px;}}
+@media(min-width:600px){:root{--fs:16px;--B:28px;--b:14px;--ls:0.0096em;--h2-line:42px;--h3-line:28px;}}
+@media(min-width:700px){:root{--fs:16px;--B:28px;--b:14px;--ls:0.0100em;--h2-line:42px;--h3-line:28px;}}
+@media(min-width:820px){:root{--fs:16px;--B:28px;--b:14px;--ls:0.0100em;--h2-line:42px;--h3-line:28px;}}
+@media(min-width:1101px){:root{--fs:16px;--B:28px;--b:14px;--ls:0.0100em;--h2-line:42px;--h3-line:28px;}}
+@media(min-width:1200px){:root{--fs:16px;--B:28px;--b:14px;--ls:0.0100em;--h2-line:42px;--h3-line:28px;}}
+@media(min-width:1260px){:root{--fs:16.5px;--B:30px;--b:15px;--ls:0.0100em;--h2-line:45px;--h3-line:30px;}}
+@media(min-width:1320px){:root{--fs:17px;--B:30px;--b:15px;--ls:0.0100em;--h2-line:45px;--h3-line:30px;}}
+@media(min-width:1380px){:root{--fs:17.5px;--B:32px;--b:16px;--ls:0.0100em;--h2-line:48px;--h3-line:32px;}}
+@media(min-width:1440px){:root{--fs:18px;--B:32px;--b:16px;--ls:0.0100em;--h2-line:48px;--h3-line:32px;}}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 var(--fs,16px)/var(--B,28px) var(--jp);letter-spacing:var(--ls);
+  font-kerning:normal;line-break:strict;overflow-wrap:anywhere}
+.wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--G)}
+
+/* 役割ごとの組み方 */
+.t-h1{margin:0;font:900 clamp(var(--fz40),6.6vw,var(--fz84))/1.08 var(--jp);
+  line-height:round(up,1.08em,14px);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance}
+.t-h2{margin:calc(var(--B)*4) 0 var(--B);font:700 var(--fz30)/var(--h2-line,42px) var(--jp);
+  letter-spacing:-.02em;font-feature-settings:"palt";text-wrap:balance}
+.t-h3{margin:calc(var(--B)*2) 0 var(--b);font:700 var(--fz20)/var(--h3-line,28px) var(--jp);
+  letter-spacing:-.01em;font-feature-settings:"palt"}
+.t-h4{margin:var(--B) 0 0;font:700 var(--fz16)/var(--B) var(--jp)}
+.t-lead{margin:0 0 var(--B);font:500 1.25em/var(--B) var(--jp)}
+.t-p{margin:0 0 var(--B);max-width:var(--measure);hanging-punctuation:allow-end}
+.t-label{margin:0 0 var(--b);font:700 var(--fz13)/21px var(--lat);color:var(--mute);letter-spacing:0}
+.t-note,.t-cap{font:400 var(--fz13)/21px var(--jp);color:var(--mute)}
+.t-table{width:100%;border-collapse:collapse;font:400 var(--fz14)/21px var(--jp)}
+.t-table th{font:700 var(--fz14)/21px var(--lat);text-align:left;padding:7px 12px 7px 0;border-bottom:2px solid var(--ink)}
+.t-table td{padding:7px 12px 7px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.t-num{font-family:var(--lat);font-variant-numeric:tabular-nums}
+
+/* Editorial Studio 記事ページの骨組み（design-catalog main 24f756e の記事エディターから写したもの）
+   tokens.css の後に読み込む。HTML の形：
+   <header class="site"><div class="wrap g12"><a class="mark">名前<small>副題</small></a><nav>…</nav></div></header>
+   <header class="hero"><div class="wrap g12"><hgroup><h1>題</h1><p>導入</p></hgroup><dl class="hmeta">…</dl></div></header>
+   <main class="wrap g12 art"><aside class="rail"><nav class="toc"><h2>目次</h2><ol>…</ol></nav><address>…</address></aside>
+     <div class="prose">…本文… <div class="media">表・コード・図</div></div></main>
+   幅ごとの形：PC（1101px〜）目次は左3段に貼り付き、本文は 4〜12段。
+              iPad（701–1100）目次と本文を 1〜12段に置き、幅は 35em（=35×本文の文字）で中央。目次は2列。
+              スマホ（〜700）4段・段間16。目次は1列。 */
+.site{padding-block:var(--B)}
+.site .g12{align-items:center;row-gap:var(--b)}
+.mark{grid-column:1/4;font:800 var(--fz22)/28px var(--lat);letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.mark small{font-weight:500;color:var(--mute);margin-left:6px;letter-spacing:0;font-size:var(--fz13)}
+.site nav{grid-column:4/10}
+.site nav ul{display:flex;flex-wrap:wrap;gap:0 var(--G);margin:0;padding:0;list-style:none}
+.site nav a{font:500 var(--fz14)/28px var(--lat);color:var(--ink);text-decoration:none;display:inline-block;padding-block:8px}
+.site nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--ink)}
+@media(max-width:700px){.mark,.site nav{grid-column:1/-1}}
+
+.hero{background:var(--band);color:#fff;padding-block:var(--B) calc(var(--B)*3)}
+.hero .g12{row-gap:var(--B)}
+.hero hgroup{grid-column:1/10;margin:0}
+.hero h1{margin:0;font:900 clamp(var(--fz40),6.6vw,var(--fz84))/1.08 var(--jp);line-height:round(up,1.08em,14px);letter-spacing:-.035em;font-feature-settings:"palt";text-wrap:balance}
+.hero h1 span{color:var(--or)}
+.hero hgroup p{margin:var(--B) 0 0;max-width:34em;font:500 var(--fz20)/28px var(--jp);font-feature-settings:"palt";color:rgba(255,255,255,.88)}
+.hmeta{grid-column:1/10;display:flex;flex-wrap:wrap;gap:var(--b) calc(var(--G)*2);margin:0;font:500 var(--fz13)/21px var(--lat)}
+.hmeta div{display:grid;align-content:start}
+.hmeta dt{opacity:.65}
+.hmeta dd{margin:0;font-weight:700;font-size:var(--fz14);color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.hero hgroup,.hmeta{grid-column:1/-1}}
+
+.art{--m:35;padding-block:calc(var(--B)*3) calc(var(--B)*2);align-items:start}
+.rail{grid-column:1/4;position:sticky;top:var(--B);font:500 var(--fz13)/21px var(--lat)}
+.rail h2{font:700 var(--fz13)/21px var(--lat);margin:0 0 var(--b);color:var(--mute);letter-spacing:0}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t;break-inside:avoid}
+.toc a{display:grid;grid-template-columns:2.2em 1fr;padding-block:7px;color:var(--mute);text-decoration:none;box-shadow:inset 0 1px 0 var(--hair)}
+.toc a::before{content:counter(t);font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--or)}
+.rail address{font-style:normal;margin-top:var(--B);color:var(--mute)}
+.rail address b{display:block;color:var(--ink)}
+.prose{grid-column:4/-1;--measure:calc(var(--m)*1em)}
+.prose :where(p,ul,ol,dl,blockquote,h2,h3,h4,h5,h6){max-width:var(--measure)}
+.prose .media{box-sizing:border-box;width:var(--mw,100%);max-width:none;margin-left:var(--mx,0px);margin-right:0}
+@media(max-width:1100px){
+  .rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}
+  .toc ol{columns:2;column-gap:var(--G)}
+  .rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*var(--fs,16px));justify-self:stretch;margin-left:auto;margin-right:auto}}
+@media(max-width:700px){.toc ol{columns:1}}
+
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.site .mark small{font-weight:500}
+.site nav a{color:var(--ink)}
+</style>
+<header class="site"><div class="wrap g12"><a class="mark" href="https://noe-shiftica.com/blog">Noe Shiftica<small>Blog</small></a><nav><ul><li><a href="https://noe-shiftica.com/blog" aria-current="page">Blog</a></li><li><a href="https://noe-shiftica.com/dev">Dev Journal</a></li></ul></nav></div></header>
+
+<style>
+.hero{position:relative;overflow:hidden}
+.hero h1 small{display:block;margin-top:var(--b);font:700 var(--fz30)/var(--h2-line) var(--jp);letter-spacing:-.02em;color:rgba(255,255,255,.88)}
+.hero .art-fig{grid-column:10/-1;align-self:end;display:grid;gap:10px}
+.hero .art-fig i{display:block;height:4px;border-radius:2px}
+@media(max-width:900px){.hero h1 small{display:block;margin-top:var(--b);font:700 var(--fz30)/var(--h2-line) var(--jp);letter-spacing:-.02em;color:rgba(255,255,255,.88)}
+.hero .art-fig{display:none}}
+</style>
+<header class="hero"><div class="wrap g12">
+  <hgroup>
+    <h1>使わないと決めていたChatGPTを、いま毎日開いている<small>——3大AIの2年分を1本の線に並べてみた</small></h1>
+    <p>86件のリリースを時間順に置くと、AIの評価を「会社」で決めてはいけない理由が、目で見えるようになりました。</p>
+  </hgroup>
+  <div class="art-fig" aria-hidden="true">
+    <i style="background:#19c194;width:72%"></i><i style="background:#19c194;width:100%"></i>
+    <i style="background:#e48a6c;width:58%"></i><i style="background:#e48a6c;width:100%"></i>
+    <i style="background:#6ea2ff;width:64%"></i><i style="background:#6ea2ff;width:100%"></i>
+  </div>
+  <dl class="hmeta">
+    <div><dt>公開</dt><dd>2026年12月18日</dd></div>
+    <div><dt>著者</dt><dd>奥村 東</dd></div>
+    <div><dt>読了</dt><dd>約8分</dd></div>
+    <div><dt>分類</dt><dd>AI・ツール選び</dd></div>
+  </dl>
+</div></header>
+
+<style>
+.prose h2{margin:calc(var(--B)*4) 0 var(--B);font:700 var(--fz30)/var(--h2-line) var(--jp);letter-spacing:-.02em;font-feature-settings:"palt";text-wrap:balance}
+.prose h2:first-child{margin-top:0}
+.prose h3{margin:calc(var(--B)*2) 0 var(--b);font:700 var(--fz20)/var(--h3-line) var(--jp);letter-spacing:-.01em;font-feature-settings:"palt"}
+.prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}
+.prose .lead{font:500 1.25em/var(--B) var(--jp);margin-bottom:calc(var(--B)*2)}
+.prose ul,.prose ol{margin:0 0 var(--B);padding-left:1.4em}
+.prose li{margin:0}
+.prose a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.2em}
+.prose strong{font-weight:700}
+.prose .key{font-weight:700;font-size:1.08em}
+.prose blockquote{margin:0 0 var(--B);padding-left:var(--b);border-left:2px solid var(--ink)}
+.prose pre{margin:0 0 var(--B);padding:var(--b) var(--b);background:var(--soft);font:400 var(--fz14)/var(--B) var(--jp);white-space:pre-wrap}
+.prose figure{margin:0 0 calc(var(--B)*1.5)}
+.prose figure svg{display:block;width:100%;height:auto}
+.prose figcaption{margin-top:var(--b);font:400 var(--fz13)/21px var(--jp);color:var(--mute)}
+.prose figcaption b{color:var(--ink);font-family:var(--lat)}
+.ph{display:grid;place-items:center;aspect-ratio:16/9;border:1px dashed var(--hair);background:var(--soft);color:var(--mute);font:700 var(--fz13)/21px var(--lat);text-align:center;padding:var(--b)}
+.hero h1{word-break:auto-phrase}
+.sv{overflow-x:auto}
+@media(max-width:700px){.sv svg{min-width:640px}}
+.figbox{background:var(--bg);border-top:2px solid var(--ink);padding-top:var(--b)}
+.nums{display:flex;flex-wrap:wrap;gap:var(--b) calc(var(--G)*1.5);margin:0 0 var(--B)}
+.nums div{display:grid}
+.nums dt{font:700 var(--fz13)/21px var(--lat);color:var(--mute)}
+.nums dd{margin:0;font:800 var(--fz30)/var(--h2-line) var(--lat);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nums dd small{font:500 var(--fz13)/21px var(--jp);color:var(--mute);margin-left:4px}
+.hb{display:grid;gap:var(--b);margin:0}
+.hb div{display:grid;grid-template-columns:7em minmax(0,1fr) 2.4em;gap:12px;align-items:center;font:700 var(--fz13)/21px var(--lat)}
+.hb span.b{display:flex;height:20px}
+.hb span.b i{display:block;height:100%}
+.hb .n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.hb .hot,.hb .hot+span+.n{color:var(--or)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:var(--b);font:700 var(--fz13)/21px var(--lat)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.flow{list-style:none;padding:0!important;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:2.2em 1fr;padding-block:var(--b);border-top:1px solid var(--hair)}
+.flow li::before{content:counter(f);font:800 var(--fz20)/var(--B) var(--lat);color:var(--or)}
+.flow li small{display:block;color:var(--mute);font-size:var(--fz14)}
+.t-table{width:100%;border-collapse:collapse;font:400 var(--fz14)/21px var(--jp)}
+.t-table th{font:700 var(--fz14)/21px var(--lat);text-align:left;padding:7px 12px 7px 0;border-bottom:2px solid var(--ink)}
+.t-table td{padding:7px 12px 7px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.t-table td:first-child{font-family:var(--lat);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{font-size:var(--fz14);line-height:var(--B)}
+.src li{margin-bottom:4px}
+.credit{margin-top:calc(var(--B)*2);font:500 var(--fz12)/21px var(--lat);color:var(--mute);text-align:right;max-width:none!important}
+@media(max-width:600px){.hb div{grid-template-columns:6em minmax(0,1fr) 2em}}
+</style>
+<main class="wrap g12 art">
+  <aside class="rail">
+    <nav class="toc"><h2>目次</h2><ol>
+      <li><a href="#s1">2年分を1本の線に並べると</a></li>
+      <li><a href="#s2">なぜ評価がひっくり返るのか</a></li>
+      <li><a href="#s3">一度手放したAIの試し直し方</a></li>
+      <li><a href="#s4">僕がChatGPTに戻ってきた話</a></li>
+      <li><a href="#s5">おわりに</a></li>
+      <li><a href="#s6">原文・出典</a></li>
+    </ol></nav>
+    <address><b>奥村 東</b>Noe Shiftica</address>
+  </aside>
+
+  <div class="prose">
+    <section id="intro">
+      <p class="lead">「結局、AIってどれがいちばんいいの？」</p>
+      <p>よく聞かれる質問です。一般的には「自分に合う1つを選んで、使い込むのがいい」と答えることが多いと思います。</p>
+      <p>ただ、僕はこの答えに少し引っかかっていました。というのも、僕自身が<strong>一度「合わない」と決めたAIに、いま毎日お世話になっている</strong>からです。</p>
+      <p>僕はGPT-5.5のころまで、ChatGPTをほとんど使っていませんでした。答え方が少し上からに感じたり、分からないことをそれらしく埋めてしまったりする印象があって、自然と手が伸びなくなっていたんです。ところがGPT-6、6.1のころに画像生成を使ったのをきっかけに印象がガラッと変わり、いまはChatGPTとCodex CLI（ターミナルで動く、コーディング用のAI）を毎日のように開いています笑</p>
+      <p>そこで気になったので、<strong>OpenAI・Anthropic・Googleの3社が2025年1月から2026年12月までに出したリリースを、1本の時間軸に並べてみました</strong>。並べてみると、これがなかなか面白い景色だったんです✨</p>
+      <figure class="media">
+        <!-- 3本の色の線（緑・オレンジ・青）が左から右へ流れ、右端に近づくほど光の点が密集していくイメージ図 -->
+        <div class="ph">image_01_three_ai_release_rush<br>（ChatGPT で生成して差し替え）</div>
+      </figure>
+      <p>では、なぜ1年前の「合わない」が、ここまできれいにひっくり返ったのでしょうか？</p>
+      <p>結論として、AIとの付き合い方は次の3つに尽きる、というのが僕なりの答えです。</p>
+      <ul>
+        <li>評価の単位は「会社」ではなく「いまのモデル」</li>
+        <li>一度手放したAIも、半年たったら試し直す</li>
+        <li>試し直すときは、自分のいつもの作業1つで比べる</li>
+      </ul>
+      <p>この記事では、</p>
+      <ul>
+        <li>2年分・86件のリリースを並べて見えたこと</li>
+        <li>AIの評価が数か月でひっくり返る理由</li>
+        <li>一度手放したAIの、具体的な試し直し方</li>
+      </ul>
+      <p>を順に解説していきます。年表そのものをじっくり見たい方は、<a href="https://claude.ai/artifact/KNiU9sN4oGUA4pcnPoRTfn">インタラクティブな年表</a>も用意したので、あわせてどうぞ。</p>
+    </section>
+
+    <section id="s1">
+      <h2>2年分を1本の線に並べると</h2>
+      <p>まずは全体像からです。下の図は、3社のリリースを1件1つの点にして、月ごとに並べたものです。大きい点は、世代が変わるような大きなリリースを表しています。</p>
+      <figure class="media figbox">
+        <div class="sv"><svg viewBox="0 0 944 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3社のリリースを月ごとに点で並べた図。2026年後半に点が密集している"><rect x="718.0" y="18" width="216.0" height="160" fill="#ff5b04" opacity=".09"/><text x="724.0" y="32" font-size="11" font-weight="700" fill="#ff5b04" font-family="Noto Sans JP,sans-serif">2026年後半</text><line x1="70" x2="70" y1="40" y2="176" stroke="#d5dada" stroke-width="1.6"/><text x="73" y="188" font-size="10" fill="#5b6466" font-family="Inter Tight,sans-serif">2025</text><line x1="106" x2="106" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="142" x2="142" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="178" x2="178" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><text x="181" y="188" font-size="10" fill="#5b6466" font-family="Inter Tight,sans-serif">4月</text><line x1="214" x2="214" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="250" x2="250" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="286" x2="286" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><text x="289" y="188" font-size="10" fill="#5b6466" font-family="Inter Tight,sans-serif">7月</text><line x1="322" x2="322" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="358" x2="358" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="394" x2="394" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><text x="397" y="188" font-size="10" fill="#5b6466" font-family="Inter Tight,sans-serif">10月</text><line x1="430" x2="430" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="466" x2="466" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="502" x2="502" y1="40" y2="176" stroke="#d5dada" stroke-width="1.6"/><text x="505" y="188" font-size="10" fill="#5b6466" font-family="Inter Tight,sans-serif">2026</text><line x1="538" x2="538" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="574" x2="574" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="610" x2="610" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><text x="613" y="188" font-size="10" fill="#5b6466" font-family="Inter Tight,sans-serif">4月</text><line x1="646" x2="646" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="682" x2="682" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="718" x2="718" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><text x="721" y="188" font-size="10" fill="#5b6466" font-family="Inter Tight,sans-serif">7月</text><line x1="754" x2="754" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="790" x2="790" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="826" x2="826" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><text x="829" y="188" font-size="10" fill="#5b6466" font-family="Inter Tight,sans-serif">10月</text><line x1="862" x2="862" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="898" x2="898" y1="40" y2="176" stroke="#d5dada" stroke-width="0.7"/><line x1="934" x2="934" y1="40" y2="176" stroke="#d5dada" stroke-width="1.6"/><line x1="66" x2="934" y1="62" y2="62" stroke="#0e8a6b" stroke-width="2"/><text x="0" y="66" font-size="11.5" font-weight="800" fill="#0e8a6b" font-family="Inter Tight,sans-serif">OpenAI</text><circle cx="95.5" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-01-23 Operator</title></circle><circle cx="104.8" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-01-31 o3-mini</title></circle><circle cx="107.3" cy="55" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-02-02 Deep Research</title></circle><circle cx="139.4" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-02-27 GPT-4.5</title></circle><circle cx="169.9" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-03-25 GPT-4o 画像生成</title></circle><circle cx="193.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-04-14 GPT-4.1</title></circle><circle cx="196.0" cy="55" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-04-16 o3 / o4-mini</title></circle><circle cx="196.0" cy="69" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-04-16 Codex CLI</title></circle><circle cx="231.4" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-05-16 Codex（クラウド）</title></circle><circle cx="304.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-07-17 ChatGPT エージェント</title></circle><circle cx="326.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-08-05 gpt-oss</title></circle><circle cx="329.0" cy="55" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-08-07 GPT-5</title></circle><circle cx="374.8" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-09-15 GPT-5-Codex</title></circle><circle cx="392.8" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-09-30 Sora 2</title></circle><circle cx="417.2" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-10-21 ChatGPT Atlas</title></circle><circle cx="443.2" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-11-12 GPT-5.1</title></circle><circle cx="451.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-11-19 GPT-5.1-Codex-Max</title></circle><circle cx="477.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-12-11 GPT-5.2</title></circle><circle cx="483.4" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2025-12-16 GPT Image 1.5</title></circle><circle cx="543.1" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-02-05 GPT-5.3-Codex</title></circle><circle cx="578.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-03-05 GPT-5.4</title></circle><circle cx="634.0" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-04-21 Images 2.0</title></circle><circle cx="636.4" cy="55" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-04-23 GPT-5.5</title></circle><circle cx="727.3" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-07-09 GPT-5.6 Sol</title></circle><circle cx="792.4" cy="62" r="6" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-09-03 GPT-6 Astra</title></circle><circle cx="798.4" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-09-08 Images 2.5</title></circle><circle cx="823.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-09-29 GPT-6.1 Sol</title></circle><circle cx="855.0" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-10-26 GPT-6.1 Terra</title></circle><circle cx="865.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-11-04 Images 2.6</title></circle><circle cx="881.2" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-11-17 GPT-6.2 Astra / Sol</title></circle><circle cx="909.6" cy="62" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-12-11 GPT-6.3 Astra</title></circle><circle cx="913.1" cy="55" r="4" fill="#0e8a6b" stroke="#fff" stroke-width="1"><title>2026-12-14 Chat と Work を統合</title></circle><line x1="66" x2="934" y1="104" y2="104" stroke="#c4623f" stroke-width="2"/><text x="0" y="108" font-size="11.5" font-weight="800" fill="#c4623f" font-family="Inter Tight,sans-serif">Anthropic</text><circle cx="135.6" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-02-24 Claude 3.7 Sonnet</title></circle><circle cx="135.6" cy="97" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-02-24 Claude Code プレビュー</title></circle><circle cx="238.4" cy="104" r="6" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-05-22 Claude Opus 4 / Sonnet 4</title></circle><circle cx="238.4" cy="97" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-05-22 Claude Code 正式版</title></circle><circle cx="326.6" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-08-05 Opus 4.1</title></circle><circle cx="351.0" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-08-26 Claude in Chrome</title></circle><circle cx="391.6" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-09-29 Sonnet 4.5</title></circle><circle cx="410.3" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-10-15 Haiku 4.5</title></circle><circle cx="411.4" cy="97" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-10-16 Agent Skills</title></circle><circle cx="457.6" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2025-11-24 Opus 4.5</title></circle><circle cx="514.8" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-01-12 Claude Cowork</title></circle><circle cx="543.1" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-02-05 Opus 4.6</title></circle><circle cx="558.6" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-02-17 Sonnet 4.6</title></circle><circle cx="617.2" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-04-07 Mythos Preview</title></circle><circle cx="628.0" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-04-16 Opus 4.7</title></circle><circle cx="629.2" cy="97" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-04-17 Claude Design</title></circle><circle cx="677.4" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-05-28 Opus 4.8</title></circle><circle cx="691.6" cy="104" r="6" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-06-09 Fable 5 / Mythos 5</title></circle><circle cx="716.8" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-06-30 Sonnet 5</title></circle><circle cx="744.7" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-07-24 Opus 5</title></circle><circle cx="790.0" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-09-01 Fable 5.1 / Mythos 5.1</title></circle><circle cx="808.0" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-09-16 Cowork を全会話に</title></circle><circle cx="815.2" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-09-22 Opus 5.5</title></circle><circle cx="822.4" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-09-28 Sonnet 5.5</title></circle><circle cx="833.0" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-10-07 Haiku 5.5</title></circle><circle cx="871.6" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-11-09 Fable 5.2 / Mythos 5.2</title></circle><circle cx="914.3" cy="104" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-12-15 Claude Code 音声会話</title></circle><circle cx="916.6" cy="97" r="4" fill="#c4623f" stroke="#fff" stroke-width="1"><title>2026-12-17 Sheets・Whiteboards・Motion</title></circle><line x1="66" x2="934" y1="146" y2="146" stroke="#2f6fe0" stroke-width="2"/><text x="0" y="150" font-size="11.5" font-weight="800" fill="#2f6fe0" font-family="Inter Tight,sans-serif">Google</text><circle cx="111.1" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-02-05 Gemini 2.0 Flash</title></circle><circle cx="169.9" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-03-25 Gemini 2.5 Pro</title></circle><circle cx="236.1" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-05-20 Veo 3 / Imagen 4</title></circle><circle cx="269.2" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-06-17 Gemini 2.5 一般提供</title></circle><circle cx="278.8" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-06-25 Gemini CLI</title></circle><circle cx="327.8" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-08-06 Jules 正式版</title></circle><circle cx="351.0" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-08-26 Nano Banana</title></circle><circle cx="410.3" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-10-15 Veo 3.1</title></circle><circle cx="450.4" cy="146" r="6" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-11-18 Gemini 3 Pro</title></circle><circle cx="450.4" cy="139" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-11-18 Antigravity</title></circle><circle cx="452.8" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-11-20 Nano Banana Pro</title></circle><circle cx="484.6" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2025-12-17 Gemini 3 Flash</title></circle><circle cx="561.1" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-02-19 Gemini 3.1 Pro</title></circle><circle cx="570.1" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-02-26 Nano Banana 2</title></circle><circle cx="666.9" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-05-19 Gemini 3.5 Flash</title></circle><circle cx="666.9" cy="139" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-05-19 Gemini Spark</title></circle><circle cx="716.8" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-06-30 Gemini Omni Flash</title></circle><circle cx="741.2" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-07-21 Gemini 3.6 Flash</title></circle><circle cx="767.9" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-08-13 Gemini 3.7 Flash</title></circle><circle cx="791.2" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-09-02 Gemini 3.8 Flash</title></circle><circle cx="831.8" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-10-06 Nano Banana 2.1</title></circle><circle cx="839.9" cy="146" r="6" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-10-13 Gemini 4 Argon</title></circle><circle cx="872.8" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-11-10 Gemini 4 Carbon</title></circle><circle cx="875.2" cy="139" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-11-12 Gemini 4 Hydrogen</title></circle><circle cx="882.4" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-11-18 Gemini 4 Neon</title></circle><circle cx="906.1" cy="146" r="4" fill="#2f6fe0" stroke="#fff" stroke-width="1"><title>2026-12-08 Nano Banana 3</title></circle></svg></div>
+        <div class="legend"><span><i style="background:#0e8a6b"></i>OpenAI</span><span><i style="background:#c4623f"></i>Anthropic</span><span><i style="background:#2f6fe0"></i>Google</span></div>
+        <figcaption><b>01_figure_release_strip</b>　2025年1月〜2026年12月のリリース86件。オレンジの帯が2026年後半です。点に触れると名前が出ます。</figcaption>
+      </figure>
+      <p>一目で分かるとおり、右に行くほど点が詰まっていきます。数字にすると、こうなります。</p>
+      <dl class="nums">
+        <div><dt>並べたリリース</dt><dd>86<small>件</small></dd></div>
+        <div><dt>2026年後半</dt><dd>27<small>件</small></dd></div>
+        <div><dt>うち言語モデル</dt><dd>19<small>件</small></dd></div>
+        <div><dt>1年前の同じ時期</dt><dd>10<small>件</small></dd></div>
+      </dl>
+      <p>言語モデル（文章を読み書きするAIの本体）だけで数えると、2026年後半は1年前のおよそ2倍です。つまり、<strong>半年のあいだに「使っているAIの中身」が何度も入れ替わる</strong>ペースになった、ということです。</p>
+      <div class="media">
+        <div class="hb" role="img" aria-label="半年ごとのリリース件数。2025年前半18件、後半23件、2026年前半18件、後半27件"><div><span class="">2025年 前半</span><span class="b" style="width:66.7%"><i style="width:50.0%;background:#0e8a6b"></i><i style="width:22.2%;background:#c4623f"></i><i style="width:27.8%;background:#2f6fe0"></i></span><span class="n">18</span></div><div><span class="">2025年 後半</span><span class="b" style="width:85.2%"><i style="width:43.5%;background:#0e8a6b"></i><i style="width:26.1%;background:#c4623f"></i><i style="width:30.4%;background:#2f6fe0"></i></span><span class="n">23</span></div><div><span class="">2026年 前半</span><span class="b" style="width:66.7%"><i style="width:22.2%;background:#0e8a6b"></i><i style="width:50.0%;background:#c4623f"></i><i style="width:27.8%;background:#2f6fe0"></i></span><span class="n">18</span></div><div><span class="hot">2026年 後半</span><span class="b" style="width:100.0%"><i style="width:33.3%;background:#0e8a6b"></i><i style="width:33.3%;background:#c4623f"></i><i style="width:33.3%;background:#2f6fe0"></i></span><span class="n">27</span></div></div>
+        <p class="t-note" style="margin:var(--b) 0 0">半年ごとの件数（この記事で選んだ86件の内訳）。棒の色は会社です。</p>
+      </div>
+      <p>しかも2026年は、3社そろって「世代の番号」が1つ上がった年でした。</p>
+      <ul>
+        <li><strong>6月9日</strong>：Anthropic が Claude Fable 5 と Claude Mythos 5 を公開（6月12日に<a href="https://www.anthropic.com/news/fable-mythos-access">一時停止し、7月1日に再開</a>）</li>
+        <li><strong>9月3日</strong>：OpenAI が <a href="https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman">GPT-6 Astra</a> を公開</li>
+        <li><strong>10月13日</strong>：Google が <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/">Gemini 4 Argon</a> を一般公開（9月30日に限定公開）</li>
+        <li><strong>11月</strong>：Google が <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/">Gemini 4 の Carbon・Hydrogen・Neon</a> を続けて公開</li>
+      </ul>
+      <p>ここがとても面白いところです。1年前に「このAIはこういう性格」と思った相手は、もう同じモデルではないんですね。</p>
+    </section>
+
+    <section id="s2">
+      <h2>なぜ評価がひっくり返るのか——理由は3つ</h2>
+      <p>では、なぜ「1年前の評価」がここまで当てにならなくなったのでしょうか。年表を見ながら整理すると、理由は次の3つです。</p>
+
+      <h3>1. 入れ替わりの間隔が、数週間になった</h3>
+      <p>たとえば OpenAI は、2026年3月5日に GPT-5.4 を出し、4月23日には <a href="https://openai.com/index/introducing-gpt-5-5/">GPT-5.5</a> を出しています。間はおよそ7週間です。半年あれば、主力のモデルが3回入れ替わってもおかしくありません。</p>
+      <p>だから、半年前の体験だけで「このAIは〜だ」と決めるのは、<strong>半年前の天気予報で今日の服を決める</strong>ようなものです笑</p>
+
+      <h3>2. 同じ名前の中で「段」に分かれた</h3>
+      <p>もう1つの変化は、1つのブランドの中にいくつもの「段」ができたことです。</p>
+      <ul>
+        <li>OpenAI：Astra・Sol・Terra・Luna</li>
+        <li>Anthropic：Haiku・Sonnet・Opus・Fable</li>
+        <li>Google：Argon・Carbon・Hydrogen・Neon</li>
+      </ul>
+      <p>速さを取るか、深く考える力を取るかで、同じ「ChatGPT」や「Gemini」の中でも、動いているモデルが違います。つまり「ChatGPTはこう」という一言の評価は、<strong>どの段を使ったときの話なのか</strong>で中身が変わってしまうんです。</p>
+
+      <h3>3. 会社自身が、振る舞いを直している</h3>
+      <p>僕が感じていた「答え方のクセ」も、実は会社の側が手を入れている部分です。OpenAI はリリースノートで、GPT-6 の返答をより簡潔にし、<a href="https://help.openai.com/en/articles/9624314-model-release-notes">過度にほめる言い方を減らす更新</a>を告知しています。</p>
+      <p>僕が昔感じた違和感と、この更新がどこまで同じものかは分かりません。ただ、<strong>AIの「性格」は固定されたものではなく、更新で変わる</strong>ということは、公式の記録からはっきり読み取れます。</p>
+
+      <h3>いちばん厄介なのは、僕らの頭のほう</h3>
+      <p>ここで、認知科学の「スコトーマ」という言葉を紹介させてください。スコトーマは「心理的な盲点」のことで、<strong>人は一度「重要ではない」と判断したものを、目の前にあっても認識しなくなる</strong>という脳の性質を指します。</p>
+      <p>一度「このAIは使えない」というラベルを貼ると、そのあとに中身が何度入れ替わっても、ニュースが目に入らなくなります。僕がGPT-5のシリーズをほとんど試さなかったのも、まさにこれでした。</p>
+      <figure class="media">
+        <!-- 「使えない」と書かれたラベルを貼られた箱の向こう側で、中身（光る点）がどんどん入れ替わっていくイメージ -->
+        <div class="ph">image_02_label_blinds_updates<br>（ChatGPT で生成して差し替え）</div>
+      </figure>
+      <p>つまり、AIの進化が速くなった今、いちばん古くなりやすいのは、AIそのものよりも<strong>僕らの頭の中の評価</strong>なんです💡</p>
+    </section>
+
+    <section id="s3">
+      <h2>一度手放したAIの試し直し方</h2>
+      <p>では、どうやって評価を新しく保てばいいのでしょうか。難しいことは何もありません。次の4つのステップを、半年に1回まわすだけです。</p>
+      <ol class="flow">
+        <li><span>いつもの作業を1つ決める<small>文章の要約、画像づくり、コードの修正など、毎週やっていること</small></span></li>
+        <li><span>3社のAIに、同じ頼み方で渡す<small>頼み方をそろえないと、比べられないため</small></span></li>
+        <li><span>結果を横に並べて見る<small>「速さ」「正確さ」「気持ちよく使えるか」の3つで十分</small></span></li>
+        <li><span>半年後に、もう一度やる<small>手放したAIも、必ずリストに戻す</small></span></li>
+      </ol>
+      <p>ポイントは、<strong>ベンチマーク（AI同士の点数比べ）ではなく、自分の作業で比べる</strong>ことです。点数が高いモデルが、あなたの作業でいちばん気持ちよく動くとは限りません。</p>
+      <p>そして、比べた結果は1つに絞らなくて大丈夫です。僕も今は、3社のAIを作業ごとに相棒として使い分けています ჱ̒⸝⸝•̀֊•́⸝⸝)</p>
+    </section>
+
+    <section id="s4">
+      <h2>僕がChatGPTに戻ってきた話</h2>
+      <p>最後に、僕自身の話を少しだけさせてください。</p>
+      <p>正直に言うと、僕はChatGPTに対してかなり頑固でした。GPT-5のシリーズが新しくなっても、ほとんど試していなかったんです。まさに、さっきのスコトーマそのものですね笑</p>
+      <p>きっかけは画像生成でした。GPT-6、6.1のころに画像を作ってみたら、驚くほど良かったんです。そこから「ほかの部分も変わっているのでは？」と思い、チャットも試し直しました。そこから、コードを書く作業ではCodex CLIも使うようになって、気づけば毎日開くアプリになっていました。</p>
+      <p>年表で確かめると、OpenAIはこの1年で画像生成だけでも <a href="https://openai.com/index/introducing-chatgpt-images-2-0/">ChatGPT Images 2.0</a>（4月21日）、2.5（9月8日）、<a href="https://openai.com/index/introducing-images-2-6/">2.6</a>（11月4日）と3回も更新しています。僕が「合わない」と決めた頃のChatGPTとは、もう別のものだったわけです。</p>
+      <p class="key">一度「合わない」と決めた相手が、いちばん化けているかもしれない。</p>
+      <p>これは、2年分の年表を並べて、僕がいちばん実感したことです。</p>
+    </section>
+
+    <section id="s5">
+      <h2>おわりに</h2>
+      <p>3大AIの2年分を1本の線に並べると、2026年後半の点の密集ぶりがはっきり見えました。言語モデルだけで、1年前のおよそ2倍のペースです。</p>
+      <p>このペースの中では、AIの評価を「会社」で固定しないことが大切です。<strong>評価の単位は「いまのモデル」にして、一度手放したAIも半年ごとに、自分のいつもの作業で試し直す</strong>。それだけで、見落としていた相棒が見つかるかもしれません👍</p>
+    </section>
+
+    <section id="s6">
+      <h2>原文・出典</h2>
+      <ul class="src">
+        <li><a href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI：Model Release Notes</a></li>
+        <li><a href="https://openai.com/index/introducing-gpt-5-5/">OpenAI：Introducing GPT-5.5（2026年4月23日）</a></li>
+        <li><a href="https://openai.com/index/introducing-chatgpt-images-2-0/">OpenAI：Introducing ChatGPT Images 2.0（2026年4月21日）</a></li>
+        <li><a href="https://openai.com/index/introducing-images-2-6/">OpenAI：Introducing Images 2.6（2026年11月4日）</a></li>
+        <li><a href="https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman">Axios：GPT-6 Astra の公開（2026年9月3日）</a></li>
+        <li><a href="https://www.anthropic.com/news/fable-mythos-access">Anthropic：Claude Fable 5 と Mythos 5 の提供について</a></li>
+        <li><a href="https://support.claude.com/en/articles/12138966-release-notes">Anthropic：Claude のリリースノート</a></li>
+        <li><a href="https://ai.google.dev/gemini-api/docs/changelog">Google：Gemini API の変更履歴</a></li>
+        <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/">Google：Gemini 4 Argon</a></li>
+        <li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/">Google：2026年11月のAI関連の発表まとめ</a></li>
+      </ul>
+      <p class="t-note">年表の86件は、主力の言語モデル・画像や動画の生成・コーディングの道具・アプリの主な新機能から選んだものです。件数はこの選び方での数で、各社の公式の数ではありません。2025年の一部の出来事と、2026年の一部の日付（GPT-6.1 Sol、Gemini 4 Carbon、Nano Banana 3）は報道などの二次情報によります。</p>
+
+      <h2>関連記事</h2>
+      <ul>
+        <li><a href="https://noe-shiftica.com/blog/best-ai-model-comparison-guide-2026-10">【2026.10最新】主要AIモデル比較 ── 6月から何が変わった？あなたにBestなモデルはこれ！</a></li>
+        <li><a href="https://noe-shiftica.com/blog/the-real-reason-why-you-feel-that-ai-is-unusable">AIが「使えない」と感じる本当の理由</a></li>
+        <li><a href="https://noe-shiftica.com/blog/ai-not-answer-machine-thought-sparring-partner">AIは『答え製造機』ではない ― 思考のスパーリングパートナーとしての使い方</a></li>
+      </ul>
+      <p class="credit">本文：奥村 東 ／ 年表・図版の作成と事実確認の補助：クラやん（Claude）・2026-12-18</p>
+    </section>
+  </div>
+</main>
+
+<script>
+/* Editorial Studio（記事エディター）の swiss-type をそのまま写したもの（design-catalog main 24f756e）。
+   画面幅と本文の箱の幅から --fs・--B・--b・--ls・--h2-line・--h3-line を計算して :root に書く。
+   前提：本文の箱が .prose、その親がグリッド（.wrap.g12）。--m（行長 em・既定 35）は親に置く。
+   使い方：ページの最後で読み込む（script 要素にそのまま貼ってよい）。 */
+/* Responsive Type/Grid profile. 2026-12-06: Gyan, from Type/Grid Lab.
+   35 / 40 em are measure caps, not guaranteed glyph counts. Geometry is CSS px, not physical screen size. */
+function swissTypeCompute(vw,available,m=35,mode='balanced'){
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),A=Math.min(560,Math.max(0,available)),t=clamp((A-280)/280),desk=clamp((vw-1200)/240),legacy=mode==='legacy';
+ let fs,ls,L;
+ if(legacy){fs=clamp(14.5+1.5*(vw-360)/408,14.5,16);ls=.01+.02*(16/fs-1);const cpl=Math.min(available,m*fs)/fs;L=2*Math.round(fs*(1.55+.25*clamp((cpl-20)/16))/2)}
+ else{fs=Math.round(4*((mode==='readable'?16:14+2*t)+2*desk))/4;ls=.01*clamp((A-350)/210);const N=Math.min(available,m*fs)/(fs*(1+ls)),extra=2*clamp((m-35)/5)*clamp((N-30)/9);L=2*Math.round(((mode==='readable'?26+2*t:22+6*t)+4*desk+extra)/2)}
+ const q=L/2,measure=Math.min(available,m*fs);
+ return {fs,ls,L,q,measure,cpl:measure/(fs*(1+ls)),h2:legacy?42:Math.max(Math.ceil(36/q),Math.round(42/q))*q,h3:legacy?28:Math.max(Math.ceil(24/q),Math.round(28/q))*q};
+}
+(function(){const de=document.documentElement;let tm;
+function swissType(){
+ const vw=de.clientWidth||innerWidth,pr=document.querySelector('.prose'),grid=pr?.parentElement,rs=getComputedStyle(de),gs=grid?getComputedStyle(grid):rs;
+ const state=window.swissTypeState?.(),m=state?.m||parseFloat(gs.getPropertyValue('--m'))||35,mode=state?.type||rs.getPropertyValue('--type-profile').trim()||'balanced';
+ const n=+rs.getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
+ const available=Math.max(1,vw>1100?inner-3*(inner+G)/n:inner);
+ const v=swissTypeCompute(vw,available,m,mode);
+ for(const [k,val] of Object.entries({'--fs':v.fs+'px','--B':v.L+'px','--b':v.q+'px','--ls':v.ls.toFixed(4)+'em','--h2-line':v.h2+'px','--h3-line':v.h3+'px'}))de.style.setProperty(k,val);
+ de.dataset.cpl=v.cpl.toFixed(1);de.dataset.typeProfile=mode;window.swissTypeMetrics=v;
+ window.swissTypeGrid?.(v);
+ return v;
+}
+window.swissTypeCompute=swissTypeCompute;window.swissType=swissType;
+function refresh(){swissType();window.swissLayout?.();window.swissTypeRefresh?.()}
+function later(){clearTimeout(tm);tm=setTimeout(refresh,80)}
+addEventListener('resize',later);addEventListener('orientationchange',later);document.fonts?.ready.then(later);refresh();
+})();
+
+</script>
+<script>
+/* Editorial Studio（記事エディター）のメディアの箱の幅（--mw・--mx・--fw・--fx）を計算する部分をそのまま写したもの（main 24f756e）。
+   表・コード・図など「本文より広くしてよい箱」は width:var(--mw);margin-left:var(--mx) で置く。
+   既定のメディア幅は画面幅の 62%（html の data-mw で変えられる）。PC は目次の右から右端の段まで、
+   タブレット・スマホはページの余白の内側まで。右端はいちばん近い段の端にそろえる。 */
+/* ---------- figures: room in grid columns → --xl / --xr ---------- */
+(()=>{
+  const de=document.documentElement,prose=document.querySelector('.prose');if(!prose)return;
+  const figs=()=>[...prose.querySelectorAll('figure')].filter(f=>!f.querySelector('audio'));
+  function ratio(f){const m=f.querySelector('img,video,svg,canvas,iframe');if(!m)return;
+    let w=0,h=0;
+    if(m.tagName.toLowerCase()==='svg'){const vb=m.viewBox&&m.viewBox.baseVal;if(vb&&vb.width){w=vb.width;h=vb.height}}
+    else{w=+m.getAttribute('width')||m.naturalWidth||m.videoWidth||0;h=+m.getAttribute('height')||m.naturalHeight||m.videoHeight||0}
+    if(w&&h)f.style.setProperty('--ar',`${w}/${h}`);
+    if(m.tagName==='IMG'&&m.naturalWidth&&!/\.svg|image\/svg/.test(m.currentSrc||m.src))f.style.setProperty('--nat',m.naturalWidth+'px')}
+  function layout(){
+    const mwp=+(de.dataset.mw??62),al=de.dataset.mal||'right',vw=de.clientWidth;
+    const grid=prose.parentElement,gs=getComputedStyle(grid),gr=grid.getBoundingClientRect();
+    const gl=gr.left+(parseFloat(gs.paddingLeft)||0),gw=gr.width-(parseFloat(gs.paddingLeft)||0)-(parseFloat(gs.paddingRight)||0);
+    const pr=prose.getBoundingClientRect(),rail=document.querySelector('.rail');
+    const railLeft=rail&&getComputedStyle(rail).position==='sticky'&&rail.getBoundingClientRect().right<=pr.left+1;
+    const tp=[...prose.querySelectorAll('section>p:not(.lead)')].find(p=>p.offsetWidth),fs=parseFloat(getComputedStyle(prose).fontSize)||16,mm=+getComputedStyle(grid).getPropertyValue('--m')||35;
+    const tw=Math.min(pr.width,tp?tp.getBoundingClientRect().width:mm*fs);
+    const n=+getComputedStyle(de).getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,step=(gw-(n-1)*G)/n+G;
+    const target=Math.max(tw,vw*mwp/100);
+    /* 幅と位置を、使ってよい範囲 [L,R] の中で決める */
+    const fit=(L,R)=>{
+      let W=Math.min(target,Math.max(tw,R-L));if(W<=tw+.5)return [tw,0];
+      let left=al==='center'?pr.left+tw/2-W/2:pr.left;left=Math.max(L,Math.min(left,R-W));
+      /* 右へ広げるときは、右端をいちばん近い段の端（本文の右端より右）にそろえる。段の外（画面の端）まで出るときはそろえない */
+      if(al!=='center'&&left+W<gl+gw-.5){const tr=pr.left+tw,ends=[];for(let i=1;i<=n;i++){const e=gl+i*step-G;if(e>=tr-.5&&e<=gl+gw+.5)ends.push(e)}
+        if(ends.length){const want=left+W,e=ends.reduce((p,c)=>Math.abs(c-want)<Math.abs(p-want)?c:p);W=Math.max(tw,e-left)}}
+      return [W,left-pr.left]};
+    const [mw,mx]=fit(railLeft?pr.left:gl,gl+gw);           /* コード・表: ページの余白の内側 */
+    const [fw,fx]=railLeft||target<=gw+.5?[mw,mx]:fit(0,vw); /* 図: ページの余白より広いときだけ画面の端まで（タブレット・スマホ） */
+    prose.dataset.mcap=target>(railLeft?gl+gw-pr.left:vw)+.5?'1':'';
+    prose.style.setProperty('--tw',Math.floor(tw)+'px');
+    prose.style.setProperty('--mw',Math.floor(mw)+'px');prose.style.setProperty('--mx',Math.round(mx)+'px');
+    prose.style.setProperty('--fw',Math.floor(fw)+'px');prose.style.setProperty('--fx',Math.round(fx)+'px');
+    prose.style.setProperty('--pl',Math.round(pr.left)+'px');de.style.setProperty('--vw',de.clientWidth+'px');
+    for(const f of figs())ratio(f);
+    /* キャプションはページの余白の内側に（図が画面の端まで出ても文字は端に付けない） */
+    for(const f of figs()){const r=f.getBoundingClientRect();f.style.setProperty('--cpl',Math.max(0,Math.round(gl-r.left))+'px');f.style.setProperty('--cpr',Math.max(0,Math.round(r.right-(gl+gw)))+'px')}
+  }
+  window.swissLayout=layout;
+  let t;const later=()=>{clearTimeout(t);t=setTimeout(layout,60)};
+  addEventListener('resize',later);addEventListener('orientationchange',later);
+  for(const f of figs())for(const m of f.querySelectorAll('img,video'))m.addEventListener(m.tagName==='IMG'?'load':'loadedmetadata',later);
+  layout();if(document.fonts)document.fonts.ready.then(layout);
+})();
+
+</script>
+<script>
+{
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+}
+</script>
+</body>
+</html>
