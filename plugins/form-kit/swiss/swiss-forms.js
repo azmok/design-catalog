@@ -1,4 +1,4 @@
-/* Swiss Form Kit v1.2.0 — スイスデザイン＆あずま特選 SVG コレクション（全34種・12配色）
+/* Swiss Form Kit v1.3.0 — スイスデザイン＆あずま特選 SVG コレクション（全34種・12配色）
  * おジェ（Antigravity）・2026-12-18
  * 依存ゼロ。すべての部品は純粋な SVG 文字列を返す。
  * - Part A (01–17): 純粋幾何・構造・ジェネラティブ図形（文字なし・背景/ヒーロー/グラフィック素材）
@@ -142,6 +142,7 @@
   const esc = (s) =>
     String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  let CUR = null; // render 中の配色（txt の既定の文字色に使う）
   let uidCounter = 0;
   const uid = (prefix) => `${prefix || 'sf'}${(++uidCounter).toString(36)}`;
 
@@ -176,6 +177,17 @@
     const l1 = lum(a);
     const l2 = lum(b);
     return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  // 配色の中だけで文字色を選ぶ：地の色に対して、紙と墨のうち明暗差の大きいほう（配色の外の白・黒は使わない）
+  function onT(t, bg) {
+    return contrast(bg, t.paper) >= contrast(bg, t.ink) ? t.paper : t.ink;
+  }
+
+  // 形の大きさのつまみ（0.6〜1.4。1 が元の大きさ）。配色のバランス合わせ（balance.js）が使う
+  function areaOf(o) {
+    const a = Number(o && o.area);
+    return Number.isFinite(a) && a > 0 ? clamp(a, 0.6, 1.4) : 1;
   }
 
   function onColor(bg, light, dark) {
@@ -255,7 +267,7 @@
     const anchor = o.anchor ? ` text-anchor="${o.anchor}"` : '';
     const op = o.opacity != null ? ` opacity="${f(o.opacity)}"` : '';
     const tr = o.transform ? ` transform="${o.transform}"` : '';
-    return `<text x="${f(x)}" y="${f(y)}" font-family="${fam}" font-size="${f(size)}" font-weight="${wt}" fill="${o.fill || '#111111'}"${ls}${anchor}${op}${tr}>${esc(content)}</text>`;
+    return `<text x="${f(x)}" y="${f(y)}" font-family="${fam}" font-size="${f(size)}" font-weight="${wt}" fill="${o.fill || (CUR ? CUR.ink : PRESETS['zurich-red'].ink)}"${ls}${anchor}${op}${tr}>${esc(content)}</text>`;
   }
 
   function fitFont(str, maxW, maxSize, charRatio) {
@@ -276,7 +288,7 @@
     const variant = Math.floor(R() * 4);
     const cx = o.w * (variant % 2 === 0 ? 0.28 : 0.72);
     const cy = o.h * (variant < 2 ? 0.68 : 0.36);
-    const unit = Math.min(o.w, o.h) * 0.017;
+    const unit = Math.min(o.w, o.h) * 0.017 * areaOf(o);
 
     // 1 : 2 : 4 : 8 : 16 の厳格な幾何級数（帯幅と間隔）
     const bands = [
@@ -297,7 +309,7 @@
     }
 
     // 極細の11.25°基準線（ほんのり構造を感じさせる）
-    let guides = `<g stroke="${t.hair}" stroke-width="0.7" opacity="0.75">`;
+    let guides = `<g stroke="${t.hair}" stroke-width="0.7">`;
     for (let k = 0; k < 16; k++) {
       const ang = k * 22.5;
       const [x2, y2] = polar(cx, cy, Math.hypot(o.w, o.h), ang);
@@ -341,7 +353,7 @@
       let cur = tr.x0 + ((o.seed * 19 * (i + 1)) % 75);
       for (const [len, ci] of tr.segs) {
         const col = palette[(ci + (o.seed - 1)) % palette.length];
-        bars += `<rect x="${f(cur)}" y="${f(tr.y)}" width="${f(len)}" height="${f(tr.h)}" fill="${col}"/>`;
+        bars += `<rect x="${f(cur)}" y="${f(tr.y)}" width="${f(len)}" height="${f(tr.h * areaOf(o))}" fill="${col}"/>`;
         cur += len;
       }
     }
@@ -386,6 +398,7 @@
     };
 
     let shapes = '';
+    const k = Math.min(1, areaOf(o));
     for (let row = 0; row < rows; row++) {
       const tones = rowTones[(row + o.seed) % rowTones.length];
       for (let col = 0; col < cols; col++) {
@@ -396,6 +409,7 @@
         const pick = (row * 3 + col * 5 + Math.floor(R() * 6)) % 6;
         const c1 = tones[(col + row) % 3];
         const c2 = tones[(col + row + 1) % 3];
+        if (k < 1) shapes += `<g transform="translate(${f(cx)} ${f(cy)}) scale(${f(k)}) translate(${f(-cx)} ${f(-cy)})">`;
 
         if (pick === 0) {
           // 正円
@@ -416,6 +430,7 @@
           // 右向き2半円
           shapes += semi(x, cy, r, 'R', c1) + semi(x + r, cy, r, 'R', c2);
         }
+        if (k < 1) shapes += '</g>';
       }
     }
 
@@ -437,7 +452,7 @@
 
     // 4重の同心帯（太帯＋極細紙色スリット）
     const radii = [0.22, 0.41, 0.59, 0.78];
-    const sw = s * 0.135;
+    const sw = s * 0.135 * areaOf(o);
 
     let cells = '';
     for (let r = 0; r < rows; r++) {
@@ -482,7 +497,7 @@
     const scaleStep = 1 / (Math.cos(rad) + Math.sin(rad));
     const cx = o.w * (0.5 + (R() - 0.5) * 0.06);
     const cy = o.h * 0.48;
-    const baseSize = Math.min(o.w, o.h) * 0.82;
+    const baseSize = Math.min(o.w, o.h) * 0.82 * areaOf(o);
     const dir = o.seed % 2 === 0 ? -1 : 1;
 
     let squares = '';
@@ -516,11 +531,12 @@
     const bw = o.w * 0.6;
     const bh = o.h * 0.58;
 
+    const ga = areaOf(o);
     const circles = [
-      { cx: bx + bw * 0.12, cy: by + bh * 0.1, r: o.w * 0.21, col: t.ink },
-      { cx: bx + bw * 0.88, cy: by + bh * 0.06, r: o.w * 0.14, col: t.primary },
-      { cx: bx + bw * 0.05, cy: by + bh * 0.92, r: o.w * 0.13, col: t.primary },
-      { cx: bx + bw * 0.85, cy: by + bh * 0.88, r: o.w * 0.22, col: t.ink },
+      { cx: bx + bw * 0.12, cy: by + bh * 0.1, r: o.w * 0.21 * ga, col: t.ink },
+      { cx: bx + bw * 0.88, cy: by + bh * 0.06, r: o.w * 0.14 * ga, col: t.primary },
+      { cx: bx + bw * 0.05, cy: by + bh * 0.92, r: o.w * 0.13 * ga, col: t.primary },
+      { cx: bx + bw * 0.85, cy: by + bh * 0.88, r: o.w * 0.22 * ga, col: t.ink },
     ];
 
     const circSvg = circles.map((c) => `<circle cx="${f(c.cx)}" cy="${f(c.cy)}" r="${f(c.r)}" fill="${c.col}"/>`).join('');
@@ -569,9 +585,9 @@
       `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
       `<g clip-path="url(#${id}f)">` +
       // 右上の断ち落とし大円（主色）
-      `<circle cx="${f(o.w * 0.88)}" cy="${f(o.h * 0.04)}" r="${f(o.w * 0.42)}" fill="${t.primary}"/>` +
+      `<circle cx="${f(o.w * 0.88)}" cy="${f(o.h * 0.04)}" r="${f(o.w * 0.42 * areaOf(o))}" fill="${t.primary}"/>` +
       // 左下の断ち落とし大円（主色）
-      `<circle cx="${f(o.w * 0.05)}" cy="${f(o.h * 0.96)}" r="${f(o.w * 0.36)}" fill="${t.primary}"/>` +
+      `<circle cx="${f(o.w * 0.05)}" cy="${f(o.h * 0.96)}" r="${f(o.w * 0.36 * areaOf(o))}" fill="${t.primary}"/>` +
       // 墨の建築L字ブロック
       `<rect x="${f(splitX)}" y="${f(o.h * 0.36)}" width="${f(o.w - splitX)}" height="${f(o.h * 0.38)}" fill="${t.ink}"/>` +
       `<rect x="${f(splitX - o.w * 0.24)}" y="${f(splitY)}" width="${f(o.w * 0.24)}" height="${f(hRuleY - splitY)}" fill="${t.ink}"/>` +
@@ -599,7 +615,7 @@
     const pad = o.w * 0.07;
     const cw = (o.w - pad * 2) / o.cols;
     const ch = (o.h - pad * 2) / o.rows;
-    const maxR = Math.min(cw, ch) * 0.47;
+    const maxR = Math.min(cw, ch) * 0.47 * areaOf(o);
 
     let dots = '';
     for (let r = 0; r < o.rows; r++) {
@@ -645,7 +661,7 @@
       const u = i / (n - 1);
       // 2つの波を重ねたスイス・オプアート変調
       const wave = 0.5 + 0.44 * Math.sin(u * Math.PI * 2.2 + phase) * Math.cos(u * Math.PI * 0.7);
-      const bw = slot * clamp(wave, 0.12, 0.9);
+      const bw = slot * clamp(wave * areaOf(o), 0.12, 0.96);
       const x = padX + i * slot + (slot - bw) / 2;
       // 上下端もわずかに階段状のオフセット
       const cutTop = ih * 0.08 * Math.max(0, Math.sin(u * Math.PI * 1.5 + phase));
@@ -725,7 +741,7 @@
       const baseY = mY + v * ih;
       const cxNorm = 0.48 + 0.14 * Math.sin(v * Math.PI * 1.6 + phase);
       const amp = (v < 0.12 ? 3 * (v / 0.12) : 3 + 22 * Math.pow(v, 1.15)) * scaleY;
-      const baseThick = (1.6 + 9.9 * Math.pow(v, 0.95)) * scaleY;
+      const baseThick = (1.6 + 9.9 * Math.pow(v, 0.95)) * scaleY * areaOf(o);
 
       const topPts = [];
       const botPts = [];
@@ -778,8 +794,8 @@
       const isEdge = k <= 4 || k >= n - 5;
       const isCore = k >= 17 && k <= 24;
       const col = isEdge ? t.primary : isCore ? t.secondary : t.ink;
-      const op = isEdge ? 0.88 : isCore ? 0.72 : 0.45 + 0.4 * Math.sin(u * Math.PI);
-      curves += `<path d="${d}" fill="none" stroke="${col}" stroke-width="0.95" stroke-opacity="${f(op)}"/>`;
+      const wt = isEdge || isCore ? 1 : 0.5 + 0.45 * Math.sin(u * Math.PI);
+      curves += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${f(0.95 * wt * areaOf(o))}"/>`;
     }
 
     // 四隅テクニカル装飾（de_topology#06 + dentsulab オマージュ）
@@ -847,20 +863,17 @@
     const defs =
       `<defs>` +
       `<clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath>` +
-      `<filter id="${id}f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>` +
-      `<radialGradient id="${id}g1" cx="50%" cy="50%" r="50%">` +
-      `<stop offset="0%" stop-color="${t.primary}" stop-opacity="0.92"/>` +
-      `<stop offset="52%" stop-color="${t.primary}" stop-opacity="0.38"/>` +
-      `<stop offset="100%" stop-color="${t.primary}" stop-opacity="0"/></radialGradient>` +
-      `<radialGradient id="${id}g2" cx="50%" cy="50%" r="50%">` +
-      `<stop offset="0%" stop-color="${t.secondary}" stop-opacity="0.88"/>` +
-      `<stop offset="55%" stop-color="${t.secondary}" stop-opacity="0.32"/>` +
-      `<stop offset="100%" stop-color="${t.secondary}" stop-opacity="0"/></radialGradient>` +
-      `<radialGradient id="${id}g3" cx="50%" cy="50%" r="50%">` +
-      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.82"/>` +
-      `<stop offset="55%" stop-color="${t.accent}" stop-opacity="0.22"/>` +
-      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>` +
       `</defs>`;
+    const A = areaOf(o);
+    // 発光は配色の外の中間色を作るので、芯の面＋外へ細くなる同心の輪（線の太さの段階）で表す
+    const glow = (cx, cy, rx, ry, col) => {
+      let g = `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx * 0.42 * A)}" ry="${f(ry * 0.42 * A)}" fill="${col}"/>`;
+      for (let k = 1; k <= 6; k++) {
+        const q = 0.42 + k * 0.1;
+        g += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx * q * A)}" ry="${f(ry * q * A)}" fill="none" stroke="${col}" stroke-width="${f(Math.max(0.6, 4.2 - k * 0.62))}"/>`;
+      }
+      return g;
+    };
 
     let aura = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
     // 構造計測円と軸線
@@ -873,12 +886,10 @@
     aura += `</g>`;
 
     // ぼかし発光オーラ3層
-    aura += `<g filter="url(#${id}f)">`;
-    aura += `<ellipse cx="${f(fx)}" cy="${f(fy)}" rx="158" ry="188" fill="url(#${id}g1)"/>`;
-    aura += `<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="110" ry="118" fill="url(#${id}g2)"/>`;
-    aura += `<ellipse cx="${f(ax)}" cy="${f(ay)}" rx="116" ry="112" fill="url(#${id}g3)"/>`;
-    aura += `<circle cx="${f(fx - 8)}" cy="${f(fy + 10)}" r="34" fill="${mixHex(t.paper, '#FFFFFF', 0.65)}" opacity="0.65"/>`;
-    aura += `</g>`;
+    aura += glow(fx, fy, 158, 188, t.primary);
+    aura += glow(sx, sy, 110, 118, t.secondary);
+    aura += glow(ax, ay, 116, 112, t.accent);
+    aura += `<circle cx="${f(fx - 8)}" cy="${f(fy + 10)}" r="${f(24 * A)}" fill="${t.paper}"/>`;
 
     // 精密ハーフトーン格子（中心に向かって指数的にドット径が成長）
     let dots = '';
@@ -896,9 +907,10 @@
         if (d > 1.38) continue;
         const amp = Math.exp(-d * d * 1.48);
         const rad = 0.65 + amp * 4.8;
-        const col = d < 0.42 ? mixHex(t.paper, '#FFFFFF', 0.4) : d < 0.88 ? t.primary : t.ink;
-        const op = clamp(0.22 + amp * 0.78, 0.22, 0.96);
-        dots += `<circle cx="${f(gx)}" cy="${f(gy)}" r="${f(rad)}" fill="${col}" opacity="${f(op)}"/>`;
+        const col = d < 0.42 ? t.paper : d < 0.88 ? t.primary : t.ink;
+        // 薄さは不透明度でなく点の大きさで出す
+        const k = clamp(0.22 + amp * 0.78, 0.22, 0.96);
+        dots += `<circle cx="${f(gx)}" cy="${f(gy)}" r="${f(rad * Math.sqrt(k))}" fill="${col}"/>`;
       }
     }
 
@@ -1066,9 +1078,8 @@
       if (!d) continue;
       const major = li % 4 === 0;
       const col = major ? t.primary : li % 2 === 0 ? t.ink : t.mute;
-      const sw = major ? 1.6 : 0.75;
-      const op = major ? 0.92 : 0.58;
-      paths += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"/>`;
+      const sw = (major ? 1.6 : 0.75) * areaOf(o);
+      paths += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${f(sw)}" stroke-linejoin="round" stroke-linecap="round"/>`;
     }
 
     // サミット十字マーカー
@@ -1082,13 +1093,9 @@
     const wash =
       `<defs>` +
       `<clipPath id="${id}c"><rect x="${m}" y="${m}" width="${iw}" height="${ih}"/></clipPath>` +
-      `<radialGradient id="${id}w" cx="48%" cy="48%" r="60%">` +
-      `<stop offset="0%" stop-color="${t.primary}" stop-opacity="0.11"/>` +
-      `<stop offset="100%" stop-color="${t.paper}" stop-opacity="0"/></radialGradient>` +
       `</defs>`;
     const body =
       `${wash}<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
-      `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="url(#${id}w)"/>` +
       `<g clip-path="url(#${id}c)">${paths}${markers}</g>` +
       `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="none" stroke="${t.ink}" stroke-width="1.1"/>`;
     return wrapSvg(o.w, o.h, body, o);
@@ -1105,30 +1112,27 @@
     const iw = o.w - m * 2;
     const ih = o.h - m * 2;
     const bg = isDarkPaper ? t.paper : t.ink;
-    const fgLight = onColor(bg, '#F5F4EE', t.paper);
+    const fgLight = onT(t, bg);
     const cx = o.w * 0.5;
     const cy = o.h * 0.49;
     const rad = 136;
+    const A = areaOf(o);
 
     const defs =
       `<defs>` +
       `<clipPath id="${id}c"><rect x="${m}" y="${m}" width="${iw}" height="${ih}"/></clipPath>` +
-      `<radialGradient id="${id}g1" cx="72%" cy="28%" r="48%">` +
-      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.28"/>` +
-      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>` +
-      `<radialGradient id="${id}g2" cx="28%" cy="74%" r="48%">` +
-      `<stop offset="0%" stop-color="${t.primary}" stop-opacity="0.28"/>` +
-      `<stop offset="100%" stop-color="${t.primary}" stop-opacity="0"/></radialGradient>` +
       `</defs>`;
 
     let g = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
     g += `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="${bg}"/>`;
-    g += `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="url(#${id}g1)"/>`;
-    g += `<rect x="${m}" y="${m}" width="${iw}" height="${ih}" fill="url(#${id}g2)"/>`;
+    // 隅の色の気配は、ぼかしでなく細い同心の輪で
+    [[0.72, 0.28, t.accent], [0.28, 0.74, t.primary]].forEach(([u, v, col]) => {
+      for (let k = 1; k <= 4; k++) g += `<circle cx="${f(m + iw * u)}" cy="${f(m + ih * v)}" r="${f(k * 34)}" fill="none" stroke="${col}" stroke-width="${f(1.6 - k * 0.3)}"/>`;
+    });
 
     // 軌道ガイド円環
-    g += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rad}" fill="none" stroke="${fgLight}" stroke-width="0.9" opacity="0.34"/>`;
-    g += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rad + 14}" fill="none" stroke="${t.accent}" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.45"/>`;
+    g += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rad}" fill="none" stroke="${t.mute}" stroke-width="0.9"/>`;
+    g += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rad + 14}" fill="none" stroke="${t.accent}" stroke-width="0.6" stroke-dasharray="3 5"/>`;
 
     // リング周辺粒子 135点
     const cols = [fgLight, t.accent, t.primary, t.secondary];
@@ -1140,8 +1144,8 @@
       const py = cy + rr * Math.sin(a);
       const pr = 0.8 + R() * 1.9;
       const col = i % 5 === 0 ? t.accent : i % 7 === 0 ? t.primary : fgLight;
-      const op = clamp(0.92 - Math.abs(spread) / 26, 0.2, 0.95);
-      g += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(pr)}" fill="${col}" opacity="${f(op)}"/>`;
+      const k = clamp(0.92 - Math.abs(spread) / 26, 0.2, 0.95);
+      g += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(pr * Math.sqrt(k) * A)}" fill="${col}"/>`;
     }
 
     // 対角スパイラル潮流粒子 190点
@@ -1156,13 +1160,13 @@
       const py = cy + lx * sinT + ly * cosT;
       const pr = 0.85 + R() * 2.25;
       const col = cols[Math.floor(R() * cols.length)];
-      const op = clamp(0.88 - Math.abs(u) * 0.42, 0.18, 0.9);
-      g += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(pr)}" fill="${col}" opacity="${f(op)}"/>`;
+      const k = clamp(0.88 - Math.abs(u) * 0.42, 0.18, 0.9);
+      g += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(pr * Math.sqrt(k) * A)}" fill="${col}"/>`;
     }
 
     // ステージ内コーナートリム
     const tm = m + 16;
-    g += `<g stroke="${fgLight}" stroke-width="0.9" opacity="0.45" fill="none">`;
+    g += `<g stroke="${t.mute}" stroke-width="0.9" fill="none">`;
     g += `<path d="M${tm} ${tm + 10}V${tm}H${tm + 10}"/>`;
     g += `<path d="M${o.w - tm - 10} ${tm}H${o.w - tm}V${tm + 10}"/>`;
     g += `<path d="M${tm} ${o.h - tm - 10}V${o.h - tm}H${tm + 10}"/>`;
@@ -1184,7 +1188,8 @@
     const iw = o.w - m * 2;
     const ih = o.h - m * 2;
     const bg = isDarkPaper ? t.paper : t.ink;
-    const fg = onColor(bg, '#F5F4EE', t.paper);
+    const fg = onT(t, bg);
+    const A = areaOf(o);
     const ang = o.seed % 2 === 0 ? 45 : -45;
     const cx = o.w * 0.5;
     const cy = o.h * 0.5;
@@ -1200,40 +1205,40 @@
       { y: 206, x: -140, len: 290, h: 44, c: t.accent },
     ];
 
-    let defs = `<defs><clipPath id="${id}c"><rect x="${m}" y="${m}" width="${iw}" height="${ih}"/></clipPath>`;
-    specs.forEach((sp, i) => {
-      const tip = mixHex(sp.c, '#FFFFFF', 0.22);
-      defs +=
-        `<linearGradient id="${id}g${i}" x1="0%" y1="0%" x2="100%" y2="0%">` +
-        `<stop offset="0%" stop-color="${sp.c}" stop-opacity="0"/>` +
-        `<stop offset="68%" stop-color="${sp.c}" stop-opacity="0.88"/>` +
-        `<stop offset="100%" stop-color="${tip}" stop-opacity="0.98"/>` +
-        `</linearGradient>`;
-    });
-    const crossCol = mixHex(t.primary, t.secondary, 0.45);
-    defs +=
-      `<linearGradient id="${id}gx" x1="0%" y1="0%" x2="100%" y2="0%">` +
-      `<stop offset="0%" stop-color="${crossCol}" stop-opacity="0"/>` +
-      `<stop offset="72%" stop-color="${crossCol}" stop-opacity="0.62"/>` +
-      `<stop offset="100%" stop-color="${fg}" stop-opacity="0.72"/>` +
-      `</linearGradient></defs>`;
+    const defs = `<defs><clipPath id="${id}c"><rect x="${m}" y="${m}" width="${iw}" height="${ih}"/></clipPath></defs>`;
+    // グラデーションの消え際は、細くなる縦の切れ目（色はそのカプセルの色のまま）で表す
+    const capsule = (x, y, len, h, col) => {
+      const head = len * 0.56;
+      let c = `<rect x="${f(x + len - head)}" y="${f(y)}" width="${f(head)}" height="${f(h)}" rx="${f(h / 2)}" ry="${f(h / 2)}" fill="${col}"/>`;
+      const tail = len - head;
+      const steps = [0.34, 0.24, 0.16, 0.1, 0.06];
+      let cx0 = x + len - head;
+      steps.forEach((wq, k) => {
+        const slot = tail / steps.length;
+        const bw = slot * wq * 2;
+        cx0 -= slot;
+        c += `<rect x="${f(cx0 + slot - bw)}" y="${f(y + h * 0.08 * k)}" width="${f(bw)}" height="${f(h * (1 - 0.16 * k))}" fill="${col}"/>`;
+      });
+      return c;
+    };
 
     let inner = '';
     // 細ガイド線
     for (let i = -4; i <= 4; i++) {
       const gy = cy + i * 58;
-      inner += `<line x1="${cx - 460}" y1="${gy}" x2="${cx + 460}" y2="${gy}" stroke="${fg}" stroke-width="0.6" opacity="0.14"/>`;
+      inner += `<line x1="${cx - 460}" y1="${gy}" x2="${cx + 460}" y2="${gy}" stroke="${t.mute}" stroke-width="0.6"/>`;
     }
     specs.forEach((sp, i) => {
       const shift = Math.round((R() - 0.5) * 40);
-      inner += `<rect x="${cx + sp.x + shift}" y="${cy + sp.y - sp.h / 2}" width="${sp.len}" height="${sp.h}" rx="${sp.h / 2}" ry="${sp.h / 2}" fill="url(#${id}g${i})"/>`;
+      const hh = sp.h * A;
+      inner += capsule(cx + sp.x + shift, cy + sp.y - hh / 2, sp.len, hh, sp.c);
     });
 
     // 直交カプセル（光学的奥行き）
     let cross = '';
     [-92, 0, 92].forEach((oy, idx) => {
       const len = 280 + idx * 36;
-      cross += `<rect x="${cx - len / 2}" y="${cy + oy - 22}" width="${len}" height="44" rx="22" ry="22" fill="url(#${id}gx)" opacity="0.68"/>`;
+      cross += `<rect x="${cx - len / 2}" y="${cy + oy - 22}" width="${len}" height="44" rx="22" ry="22" fill="none" stroke="${fg}" stroke-width="1.4"/>`;
     });
 
     const stage =
@@ -1254,7 +1259,7 @@
     const id = uid('ip');
     const cos30 = 0.8660254;
     const sin30 = 0.5;
-    const u = 42;
+    const u = 42 * Math.min(1.1, areaOf(o));
     const ox = o.w * 0.5;
     const oy = o.h * 0.62;
     const pt = (gx, gy, gz) => [ox + (gx - gy) * u * cos30, oy + (gx + gy) * u * sin30 - gz * u];
@@ -1295,7 +1300,7 @@
 
     const poly = (pts) => pts.map((p) => `${f(p[0])},${f(p[1])}`).join(' ');
     const colTopHi = t.accent;
-    const colTopLo = mixHex(t.paper, '#FFFFFF', 0.35);
+    const colTopLo = t.paper;
     const colLeftHi = t.primary;
     const colLeftLo = t.secondary;
     const colRight = t.ink;
@@ -1358,7 +1363,7 @@
     const x = (col) => m + col * cw;
     const titleLines = String(o.title).split('\n').slice(0, 2);
     const kickLines = String(o.kicker).split('\n').slice(0, 3);
-    const onPrim = onColor(t.primary, '#FFFFFF', '#111111');
+    const onPrim = onT(t, t.primary);
 
     let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
 
@@ -1399,15 +1404,15 @@
     const ww = cw * 2 + 4;
     const wh = 278;
     s += `<rect x="${f(wx)}" y="${f(wy)}" width="${f(ww)}" height="${f(wh)}" fill="${t.ink}"/>`;
-    const shade1 = mixHex(t.ink, t.paper, 0.28);
-    const shade2 = mixHex(t.ink, t.paper, 0.62);
+    const shade1 = t.mute;
+    const shade2 = t.hair;
     for (let i = 0; i < 6; i++) {
       const px = wx + 18 + i * (ww / 6.3);
       const pw = ww * 0.085;
       const topY = wy + 12 + (5 - i) * 14;
       s += `<rect x="${f(px)}" y="${f(topY)}" width="${f(pw)}" height="${f(wy + wh - topY)}" fill="${i % 2 === 0 ? shade2 : shade1}"/>`;
     }
-    s += `<polygon points="${f(wx)},${f(wy)} ${f(wx + ww)},${f(wy)} ${f(wx)},${f(wy + 120)}" fill="${mixHex(t.ink, t.paper, 0.78)}" opacity="0.85"/>`;
+    s += `<polygon points="${f(wx)},${f(wy)} ${f(wx + ww)},${f(wy)} ${f(wx)},${f(wy + 120)}" fill="${t.paper}"/>`;
 
     // 右カラム：説明＋スイスクロス＋ドット行列
     ['A grid system', 'creates harmony', 'between content', 'and format.'].forEach((ln, i) => {
@@ -1418,12 +1423,12 @@
     s += `<path d="M${f(cx - 7)} ${f(cy - 22)}h14v15h15v14h-15v15h-14v-15h-15v-14h15z" fill="${t.ink}"/>`;
     for (let r = 0; r < 9; r++) {
       for (let c = 0; c < 8; c++) {
-        s += `<circle cx="${f(x(3) + 14 + c * 15)}" cy="${f(536 + r * 14)}" r="1.4" fill="${t.ink}" opacity="0.65"/>`;
+        s += `<circle cx="${f(x(3) + 14 + c * 15)}" cy="${f(536 + r * 14)}" r="1.4" fill="${t.mute}"/>`;
       }
     }
 
     // 最下部：左下の赤正方形＋大サブタイトル＋縦罫3段情報
-    s += `<rect x="${f(x(0))}" y="610" width="${f(cw - 14)}" height="106" fill="${t.primary}"/>`;
+    s += `<rect x="${f(x(0))}" y="610" width="${f(cw - 14)}" height="${f(106 * areaOf(o))}" fill="${t.primary}"/>`;
     s += txt(x(1) - 8, 654, o.subtitle || 'Zürich', 36, { wt: 800, ls: -0.04, fill: t.ink });
     s += `<line x1="${f(x(2) + 8)}" y1="678" x2="${f(x(2) + 8)}" y2="716" stroke="${t.ink}" stroke-width="0.9"/>`;
     s += `<line x1="${f(x(3) + 6)}" y1="678" x2="${f(x(3) + 6)}" y2="716" stroke="${t.ink}" stroke-width="0.9"/>`;
@@ -1457,7 +1462,7 @@
     const m = 24;
     const iw = o.w - m * 2;
     const gap = 8;
-    const rowH = 158;
+    const rowH = 158 * areaOf(o);
     const leftW = iw * 0.485;
     const rightX = m + leftW + gap;
     const rightW = iw - leftW - gap;
@@ -1538,17 +1543,18 @@
     const fh1 = gy(5) - fy;
     const fh2 = gy(6) - gy(5);
     s += `<rect x="${f(gx(0))}" y="${f(fy)}" width="${f(cw * 4)}" height="${f(fh1)}" fill="${t.primary}"/>`;
-    s += `<rect x="${f(gx(2))}" y="${f(gy(5))}" width="${f(cw * 2)}" height="${f(fh2)}" fill="${t.primary}"/>`;
+    const ka = clamp(2 * areaOf(o), 1, 4);
+    s += `<rect x="${f(gx(4) - cw * ka)}" y="${f(gy(5))}" width="${f(cw * ka)}" height="${f(fh2)}" fill="${t.primary}"/>`;
 
     // 微細なベースライン罫（全面）
-    s += `<g stroke="${t.primary}" stroke-width="0.35" opacity="0.26">`;
+    s += `<g stroke="${t.hair}" stroke-width="0.35">`;
     for (let y = m + 8; y < o.h - m; y += 8) {
       s += `<line x1="${f(m)}" y1="${f(y)}" x2="${f(o.w - m)}" y2="${f(y)}"/>`;
     }
     s += '</g>';
 
     // モジュール枠線（主色で構造を可視化）
-    s += `<g stroke="${t.primary}" stroke-width="0.7" fill="none" opacity="0.65">`;
+    s += `<g stroke="${t.primary}" stroke-width="0.6" fill="none">`;
     s += `<rect x="${f(m)}" y="${f(m)}" width="${f(o.w - m * 2)}" height="${f(o.h - m * 2)}"/>`;
     for (let c = 1; c < cols; c++) s += `<line x1="${f(gx(c))}" y1="${f(m)}" x2="${f(gx(c))}" y2="${f(o.h - m)}"/>`;
     for (let r = 1; r < rows; r++) s += `<line x1="${f(m)}" y1="${f(gy(r))}" x2="${f(o.w - m)}" y2="${f(gy(r))}"/>`;
@@ -1596,7 +1602,7 @@
     const t = T(o.tokens);
     const id = uid('st');
     const bg = o.seed % 2 === 1 ? t.primary : t.ink;
-    const fg = onColor(bg, '#F5F4EE', '#111111');
+    const fg = onT(t, bg);
     const words = String(o.title).split('\n');
     const w1 = words[0] || 'strawinsky';
     const w2 = words[1] || 'fortner';
@@ -1664,9 +1670,9 @@
     );
     const t = T(o.tokens);
     const id = uid('ob');
-    const splitY = o.h * 0.47;
+    const splitY = o.h * clamp(0.47 + (1 - areaOf(o)) * 0.15, 0.44, 0.56);
     const darkBg = lum(t.paper) > 0.35 ? t.ink : t.primary;
-    const darkFg = onColor(darkBg, '#F4F3EE', '#111111');
+    const darkFg = onT(t, darkBg);
     const cx = o.w * 0.64;
     const cy = splitY + (o.h - splitY) * 0.54;
     const ringText = 'SWISS ARCHITECTURE  ·  GRID SYSTEM  ·  OBJECTIVE CLARITY  ·  ';
@@ -1681,7 +1687,7 @@
       const str = ringText.repeat(repeatCount);
       const rot = idx * 37;
       const col = idx === 2 ? t.primary : darkFg;
-      rings += `<text font-family="${FONT_MONO}" font-size="${f(idx < 2 ? 8.5 : 10)}" font-weight="600" letter-spacing="2.2" fill="${col}" opacity="${f(idx === 2 ? 0.95 : 0.72)}" transform="rotate(${rot} ${f(cx)} ${f(cy)})"><textPath href="#${pid}">${esc(str)}</textPath></text>`;
+      rings += `<text font-family="${FONT_MONO}" font-size="${f(idx < 2 ? 8.5 : 10)}" font-weight="${idx === 2 ? 700 : 500}" letter-spacing="2.2" fill="${col}" transform="rotate(${rot} ${f(cx)} ${f(cy)})"><textPath href="#${pid}">${esc(str)}</textPath></text>`;
     });
 
     const tLines = String(o.title).split('\n').slice(0, 2);
@@ -1689,8 +1695,9 @@
     let top = '';
     top += txt(36, 54, o.kicker, 10, { mono: true, wt: 600, ls: 0.12, fill: t.mute });
     top += `<line x1="36" y1="70" x2="${o.w - 36}" y2="70" stroke="${t.hair}" stroke-width="1"/>`;
-    top += txt(36, 148, tLines[0] || 'The grid', 62, { wt: 800, ls: -0.045, fill: t.ink });
-    if (tLines[1]) top += txt(36, 206, tLines[1], 62, { wt: 800, ls: -0.045, fill: t.ink });
+    const oFs = Math.min(62, ...tLines.map((ln) => fitFont(ln || 'The grid', o.w - 72, 62, 0.55)));
+    top += txt(36, 148, tLines[0] || 'The grid', oFs, { wt: 800, ls: -0.045, fill: t.ink });
+    if (tLines[1]) top += txt(36, 206, tLines[1], oFs, { wt: 800, ls: -0.045, fill: t.ink });
     sLines.forEach((ln, i) => {
       top += txt(36, 248 + i * 19, ln, 12.5, { wt: 400, fill: t.mute });
     });
@@ -1745,7 +1752,8 @@
     s += `<rect x="${f(m)}" y="${f(yTop)}" width="${f(bw)}" height="${f(bh)}" fill="none" stroke="${t.ink}" stroke-width="1"/>`;
     s += txt(m + 10, yTop + 20, 'Museum', 9.5, { wt: 600, fill: t.ink });
     s += txt(m + 10, yTop + 31, 'für Gestaltung', 9.5, { wt: 400, fill: t.mute });
-    s += `<rect x="${f(m + bw * 0.43)}" y="${f(yTop + 26)}" width="${f(bw * 0.48)}" height="${f(bw * 0.48)}" fill="${t.ink}"/>`;
+    const qa = Math.min(1.1, areaOf(o));
+    s += `<rect x="${f(m + bw * 0.43)}" y="${f(yTop + 26)}" width="${f(bw * 0.48 * qa)}" height="${f(bw * 0.48 * qa)}" fill="${t.ink}"/>`;
     s += txt(m + 10, yTop + bh - 12, '12. Mai – 30. Juni', 8.5, { wt: 500, fill: t.mute });
 
     // Q2（右上）：十字軸＋番号04＋大黒円
@@ -1754,14 +1762,14 @@
     s += `<line x1="${f(x2 + bw * 0.36)}" y1="${f(yTop)}" x2="${f(x2 + bw * 0.36)}" y2="${f(yTop + bh)}" stroke="${t.ink}" stroke-width="1"/>`;
     s += `<line x1="${f(x2)}" y1="${f(yTop + bh * 0.62)}" x2="${f(x2 + bw)}" y2="${f(yTop + bh * 0.62)}" stroke="${t.ink}" stroke-width="1"/>`;
     s += txt(x2 + 12, yTop + 42, o.number || '04', 34, { wt: 800, ls: -0.04, fill: t.ink });
-    s += `<circle cx="${f(x2 + bw * 0.68)}" cy="${f(yTop + bh * 0.62)}" r="${f(bw * 0.25)}" fill="${t.ink}"/>`;
+    s += `<circle cx="${f(x2 + bw * 0.68)}" cy="${f(yTop + bh * 0.62)}" r="${f(bw * 0.25 * qa)}" fill="${t.ink}"/>`;
     s += txt(x2 + bw - 10, yTop + 20, 'Neue Grafik', 9, { wt: 600, fill: t.ink, anchor: 'end' });
 
     // Q3（左下）：対角赤スラッシュ＋右揃えタイトル
     const id = uid('qs');
     s += `<defs><clipPath id="${id}q3"><rect x="${f(m)}" y="${f(yMid)}" width="${f(bw)}" height="${f(bh)}"/></clipPath></defs>`;
     s += `<rect x="${f(m)}" y="${f(yMid)}" width="${f(bw)}" height="${f(bh)}" fill="none" stroke="${t.ink}" stroke-width="1"/>`;
-    s += `<line x1="${f(m + 34)}" y1="${f(yMid + bh - 26)}" x2="${f(m + bw + 4)}" y2="${f(yMid - 4)}" stroke="${t.primary}" stroke-width="16" clip-path="url(#${id}q3)"/>`;
+    s += `<line x1="${f(m + 34)}" y1="${f(yMid + bh - 26)}" x2="${f(m + bw + 4)}" y2="${f(yMid - 4)}" stroke="${t.primary}" stroke-width="${f(16 * areaOf(o))}" clip-path="url(#${id}q3)"/>`;
     s += txt(m + 10, yMid + 20, 'Kunsthalle Bern', 9, { wt: 500, fill: t.ink });
     s += txt(m + bw - 12, yMid + bh - 44, 'Graphik', 20, { wt: 800, ls: -0.03, fill: t.ink, anchor: 'end' });
     s += txt(m + bw - 12, yMid + bh - 24, 'in der Schweiz', 17, { wt: 700, ls: -0.03, fill: t.ink, anchor: 'end' });
@@ -1849,8 +1857,8 @@
       `</defs>` +
       `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
       `<g clip-path="url(#${id}f)">` +
-      `<circle cx="${f(o.w * 0.87)}" cy="${f(o.h * 0.02)}" r="${f(o.w * 0.42)}" fill="${t.primary}"/>` +
-      `<circle cx="${f(o.w * 0.05)}" cy="${f(o.h * 0.96)}" r="${f(o.w * 0.37)}" fill="${t.primary}"/>` +
+      `<circle cx="${f(o.w * 0.87)}" cy="${f(o.h * 0.02)}" r="${f(o.w * 0.42 * areaOf(o))}" fill="${t.primary}"/>` +
+      `<circle cx="${f(o.w * 0.05)}" cy="${f(o.h * 0.96)}" r="${f(o.w * 0.37 * areaOf(o))}" fill="${t.primary}"/>` +
       `<rect x="${f(splitX)}" y="${f(o.h * 0.35)}" width="${f(o.w - splitX)}" height="${f(o.h * 0.39)}" fill="${t.ink}"/>` +
       `<rect x="${f(o.w * 0.515)}" y="${f(o.h * 0.59)}" width="${f(splitX - o.w * 0.515)}" height="${f(hLineY - o.h * 0.59)}" fill="${t.ink}"/>` +
       `<rect x="${f(o.w * 0.515)}" y="${f(hLineY)}" width="${f(o.w * 0.175)}" height="${f(o.h - hLineY)}" fill="${t.ink}"/>` +
@@ -1888,7 +1896,8 @@
     const ph = 468;
     const cx = px + pw * 0.27;
     const cy = py + ph * 0.72;
-    const u = 6.2;
+    const u = 6.2 * areaOf(o);
+    const panel = t.hair;
 
     let innerArcs = '';
     const spec = [
@@ -1903,7 +1912,7 @@
     }
 
     // 外側に突き抜ける赤い構築補助線（11.25°刻み＋同心軌道）
-    let lines = `<g stroke="${t.primary}" stroke-width="0.7" fill="none" opacity="0.78">`;
+    let lines = `<g stroke="${t.primary}" stroke-width="0.6" fill="none">`;
     for (let k = 0; k < 16; k++) {
       const ang = k * 22.5;
       const [x2, y2] = polar(cx, cy, 345, ang);
@@ -1926,7 +1935,8 @@
     ];
     let labels = '';
     for (const [r, lb] of ratios) {
-      labels += `<rect x="${f(cx + r * u - 8)}" y="${f(cy - 8)}" width="16" height="16" fill="${t.paper}" opacity="0.88"/>`;
+      const inPanel = cx + r * u > px && cx + r * u < px + pw;
+      labels += `<rect x="${f(cx + r * u - 8)}" y="${f(cy - 8)}" width="16" height="16" fill="${inPanel ? panel : t.paper}"/>`;
       labels += txt(cx + r * u, cy + 4, lb, 10, { mono: true, wt: 700, fill: t.primary, anchor: 'middle' });
     }
 
@@ -1934,13 +1944,13 @@
       `<defs><clipPath id="${id}p"><rect x="${px}" y="${py}" width="${pw}" height="${ph}"/></clipPath></defs>` +
       `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
       // 上部タイポ
-      txt(36, 60, o.title, 22, { wt: 800, ls: -0.03, fill: t.ink }) +
+      txt(36, 60, o.title, fitFont(o.title, o.w * 0.5, 22, 0.56), { wt: 800, ls: -0.03, fill: t.ink }) +
       txt(36, 80, o.subtitle, 11, { mono: true, wt: 500, fill: t.mute }) +
       txt(o.w - 36, 56, o.kicker, 10, { mono: true, wt: 600, fill: t.primary, anchor: 'end' }) +
       txt(o.w - 36, 74, 'Mathematical rhythm built from', 10, { wt: 400, fill: t.mute, anchor: 'end' }) +
       txt(o.w - 36, 88, 'doubling concentric intervals.', 10, { wt: 400, fill: t.mute, anchor: 'end' }) +
       // 内側ポスター地
-      `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${mixHex(t.paper, t.ink, 0.08)}"/>` +
+      `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${panel}"/>` +
       `<g clip-path="url(#${id}p)">${innerArcs}</g>` +
       // 内側タイトル
       txt(px + 20, cy - 30, 'beethoven', 22, { wt: 700, ls: -0.03, fill: t.ink }) +
@@ -1968,7 +1978,7 @@
     const m = 30;
     const iw = o.w - m * 2;
     const numStr = String(o.number || '26').slice(0, 3);
-    const numSize = numStr.length <= 2 ? 430 : 300;
+    const numSize = (numStr.length <= 2 ? 430 : 300) * Math.min(1.08, areaOf(o));
 
     let s = `<defs><clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath></defs>`;
     s += `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
@@ -1990,7 +2000,7 @@
 
     const tLines = String(o.title).split('\n').slice(0, 2);
     tLines.forEach((ln, i) => {
-      s += txt(m, yRule + 46 + i * 40, ln, 36, { wt: 800, ls: -0.04, fill: t.ink });
+      s += txt(m, yRule + 46 + i * 40, ln, fitFont(ln, iw * 0.46, 36, 0.58), { wt: 800, ls: -0.04, fill: t.ink });
     });
     s += txt(m, yRule + 150, 'Scale contrast 12:1', 11, { mono: true, wt: 600, fill: t.mute });
     s += txt(m, yRule + 168, 'Flush left · Strict rules', 11, { mono: true, wt: 400, fill: t.mute });
@@ -2073,7 +2083,7 @@
         const x = startX + c * cell;
         const y = topY + r * cell;
         const bg = spec.bg;
-        const fg = bg === t.paper ? t.ink : onColor(bg, '#F7F6F2', '#111111');
+        const fg = bg === t.paper ? t.ink : onT(t, bg);
 
         s += `<rect x="${f(x)}" y="${f(y)}" width="${f(cell)}" height="${f(cell)}" fill="${bg}" stroke="${t.ink}" stroke-width="1"/>`;
         if (spec.kind === 'char') {
@@ -2081,7 +2091,7 @@
           charPtr++;
           s += txt(x + cell * 0.5, y + cell * 0.72, ch, cell * 0.68, { wt: 800, ls: -0.04, fill: fg, anchor: 'middle' });
         } else if (spec.sym === 'circle') {
-          s += `<circle cx="${f(x + cell / 2)}" cy="${f(y + cell / 2)}" r="${f(cell * 0.34)}" fill="${fg}"/>`;
+          s += `<circle cx="${f(x + cell / 2)}" cy="${f(y + cell / 2)}" r="${f(cell * 0.34 * Math.min(1.3, areaOf(o)))}" fill="${fg}"/>`;
         } else if (spec.sym === 'diag') {
           s += `<polygon points="${f(x)},${f(y + cell)} ${f(x + cell)},${f(y)} ${f(x + cell)},${f(y + cell)}" fill="${t.primary}"/>`;
         } else {
@@ -2126,7 +2136,7 @@
     let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
 
     // 淡い 4×5 構造グリッド線＋交点ノード円3点
-    s += `<g stroke="${t.hair}" stroke-width="0.6" opacity="0.65" fill="none">`;
+    s += `<g stroke="${t.hair}" stroke-width="0.6" fill="none">`;
     s += `<rect x="${m}" y="${gridTop}" width="${f(iw)}" height="${gridH}"/>`;
     for (let c = 1; c < 4; c++) s += `<line x1="${f(m + c * cw)}" y1="${gridTop}" x2="${f(m + c * cw)}" y2="${gridTop + gridH}"/>`;
     for (let r = 1; r < 5; r++) s += `<line x1="${m}" y1="${f(gridTop + r * rh)}" x2="${o.w - m}" y2="${f(gridTop + r * rh)}"/>`;
@@ -2175,12 +2185,13 @@
 
     lines.forEach((ln, i) => {
       const dist = Math.abs(i - activeIdx);
-      const op = dist === 0 ? 1 : dist === 1 ? 0.38 : dist === 2 ? 0.17 : 0.09;
+      // 濃さは透明度でなく配色の段で落とす（墨 → 中間の灰 → 罫の色）
+      const tone = dist === 0 ? t.ink : dist === 1 ? t.mute : t.hair;
       const ly = startY + i * lh;
       if (dist === 0) {
         s += `<rect x="${rx - 14}" y="${f(ly - fs * 0.36)}" width="6" height="6" fill="${t.primary}"/>`;
       }
-      s += txt(rx, ly, ln, fs, { wt: 800, ls: -0.045, fill: t.ink, opacity: op });
+      s += txt(rx, ly, ln, fs, { wt: 800, ls: -0.045, fill: tone });
     });
 
     // 下部：1px 横罫インデックス表（malvah.co/studio 着想）
@@ -2229,7 +2240,7 @@
     const sLines = (String(o.subtitle || '').trim() || 'Answers from errors.\nMaking is thinking.\nThink personal.')
       .split('\n')
       .slice(0, 3);
-    const accentText = onColor(t.accent, '#FFFFFF', '#111111');
+    const accentText = onT(t, t.accent);
 
     let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
 
@@ -2279,7 +2290,7 @@
     s += `<circle cx="300" cy="434" r="3" fill="${t.primary}"/>`;
 
     // 中段右寄り下部のアクセント区画ブロック（de_fav#26 着想）
-    s += `<rect x="396" y="520" width="170" height="74" fill="${t.accent}"/>`;
+    s += `<rect x="396" y="520" width="170" height="${f(74 * areaOf(o))}" fill="${t.accent}"/>`;
     s += txt(410, 544, '1A · GRID', 10, { mono: true, wt: 700, ls: 0.1, fill: accentText });
     s += txt(410, 580, `SEED 0${o.seed || 1}`, 10, { mono: true, wt: 600, ls: 0.08, fill: accentText });
     s += `<path d="M542 536h8v2h-8v8h-2v-8h-8v-2h8v-8h2z" fill="${accentText}"/>`;
@@ -2324,27 +2335,26 @@
     const t = T(o.tokens);
     const id = uid('dt');
     const stageH = 626;
-    const midCol = mixHex(t.primary, t.secondary, 0.45);
-    const onMid = onColor(midCol, '#F8F7F2', '#111111');
-    const onTop = onColor(t.primary, '#F8F7F2', '#111111');
+    // 2色の重なり（刷り重ね）は、配色の外の中間色でなく墨で表す
+    const midCol = t.ink;
+    const onMid = onT(t, midCol);
+    const onTop = onT(t, t.primary);
+    const A = areaOf(o);
     const shift = ((o.seed || 1) % 3) * 24 - 24;
 
     const defs =
       `<defs>` +
       `<clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath>` +
-      `<linearGradient id="${id}g1" x1="0%" y1="0%" x2="100%" y2="100%">` +
-      `<stop offset="0%" stop-color="${t.primary}"/>` +
-      `<stop offset="100%" stop-color="${mixHex(t.primary, t.ink, 0.16)}"/></linearGradient>` +
-      `<linearGradient id="${id}g2" x1="100%" y1="100%" x2="0%" y2="0%">` +
-      `<stop offset="0%" stop-color="${t.secondary}"/>` +
-      `<stop offset="100%" stop-color="${mixHex(t.secondary, t.ink, 0.18)}"/></linearGradient>` +
       `</defs>`;
 
     // 上部斜交デュオトーン分割面＋中央重なりウェッジ
     let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
-    s += `<polygon points="0,0 ${o.w},0 ${o.w},${268 + shift} 0,${520 + shift}" fill="url(#${id}g1)"/>`;
-    s += `<polygon points="0,${460 - shift} ${o.w},${195 - shift} ${o.w},${stageH} 0,${stageH}" fill="url(#${id}g2)"/>`;
-    s += `<polygon points="0,${460 - shift} ${o.w},${195 - shift} ${o.w},${268 + shift} 0,${520 + shift}" fill="${midCol}" opacity="0.88"/>`;
+    // 重なりの帯（元の位置：左 460−shift〜520+shift、右 195−shift〜268+shift）。帯の幅が形の大きさのつまみ
+    const hl = (30 + shift) * A;
+    const hr = (36.5 + shift) * A;
+    s += `<polygon points="0,0 ${o.w},0 ${o.w},${f(231.5 + hr)} 0,${f(490 + hl)}" fill="${t.primary}"/>`;
+    s += `<polygon points="0,${f(490 - hl)} ${o.w},${f(231.5 - hr)} ${o.w},${stageH} 0,${stageH}" fill="${t.secondary}"/>`;
+    s += `<polygon points="0,${f(490 - hl)} ${o.w},${f(231.5 - hr)} ${o.w},${f(231.5 + hr)} 0,${f(490 + hl)}" fill="${midCol}"/>`;
 
     // 上部右メタテキスト
     s += txt(o.w - 32, 42, o.kicker || 'CURATED SERIES', 9.5, { mono: true, wt: 700, ls: 0.08, fill: onTop, anchor: 'end' });
@@ -2368,14 +2378,13 @@
     lines.forEach((ln, i) => {
       const ly = y0 + i * lh;
       const up = esc(ln.toUpperCase());
-      s += `<text x="${f(cx + 5)}" y="${f(ly + 5)}" font-family="${FONT_SANS}" font-size="${f(fs)}" font-weight="900" letter-spacing="${f(-0.04 * fs)}" text-anchor="middle" fill="${t.ink}" opacity="0.28">${up}</text>`;
       s += `<text x="${f(cx)}" y="${f(ly)}" font-family="${FONT_SANS}" font-size="${f(fs)}" font-weight="900" letter-spacing="${f(-0.04 * fs)}" text-anchor="middle" fill="none" stroke="${onMid}" stroke-width="5.2" stroke-linejoin="round">${up}</text>`;
       s += `<text x="${f(cx)}" y="${f(ly)}" font-family="${FONT_SANS}" font-size="${f(fs)}" font-weight="900" letter-spacing="${f(-0.04 * fs)}" text-anchor="middle" fill="none" stroke="${t.secondary}" stroke-width="2.3" stroke-linejoin="round">${up}</text>`;
       s += `<text x="${f(cx)}" y="${f(ly)}" font-family="${FONT_SANS}" font-size="${f(fs)}" font-weight="900" letter-spacing="${f(-0.04 * fs)}" text-anchor="middle" fill="none" stroke="${onMid}" stroke-width="0.95">${up}</text>`;
     });
 
     // 対角スラッシュ線＋ホローリング2点
-    s += `<line x1="490" y1="150" x2="112" y2="548" stroke="${onMid}" stroke-width="1.3" opacity="0.92"/>`;
+    s += `<line x1="490" y1="150" x2="112" y2="548" stroke="${onMid}" stroke-width="1.3"/>`;
     s += `<circle cx="132" cy="186" r="7" fill="none" stroke="${onMid}" stroke-width="1.4"/>`;
     s += `<circle cx="468" cy="498" r="7" fill="none" stroke="${onMid}" stroke-width="1.4"/>`;
 
@@ -2388,7 +2397,7 @@
     cards.forEach(([bx, c1, c2]) => {
       s += `<rect x="${bx}" y="${stageH + 18}" width="84" height="88" fill="${c1}" stroke="${t.ink}" stroke-width="1"/>`;
       s += `<polygon points="${bx},${stageH + 68} ${bx + 84},${stageH + 40} ${bx + 84},${stageH + 106} ${bx},${stageH + 106}" fill="${c2}"/>`;
-      s += `<circle cx="${bx + 42}" cy="${stageH + 62}" r="14" fill="none" stroke="${onColor(c1, '#F8F7F2', '#111111')}" stroke-width="1.5"/>`;
+      s += `<circle cx="${bx + 42}" cy="${stageH + 62}" r="14" fill="none" stroke="${onT(t, c1)}" stroke-width="1.5"/>`;
     });
     const sub = String(o.subtitle || 'LIMITED COLOUR SCHEMES IN GRAPHIC DESIGN').trim();
     const br = sub.lastIndexOf(' ', 28);
@@ -2428,7 +2437,7 @@
     s += `<rect x="${bdr}" y="${bdr}" width="${o.w - bdr * 2}" height="${o.h - bdr * 2}" fill="${t.paper}" stroke="${t.ink}" stroke-width="1.2"/>`;
 
     // シアン/セカンダリのマガジン構造罫線（6列×8行）
-    s += `<g stroke="${t.secondary}" stroke-width="0.6" opacity="0.26" fill="none">`;
+    s += `<g stroke="${t.hair}" stroke-width="0.6" fill="none">`;
     for (let c = 0; c <= 6; c++) {
       const gx = m + (iw * c) / 6;
       s += `<line x1="${f(gx)}" y1="${bdr}" x2="${f(gx)}" y2="${o.h - bdr}"/>`;
@@ -2455,16 +2464,16 @@
     s += `<rect x="${winX}" y="142" width="${winW}" height="194" fill="${t.secondary}" stroke="${t.ink}" stroke-width="1.2"/>`;
     s += `<circle cx="${winX + 210}" cy="220" r="64" fill="${t.primary}"/>`;
     s += `<circle cx="${winX + 210}" cy="220" r="36" fill="${t.accent}"/>`;
-    s += `<rect x="${winX}" y="274" width="${winW}" height="62" fill="${t.ink}" opacity="0.88"/>`;
-    s += `<line x1="${winX + 16}" y1="292" x2="${winX + winW - 16}" y2="292" stroke="${t.paper}" stroke-width="0.9" opacity="0.5"/>`;
+    s += `<rect x="${winX}" y="274" width="${winW}" height="62" fill="${t.ink}"/>`;
+    s += `<line x1="${winX + 16}" y1="292" x2="${winX + winW - 16}" y2="292" stroke="${t.mute}" stroke-width="0.9"/>`;
     s += `<rect x="${winX + 12}" y="152" width="66" height="18" fill="${t.accent}"/>`;
-    s += txt(winX + 18, 165, 'FIG. A', 9, { mono: true, wt: 700, fill: onColor(t.accent, '#FAF9F4', '#111111') });
+    s += txt(winX + 18, 165, 'FIG. A', 9, { mono: true, wt: 700, fill: onT(t, t.accent) });
 
     // Window 2（段階建築モジュール）
-    s += `<rect x="${winX}" y="352" width="${winW}" height="132" fill="${mixHex(t.paper, t.ink, 0.08)}" stroke="${t.ink}" stroke-width="1.2"/>`;
+    s += `<rect x="${winX}" y="352" width="${winW}" height="132" fill="${t.hair}" stroke="${t.ink}" stroke-width="1.2"/>`;
     for (let i = 0; i < 6; i++) {
       const bw = 42;
-      const bh = 32 + ((i + (o.seed || 1)) % 4) * 20;
+      const bh = (32 + ((i + (o.seed || 1)) % 4) * 20) * Math.min(1.25, areaOf(o));
       const col = i === 4 ? t.primary : i % 2 === 0 ? t.ink : t.mute;
       s += `<rect x="${winX + 20 + i * 50}" y="${484 - bh}" width="${bw}" height="${bh}" fill="${col}"/>`;
     }
@@ -2496,7 +2505,7 @@
     listItems.forEach(([idx, label], i) => {
       const ry = 538 + i * 54;
       const hiW = Math.min(340, 120 + label.length * 10);
-      s += `<rect x="${m + 34}" y="${ry - 12}" width="${hiW}" height="14" fill="${t.accent}" opacity="0.88"/>`;
+      s += `<rect x="${m + 34}" y="${ry - 12}" width="${hiW}" height="14" fill="${t.accent}"/>`;
       s += txt(m, ry, idx, 12, { mono: true, wt: 700, fill: t.primary });
       s += txt(m + 36, ry, label, 15, { wt: 800, fill: t.ink });
     });
@@ -2536,9 +2545,9 @@
     const id = uid('ik');
     const isDarkPaper = lum(t.paper) < 0.25;
     const bg = isDarkPaper ? t.paper : t.ink;
-    const fg = onColor(bg, '#F5F4EE', t.paper);
-    const slabCol = isDarkPaper ? '#F2F0EA' : t.paper;
-    const slabInk = onColor(slabCol, '#F5F4EE', '#111111');
+    const fg = onT(t, bg);
+    const slabCol = isDarkPaper ? t.ink : t.paper;
+    const slabInk = onT(t, slabCol);
     const numLabel = String(o.number || '').trim() || '32';
 
     const defs =
@@ -2550,7 +2559,7 @@
     let s = `<rect width="${o.w}" height="${o.h}" fill="${bg}"/>`;
 
     // 背景 等角ワイヤーフレームキューブ網
-    s += `<g stroke="${t.mute}" stroke-width="0.7" opacity="0.34" fill="none">`;
+    s += `<g stroke="${t.mute}" stroke-width="0.7" fill="none">`;
     for (let i = -2; i <= 6; i++) {
       const y0 = 120 + i * 96;
       s += `<line x1="0" y1="${y0}" x2="${o.w}" y2="${y0 - 300}"/>`;
@@ -2594,7 +2603,7 @@
     // 左下アイソメトリック・小アイコン＋キャプション
     s += `<polygon points="32,642 48,634 64,642 48,650" fill="${t.accent}"/>`;
     s += `<polygon points="32,642 48,650 48,668 32,660" fill="${t.primary}"/>`;
-    s += `<polygon points="48,650 64,642 64,660 48,668" fill="${fg}" opacity="0.75"/>`;
+    s += `<polygon points="48,650 64,642 64,660 48,668" fill="${t.mute}"/>`;
     s += txt(32, 702, String(o.subtitle || 'SPATIAL KINETIC TYPE SPECIMEN').trim().slice(0, 42), 10, { mono: true, wt: 600, ls: 0.05, fill: fg });
 
     const body = `${defs}<g clip-path="url(#${id}c)">${s}</g>`;
@@ -2703,7 +2712,7 @@
     const iw = o.w - m * 2;
     const numLabel = String(o.number || '').trim() || '04';
     const isDarkPaper = lum(t.paper) < 0.25;
-    const cardBg = mixHex(t.paper, '#FFFFFF', isDarkPaper ? 0.08 : 0.62);
+    const cardBg = t.paper; // 札は紙の色のまま、罫で区切る（配色の外の白を作らない）
 
     let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
 
@@ -2712,7 +2721,7 @@
     s += `<rect x="${o.w - m - 122}" y="28" width="52" height="22" fill="none" stroke="${t.ink}" stroke-width="1"/>`;
     s += txt(o.w - m - 96, 43, 'GRID', 9, { mono: true, wt: 700, fill: t.ink, anchor: 'middle' });
     s += `<rect x="${o.w - m - 64}" y="28" width="64" height="22" fill="${t.ink}"/>`;
-    s += txt(o.w - m - 32, 43, `SPEC ${numLabel}`, 9, { mono: true, wt: 700, fill: onColor(t.ink, '#F8F7F2', '#111111'), anchor: 'middle' });
+    s += txt(o.w - m - 32, 43, `SPEC ${numLabel}`, 9, { mono: true, wt: 700, fill: onT(t, t.ink), anchor: 'middle' });
     s += `<line x1="${m}" y1="62" x2="${o.w - m}" y2="62" stroke="${t.ink}" stroke-width="1.2"/>`;
 
     // ライブ配色スウォッチバー 4連（現在プリセットの実HEX＋Aa/Bb）
@@ -2727,9 +2736,9 @@
     swatches.forEach(([role, col, glyph], i) => {
       const sx = m + i * (swW + swGap);
       const sy = 76;
-      const fgSw = onColor(col, '#F8F7F2', '#111111');
+      const fgSw = onT(t, col);
       s += `<rect x="${f(sx)}" y="${sy}" width="${f(swW)}" height="82" fill="${col}" stroke="${t.ink}" stroke-width="1"/>`;
-      s += txt(sx + 10, sy + 20, role, 8.5, { mono: true, wt: 600, ls: 0.08, fill: fgSw, opacity: 0.72 });
+      s += txt(sx + 10, sy + 20, role, 8.5, { mono: true, wt: 500, ls: 0.08, fill: fgSw });
       s += txt(sx + 10, sy + 36, col.toUpperCase(), 11, { mono: true, wt: 700, fill: fgSw });
       s += txt(sx + swW - 10, sy + 70, glyph, 22, { wt: 800, ls: -0.03, fill: fgSw, anchor: 'end' });
     });
@@ -2763,9 +2772,9 @@
       // 右下スクエア矢印バッジ
       const ax = bx + cw - 38;
       const ay = by + ch - 36;
-      const onArrow = onColor(t.ink, '#F8F7F2', '#111111');
+      const onArrow = onT(t, t.ink);
       s += `<rect x="${f(ax)}" y="${ay}" width="24" height="24" fill="${i === 1 ? t.primary : t.ink}"/>`;
-      const arrowStroke = i === 1 ? onColor(t.primary, '#F8F7F2', '#111111') : onArrow;
+      const arrowStroke = i === 1 ? onT(t, t.primary) : onArrow;
       s += `<path d="M${f(ax + 6)} ${ay + 12}H${f(ax + 17)}M${f(ax + 13)} ${ay + 8}L${f(ax + 18)} ${ay + 12}L${f(ax + 13)} ${ay + 16}" fill="none" stroke="${arrowStroke}" stroke-width="1.6" stroke-linecap="square"/>`;
     });
 
@@ -3126,7 +3135,7 @@
       origin: 'Raindrop 1955017955 (rikoutaku) · 1668360679 (malvah) · Pinterest de_fav#44',
       raindrop: ['1955017955', '1668360679'],
       pinterest: ['indexlove/de_fav#44'],
-      principles: ['4×5グリッド＋交点ノード', '4語段階opacity減衰', '1px横罫インデックス表'],
+      principles: ['4×5グリッド＋交点ノード', '4語段階の色の減衰（墨→灰→罫）', '1px横罫インデックス表'],
       render: fadeStackEditorial,
     },
     {
@@ -3214,17 +3223,61 @@
     },
   ];
 
+  // 色の割り当て（配色の役割の入れ替え）。キーが新しい役割、値が元の配色のどの色を使うか
+  const ARRANGEMENTS = {
+    base: {},
+    swap: { primary: 'secondary', secondary: 'primary' },
+    'ink-primary': { ink: 'primary', primary: 'ink' },
+    'ink-secondary': { ink: 'secondary', secondary: 'ink' },
+    rotate: { ink: 'primary', primary: 'secondary', secondary: 'ink' },
+    'rotate-back': { ink: 'secondary', primary: 'ink', secondary: 'primary' },
+    invert: { paper: 'ink', ink: 'paper', mute: 'hair', hair: 'mute' },
+    'invert-swap': { paper: 'ink', ink: 'paper', mute: 'hair', hair: 'mute', primary: 'secondary', secondary: 'primary' },
+  };
+
+  function arrange(tokens, how) {
+    const t = T(tokens);
+    const out = Object.assign({}, t);
+    for (const [k, src] of Object.entries(ARRANGEMENTS[how] || {})) out[k] = t[src];
+    return out;
+  }
+
+  // 割り当てが使えるか：墨（文字）と紙の明暗差 4.5 以上（WCAG AA）
+  function arrangeOk(tokens) {
+    return contrast(tokens.ink, tokens.paper) >= 4.5;
+  }
+
+  function cleanOpts(opts) {
+    const o = {};
+    for (const [k, v] of Object.entries(opts || {})) if (v !== undefined && v !== null) o[k] = v;
+    if ('seed' in o) {
+      const n = Math.floor(Number(o.seed));
+      o.seed = Number.isFinite(n) && n >= 1 ? Math.min(n, 9999) : 1;
+    }
+    o.tokens = o.arrange ? arrange(o.tokens, o.arrange) : T(o.tokens);
+    return o;
+  }
+
   function render(id, opts) {
     const def = FORMS.find((item) => item.id === id);
     if (!def) throw new Error(`SwissFormKit: unknown form id "${id}"`);
-    return def.render(opts || {});
+    const o = cleanOpts(opts);
+    CUR = o.tokens;
+    try {
+      return def.render(o);
+    } finally {
+      CUR = null;
+    }
   }
 
   const API = {
-    version: '1.2.0',
+    version: '1.3.0',
     PRESETS,
     FORMS,
+    ARRANGEMENTS,
     render,
+    arrange,
+    arrangeOk,
     contrast,
     onColor,
   };

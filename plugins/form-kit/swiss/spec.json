@@ -1,15 +1,255 @@
 {
   "id": "swiss-form-kit",
   "name": "Swiss Form Kit（スイスデザイン＆あずま特選 SVG コレクション 34種）",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "authored_by": "おジェ (Antigravity)",
   "authored_date": "2026-12-18",
+  "color_balance_by": "クラやん (Claude Code) 2026-12-18（v1.3.0：配色の外の色をなくす・比率の型・バランス合わせ）",
   "generated_from": "plugins/form-kit/swiss/swiss-forms.js（手で直さない。tools/export-spec.mjs で書き出す）",
   "code": {
     "plugin": "plugins/form-kit/swiss/swiss-forms.js",
     "page": "plugins/form-kit/swiss/index.html",
     "global": "window.SwissFormKit",
-    "render": "SwissFormKit.render(id, { w, h, tokens, seed, title, subtitle, kicker, number, gridOverlay }) -> SVG string"
+    "render": "SwissFormKit.render(id, { w, h, tokens, seed, title, subtitle, kicker, number, gridOverlay, area, arrange }) -> SVG string",
+    "balance": "plugins/form-kit/swiss/balance.js（window.SwissBalance：measure・compare・optimize）",
+    "options": {
+      "area": "形の大きさのつまみ 0.6〜1.4（既定 1）。主な形の大きさだけを変える",
+      "arrange": "Object.keys(ARRANGEMENTS) のどれか。配色の役割を入れ替える（文字と紙の明暗差 4.5 未満は arrangeOk が弾く）",
+      "seed": "1 以上の整数に直す（数でない・0 以下は 1）",
+      "null_undefined": "既定値を上書きしない"
+    }
+  },
+  "color_balance": {
+    "doc": "spec/ai/color-patterns.md",
+    "formula": "share_k = (1 - r) * r^(k - 1) / (1 - r^4)（k は面積の順位 1〜4。役割の順は型の order）",
+    "roles": {
+      "paper": "paper",
+      "hair": "paper",
+      "ink": "ink",
+      "mute": "ink",
+      "primary": "primary",
+      "secondary": "secondary",
+      "accent": "secondary"
+    },
+    "patterns": [
+      {
+        "id": "airy",
+        "name": "Airy",
+        "ja": "余白",
+        "n": 48,
+        "r": 0.05,
+        "order": [
+          "paper",
+          "ink",
+          "primary",
+          "secondary"
+        ],
+        "note": "紙が9割。墨の字と細い線だけ。色は点で少し",
+        "tol": {
+          "paper": 0.0508,
+          "ink": 0.05,
+          "primary": 0.05,
+          "secondary": 0.05
+        },
+        "target": {
+          "paper": 0.9500059375371096,
+          "ink": 0.04750029687685548,
+          "primary": 0.0023750148438427742,
+          "secondary": 0.00011875074219213872
+        }
+      },
+      {
+        "id": "block",
+        "name": "Block",
+        "ja": "色の面",
+        "n": 51,
+        "r": 0.39,
+        "order": [
+          "paper",
+          "primary",
+          "ink",
+          "secondary"
+        ],
+        "note": "紙が6割、主色の面が2〜3割。墨は字",
+        "tol": {
+          "paper": 0.0832,
+          "ink": 0.05,
+          "primary": 0.0767,
+          "secondary": 0.05
+        },
+        "target": {
+          "paper": 0.6244461942814467,
+          "primary": 0.2435340157697642,
+          "ink": 0.09497826615020805,
+          "secondary": 0.03704152379858114
+        }
+      },
+      {
+        "id": "tritone",
+        "name": "Tri-tone",
+        "ja": "三色",
+        "n": 26,
+        "r": 0.485,
+        "order": [
+          "primary",
+          "paper",
+          "ink",
+          "secondary"
+        ],
+        "note": "主色が半分。紙・墨・副色が順に減る",
+        "tol": {
+          "paper": 0.1,
+          "ink": 0.1,
+          "primary": 0.1,
+          "secondary": 0.0847
+        },
+        "target": {
+          "primary": 0.545164381712379,
+          "paper": 0.26440472513050384,
+          "ink": 0.12823629168829434,
+          "secondary": 0.06219460146882276
+        }
+      },
+      {
+        "id": "field",
+        "name": "Color field",
+        "ja": "色の地",
+        "n": 20,
+        "r": 0.17,
+        "order": [
+          "primary",
+          "paper",
+          "ink",
+          "secondary"
+        ],
+        "note": "主色が地（8割）。紙と墨は字と小さな形",
+        "tol": {
+          "paper": 0.05,
+          "ink": 0.05,
+          "primary": 0.0658,
+          "secondary": 0.0502
+        },
+        "target": {
+          "primary": 0.8306938037718482,
+          "paper": 0.1412179466412142,
+          "ink": 0.02400705092900642,
+          "secondary": 0.004081198657931091
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink field",
+        "ja": "墨の地",
+        "n": 17,
+        "r": 0.35,
+        "order": [
+          "ink",
+          "paper",
+          "primary",
+          "secondary"
+        ],
+        "note": "墨が地（2/3）。紙の字と主色の点",
+        "tol": {
+          "paper": 0.1,
+          "ink": 0.1,
+          "primary": 0.1,
+          "secondary": 0.0666
+        },
+        "target": {
+          "ink": 0.6599026643570074,
+          "paper": 0.23096593252495254,
+          "primary": 0.08083807638373339,
+          "secondary": 0.028293326734306685
+        }
+      }
+    ],
+    "form_pattern": {
+      "beethoven-arcs": "ink",
+      "musica-viva-bars": "airy",
+      "lunar-phases": "block",
+      "truchet-ribbons": "block",
+      "lohse-vortex": "block",
+      "gestalt-cutout": "airy",
+      "split-inversion": "block",
+      "halftone-field": "airy",
+      "kinetic-slits": "block",
+      "quarter-op-grid": "block",
+      "field-sphere-waves": "block",
+      "topology-ribbon-mesh": "airy",
+      "zurich-grid-poster": "block",
+      "simplicity-arcs-type": "block",
+      "kelman-visible-grid": "block",
+      "strawinsky-diagonal": "field",
+      "orbit-type-split": "ink",
+      "quad-specimen-sheet": "airy",
+      "still-bleed-poster": "block",
+      "beethoven-analysis-plate": "airy",
+      "macro-numeral-index": "block",
+      "monogram-tile-system": "block",
+      "fade-stack-editorial": "airy",
+      "utilitarian-edge-grid": "airy",
+      "neural-halftone-aura": "airy",
+      "topographic-contour-field": "airy",
+      "cosmos-orbital-particles": "ink",
+      "illusion-diagonal-capsules": "ink",
+      "isometric-prism-lattice": "airy",
+      "duotone-inline-poster": "tritone",
+      "tokyo-mag-editorial": "block",
+      "isometric-kinetic-poster": "ink",
+      "edge-crop-manifesto": "airy",
+      "studio-spec-sheet": "airy"
+    },
+    "areas": [
+      0.8,
+      1,
+      1.2
+    ],
+    "arrangements": {
+      "base": {},
+      "swap": {
+        "primary": "secondary",
+        "secondary": "primary"
+      },
+      "ink-primary": {
+        "ink": "primary",
+        "primary": "ink"
+      },
+      "ink-secondary": {
+        "ink": "secondary",
+        "secondary": "ink"
+      },
+      "rotate": {
+        "ink": "primary",
+        "primary": "secondary",
+        "secondary": "ink"
+      },
+      "rotate-back": {
+        "ink": "secondary",
+        "primary": "ink",
+        "secondary": "primary"
+      },
+      "invert": {
+        "paper": "ink",
+        "ink": "paper",
+        "mute": "hair",
+        "hair": "mute"
+      },
+      "invert-swap": {
+        "paper": "ink",
+        "ink": "paper",
+        "mute": "hair",
+        "hair": "mute",
+        "primary": "secondary",
+        "secondary": "primary"
+      }
+    },
+    "verdicts": {
+      "constrained": "配色の外が 1% 超、または墨と紙の明暗差 4.5 未満",
+      "matched": "4つの役割すべてで |実際 − 目標| ≤ tol",
+      "approximate": "すべて ≤ 2 × tol",
+      "off": "それ以外"
+    },
+    "palette_purity": "fill・stroke は配色の7色だけ。opacity での薄め・#fff などの固定色は使わない（mask の白黒とグリッド補助線は除く）"
   },
   "counts": {
     "total": 34,
@@ -715,7 +955,7 @@
       ],
       "principles": [
         "4×5グリッド＋交点ノード",
-        "4語段階opacity減衰",
+        "4語段階の色の減衰（墨→灰→罫）",
         "1px横罫インデックス表"
       ]
     },
@@ -867,6 +1107,7 @@
     "既存の plugins/form-kit/form-kit.js とは分離し、後方互換を壊さない",
     "偶然のランダム配置ではなく、等比数列・内接比・斜交軸・隙間ゼロ円弧など数理秩序で構成する",
     "文字は textLength で引き伸ばさず、タイトな字間と行間・グリッド軸線への吸着で組む",
-    "装飾用途の SVG は aria-hidden=\"true\"。見本帳では日英切替とライト/ダーク両対応を保つ"
+    "装飾用途の SVG は aria-hidden=\"true\"。見本帳では日英切替とライト/ダーク両対応を保つ",
+    "色は配色の7色だけで塗る。地の上の文字色は onT（紙と墨のうち明暗差の大きいほう）で選ぶ（v1.3.0）"
   ]
 }
