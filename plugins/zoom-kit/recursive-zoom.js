@@ -1,5 +1,5 @@
 /* Recursive Zoom — 連続する入れ子ズームの計算の正本（zoom-kit）
- * クラやん（Claude Code・クラウド）2026-12-19。決まり：spec/ai/recursive-zoom.md、人間用：spec/human/recursive-zoom.html
+ * クラやん（Claude Code・クラウド）2026-12-19。Gやん（Codex）独立レビュー・修正 2026-12-19。決まり：spec/ai/recursive-zoom.md、人間用：spec/human/recursive-zoom.html
  *
  * 描き方（Canvas・SVG・WebGL）には関わらない。木（親子）とカメラ（中心と倍率）から、
  * 各ノードの「見かけの大きさ ρ」「透明度」「子の出てき具合」「画面上の位置と半径」と、
@@ -35,7 +35,7 @@
     exit: 0.8, // いまの段のノードは、ρ がこれを下回るまで段を譲らない（行き来のちらつき止め）
     target: 1.15, // クリック・タップで飛ぶ先の ρ（enter より大きく、着いたら段が上がる）
     rootVisible: false, // 根（全体）を点で描くか。ふつうは見えない枠
-    minRho: 0.95, // 根の ρ の下限（これ以上は引けない。1段目が見えたまま止まる）
+    minRho: 1.1, // 根の ρ の下限（1段目が育ち切った状態）
     maxRho: 4, // 葉の ρ の上限（これ以上は寄れない）
     duration: [520, 260], // 飛ぶ時間：基本＋1段ごとの追加（ms）
   }
@@ -48,25 +48,51 @@
   const mix = (a, b, t) => a + (b - a) * t
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
+  // 入力は有限の木。循環・共有ノード・重複 ID は Map とパンくずを壊すので早く失敗させる。
+  function validateTree(tree) {
+    const seen = new Set(), ids = new Set(), stack = [tree]
+    while (stack.length) {
+      const n = stack.pop()
+      if (!n || typeof n !== 'object' || seen.has(n)) throw new TypeError('RecursiveZoom: expected a finite tree (no cycles or shared nodes)')
+      seen.add(n)
+      if (typeof n.id !== 'string' || !n.id.trim() || ids.has(n.id)) throw new TypeError('RecursiveZoom: unique non-empty string id required')
+      ids.add(n.id)
+      if (n.children != null && !Array.isArray(n.children)) throw new TypeError('RecursiveZoom: children must be an array')
+      for (const key of ['x', 'y', 'r']) if (n[key] != null && (!Number.isFinite(n[key]) || (key === 'r' && n.r <= 0))) throw new TypeError('RecursiveZoom: invalid geometry ' + key)
+      for (const c of n.children || []) stack.push(c)
+    }
+  }
+
   // 子を親の中に並べる（x・y・r が無いものだけ）。1つなら中央、2つ以上なら輪。
   function layout(node, ring = 0.52) {
-    const kids = node.children || []
-    const n = kids.length
-    kids.forEach((c, i) => {
-      if (c.r == null) c.r = n === 1 ? 0.5 : Math.min(0.3, ring * Math.sin(Math.PI / n) * 0.86)
-      if (c.x == null || c.y == null) {
-        // 2つは左右（横長の画面に収まる）、3つ以上は12時から時計回り
-        const a = (n === 2 ? Math.PI : -Math.PI / 2) + (i / Math.max(1, n)) * Math.PI * 2
-        c.x = n === 1 ? 0 : Math.cos(a) * ring
-        c.y = n === 1 ? 0 : Math.sin(a) * ring
-      }
-      layout(c, ring)
-    })
+    validateTree(node)
+    function place(node) {
+      const kids = node.children || []
+      const n = kids.length
+      kids.forEach((c, i) => {
+        if (c.r == null) c.r = n === 1 ? 0.5 : Math.min(0.3, ring * Math.sin(Math.PI / n) * 0.86)
+        if (c.x == null || c.y == null) {
+          // 2つは左右（横長の画面に収まる）、3つ以上は12時から時計回り
+          const a = (n === 2 ? Math.PI : -Math.PI / 2) + (i / Math.max(1, n)) * Math.PI * 2
+          if (c.x == null) c.x = n === 1 ? 0 : Math.cos(a) * ring
+          if (c.y == null) c.y = n === 1 ? 0 : Math.sin(a) * ring
+        }
+        place(c)
+      })
+    }
+    place(node)
     return node
   }
 
   function create(tree, options = {}) {
+    validateTree(tree)
     const o = { ...DEFAULTS, ...options }
+    for (const key of ['emerge', 'recede', 'vanish']) {
+      const range = o[key]
+      if (!Array.isArray(range) || range.length !== 2 || !range.every(Number.isFinite) || range[0] < 0 || range[1] <= range[0]) throw new RangeError('RecursiveZoom: invalid range ' + key)
+    }
+    if (!([o.exit, o.enter, o.target, o.maxRho, o.minRho].every(Number.isFinite) && o.exit > 0 && o.enter > o.exit && o.target >= o.enter && o.maxRho >= o.target && o.minRho > 0 && o.minRho <= o.target)) throw new RangeError('RecursiveZoom: inconsistent zoom thresholds')
+    for (const key of ['backdrop', 'core', 'seed']) if (!Number.isFinite(o[key]) || o[key] < 0 || o[key] > 1 || (key === 'seed' && o[key] === 0)) throw new RangeError('RecursiveZoom: invalid ' + key)
     const nodes = new Map()
     ;(function walk(n, parent, depth) {
       n.parent = parent
@@ -74,18 +100,30 @@
       if (n.x == null) n.x = 0
       if (n.y == null) n.y = 0
       if (n.r == null) n.r = 1
+      if (parent && Math.hypot(n.x, n.y) + n.r > 1 + 1e-9) throw new RangeError('RecursiveZoom: child must fit inside parent: ' + n.id)
       nodes.set(n.id, n)
       for (const c of n.children || []) walk(c, n, depth + 1)
     })(tree, null, 0)
 
+    // 幾何は create 時に固定。ズームのたび全葉を再帰走査しない。
+    const rested = new Map()
+    for (const n of nodes.values()) {
+      const p = n.parent && rested.get(n.parent)
+      const r = p ? p.r * n.r : n.r
+      if (!Number.isFinite(r) || r <= 0) throw new RangeError('RecursiveZoom: hierarchy exceeds numeric precision')
+      const x = p ? p.x + n.x * p.r : n.x, y = p ? p.y + n.y * p.r : n.y
+      rested.set(n, { x, y, r })
+    }
+    let deepest = tree.r
+    for (const n of nodes.values()) if (!(n.children || []).length) deepest = Math.min(deepest, rested.get(n).r)
     let active = tree
     let last = new Map()
 
     // 子が育ちきった（ancestor の ρ が十分大きい）ときの世界での位置。クリックの行き先に使う。
     function rest(n) {
-      if (!n.parent) return { x: n.x, y: n.y, r: n.r }
-      const p = rest(n.parent)
-      return { x: p.x + n.x * p.r, y: p.y + n.y * p.r, r: n.r * p.r }
+      const p = rested.get(n)
+      if (!p) throw new TypeError('RecursiveZoom: node belongs to a different tree')
+      return { ...p }
     }
 
     function solve(view) {
@@ -138,14 +176,13 @@
           const s = states.get(c.id)
           if (!s) continue
           const d = Math.hypot(s.sx - view.w / 2, s.sy - view.h / 2)
-          if (d < s.sr && d < bestD) {
+          const threshold = chainNow.has(c) ? o.exit : o.enter
+          if (d < s.sr && s.rho >= threshold && (!best || (chainNow.has(c) && !chainNow.has(best.node)) || (chainNow.has(c) === chainNow.has(best.node) && d < bestD))) {
             best = s
             bestD = d
           }
         }
         if (!best) break
-        const threshold = chainNow.has(best.node) ? o.exit : o.enter
-        if (best.rho < threshold) break
         n = best.node
       }
       active = n
@@ -184,25 +221,37 @@
     function frame(n, rho = o.target, view = lastView) {
       const p = rest(n)
       const short = view ? Math.min(view.w, view.h) : 800
-      const k = n.children && n.children.length ? rho : Math.min(rho, o.maxRho * 0.6)
+      const k = n.children && n.children.length ? rho : Math.min(rho, o.maxRho)
       return { cx: p.x, cy: p.y, scale: (k * short) / (2 * p.r), w: view?.w, h: view?.h }
     }
 
     function limits(view) {
       const short = Math.min(view.w, view.h)
       const minScale = (o.minRho * short) / (2 * tree.r)
-      let deepest = tree.r
-      for (const n of nodes.values()) if (!(n.children || []).length) deepest = Math.min(deepest, rest(n).r)
       const maxScale = (o.maxRho * short) / (2 * deepest)
       return [minScale, maxScale]
     }
 
     function zoomAt(view, k, px, py) {
+      if (!Number.isFinite(k) || k <= 0 || !Number.isFinite(px) || !Number.isFinite(py)) return { ...view }
       const [lo, hi] = limits(view)
-      const scale = clamp(view.scale * k, lo, hi)
       const wx = view.cx + (px - view.w / 2) / view.scale
       const wy = view.cy + (py - view.h / 2) / view.scale
-      return { ...view, scale, cx: wx - (px - view.w / 2) / scale, cy: wy - (py - view.h / 2) / scale }
+      let ceiling = hi
+      if (!(active.children || []).length) {
+        const p = rested.get(active)
+        if (Math.hypot(wx - p.x, wy - p.y) <= p.r) ceiling = o.maxRho * Math.min(view.w, view.h) / (2 * p.r)
+      }
+      // すでに上限を超える場所から葉へ移動しても、寄る入力が突然引く方向にならない。
+      const scale = clamp(view.scale * k, lo, Math.max(view.scale, ceiling))
+      let cx = wx - (px - view.w / 2) / scale, cy = wy - (py - view.h / 2) / scale
+      // 通常は入力の基準点を保持。最上位への最後の引きだけ全体中心へ連続的に戻す。
+      if (k < 1 && scale < lo * 1.25) {
+        const start = Math.min(view.scale, lo * 1.25)
+        const t = start > lo ? clamp((start - scale) / (start - lo), 0, 1) : 1
+        cx = mix(cx, tree.x, t); cy = mix(cy, tree.y, t)
+      }
+      return { ...view, scale, cx, cy }
     }
 
     function pathOf(n) {
@@ -250,9 +299,10 @@
     function pick(px, py) {
       let best = null
       for (const s of last.values()) {
-        if (s.reveal < 0.5 || !s.node.parent) continue
-        if (Math.hypot(px - s.sx, py - s.sy) > s.sr) continue
-        if (!best || s.node.depth > best.node.depth) best = s
+        if (s.opacity <= 0.01 || s.reveal < 0.5 || !s.node.parent || !s.onScreen || s.sr <= 1.2) continue
+        const d = Math.hypot(px - s.sx, py - s.sy)
+        if (d > s.sr) continue
+        if (!best || s.node.depth > best.node.depth || (s.node.depth === best.node.depth && d < Math.hypot(px - best.sx, py - best.sy))) best = s
       }
       return best?.node || null
     }
