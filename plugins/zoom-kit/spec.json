@@ -1,0 +1,39 @@
+{
+  "name": "zoom-kit / RecursiveZoom",
+  "version": "1.0.0",
+  "author": "クラやん（Claude Code）2026-12-19",
+  "purpose": "連続する入れ子ズーム（Continuous Semantic Zoom & Recursive Spatial Navigation）の計算。描き方に依存しない",
+  "rules": "spec/ai/recursive-zoom.md",
+  "human": "spec/human/recursive-zoom.html",
+  "catalog": ["motion-trans-002", "info-content-035"],
+  "source": "plugins/zoom-kit/recursive-zoom.js",
+  "demo": "plugins/zoom-kit/index.html",
+  "rho": "ノードの直径 ÷ 画面の短い辺。1 で画面いっぱい。すべての見え方はこの値だけで決まる",
+  "options": {
+    "emerge": { "default": [0.45, 1.1], "meaning": "親の ρ がこの幅を進むあいだに、子が親の中から育つ" },
+    "recede": { "default": [0.6, 1.6], "meaning": "子を持つノードが、この幅で backdrop の濃さまで薄くなる" },
+    "backdrop": { "default": 0.14, "meaning": "子が出たあとに親が残す透明度。0 にしない（いまどの中かの手がかり）" },
+    "vanish": { "default": [3, 7], "meaning": "さらに深く潜ったとき、背景に残った親が消える幅" },
+    "core": { "default": 0.22, "meaning": "子が出始める位置（最終の位置までの距離の割合）" },
+    "seed": { "default": 0.3, "meaning": "子が出始める大きさ（最終の大きさの割合）" },
+    "enter": { "default": 1.0, "meaning": "画面の中心を含む子の ρ がこれを超えたら、その子が「いまの段」" },
+    "exit": { "default": 0.8, "meaning": "いまの段は、ρ がこれを下回るまで段を譲らない（ちらつき止め）" },
+    "target": { "default": 1.15, "meaning": "タップ・クリックで飛ぶ先の ρ（enter より大きい）" },
+    "rootVisible": { "default": false, "meaning": "根（全体）そのものを描くか" },
+    "minRho": { "default": 0.95, "meaning": "根の ρ の下限（引ける限界）" },
+    "maxRho": { "default": 4, "meaning": "いちばん小さい葉の ρ の上限（寄れる限界）" },
+    "duration": { "default": [520, 260], "meaning": "飛ぶ時間（ms）：基本＋1段ごとの追加" }
+  },
+  "api": {
+    "RecursiveZoom.layout(tree)": "x・y・r の無い子を親の中に並べる（1つは中央、2つは左右、3つ以上は輪）。tree を返す",
+    "RecursiveZoom.create(tree, options)": "z を返す",
+    "z.solve(view)": "view={cx,cy,scale,w,h}。Map(id → {node,wx,wy,wr,sx,sy,sr,rho,grow,reveal,opacity,onScreen})。いまの段も更新する",
+    "z.active / z.chain / z.level": "いまの段のノード／根からの道筋（パンくず）／連続した段の値",
+    "z.zoomAt(view, k, x, y)": "画面の点 (x,y) を固定して k 倍。上限・下限つき",
+    "z.pick(x, y)": "その点にある、いちばん深いノード（見えているものだけ）",
+    "z.flight(view, node)": "{duration, at(t)}。t=0→1 で view を返す。別の枝へは共通の親を経由",
+    "z.frame(node, rho)": "node の ρ が rho になるカメラ",
+    "z.overview(view)": "全体のカメラ"
+  },
+  "tree": "{ id, name?, children?: [...], x?, y?, r? }。x・y・r は親の半径を 1 とした値"
+}

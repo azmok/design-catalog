@@ -1210,5 +1210,59 @@
       }
     ],
     "status": "review"
+  },
+  {
+    "id": "info-content-035",
+    "name": "入れ子の予告と拡大のコマ（止まった媒体の入れ子ズーム）",
+    "pillar": "info",
+    "branch": "Content Presentation",
+    "granularity": "component",
+    "summary": "動かない媒体で、入れ子の関係を見せる。親の形の中に子をうっすら描いて「この中にまだある」を予告する。同じ場所を一定の倍率で寄せたコマを並べ、各コマに次のコマの範囲を枠で示す。各コマに「いまの段」（パンくず）を言葉で添える。",
+    "when": "記事・印刷・PDF・スライドなど操作の無い媒体で、3段以上の入れ子（全体→部分→細部）を伝えたいとき。動く見本（motion-trans-002）の静止版・説明図としても使う。",
+    "why": "入れ子をばらばらの図で見せると、どれがどれの中にあるかを読み手が組み立て直す必要がある。枠と連続したコマで寄っていくと、大きさの関係と居場所がそのまま伝わる。",
+    "avoid": "コマごとに縮尺の倍率がばらばらなこと（一定の倍率で寄せる）。次のコマの範囲を示さないこと。入れ子が1〜2段だけのとき（1枚の図で足りる）。",
+    "related": [
+      {
+        "id": "info-content-034",
+        "relation": "part-of"
+      },
+      {
+        "id": "motion-trans-002",
+        "relation": "alternative"
+      }
+    ],
+    "facets": {
+      "page_type": [
+        "media",
+        "docs",
+        "report"
+      ],
+      "intent": "understand",
+      "material": "image",
+      "interactive": false,
+      "modifier": false,
+      "form": "structure"
+    },
+    "references": [
+      {
+        "url": "spec/human/recursive-zoom.html",
+        "note": "「止まった媒体では」の節に、拡大のコマ（全体→Harbor→Cargo→調べる）と、寄る途中のコマ（ρ 0.4→1.6）。どちらも plugins/zoom-kit の計算から作った（クラやん 2026-12-19）"
+      },
+      {
+        "url": "https://www.loc.gov/exhibits/eames/science.html",
+        "note": "Charles & Ray Eames 1977『Powers of Ten』：10倍ずつ寄る・引くことで入れ子の大きさを1本の流れで見せた"
+      }
+    ],
+    "variants": [
+      {
+        "name": "入れ子の予告",
+        "note": "親の中に子をうっすら描く（親の線は実線、子は細い線か点線）"
+      },
+      {
+        "name": "拡大のコマ",
+        "note": "一定の倍率で寄せたコマを横（狭い画面では2×2）に並べ、次の範囲を枠で示す"
+      }
+    ],
+    "status": "review"
   }
 ]
