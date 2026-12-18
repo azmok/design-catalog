@@ -1,14 +1,14 @@
-/* Swiss Form Kit v1.0.0 — スイスデザイン SVG 図形・文字レイアウトコレクション（全20種）
+/* Swiss Form Kit v1.1.0 — スイスデザイン SVG 図形・文字レイアウトコレクション（全24種・10配色）
  * おジェ（Antigravity）・2026-12-18
  * 依存ゼロ。すべての部品は純粋な SVG 文字列を返す。
- * - Part A (01–10): 純粋幾何・構造図形（文字なし・背景/ヒーロー/グラフィック素材）
- * - Part B (11–20): 文字×図形レイアウト構図（タイトル・番号・キャプション編集可能）
+ * - Part A (01–12): 純粋幾何・構造図形（文字なし・背景/ヒーロー/グラフィック素材）
+ * - Part B (13–24): 文字×図形レイアウト構図（タイトル・番号・キャプション編集可能）
  * 正本はこの1本。AI 用 spec.json は tools/export-spec.mjs でここから自動生成する。
  */
 (function (root) {
   'use strict';
 
-  // ---------- カラープリセット（8種） ----------
+  // ---------- カラープリセット（10種） ----------
   const PRESETS = {
     'zurich-red': {
       name: 'Zürich Red',
@@ -89,6 +89,26 @@
       accent: '#7BB8A6',
       mute: '#566E67',
       hair: '#CFD6D2',
+    },
+    'cobalt-sphere': {
+      name: 'Cobalt Sphere',
+      paper: '#F1F2F6',
+      ink: '#0F172A',
+      primary: '#1E40FF',
+      secondary: '#111827',
+      accent: '#60A5FA',
+      mute: '#5B6478',
+      hair: '#D4D8E3',
+    },
+    'volcanic-acid': {
+      name: 'Volcanic Acid',
+      paper: '#F2F3EE',
+      ink: '#141518',
+      primary: '#FB5607',
+      secondary: '#7D38EB',
+      accent: '#C8F900',
+      mute: '#62656E',
+      hair: '#D2D4CC',
     },
   };
 
@@ -665,8 +685,134 @@
     return wrapSvg(o.w, o.h, body, o);
   }
 
+  // 11. スイス・ウェーブ帯場 — Field Sphere Optical Waves (de_abstractgraphic#03)
+  function fieldSphereWaves(o) {
+    o = Object.assign({ w: 600, h: 750, rows: 28, seed: 1, tokens: null }, o);
+    const t = T(o.tokens);
+    const mX = o.w * 0.08;
+    const mY = o.h * 0.06;
+    const iw = o.w - mX * 2;
+    const ih = o.h - mY * 2;
+    const rows = o.rows;
+    const steps = 44;
+    const scaleY = o.h / 750;
+    const phase = ((o.seed || 1) - 1) * 0.65;
+    const id = uid('fs');
+
+    let bands = '';
+    for (let i = 0; i < rows; i++) {
+      const v = i / (rows - 1);
+      const baseY = mY + v * ih;
+      const cxNorm = 0.48 + 0.14 * Math.sin(v * Math.PI * 1.6 + phase);
+      const amp = (v < 0.12 ? 3 * (v / 0.12) : 3 + 22 * Math.pow(v, 1.15)) * scaleY;
+      const baseThick = (1.6 + 9.9 * Math.pow(v, 0.95)) * scaleY;
+
+      const topPts = [];
+      const botPts = [];
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps;
+        const x = mX + u * iw;
+        const dist = u - cxNorm;
+        const env = Math.exp(-Math.pow(dist * 2.3, 2)) * Math.pow(Math.sin(Math.PI * u), 0.75);
+        const dy = amp * Math.sin(dist * Math.PI * 2.1) * env;
+        const slopeMod = 1 + 0.18 * Math.abs(Math.cos(dist * Math.PI * 2.1)) * env;
+        const halfH = (baseThick * slopeMod) / 2;
+        const yc = baseY + dy;
+        topPts.push(`${f(x)},${f(yc - halfH)}`);
+        botPts.unshift(`${f(x)},${f(yc + halfH)}`);
+      }
+      bands += `<path d="M${topPts.join(' L')} L${botPts.join(' L')} Z" fill="${t.primary}"/>`;
+    }
+
+    const body =
+      `<defs><clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath></defs>` +
+      `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
+      `<g clip-path="url(#${id}c)">${bands}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // 12. トポロジー・リボンメッシュ — Parametric Ruled Mesh (de_topology#05/#06)
+  function topologyRibbonMesh(o) {
+    o = Object.assign({ w: 600, h: 750, lines: 42, seed: 1, tokens: null }, o);
+    const t = T(o.tokens);
+    const n = o.lines;
+    const steps = 64;
+    const ph = ((o.seed || 1) - 1) * 0.65;
+    const cx = o.w * 0.5;
+    const y0 = o.h * 0.14;
+    const ySpan = o.h * 0.70;
+    const id = uid('tm');
+
+    let curves = '';
+    for (let k = 0; k < n; k++) {
+      const u = k / (n - 1);
+      let d = '';
+      for (let s = 0; s <= steps; s++) {
+        const tv = s / steps;
+        const y = y0 + tv * ySpan;
+        const xA = cx + o.w * (0.29 * Math.sin(tv * Math.PI * 2.2 + ph) + 0.08 * Math.cos(tv * Math.PI * 3.8 - ph));
+        const xB = cx + o.w * (0.26 * Math.sin(tv * Math.PI * 1.7 + ph + 1.9) - 0.09 * Math.sin(tv * Math.PI * 3.3));
+        const x = xA * (1 - u) + xB * u;
+        d += (s === 0 ? 'M' : ' L') + `${f(x)} ${f(y)}`;
+      }
+      const isEdge = k <= 4 || k >= n - 5;
+      const isCore = k >= 17 && k <= 24;
+      const col = isEdge ? t.primary : isCore ? t.secondary : t.ink;
+      const op = isEdge ? 0.88 : isCore ? 0.72 : 0.45 + 0.4 * Math.sin(u * Math.PI);
+      curves += `<path d="${d}" fill="none" stroke="${col}" stroke-width="0.95" stroke-opacity="${f(op)}"/>`;
+    }
+
+    // 四隅テクニカル装飾（de_topology#06 + dentsulab オマージュ）
+    let marks = '';
+    // 左上：バツ印付き矩形＋縦極細バー
+    marks += `<g stroke="${t.ink}" stroke-width="1.1" fill="none">`;
+    marks += `<rect x="36" y="34" width="12" height="12"/><line x1="36" y1="34" x2="48" y2="46"/><line x1="48" y1="34" x2="36" y2="46"/>`;
+    marks += `<rect x="54" y="34" width="12" height="12"/><line x1="60" y1="34" x2="60" y2="46"/>`;
+    marks += `<line x1="42" y1="56" x2="42" y2="96"/></g>`;
+    marks += `<rect x="39" y="56" width="6" height="14" fill="${t.primary}"/>`;
+
+    // 右上：12本放射スリット記号
+    const rx = o.w - 46;
+    const ry = 46;
+    for (let a = 0; a < 12; a++) {
+      const deg = a * 30;
+      const [x1, y1] = polar(rx, ry, 5, deg);
+      const [x2, y2] = polar(rx, ry, 16, deg);
+      marks += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${a % 3 === 0 ? t.primary : t.ink}" stroke-width="2.1"/>`;
+    }
+
+    // 左下：極小二重リング記号
+    marks += `<circle cx="46" cy="${f(o.h - 58)}" r="10" fill="none" stroke="${t.ink}" stroke-width="1.1"/>`;
+    marks += `<circle cx="46" cy="${f(o.h - 58)}" r="3.5" fill="${t.primary}"/>`;
+
+    // 下部：マルチカラー・セグメント水平バー
+    const barX = 44;
+    const barW = o.w - 88;
+    const barY = o.h - 32;
+    const segs = [
+      [0.16, t.secondary],
+      [0.12, t.accent],
+      [0.26, t.primary],
+      [0.14, t.secondary],
+      [0.32, t.ink],
+    ];
+    let curX = barX;
+    marks += `<line x1="${f(barX)}" y1="${f(barY - 5)}" x2="${f(barX + barW)}" y2="${f(barY - 5)}" stroke="${t.hair}" stroke-width="0.8"/>`;
+    for (const [ratio, col] of segs) {
+      const sw = barW * ratio;
+      marks += `<rect x="${f(curX)}" y="${f(barY)}" width="${f(sw)}" height="4.5" fill="${col}"/>`;
+      curX += sw;
+    }
+
+    const body =
+      `<defs><clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath></defs>` +
+      `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>` +
+      `<g clip-path="url(#${id}c)">${curves}${marks}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
   // =========================================================================
-  // PART B: 文字×図形レイアウト構図（11–20）
+  // PART B: 文字×図形レイアウト構図（13–24）
   // =========================================================================
 
   // 11. チューリッヒ・グリッドポスター — 6-Col Asymmetric (F08)
@@ -1432,9 +1578,214 @@
     return wrapSvg(o.w, o.h, s, o);
   }
 
-  // ---------- 全20種メタデータ登録 ----------
+  // 23. 段階フェード・スタック組版 — Gradated Editorial Stack (Raindrop 1955017955 / 1668360679 · de_fav#44)
+  function fadeStackEditorial(o) {
+    o = Object.assign(
+      {
+        w: 600,
+        h: 750,
+        title: 'Observe\nReframe\nCreate\nGrow',
+        number: '02',
+        kicker: 'PROCESS / RI.STUDIO',
+        seed: 1,
+        tokens: null,
+      },
+      o
+    );
+    const t = T(o.tokens);
+    const m = 34;
+    const iw = o.w - m * 2;
+    const gridTop = 76;
+    const gridH = 408;
+    const cw = iw / 4;
+    const rh = gridH / 5;
+
+    let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
+
+    // 淡い 4×5 構造グリッド線＋交点ノード円3点
+    s += `<g stroke="${t.hair}" stroke-width="0.6" opacity="0.65" fill="none">`;
+    s += `<rect x="${m}" y="${gridTop}" width="${f(iw)}" height="${gridH}"/>`;
+    for (let c = 1; c < 4; c++) s += `<line x1="${f(m + c * cw)}" y1="${gridTop}" x2="${f(m + c * cw)}" y2="${gridTop + gridH}"/>`;
+    for (let r = 1; r < 5; r++) s += `<line x1="${m}" y1="${f(gridTop + r * rh)}" x2="${o.w - m}" y2="${f(gridTop + r * rh)}"/>`;
+    s += '</g>';
+    [
+      [1, 1],
+      [4, 2],
+      [1, 4],
+    ].forEach(([gc, gr]) => {
+      s += `<circle cx="${f(m + gc * cw)}" cy="${f(gridTop + gr * rh)}" r="4.5" fill="${t.primary}"/>`;
+    });
+
+    // 上部ユーティリティバー
+    s += txt(m, 44, o.kicker || 'PROCESS / RI.STUDIO', 10, { mono: true, wt: 600, ls: 0.1, fill: t.mute });
+    s += txt(o.w - m, 44, '01 — 04', 10, { mono: true, wt: 700, ls: 0.08, fill: t.ink, anchor: 'end' });
+    s += `<line x1="${m}" y1="60" x2="${o.w - m}" y2="60" stroke="${t.ink}" stroke-width="1.2"/>`;
+
+    // 中段左カラム：番号＋小見出し＋本文3行＋角丸なしミニタグ
+    const numLabel = String(o.number || '').trim() || '02';
+    s += txt(m + 8, 126, `PHASE ${numLabel}`, 11, { mono: true, wt: 700, ls: 0.08, fill: t.primary });
+    s += txt(m + 8, 162, 'Design the', 18, { wt: 800, ls: -0.03, fill: t.ink });
+    s += txt(m + 8, 184, 'right question.', 18, { wt: 800, ls: -0.03, fill: t.ink });
+    ['Structuring complex', 'systems through clear', 'typographic hierarchy.'].forEach((ln, i) => {
+      s += txt(m + 8, 222 + i * 16, ln, 10.5, { wt: 400, fill: t.mute });
+    });
+    s += `<rect x="${m + 8}" y="286" width="76" height="24" fill="none" stroke="${t.ink}" stroke-width="1"/>`;
+    s += txt(m + 46, 302, 'RESEARCH', 9, { mono: true, wt: 600, ls: 0.08, fill: t.ink, anchor: 'middle' });
+    s += `<rect x="${m + 92}" y="286" width="68" height="24" fill="none" stroke="${t.ink}" stroke-width="1"/>`;
+    s += txt(m + 126, 302, 'SYSTEM', 9, { mono: true, wt: 600, ls: 0.08, fill: t.ink, anchor: 'middle' });
+
+    // 中段右カラム：最大4語の段階フェードスタック
+    const rawLines = String(o.title || '')
+      .trim()
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .slice(0, 4);
+    const lines = rawLines.length ? rawLines : ['Observe', 'Reframe', 'Create', 'Grow'];
+    const longest = lines.reduce((a, b) => (b.length > a.length ? b : a), '');
+    const fs = Math.min(fitFont(longest, 305, 68, 0.56), 68);
+    const lh = fs * 1.14;
+    const stackSpan = (lines.length - 1) * lh;
+    const startY = 148 + Math.max(0, (250 - stackSpan) * 0.35);
+    const activeIdx = ((o.seed || 1) - 1) % lines.length;
+    const rx = 242;
+
+    lines.forEach((ln, i) => {
+      const dist = Math.abs(i - activeIdx);
+      const op = dist === 0 ? 1 : dist === 1 ? 0.38 : dist === 2 ? 0.17 : 0.09;
+      const ly = startY + i * lh;
+      if (dist === 0) {
+        s += `<rect x="${rx - 14}" y="${f(ly - fs * 0.36)}" width="6" height="6" fill="${t.primary}"/>`;
+      }
+      s += txt(rx, ly, ln, fs, { wt: 800, ls: -0.045, fill: t.ink, opacity: op });
+    });
+
+    // 下部：1px 横罫インデックス表（malvah.co/studio 着想）
+    const rows = [
+      ['01', 'Strategy', 'Audit'],
+      ['02', 'Architecture', 'Grid'],
+      ['03', 'Identity', 'Type'],
+      ['04', 'System', 'Motion'],
+    ];
+    const tY0 = 524;
+    const rowH = 44;
+    s += `<line x1="${m}" y1="${tY0 - 12}" x2="${o.w - m}" y2="${tY0 - 12}" stroke="${t.ink}" stroke-width="1.2"/>`;
+    rows.forEach(([idx, key, val], i) => {
+      const ry = tY0 + i * rowH + 18;
+      s += txt(m, ry, idx, 10.5, { mono: true, wt: 700, fill: i === activeIdx ? t.primary : t.mute });
+      s += txt(m + 42, ry, key, 14, { wt: 700, fill: t.ink });
+      s += txt(o.w - m, ry, val, 11, { mono: true, wt: 500, fill: t.mute, anchor: 'end' });
+      s += `<line x1="${m}" y1="${f(ry + 16)}" x2="${o.w - m}" y2="${f(ry + 16)}" stroke="${t.hair}" stroke-width="1"/>`;
+    });
+
+    return wrapSvg(o.w, o.h, s, o);
+  }
+
+  // 24. エッジ計数マニフェスト — Utilitarian Edge Tension (de_fav#26 · Raindrop 1860374754 / 1652559318)
+  function utilitarianEdgeGrid(o) {
+    o = Object.assign(
+      {
+        w: 600,
+        h: 750,
+        title: 'Be Irregular.',
+        subtitle: 'Answers from errors.\nMaking is thinking.\nThink personal.',
+        number: '24',
+        kicker: 'ARCHIVE / STATEMENT',
+        seed: 1,
+        tokens: null,
+      },
+      o
+    );
+    const t = T(o.tokens);
+    const id = uid('ue');
+    const axisX = 84;
+    const rx = 122;
+    const numStr = (String(o.number || '').trim() || '24').slice(0, 3);
+    const numSize = numStr.length <= 2 ? 132 : 104;
+    const tLines = (String(o.title || '').trim() || 'Be Irregular.').split('\n').slice(0, 2);
+    const sLines = (String(o.subtitle || '').trim() || 'Answers from errors.\nMaking is thinking.\nThink personal.')
+      .split('\n')
+      .slice(0, 3);
+    const accentText = onColor(t.accent, '#FFFFFF', '#111111');
+
+    let s = `<rect width="${o.w}" height="${o.h}" fill="${t.paper}"/>`;
+
+    // 淡いユーティリティ補助線・座標十字マーク
+    s += `<line x1="0" y1="352" x2="${o.w}" y2="352" stroke="${t.hair}" stroke-width="0.8"/>`;
+    s += `<line x1="396" y1="352" x2="396" y2="624" stroke="${t.hair}" stroke-width="0.8"/>`;
+    [
+      [42, 48],
+      [396, 352],
+      [560, 352],
+    ].forEach(([cx, cy]) => {
+      s += `<line x1="${cx - 6}" y1="${cy}" x2="${cx + 6}" y2="${cy}" stroke="${t.mute}" stroke-width="1"/>`;
+      s += `<line x1="${cx}" y1="${cy - 6}" x2="${cx}" y2="${cy + 6}" stroke="${t.mute}" stroke-width="1"/>`;
+    });
+    s += txt(24, 62, '00', 9, { mono: true, wt: 600, fill: t.mute });
+    s += txt(24, 342, '01', 9, { mono: true, wt: 600, fill: t.mute });
+
+    // 左端垂直軸線（天から地まで貫通）
+    s += `<line x1="${axisX}" y1="0" x2="${axisX}" y2="${o.h}" stroke="${t.ink}" stroke-width="1.2"/>`;
+
+    // 上部右エリア：kicker + 12本放射スリット極小エンブレム
+    s += txt(rx, 58, o.kicker || 'ARCHIVE / STATEMENT', 10, { mono: true, wt: 600, ls: 0.12, fill: t.mute });
+    const ex = o.w - 52;
+    const ey = 58;
+    for (let a = 0; a < 12; a++) {
+      const deg = a * 30 + ((o.seed || 1) - 1) * 15;
+      const [x1, y1] = polar(ex, ey, 6, deg);
+      const [x2, y2] = polar(ex, ey, 18, deg);
+      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${a % 4 === 0 ? t.primary : t.ink}" stroke-width="2.2"/>`;
+    }
+
+    // 主見出し＋サブコピー
+    let ty = 148;
+    tLines.forEach((ln, i) => {
+      const fs = Math.min(fitFont(ln, 430, 56, 0.54), 56);
+      s += txt(rx, ty + i * (fs * 1.06), ln, fs, { wt: 800, ls: -0.045, fill: t.ink });
+    });
+    sLines.forEach((ln, i) => {
+      s += txt(rx, 248 + i * 20, ln, 13.5, { wt: 500, fill: t.ink });
+    });
+
+    // 中央主役：両端アンカー巨大カウンター（marioroudil.com 着想）
+    const cyNum = 472;
+    s += txt(16, cyNum, numStr, numSize, { wt: 800, ls: -0.055, fill: t.ink });
+    s += txt(o.w - 16, cyNum, `/${numStr}`, numSize, { wt: 800, ls: -0.055, fill: t.primary, anchor: 'end' });
+    s += `<line x1="286" y1="434" x2="314" y2="434" stroke="${t.ink}" stroke-width="1.5"/>`;
+    s += `<circle cx="300" cy="434" r="3" fill="${t.primary}"/>`;
+
+    // 中段右寄り下部のアクセント区画ブロック（de_fav#26 着想）
+    s += `<rect x="396" y="520" width="170" height="74" fill="${t.accent}"/>`;
+    s += txt(410, 544, '1A · GRID', 10, { mono: true, wt: 700, ls: 0.1, fill: accentText });
+    s += txt(410, 580, `SEED 0${o.seed || 1}`, 10, { mono: true, wt: 600, ls: 0.08, fill: accentText });
+    s += `<path d="M542 536h8v2h-8v8h-2v-8h-8v-2h8v-8h2z" fill="${accentText}"/>`;
+
+    // 最下部：Mission ラベル＋マルチカラー・セグメント水平バー＋マニフェスト
+    const bx = rx;
+    const bw = o.w - 34 - rx;
+    s += txt(bx, 646, 'Mission', 11, { mono: true, wt: 700, ls: 0.06, fill: t.ink });
+    const barSegs = [
+      [0.14, t.secondary],
+      [0.12, t.accent],
+      [0.24, t.primary],
+      [0.50, t.ink],
+    ];
+    let curX = bx;
+    for (const [r, col] of barSegs) {
+      const sw = bw * r;
+      s += `<rect x="${f(curX)}" y="658" width="${f(sw)}" height="5" fill="${col}"/>`;
+      curX += sw;
+    }
+    s += txt(bx, 686, 'Clarity through objective mathematical order.', 11.5, { wt: 500, fill: t.mute });
+
+    const body = `<defs><clipPath id="${id}c"><rect width="${o.w}" height="${o.h}"/></clipPath></defs><g clip-path="url(#${id}c)">${s}</g>`;
+    return wrapSvg(o.w, o.h, body, o);
+  }
+
+  // ---------- 全24種メタデータ登録 ----------
   const FORMS = [
-    // Part A: 純粋幾何・構造図形 (10)
+    // Part A: 純粋幾何・構造図形 (12)
     {
       id: 'beethoven-arcs',
       no: '01',
@@ -1497,7 +1848,8 @@
       nameEn: 'Negative Closure Cutout',
       category: 'geometry',
       family: 'Negative Space',
-      origin: 'Tristan Cognet · Pinterest',
+      origin: 'Tristan Cognet · Pinterest (indexlove/de_fav#82)',
+      pinterest: ['indexlove/de_fav#82'],
       principles: ['見えない中央黄金矩形', '図と地の反転', '閉合の錯視'],
       render: gestaltCutout,
     },
@@ -1545,33 +1897,61 @@
       principles: ['2トーン格子', '1/4円連続結合', '系統的回転ルール'],
       render: quarterOpGrid,
     },
+    {
+      id: 'field-sphere-waves',
+      no: '11',
+      name: 'スイス・ウェーブ帯場',
+      nameEn: 'Field Sphere Optical Waves',
+      category: 'geometry',
+      family: 'Optical Wave',
+      origin: 'Pinterest indexlove/de_abstractgraphic#03 · Raindrop 1787370724',
+      pinterest: ['indexlove/de_abstractgraphic#03'],
+      raindrop: ['1787370724'],
+      principles: ['28本可変太さポリゴン帯', 'ガウス包絡ウェーブ', '単色高密度リズム'],
+      render: fieldSphereWaves,
+    },
+    {
+      id: 'topology-ribbon-mesh',
+      no: '12',
+      name: 'トポロジー・リボンメッシュ',
+      nameEn: 'Parametric Ruled Mesh',
+      category: 'geometry',
+      family: 'Parametric Topology',
+      origin: 'Pinterest indexlove/de_topology#05/#06 · Raindrop 1652559318',
+      pinterest: ['indexlove/de_topology#05', 'indexlove/de_topology#06'],
+      raindrop: ['1652559318'],
+      principles: ['42本媒介変数ルーリング曲面', '3色帯グラデーション', '四隅テクニカル記号'],
+      render: topologyRibbonMesh,
+    },
 
-    // Part B: 文字×図形レイアウト構図 (10)
+    // Part B: 文字×図形レイアウト構図 (12)
     {
       id: 'zurich-grid-poster',
-      no: '11',
+      no: '13',
       name: 'チューリッヒ・グリッドポスター',
       nameEn: 'Zürich 4-Col Grid Poster',
       category: 'layout',
       family: 'Classic Swiss',
-      origin: 'F08 (Swiss grid — Zürich) · Müller-Brockmann',
+      origin: 'F08 (Swiss grid — Zürich) · Pinterest indexlove/de_fav#02',
+      pinterest: ['indexlove/de_fav#02'],
       principles: ['4段非対称グリッド', 'タイト行間極太見出し', 'スイスクロス＋ドット行列'],
       render: zurichGridPoster,
     },
     {
       id: 'simplicity-arcs-type',
-      no: '12',
+      no: '14',
       name: '巨大半円×全幅タイポ',
       nameEn: 'Simplicity Arcs & Giant Type',
       category: 'layout',
       family: 'Classic Swiss',
-      origin: 'F09 (Swiss Design — Simplicity)',
+      origin: 'F09 (Swiss Design — Simplicity) · Pinterest indexlove/de_fav#30',
+      pinterest: ['indexlove/de_fav#30'],
       principles: ['上部45%半円モジュール', '中央の深い余白', '下端全幅ビッグタイポ'],
       render: simplicityArcsType,
     },
     {
       id: 'kelman-visible-grid',
-      no: '13',
+      no: '15',
       name: '可視ベースライン＆モジュール罫',
       nameEn: 'Visible Baseline Grid System',
       category: 'layout',
@@ -1582,7 +1962,7 @@
     },
     {
       id: 'strawinsky-diagonal',
-      no: '14',
+      no: '16',
       name: '斜交軸タイポグラフィ',
       nameEn: 'Oblique Axis Typography (28°)',
       category: 'layout',
@@ -1593,18 +1973,19 @@
     },
     {
       id: 'orbit-type-split',
-      no: '15',
+      no: '17',
       name: '同心軌道タイポ分割',
       nameEn: 'Awwwards Concentric Orbit Split',
       category: 'layout',
       family: 'Contemporary Web',
-      origin: 'Awwwards SOTD 2026 (The Content Architecture)',
+      origin: 'Awwwards SOTD 2026 · Raindrop 1787362351 (The Content Architecture)',
+      raindrop: ['1787362351'],
       principles: ['明暗2分割ヒーロー', '同心円textPath軌道', '等幅マイクロUI'],
       render: orbitTypeSplit,
     },
     {
       id: 'quad-specimen-sheet',
-      no: '16',
+      no: '18',
       name: '4象限標本シート',
       nameEn: 'Swiss Manifesto Quad Sheet',
       category: 'layout',
@@ -1615,7 +1996,7 @@
     },
     {
       id: 'still-bleed-poster',
-      no: '17',
+      no: '19',
       name: 'ネオスイス断ち落とし構図',
       nameEn: 'Neo-Swiss Bleed & Invert Poster',
       category: 'layout',
@@ -1626,7 +2007,7 @@
     },
     {
       id: 'beethoven-analysis-plate',
-      no: '18',
+      no: '20',
       name: '数理幾何学・解析図版',
       nameEn: 'Geometric Analysis Plate',
       category: 'layout',
@@ -1637,7 +2018,7 @@
     },
     {
       id: 'macro-numeral-index',
-      no: '19',
+      no: '21',
       name: '超巨大数字×多段索引',
       nameEn: 'Macro Numeral & Micro Index',
       category: 'layout',
@@ -1648,7 +2029,7 @@
     },
     {
       id: 'monogram-tile-system',
-      no: '20',
+      no: '22',
       name: 'モノグラム格子システム',
       nameEn: 'Crouwel / Vignelli Letter Grid',
       category: 'layout',
@@ -1656,6 +2037,32 @@
       origin: 'Wim Crouwel / Massimo Vignelli · swissstyleposters',
       principles: ['3×4セル1字構成', '反転塗り＋幾何記号挿入', 'シード系統シフト'],
       render: monogramTileSystem,
+    },
+    {
+      id: 'fade-stack-editorial',
+      no: '23',
+      name: '段階フェード・スタック組版',
+      nameEn: 'Gradated Editorial Stack',
+      category: 'layout',
+      family: 'Gradated Editorial',
+      origin: 'Raindrop 1955017955 (rikoutaku) · 1668360679 (malvah) · Pinterest de_fav#44',
+      raindrop: ['1955017955', '1668360679'],
+      pinterest: ['indexlove/de_fav#44'],
+      principles: ['4×5グリッド＋交点ノード', '4語段階opacity減衰', '1px横罫インデックス表'],
+      render: fadeStackEditorial,
+    },
+    {
+      id: 'utilitarian-edge-grid',
+      no: '24',
+      name: 'エッジ計数マニフェスト',
+      nameEn: 'Utilitarian Edge Tension',
+      category: 'layout',
+      family: 'Utilitarian Edge',
+      origin: 'Pinterest indexlove/de_fav#26 · Raindrop 1860374754 · 1652559318',
+      pinterest: ['indexlove/de_fav#26'],
+      raindrop: ['1860374754', '1652559318'],
+      principles: ['両端アンカー巨大カウンター', '縦軸貫通＋多色セグメントバー', '12放射スリット記号'],
+      render: utilitarianEdgeGrid,
     },
   ];
 
@@ -1666,7 +2073,7 @@
   }
 
   const API = {
-    version: '1.0.0',
+    version: '1.1.0',
     PRESETS,
     FORMS,
     render,

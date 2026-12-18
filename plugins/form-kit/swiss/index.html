@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="swiss:layout" content="P03 modular-catalog">
 <meta name="swiss:palette" content="band=#111111 or=#D92B2B International Typographic Style specimen sheet">
-<title>Swiss Form Kit — スイスデザイン SVG コレクション（20種）</title>
+<title>Swiss Form Kit — スイスデザイン SVG コレクション（24種）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -222,7 +222,7 @@
     color: var(--mute);
   }
 
-  /* Grid of 20 cards */
+  /* Grid of 24 cards */
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
@@ -238,14 +238,31 @@
   .card-top {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 8px;
     margin-bottom: 8px;
     font-family: var(--mono);
     font-size: 11px;
   }
+  .card-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
   .card-no { font-weight: 700; color: var(--or); }
-  .card-cat { color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .src-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 1px 5px;
+    border: 1px solid var(--hair);
+    color: var(--mute);
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .card-cat { color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
   .stage {
     position: relative;
     width: 100%;
@@ -359,7 +376,7 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="crumb">design-catalog / plugins / form-kit / <b>swiss</b> · v<span id="ver">1.0.0</span></div>
+    <div class="crumb">design-catalog / plugins / form-kit / <b>swiss</b> · v<span id="ver">1.1.0</span></div>
     <div class="toggles">
       <button id="btn-lang" type="button" aria-pressed="false">EN</button>
       <button id="btn-theme" type="button" aria-pressed="false">DARK</button>
@@ -371,7 +388,7 @@
       <div class="kicker" data-i18n="kicker">INTERNATIONAL TYPOGRAPHIC STYLE · SVG COLLECTION</div>
       <h1>Swiss Form Kit<span class="dot">.</span></h1>
       <p class="lead" data-i18n="lead">
-        Josef Müller-Brockmann・Richard Paul Lohse・Armin Hofmann・Wim Crouwel の造形原理と、Pinterest・Awwwards SOTD 2026・既存カタログ参照から再設計したスイスデザイン SVG コレクション20種。純粋な幾何図形10種と、文字×図形レイアウト構図10種を依存なしの純SVGで生成します。
+        Josef Müller-Brockmann・Richard Paul Lohse・Armin Hofmann・Wim Crouwel の造形原理と、Raindrop MCP・Pinterest（6デザインボード）・Awwwards SOTD 2026 の実例調査から構築したスイスデザイン SVG コレクション24種。純粋な幾何図形12種と、文字×図形レイアウト構図12種（全10配色）を依存なしの純SVGで生成します。
       </p>
     </div>
     <div class="hero-side">
@@ -379,9 +396,9 @@
         すべてのSVGはカラープリセット・シード値・見出し文字をリアルタイムに変更可能。カードをクリックすると大画面で確認、そのままコピーまたは .svg ダウンロードできます。
       </div>
       <div class="stats">
-        <div><div class="stat-num">20</div><div class="stat-lbl" data-i18n="statTotal">SVG FORMS</div></div>
-        <div><div class="stat-num">10+10</div><div class="stat-lbl" data-i18n="statSplit">GEO / TYPE</div></div>
-        <div><div class="stat-num">8</div><div class="stat-lbl" data-i18n="statPal">PALETTES</div></div>
+        <div><div class="stat-num">24</div><div class="stat-lbl" data-i18n="statTotal">SVG FORMS</div></div>
+        <div><div class="stat-num">12+12</div><div class="stat-lbl" data-i18n="statSplit">GEO / TYPE</div></div>
+        <div><div class="stat-num">10</div><div class="stat-lbl" data-i18n="statPal">PALETTES</div></div>
       </div>
     </div>
   </header>
@@ -408,8 +425,8 @@
   </section>
 
   <div class="sec-head">
-    <h2 id="sec-title">全20種コレクション</h2>
-    <span class="count" id="sec-count">20 items</span>
+    <h2 id="sec-title">全24種コレクション</h2>
+    <span class="count" id="sec-count">24 items</span>
   </div>
   <main class="grid" id="grid"></main>
 
@@ -440,7 +457,7 @@
   const I18N = {
     ja: {
       kicker: 'INTERNATIONAL TYPOGRAPHIC STYLE · SVG COLLECTION',
-      lead: 'Josef Müller-Brockmann・Richard Paul Lohse・Armin Hofmann・Wim Crouwel の造形原理と、Pinterest・Awwwards SOTD 2026・既存カタログ参照から再設計したスイスデザイン SVG コレクション20種。純粋な幾何図形10種と、文字×図形レイアウト構図10種を依存なしの純SVGで生成します。',
+      lead: 'Josef Müller-Brockmann・Richard Paul Lohse・Armin Hofmann・Wim Crouwel の造形原理と、Raindrop MCP・Pinterest（6デザインボード）・Awwwards SOTD 2026 の実例調査から構築したスイスデザイン SVG コレクション24種。純粋な幾何図形12種と、文字×図形レイアウト構図12種（全10配色）を依存なしの純SVGで生成します。',
       sideNote: 'すべてのSVGはカラープリセット・シード値・見出し文字をリアルタイムに変更可能。図をクリックすると大画面で確認、そのままコピーまたは .svg ダウンロードできます。',
       statTotal: 'SVG 総数',
       statSplit: '図形 / 文字組',
@@ -451,12 +468,14 @@
       btnGrid: 'グリッド補助線',
       btnShuffleAll: 'すべて再生成',
       btnReset: '既定に戻す',
-      catAll: 'すべて (20)',
-      catGeo: '純粋幾何図形 (10)',
-      catLayout: '文字×図形レイアウト (10)',
-      secAll: '全20種コレクション',
-      secGeo: 'Part A — 純粋スイス幾何・構造図形（10種）',
-      secLayout: 'Part B — 文字×図形レイアウト構図（10種）',
+      catAll: 'すべて (24)',
+      catGeo: '純粋幾何図形 (12)',
+      catLayout: '文字×図形レイアウト (12)',
+      catAzuma: 'Raindrop / Pinterest 照合 (8)',
+      secAll: '全24種コレクション',
+      secGeo: 'Part A — 純粋スイス幾何・構造図形（12種）',
+      secLayout: 'Part B — 文字×図形レイアウト構図（12種）',
+      secAzuma: 'Raindrop / Pinterest 照合モデル（8種）',
       actSeed: 'バリエーション',
       actCopy: 'SVG コピー',
       actCopied: 'コピー完了',
@@ -464,7 +483,7 @@
     },
     en: {
       kicker: 'INTERNATIONAL TYPOGRAPHIC STYLE · SVG COLLECTION',
-      lead: '20 Swiss Design SVG compositions rebuilt from first principles — Josef Müller-Brockmann, Richard Paul Lohse, Armin Hofmann, Wim Crouwel, Pinterest references, and Awwwards SOTD 2026. 10 pure geometric structures and 10 typographic grid layouts with zero dependencies.',
+      lead: '24 Swiss Design SVG compositions built from first principles — Josef Müller-Brockmann, Richard Paul Lohse, Armin Hofmann, Wim Crouwel, Raindrop MCP bookmarks, Pinterest design boards, and Awwwards SOTD 2026. 12 pure geometric structures and 12 typographic grid layouts across 10 palettes.',
       sideNote: 'Switch palettes, shuffle mathematical seeds, or override typography live. Click any piece to inspect full-scale, copy raw SVG, or download an .svg file.',
       statTotal: 'SVG FORMS',
       statSplit: 'GEO / TYPE',
@@ -475,12 +494,14 @@
       btnGrid: 'Grid Guides',
       btnShuffleAll: 'Shuffle All',
       btnReset: 'Reset Copy',
-      catAll: 'All (20)',
-      catGeo: 'Pure Geometry (10)',
-      catLayout: 'Type + Form Layouts (10)',
-      secAll: 'All 20 Swiss Forms',
-      secGeo: 'Part A — Pure Swiss Geometry & Structures (10)',
-      secLayout: 'Part B — Type × Form Grid Layouts (10)',
+      catAll: 'All (24)',
+      catGeo: 'Pure Geometry (12)',
+      catLayout: 'Type + Form Layouts (12)',
+      catAzuma: 'From Raindrop / Pinterest (8)',
+      secAll: 'All 24 Swiss Forms',
+      secGeo: 'Part A — Pure Swiss Geometry & Structures (12)',
+      secLayout: 'Part B — Type × Form Grid Layouts (12)',
+      secAzuma: 'Raindrop / Pinterest Referenced Forms (8)',
       actSeed: 'Variant',
       actCopy: 'Copy SVG',
       actCopied: 'Copied',
@@ -555,6 +576,7 @@
       ['all', t('catAll')],
       ['geometry', t('catGeo')],
       ['layout', t('catLayout')],
+      ['azuma', t('catAzuma')],
     ];
     for (const [key, label] of defs) {
       const btn = document.createElement('button');
@@ -606,8 +628,12 @@
   }
 
   function renderGrid() {
-    const list = K.FORMS.filter((d) => filter === 'all' || d.category === filter);
-    $('#sec-title').textContent = filter === 'all' ? t('secAll') : filter === 'geometry' ? t('secGeo') : t('secLayout');
+    const list = K.FORMS.filter((d) => (
+      filter === 'all' ? true : filter === 'azuma' ? Boolean(d.raindrop || d.pinterest) : d.category === filter
+    ));
+    $('#sec-title').textContent = (
+      filter === 'all' ? t('secAll') : filter === 'geometry' ? t('secGeo') : filter === 'azuma' ? t('secAzuma') : t('secLayout')
+    );
     $('#sec-count').textContent = `${list.length} items`;
 
     const grid = $('#grid');
@@ -617,8 +643,12 @@
       card.className = 'card';
       card.dataset.id = def.id;
       const svgStr = K.render(def.id, buildOpts(def));
+      const srcTags = [
+        def.raindrop ? '<span class="src-tag">RAINDROP</span>' : '',
+        def.pinterest ? '<span class="src-tag">PINTEREST</span>' : '',
+      ].join('');
       card.innerHTML =
-        `<div class="card-top"><span class="card-no">${def.no}</span><span class="card-cat">${def.family}</span></div>` +
+        `<div class="card-top"><span class="card-id"><span class="card-no">${def.no}</span>${srcTags}</span><span class="card-cat">${def.family}</span></div>` +
         `<div class="stage" title="Click to zoom">${svgStr}</div>` +
         `<h3>${lang === 'ja' ? def.name : def.nameEn}</h3>` +
         `<div class="en-sub">${lang === 'ja' ? def.nameEn : def.name} · ${def.id}</div>` +

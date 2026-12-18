@@ -1,7 +1,7 @@
 {
   "id": "swiss-form-kit",
-  "name": "Swiss Form Kit（スイスデザイン SVG コレクション 20種）",
-  "version": "1.0.0",
+  "name": "Swiss Form Kit（スイスデザイン SVG コレクション 24種）",
+  "version": "1.1.0",
   "authored_by": "おジェ (Antigravity)",
   "authored_date": "2026-12-18",
   "generated_from": "plugins/form-kit/swiss/swiss-forms.js（手で直さない。tools/export-spec.mjs で書き出す）",
@@ -12,10 +12,11 @@
     "render": "SwissFormKit.render(id, { w, h, tokens, seed, title, subtitle, kicker, number, gridOverlay }) -> SVG string"
   },
   "counts": {
-    "total": 20,
-    "geometry": 10,
-    "layout": 10,
-    "presets": 8
+    "total": 24,
+    "geometry": 12,
+    "layout": 12,
+    "presets": 10,
+    "from_azuma_refs": 8
   },
   "tokens": {
     "keys": [
@@ -107,14 +108,92 @@
         "accent": "#7BB8A6",
         "mute": "#566E67",
         "hair": "#CFD6D2"
+      },
+      "cobalt-sphere": {
+        "name": "Cobalt Sphere",
+        "paper": "#F1F2F6",
+        "ink": "#0F172A",
+        "primary": "#1E40FF",
+        "secondary": "#111827",
+        "accent": "#60A5FA",
+        "mute": "#5B6478",
+        "hair": "#D4D8E3"
+      },
+      "volcanic-acid": {
+        "name": "Volcanic Acid",
+        "paper": "#F2F3EE",
+        "ink": "#141518",
+        "primary": "#FB5607",
+        "secondary": "#7D38EB",
+        "accent": "#C8F900",
+        "mute": "#62656E",
+        "hair": "#D2D4CC"
       }
     }
   },
   "sources_researched": [
+    "Raindrop MCP (api.raindrop.io/rest/v2/ai/mcp): 57 bookmarks / 43 tags reviewed (7 key design references attached below)",
+    "Pinterest public design boards (jp.pinterest.com/indexlove/_profile/): de_swiss, de_abstractgraphic, de_topology, de_duo, de_ja_mag, de_fav",
     "Pinterest MCP (sunkimk/pinterest-mcp): Josef Müller-Brockmann Beethoven/Strawinsky/Musica Viva, Tristan Cognet, Lunar Opulence, STILL Neo-Swiss, Swiss Manifesto Quad, Bauhaus Elements",
     "Awwwards MCP (INSANE0777/Awwwards-mcp): The Content Architecture (SOTD Dec 2026), booleanSequence, Brutalism/Minimal collections",
     "Web / History: swissstyleposters.com Composition Library, Poster House The Swiss Grid, Richard Paul Lohse, Armin Hofmann, Karl Gerstner, Wim Crouwel",
     "Repository references: design-systems/visual-design/favorite-forms/references/F07-F10, Poster Atlas taxonomy"
+  ],
+  "raindrop_refs": [
+    {
+      "id": "1955017955",
+      "ref": "rikoutaku.work/about"
+    },
+    {
+      "id": "1787370724",
+      "ref": "marijanapav.com/stamps"
+    },
+    {
+      "id": "1787362351",
+      "ref": "contentarchitecture.dev"
+    },
+    {
+      "id": "1787371006",
+      "ref": "sanrita.ca/en"
+    },
+    {
+      "id": "1668360679",
+      "ref": "malvah.co/studio"
+    },
+    {
+      "id": "1652559318",
+      "ref": "dentsulab.tokyo/en/about/"
+    },
+    {
+      "id": "1860374754",
+      "ref": "marioroudil.com"
+    }
+  ],
+  "pinterest_boards": [
+    {
+      "board": "de_swiss",
+      "url": "https://www.pinterest.com/indexlove/de_swiss/"
+    },
+    {
+      "board": "de_abstractgraphic",
+      "url": "https://www.pinterest.com/indexlove/de_abstractgraphic/"
+    },
+    {
+      "board": "de_topology",
+      "url": "https://www.pinterest.com/indexlove/de_topology/"
+    },
+    {
+      "board": "de_duo",
+      "url": "https://www.pinterest.com/indexlove/de_duo/"
+    },
+    {
+      "board": "de_ja_mag",
+      "url": "https://www.pinterest.com/indexlove/de_ja_mag/"
+    },
+    {
+      "board": "de_fav",
+      "url": "https://www.pinterest.com/indexlove/de_fav/"
+    }
   ],
   "forms": [
     {
@@ -194,7 +273,10 @@
       "nameEn": "Negative Closure Cutout",
       "category": "geometry",
       "family": "Negative Space",
-      "origin": "Tristan Cognet · Pinterest",
+      "origin": "Tristan Cognet · Pinterest (indexlove/de_fav#82)",
+      "pinterest": [
+        "indexlove/de_fav#82"
+      ],
       "principles": [
         "見えない中央黄金矩形",
         "図と地の反転",
@@ -258,13 +340,57 @@
       ]
     },
     {
-      "id": "zurich-grid-poster",
+      "id": "field-sphere-waves",
       "no": "11",
+      "name": "スイス・ウェーブ帯場",
+      "nameEn": "Field Sphere Optical Waves",
+      "category": "geometry",
+      "family": "Optical Wave",
+      "origin": "Pinterest indexlove/de_abstractgraphic#03 · Raindrop 1787370724",
+      "pinterest": [
+        "indexlove/de_abstractgraphic#03"
+      ],
+      "raindrop": [
+        "1787370724"
+      ],
+      "principles": [
+        "28本可変太さポリゴン帯",
+        "ガウス包絡ウェーブ",
+        "単色高密度リズム"
+      ]
+    },
+    {
+      "id": "topology-ribbon-mesh",
+      "no": "12",
+      "name": "トポロジー・リボンメッシュ",
+      "nameEn": "Parametric Ruled Mesh",
+      "category": "geometry",
+      "family": "Parametric Topology",
+      "origin": "Pinterest indexlove/de_topology#05/#06 · Raindrop 1652559318",
+      "pinterest": [
+        "indexlove/de_topology#05",
+        "indexlove/de_topology#06"
+      ],
+      "raindrop": [
+        "1652559318"
+      ],
+      "principles": [
+        "42本媒介変数ルーリング曲面",
+        "3色帯グラデーション",
+        "四隅テクニカル記号"
+      ]
+    },
+    {
+      "id": "zurich-grid-poster",
+      "no": "13",
       "name": "チューリッヒ・グリッドポスター",
       "nameEn": "Zürich 4-Col Grid Poster",
       "category": "layout",
       "family": "Classic Swiss",
-      "origin": "F08 (Swiss grid — Zürich) · Müller-Brockmann",
+      "origin": "F08 (Swiss grid — Zürich) · Pinterest indexlove/de_fav#02",
+      "pinterest": [
+        "indexlove/de_fav#02"
+      ],
       "principles": [
         "4段非対称グリッド",
         "タイト行間極太見出し",
@@ -273,12 +399,15 @@
     },
     {
       "id": "simplicity-arcs-type",
-      "no": "12",
+      "no": "14",
       "name": "巨大半円×全幅タイポ",
       "nameEn": "Simplicity Arcs & Giant Type",
       "category": "layout",
       "family": "Classic Swiss",
-      "origin": "F09 (Swiss Design — Simplicity)",
+      "origin": "F09 (Swiss Design — Simplicity) · Pinterest indexlove/de_fav#30",
+      "pinterest": [
+        "indexlove/de_fav#30"
+      ],
       "principles": [
         "上部45%半円モジュール",
         "中央の深い余白",
@@ -287,7 +416,7 @@
     },
     {
       "id": "kelman-visible-grid",
-      "no": "13",
+      "no": "15",
       "name": "可視ベースライン＆モジュール罫",
       "nameEn": "Visible Baseline Grid System",
       "category": "layout",
@@ -301,7 +430,7 @@
     },
     {
       "id": "strawinsky-diagonal",
-      "no": "14",
+      "no": "16",
       "name": "斜交軸タイポグラフィ",
       "nameEn": "Oblique Axis Typography (28°)",
       "category": "layout",
@@ -315,12 +444,15 @@
     },
     {
       "id": "orbit-type-split",
-      "no": "15",
+      "no": "17",
       "name": "同心軌道タイポ分割",
       "nameEn": "Awwwards Concentric Orbit Split",
       "category": "layout",
       "family": "Contemporary Web",
-      "origin": "Awwwards SOTD 2026 (The Content Architecture)",
+      "origin": "Awwwards SOTD 2026 · Raindrop 1787362351 (The Content Architecture)",
+      "raindrop": [
+        "1787362351"
+      ],
       "principles": [
         "明暗2分割ヒーロー",
         "同心円textPath軌道",
@@ -329,7 +461,7 @@
     },
     {
       "id": "quad-specimen-sheet",
-      "no": "16",
+      "no": "18",
       "name": "4象限標本シート",
       "nameEn": "Swiss Manifesto Quad Sheet",
       "category": "layout",
@@ -343,7 +475,7 @@
     },
     {
       "id": "still-bleed-poster",
-      "no": "17",
+      "no": "19",
       "name": "ネオスイス断ち落とし構図",
       "nameEn": "Neo-Swiss Bleed & Invert Poster",
       "category": "layout",
@@ -357,7 +489,7 @@
     },
     {
       "id": "beethoven-analysis-plate",
-      "no": "18",
+      "no": "20",
       "name": "数理幾何学・解析図版",
       "nameEn": "Geometric Analysis Plate",
       "category": "layout",
@@ -371,7 +503,7 @@
     },
     {
       "id": "macro-numeral-index",
-      "no": "19",
+      "no": "21",
       "name": "超巨大数字×多段索引",
       "nameEn": "Macro Numeral & Micro Index",
       "category": "layout",
@@ -385,7 +517,7 @@
     },
     {
       "id": "monogram-tile-system",
-      "no": "20",
+      "no": "22",
       "name": "モノグラム格子システム",
       "nameEn": "Crouwel / Vignelli Letter Grid",
       "category": "layout",
@@ -395,6 +527,48 @@
         "3×4セル1字構成",
         "反転塗り＋幾何記号挿入",
         "シード系統シフト"
+      ]
+    },
+    {
+      "id": "fade-stack-editorial",
+      "no": "23",
+      "name": "段階フェード・スタック組版",
+      "nameEn": "Gradated Editorial Stack",
+      "category": "layout",
+      "family": "Gradated Editorial",
+      "origin": "Raindrop 1955017955 (rikoutaku) · 1668360679 (malvah) · Pinterest de_fav#44",
+      "raindrop": [
+        "1955017955",
+        "1668360679"
+      ],
+      "pinterest": [
+        "indexlove/de_fav#44"
+      ],
+      "principles": [
+        "4×5グリッド＋交点ノード",
+        "4語段階opacity減衰",
+        "1px横罫インデックス表"
+      ]
+    },
+    {
+      "id": "utilitarian-edge-grid",
+      "no": "24",
+      "name": "エッジ計数マニフェスト",
+      "nameEn": "Utilitarian Edge Tension",
+      "category": "layout",
+      "family": "Utilitarian Edge",
+      "origin": "Pinterest indexlove/de_fav#26 · Raindrop 1860374754 · 1652559318",
+      "pinterest": [
+        "indexlove/de_fav#26"
+      ],
+      "raindrop": [
+        "1860374754",
+        "1652559318"
+      ],
+      "principles": [
+        "両端アンカー巨大カウンター",
+        "縦軸貫通＋多色セグメントバー",
+        "12放射スリット記号"
       ]
     }
   ],

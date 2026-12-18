@@ -5,15 +5,27 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const K = require('./swiss-forms.js');
 
-test('has exactly 20 forms split 10 geometry + 10 layout', () => {
-  assert.equal(K.FORMS.length, 20);
-  assert.equal(K.FORMS.filter((f) => f.category === 'geometry').length, 10);
-  assert.equal(K.FORMS.filter((f) => f.category === 'layout').length, 10);
+test('has exactly 24 forms split 12 geometry + 12 layout (v1.1.0)', () => {
+  assert.equal(K.version, '1.1.0');
+  assert.equal(K.FORMS.length, 24);
+  assert.equal(K.FORMS.filter((f) => f.category === 'geometry').length, 12);
+  assert.equal(K.FORMS.filter((f) => f.category === 'layout').length, 12);
   const ids = new Set(K.FORMS.map((f) => f.id));
-  assert.equal(ids.size, 20);
+  assert.equal(ids.size, 24);
+  assert.equal(Object.keys(K.PRESETS).length, 10);
+  for (const reqId of [
+    'field-sphere-waves',
+    'topology-ribbon-mesh',
+    'fade-stack-editorial',
+    'utilitarian-edge-grid',
+  ]) {
+    assert.ok(ids.has(reqId), `Missing expected v1.1.0 form: ${reqId}`);
+  }
+  const azumaTagged = K.FORMS.filter((f) => f.raindrop || f.pinterest);
+  assert.equal(azumaTagged.length, 8);
 });
 
-test('all 20 forms render valid well-formed SVG across all presets and seeds', () => {
+test('all 24 forms render valid well-formed SVG across all 10 presets and seeds', () => {
   for (const def of K.FORMS) {
     for (const [presetName, tokens] of Object.entries(K.PRESETS)) {
       const svg = K.render(def.id, { tokens, seed: 3, gridOverlay: true });
