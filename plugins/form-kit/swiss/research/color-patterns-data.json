@@ -1,0 +1,3563 @@
+{
+"note": "あずまの好きなデザインの色の面積（画像は保存しない。数字だけ）。測り方は plugins/color-kit/_src/build.py の analyze（長い辺 200px・OKLab k-means k=8）。flat＝その他の色 30% 以下・暗い地でない（型を出すのに使った 162 枚）。r は面積を大きい順に並べて等比の式に当てた比。",
+"made_by": "クラやん (Claude Code) 2026-12-18",
+"n": 237,
+"n_flat": 162,
+"items": [
+{
+"id": "F02",
+"source": "corpus-core",
+"ground": "paper",
+"area": {
+"paper": 0.5166,
+"ink": 0.0584,
+"primary": 0.0925,
+"secondary": 0.1962,
+"other": 0.1363
+},
+"flat": true,
+"pattern": "block",
+"r": 0.42
+},
+{
+"id": "F03",
+"source": "corpus-core",
+"ground": "paper",
+"area": {
+"paper": 0.4827,
+"ink": 0.0529,
+"primary": 0.2497,
+"secondary": 0.0943,
+"other": 0.1204
+},
+"flat": true,
+"pattern": "block",
+"r": 0.48
+},
+{
+"id": "F04",
+"source": "corpus-core",
+"ground": "paper",
+"area": {
+"paper": 0.3529,
+"ink": 0.1019,
+"primary": 0.18,
+"secondary": 0.0,
+"other": 0.3652
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "F07",
+"source": "corpus-core",
+"ground": "paper",
+"area": {
+"paper": 0.4834,
+"ink": 0.0,
+"primary": 0.4172,
+"secondary": 0.0,
+"other": 0.0994
+},
+"flat": true,
+"pattern": "block",
+"r": 0.46
+},
+{
+"id": "F08",
+"source": "corpus-core",
+"ground": "paper",
+"area": {
+"paper": 0.6031,
+"ink": 0.0578,
+"primary": 0.0885,
+"secondary": 0.0,
+"other": 0.2506
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.19
+},
+{
+"id": "F09",
+"source": "corpus-core",
+"ground": "paper",
+"area": {
+"paper": 0.5786,
+"ink": 0.0,
+"primary": 0.3793,
+"secondary": 0.0,
+"other": 0.0421
+},
+"flat": true,
+"pattern": "block",
+"r": 0.4
+},
+{
+"id": "F10",
+"source": "corpus-core",
+"ground": "paper",
+"area": {
+"paper": 0.588,
+"ink": 0.0207,
+"primary": 0.3083,
+"secondary": 0.0,
+"other": 0.083
+},
+"flat": true,
+"pattern": "block",
+"r": 0.37
+},
+{
+"id": "F01",
+"source": "corpus-modern",
+"ground": "paper",
+"area": {
+"paper": 0.6424,
+"ink": 0.0184,
+"primary": 0.1403,
+"secondary": 0.0,
+"other": 0.1989
+},
+"flat": true,
+"pattern": "block",
+"r": 0.2
+},
+{
+"id": "F05",
+"source": "corpus-modern",
+"ground": "paper",
+"area": {
+"paper": 0.0249,
+"ink": 0.0,
+"primary": 0.9752,
+"secondary": 0.0,
+"other": 0.0
+},
+"flat": true,
+"pattern": "field",
+"r": 0.03
+},
+{
+"id": "F06",
+"source": "corpus-modern",
+"ground": "paper",
+"area": {
+"paper": 0.7684,
+"ink": 0.0159,
+"primary": 0.1058,
+"secondary": 0.0,
+"other": 0.1099
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.14
+},
+{
+"id": "bp-18573",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.6273,
+"ink": 0.058,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3147
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-18561",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.5384,
+"ink": 0.1621,
+"primary": 0.2019,
+"secondary": 0.0,
+"other": 0.0976
+},
+"flat": true,
+"pattern": "block",
+"r": 0.43
+},
+{
+"id": "bp-18486",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.4462,
+"ink": 0.0163,
+"primary": 0.2894,
+"secondary": 0.2482,
+"other": 0.0
+},
+"flat": true,
+"pattern": "block",
+"r": 0.61
+},
+{
+"id": "bp-18484",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.3314,
+"ink": 0.1588,
+"primary": 0.3355,
+"secondary": 0.1394,
+"other": 0.0349
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.74
+},
+{
+"id": "bp-18464",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0562,
+"primary": 0.707,
+"secondary": 0.0151,
+"other": 0.2217
+},
+"flat": true,
+"pattern": "field",
+"r": 0.09
+},
+{
+"id": "bp-18397",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.4314,
+"ink": 0.1223,
+"primary": 0.3179,
+"secondary": 0.0,
+"other": 0.1284
+},
+"flat": true,
+"pattern": "block",
+"r": 0.53
+},
+{
+"id": "bp-18584",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.0962,
+"ink": 0.0557,
+"primary": 0.7461,
+"secondary": 0.0,
+"other": 0.102
+},
+"flat": true,
+"pattern": "field",
+"r": 0.16
+},
+{
+"id": "bp-18545",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.1525,
+"ink": 0.0,
+"primary": 0.8111,
+"secondary": 0.0,
+"other": 0.0364
+},
+"flat": true,
+"pattern": "field",
+"r": 0.17
+},
+{
+"id": "bp-18488",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.8107,
+"ink": 0.0257,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1636
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.03
+},
+{
+"id": "bp-18478",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.4517,
+"ink": 0.1271,
+"primary": 0.1473,
+"secondary": 0.0,
+"other": 0.2739
+},
+"flat": true,
+"pattern": "block",
+"r": 0.4
+},
+{
+"id": "bp-18461",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.0417,
+"ink": 0.3646,
+"primary": 0.2992,
+"secondary": 0.2343,
+"other": 0.0602
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.68
+},
+{
+"id": "bp-18426",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.2503,
+"ink": 0.1318,
+"primary": 0.1182,
+"secondary": 0.0,
+"other": 0.4997
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-18380",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.5414,
+"ink": 0.1517,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3069
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-18665",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.3556,
+"ink": 0.1003,
+"primary": 0.3227,
+"secondary": 0.1507,
+"other": 0.0707
+},
+"flat": true,
+"pattern": "block",
+"r": 0.68
+},
+{
+"id": "bp-18663",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0,
+"primary": 0.6937,
+"secondary": 0.2458,
+"other": 0.0605
+},
+"flat": true,
+"pattern": "field",
+"r": 0.27
+},
+{
+"id": "bp-18647",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.449,
+"ink": 0.2071,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3439
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-18641",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.2954,
+"ink": 0.1209,
+"primary": 0.2421,
+"secondary": 0.0,
+"other": 0.3416
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-18602",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.4622,
+"ink": 0.0,
+"primary": 0.4877,
+"secondary": 0.0,
+"other": 0.0501
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.48
+},
+{
+"id": "bp-18389",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0,
+"primary": 0.702,
+"secondary": 0.2631,
+"other": 0.0349
+},
+"flat": true,
+"pattern": "field",
+"r": 0.29
+},
+{
+"id": "bp-17473",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.1074,
+"primary": 0.8703,
+"secondary": 0.0,
+"other": 0.0223
+},
+"flat": true,
+"pattern": "field",
+"r": 0.11
+},
+{
+"id": "bp-17468",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.5547,
+"ink": 0.1627,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2826
+},
+"flat": true,
+"pattern": "block",
+"r": 0.24
+},
+{
+"id": "bp-17458",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.3367,
+"ink": 0.0719,
+"primary": 0.4274,
+"secondary": 0.1157,
+"other": 0.0483
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.59
+},
+{
+"id": "bp-17450",
+"source": "corpus-poster",
+"ground": "dark",
+"area": {
+"paper": 0.5249,
+"ink": 0.0,
+"primary": 0.4752,
+"secondary": 0.0,
+"other": 0.0
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-17442",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.3826,
+"ink": 0.0554,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.562
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-17560",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.197,
+"ink": 0.0237,
+"primary": 0.5093,
+"secondary": 0.0,
+"other": 0.27
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.31
+},
+{
+"id": "bp-17556",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.5799,
+"ink": 0.2906,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1295
+},
+"flat": true,
+"pattern": "block",
+"r": 0.35
+},
+{
+"id": "bp-17545",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.6546,
+"ink": 0.0583,
+"primary": 0.1347,
+"secondary": 0.0,
+"other": 0.1524
+},
+"flat": true,
+"pattern": "block",
+"r": 0.23
+},
+{
+"id": "bp-17525",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.7518,
+"ink": 0.057,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1912
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.07
+},
+{
+"id": "bp-17512",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.8667,
+"ink": 0.0421,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0912
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.05
+},
+{
+"id": "bp-17669",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.0885,
+"ink": 0.3923,
+"primary": 0.4449,
+"secondary": 0.0,
+"other": 0.0743
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.53
+},
+{
+"id": "bp-17651",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0,
+"primary": 0.7473,
+"secondary": 0.1671,
+"other": 0.0856
+},
+"flat": true,
+"pattern": "field",
+"r": 0.19
+},
+{
+"id": "bp-17597",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0242,
+"primary": 0.5647,
+"secondary": 0.0,
+"other": 0.4111
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-17586",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.0637,
+"ink": 0.0193,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.917
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-17692",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.2689,
+"ink": 0.6201,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.111
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.32
+},
+{
+"id": "bp-17686",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.6806,
+"ink": 0.0,
+"primary": 0.201,
+"secondary": 0.0,
+"other": 0.1184
+},
+"flat": true,
+"pattern": "block",
+"r": 0.24
+},
+{
+"id": "bp-15153",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.0106,
+"ink": 0.0715,
+"primary": 0.887,
+"secondary": 0.0,
+"other": 0.0309
+},
+"flat": true,
+"pattern": "field",
+"r": 0.08
+},
+{
+"id": "bp-15140",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.0438,
+"ink": 0.1985,
+"primary": 0.7489,
+"secondary": 0.0,
+"other": 0.0088
+},
+"flat": true,
+"pattern": "field",
+"r": 0.25
+},
+{
+"id": "bp-15136",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.1093,
+"ink": 0.4217,
+"primary": 0.2546,
+"secondary": 0.0611,
+"other": 0.1533
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.54
+},
+{
+"id": "bp-15134",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.3539,
+"ink": 0.0,
+"primary": 0.6243,
+"secondary": 0.0,
+"other": 0.0218
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.37
+},
+{
+"id": "bp-15123",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0,
+"primary": 0.5108,
+"secondary": 0.4518,
+"other": 0.0374
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.47
+},
+{
+"id": "bp-15113",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.5837,
+"ink": 0.0405,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3758
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-15088",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.5044,
+"ink": 0.0585,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.4371
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-15054",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.2171,
+"primary": 0.7091,
+"secondary": 0.0,
+"other": 0.0738
+},
+"flat": true,
+"pattern": "field",
+"r": 0.25
+},
+{
+"id": "bp-15052",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.0425,
+"ink": 0.0721,
+"primary": 0.2127,
+"secondary": 0.0,
+"other": 0.6727
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "bp-15048",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0517,
+"primary": 0.8816,
+"secondary": 0.0,
+"other": 0.0667
+},
+"flat": true,
+"pattern": "field",
+"r": 0.06
+},
+{
+"id": "bp-15019",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.7742,
+"ink": 0.0249,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2009
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.03
+},
+{
+"id": "bp-15010",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0,
+"primary": 0.8173,
+"secondary": 0.1555,
+"other": 0.0272
+},
+"flat": true,
+"pattern": "field",
+"r": 0.17
+},
+{
+"id": "bp-15008",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.1488,
+"ink": 0.2841,
+"primary": 0.3512,
+"secondary": 0.216,
+"other": 0.0
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.77
+},
+{
+"id": "bp-14972",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.6774,
+"ink": 0.0807,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2419
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.11
+},
+{
+"id": "bp-14949",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.2154,
+"ink": 0.2398,
+"primary": 0.3344,
+"secondary": 0.0913,
+"other": 0.1191
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.72
+},
+{
+"id": "bp-14923",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.375,
+"ink": 0.0,
+"primary": 0.5851,
+"secondary": 0.0,
+"other": 0.0399
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.4
+},
+{
+"id": "bp-14917",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.1323,
+"ink": 0.6104,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2573
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.19
+},
+{
+"id": "bp-14905",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.1722,
+"primary": 0.8049,
+"secondary": 0.0,
+"other": 0.0229
+},
+"flat": true,
+"pattern": "field",
+"r": 0.19
+},
+{
+"id": "bp-14902",
+"source": "corpus-poster",
+"ground": "paper",
+"area": {
+"paper": 0.3688,
+"ink": 0.4682,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.163
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.44
+},
+{
+"id": "bp-14890",
+"source": "corpus-poster",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0,
+"primary": 0.3858,
+"secondary": 0.2673,
+"other": 0.3469
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "sda-2023-1kilo-2",
+"source": "corpus-print",
+"ground": "paper",
+"area": {
+"paper": 0.6707,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3293
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "sda-2023-1kilo-4",
+"source": "corpus-print",
+"ground": "paper",
+"area": {
+"paper": 0.6633,
+"ink": 0.0,
+"primary": 0.2709,
+"secondary": 0.0,
+"other": 0.0658
+},
+"flat": true,
+"pattern": "block",
+"r": 0.3
+},
+{
+"id": "sda-2024-niki-paltenghi-0",
+"source": "corpus-print",
+"ground": "paper",
+"area": {
+"paper": 0.5172,
+"ink": 0.0,
+"primary": 0.1321,
+"secondary": 0.0,
+"other": 0.3507
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "sda-2024-niki-paltenghi-3",
+"source": "corpus-print",
+"ground": "paper",
+"area": {
+"paper": 0.4382,
+"ink": 0.054,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.5078
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "sda-2024-niki-paltenghi-4",
+"source": "corpus-print",
+"ground": "paper",
+"area": {
+"paper": 0.5075,
+"ink": 0.0,
+"primary": 0.1296,
+"secondary": 0.0,
+"other": 0.3629
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "sda-2024-studio-vela-arbutina-1",
+"source": "corpus-print",
+"ground": "paper",
+"area": {
+"paper": 0.671,
+"ink": 0.0,
+"primary": 0.28,
+"secondary": 0.0,
+"other": 0.049
+},
+"flat": true,
+"pattern": "block",
+"r": 0.31
+},
+{
+"id": "sda-2024-supersoft-4",
+"source": "corpus-print",
+"ground": "paper",
+"area": {
+"paper": 0.2194,
+"ink": 0.0,
+"primary": 0.2958,
+"secondary": 0.1729,
+"other": 0.3119
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "sda-2024-sylvan-lanz-0",
+"source": "corpus-print",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.1259,
+"primary": 0.3038,
+"secondary": 0.2929,
+"other": 0.2774
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.6
+},
+{
+"id": "web-blvdr-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.4441,
+"ink": 0.0262,
+"primary": 0.0996,
+"secondary": 0.035,
+"other": 0.3951
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-atemirkhan-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.2332,
+"ink": 0.1869,
+"primary": 0.0578,
+"secondary": 0.05,
+"other": 0.4721
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-lugma-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.6867,
+"ink": 0.0777,
+"primary": 0.168,
+"secondary": 0.0329,
+"other": 0.0347
+},
+"flat": true,
+"pattern": "block",
+"r": 0.29
+},
+{
+"id": "web-badesaison-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.0371,
+"ink": 0.874,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0889
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.04
+},
+{
+"id": "web-hand-international",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.1406,
+"ink": 0.6925,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1669
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.18
+},
+{
+"id": "web-philipkerschbaum-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.2395,
+"ink": 0.5167,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2438
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.33
+},
+{
+"id": "web-claudiabasel-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.3251,
+"ink": 0.6416,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0333
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.35
+},
+{
+"id": "web-carinaguettler-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.7572,
+"ink": 0.02,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2228
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.03
+},
+{
+"id": "web-samsteiner-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.7419,
+"ink": 0.0166,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2415
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.02
+},
+{
+"id": "web-herrpeter-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.8256,
+"ink": 0.0166,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1578
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.02
+},
+{
+"id": "web-babyinktwice-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.7845,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2155
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "web-jimkuehnel-com",
+"source": "corpus-web",
+"ground": "dark",
+"area": {
+"paper": 0.9392,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0608
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-gggrafik-de",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.1697,
+"ink": 0.1797,
+"primary": 0.067,
+"secondary": 0.0573,
+"other": 0.5263
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-steiner-grafik-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.5258,
+"ink": 0.0398,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.4344
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-raphaelahaefliger-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.4706,
+"ink": 0.0272,
+"primary": 0.0197,
+"secondary": 0.0,
+"other": 0.4825
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-maximage-biz",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.8914,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1086
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "web-skaladesign-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.5917,
+"ink": 0.0557,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3526
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-marjetamorinc-ch",
+"source": "corpus-web",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0,
+"primary": 0.9898,
+"secondary": 0.0,
+"other": 0.0102
+},
+"flat": true,
+"pattern": "field",
+"r": 0.01
+},
+{
+"id": "web-modo-studio-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.3624,
+"ink": 0.2357,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.4019
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-smehl-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.8857,
+"ink": 0.0235,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0908
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.03
+},
+{
+"id": "web-mixer-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.556,
+"ink": 0.0228,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.4212
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-hesign-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.6657,
+"ink": 0.0178,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3165
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-arianespanier-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.2564,
+"ink": 0.1324,
+"primary": 0.132,
+"secondary": 0.0712,
+"other": 0.408
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-studio-es-at",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.4063,
+"ink": 0.4775,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1162
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.46
+},
+{
+"id": "web-bergerberg-ch",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.4168,
+"ink": 0.0565,
+"primary": 0.093,
+"secondary": 0.0594,
+"other": 0.3743
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "web-fonshickmann-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.5858,
+"ink": 0.0861,
+"primary": 0.0392,
+"secondary": 0.0304,
+"other": 0.2585
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.19
+},
+{
+"id": "web-rikoutaku-work",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.7047,
+"ink": 0.1142,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1811
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.15
+},
+{
+"id": "web-prty-jp",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.8522,
+"ink": 0.1157,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0321
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.12
+},
+{
+"id": "web-subtract-ds-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.9565,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0435
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "web-ds-k-site",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.9232,
+"ink": 0.0204,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0564
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.02
+},
+{
+"id": "web-tsukaji-kenchiku-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.7902,
+"ink": 0.043,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1668
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.05
+},
+{
+"id": "web-marijanapav-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.9268,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0732
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "web-marioroudil-com",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.7198,
+"ink": 0.0503,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2299
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.07
+},
+{
+"id": "web-dentsulab-tokyo",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.935,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.065
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "web-muscatgroup-co-jp",
+"source": "corpus-web",
+"ground": "paper",
+"area": {
+"paper": 0.6043,
+"ink": 0.033,
+"primary": 0.2076,
+"secondary": 0.0,
+"other": 0.1551
+},
+"flat": true,
+"pattern": "block",
+"r": 0.3
+},
+{
+"id": "pinterest:de_abstractgraphic__1035405770606517879",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4861,
+"ink": 0.0,
+"primary": 0.4598,
+"secondary": 0.0,
+"other": 0.0541
+},
+"flat": true,
+"pattern": "block",
+"r": 0.48
+},
+{
+"id": "pinterest:de_abstractgraphic__1035405770606517881",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.7742,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2258
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "pinterest:de_abstractgraphic__1035405770606517899",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.6471,
+"ink": 0.0278,
+"primary": 0.0951,
+"secondary": 0.051,
+"other": 0.179
+},
+"flat": true,
+"pattern": "block",
+"r": 0.2
+},
+{
+"id": "pinterest:de_abstractgraphic__1035405770606518016",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.3485,
+"ink": 0.0428,
+"primary": 0.1978,
+"secondary": 0.2493,
+"other": 0.1616
+},
+"flat": true,
+"pattern": "block",
+"r": 0.65
+},
+{
+"id": "pinterest:de_abstractgraphic__1035405770606518028",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.6598,
+"ink": 0.0,
+"primary": 0.2254,
+"secondary": 0.0485,
+"other": 0.0663
+},
+"flat": true,
+"pattern": "block",
+"r": 0.3
+},
+{
+"id": "pinterest:de_duo__1035405770596760102",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0362,
+"ink": 0.1127,
+"primary": 0.6837,
+"secondary": 0.1674,
+"other": 0.0
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.32
+},
+{
+"id": "pinterest:de_duo__1035405770596760169",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2224,
+"ink": 0.1485,
+"primary": 0.4538,
+"secondary": 0.1002,
+"other": 0.0751
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.57
+},
+{
+"id": "pinterest:de_duo__1035405770596760181",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5405,
+"ink": 0.0974,
+"primary": 0.1424,
+"secondary": 0.0745,
+"other": 0.1452
+},
+"flat": true,
+"pattern": "block",
+"r": 0.38
+},
+{
+"id": "pinterest:de_duo__1035405770596760195",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4667,
+"ink": 0.0558,
+"primary": 0.2633,
+"secondary": 0.0978,
+"other": 0.1164
+},
+"flat": true,
+"pattern": "block",
+"r": 0.5
+},
+{
+"id": "pinterest:de_duo__1035405770596760221",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4683,
+"ink": 0.0736,
+"primary": 0.0987,
+"secondary": 0.0,
+"other": 0.3594
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_duo__1035405770596760229",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.1116,
+"ink": 0.0405,
+"primary": 0.5683,
+"secondary": 0.0,
+"other": 0.2796
+},
+"flat": true,
+"pattern": "field",
+"r": 0.21
+},
+{
+"id": "pinterest:de_duo__1035405770596760235",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0678,
+"ink": 0.0184,
+"primary": 0.672,
+"secondary": 0.0,
+"other": 0.2418
+},
+"flat": true,
+"pattern": "field",
+"r": 0.11
+},
+{
+"id": "pinterest:de_fav__1035405770596214123",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4463,
+"ink": 0.0,
+"primary": 0.253,
+"secondary": 0.1468,
+"other": 0.1539
+},
+"flat": true,
+"pattern": "block",
+"r": 0.5
+},
+{
+"id": "pinterest:de_fav__1035405770596288958",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.727,
+"ink": 0.0304,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2426
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.04
+},
+{
+"id": "pinterest:de_fav__1035405770596288961",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.3411,
+"ink": 0.051,
+"primary": 0.4399,
+"secondary": 0.0,
+"other": 0.168
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.48
+},
+{
+"id": "pinterest:de_fav__1035405770596400079",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5946,
+"ink": 0.0498,
+"primary": 0.1951,
+"secondary": 0.0,
+"other": 0.1605
+},
+"flat": true,
+"pattern": "block",
+"r": 0.3
+},
+{
+"id": "pinterest:de_fav__1035405770596571207",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5747,
+"ink": 0.054,
+"primary": 0.2671,
+"secondary": 0.0,
+"other": 0.1042
+},
+"flat": true,
+"pattern": "block",
+"r": 0.37
+},
+{
+"id": "pinterest:de_fav__1035405770596571237",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5164,
+"ink": 0.0354,
+"primary": 0.2575,
+"secondary": 0.122,
+"other": 0.0687
+},
+"flat": true,
+"pattern": "block",
+"r": 0.47
+},
+{
+"id": "pinterest:de_fav__1035405770596571275",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5793,
+"ink": 0.0449,
+"primary": 0.0775,
+"secondary": 0.0623,
+"other": 0.236
+},
+"flat": true,
+"pattern": "block",
+"r": 0.22
+},
+{
+"id": "pinterest:de_fav__1035405770596572976",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5132,
+"ink": 0.054,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.4328
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770596572985",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.8746,
+"ink": 0.0211,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1043
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.02
+},
+{
+"id": "pinterest:de_fav__1035405770596572989",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.8271,
+"ink": 0.0956,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0773
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.11
+},
+{
+"id": "pinterest:de_fav__1035405770596573016",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2814,
+"ink": 0.0794,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.6392
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770596573034",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0877,
+"ink": 0.723,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1893
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.11
+},
+{
+"id": "pinterest:de_fav__1035405770596573359",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2139,
+"ink": 0.2091,
+"primary": 0.1872,
+"secondary": 0.0,
+"other": 0.3898
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770596573394",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.023,
+"ink": 0.9044,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0726
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.03
+},
+{
+"id": "pinterest:de_fav__1035405770596573417",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.836,
+"ink": 0.081,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.083
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.09
+},
+{
+"id": "pinterest:de_fav__1035405770598199383",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.18,
+"ink": 0.0612,
+"primary": 0.4978,
+"secondary": 0.0601,
+"other": 0.2009
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.39
+},
+{
+"id": "pinterest:de_fav__1035405770598199386",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.1909,
+"ink": 0.0417,
+"primary": 0.0742,
+"secondary": 0.0,
+"other": 0.6932
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770598199395",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.7831,
+"ink": 0.0278,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1891
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.03
+},
+{
+"id": "pinterest:de_fav__1035405770598199397",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.3917,
+"ink": 0.0968,
+"primary": 0.1336,
+"secondary": 0.0601,
+"other": 0.3178
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770598199399",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.244,
+"ink": 0.1998,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.5562
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770598559005",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.1889,
+"ink": 0.2515,
+"primary": 0.1717,
+"secondary": 0.0941,
+"other": 0.2938
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.76
+},
+{
+"id": "pinterest:de_fav__1035405770598559011",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0443,
+"ink": 0.1925,
+"primary": 0.2142,
+"secondary": 0.3063,
+"other": 0.2427
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.67
+},
+{
+"id": "pinterest:de_fav__1035405770598559021",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.3457,
+"ink": 0.0,
+"primary": 0.3785,
+"secondary": 0.0,
+"other": 0.2758
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.48
+},
+{
+"id": "pinterest:de_fav__1035405770598559045",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.1146,
+"ink": 0.1416,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.7438
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770601119212",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4288,
+"ink": 0.0854,
+"primary": 0.1639,
+"secondary": 0.0,
+"other": 0.3219
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770601345657",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4591,
+"ink": 0.0166,
+"primary": 0.4028,
+"secondary": 0.0,
+"other": 0.1215
+},
+"flat": true,
+"pattern": "block",
+"r": 0.48
+},
+{
+"id": "pinterest:de_fav__1035405770601345660",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.6302,
+"ink": 0.0572,
+"primary": 0.093,
+"secondary": 0.0,
+"other": 0.2196
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.18
+},
+{
+"id": "pinterest:de_fav__1035405770601345664",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0594,
+"ink": 0.4349,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.5057
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770601345667",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0174,
+"ink": 0.4921,
+"primary": 0.0966,
+"secondary": 0.0822,
+"other": 0.3117
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770601345673",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.065,
+"ink": 0.5295,
+"primary": 0.1278,
+"secondary": 0.1499,
+"other": 0.1278
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.41
+},
+{
+"id": "pinterest:de_fav__1035405770601345683",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5286,
+"ink": 0.1743,
+"primary": 0.0552,
+"secondary": 0.0506,
+"other": 0.1913
+},
+"flat": true,
+"pattern": "block",
+"r": 0.35
+},
+{
+"id": "pinterest:de_fav__1035405770601345684",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5451,
+"ink": 0.0206,
+"primary": 0.1613,
+"secondary": 0.0,
+"other": 0.273
+},
+"flat": true,
+"pattern": "block",
+"r": 0.26
+},
+{
+"id": "pinterest:de_fav__1035405770601345685",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.279,
+"ink": 0.0195,
+"primary": 0.3286,
+"secondary": 0.0,
+"other": 0.3729
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770603943905",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4358,
+"ink": 0.0872,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.477
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770605372602",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0944,
+"ink": 0.2124,
+"primary": 0.5231,
+"secondary": 0.1701,
+"other": 0.0
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.53
+},
+{
+"id": "pinterest:de_fav__1035405770605372603",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.636,
+"ink": 0.0445,
+"primary": 0.1406,
+"secondary": 0.0,
+"other": 0.1789
+},
+"flat": true,
+"pattern": "block",
+"r": 0.23
+},
+{
+"id": "pinterest:de_fav__1035405770605372611",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0628,
+"ink": 0.4054,
+"primary": 0.2762,
+"secondary": 0.1695,
+"other": 0.0861
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.61
+},
+{
+"id": "pinterest:de_fav__1035405770605372623",
+"source": "pinterest",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.0,
+"primary": 0.2181,
+"secondary": 0.5377,
+"other": 0.2442
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.3
+},
+{
+"id": "pinterest:de_fav__1035405770605372625",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.1023,
+"ink": 0.0,
+"primary": 0.1215,
+"secondary": 0.0,
+"other": 0.7762
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770605376328",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2872,
+"ink": 0.0686,
+"primary": 0.238,
+"secondary": 0.2174,
+"other": 0.1888
+},
+"flat": true,
+"pattern": "block",
+"r": 0.74
+},
+{
+"id": "pinterest:de_fav__1035405770605376334",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5105,
+"ink": 0.0292,
+"primary": 0.2367,
+"secondary": 0.07,
+"other": 0.1536
+},
+"flat": true,
+"pattern": "block",
+"r": 0.41
+},
+{
+"id": "pinterest:de_fav__1035405770605376344",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2885,
+"ink": 0.0415,
+"primary": 0.473,
+"secondary": 0.0,
+"other": 0.197
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.42
+},
+{
+"id": "pinterest:de_fav__1035405770605377298",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5189,
+"ink": 0.0889,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3922
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_fav__1035405770605377307",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.8658,
+"ink": 0.0337,
+"primary": 0.0471,
+"secondary": 0.0,
+"other": 0.0534
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.07
+},
+{
+"id": "pinterest:de_fav__1035405770605377310",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5524,
+"ink": 0.081,
+"primary": 0.2328,
+"secondary": 0.0,
+"other": 0.1338
+},
+"flat": true,
+"pattern": "block",
+"r": 0.38
+},
+{
+"id": "pinterest:de_fav__1035405770605377366",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4327,
+"ink": 0.0,
+"primary": 0.4118,
+"secondary": 0.0,
+"other": 0.1555
+},
+"flat": true,
+"pattern": "block",
+"r": 0.48
+},
+{
+"id": "pinterest:de_fav__1035405770605433318",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.8276,
+"ink": 0.0276,
+"primary": 0.061,
+"secondary": 0.0,
+"other": 0.0838
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.09
+},
+{
+"id": "pinterest:de_fav__1035405770606548794",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4881,
+"ink": 0.0,
+"primary": 0.2763,
+"secondary": 0.0765,
+"other": 0.1591
+},
+"flat": true,
+"pattern": "block",
+"r": 0.44
+},
+{
+"id": "pinterest:de_fav__1035405770606548909",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.6033,
+"ink": 0.0475,
+"primary": 0.0885,
+"secondary": 0.0,
+"other": 0.2607
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.18
+},
+{
+"id": "pinterest:de_fav__1035405770606548954",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5805,
+"ink": 0.0,
+"primary": 0.3606,
+"secondary": 0.0,
+"other": 0.0589
+},
+"flat": true,
+"pattern": "block",
+"r": 0.39
+},
+{
+"id": "pinterest:de_ja_mag__1035405770604490289",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4105,
+"ink": 0.0906,
+"primary": 0.0979,
+"secondary": 0.0,
+"other": 0.401
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_ja_mag__1035405770604490291",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.4881,
+"ink": 0.0176,
+"primary": 0.0476,
+"secondary": 0.0,
+"other": 0.4467
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_ja_mag__1035405770604490418",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.1492,
+"ink": 0.022,
+"primary": 0.3209,
+"secondary": 0.0,
+"other": 0.5079
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_ja_mag__1035405770604490507",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2394,
+"ink": 0.0418,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.7188
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_ja_mag__1035405770604490526",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2786,
+"ink": 0.0456,
+"primary": 0.0473,
+"secondary": 0.0,
+"other": 0.6285
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_ja_mag__1035405770604490539",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.5128,
+"ink": 0.0508,
+"primary": 0.0547,
+"secondary": 0.0,
+"other": 0.3817
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_swiss__1035405770606254871",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2422,
+"ink": 0.2408,
+"primary": 0.2429,
+"secondary": 0.0,
+"other": 0.2741
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.73
+},
+{
+"id": "pinterest:de_swiss__1035405770606254877",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.6523,
+"ink": 0.0682,
+"primary": 0.0364,
+"secondary": 0.0,
+"other": 0.2431
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.13
+},
+{
+"id": "pinterest:de_swiss__1035405770606254890",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2106,
+"ink": 0.1779,
+"primary": 0.2351,
+"secondary": 0.1892,
+"other": 0.1872
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.91
+},
+{
+"id": "pinterest:de_swiss__1035405770606254896",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0778,
+"ink": 0.0738,
+"primary": 0.5768,
+"secondary": 0.0803,
+"other": 0.1913
+},
+"flat": true,
+"pattern": "field",
+"r": 0.27
+},
+{
+"id": "pinterest:de_swiss__1035405770606254899",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.1652,
+"ink": 0.27,
+"primary": 0.1863,
+"secondary": 0.1794,
+"other": 0.1991
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.84
+},
+{
+"id": "pinterest:de_swiss__1035405770606254901",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0925,
+"ink": 0.1995,
+"primary": 0.1421,
+"secondary": 0.1712,
+"other": 0.3947
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_swiss__1035405770606254907",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.2486,
+"ink": 0.1546,
+"primary": 0.2789,
+"secondary": 0.0,
+"other": 0.3179
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_swiss__1035405770606471567",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.8633,
+"ink": 0.0,
+"primary": 0.0326,
+"secondary": 0.0,
+"other": 0.1041
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.04
+},
+{
+"id": "pinterest:de_topology__1035405770606517919",
+"source": "pinterest",
+"ground": "dark",
+"area": {
+"paper": 0.7866,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2134
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_topology__1035405770606517923",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0059,
+"ink": 0.8043,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1898
+},
+"flat": true,
+"pattern": "ink",
+"r": 0.01
+},
+{
+"id": "pinterest:de_topology__1035405770606517924",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0094,
+"ink": 0.606,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3846
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_topology__1035405770606517925",
+"source": "pinterest",
+"ground": "dark",
+"area": {
+"paper": 0.6356,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3644
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_topology__1035405770606517927",
+"source": "pinterest",
+"ground": "paper",
+"area": {
+"paper": 0.0098,
+"ink": 0.3505,
+"primary": 0.3622,
+"secondary": 0.0,
+"other": 0.2775
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.5
+},
+{
+"id": "pinterest:de_topology__1035405770606517938",
+"source": "pinterest",
+"ground": "dark",
+"area": {
+"paper": 0.5569,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.4431
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "pinterest:de_topology__1035405770606517944",
+"source": "pinterest",
+"ground": "dark",
+"area": {
+"paper": 0.4944,
+"ink": 0.0,
+"primary": 0.0502,
+"secondary": 0.0171,
+"other": 0.4383
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "drive:01",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.9239,
+"ink": 0.0356,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0405
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.04
+},
+{
+"id": "drive:02",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.8438,
+"ink": 0.019,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1372
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.02
+},
+{
+"id": "drive:03",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.7418,
+"ink": 0.0869,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1713
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.11
+},
+{
+"id": "drive:04",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.55,
+"ink": 0.3116,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.1384
+},
+"flat": true,
+"pattern": "block",
+"r": 0.37
+},
+{
+"id": "drive:05",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.5888,
+"ink": 0.0214,
+"primary": 0.3084,
+"secondary": 0.0,
+"other": 0.0814
+},
+"flat": true,
+"pattern": "block",
+"r": 0.37
+},
+{
+"id": "drive:06",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.5564,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.4436
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "drive:07",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.636,
+"ink": 0.1133,
+"primary": 0.0453,
+"secondary": 0.0566,
+"other": 0.1488
+},
+"flat": true,
+"pattern": "block",
+"r": 0.24
+},
+{
+"id": "drive:08",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.0618,
+"ink": 0.1445,
+"primary": 0.3965,
+"secondary": 0.1174,
+"other": 0.2798
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.49
+},
+{
+"id": "drive:09",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.67,
+"ink": 0.0241,
+"primary": 0.0435,
+"secondary": 0.049,
+"other": 0.2134
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.12
+},
+{
+"id": "drive:10",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.5374,
+"ink": 0.0153,
+"primary": 0.0484,
+"secondary": 0.0424,
+"other": 0.3565
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "drive:11",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.4999,
+"ink": 0.0371,
+"primary": 0.1134,
+"secondary": 0.1044,
+"other": 0.2452
+},
+"flat": true,
+"pattern": "block",
+"r": 0.34
+},
+{
+"id": "drive:12",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.5056,
+"ink": 0.0563,
+"primary": 0.1487,
+"secondary": 0.1376,
+"other": 0.1518
+},
+"flat": true,
+"pattern": "block",
+"r": 0.43
+},
+{
+"id": "drive:13",
+"source": "drive",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.1302,
+"primary": 0.7075,
+"secondary": 0.1622,
+"other": 0.0001
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.3
+},
+{
+"id": "drive:14",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.8307,
+"ink": 0.0401,
+"primary": 0.0485,
+"secondary": 0.0258,
+"other": 0.0549
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.1
+},
+{
+"id": "drive:15",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.5259,
+"ink": 0.0726,
+"primary": 0.0406,
+"secondary": 0.0338,
+"other": 0.3271
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "drive:16",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.1193,
+"ink": 0.0293,
+"primary": 0.8388,
+"secondary": 0.0,
+"other": 0.0126
+},
+"flat": true,
+"pattern": "field",
+"r": 0.15
+},
+{
+"id": "drive:17",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.6639,
+"ink": 0.0201,
+"primary": 0.1036,
+"secondary": 0.0428,
+"other": 0.1696
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.19
+},
+{
+"id": "drive:18",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.4884,
+"ink": 0.0,
+"primary": 0.2803,
+"secondary": 0.0773,
+"other": 0.154
+},
+"flat": true,
+"pattern": "block",
+"r": 0.44
+},
+{
+"id": "drive:19",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.6037,
+"ink": 0.0371,
+"primary": 0.0884,
+"secondary": 0.0,
+"other": 0.2708
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.17
+},
+{
+"id": "drive:20",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.5726,
+"ink": 0.0,
+"primary": 0.39,
+"secondary": 0.0,
+"other": 0.0374
+},
+"flat": true,
+"pattern": "block",
+"r": 0.41
+},
+{
+"id": "drive:21",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.4602,
+"ink": 0.3356,
+"primary": 0.0657,
+"secondary": 0.0,
+"other": 0.1385
+},
+"flat": true,
+"pattern": "block",
+"r": 0.48
+},
+{
+"id": "drive:22",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.5956,
+"ink": 0.0861,
+"primary": 0.027,
+"secondary": 0.0,
+"other": 0.2913
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.16
+},
+{
+"id": "drive:23",
+"source": "drive",
+"ground": "color",
+"area": {
+"paper": 0.0,
+"ink": 0.2523,
+"primary": 0.4594,
+"secondary": 0.0,
+"other": 0.2883
+},
+"flat": true,
+"pattern": "tritone",
+"r": 0.37
+},
+{
+"id": "drive:24",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.5118,
+"ink": 0.0289,
+"primary": 0.2823,
+"secondary": 0.0707,
+"other": 0.1063
+},
+"flat": true,
+"pattern": "block",
+"r": 0.44
+},
+{
+"id": "drive:25",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.4534,
+"ink": 0.047,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.4996
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "drive:26",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.4697,
+"ink": 0.0533,
+"primary": 0.0203,
+"secondary": 0.0193,
+"other": 0.4374
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "drive:27",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.4299,
+"ink": 0.0812,
+"primary": 0.1624,
+"secondary": 0.0,
+"other": 0.3265
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "drive:28",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.1028,
+"ink": 0.0,
+"primary": 0.1219,
+"secondary": 0.0,
+"other": 0.7753
+},
+"flat": false,
+"pattern": null,
+"r": null
+},
+{
+"id": "drive:29",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.1181,
+"ink": 0.0338,
+"primary": 0.7445,
+"secondary": 0.1036,
+"other": 0.0
+},
+"flat": true,
+"pattern": "field",
+"r": 0.24
+},
+{
+"id": "drive:30",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.6471,
+"ink": 0.0266,
+"primary": 0.0955,
+"secondary": 0.0511,
+"other": 0.1797
+},
+"flat": true,
+"pattern": "block",
+"r": 0.2
+},
+{
+"id": "drive:31",
+"source": "drive",
+"ground": "paper",
+"area": {
+"paper": 0.3487,
+"ink": 0.0426,
+"primary": 0.1977,
+"secondary": 0.2491,
+"other": 0.1619
+},
+"flat": true,
+"pattern": "block",
+"r": 0.65
+},
+{
+"id": "raindrop:1631865529",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.3747,
+"ink": 0.0502,
+"primary": 0.0448,
+"secondary": 0.0,
+"other": 0.5303
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1631866353",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.6884,
+"ink": 0.0342,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2774
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1631874701",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.8824,
+"ink": 0.0462,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0714
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1631878784",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.5433,
+"ink": 0.0287,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.428
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1631879085",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.5184,
+"ink": 0.1438,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.3378
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1631879385",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.4657,
+"ink": 0.031,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.5033
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1631882354",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.6029,
+"ink": 0.0738,
+"primary": 0.0217,
+"secondary": 0.0,
+"other": 0.3016
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1631885941",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.9168,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0832
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1631887314",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.8056,
+"ink": 0.0674,
+"primary": 0.0542,
+"secondary": 0.0,
+"other": 0.0728
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1652558022",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.3072,
+"ink": 0.1142,
+"primary": 0.0255,
+"secondary": 0.0,
+"other": 0.5531
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1652558078",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.4647,
+"ink": 0.0302,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.5051
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1652558156",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.5038,
+"ink": 0.0925,
+"primary": 0.0256,
+"secondary": 0.0,
+"other": 0.3781
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1668360679",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.1571,
+"ink": 0.3321,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.5108
+},
+"flat": false,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1787370724",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.9127,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.0873
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+},
+{
+"id": "raindrop:1955017955",
+"source": "raindrop",
+"ground": "paper",
+"area": {
+"paper": 0.7809,
+"ink": 0.0,
+"primary": 0.0,
+"secondary": 0.0,
+"other": 0.2191
+},
+"flat": true,
+"pattern": "airy",
+"r": 0.01
+}
+]
+}
