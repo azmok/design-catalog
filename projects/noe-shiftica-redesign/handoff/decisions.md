@@ -12,15 +12,21 @@
 ## 設計案（未確定の詳細）
 - Paper #FFFFFF / Ink #000000 / Primary #37308E / Secondary #F7D700 / Tertiary #FCEDA5 / Fourth #888CEB（添付スクショ由来。ローカル個別設定の完全復元は未確認）。
 - 12/4カラム、本文35em、行送り基準の余白。Editorial Studio の現行トークンを優先。
+  - 既存の設計トークン：Noto Sans JP / Inter Tight、本文16px・行送り28px（基準）、半行14px、Desktop 12列・Mobile 4列、最大幅1200px。LPへの適用と端末別の値はプロトタイプで調整する（Gやん 2026-12-12。PR #44 の context.md から移した）。
 - LP は白地・紫の造形・黄色の視線誘導。Journal は軽量な編集レイアウト。
 - Hero → Philosophy → Works → Services → Process → Pricing → Journal → FAQ → Contact は提案構成。Pricing/FAQ は静的優先。
 - Three.js/R3F 継続、GSAP ScrollTrigger・Lenis は追加候補、Framer Motion は局所UI。モバイル負荷と reduced motion を考慮。
+
+## 本番の現状（Gやん 2026-12-12 の調べ。PR #44 の context.md から移した）
+- HeroSection.tsx が PastelTopology.tsx を動的読み込みしている。PastelTopology は Three.js を直接使い、IcosahedronGeometry・GLSL ノイズ・ワイヤーフレームを組み合わせる。
+- package.json には three・React Three Fiber・Drei・Framer Motion がある。GSAP・Lenis は追加候補。
 
 ## 参照
 - [Editorial Studio](../../../apps/editorial-studio/)
 - [Article Editor](../../../apps/article-editor/)
 - [Color Studio](../../../apps/color-studio/)
 - [Codrops Wave Grid](https://tympanus.net/codrops/2026/07/09/building-an-interactive-wave-propagation-cube-grid-with-three-js/)
+- [Wave Grid オリジナルデモ](https://projects.arkon.digital/threejs/wavy-cubes/)
 - [Plastic Human](https://plastichuman.org/)
 - [Autopilot](https://launch.joinautopilot.com/)
 - [Lenis](https://lenis.dev/)
