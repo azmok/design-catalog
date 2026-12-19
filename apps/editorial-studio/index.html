@@ -3243,7 +3243,9 @@ AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels()})
   /* ---------- 8. Duotone（2色刷りの人物と大きい字） ---------- */
   /* 写真を白黒にして「濃い色→Primary→地」の3段に置き換えるフィルター。duotone とアップロード画像のみ（plain-photo）で共有（クラやん 2026-12-11） */
   function duoFilter(p, c) {
-    const tone = c.accent, dk = rgb(mix(tone, '#000000', 0.55)).map(v => v / 255), rr = rgb(tone).map(v => v / 255), pp = rgb(c.paper).map(v => v / 255);
+    /* 明るい側はいつも「地と墨の明るい方」。ダークでは地が暗くなるので、地をそのまま使うと写真の明暗が逆になる（あずま 2026-12-20） */
+    const light = luma(c.paper) >= luma(c.ink) ? c.paper : c.ink;
+    const tone = c.accent, dk = rgb(mix(tone, '#000000', 0.55)).map(v => v / 255), rr = rgb(tone).map(v => v / 255), pp = rgb(light).map(v => v / 255);
     return `<defs><filter id="${p}-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
       ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${dk[i].toFixed(3)} ${rr[i].toFixed(3)} ${pp[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
   }
