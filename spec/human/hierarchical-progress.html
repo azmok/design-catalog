@@ -599,7 +599,8 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 .hp-tree li p{margin:.2em 0 0 1em;font-size:.82em}
 .hp-example figcaption{font-size:.82em;opacity:.7;margin-top:.75em}
 .hp-tree .sum{display:block;margin:.15em 0 0 0;font-size:.8em;opacity:.75}
-.hp-tree .meta{font-style:normal;font-size:.78em;margin-left:.6em;opacity:.8;white-space:nowrap}</style></head>
+.hp-tree .meta{font-style:normal;font-size:.78em;margin-left:.6em;opacity:.8;white-space:nowrap}
+.hp-map svg{display:block;width:100%;height:auto}.hp-map{margin:1.5em 0}.hp-map figcaption{font-size:.82em;opacity:.7;margin-top:.5em}</style></head>
 <body><header class="hero" id="top"><div class="wrap g12">
 <hgroup><h1>階層のある進み具合を俯瞰する<span>.</span></h1><p>複数プロジェクトの現在地を、情報と視覚、2D と 3D に分けて決める（draft・クラやん 2026-12-19、#012 で Gやん・おジェと煮詰め中）</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
 <main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#position">0. 位置づけ</a></li><li><a href="#common">1. 情報デザイン：2D・3D 共通（MUST）</a></li><li><a href="#info-2d">2. 情報デザイン：2D</a></li><li><a href="#info-3d">3. 情報デザイン：3D</a></li><li><a href="#visual-2d">4. 視覚デザイン：2D</a></li><li><a href="#visual-3d">5. 視覚デザイン：3D</a></li><li><a href="#sources">6. 根拠（一次情報）</a></li><li><a href="#accept">7. 受け入れの確かめ方（#012 の案）</a></li><li><a href="#open">8. 未決（あずまが決める）</a></li></ol></nav></aside>
@@ -663,11 +664,19 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li><strong>パンくずといまの段を常に見せる</strong>（<a href="../ai/abstraction-levels.md">抽象度の階段</a> と同じ）。</li>
 </ol>
 </section><section id="info-2d"><h2>2. 情報デザイン：2D</h2>
-<p>上から3段で組む。</p><figure class="hp-example" aria-label="エクスプローラー型の2行の行（架空のデータ）"><div class="hp-now"><p>今の作業（3本まで。4本目から＋N）</p><ul><li><span>Design Catalog › Visual Design › Simulation › Flow Studio</span><b>次：欠けた文字の原因を切り分ける</b></li></ul></div><ul class="hp-tree"><li class="open"><b>▾ Design Catalog</b><span class="st">作業中</span><span class="meta">段階 4/9 · 次: Gやん · 12/19</span><span class="sum">設計の型を集め、記事やアプリで再利用する</span><ul><li class="open"><b>▾ Visual Design</b><span class="st">作業中</span><span class="meta">段階 0/2</span><span class="sum">見た目の型（色・文字・動き・図）</span><ul><li class="now"><b>Flow Studio ● 今の作業</b><span class="st">見極め中</span><span class="meta">12通・返事待ち1 · 次: Gやん · 12/18</span><span class="sum">文字と流体の演出をスクロールで試す</span></li></ul></li><li><b>▸ Information Design</b><span class="st">待ち</span><span class="meta">段階 1/3 · あずま待ち</span><span class="sum">情報の見せ方の型</span></li></ul></li><li><b>▸ AI Brains</b><span class="st">作業中</span><span class="meta">次: Gやん · 12/13</span><span class="sum">全AIで共有する記憶と作業手順</span></li></ul><figcaption>1行目：開閉・名前・状態・進み具合・ラリー・最終のやり取り。2行目：その段の要約（架空のデータ）。</figcaption></figure>
+<p>「今」の帯の下に、ノードマップ（主）と一覧（切り替え）を置く。</p><figure class="hp-map"><svg viewBox="0 0 620 280" role="img" aria-label="根が左のノードマップの例。深いほど線が細く文字が小さく薄い。例外は色だけ"><path d="M120 150 C140.0 150 140.0 70 160 70" fill="none" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.7"/><path d="M120 150 C140.0 150 140.0 170 160 170" fill="none" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.7"/><path d="M120 150 C140.0 150 140.0 250 160 250" fill="none" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.7"/><path d="M296 70 C313.0 70 313.0 40 330 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.5"/><path d="M296 70 C313.0 70 313.0 100 330 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.5"/><path d="M458 40 C479.0 40 479.0 20 500 20" fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.35"/><path d="M458 40 C479.0 40 479.0 50 500 50" fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.35"/><path d="M458 40 C479.0 40 479.0 80 500 80" fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.35"/><path d="M458 100 C479.0 100 479.0 80 500 80" fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.35"/><ellipse cx="65" cy="150" rx="55" ry="24" fill="none" stroke="currentColor" stroke-opacity="1" stroke-width="2.2"/><text x="65" y="150" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="500" fill="currentColor" fill-opacity="1">Projects</text><ellipse cx="228" cy="70" rx="68" ry="19" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.6"/><text x="228" y="70" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="500" fill="currentColor" fill-opacity="0.85">Project A</text><ellipse cx="228" cy="170" rx="68" ry="19" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.6"/><text x="228" y="170" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="500" fill="currentColor" fill-opacity="0.85">Project B</text><ellipse cx="228" cy="250" rx="68" ry="19" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.6"/><text x="228" y="250" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="500" fill="currentColor" fill-opacity="0.85">Project C</text><ellipse cx="394" cy="40" rx="64" ry="15" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1"/><text x="394" y="40" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.7">Domain 1</text><ellipse cx="394" cy="100" rx="64" ry="15" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1"/><text x="394" y="100" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.7">Domain 2</text><ellipse cx="556" cy="20" rx="56" ry="11" fill="none" stroke="#0F6E56" stroke-opacity="1" stroke-width="0.6"/><text x="556" y="20" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="400" fill="#0F6E56">今の作業</text><ellipse cx="556" cy="50" rx="56" ry="11" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="0.6"/><text x="556" y="50" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.55">Thread</text><ellipse cx="556" cy="80" rx="56" ry="11" fill="none" stroke="#BA7517" stroke-opacity="1" stroke-width="0.6"/><text x="556" y="80" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="400" fill="#BA7517">あずま待ち</text></svg><figcaption>根が左のノードマップ（架空のデータ）。深いほど細く・小さく・薄く。今の作業とあずま待ちは色だけ変え、大きさは深さのまま。右下の「あずま待ち」は親が2つ（線が2本）。</figcaption></figure><figure class="hp-example" aria-label="エクスプローラー型の2行の行（架空のデータ）"><div class="hp-now"><p>今の作業（3本まで。4本目から＋N）</p><ul><li><span>Design Catalog › Visual Design › Simulation › Flow Studio</span><b>次：欠けた文字の原因を切り分ける</b></li></ul></div><ul class="hp-tree"><li class="open"><b>▾ Design Catalog</b><span class="st">作業中</span><span class="meta">段階 4/9 · 次: Gやん · 12/19</span><span class="sum">設計の型を集め、記事やアプリで再利用する</span><ul><li class="open"><b>▾ Visual Design</b><span class="st">作業中</span><span class="meta">段階 0/2</span><span class="sum">見た目の型（色・文字・動き・図）</span><ul><li class="now"><b>Flow Studio ● 今の作業</b><span class="st">見極め中</span><span class="meta">12通・返事待ち1 · 次: Gやん · 12/18</span><span class="sum">文字と流体の演出をスクロールで試す</span></li></ul></li><li><b>▸ Information Design</b><span class="st">待ち</span><span class="meta">段階 1/3 · あずま待ち</span><span class="sum">情報の見せ方の型</span></li></ul></li><li><b>▸ AI Brains</b><span class="st">作業中</span><span class="meta">次: Gやん · 12/13</span><span class="sum">全AIで共有する記憶と作業手順</span></li></ul><figcaption>1行目：開閉・名前・状態・進み具合・ラリー・最終のやり取り。2行目：その段の要約（架空のデータ）。</figcaption></figure>
 <ol>
 <li><strong>「今」の帯。</strong> 今の作業（<code>current</code>）を3本まで、パンくず（プロジェクト › 枝 › 葉）と「次の一手」の1行で並べる。4本目からは「＋N」で全部の一覧を開く。返事待ちは今の作業と分けて、別の行に数だけ出す。</li>
-<li><strong>全体のツリー（エクスプローラー型）。</strong> VS Code のエクスプローラーのように、行を押すと下の段が開く字下げのツリー（あずま 2026-12-19 22:00 決定）。どの段の行も同じ2行の形にする。<ul>
-<li>1行目：開閉の印・名前・状態（語＋印）・進み具合・ラリー（<code>次: Gやん</code>）・最終のやり取り（<code>12/19 21:56 Gやん→クラやん</code>）</li>
+<li><strong>全体の図（ノードマップ）。</strong> マインドマップや ComfyUI のように、概念を丸（楕円）で囲み、親子を線でつなぐ。根は左に置き、左から右へ流す（あずま 2026-12-19 22:07・22:17 決定。放射状にはしない）。<ul>
+<li>深さで重みを変える：根に近いほど線が太く文字が大きく濃い。深くなるほど線が細く、文字が小さく、色が薄い。</li>
+<li>例外は色だけ：今の作業・あずま待ち・クラやんの番は、深くても色つき（濃い枠と文字色）にする。<strong>文字の大きさと線の太さは深さのまま</strong>にする（あずま：深いほど小さい方が認識しやすい）。</li>
+<li>丸の中は名前だけ。進み具合・ラリー（<code>次: Gやん</code>）・最終のやり取り・誰の待ち・その段の要約は、丸を押すと出る小さい札に入れる。</li>
+<li>1つの作業に親が2つあるときは、線を2本引く（別名の行は要らない）。</li>
+<li>狭い画面（390px 前後）では、今見ている丸から2段先までを出し、上はパンくずでたどる。</li>
+</ul>
+</li>
+<li><strong>一覧（エクスプローラー型）に切り替えられる。</strong> VS Code のエクスプローラーのように押すと開く字下げのツリー（あずま 2026-12-19 22:00）。探すとき・狭い画面で使う。どの段の行も同じ2行の形にする。<ul>
+<li>1行目：開閉の印・名前・状態（語＋印）・進み具合・ラリー・最終のやり取り（<code>12/19 21:56 Gやん→クラやん</code>）</li>
 <li>2行目（小さく補足の灰色）：その段で何をしているかの1行要約。構造の節は「この段は何のためか」、スレッドは「今何をしているか」</li>
 <li>進み具合：プロジェクト・領域は段階の済み/全体（例：<code>段階 4/9</code>）、スレッドはやり取りの数と返事待ちの数。％の平均は出さない</li>
 <li>誰の待ち：担当（<code>owners</code>）。強い色は「あずま待ち」だけに使う</li>
@@ -680,9 +689,9 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li>勝手に畳まない・勝手に中央へ動かさない。開いた状態は端末ごとに覚える。</li>
 <li>開いた直後は、今の作業・返事待ち・あずま待ちの祖先だけを開く。</li>
 <li>固定（ピン）した行は3本まで上に残す。離れた2つの枝を見比べるときに使う。</li>
-<li>分野をまたぐ作業は、本来の置き場所を1つ決め、ほかの場所には本来の行へ飛ぶ「別名の行」を置く。</li>
+<li>分野をまたぐ作業は、本来の置き場所を1つ決める。一覧では、ほかの場所に本来の行へ飛ぶ「別名の行」を置く。ノードマップでは線を2本引く。</li>
 <li>親と同じ名前の子が1つだけの段（<code>Imagery › Imagery</code> など）は1行にまとめる。</li>
-<li>横に並べる木（根が左）は、離れた枝を並べて比べる「地図」として後で切り替えられるようにする（任意）。放射状のマインドマップは毎日の確認には使わない。</li>
+<li>放射状のマインドマップ（中心から全方向）は使わない。共通の祖先を探す課題で、根が上の木より遅かった（Burch ほか 2011）。</li>
 </ul>
 <p>形の選び方：</p>
 <div class="tbl" tabindex="0"><table>
@@ -696,7 +705,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <tbody>
 <tr>
 <td>構造と現在地（毎日の確認）</td>
-<td>エクスプローラー型のインデントツリー</td>
+<td>根が左のノードマップ（主）＋エクスプローラー型の一覧（切り替え）</td>
 <td>放射状のマインドマップ（共通の祖先を探す課題で、根が上の木より遅かった。Burch ほか 2011）</td>
 </tr>
 <tr>
@@ -735,6 +744,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li><strong>畳んだ行は補足の灰色で1行。</strong> 開いた枝との差が、色・太さで一目で分かること。</li>
 <li><strong>要約と再開メモは本文より1段小さく、行の下に字下げをそろえて置く。</strong> 名前の行と要約の行で文字の大きさの比をそろえ（例：16px と 13px）、要約は1行で切って「…」にし、押すと全文が出る。</li>
 <li><strong>狭い画面では右の情報から落とす。</strong> 落とす順は、最終のやり取りの相手 → 日付 → 進み具合の数字。状態の語とラリーは最後まで残す。</li>
+<li><strong>ノードマップの重み。</strong> 深さ0〜3の目安：文字 18・15・13・11px、線 2.6・1.6・0.8・0.6px、濃さ 100・85・70・55%。線は親の右端から子の左端への曲線（ComfyUI のつなぎ線）。例外（今の作業・あずま待ち・クラやんの番）は色だけ変え、大きさと太さは深さのまま。</li>
 <li>確かめる：320・390・768・1280px、ライト・ダーク、ラベルが切れない・語の途中で折れない。</li>
 </ol>
 </section><section id="visual-3d"><h2>5. 視覚デザイン：3D</h2>
