@@ -597,9 +597,11 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 .hp-example li{margin-left:0;max-width:none}
 .hp-tree .st{font-size:.82em;margin-left:.75em;opacity:.8}
 .hp-tree li p{margin:.2em 0 0 1em;font-size:.82em}
-.hp-example figcaption{font-size:.82em;opacity:.7;margin-top:.75em}</style></head>
+.hp-example figcaption{font-size:.82em;opacity:.7;margin-top:.75em}
+.hp-tree .sum{display:block;margin:.15em 0 0 0;font-size:.8em;opacity:.75}
+.hp-tree .meta{font-style:normal;font-size:.78em;margin-left:.6em;opacity:.8;white-space:nowrap}</style></head>
 <body><header class="hero" id="top"><div class="wrap g12">
-<hgroup><h1>階層のある進み具合を俯瞰する<span>.</span></h1><p>複数プロジェクトの現在地を、情報と視覚、2D と 3D に分けて決める（draft・クラやん 2026-12-19、#012 で Gやんの案を反映）</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
+<hgroup><h1>階層のある進み具合を俯瞰する<span>.</span></h1><p>複数プロジェクトの現在地を、情報と視覚、2D と 3D に分けて決める（draft・クラやん 2026-12-19、#012 で Gやん・おジェと煮詰め中）</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
 <main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#position">0. 位置づけ</a></li><li><a href="#common">1. 情報デザイン：2D・3D 共通（MUST）</a></li><li><a href="#info-2d">2. 情報デザイン：2D</a></li><li><a href="#info-3d">3. 情報デザイン：3D</a></li><li><a href="#visual-2d">4. 視覚デザイン：2D</a></li><li><a href="#visual-3d">5. 視覚デザイン：3D</a></li><li><a href="#sources">6. 根拠（一次情報）</a></li><li><a href="#accept">7. 受け入れの確かめ方（#012 の案）</a></li><li><a href="#open">8. 未決（あずまが決める）</a></li></ol></nav></aside>
 <article class="prose" id="article"><blockquote>
 <p>クラやん（claude-chat）・2026-12-19。あずまの依頼（2026-12-19 07:00）：「並行するプロジェクトそれぞれに階層があり、階層ごとに進み具合が分かれていると、今どこで何をしているかを見失う。3D ではなく、2D の図と文字でも分かりやすく伝えたい」「3D 表現・2D 表現のくくりでも分けてほしい」。AI 用は <a href="../ai/hierarchical-progress.md"><code>spec/ai/hierarchical-progress.md</code></a>。カタログの項目は <code>info-content-036</code>。Gやん（gpt）と煮詰める途中の版（draft）。</p>
@@ -632,7 +634,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 </tr>
 </tbody>
 </table></div>
-<p>使い分け：<strong>毎日見る・確かめるのは 2D、全体を眺めて探索するのは 3D。</strong> 3D だけで済ませない。3D の画面には同じ中身の 2D の見方（一覧・ツリー）を必ず付ける。</p>
+<p>使い分け：<strong>毎日見る・確かめるのは 2D、3D は没入して楽しむための実験</strong>（あずま 2026-12-19）。 3D だけで済ませない。3D の画面には同じ中身の 2D の見方（一覧・ツリー）を必ず付ける。</p>
 </section><section id="common"><h2>1. 情報デザイン：2D・3D 共通（MUST）</h2>
 <ol>
 <li><strong>データの形。</strong> 1つの節（ノード）に、変わらない <code>id</code>・<code>parent</code>（複数可。分野をまたぐ作業）・<code>title</code>・<code>kind</code>（プロジェクト・枝・段階・葉など）を持つ。深さは決め打ちしない。葉は下の4つの軸と <code>current</code>・<code>next</code>・<code>resume</code>・<code>evidence</code> を持つ。</li>
@@ -661,12 +663,27 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li><strong>パンくずといまの段を常に見せる</strong>（<a href="../ai/abstraction-levels.md">抽象度の階段</a> と同じ）。</li>
 </ol>
 </section><section id="info-2d"><h2>2. 情報デザイン：2D</h2>
-<p>上から3段で組む。</p><figure class="hp-example" aria-label="2D の見方の例（架空のデータ）"><div class="hp-now"><p>今の作業（3本まで。4本目から＋N）</p><ul><li><span>design-catalog › dashboard › 2D 版</span><b>次：ツリー行の集計</b></li><li><span>Noe Shiftica › blog › 記事 12</span><b>次：事実確認の残り2件</b></li></ul></div><ul class="hp-tree"><li class="open"><b>design-catalog</b><span class="st">1/2 · 見極め中</span><ul><li class="now"><b>dashboard ● 今の作業</b><span class="st">1/2 · 見極め中</span><p>止めた所：3D 版の配色／次：2D のツリー／残り：集計の規則</p></li><li>swiss grid<span class="st">済み</span></li></ul></li><li>Noe Shiftica<span class="st">0/2 · 作業中</span></li><li>ai-brains<span class="st">1/2 · 作業中</span></li><li>SA catalog<span class="st">0/1 · 見極め中</span></li></ul><figcaption>上：今の帯。下：今の枝だけ開いたツリー（架空のデータ）。</figcaption></figure>
+<p>上から3段で組む。</p><figure class="hp-example" aria-label="エクスプローラー型の2行の行（架空のデータ）"><div class="hp-now"><p>今の作業（3本まで。4本目から＋N）</p><ul><li><span>Design Catalog › Visual Design › Simulation › Flow Studio</span><b>次：欠けた文字の原因を切り分ける</b></li></ul></div><ul class="hp-tree"><li class="open"><b>▾ Design Catalog</b><span class="st">作業中</span><span class="meta">段階 4/9 · 次: Gやん · 12/19</span><span class="sum">設計の型を集め、記事やアプリで再利用する</span><ul><li class="open"><b>▾ Visual Design</b><span class="st">作業中</span><span class="meta">段階 0/2</span><span class="sum">見た目の型（色・文字・動き・図）</span><ul><li class="now"><b>Flow Studio ● 今の作業</b><span class="st">見極め中</span><span class="meta">12通・返事待ち1 · 次: Gやん · 12/18</span><span class="sum">文字と流体の演出をスクロールで試す</span></li></ul></li><li><b>▸ Information Design</b><span class="st">待ち</span><span class="meta">段階 1/3 · あずま待ち</span><span class="sum">情報の見せ方の型</span></li></ul></li><li><b>▸ AI Brains</b><span class="st">作業中</span><span class="meta">次: Gやん · 12/13</span><span class="sum">全AIで共有する記憶と作業手順</span></li></ul><figcaption>1行目：開閉・名前・状態・進み具合・ラリー・最終のやり取り。2行目：その段の要約（架空のデータ）。</figcaption></figure>
 <ol>
 <li><strong>「今」の帯。</strong> 今の作業（<code>current</code>）を3本まで、パンくず（プロジェクト › 枝 › 葉）と「次の一手」の1行で並べる。4本目からは「＋N」で全部の一覧を開く。返事待ちは今の作業と分けて、別の行に数だけ出す。</li>
-<li><strong>全体のツリー。</strong> 全プロジェクトの<strong>インデントツリー</strong>（字下げの一覧）。各行に、名前・集計（完了数/子の数）・状態。今の枝だけ開き、ほかは畳む。行を開くと再開メモが出る。</li>
+<li><strong>全体のツリー（エクスプローラー型）。</strong> VS Code のエクスプローラーのように、行を押すと下の段が開く字下げのツリー（あずま 2026-12-19 22:00 決定）。どの段の行も同じ2行の形にする。<ul>
+<li>1行目：開閉の印・名前・状態（語＋印）・進み具合・ラリー（<code>次: Gやん</code>）・最終のやり取り（<code>12/19 21:56 Gやん→クラやん</code>）</li>
+<li>2行目（小さく補足の灰色）：その段で何をしているかの1行要約。構造の節は「この段は何のためか」、スレッドは「今何をしているか」</li>
+<li>進み具合：プロジェクト・領域は段階の済み/全体（例：<code>段階 4/9</code>）、スレッドはやり取りの数と返事待ちの数。％の平均は出さない</li>
+<li>誰の待ち：担当（<code>owners</code>）。強い色は「あずま待ち」だけに使う</li>
+</ul>
+</li>
 <li><strong>詳細。</strong> 選んだ節の再開メモ・次の担当・関連する記録へのリンク。</li>
 </ol>
+<p>開き方の決まり：</p>
+<ul>
+<li>勝手に畳まない・勝手に中央へ動かさない。開いた状態は端末ごとに覚える。</li>
+<li>開いた直後は、今の作業・返事待ち・あずま待ちの祖先だけを開く。</li>
+<li>固定（ピン）した行は3本まで上に残す。離れた2つの枝を見比べるときに使う。</li>
+<li>分野をまたぐ作業は、本来の置き場所を1つ決め、ほかの場所には本来の行へ飛ぶ「別名の行」を置く。</li>
+<li>親と同じ名前の子が1つだけの段（<code>Imagery › Imagery</code> など）は1行にまとめる。</li>
+<li>横に並べる木（根が左）は、離れた枝を並べて比べる「地図」として後で切り替えられるようにする（任意）。放射状のマインドマップは毎日の確認には使わない。</li>
+</ul>
 <p>形の選び方：</p>
 <div class="tbl" tabindex="0"><table>
 <thead>
@@ -679,8 +696,8 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <tbody>
 <tr>
 <td>構造と現在地（毎日の確認）</td>
-<td>インデントツリー</td>
-<td>—</td>
+<td>エクスプローラー型のインデントツリー</td>
+<td>放射状のマインドマップ（共通の祖先を探す課題で、根が上の木より遅かった。Burch ほか 2011）</td>
 </tr>
 <tr>
 <td>量の配分（どこに作業が多いか）</td>
@@ -716,7 +733,8 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li><strong>集計のバーは細く短く</strong>（高さ4〜6px・幅は列でそろえる）。バーは「完了数/子の数」が数えられるときだけ。数字も並べる。</li>
 <li><strong>今の作業の行だけ強くする。</strong> 太字＋位置の印（ピン）。注目（いま見ている行）と選んだ行は、背景の薄い帯で別に示し、今の作業の印と混ぜない。ほかは普通の太さ。最重要のもの以外に強い色を使わない（Chat-native Maps と同じ）。</li>
 <li><strong>畳んだ行は補足の灰色で1行。</strong> 開いた枝との差が、色・太さで一目で分かること。</li>
-<li><strong>再開メモは本文より1段小さく、行の下に字下げをそろえて置く。</strong></li>
+<li><strong>要約と再開メモは本文より1段小さく、行の下に字下げをそろえて置く。</strong> 名前の行と要約の行で文字の大きさの比をそろえ（例：16px と 13px）、要約は1行で切って「…」にし、押すと全文が出る。</li>
+<li><strong>狭い画面では右の情報から落とす。</strong> 落とす順は、最終のやり取りの相手 → 日付 → 進み具合の数字。状態の語とラリーは最後まで残す。</li>
 <li>確かめる：320・390・768・1280px、ライト・ダーク、ラベルが切れない・語の途中で折れない。</li>
 </ol>
 </section><section id="visual-3d"><h2>5. 視覚デザイン：3D</h2>
@@ -724,7 +742,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li><strong>種類は形、状態は語＋印。</strong> 形（シルエット）は節の種類だけに使い、状態を形で示さない。状態は語と印を形の横に添える。黒い点群の見た目は保つ。量を遠近の大きさで示さない。強い青（コバルト）は注意を引くものだけ。</li>
 <li><strong>現在地は、どの倍率でも見える目印にする</strong>（画面上で一定の大きさの輪・光点）。今の枝が画面の外にあるときは、端に方向の印を出す。</li>
 <li><strong>ラベルは画面上で一定の大きさ</strong>にし、重なりを避けて間引く（AABB での衝突回避など）。今の作業・選んだ節とその祖先を優先して残すが、それらも重ねない。入りきらないものは黙って消さず「＋N」の一覧に出す。表示したラベルの重なりは 0。</li>
-<li><strong>形の文法で種類を分ける</strong>（おジェの #012 のレビュー案：球・菱形・四角・六角・破線の輪・中空）。正規の分類（4・5）の輪と、段階（マイルストーン）の輪は分ける。「5つまでなら一目で分かる」は目標で、誰にでも成り立つ決まりではない（未検証）。</li>
+<li><strong>形の文法で種類を分ける。</strong> 形は節の種類（<code>kind</code>）だけに対応させる（実装の7種のシルエット）。12/18 の6形の案は状態が混ざっていたので使わない（おジェ #012 12/19）。正規の分類（4・5）の輪と、段階（マイルストーン）の輪は分ける。「5つまでなら一目で分かる」は目標で、誰にでも成り立つ決まりではない（未検証）。</li>
 <li><strong>動きの軽減では、飛行を即時の移動にし、揺れを止める。</strong> 操作の手段（ボタン・一覧）は残す。</li>
 <li><strong>2D と同じ語・同じ印を使う。</strong> 3D と 2D で状態の名前や印を変えない。</li>
 </ol>
@@ -734,6 +752,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li>Linda Woodburn・Yalong Yang・Kim Marriott（2019）『Interactive Visualisation of Hierarchical Quantitative Data: An Evaluation』IEEE VIS（<a href="https://arxiv.org/abs/1908.01277">arXiv</a>）</li>
 <li>Ben Shneiderman（1996）『The Eyes Have It』（<a href="https://drum.lib.umd.edu/items/155a868e-fb83-4115-9899-9187ea8c0498">UMD のリポジトリ</a>）</li>
 <li>Stuart K. Card・David Nation（2002）Degree-of-Interest Trees（<a href="https://patents.google.com/patent/US7392488">特許 US7392488</a>。論文本体は未確認、特許と後続研究で確認）</li>
+<li>Michael Burch ほか（2011）『Evaluation of Traditional, Orthogonal, and Radial Tree Diagrams by an Eye Tracking Study』IEEE TVCG 17(12)：放射状の木は根が上の木より遅く、正答率は差なし。根は上が最速（<a href="https://scispace.com/pdf/evaluation-of-traditional-orthogonal-and-radial-tree-vc8bh1bsow.pdf">PDF</a>）</li>
 <li>Basecamp『Shape Up』12章とヒルチャート（<a href="https://basecamp.com/shapeup/3.4-chapter-12">本</a>・<a href="https://basecamp.com/features/hill-charts">機能の説明</a>）</li>
 <li>GitHub sub-issues の進み具合の集計（<a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-parent-issue-and-sub-issue-progress-fields">公式ドキュメント</a>）</li>
 <li>Sophie Leroy・Theresa Glomb（2018）Organization Science 29(3)：attention residue と ready-to-resume プラン（<a href="https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html">RePEc</a>・<a href="https://www.washington.edu/news/2018/01/16/task-interrupted-a-plan-for-returning-helps-you-move-on/">UW News</a>）</li>
