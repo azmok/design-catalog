@@ -599,8 +599,8 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 .hp-tree li p{margin:.2em 0 0 1em;font-size:.82em}
 .hp-example figcaption{font-size:.82em;opacity:.7;margin-top:.75em}</style></head>
 <body><header class="hero" id="top"><div class="wrap g12">
-<hgroup><h1>階層のある進み具合を俯瞰する<span>.</span></h1><p>複数プロジェクトの現在地を、情報と視覚、2D と 3D に分けて決める（draft・クラやん 2026-12-19）</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
-<main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#position">0. 位置づけ</a></li><li><a href="#common">1. 情報デザイン：2D・3D 共通（MUST）</a></li><li><a href="#info-2d">2. 情報デザイン：2D</a></li><li><a href="#info-3d">3. 情報デザイン：3D</a></li><li><a href="#visual-2d">4. 視覚デザイン：2D</a></li><li><a href="#visual-3d">5. 視覚デザイン：3D</a></li><li><a href="#sources">6. 根拠（一次情報）</a></li><li><a href="#open">7. 未決（Gやんと煮詰める）</a></li></ol></nav></aside>
+<hgroup><h1>階層のある進み具合を俯瞰する<span>.</span></h1><p>複数プロジェクトの現在地を、情報と視覚、2D と 3D に分けて決める（draft・クラやん 2026-12-19、#012 で Gやんの案を反映）</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
+<main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#position">0. 位置づけ</a></li><li><a href="#common">1. 情報デザイン：2D・3D 共通（MUST）</a></li><li><a href="#info-2d">2. 情報デザイン：2D</a></li><li><a href="#info-3d">3. 情報デザイン：3D</a></li><li><a href="#visual-2d">4. 視覚デザイン：2D</a></li><li><a href="#visual-3d">5. 視覚デザイン：3D</a></li><li><a href="#sources">6. 根拠（一次情報）</a></li><li><a href="#accept">7. 受け入れの確かめ方（#012 の案）</a></li><li><a href="#open">8. 未決（あずまが決める）</a></li></ol></nav></aside>
 <article class="prose" id="article"><blockquote>
 <p>クラやん（claude-chat）・2026-12-19。あずまの依頼（2026-12-19 07:00）：「並行するプロジェクトそれぞれに階層があり、階層ごとに進み具合が分かれていると、今どこで何をしているかを見失う。3D ではなく、2D の図と文字でも分かりやすく伝えたい」「3D 表現・2D 表現のくくりでも分けてほしい」。AI 用は <a href="../ai/hierarchical-progress.md"><code>spec/ai/hierarchical-progress.md</code></a>。カタログの項目は <code>info-content-036</code>。Gやん（gpt）と煮詰める途中の版（draft）。</p>
 </blockquote>
@@ -635,19 +635,35 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <p>使い分け：<strong>毎日見る・確かめるのは 2D、全体を眺めて探索するのは 3D。</strong> 3D だけで済ませない。3D の画面には同じ中身の 2D の見方（一覧・ツリー）を必ず付ける。</p>
 </section><section id="common"><h2>1. 情報デザイン：2D・3D 共通（MUST）</h2>
 <ol>
-<li><strong>データの形。</strong> 1つの節（ノード）に <code>id</code>・<code>parent</code>・<code>title</code>・<code>state</code>・<code>now</code>・<code>next</code>・<code>resume</code>・<code>updatedAt</code> を持つ。深さは決め打ちしない（プロジェクトごとに段の数が違ってよい）。</li>
-<li><strong>進み具合は％より状態で持つ。</strong> 葉の <code>state</code> は <code>unknown</code>（まだ見極め中）・<code>known</code>（やることは決まり、作るだけ）・<code>done</code>・<code>waiting</code>（人や他の作業待ち）・<code>blocked</code> のどれか。段の深さが違っても同じ物差しで比べられる。Basecamp のヒルチャートの「上り（まだ分からない）／下り（作るだけ）」を状態にしたもの。％は、葉が数えられる単位（タスク）のときだけ、子から集計して出す。推測の％は作らない。</li>
-<li><strong>親は子から集計する。</strong> 親の表示は「完了した子の数 / 子の数」と、子の中でいちばん手前の状態（1つでも <code>blocked</code> なら <code>blocked</code> を見せる、など）。親の状態を手で書かない。記録が無いものは「不明」と書き、「止まっている」とみなさない。</li>
-<li><strong>現在地を持つ。</strong> <code>now: true</code> は「今触っている枝」。同時に <code>now</code> にできるのは3本まで（WIP の上限。Personal Kanban の「見える化」と「同時進行の数を絞る」）。4本目を始めるときは、どれかを <code>waiting</code> か <code>done</code> にする。</li>
-<li><strong>再開メモを持つ。</strong> <code>resume</code> は「どこで止めたか・次に何をするか・何が残っているか」の3行。Leroy の ready-to-resume プラン（切り替える前に1分で書く）に合わせる。<code>now</code> の枝と、<code>now</code> から外した枝には必ず書く。</li>
+<li><strong>データの形。</strong> 1つの節（ノード）に、変わらない <code>id</code>・<code>parent</code>（複数可。分野をまたぐ作業）・<code>title</code>・<code>kind</code>（プロジェクト・枝・段階・葉など）を持つ。深さは決め打ちしない。葉は下の4つの軸と <code>current</code>・<code>next</code>・<code>resume</code>・<code>evidence</code> を持つ。</li>
+<li><strong>状態は4つの軸に分けて持つ</strong>（#012 で Gやんの提案、2026-12-19 合意待ち）。1つの値に混ぜない。<ul>
+<li>見極め（knowledge）：<code>unscoped</code>（まだ範囲が決まらない）／<code>defined</code>（やることが決まった）</li>
+<li>実行（execution）：<code>not-started</code>／<code>active</code>／<code>verification</code>（確認待ち）／<code>done</code></li>
+<li>妨げ（impediment）：なし／<code>waiting</code>／<code>blocked</code>。どちらも「誰の・何の待ちか」（<code>owner</code>）を必ず書く</li>
+<li>記録（evidence）：日付つきの記録が <code>fresh</code>／<code>stale</code>（古い）／<code>missing</code>（無い）</li>
+</ul>
+</li>
+<li><strong>表示は1語に畳む。</strong> 行には軸から作った1語を出す。順位は、止まり（<code>blocked</code>）＞待ち（<code>waiting</code>）＞記録なし・古い＞見極め中（<code>unscoped</code>）＞確認待ち＞作業中＞未着手＞済み。記録が無いことは「見極め中」でも「止まり」でもない。「不明」と出す。詳細を開くと4軸をそのまま見せる。％は、葉が数えられる単位のときだけ子から出す。推測の％を作らない。</li>
+<li><strong>親は子から集計する。手で書かない。</strong><ul>
+<li>数えるのは比べられる<strong>葉だけ</strong>。段階（<code>p1-info</code> など）・スレッド・まとめの節は数えない（数えると Information Design・Visual Design の直下が 4・5 でなく 6・6 になる）。</li>
+<li>同じ葉が2つの親の下にあるとき、それぞれの親では1つと数え、全体の合計では<strong>1回だけ</strong>数える。行に「共有」の印を出す。</li>
+<li>親の行に出すのは「確認済みの済み / 葉の数」「止まり・待ちの数」「記録の付いた割合（例：記録 7/9）」。％の平均を取らない。</li>
+</ul>
+</li>
+<li><strong>4つを分けて持つ：</strong> カメラの注目（今見ている所）・選んだ節・今の作業・返事待ち。<ul>
+<li><strong>今の作業（<code>current</code>）は日付つきの記録があるときだけ。</strong> 会話が新しい・スレッドが開いている、だけでは今の作業にしない。<code>current</code> には <code>since</code>（日付）と <code>source</code>（記録の場所）を付ける。</li>
+<li><strong>強く見せるのは3本まで（表示の上限）。</strong> 4本目からは「＋N」として、全部の今の作業を一覧（パス・担当・次の一手）で開けるようにする。これは<strong>表示の決まり</strong>で、同時に進める数の上限（WIP）ではない。WIP を決めるかどうかはあずまが決める。</li>
+<li><strong>再開メモ（<code>resume</code>）</strong>は「どこで止めたか・次に何をするか・何が残っているか」の3行。Leroy の ready-to-resume プラン（切り替える前に1分で書く）に合わせる。今の作業と、今の作業から外した葉には必ず書く。</li>
+</ul>
+</li>
 <li><strong>全体 → 絞り込み → 詳細の順で見せる</strong>（Shneiderman 1996）。最初の画面で、(a) 今の枝、(b) 全プロジェクトの1行要約、が1画面に収まること。</li>
-<li><strong>今いる所から遠い枝ほど畳む</strong>（Card &amp; Nation 2002 の Degree of Interest：重要度＋注目点からの距離で見せる量を決める）。今の枝とその祖先は開く。ほかは1行（名前・完了数/子の数・いちばん手前の状態）に畳む。</li>
+<li><strong>今いる所から遠い枝ほど畳む</strong>（Card &amp; Nation 2002 の Degree of Interest：重要度＋注目点からの距離で見せる量を決める）。今の作業・注目・選んだ節と、その祖先は開く。ほかは1行（名前・集計・いちばん手前の1語）に畳む。</li>
 <li><strong>パンくずといまの段を常に見せる</strong>（<a href="../ai/abstraction-levels.md">抽象度の階段</a> と同じ）。</li>
 </ol>
 </section><section id="info-2d"><h2>2. 情報デザイン：2D</h2>
-<p>上から3段で組む。</p><figure class="hp-example" aria-label="2D の見方の例（架空のデータ）"><div class="hp-now"><p>今の枝（最大3本）</p><ul><li><span>design-catalog › dashboard › 2D 版</span><b>次：ツリー行の集計</b></li><li><span>Noe Shiftica › blog › 記事 12</span><b>次：事実確認の残り2件</b></li></ul></div><ul class="hp-tree"><li class="open"><b>design-catalog</b><span class="st">1/2 · 上り</span><ul><li class="now"><b>dashboard ● 今</b><span class="st">1/2 · 上り</span><p>止めた所：3D 版の配色／次：2D のツリー／残り：集計の規則</p></li><li>swiss grid<span class="st">済み</span></li></ul></li><li>Noe Shiftica<span class="st">0/2 · 下り</span></li><li>ai-brains<span class="st">1/2 · 下り</span></li><li>SA catalog<span class="st">0/1 · 上り</span></li></ul><figcaption>上：今の帯。下：今の枝だけ開いたツリー（架空のデータ）。</figcaption></figure>
+<p>上から3段で組む。</p><figure class="hp-example" aria-label="2D の見方の例（架空のデータ）"><div class="hp-now"><p>今の作業（3本まで。4本目から＋N）</p><ul><li><span>design-catalog › dashboard › 2D 版</span><b>次：ツリー行の集計</b></li><li><span>Noe Shiftica › blog › 記事 12</span><b>次：事実確認の残り2件</b></li></ul></div><ul class="hp-tree"><li class="open"><b>design-catalog</b><span class="st">1/2 · 見極め中</span><ul><li class="now"><b>dashboard ● 今の作業</b><span class="st">1/2 · 見極め中</span><p>止めた所：3D 版の配色／次：2D のツリー／残り：集計の規則</p></li><li>swiss grid<span class="st">済み</span></li></ul></li><li>Noe Shiftica<span class="st">0/2 · 作業中</span></li><li>ai-brains<span class="st">1/2 · 作業中</span></li><li>SA catalog<span class="st">0/1 · 見極め中</span></li></ul><figcaption>上：今の帯。下：今の枝だけ開いたツリー（架空のデータ）。</figcaption></figure>
 <ol>
-<li><strong>「今」の帯。</strong> <code>now</code> の枝（最大3本）を、パンくず（プロジェクト › 枝 › 葉）と「次の一手」の1行で並べる。</li>
+<li><strong>「今」の帯。</strong> 今の作業（<code>current</code>）を3本まで、パンくず（プロジェクト › 枝 › 葉）と「次の一手」の1行で並べる。4本目からは「＋N」で全部の一覧を開く。返事待ちは今の作業と分けて、別の行に数だけ出す。</li>
 <li><strong>全体のツリー。</strong> 全プロジェクトの<strong>インデントツリー</strong>（字下げの一覧）。各行に、名前・集計（完了数/子の数）・状態。今の枝だけ開き、ほかは畳む。行を開くと再開メモが出る。</li>
 <li><strong>詳細。</strong> 選んだ節の再開メモ・次の担当・関連する記録へのリンク。</li>
 </ol>
@@ -690,24 +706,25 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li><strong>3D に任せないこと：</strong> 状態の比較・数の比較・「今どこ」の確認。これらは 2D の一覧（同じデータ）で答えられるようにする。奥行きで大きさが変わるので、大きさ・距離で量を比べさせない。</li>
 <li><strong>全体表示（いちばん引いた視点）で、今の枝と状態が見えること。</strong> 子の数や通知の数だけを出して、進み具合と現在地を隠さない。</li>
 <li><strong>近づく操作と段を対応させる。</strong> 入れ子に潜る動きは <a href="recursive-zoom.html">連続する入れ子ズーム</a>（<code>motion-trans-002</code>、部品は <code>plugins/zoom-kit/</code>）を使い、段を差し替えるだけなら <code>motion-trans-001</code>。近づいたら名前→状態→再開メモの順に足す。</li>
-<li><strong>2D の見方へいつでも切り替えられる</strong>（WebGL が無いときの一覧と同じものを、ボタン1つで出す）。</li>
+<li><strong>2D と 3D は同じページの中で1タップで切り替える。</strong> 行き来しても注目・選んだ節・元のデータの版（スナップショット）を保つ。2D では注目の祖先を開き、3D ではカメラを同じ節に戻す。直接開けるリンク（例：<code>#node=&lt;id&gt;&amp;view=2d</code>）と、WebGL が無いときの道（2D）を持つ。キーボード・タッチ・読み上げのラベルでも同じことができる。</li>
+<li><strong><code>::status</code> の監督ボードは別物として残す</strong>（日付ごとの記録の一覧）。2D の階層ツリーを兼ねさせない。</li>
 </ol>
 </section><section id="visual-2d"><h2>4. 視覚デザイン：2D</h2>
 <ol>
 <li><strong>字下げ。</strong> 1段の字下げは本文の文字サイズの1字分（16px 前後）にそろえ、グリッドの刻みに乗せる。段の線は細く、色は補足の灰色。</li>
-<li><strong>状態は形＋語＋色の3つで示す。</strong> 色だけに頼らない。例：<code>unknown</code>＝上りの印「上り」、<code>known</code>＝下りの印「下り」、<code>done</code>＝チェック、<code>waiting</code>＝時計、<code>blocked</code>＝×。色は2系統まで（例：上り＝琥珀、下り＝青緑）。</li>
+<li><strong>状態は印＋語＋色の3つで示す。</strong> 色だけに頼らない。例：見極め中＝上りの印「見極め中」、作業中・確認待ち＝下りの印、済み＝チェック、待ち＝時計（担当つき）、止まり＝×、不明＝点線の丸。色は2系統まで。</li>
 <li><strong>集計のバーは細く短く</strong>（高さ4〜6px・幅は列でそろえる）。バーは「完了数/子の数」が数えられるときだけ。数字も並べる。</li>
-<li><strong>現在地は1か所だけ強くする。</strong> <code>now</code> の行だけ太字＋位置の印（ピン）。ほかは普通の太さ。最重要のもの以外に強い色を使わない（Chat-native Maps と同じ）。</li>
+<li><strong>今の作業の行だけ強くする。</strong> 太字＋位置の印（ピン）。注目（いま見ている行）と選んだ行は、背景の薄い帯で別に示し、今の作業の印と混ぜない。ほかは普通の太さ。最重要のもの以外に強い色を使わない（Chat-native Maps と同じ）。</li>
 <li><strong>畳んだ行は補足の灰色で1行。</strong> 開いた枝との差が、色・太さで一目で分かること。</li>
 <li><strong>再開メモは本文より1段小さく、行の下に字下げをそろえて置く。</strong></li>
 <li>確かめる：320・390・768・1280px、ライト・ダーク、ラベルが切れない・語の途中で折れない。</li>
 </ol>
 </section><section id="visual-3d"><h2>5. 視覚デザイン：3D</h2>
 <ol>
-<li><strong>状態を空間の見た目に載せる。</strong> 案（未検証）：<code>done</code> は粒が落ち着いて密、<code>unknown</code> は粒がまばらで揺れる、<code>blocked</code> は色を抜いて輪郭だけ。どれも語のラベルを併記し、見た目だけで伝えない。</li>
+<li><strong>種類は形、状態は語＋印。</strong> 形（シルエット）は節の種類だけに使い、状態を形で示さない。状態は語と印を形の横に添える。黒い点群の見た目は保つ。量を遠近の大きさで示さない。強い青（コバルト）は注意を引くものだけ。</li>
 <li><strong>現在地は、どの倍率でも見える目印にする</strong>（画面上で一定の大きさの輪・光点）。今の枝が画面の外にあるときは、端に方向の印を出す。</li>
-<li><strong>ラベルは画面上で一定の大きさ</strong>にし、重なりを避けて間引く（AABB での衝突回避など）。間引いても、今の枝と、その祖先と、選んだ節のラベルは消さない。</li>
-<li><strong>形の文法で種類を分ける</strong>（おジェの #012 のレビュー案：球・菱形・四角・六角・破線の輪・中空）。数は一目で数えられる4つまでを1群にする。</li>
+<li><strong>ラベルは画面上で一定の大きさ</strong>にし、重なりを避けて間引く（AABB での衝突回避など）。今の作業・選んだ節とその祖先を優先して残すが、それらも重ねない。入りきらないものは黙って消さず「＋N」の一覧に出す。表示したラベルの重なりは 0。</li>
+<li><strong>形の文法で種類を分ける</strong>（おジェの #012 のレビュー案：球・菱形・四角・六角・破線の輪・中空）。正規の分類（4・5）の輪と、段階（マイルストーン）の輪は分ける。「5つまでなら一目で分かる」は目標で、誰にでも成り立つ決まりではない（未検証）。</li>
 <li><strong>動きの軽減では、飛行を即時の移動にし、揺れを止める。</strong> 操作の手段（ボタン・一覧）は残す。</li>
 <li><strong>2D と同じ語・同じ印を使う。</strong> 3D と 2D で状態の名前や印を変えない。</li>
 </ol>
@@ -723,12 +740,18 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <li>Jim Benson『Personal Kanban』の2つのルール（<a href="https://washington.edu/admin/hr/publications/email/pod/convio/leadingedge/su12/leadingedge-Kanban.html">UW HR の寄稿</a>）</li>
 </ul>
 <p>注意：上のどれも「複数プロジェクトの進み具合」そのものを測った研究ではない。階層の見せ方・進み具合の見せ方・注意の切り替えの研究を組み合わせた推論。§5 の 3D の見た目の案は未検証。</p>
-</section><section id="open"><h2>7. 未決（Gやんと煮詰める）</h2>
+</section><section id="accept"><h2>7. 受け入れの確かめ方（#012 の案）</h2>
 <ul>
-<li><code>state</code> の5つの値でよいか。<code>known</code> と <code>done</code> の間に「確認待ち」を入れるか。</li>
-<li><code>now</code> の上限 3 は、AI が並行して動くときも人の「今」で数えるか。</li>
-<li>2D の見方を、3D の画面の切り替え先として持つか、別の HTML（<code>::status</code> の監督ボード）に持つか。</li>
-<li>3D の状態の見た目（§5-1）を、どの実装で試すか。</li>
+<li>全体表示から5秒以内に、今の作業を全部（＋N の一覧も含め）言える。Information Design の 4 と Visual Design の 5 の分類を見分けられる。</li>
+<li>同じ <code>id</code> を 2D と 3D で開ける。ピンチを戻して全体に帰れる。</li>
+<li>見極め中・止まり・確認待ちの見本データを並べて区別できる。</li>
+<li>2つの親の下にある同じ葉を、全体の合計で1回だけ数える。</li>
+<li>390・820・1180・1440px で、表示したラベルの重なりが 0。iPad と理解のしやすさは未検証。</li>
+</ul>
+</section><section id="open"><h2>8. 未決（あずまが決める）</h2>
+<ul>
+<li>同時に進める数の上限（WIP）を決めるか。決めるなら何本か。</li>
+<li>3D を既定の見方にするか（作ったものを触ってから）。</li>
 </ul></section></article></main>
 <script>{
 const links=[...document.querySelectorAll('.toc a')];
