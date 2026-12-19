@@ -1,5 +1,7 @@
 # 配色の提案（5案）— 提案・未確定
 
+> **2026-12-20 更新**：/blog・/dev の配色は **indigo-yellow-duo**（[`indigo-yellow-duo.sgcs-presets.json`](indigo-yellow-duo.sgcs-presets.json)。Color Studio の「JSON読込」で開ける）に決まった。下の Riso Federal の決定は置き換え。くわしくは `../../handoff/decisions.md`。
+
 クラやん・2026-12-12。あずまの依頼「スイスデザイン・Color Studio・Article Editor と、お気に入りのデザインと配色を元に、配色パレットをいくつか提案して」。旧パレット（#37308E / #F7D700 の案を含む）は使わない（あずま 2026-12-12 18:26）。
 
 | 案 | 雰囲気 | 紙 / 墨 / 主色 / 副色 |

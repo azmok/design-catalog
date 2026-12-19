@@ -1,0 +1,59 @@
+{
+  "format": "sgcs-presets/v1",
+  "presets": [
+    {
+      "name": "indigo-yellow-duo",
+      "config": {
+        "count": 2,
+        "primary": "#37308E",
+        "secondary": "#F7D700",
+        "strategy": "Avant-garde",
+        "t": 79,
+        "neutral": "Pure",
+        "neutralCustom": [
+          null,
+          null
+        ],
+        "mode": "neutral",
+        "dark": false,
+        "pattern": 13,
+        "visual": {
+          "size": 100,
+          "x": 15,
+          "y": 0,
+          "rotation": 3,
+          "shadow": 0,
+          "depth": 21,
+          "texture": -1,
+          "spacing": 12,
+          "dot": 1.3,
+          "opacity": 18,
+          "intensity": 45,
+          "angle": 0,
+          "soft": 0,
+          "source": "auto",
+          "blend": "normal",
+          "photo": "duotone",
+          "mask": "alpha"
+        },
+        "slots": [
+          3,
+          1,
+          6
+        ],
+        "manual": [
+          false,
+          false,
+          false
+        ],
+        "areaEdit": {
+          "profile": "studio",
+          "count": 2,
+          "target": null,
+          "background": null,
+          "foreground": null
+        }
+      }
+    }
+  ]
+}
