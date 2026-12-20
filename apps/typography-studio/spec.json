@@ -1,0 +1,45 @@
+{
+  "name": "Typography Studio",
+  "id": "app-typography-studio",
+  "version": "1.0.0",
+  "status": "experimental",
+  "updated": "2026-12-20",
+  "author": "gemini (Antigravity) · 2026-12-20",
+  "spec": "ai-brains/projects/design-catalog/handoff/specs/2026-12-20-gpt-studio-architecture.md",
+  "files": {
+    "page": "index.html",
+    "fixtures": "fixtures/specimens.json",
+    "human": "README.md",
+    "tests": "tests/verify_studio.py"
+  },
+  "module": {
+    "kind": "app",
+    "standalone": true,
+    "source_of_truth": "apps/typography-studio/index.html",
+    "plugins": {
+      "typography-kit": {
+        "from": "plugins/typography-kit/typography-kit.js",
+        "marker": "<script data-plugin=\"typography-kit\">",
+        "filled_by": "python scripts/build_apps.py"
+      }
+    },
+    "storage_key": "tk-typography-studio-v1",
+    "ui_prefs": ["tk-studio-lang (cookie + localStorage)", "tk-studio-theme (localStorage)"]
+  },
+  "features": [
+    "Starts on immutable Original — Editorial Studio baseline",
+    "One-click presets: Original, Zen Kaku 300/500 (Current Latin), and 7 Gyan Recommended presets",
+    "Full Pair vs Current Latin Locked modes",
+    "Per-role family/weight per script (strictly real supported weights), sizePx, lineHeight (with computed px), trackingEm (including 0 reset), per-role reset",
+    "Fixed mixed-language specimens (Headline & Scale, Listing, Article Detail) with locked colors and margins",
+    "Effective values table and live font load / fallback / composite alias reporting",
+    "Atomic validated JSON import/export preserving unrelated sibling namespaces",
+    "Reset to Original preserving unrelated sibling namespaces and UI theme/language",
+    "JA/EN toggle and Light/Dark theme toggle with preflight script"
+  ],
+  "non_goals_v1": [
+    "No site editor tabs (LP, About, Services, Pricing)",
+    "No modifications to Article Editor, Color Studio, Editorial Studio, or Noe Shiftica",
+    "No Layout Studio or Website Design Studio"
+  ]
+}
