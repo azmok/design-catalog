@@ -196,7 +196,7 @@ details:not(.grp)>p:last-child{margin-bottom:var(--b)}
 (function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){
 /* ===== 1. 既定値と縦の吸着（Article Editor の DEF・snapSections） ===== */
 {
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
 const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
 const r2=v=>Math.round(v*1000)/1000;
 if(article){

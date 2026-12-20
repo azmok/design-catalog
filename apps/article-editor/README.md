@@ -15,6 +15,7 @@
 | `outerTop` | `0` | 親の見出しの高さ（px） |
 | `heroPhotoPanel` | `true` | ヒーロー画像の読み込み欄を出す |
 | `startPanels` | `"open"` | 起動時にドックとオプションを開く |
+| `typeface` | `"original"` | 書体プリセットの既定（`original`／`zen`）。Editorial Studio は `zen` |
 
 | 差し込み口 | 中身 |
 | --- | --- |
@@ -111,3 +112,14 @@ claude.ai 以外で開いたときは、お気に入りはブラウザ内に保�
 - パネルの「レイアウト」に「ヒーロー画像」を足した。画像を選ぶと、先頭のポスターの位置（`.hero .poster`）にモノトーン（先頭の帯の色〜文字の色）で出す。横・縦・大きさ・回転はほかの数値の欄と同じ操作（ドラッグ・ホイール・矢印キー）。
 - 「戻す」は調整を戻す。もう一度押す（または Shift を押しながら）と画像を外して元の図に戻す。画像はメモリだけに持ち、保存しない（開き直すと元の図）。
 - 確かめたこと（Chromium・Playwright）：読み込む前は数値の欄が無効、読み込むとポスターが画像になる、大きさ 160・回転 -8・縦 10 が変形に反映、戻す2回で元の図。JS 例外0。
+
+## 書体プリセット Original／Zen Kaku 300/500 — クラやん（2026-12-21・#015）
+
+- 「レイアウト」パネルの先頭「Typeface / 書体プリセット」で切り替える。**Original**＝今までどおり（和文・欧文とも Noto Sans JP）。**Zen Kaku 300/500**＝和文だけ Zen Kaku Gothic New（本文・説明・注 300／見出し・題・強調・ラベル 500）。
+- 欧文は Original と同じ Noto Sans JP の同じ太さのまま。Noto の CJK 以外の面を、太さを固定した別名 `AE Latin 400/500/700/900` で読み、和文より前に並べる（Typography Kit と同じ考え方）。読めないときは Zen の欧文で代替。
+- Zen は実在の 300・500 だけを読む（`font-synthesis-weight: none`。擬似の太字なし）。読み終わるまでは Original の見た目のまま（`data-face-ready` が付いてから切り替わる）。読めなければ Original のまま、パネルに理由を出す。
+- 大きさ・行送り・字間・余白・色は変えない。個別に編集した書体（要素の編集・Google Fonts の適用）は優先する。編集の道具の画面（`.ui`）の書体は変えない。
+- 状態は `layout.face`。履歴（取り消し・やり直し）・保存・お気に入り・書き出しの CSS（Zen の `@import` と別名の `@font-face` が付く）に載る。`face` の無い古いお気に入りは Original として当てる。保存した状態に `face` が無いときは設定 `typeface` の既定。
+- 単体の既定は Original（`typeface` が無いとき）。Editorial Studio は `scripts/build_apps.py` の設定で Zen。
+- Zen Kaku Gothic New（Google Fonts 版）には字詰め（`palt`）が無い。Original で `palt` が効いていた見出し・題・説明は、Zen では字間がやや広く見える（30px の「行長とグリッド」：Noto 191px → Zen 210px）。字間の値は変えていない。
+

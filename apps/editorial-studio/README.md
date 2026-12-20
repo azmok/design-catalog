@@ -42,6 +42,8 @@ apps/article-editor/index.html ┴─（＋設定＋editor-link）→ #article-f
 - iPad・iPhone の Safari でツールバーとプロパティパネルのアイコンが効かなかったのを直した（2026-12-20）。原因：`'use strict'` の中で `postMessage` を末尾で呼ぶ（`()=>w.postMessage(...)`）と、Safari（WebKit）は送り主を記事側の窓と取り違え、記事側の「親から来たか」の確かめで捨てられていた。つなぎから記事へ送るときは `toFrame()`（中括弧で包んだ関数）を使う。見出しの取り消し・やり直し（記事の画面）も同じ原因で直った。
 - 全画面（••• が出ている間）は、右上の ••• の左に「縦に全部／ページごと」（目／本）とライト／ダーク（☾／☀）のボタンが出る（2026-12-20）。絵と働きは、記事の縦長の道具バーの閲覧ボタンと、上の見出しのテーマのボタンと同じ。「縦に全部／ページごと」は記事の画面のときだけ。
 
+- 記事の書体は、既定で **Zen Kaku 300/500**（和文 Zen Kaku Gothic New 本文 300／見出し 500、欧文は Noto Sans JP の元の太さ）。今までの書体は「Original」プリセットとして残っていて、記事の「レイアウト」パネル先頭の「書体プリセット」でいつでも戻せる（2026-12-21・#015）。仕組みは `apps/article-editor/README.md` の「書体プリセット」。
+
 ## Noe の記事を取り直す
 
 `python apps/editorial-studio/tools/noe_posts.py <記事の JSON> <画像の JSON>` → `python apps/editorial-studio/tools/noe_posts.py heroes` → `python scripts/build_apps.py`（くわしくは道具の先頭の説明）。
