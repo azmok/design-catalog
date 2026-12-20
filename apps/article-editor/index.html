@@ -888,6 +888,11 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
     </div>
 
     <div class="pn" data-p="lay">
+      <details class="grp" open><summary>Typeface / 書体プリセット</summary>
+        <div id="ly-face" class="sg" style="display:flex;flex-wrap:wrap;gap:4px"><button type="button" data-face="zen">Zen Kaku 300/500</button><button type="button" data-face="original">Original（Noto Sans JP）</button></div>
+        <p class="msg" id="ly-face-info" role="status"></p>
+        <p class="msg">和文の書体だけを切り替える。欧文・大きさ・行送り・余白はそのまま。個別に編集した書体は優先する。</p>
+      </details>
       <details class="grp" open><summary>Typography / 文字組み</summary>
         <div id="ly-type" class="sg" style="display:flex;flex-wrap:wrap;gap:4px">
           <button type="button" data-type="balanced" data-m="35">Balanced 35</button><button type="button" data-type="balanced" data-m="40">Wide 40</button><button type="button" data-type="readable" data-m="35">Readable 35</button><button type="button" data-type="legacy" data-m="">従来方式</button>
@@ -1092,7 +1097,9 @@ const r2=v=>Math.round(v*1000)/1000;
 const isHex=h=>/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=>t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
 let PGI=0;
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
+/* 書体プリセットの既定は設定（typeface）で決める。単体の記事エディターは original、Editorial Studio は zen（#015・クラやん 2026-12-21） */
+if(AE_CFG.typeface==='zen')DEF.lay.face='zen';
 const S=clone(DEF);
 /* 差し込み口の中身（下の window.ArticleEditor）：つなぎが足す状態の項目・書き出しの CSS・知らせ */
 let aeBusy=0,aeReady=false,aePal=null;const aeOn=new Map(),aeFields=new Map(),aeCSS=[];
@@ -1201,6 +1208,54 @@ function buildPG(){
 }
 function togglePG(k){S.pg[k]=!S.pg[k];pgRender();saveUI()}
 
+/* ---------- typeface presets（#015・クラやん 2026-12-21） ----------
+   original = 今までの書体（Noto Sans JP・Inter Tight）。zen = 和文だけ Zen Kaku Gothic New（本文・説明 300／見出し・強調 500）。
+   欧文は original と同じ Noto Sans JP の同じ太さのまま：Noto の欧文の部分（CJK 以外）を、太さを固定した別名「AE Latin 400/500/700/900」で読み、和文より前に並べる。
+   Zen は 300 と 500 の実在のウェイトだけを読む（擬似の太字は作らない）。読み終わるまで（data-face-ready が付くまで）は original の見た目のまま。 */
+const FACES={zen:{label:'Zen Kaku 300/500',family:'Zen Kaku Gothic New',weights:[300,500]},original:{label:'Original（Noto Sans JP）'}};
+const FACE_FB='"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif';
+const faceFam=w=>'"AE Latin '+w+'",'+FACE_FB;
+/* 要素ごとの [セレクタ, 欧文の太さ（original と同じ）, 和文の太さ] */
+const FACE_ROLES=[
+  ['body, .site input[type=search], figcaption, .note, input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],.ui *), select:not(.ui *), textarea:not(.ui *), input[type=file], .opts label',400,300],
+  ['.hero hgroup p, .lead',500,300],
+  ['blockquote p',500,500],
+  ['.prose h2, .prose h3, .prose h4, .prose h5, .spec-h h2, .hs .h2, .hs .h3, .hs .h4, .hs .h5, legend:not(.ui *), dialog h2:not(.ui *), .related h2, .rel .rt, .pgtabs button, .pager button, strong:not(.ui *), b:not(.ui *)',700,500],
+  ['.hero h1, .hs .h1',900,500]];
+function faceRules(pre){return pre.trim()+'{--jp:'+faceFam(400)+';font-synthesis-weight:none}\n'+FACE_ROLES.map(([sel,lw,jw])=>sel.split(/,\s*(?![^()]*\))/).map(x=>pre+x).join(',')+'{font-family:'+faceFam(lw)+';font-weight:'+jw+'}').join('\n')}
+const FACE={state:'',latinCSS:'',job:null};
+function faceInfo(t){const el=$('ly-face-info');if(el)el.textContent=t}
+function faceStatus(){
+  if(S.lay.face!=='zen'){faceInfo('Original：和文・欧文とも Noto Sans JP（欧文の見出しの一部は Inter Tight）。');return}
+  const de=document.documentElement;
+  faceInfo(FACE.state==='ready'?'Zen Kaku Gothic New 300／500 を使用中。欧文は '+(de.dataset.faceLatin==='ok'?'Noto Sans JP のまま。':'読めなかったので Zen Kaku の欧文で代替。'):FACE.state==='failed'?'Zen Kaku Gothic New を読み込めない。Original の書体で表示中（通信が戻れば切り替え直すと再取得）。':'Zen Kaku Gothic New 300／500 を読み込み中。読み終わるまで Original で表示。');
+}
+async function faceLatin(){
+  /* Noto Sans JP の Google Fonts CSS から CJK 以外の面を取り、太さごとに別名を付ける（Typography Kit と同じ考え方）。読めなければ Zen の欧文で代替 */
+  const css=await (await gfFetch(gfURL('Noto Sans JP',[400,500,700,900]))).text(),out=[];
+  for(const b of css.match(/@font-face\s*\{[^}]*\}/g)||[]){const w=+(b.match(/font-weight\s*:\s*(\d+)/)||[])[1],src=(b.match(/src\s*:\s*([^;]+);/)||[])[1],r=(b.match(/unicode-range\s*:\s*([^;]+);/)||[])[1];
+    if(![400,500,700,900].includes(w)||!src||!/^url\(https:\/\/fonts\.gstatic\.com\/[^)\s]+\)\s*format\('woff2'\)$/.test(src.trim()))continue;
+    const keep=(r||'').split(',').map(x=>x.trim()).map(t=>{const m=/^U\+([0-9A-Fa-f]+)(?:-([0-9A-Fa-f]+))?$/.exec(t);if(!m)return '';const a=parseInt(m[1],16),z=m[2]?parseInt(m[2],16):a;return a>=0x2E80?'':z>=0x2E80?'U+'+m[1]+'-2E7F':t}).filter(Boolean);
+    if(r&&!keep.length)continue;out.push('@font-face{font-family:"AE Latin '+w+'";font-style:normal;font-weight:'+w+';font-display:swap;src:'+src.trim()+(keep.length?';unicode-range:'+keep.join(', '):'')+'}')}
+  if(!out.length)throw Error('欧文の面がない');
+  FACE.latinCSS=out.join('\n');let st=document.getElementById('ae-face-latin');if(!st){st=document.createElement('style');st.id='ae-face-latin';document.head.appendChild(st)}st.textContent=FACE.latinCSS;
+  const got=await gfTimeout(Promise.all([400,500,700,900].map(w=>document.fonts.load(w+' 16px "AE Latin '+w+'"','Aa 123'))),20000);if(got.some(f=>!f.length))throw Error('欧文を読み込めない');
+}
+function faceLoad(){
+  if(FACE.job)return FACE.job;const de=document.documentElement;FACE.state='loading';faceStatus();
+  FACE.job=(async()=>{
+    const latin=faceLatin().then(()=>{de.dataset.faceLatin='ok'},()=>{de.dataset.faceLatin='fallback'});
+    try{await gfLoad(FACES.zen.family,FACES.zen.weights)}catch(e){FACE.state='failed';FACE.job=null;de.removeAttribute('data-face-ready');faceStatus();return}
+    await latin;FACE.state='ready';de.dataset.faceReady='';faceStatus();relayout();
+  })();return FACE.job;
+}
+function faceApply(){
+  const f=FACES[S.lay.face]?S.lay.face:'original',de=document.documentElement;de.dataset.face=f;
+  for(const b of $('ly-face').querySelectorAll('button[data-face]'))b.setAttribute('aria-pressed',String(b.dataset.face===f));
+  if(f==='zen'&&(FACE.state===''||FACE.state==='loading'))faceLoad();faceStatus();
+}
+document.head.appendChild(Object.assign(document.createElement('style'),{id:'ae-face',textContent:faceRules(':root[data-face=zen][data-face-ready] ')}));
+function faceExportCSS(){return ['/* 書体プリセット：Zen Kaku 300/500。和文 Zen Kaku Gothic New（本文・説明 300／見出し・強調 500）、欧文は Noto Sans JP の元の太さ */',FACE.latinCSS||'/* 欧文の別名（AE Latin）は未取得：欧文は Zen Kaku Gothic New で代替される */',faceRules(':root ')].join('\n')}
 /* ---------- layout: measure + figures ---------- */
 /* Typography presets are part of the existing layout state (undo/favourites/export). */
 window.swissTypeState=()=>({...S.lay});
@@ -1217,6 +1272,7 @@ function applyLay(){
   const L=S.lay,de=document.documentElement,pr=document.querySelector('.prose');
   pr.parentElement.style.setProperty('--m',L.m);pr.style.setProperty('--fhm',L.h);
   de.dataset.mw=L.mw;de.dataset.mal=L.al;
+  faceApply();
   if(window.swissType)window.swissType();
   if(window.swissLayout)window.swissLayout();
   for(const [id,v] of [['ly-wp',String(L.mw)],['ly-al',L.al],['ly-mp',String(L.m)]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
@@ -1234,6 +1290,7 @@ function layInfo(){
   $('ly-now').textContent=`いまの画面: ${land?'横向き':'縦向き'} ${innerWidth}×${innerHeight}`+(f?`・図の幅 ${Math.round(f.getBoundingClientRect().width)}px`:'');
 }
 function buildLay(){
+  $('ly-face').onclick=e=>{const b=e.target.closest('button[data-face]');if(!b||!FACES[b.dataset.face]||S.lay.face===b.dataset.face&&FACE.state!=='failed')return;if(FACE.state==='failed')FACE.state='';S.lay.face=b.dataset.face;applyLay();saveUI();commit('書体プリセット: '+FACES[b.dataset.face].label)};
   $('ly-type').onclick=e=>{const b=e.target.closest('button[data-type]');if(!b)return;S.lay.type=b.dataset.type;if(b.dataset.m)S.lay.m=+b.dataset.m;S.lay.gridSync=true;applyLay();syncNums();saveUI();commit('文字組みプリセット: '+b.textContent)};
   $('ly-grid-sync').onchange=e=>{S.lay.gridSync=e.target.checked;applyLay();syncNums();saveUI();commit('半行グリッド連動')};
   const lay=(k,v,lb)=>{S.lay[k]=v;applyLay();saveUI();commit(lb)};
@@ -1267,7 +1324,7 @@ function buildHeroPhoto(){const on=()=>!!HP.src,set=k=>v=>{HP[k]=Math.round(v);h
   $('hp-reset').onclick=e=>{e.preventDefault();if(e.shiftKey||!HP.src||(HP.x===0&&HP.y===0&&HP.s===100&&HP.r===0)){HP.src='';$('hp-file').value='';$('hp-msg').textContent='元の図に戻した。'}Object.assign(HP,HP0);heroPhoto();syncNums()};
   new MutationObserver(()=>{if(HP.src){clearTimeout(heroPhoto.k);heroPhoto.k=setTimeout(heroPhoto,60)}}).observe(document.documentElement,{attributes:true,attributeFilter:['style','data-theme','class']})}
 const okLay=l=>l&&typeof l==='object';
-function readLay(l){if(!okLay(l))return;for(const k of Object.keys(DEF.lay))if(typeof l[k]===typeof DEF.lay[k])S.lay[k]=l[k];if(!['right','center'].includes(S.lay.al))S.lay.al='right';S.lay.type=['balanced','readable','legacy'].includes(l.type)?l.type:'balanced';S.lay.gridSync=typeof l.gridSync==='boolean'?l.gridSync:true}
+function readLay(l){if(!okLay(l))return;for(const k of Object.keys(DEF.lay))if(typeof l[k]===typeof DEF.lay[k])S.lay[k]=l[k];if(!['right','center'].includes(S.lay.al))S.lay.al='right';S.lay.type=['balanced','readable','legacy'].includes(l.type)?l.type:'balanced';S.lay.gridSync=typeof l.gridSync==='boolean'?l.gridSync:true;if(!FACES[S.lay.face])S.lay.face=DEF.lay.face}
 
 /* ---------- colours ---------- */
 const PALS=[
@@ -1874,6 +1931,7 @@ function cssFor(st,name){
     base,'','/* 色（パネルで選んだ値で上書き） */',':root{',`  --band:${st.primary};`,`  --gr:${grVal(st.primary)};`,`  --or:${st.accent};`,`  --grid-color:${st.gridColor};`,'}'];
   for(const fn of aeCSS){const t=fn(st);if(t&&t.length)L.push(...(Array.isArray(t)?t:['',String(t)]))}
   const ly=Object.assign(clone(DEF.lay),st.lay||{});
+  if(ly.face==='zen'){L.splice(1,0,'@import url("'+gfURL(FACES.zen.family,FACES.zen.weights)+'");');L.push('',faceExportCSS())}
   L.push('',`/* レイアウト — 本文 ${ly.m}em。メディア幅: 画面の ${ly.mw}%・${ly.al==='center'?'中央':'右へ広げる'}（縦向き・横向きとも。図の上下 ${ly.h}B）`,
     ` * HTML に data-mw="${ly.mw}" data-mal="${ly.al}" を付け、幅（--mw/--mx・--fw/--fx）は付属のスクリプトで計算する */`,
     `.art{--m:${ly.m}}`,`.prose{--fhm:${ly.h}}`,typeCSS(ly));
@@ -1914,7 +1972,7 @@ function renderFavs(){
 function apply(f){
   aeBusy++;try{for(const k of Object.keys(KL))if(isHex(f[k]))setColor(k,f[k],true);aeRestore(f)}finally{aeBusy--}if(xsrc==='cur')showCode();
   if(f.pg&&typeof f.pg==='object')for(const k of Object.keys(DEF.pg)){if(typeof f.pg[k]===typeof DEF.pg[k])S.pg[k]=f.pg[k]}
-  if(f.lay){readLay(f.lay);applyLay()}
+  if(f.lay){readLay(typeof f.lay.face==='string'?f.lay:{...f.lay,face:'original'});applyLay()}
   rules={};if(f.rules&&typeof f.rules==='object')for(const [sel,d] of Object.entries(f.rules)){if(!matches(sel)||!d||typeof d!=='object')continue;const o={};for(const [p,v] of Object.entries(d))if(/^-{0,2}[a-z][a-z0-9-]*$/.test(p)&&typeof v==='string'&&!/[;{}<]/.test(v))o[p]=v;if(Object.keys(o).length)rules[sel]=o}
   applyRules();showProps();syncNums();snapSections();commit('お気に入り: '+f.name);
 }
