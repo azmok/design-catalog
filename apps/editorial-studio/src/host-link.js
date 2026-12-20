@@ -53,13 +53,21 @@ const HERO_DEF={"swiss-grid":{"mode":"cover","x":0,"y":0,"s":100,"r":0,"tone":"a
 let HERO=(()=>{const h=CS.getPosterExtra('hero');return h&&typeof h==='object'?h:{}})();
 if(CS.getPosterExtra('heroUnit')!=='px'){for(const v of Object.values(HERO))if(v&&typeof v==='object'){if(Number.isFinite(+v.x))v.x=Math.round(v.x*12.8);if(Number.isFinite(+v.y))v.y=Math.round(v.y*5)}CS.setPosterExtra('hero',HERO);CS.setPosterExtra('heroUnit','px')}
 const ptype=()=>poster?.config?.type||'swiss-grid';
-const heroOf=t=>{const d=HERO_DEF[t]||HERO_DEF['swiss-grid'],v={...d,...(HERO&&typeof HERO[t]==='object'?HERO[t]:{})};for(const k of ['x','y','s','r'])if(!Number.isFinite(+v[k]))v[k]=d[k];if(!['cover','place'].includes(v.mode))v.mode=d.mode;if(!['auto','dark','light'].includes(v.tone))v.tone=d.tone;return v};
-for(const type of Object.keys(HERO_DEF))if(Object.hasOwn(HERO,type))HERO[type]=heroOf(type);
+// 縦向きと横向きで別々に覚える（あずま 2026-12-20）：HERO[型] が横向き、HERO[型].p が縦向き。縦向きをまだ触っていなければ横向きと同じ。
+// 向きは記事の画面（#article-frame）の縦横で決める（端末で見るのスマホ・iPad の枠も、その枠の向き）。
+const heroPortrait=()=>{try{const w=frameWin();if(w&&w.innerWidth>40&&w.innerHeight>40)return w.innerHeight>w.innerWidth}catch{}return innerHeight>innerWidth};
+const heroClean=(d,src)=>{const v={...d,...(src&&typeof src==='object'?src:{})};delete v.p;for(const k of ['x','y','s','r'])if(!Number.isFinite(+v[k]))v[k]=d[k];if(!['cover','place'].includes(v.mode))v.mode=d.mode;if(!['auto','dark','light'].includes(v.tone))v.tone=d.tone;return v};
+const heroOwn=t=>HERO&&typeof HERO[t]==='object'&&HERO[t]?HERO[t]:{};
+const heroOf=(t,portrait=heroPortrait())=>{const d=HERO_DEF[t]||HERO_DEF['swiss-grid'],own=heroOwn(t);return heroClean(d,portrait&&own.p&&typeof own.p==='object'?own.p:own)};
+for(const type of Object.keys(HERO_DEF))if(Object.hasOwn(HERO,type)){const own=heroOwn(type),d=HERO_DEF[type];HERO[type]={...heroClean(d,own),...(own.p&&typeof own.p==='object'?{p:heroClean(d,own.p)}:{})}}
 const posterMsg=m=>({type:'sgcs-poster',svg:m.svg,posterType:m.config.type,heroDefault:HERO_DEF[m.config.type]||HERO_DEF['swiss-grid'],heroSettings:HERO,surface:m.surface});
 const heroLabels={x:'横位置',y:'縦位置',s:'大きさ',r:'回転',mode:'置き方',tone:'題の色'};
+let heroLastPortrait=null;
 function syncHeroUI(force=false){
- const t=ptype(),h=heroOf(t);
- $('hero-type').textContent=window.PosterKit?.TYPES[t]?.label||'';
+ const t=ptype(),portrait=heroPortrait(),h=heroOf(t,portrait);
+ // 向きが変わったら、入力中の欄も含めて今の向きの値に書き換える
+ if(portrait!==heroLastPortrait){heroLastPortrait=portrait;force=true}
+ $('hero-type').textContent=(window.PosterKit?.TYPES[t]?.label||'')+(portrait?' · 縦向き':' · 横向き');
  for(const r of document.querySelectorAll('#hero-set input[type=radio]'))r.checked=(r.name==='hero-mode'?h.mode:h.tone)===r.value;
  for(const k of ['x','y','s','r']){
   const el=$('hero-'+k),n=$('hero-'+k+'-num');
@@ -79,14 +87,15 @@ function editHero(e){
  const t=e.target,number=t.dataset.heroNum||t.dataset.hero;
  const k=number||{ 'hero-mode':'mode','hero-tone':'tone' }[t.name];
  if(!k)return;
- const type=ptype(),h=heroOf(type),v=number?heroNum(k,t.value):t.value;
+ const type=ptype(),portrait=heroPortrait(),h=heroOf(type,portrait),v=number?heroNum(k,t.value):t.value;
  if(v!==null&&v!==h[k]){
-  HERO[type]={...h,[k]:v};
+  const own=heroOwn(type);
+  HERO[type]=portrait?{...heroClean(HERO_DEF[type]||HERO_DEF['swiss-grid'],own),p:{...h,[k]:v}}:{...h,[k]:v,...(own.p?{p:own.p}:{})};
   CS.setPosterExtra('hero',HERO);
  }
  const commit=e.type==='change';
  syncHeroUI(commit);
- sendHero(commit?'ポスター画像の'+heroLabels[k]:'');
+ sendHero(commit?'ポスター画像の'+heroLabels[k]+(portrait?'（縦向き）':'（横向き）'):'');
 }
 $('hero-set').addEventListener('input',editHero);
 $('hero-set').addEventListener('change',editHero);
@@ -121,8 +130,13 @@ for(const slider of [$('hero-x'),$('hero-y'),$('hero-s')]){
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])slider.addEventListener(ev,finish);
 }
 $('hero-reset').addEventListener('click',()=>{
- if(!Object.hasOwn(HERO,ptype()))return;
- delete HERO[ptype()];
+ const type=ptype();
+ if(!Object.hasOwn(HERO,type))return;
+ // 今の向きだけを初期値に戻す。もう片方の向きは残す
+ const own=heroOwn(type);
+ if(heroPortrait())HERO[type]={...own,p:{...(HERO_DEF[type]||HERO_DEF['swiss-grid'])}};
+ else if(own.p)HERO[type]={p:own.p};
+ else delete HERO[type];
  CS.setPosterExtra('hero',HERO);
  syncHeroUI(true);
  sendHero('ポスター画像を初期値に戻す');
@@ -163,7 +177,7 @@ function layoutDevices(){const host=document.querySelector('.article-host');if(!
  else if(device!=='trio'){trio.hidden=true;trio.innerHTML=''}
  if(DEVICES[device]&&box.clientWidth>40){const d=DEVICES[device],k=Math.max(.1,Math.min(1,(box.clientWidth-32)/d.w,(box.clientHeight-80)/d.h));fr.style.width=d.w+'px';fr.style.height=d.h+'px';fr.style.transform=`scale(${k})`;fr.style.marginRight=`${d.w*(k-1)}px`;fr.style.marginBottom=`${d.h*(k-1)}px`}
  else if(!DEVICES[device]){for(const p of ['width','height','transform','marginRight','marginBottom'])fr.style[p]=''}
- for(const r of document.querySelectorAll('#device-set input'))r.checked=r.value===device;syncPanelButtons()}
+ for(const r of document.querySelectorAll('#device-set input'))r.checked=r.value===device;syncPanelButtons();syncHeroUI()}
 $('device-set').addEventListener('change',e=>{if(e.target.name!=='device')return;device=e.target.value;try{localStorage.setItem(DEV_KEY,device)}catch{}if(device!=='trio'&&!view.active)view.show();layoutDevices()});
 window.addEventListener('message',e=>{if(e.data?.type!=='sgcs-ready')return;const f=trioFrames().find(x=>x.contentWindow===e.source);if(f)setTimeout(()=>sendAllTo(f.contentWindow),60)});
 {let t,lastView=document.body.dataset.view;const relay=()=>{clearTimeout(t);t=setTimeout(layoutDevices,60)};addEventListener('resize',relay);new MutationObserver(()=>{const v=document.body.dataset.view;if(v===lastView)return;lastView=v;const host=document.querySelector('.article-host');if(host)host.inert=v==='studio';layoutDevices()}).observe(document.body,{attributes:true,attributeFilter:['data-view','data-config']});document.querySelector('.article-host').inert=lastView==='studio';if(window.ResizeObserver)new ResizeObserver(relay).observe(document.querySelector('.article-host'))}

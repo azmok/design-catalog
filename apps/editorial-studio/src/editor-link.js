@@ -147,7 +147,8 @@ addEventListener('message',receivePoster);
    題の色の「自動」は2色刷り：絵の暗い所の上の文字は白、明るい所の上は黒（文字に絵から作った2色の画像を background-clip:text で敷く） */
 let sgcsHero=null,sgcsArtKey='',sgcsToneSVG='',sgcsToneURL='';
 let heroType='',heroDefault=null,initialHeroSettings=null,heroSettings={},committedHeroSettings;
-function syncHero(){sgcsHero=heroDefault?{...heroDefault,...heroSettings[heroType],def:heroDefault}:null}
+// 縦向き（この画面が縦長）のときは heroSettings[型].p を使う。まだ無ければ横向きと同じ（あずま 2026-12-20）
+function syncHero(){if(!heroDefault){sgcsHero=null;return}const own=heroSettings&&typeof heroSettings[heroType]==='object'&&heroSettings[heroType]?heroSettings[heroType]:{},src=innerHeight>innerWidth&&own.p&&typeof own.p==='object'?own.p:own,v={...heroDefault,...src};delete v.p;sgcsHero={...v,def:heroDefault}}
 const sgcsSafeBg=v=>/^(url\("data:image\/svg\+xml,|(?:repeating-)?(?:linear|radial)-gradient\()/.test(v)&&!/[<>]|javascript:|expression\(/i.test(v);
 const SGCS_TEXT=':scope>.wrap .crumb ol,:scope>.wrap hgroup h1,:scope>.wrap hgroup p,:scope>.wrap .hmeta,:scope>.wrap .sample';
 (()=>{const st=document.createElement('style');st.id='sgcs-hero-css';st.textContent='.hero.sgcs-art{background:transparent!important;position:relative;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--B)*3 + var(--sgcs-art-zone,0px))}.hero.sgcs-art>.wrap{position:relative;z-index:1}.hero.sgcs-art .poster{display:none!important}.hero.sgcs-art .crumb,.hero.sgcs-art .crumb ol{background:transparent}.sgcs-hero-art{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}.sgcs-art-in{position:absolute;transform-origin:50% 50%}.sgcs-art-in>svg{display:block;width:100%!important;height:100%!important;max-height:none!important}.hero.sgcs-two .crumb ol,.hero.sgcs-two hgroup h1,.hero.sgcs-two hgroup p,.hero.sgcs-two .hmeta,.hero.sgcs-two .sample{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat;caret-color:var(--ink)}.hero.sgcs-two h1 span{-webkit-text-fill-color:var(--sgcs-hero-accent,var(--or))}.sgcs-poster-media img[data-art=picture]{aspect-ratio:3/2;object-fit:contain;width:100%}.sgcs-poster-media video[data-art]{object-fit:contain}';document.head.append(st)})();
@@ -215,7 +216,7 @@ addEventListener('message',e=>{
  }
 });
 AE.on('page',i=>{if(i===0)sgcsHeroArt()});
-{let t;const relay=()=>{clearTimeout(t);t=setTimeout(sgcsHeroArt,60)};addEventListener('resize',relay);const hh=document.querySelector('header.hero');if(hh&&window.ResizeObserver)new ResizeObserver(relay).observe(hh)}
+{let t;const relay=()=>{clearTimeout(t);t=setTimeout(()=>{syncHero();sgcsHeroArt()},60)};addEventListener('resize',relay);const hh=document.querySelector('header.hero');if(hh&&window.ResizeObserver)new ResizeObserver(relay).observe(hh)}
 
 
 /* 差し込み口につなぐ */
