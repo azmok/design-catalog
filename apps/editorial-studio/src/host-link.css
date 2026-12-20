@@ -108,4 +108,10 @@ html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:n
 /*</host-css:14>*/
 /*<host-css:15>*/
 .chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}
+/* 全画面の右上：••• の左に、テーマと「縦に全部／ページごと」。見た目は ••• と同じ（あずま 2026-12-20）。ページごとは記事の画面のときだけ */
+.fs-tools{display:none;position:fixed;z-index:35;top:10px;right:62px;gap:8px}
+body.chrome-hidden .fs-tools{display:flex}
+.fs-tools .chrome-restore{position:static;display:grid;place-items:center}
+.fs-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body:not([data-view=article]):not([data-view=split]) #fs-view{display:none}
 /*</host-css:15>*/

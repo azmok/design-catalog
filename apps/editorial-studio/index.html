@@ -87,7 +87,13 @@ body[data-view=split][data-config=open] .workspace{display:grid;grid-template-co
 #article-toolbar-toggle svg,#article-properties-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
 @media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
-@media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}.chrome-hidden .app-header,.chrome-hidden .floating-config,body.chrome-hidden[data-view] .controls-panel{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
+@media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}.chrome-hidden .app-header,.chrome-hidden .floating-config,body.chrome-hidden[data-view] .controls-panel{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}
+/* 全画面の右上：••• の左に、テーマと「縦に全部／ページごと」。見た目は ••• と同じ（あずま 2026-12-20）。ページごとは記事の画面のときだけ */
+.fs-tools{display:none;position:fixed;z-index:35;top:10px;right:62px;gap:8px}
+body.chrome-hidden .fs-tools{display:flex}
+.fs-tools .chrome-restore{position:static;display:grid;place-items:center}
+.fs-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body:not([data-view=article]):not([data-view=split]) #fs-view{display:none}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
 .split-option{padding:0 48px 12px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}.split-option button{width:100%;min-height:44px;display:flex;gap:8px;align-items:center;text-align:left;background:var(--glass-strong);border-color:var(--glass-border)}.split-option button span{flex:1}.split-option button[aria-pressed=true]{border-color:var(--fg)}.split-option>small{display:block;font-size:11px;margin-top:5px}.preset-save,.preset-files{display:flex;gap:6px}.preset-save input{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:6px;background:var(--glass-strong);color:var(--fg);padding:8px;font:inherit}.preset-save button,.preset-files button{min-height:42px}.preset-files button{flex:1}.custom-list{display:grid;gap:6px;max-height:265px;overflow:auto;margin:9px 0}.custom-row{display:flex;gap:4px}.custom-load{display:grid;gap:4px;flex:1;min-width:0;text-align:left;background:var(--glass-strong);padding:8px}.custom-load b{overflow-wrap:anywhere}.custom-load small{font-size:11px}.custom-strip{display:flex;height:16px;overflow:hidden;border:1px solid var(--line);border-radius:3px}.custom-strip i{flex:1}.custom-row>button:last-child{min-width:38px;background:transparent;font-size:18px}.preset-library details p{font-size:12px}.preset-library #custom-status{min-height:18px;overflow-wrap:anywhere}
 /* Studio split mirrors the article workspace without changing the active preview. */
 @media(min-width:761px){
@@ -2738,7 +2744,14 @@ addEventListener('message',e=&gt;{if(e.source!==parent||parent===window||e.data?
 addEventListener('message',e=&gt;{if(e.source===parent&amp;&amp;e.data?.type==='sgcs-chrome')AE.setChromeHidden(e.data.hidden)});
 AE.on('chrome-toggle',()=&gt;{let main=false;try{main=window.frameElement?.id==='article-frame'}catch{}if(main)AE.setChromeHidden(!document.documentElement.classList.contains('chrome-hidden'));parent.postMessage({type:'sgcs-toggle-chrome'},'*')});
 addEventListener('message',e=&gt;{if(e.source===parent&amp;&amp;e.data?.type==='sgcs-article')AE.loadArticle(e.data.post&amp;&amp;typeof e.data.post==='object'?e.data.post:null)});
-AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels()});
+// 全画面の右上の「縦に全部／ページごと」（あずま 2026-12-20）：親の sgcs-view-set で、縦長の道具バーの閲覧ボタン（目／本）を押すのと同じことをする
+// （閲覧ツールでなければ、1回目は閲覧ツールにするだけなので2回押す）。今の表示は sgcs-view で親に知らせる（html の paged の印を見る）
+let viewSent=null;
+const sendView=()=&gt;{const p=document.documentElement.classList.contains('paged');if(p===viewSent)return;viewSent=p;if(parent!==window)parent.postMessage({type:'sgcs-view',paged:p},'*')};
+new MutationObserver(sendView).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+addEventListener('message',e=&gt;{if(e.source!==parent||e.data?.type!=='sgcs-view-set')return;const b=document.querySelector('#rail [data-tool=&quot;browse&quot;]');
+ if(!b||document.documentElement.classList.contains('paged')===!!e.data.paged)return;if(b.getAttribute('aria-pressed')!=='true')b.click();b.click()});
+AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels();viewSent=null;sendView()});
 })();
 &lt;/script&gt;
 &lt;/body&gt;
@@ -3970,6 +3983,28 @@ addEventListener('message',e=>{
  if(e.source!==frameWin()||e.data?.type!=='sgcs-panels')return;
  for(const [panel,button] of Object.entries(panelButtons))button.setAttribute('aria-pressed',String(!!e.data[panel]));
 });
+
+// 全画面の右上（••• の左）に、ライト／ダークと「縦に全部／ページごと」の切り替え。Noe の個別記事と同じ作り（あずま 2026-12-20）
+// 絵は上の見出しのテーマのボタン（☾／☀）と、記事の縦長の道具バーの閲覧ボタン（目／本）と同じ。押した結果も同じ（見出しのテーマのボタンを押す・記事は sgcs-view-set）
+const VIEW_ICON={scroll:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ paged:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg>'};
+const fsTools=document.createElement('div');fsTools.className='fs-tools';
+fsTools.innerHTML='<button id="fs-view" class="chrome-restore" type="button"></button><button id="fs-theme" class="chrome-restore" type="button"></button>';
+document.body.append(fsTools);
+let articlePaged=false;
+function syncFsTools(){
+ const th=$('theme');$('fs-theme').textContent=th.textContent;$('fs-theme').setAttribute('aria-label',th.getAttribute('aria-label')||'テーマ切り替え');$('fs-theme').title='テーマ切り替え';
+ const v=$('fs-view'),k=articlePaged?'paged':'scroll';if(v.dataset.ic!==k){v.innerHTML=VIEW_ICON[k];v.dataset.ic=k}
+ v.setAttribute('aria-label',articlePaged?'ページごと（押すと縦に全部）':'縦に全部（押すとページごと）');v.title=articlePaged?'閲覧：ページごと':'閲覧：縦に全部';
+}
+$('fs-theme').onclick=()=>{$('theme').click();syncFsTools()};
+$('fs-view').onclick=()=>{postArticle({type:'sgcs-view-set',paged:!articlePaged})};
+CS.on('palette',()=>{syncFsTools()});
+addEventListener('message',e=>{
+ if(e.source!==frameWin()||e.data?.type!=='sgcs-view')return;
+ articlePaged=!!e.data.paged;syncFsTools();
+});
+syncFsTools();
 
 // 道具バーとボタン、記事エディターからの知らせ
 $('reset').onclick=()=>{if(!ready){$('article-state').textContent='記事の接続を確認して再試行';return}frameWin().postMessage({type:'sgcs-reset-styles',tokens,dark},'*')};
