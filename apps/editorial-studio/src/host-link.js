@@ -33,7 +33,10 @@ function syncPanelButtons(){
  for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
 }
 // 各アイコンは、いつでも自分のパネルだけを開閉する。ほかのパネル（サイドパネル含む）は閉じない（あずま 2026-12-11）
-for(const [panel,button] of Object.entries(panelButtons))button.onclick=()=>frameWin()?.postMessage({type:'sgcs-panel-toggle',panel},'*');
+// 送る関数は中括弧で包む。'use strict' で postMessage を末尾で呼ぶ（return や => の直後）と、Safari（WebKit）は送り主を記事側の窓と取り違え、
+// 記事側の「親から来たか」の確かめで捨てられる（2026-12-20 クラやん。ツールバーとプロパティが iPad・iPhone で効かなかった原因）
+const toFrame=msg=>{const w=frameWin();if(w)w.postMessage(msg,'*')};
+for(const [panel,button] of Object.entries(panelButtons))button.onclick=()=>{toFrame({type:'sgcs-panel-toggle',panel})};
 addEventListener('message',e=>{
  if(e.source!==frameWin()||e.data?.type!=='sgcs-panels')return;
  for(const [panel,button] of Object.entries(panelButtons))button.setAttribute('aria-pressed',String(!!e.data[panel]));
@@ -169,7 +172,7 @@ syncHeroUI();
 
 // 見出しの取り消し・やり直し（クラやん 2026-12-07）：Color Studio の画面では配色の履歴、記事の画面では記事エディタの履歴（数値の変更も含む）を動かす
 let articleHist={canUndo:false,canRedo:false};
-const histTarget=()=>view.active?{canUndo:articleHist.canUndo,canRedo:articleHist.canRedo,undo:()=>frameWin()?.postMessage({type:'sgcs-hist-cmd',cmd:'undo'},'*'),redo:()=>frameWin()?.postMessage({type:'sgcs-hist-cmd',cmd:'redo'},'*')}:null;
+const histTarget=()=>view.active?{canUndo:articleHist.canUndo,canRedo:articleHist.canRedo,undo:()=>{toFrame({type:'sgcs-hist-cmd',cmd:'undo'})},redo:()=>{toFrame({type:'sgcs-hist-cmd',cmd:'redo'})}}:null;
 CS.setHistoryTarget(histTarget);
 addEventListener('message',e=>{if(e.source!==frameWin()||e.data?.type!=='sgcs-hist')return;articleHist={canUndo:!!e.data.canUndo,canRedo:!!e.data.canRedo};CS.setHistoryTarget(histTarget)});
 })();
