@@ -1,0 +1,73 @@
+{
+  "name": "typography-kit / TypographyKit",
+  "id": "plugin-typography-kit",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "status": "experimental",
+  "updated": "2026-12-20",
+  "author": "gemini (Antigravity) · 2026-12-20",
+  "spec": "ai-brains/projects/design-catalog/handoff/specs/2026-12-20-gpt-studio-architecture.md",
+  "source": "plugins/typography-kit/typography-kit.js",
+  "originalSnapshot": "plugins/typography-kit/original-snapshot.json",
+  "tests": "plugins/typography-kit/tests/typography-kit.test.cjs",
+  "human": "plugins/typography-kit/README.md",
+  "boundaries": {
+    "owns": [
+      "Latin/Japanese font families and fallbacks",
+      "Per-script real supported weights (zero synthetic weights)",
+      "sizePx, lineHeight (multiplier), lineHeightPx (computed), trackingEm, OpenType flags (palt/kern/tnum)",
+      "Font registry metadata (source, license, variable axes, availability)",
+      "Preset registry (Original + Zen Kaku comparison + 7 Gyan Recommended)",
+      "Validation, pure deterministic resolution, scoped CSS emission, optional font loading and fallback status"
+    ],
+    "excludes": [
+      "margin, padding, gap, grid, container widths, or page layout",
+      "color, background, border, or palette tokens",
+      "DOM/storage/UI state of any Studio"
+    ]
+  },
+  "roles": ["title", "heading", "body", "caption", "meta"],
+  "modes": ["full-pair", "current-latin-locked"],
+  "limits": {
+    "sizePx": { "min": 8, "max": 200 },
+    "lineHeight": { "min": 0.8, "max": 4 },
+    "trackingEm": { "min": -0.2, "max": 0.5 }
+  },
+  "api": {
+    "global": "window.TypographyKit",
+    "commonjs": "require('./plugins/typography-kit/typography-kit.js')",
+    "methods": {
+      "getOriginalSnapshot": "() -> immutable deep clone of Original — Editorial Studio baseline snapshot",
+      "listFonts": "({ includePaidCandidates?, script? }) -> registered font metadata",
+      "listPresets": "({ category? }) -> preset definitions (original | comparison | gyan-recommended)",
+      "validate": "(doc) -> { ok, errors, warnings, preservedNamespaces? }",
+      "resolve": "(doc, pageOverrides?) -> deterministic resolved roles, lineHeightPx, requiredAssets, compositePairs",
+      "toCSS": "(resolved, { scope? }) -> scoped CSS string (typography only, font-synthesis: none)",
+      "loadFonts": "(resolved, { doc?, fetchImpl?, timeoutMs?, simulateFailure? }) -> { status, loaded, missing, fallbackActive, compositeAliases, errors }",
+      "buildGoogleFontsURL": "(family, weights) -> Google Fonts CSS2 URL",
+      "extractCompositeFontFaces": "(cssText, alias, targetWeight) -> aliased @font-face CSS",
+      "resetLoadCache": "() -> clears runtime stylesheet/composite caches"
+    }
+  },
+  "presets": [
+    "original",
+    "zen-kaku-current-latin",
+    "technical-intelligence",
+    "swiss-minimal",
+    "modern-geometry",
+    "experimental-editorial",
+    "neutral-precision",
+    "quiet-journal",
+    "functional-clarity"
+  ],
+  "paidCandidatesReferenceOnly": ["Aoto Gothic", "AXIS Font", "Gothic MB101"],
+  "used_by": [
+    "apps/typography-studio/index.html (<script data-plugin=\"typography-kit\"> via scripts/build_apps.py)"
+  ],
+  "rules": [
+    "No closing script tag sequence anywhere in typography-kit.js (embedded by scripts/build_apps.py)",
+    "Keep core APIs pure, deterministic, non-mutating, and UI-free",
+    "Unknown top-level JSON namespaces are preserved without error",
+    "0 is valid (e.g. trackingEm: 0); undefined inherits from lower layer"
+  ]
+}

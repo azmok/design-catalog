@@ -1,0 +1,2669 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typography Studio</title>
+<script>
+(function(){
+  try {
+    var m = document.cookie.match(/(?:^|;\s*)tk_studio_lang=(ja|en)/);
+    var lsLang = localStorage.getItem('tk-studio-lang');
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'ja';
+    var lang = (m && m[1]) || (lsLang === 'ja' || lsLang === 'en' ? lsLang : (nav.toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en'));
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+    var th = localStorage.getItem('tk-studio-theme');
+    if (th !== 'light' && th !== 'dark') {
+      th = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = th;
+    document.documentElement.style.colorScheme = th;
+  } catch (e) {}
+})();
+</script>
+<style id="studio-chrome-css">
+/* Fixed Swiss chrome styles — strictly isolated from Typography Kit preview styles */
+:root {
+  --ui-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --ui-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg: #ffffff;
+  --panel-bg: #f6f6f5;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #5a5d5e;
+  --line: #d6d8d8;
+  --line-strong: #111111;
+  --accent: #075056;
+  --accent-ink: #ffffff;
+  --warn-bg: #fff4ec;
+  --warn-ink: #8a2c00;
+  --warn-line: #d96b27;
+  --ok-bg: #eef5f4;
+  --ok-ink: #075056;
+  --err-bg: #fdf0ef;
+  --err-ink: #921f18;
+  /* Locked preview colors & spacing (never modified by Typography Kit) */
+  --pv-bg: #fbfaf7;
+  --pv-ink: #141414;
+  --pv-muted: #55595a;
+  --pv-line: #d8d6cf;
+  --pv-card-bg: #ffffff;
+  --pv-pad-x: 32px;
+  --pv-pad-y: 32px;
+  --pv-section-gap: 44px;
+  --pv-p-gap: 20px;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1112;
+  --panel-bg: #15181a;
+  --surface: #1b1f22;
+  --ink: #f1f3f3;
+  --muted: #9da4a6;
+  --line: #2c3135;
+  --line-strong: #e4e7e7;
+  --accent: #5fb3ae;
+  --accent-ink: #0b1111;
+  --warn-bg: #2a1a10;
+  --warn-ink: #ffb380;
+  --warn-line: #d96b27;
+  --ok-bg: #122322;
+  --ok-ink: #7fd0cb;
+  --err-bg: #2a1312;
+  --err-ink: #ff9a92;
+  --pv-bg: #121415;
+  --pv-ink: #eef0f0;
+  --pv-muted: #9fa6a8;
+  --pv-line: #2c3135;
+  --pv-card-bg: #171a1c;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+button, select, input, textarea { font-family: inherit; font-size: 12px; color: var(--ink); }
+button {
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) { border-color: var(--line-strong); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+button.active, button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand .meta-tag {
+  font-family: var(--ui-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.seg button {
+  border: 0;
+  border-right: 1px solid var(--line);
+}
+.seg button:last-child { border-right: 0; }
+
+.workspace {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  min-height: calc(100vh - 50px);
+}
+.sidebar {
+  background: var(--panel-bg);
+  border-right: 1px solid var(--line);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sb-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.sb-sec:last-child { border-bottom: 0; padding-bottom: 0; }
+.sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sb-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.mode-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+}
+.mode-row button {
+  border: 0;
+  white-space: normal;
+  padding: 7px 6px;
+  font-size: 11px;
+}
+.mode-row button:first-child { border-right: 1px solid var(--line); }
+
+.preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  white-space: normal;
+}
+.preset-btn .p-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+.preset-btn .p-name { font-size: 12px; font-weight: 600; }
+.preset-btn .p-cat {
+  font-family: var(--ui-mono);
+  font-size: 10px;
+  opacity: 0.78;
+}
+.preset-btn .p-pair {
+  font-family: var(--ui-mono);
+  font-size: 10px;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--line);
+}
+.role-tabs button {
+  border: 0;
+  border-right: 1px solid var(--line);
+  padding: 6px 2px;
+  font-size: 11px;
+  font-family: var(--ui-mono);
+}
+.role-tabs button:last-child { border-right: 0; }
+.role-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ctrl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px;
+  gap: 6px;
+  align-items: end;
+}
+.ctrl-3 {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 6px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.field label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.field select, .field input[type="number"] {
+  width: 100%;
+  height: 30px;
+  padding: 3px 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.field select:disabled { opacity: 0.55; cursor: not-allowed; }
+.lock-note {
+  font-size: 10px;
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  padding: 4px 7px;
+}
+.inline-hint {
+  font-family: var(--ui-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.status-box {
+  font-size: 11px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.status-box.ok { border-color: var(--accent); background: var(--ok-bg); color: var(--ok-ink); }
+.status-box.partial, .status-box.failed { border-color: var(--warn-line); background: var(--warn-bg); color: var(--warn-ink); }
+.status-box .mono-list {
+  font-family: var(--ui-mono);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  opacity: 0.88;
+}
+.status-box.ok .mono-list { color: var(--ok-ink); }
+.status-box.partial .mono-list, .status-box.failed .mono-list { color: var(--warn-ink); }
+
+.io-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.json-msg {
+  font-size: 11px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  overflow-wrap: anywhere;
+}
+.json-msg.ok { background: var(--ok-bg); border-color: var(--accent); color: var(--ok-ink); }
+.json-msg.err { background: var(--err-bg); border-color: var(--err-ink); color: var(--err-ink); }
+
+/* Main preview column */
+.main-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.pv-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ui-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.badge {
+  display: inline-block;
+  font-family: var(--ui-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-bg);
+  color: var(--ink);
+}
+.badge.custom {
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+/* Preview container with locked margins, padding, and colors */
+.preview-shell {
+  padding: var(--pv-pad-y) var(--pv-pad-x);
+  background: var(--pv-bg);
+  color: var(--pv-ink);
+  flex: 1;
+}
+.preview-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pv-section-gap);
+}
+.pv-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--pv-line);
+}
+.pv-block:last-child { border-bottom: 0; padding-bottom: 0; }
+.pv-block[hidden] { display: none; }
+.pv-label {
+  font-family: var(--ui-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pv-muted);
+  margin: 0;
+}
+
+/* Locked specimen layout rules — font properties come strictly from TypographyKit CSS */
+.sp-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sp-headline h2,
+.sp-article h2,
+.sp-article h3,
+.sp-article p,
+.sp-article blockquote,
+.sp-card h3,
+.sp-card p,
+.sp-meta,
+.sp-caption,
+.sp-scale-sample {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.sp-meta, .sp-caption { color: var(--pv-muted); }
+
+.sp-listing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.sp-card {
+  background: var(--pv-card-bg);
+  border: 1px solid var(--pv-line);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-article {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pv-p-gap);
+}
+.sp-article blockquote {
+  padding-left: 20px;
+  border-left: 2px solid var(--pv-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-figure {
+  margin: 0;
+  border-top: 1px solid var(--pv-line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-scale-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sp-scale-table td {
+  border-bottom: 1px solid var(--pv-line);
+  padding: 14px 10px 14px 0;
+  vertical-align: top;
+}
+.sp-scale-table td:last-child {
+  padding-left: 16px;
+  padding-right: 0;
+}
+.sp-scale-table td.role-col {
+  width: 168px;
+  font-family: var(--ui-mono);
+  font-size: 11px;
+  color: var(--pv-muted);
+}
+.sp-scale-table td.role-col strong {
+  display: block;
+  color: var(--pv-ink);
+  margin-bottom: 4px;
+}
+.sp-scale-table td.role-col span {
+  display: block;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.eff-wrap {
+  padding: 16px 20px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.eff-wrap h3 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.tbl-scroll { overflow-x: auto; }
+.eff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ui-mono);
+  font-size: 11px;
+}
+.eff-table th, .eff-table td {
+  text-align: left;
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.eff-table th { color: var(--muted); font-weight: 600; }
+
+.studio-foot {
+  padding: 10px 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--ui-mono);
+  font-size: 10px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Modal dialog for JSON import/export */
+dialog#io-dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+}
+dialog#io-dialog::backdrop { background: rgba(0,0,0,0.45); }
+.dlg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.dlg-head h2 { margin: 0; font-size: 14px; }
+#io-text {
+  width: 100%;
+  min-height: 240px;
+  font-family: var(--ui-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  resize: vertical;
+}
+.dlg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+@media (max-width: 1180px) {
+  .sp-listing { grid-template-columns: 1fr; }
+}
+@media (max-width: 1020px) {
+  .workspace { grid-template-columns: 300px minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .workspace { grid-template-columns: 1fr; }
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .preview-shell {
+    --pv-pad-x: 18px;
+    --pv-pad-y: 22px;
+  }
+  .sp-scale-table td { display: block; width: 100%; padding: 8px 0; }
+  .sp-scale-table td:last-child { padding-left: 0; }
+  .sp-scale-table td.role-col { width: 100%; border-bottom: 0; padding-bottom: 2px; }
+}
+</style>
+<style id="tk-preview-style"></style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Typography Studio</h1>
+    <span class="meta-tag" data-i18n="subtitle">Kit v1 · 単体ワークベンチ（サイト編集タブなし）</span>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="btn-lang" aria-label="Toggle language">EN</button>
+    <button type="button" id="btn-theme" aria-label="Toggle theme">Dark</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="sidebar" aria-label="Typography Controls">
+    <section class="sb-sec">
+      <div class="sb-head">
+        <h2 class="sb-title" data-i18n="modeTitle">Pairing Mode</h2>
+      </div>
+      <div class="mode-row" role="group" aria-label="Pairing Mode">
+        <button type="button" id="mode-full" data-mode="full-pair" data-i18n="modeFull">Full Pair</button>
+        <button type="button" id="mode-locked" data-mode="current-latin-locked" data-i18n="modeLocked">Current Latin Locked</button>
+      </div>
+    </section>
+
+    <section class="sb-sec">
+      <div class="sb-head">
+        <h2 class="sb-title" data-i18n="presetsTitle">Presets</h2>
+        <button type="button" id="btn-reset-original" data-i18n="resetOriginal">Reset to Original</button>
+      </div>
+      <div class="preset-list" id="preset-list"></div>
+    </section>
+
+    <section class="sb-sec">
+      <div class="sb-head">
+        <h2 class="sb-title" data-i18n="roleEditorTitle">Per-Role Override</h2>
+        <button type="button" id="btn-reset-role" data-i18n="resetRole">Reset Role</button>
+      </div>
+      <div class="role-tabs" id="role-tabs" role="tablist"></div>
+      <div class="role-editor" id="role-editor">
+        <div class="lock-note" id="latin-lock-note" hidden data-i18n="latinLockNote">Current Latin Locked: 欧文ファミリー・ウェイトは Original に固定されています。</div>
+        <div class="ctrl-grid">
+          <div class="field">
+            <label for="sel-latin-family"><span data-i18n="latinFamily">Latin Family</span></label>
+            <select id="sel-latin-family"></select>
+          </div>
+          <div class="field">
+            <label for="sel-latin-weight"><span data-i18n="weight">Weight</span></label>
+            <select id="sel-latin-weight"></select>
+          </div>
+        </div>
+        <div class="ctrl-grid">
+          <div class="field">
+            <label for="sel-ja-family"><span data-i18n="jaFamily">Japanese Family</span></label>
+            <select id="sel-ja-family"></select>
+          </div>
+          <div class="field">
+            <label for="sel-ja-weight"><span data-i18n="weight">Weight</span></label>
+            <select id="sel-ja-weight"></select>
+          </div>
+        </div>
+        <div class="ctrl-3">
+          <div class="field">
+            <label for="inp-size"><span>size (px)</span></label>
+            <input id="inp-size" type="number" step="0.5" min="8" max="200">
+          </div>
+          <div class="field">
+            <label for="inp-lh"><span>lineH</span><span id="out-lh-px" class="inline-hint">—</span></label>
+            <input id="inp-lh" type="number" step="0.05" min="0.8" max="4">
+          </div>
+          <div class="field">
+            <label for="inp-track"><span>track (em)</span></label>
+            <input id="inp-track" type="number" step="0.005" min="-0.2" max="0.5">
+          </div>
+        </div>
+        <div class="io-actions">
+          <button type="button" id="btn-track-zero" data-i18n="setTrackZero">tracking → 0em</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sb-sec">
+      <div class="sb-head">
+        <h2 class="sb-title" data-i18n="statusTitle">Font Load Status</h2>
+        <button type="button" id="btn-retry-fonts" data-i18n="retryFonts">Reload</button>
+      </div>
+      <div class="status-box" id="font-status-box">
+        <div id="font-status-summary">Waiting…</div>
+        <div class="mono-list" id="font-status-detail"></div>
+      </div>
+    </section>
+
+    <section class="sb-sec">
+      <div class="sb-head">
+        <h2 class="sb-title" data-i18n="persistenceTitle">Persistence & JSON</h2>
+      </div>
+      <div class="io-actions">
+        <button type="button" id="btn-open-io" data-i18n="openIO">Import / Export JSON</button>
+        <button type="button" id="btn-download-json" data-i18n="downloadJSON">Download JSON</button>
+      </div>
+      <div class="inline-hint" id="preserved-ns-hint"></div>
+      <div class="json-msg" id="inline-msg" hidden></div>
+    </section>
+  </aside>
+
+  <main class="main-col">
+    <div class="pv-bar">
+      <div class="seg" role="group" aria-label="Specimen view">
+        <button type="button" data-view="all" class="active" data-i18n="viewAll">All</button>
+        <button type="button" data-view="headline" data-i18n="viewHeadline">Headline &amp; Scale</button>
+        <button type="button" data-view="listing" data-i18n="viewListing">Listing</button>
+        <button type="button" data-view="article" data-i18n="viewArticle">Article Detail</button>
+      </div>
+      <div class="pv-state">
+        <span class="badge" id="badge-preset">original</span>
+        <span class="badge custom" id="badge-custom" hidden>custom</span>
+        <span id="badge-mode">full-pair</span>
+      </div>
+    </div>
+
+    <div class="preview-shell" data-tk-scope="preview" id="preview-root">
+      <div class="preview-inner" id="specimens-container"></div>
+    </div>
+
+    <section class="eff-wrap" aria-label="Effective Typography Values">
+      <h3 data-i18n="effectiveTitle">Effective Values (Resolved)</h3>
+      <div class="tbl-scroll">
+        <table class="eff-table" id="effective-table">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Latin</th>
+              <th>Japanese</th>
+              <th>Size</th>
+              <th>Line Height</th>
+              <th>Tracking</th>
+              <th>Composite Alias</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="studio-foot">
+      <span>Typography Studio v1.0 · design-catalog #014</span>
+      <span>おジェ（Gemini / Antigravity） · 2026-12-20</span>
+    </footer>
+  </main>
+</div>
+
+<dialog id="io-dialog" aria-labelledby="io-dialog-title">
+  <div class="dlg-head">
+    <h2 id="io-dialog-title" data-i18n="openIO">Import / Export JSON</h2>
+    <button type="button" id="btn-close-io" data-i18n="close">Close</button>
+  </div>
+  <textarea id="io-text" spellcheck="false" aria-label="Typography JSON"></textarea>
+  <div class="dlg-actions">
+    <button type="button" id="btn-apply-json" data-i18n="applyJSON">Validate &amp; Import</button>
+    <button type="button" id="btn-copy-json" data-i18n="copyJSON">Copy</button>
+    <span class="json-msg" id="dlg-msg" hidden></span>
+  </div>
+</dialog>
+
+<script id="specimens-data" type="application/json">{
+  "fixtureVersion": 1,
+  "note": "Fixed mixed-language specimens for Typography Studio. Content and margins stay identical across preset comparisons.",
+  "headline": {
+    "meta": "EDITION 014 / 2026-12-20 · ZÜRICH & TOKYO",
+    "title": "文字組みの設計と秩序。Swiss Typography & Japanese Rhythm",
+    "caption": "混合組版テスト — Latin Mono × Japanese Sans / 16px × 1.75 = 28px · café, naïve, résumé, über, diseño"
+  },
+  "listing": [
+    {
+      "meta": "2026-12-20 · TYPOGRAPHY · 07 MIN",
+      "title": "等幅欧文と和文ゴシックの光学的バランス（Optical Weight）",
+      "excerpt": "IBM Plex Mono や Geist Mono の 400 と、和文の 300 / 400 を並べたときの黒み（Ink Density）と字面の高さを固定原稿で検証します。"
+    },
+    {
+      "meta": "2026-12-18 · GRID SYSTEM · 09 MIN",
+      "title": "行長 em 指定と 28px ベースライン——日本語記事の設計メモ",
+      "excerpt": "35em（約35文字）の本文列に対し、行高 1.75 を掛けるとちょうど 28px。数字・単位・記号が混在してもリズムが崩れない条件を整理します。"
+    },
+    {
+      "meta": "2026-12-12 · DESIGN OPS · 05 MIN",
+      "title": "Design Token v1 と Kit 分離：色・形・余白を混ぜない理由",
+      "excerpt": "Typography Kit は文字の定義だけを所有し、margin・padding・color を変更しない。将来の Website Design Studio へそのまま渡す前提です。"
+    }
+  ],
+  "article": {
+    "meta": "TYPOGRAPHY STUDY / 2026-12-20 / 編集部 · READ 08 MIN",
+    "title": "会わない設計、迷わない組版——Mixed-Script Editorial Specimen",
+    "h2_1": "01 / 混植テキストにおける欧文と和文の密度差",
+    "p1": "日本語の本文に欧文の等幅書体を混ぜるとき、問題になりやすいのはウェイト（太さ）と x-height の差です。たとえば 16px × 1.75 = 28px の行送りで「café」「naïve」「résumé」「Zürich」「über」「diseño」のようなアクセント付きラテン文字と、漢字・ひらがな・カタカナ・約物（、。「」『』・——）が同じ行に並ぶと、書体の骨格の違いがすぐに表れます。",
+    "p2": "数値や日付は表やメタデータで桁が揃うことが重要です：2026-12-20、123,456.78%、1440×900px、390×844px、APCA Lc 75、WCAG 4.5:1。また、合成ボールド（synthetic bold）に頼らず、各書体が実在して持つウェイトだけを読み込むことで、画面と印刷の印象を安定させます。",
+    "blockquote": "良い組版とは、装飾を増やすことではなく、読み手が文字を意識せずに内容の秩序へ入れる状態を作ることである。",
+    "blockquoteMeta": "— REFERENCE NOTE · INTERNATIONAL TYPOGRAPHIC STYLE",
+    "h3_1": "約物・括弧・英語フレーズの折り返し確認",
+    "p3": "「設計の正本は 1 か所に置く」——これが共通ルールです。長い英語の識別子（typography-kit-v1 / current-latin-locked）や丸括弧（例：16px、1.75倍、0em）、ダッシュ記号が文末に来たときの改行位置、段落間の余白が変わらないこと、見出し前後の空き（heading gap）が自然に保たれていることを同じ画面で確認します。",
+    "caption": "図 01 — 固定見本（margin・padding・color はプリセット変更で一切変化しない）。16px × 1.75 = 28px / 2026-12-20"
+  },
+  "scale": [
+    { "role": "title", "label": "title", "sample": "構造と秩序 / Swiss Grid 2026" },
+    { "role": "heading", "label": "heading", "sample": "02 / 混植の見出しと余白バランス（400 / 500 / 700）" },
+    { "role": "body", "label": "body", "sample": "本文サンプル：日本語と English Mono が混ざる段落で 16px × 1.75 = 28px、café・Zürich・123,456.78% の見え方を比較する。「」『』・——。" },
+    { "role": "caption", "label": "caption", "sample": "図版キャプション：実測値とフォールバック状態をそのまま確認できる小さな説明文。2026-12-20" },
+    { "role": "meta", "label": "meta", "sample": "META / 2026-12-20 · v1.0.0 · 1440×900px · READ 08 MIN" }
+  ]
+}</script>
+
+<script data-plugin="typography-kit">/*<plugin:typography-kit>*/
+/* Typography Kit v1 — reusable, UI-free typography contract, registry, resolver, CSS emitter, and optional font loader.
+ * Author: gemini (Antigravity) · 2026-12-20
+ * Spec: ai-brains/projects/design-catalog/handoff/specs/2026-12-20-gpt-studio-architecture.md
+ * Note: This file is embedded inline by scripts/build_apps.py (keep free of closing script tags).
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  if (root) {
+    root.TypographyKit = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this), function () {
+  'use strict';
+
+  const SCHEMA_VERSION = 1;
+  const KIT_VERSION = '1.0.0';
+  const ROLES = Object.freeze(['title', 'heading', 'body', 'caption', 'meta']);
+  const MODES = Object.freeze(['full-pair', 'current-latin-locked']);
+  const LIMITS = Object.freeze({
+    sizePx: Object.freeze({ min: 8, max: 200 }),
+    lineHeight: Object.freeze({ min: 0.8, max: 4 }),
+    trackingEm: Object.freeze({ min: -0.2, max: 0.5 })
+  });
+
+  const DEFAULT_JA_FALLBACK = Object.freeze([
+    '"Hiragino Sans"',
+    '"Hiragino Kaku Gothic ProN"',
+    '"Yu Gothic"',
+    'Meiryo',
+    'system-ui',
+    'sans-serif'
+  ]);
+  const DEFAULT_LATIN_MONO_FALLBACK = Object.freeze([
+    'ui-monospace',
+    'SFMono-Regular',
+    'Menlo',
+    'Consolas',
+    'monospace'
+  ]);
+  const DEFAULT_LATIN_SANS_FALLBACK = Object.freeze([
+    'Arial',
+    'system-ui',
+    'sans-serif'
+  ]);
+
+  const FONT_REGISTRY_RAW = [
+    {
+      family: 'Inter Tight',
+      script: 'latin',
+      category: 'sans-serif',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/Inter+Tight',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: true,
+      variableAxes: { wght: [100, 900] },
+      weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      fallbacks: DEFAULT_LATIN_SANS_FALLBACK
+    },
+    {
+      family: 'IBM Plex Mono',
+      script: 'latin',
+      category: 'monospace',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/IBM+Plex+Mono',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: false,
+      variableAxes: null,
+      weights: [100, 200, 300, 400, 500, 600, 700],
+      fallbacks: DEFAULT_LATIN_MONO_FALLBACK
+    },
+    {
+      family: 'Geist Mono',
+      script: 'latin',
+      category: 'monospace',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/Geist+Mono',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: true,
+      variableAxes: { wght: [100, 900] },
+      weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      fallbacks: DEFAULT_LATIN_MONO_FALLBACK
+    },
+    {
+      family: 'JetBrains Mono',
+      script: 'latin',
+      category: 'monospace',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/JetBrains+Mono',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: true,
+      variableAxes: { wght: [100, 800] },
+      weights: [100, 200, 300, 400, 500, 600, 700, 800],
+      fallbacks: DEFAULT_LATIN_MONO_FALLBACK
+    },
+    {
+      family: 'Space Mono',
+      script: 'latin',
+      category: 'monospace',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/Space+Mono',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: false,
+      variableAxes: null,
+      weights: [400, 700],
+      fallbacks: DEFAULT_LATIN_MONO_FALLBACK
+    },
+    {
+      family: 'Noto Sans JP',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/Noto+Sans+JP',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: true,
+      variableAxes: { wght: [100, 900] },
+      weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    {
+      family: 'IBM Plex Sans JP',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/IBM+Plex+Sans+JP',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: false,
+      variableAxes: null,
+      weights: [100, 200, 300, 400, 500, 600, 700],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    {
+      family: 'Zen Kaku Gothic New',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/Zen+Kaku+Gothic+New',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: false,
+      variableAxes: null,
+      weights: [300, 400, 500, 700, 900],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    {
+      family: 'M PLUS 1',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/M+PLUS+1',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: true,
+      variableAxes: { wght: [100, 900] },
+      weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    {
+      family: 'LINE Seed JP',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/LINE+Seed+JP',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: false,
+      variableAxes: null,
+      weights: [100, 400, 700, 800],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    {
+      family: 'BIZ UDGothic',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/BIZ+UDGothic',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: false,
+      variableAxes: null,
+      weights: [400, 700],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    {
+      family: 'BIZ UDPGothic',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/BIZ+UDPGothic',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: false,
+      variableAxes: null,
+      weights: [400, 700],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    // Reference-only paid commercial candidates (never loaded or substituted)
+    {
+      family: 'Aoto Gothic',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'commercial',
+      url: null,
+      license: 'Commercial Web License Required',
+      availability: 'paid-candidate-only',
+      selectable: false,
+      variable: false,
+      variableAxes: null,
+      weights: [],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    {
+      family: 'AXIS Font',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'commercial',
+      url: 'https://www.axisfont.com/',
+      license: 'Commercial Web License Required',
+      availability: 'paid-candidate-only',
+      selectable: false,
+      variable: false,
+      variableAxes: null,
+      weights: [],
+      fallbacks: DEFAULT_JA_FALLBACK
+    },
+    {
+      family: 'Gothic MB101',
+      script: 'ja',
+      category: 'sans-serif',
+      source: 'commercial',
+      url: null,
+      license: 'Commercial Web License Required',
+      availability: 'paid-candidate-only',
+      selectable: false,
+      variable: false,
+      variableAxes: null,
+      weights: [],
+      fallbacks: DEFAULT_JA_FALLBACK
+    }
+  ];
+
+  const FONT_MAP = new Map(FONT_REGISTRY_RAW.map(f => [f.family, f]));
+
+  const ORIGINAL_SNAPSHOT_RAW = {
+    id: 'original-editorial-v1',
+    version: '1.0.0',
+    immutable: true,
+    capturedAt: '2026-12-20T22:47:00+09:00',
+    source: {
+      repository: 'azmok/design-catalog',
+      path: 'apps/article-editor/index.html',
+      commit: '06f571c320ac2e8280b568aeb7aeefce53666d24'
+    },
+    roles: {
+      title: {
+        latin: { family: 'Noto Sans JP', weight: 900 },
+        ja: { family: 'Noto Sans JP', weight: 900 },
+        sizePx: 48,
+        lineHeight: 1.08,
+        trackingEm: -0.035,
+        openType: { palt: true, kern: true, tnum: false }
+      },
+      heading: {
+        latin: { family: 'Noto Sans JP', weight: 700 },
+        ja: { family: 'Noto Sans JP', weight: 700 },
+        sizePx: 30,
+        lineHeight: 1.4,
+        trackingEm: -0.02,
+        openType: { palt: true, kern: true, tnum: false }
+      },
+      body: {
+        latin: { family: 'Noto Sans JP', weight: 400 },
+        ja: { family: 'Noto Sans JP', weight: 400 },
+        sizePx: 16,
+        lineHeight: 1.75,
+        trackingEm: 0.01,
+        openType: { palt: false, kern: true, tnum: false }
+      },
+      caption: {
+        latin: { family: 'Noto Sans JP', weight: 400 },
+        ja: { family: 'Noto Sans JP', weight: 400 },
+        sizePx: 13,
+        lineHeight: 1.6154,
+        trackingEm: 0,
+        openType: { palt: false, kern: true, tnum: false }
+      },
+      meta: {
+        latin: { family: 'Inter Tight', weight: 500 },
+        ja: { family: 'Noto Sans JP', weight: 500 },
+        sizePx: 13,
+        lineHeight: 1.6154,
+        trackingEm: 0,
+        openType: { palt: false, kern: true, tnum: true }
+      }
+    }
+  };
+
+  function makeRecommendedRoles(latinFamily, jaFamily, weights) {
+    return {
+      title: {
+        latin: { family: latinFamily, weight: weights.titleLat },
+        ja: { family: jaFamily, weight: weights.titleJa },
+        sizePx: 48,
+        lineHeight: 1.15,
+        trackingEm: -0.02,
+        openType: { palt: true, kern: true, tnum: false }
+      },
+      heading: {
+        latin: { family: latinFamily, weight: weights.headingLat },
+        ja: { family: jaFamily, weight: weights.headingJa },
+        sizePx: 28,
+        lineHeight: 1.35,
+        trackingEm: -0.015,
+        openType: { palt: true, kern: true, tnum: false }
+      },
+      body: {
+        latin: { family: latinFamily, weight: weights.bodyLat },
+        ja: { family: jaFamily, weight: weights.bodyJa },
+        sizePx: 16,
+        lineHeight: 1.75,
+        trackingEm: 0.01,
+        openType: { palt: false, kern: true, tnum: false }
+      },
+      caption: {
+        latin: { family: latinFamily, weight: weights.captionLat },
+        ja: { family: jaFamily, weight: weights.captionJa },
+        sizePx: 13,
+        lineHeight: 1.6154,
+        trackingEm: 0,
+        openType: { palt: false, kern: true, tnum: false }
+      },
+      meta: {
+        latin: { family: latinFamily, weight: weights.metaLat },
+        ja: { family: jaFamily, weight: weights.metaJa },
+        sizePx: 12,
+        lineHeight: 1.5,
+        trackingEm: 0.04,
+        openType: { palt: false, kern: true, tnum: true }
+      }
+    };
+  }
+
+  const PRESETS_RAW = [
+    {
+      id: 'original',
+      label: 'Original — Editorial Studio',
+      labelJa: 'Original — 現行 Editorial Studio',
+      category: 'original',
+      immutable: true,
+      description: 'Immutable baseline snapshot audited from apps/article-editor/index.html (06f571c).',
+      descriptionJa: 'apps/article-editor/index.html（06f571c）から監査・保存した変更不可の基準スナップショット。',
+      latinPair: 'Noto Sans JP / Inter Tight (meta)',
+      jaPair: 'Noto Sans JP',
+      roles: ORIGINAL_SNAPSHOT_RAW.roles
+    },
+    {
+      id: 'zen-kaku-current-latin',
+      label: 'Zen Kaku 300/500 (Current Latin)',
+      labelJa: 'Zen Kaku 300/500（現行欧文）',
+      category: 'comparison',
+      immutable: false,
+      description: 'Named comparison preserving current Editorial Latin faces & spacing, with Zen Kaku Gothic New body 300 / heading 500.',
+      descriptionJa: '現行の欧文と余白・サイズを保ったまま、和文を Zen Kaku Gothic New（本文 300 / 見出し 500）で比較する基準プリセット。',
+      latinPair: 'Noto Sans JP / Inter Tight (meta)',
+      jaPair: 'Zen Kaku Gothic New',
+      roles: {
+        title: {
+          latin: { family: 'Noto Sans JP', weight: 900 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 500 },
+          sizePx: 48,
+          lineHeight: 1.08,
+          trackingEm: -0.035,
+          openType: { palt: true, kern: true, tnum: false }
+        },
+        heading: {
+          latin: { family: 'Noto Sans JP', weight: 700 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 500 },
+          sizePx: 30,
+          lineHeight: 1.4,
+          trackingEm: -0.02,
+          openType: { palt: true, kern: true, tnum: false }
+        },
+        body: {
+          latin: { family: 'Noto Sans JP', weight: 400 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 300 },
+          sizePx: 16,
+          lineHeight: 1.75,
+          trackingEm: 0.01,
+          openType: { palt: false, kern: true, tnum: false }
+        },
+        caption: {
+          latin: { family: 'Noto Sans JP', weight: 400 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 300 },
+          sizePx: 13,
+          lineHeight: 1.6154,
+          trackingEm: 0,
+          openType: { palt: false, kern: true, tnum: false }
+        },
+        meta: {
+          latin: { family: 'Inter Tight', weight: 500 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 500 },
+          sizePx: 13,
+          lineHeight: 1.6154,
+          trackingEm: 0,
+          openType: { palt: false, kern: true, tnum: true }
+        }
+      }
+    },
+    {
+      id: 'technical-intelligence',
+      label: 'Technical Intelligence',
+      labelJa: 'Technical Intelligence',
+      category: 'gyan-recommended',
+      immutable: false,
+      description: 'IBM Plex Mono × IBM Plex Sans JP — cohesive engineering family pairing.',
+      descriptionJa: 'IBM Plex Mono × IBM Plex Sans JP。同じ IBM Plex 系で均整の取れた技術系ペア。',
+      latinPair: 'IBM Plex Mono',
+      jaPair: 'IBM Plex Sans JP',
+      roles: makeRecommendedRoles('IBM Plex Mono', 'IBM Plex Sans JP', {
+        titleLat: 600, titleJa: 600,
+        headingLat: 500, headingJa: 500,
+        bodyLat: 400, bodyJa: 400,
+        captionLat: 400, captionJa: 400,
+        metaLat: 400, metaJa: 400
+      })
+    },
+    {
+      id: 'swiss-minimal',
+      label: 'Swiss Minimal',
+      labelJa: 'Swiss Minimal',
+      category: 'gyan-recommended',
+      immutable: false,
+      description: 'Geist Mono × Zen Kaku Gothic New — crisp Swiss monospace with clean modern gothic.',
+      descriptionJa: 'Geist Mono × Zen Kaku Gothic New。シャープな等幅欧文と端正な角ゴシック。',
+      latinPair: 'Geist Mono',
+      jaPair: 'Zen Kaku Gothic New',
+      roles: makeRecommendedRoles('Geist Mono', 'Zen Kaku Gothic New', {
+        titleLat: 600, titleJa: 700,
+        headingLat: 500, headingJa: 500,
+        bodyLat: 400, bodyJa: 400,
+        captionLat: 400, captionJa: 400,
+        metaLat: 400, metaJa: 400
+      })
+    },
+    {
+      id: 'modern-geometry',
+      label: 'Modern Geometry',
+      labelJa: 'Modern Geometry',
+      category: 'gyan-recommended',
+      immutable: false,
+      description: 'JetBrains Mono × M PLUS 1 — crisp geometric coding mono and modern Japanese sans.',
+      descriptionJa: 'JetBrains Mono × M PLUS 1。幾何学的で視認性の高い現代的ペア。',
+      latinPair: 'JetBrains Mono',
+      jaPair: 'M PLUS 1',
+      roles: makeRecommendedRoles('JetBrains Mono', 'M PLUS 1', {
+        titleLat: 600, titleJa: 600,
+        headingLat: 500, headingJa: 500,
+        bodyLat: 400, bodyJa: 400,
+        captionLat: 400, captionJa: 400,
+        metaLat: 400, metaJa: 400
+      })
+    },
+    {
+      id: 'experimental-editorial',
+      label: 'Experimental Editorial',
+      labelJa: 'Experimental Editorial',
+      category: 'gyan-recommended',
+      immutable: false,
+      description: 'Space Mono × LINE Seed JP — expressive editorial contrast using real static weights (400 / 700).',
+      descriptionJa: 'Space Mono × LINE Seed JP。実在ウェイト（400 / 700）で組む個性的なエディトリアル表現。',
+      latinPair: 'Space Mono',
+      jaPair: 'LINE Seed JP',
+      roles: makeRecommendedRoles('Space Mono', 'LINE Seed JP', {
+        titleLat: 700, titleJa: 700,
+        headingLat: 700, headingJa: 700,
+        bodyLat: 400, bodyJa: 400,
+        captionLat: 400, captionJa: 400,
+        metaLat: 400, metaJa: 400
+      })
+    },
+    {
+      id: 'neutral-precision',
+      label: 'Neutral Precision',
+      labelJa: 'Neutral Precision',
+      category: 'gyan-recommended',
+      immutable: false,
+      description: 'Geist Mono × Noto Sans JP — reliable neutral precision with full weight axis.',
+      descriptionJa: 'Geist Mono × Noto Sans JP。広いウェイト軸を持つ中立で正確な組み合わせ。',
+      latinPair: 'Geist Mono',
+      jaPair: 'Noto Sans JP',
+      roles: makeRecommendedRoles('Geist Mono', 'Noto Sans JP', {
+        titleLat: 600, titleJa: 600,
+        headingLat: 500, headingJa: 500,
+        bodyLat: 400, bodyJa: 400,
+        captionLat: 400, captionJa: 400,
+        metaLat: 400, metaJa: 400
+      })
+    },
+    {
+      id: 'quiet-journal',
+      label: 'Quiet Journal',
+      labelJa: 'Quiet Journal',
+      category: 'gyan-recommended',
+      immutable: false,
+      description: 'IBM Plex Mono × Zen Kaku Gothic New — calm editorial weight hierarchy (500 / 400).',
+      descriptionJa: 'IBM Plex Mono × Zen Kaku Gothic New。控えめで静かな記事向けウェイト設計（500 / 400）。',
+      latinPair: 'IBM Plex Mono',
+      jaPair: 'Zen Kaku Gothic New',
+      roles: makeRecommendedRoles('IBM Plex Mono', 'Zen Kaku Gothic New', {
+        titleLat: 500, titleJa: 500,
+        headingLat: 400, headingJa: 400,
+        bodyLat: 400, bodyJa: 400,
+        captionLat: 400, captionJa: 400,
+        metaLat: 400, metaJa: 400
+      })
+    },
+    {
+      id: 'functional-clarity',
+      label: 'Functional Clarity',
+      labelJa: 'Functional Clarity',
+      category: 'gyan-recommended',
+      immutable: false,
+      description: 'JetBrains Mono × BIZ UDGothic — high-legibility universal design pairing (400 / 700).',
+      descriptionJa: 'JetBrains Mono × BIZ UDGothic。可読性と識別性を優先した UD ペア（400 / 700）。',
+      latinPair: 'JetBrains Mono',
+      jaPair: 'BIZ UDGothic',
+      roles: makeRecommendedRoles('JetBrains Mono', 'BIZ UDGothic', {
+        titleLat: 700, titleJa: 700,
+        headingLat: 700, headingJa: 700,
+        bodyLat: 400, bodyJa: 400,
+        captionLat: 400, captionJa: 400,
+        metaLat: 400, metaJa: 400
+      })
+    }
+  ];
+
+  const PRESET_MAP = new Map(PRESETS_RAW.map(p => [p.id, p]));
+
+  function clone(v) {
+    return v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+  }
+
+  function isPlainObject(v) {
+    return !!v && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  function isFiniteNum(v) {
+    return typeof v === 'number' && Number.isFinite(v);
+  }
+
+  function hasUnsafeCssChars(s) {
+    if (typeof s !== 'string') return false;
+    return /[{};<>]|url\s*\(|javascript:|expression\s*\(|@import/i.test(s);
+  }
+
+  function round4(n) {
+    return Number(n.toFixed(4));
+  }
+
+  function makeCompositeAlias(family, weight) {
+    return 'TK-Latin-' + family.replace(/[^A-Za-z0-9]/g, '') + '-w' + weight;
+  }
+
+  function getFontEntry(family) {
+    return FONT_MAP.get(family) || null;
+  }
+
+  function getOriginalSnapshot() {
+    return clone(ORIGINAL_SNAPSHOT_RAW);
+  }
+
+  function listFonts(options) {
+    const opts = isPlainObject(options) ? options : {};
+    const includePaid = !!opts.includePaidCandidates;
+    const script = opts.script;
+    return FONT_REGISTRY_RAW
+      .filter(f => (includePaid || f.selectable))
+      .filter(f => !script || f.script === script)
+      .map(clone);
+  }
+
+  function listPresets(options) {
+    const opts = isPlainObject(options) ? options : {};
+    const category = opts.category;
+    return PRESETS_RAW
+      .filter(p => !category || p.category === category)
+      .map(clone);
+  }
+
+  function validateScriptSpec(spec, path, errors) {
+    if (!isPlainObject(spec)) {
+      errors.push({ code: 'INVALID_SCRIPT_SPEC', path: path, message: path + ' must be an object.' });
+      return;
+    }
+    const keys = Object.keys(spec);
+    for (const k of keys) {
+      if (k !== 'family' && k !== 'weight') {
+        errors.push({ code: 'UNKNOWN_FIELD', path: path + '.' + k, message: 'Unexpected field: ' + k });
+      }
+    }
+    if (spec.family !== undefined) {
+      if (typeof spec.family !== 'string' || !spec.family.trim() || hasUnsafeCssChars(spec.family)) {
+        errors.push({ code: 'INVALID_FAMILY', path: path + '.family', message: 'Invalid or unsafe font family string.' });
+      } else {
+        const entry = getFontEntry(spec.family);
+        if (!entry) {
+          errors.push({ code: 'UNKNOWN_FAMILY', path: path + '.family', message: 'Font family is not in registry: ' + spec.family });
+        } else if (!entry.selectable) {
+          errors.push({ code: 'NON_SELECTABLE_FAMILY', path: path + '.family', message: 'Font family is reference-only (requires commercial license): ' + spec.family });
+        }
+      }
+    }
+    if (spec.weight !== undefined) {
+      if (!isFiniteNum(spec.weight) || !Number.isInteger(spec.weight) || spec.weight < 100 || spec.weight > 900) {
+        errors.push({ code: 'INVALID_WEIGHT', path: path + '.weight', message: 'Weight must be a finite integer between 100 and 900.' });
+      } else if (typeof spec.family === 'string') {
+        const entry = getFontEntry(spec.family);
+        if (entry && entry.selectable && !entry.weights.includes(spec.weight)) {
+          errors.push({
+            code: 'UNSUPPORTED_WEIGHT',
+            path: path + '.weight',
+            message: spec.family + ' does not support weight ' + spec.weight + ' (supported: ' + entry.weights.join(', ') + ').'
+          });
+        }
+      }
+    }
+  }
+
+  function validateRoleOverride(roleObj, roleName, errors) {
+    const base = 'typography.roles.' + roleName;
+    if (!isPlainObject(roleObj)) {
+      errors.push({ code: 'INVALID_ROLE', path: base, message: base + ' must be an object.' });
+      return;
+    }
+    const allowed = new Set(['latin', 'ja', 'sizePx', 'lineHeight', 'trackingEm', 'openType']);
+    for (const k of Object.keys(roleObj)) {
+      if (!allowed.has(k)) {
+        errors.push({ code: 'UNKNOWN_FIELD', path: base + '.' + k, message: 'Unexpected role field: ' + k });
+      }
+    }
+    if (roleObj.latin !== undefined) validateScriptSpec(roleObj.latin, base + '.latin', errors);
+    if (roleObj.ja !== undefined) validateScriptSpec(roleObj.ja, base + '.ja', errors);
+
+    if (roleObj.sizePx !== undefined) {
+      if (!isFiniteNum(roleObj.sizePx) || roleObj.sizePx <= 0) {
+        errors.push({ code: 'INVALID_SIZE', path: base + '.sizePx', message: 'sizePx must be a finite positive number.' });
+      } else if (roleObj.sizePx < LIMITS.sizePx.min || roleObj.sizePx > LIMITS.sizePx.max) {
+        errors.push({ code: 'OUT_OF_RANGE', path: base + '.sizePx', message: 'sizePx must be between ' + LIMITS.sizePx.min + ' and ' + LIMITS.sizePx.max + '.' });
+      }
+    }
+    if (roleObj.lineHeight !== undefined) {
+      if (!isFiniteNum(roleObj.lineHeight) || roleObj.lineHeight <= 0) {
+        errors.push({ code: 'INVALID_LINE_HEIGHT', path: base + '.lineHeight', message: 'lineHeight must be a finite positive number.' });
+      } else if (roleObj.lineHeight < LIMITS.lineHeight.min || roleObj.lineHeight > LIMITS.lineHeight.max) {
+        errors.push({ code: 'OUT_OF_RANGE', path: base + '.lineHeight', message: 'lineHeight must be between ' + LIMITS.lineHeight.min + ' and ' + LIMITS.lineHeight.max + '.' });
+      }
+    }
+    if (roleObj.trackingEm !== undefined) {
+      if (!isFiniteNum(roleObj.trackingEm)) {
+        errors.push({ code: 'INVALID_TRACKING', path: base + '.trackingEm', message: 'trackingEm must be a finite number.' });
+      } else if (roleObj.trackingEm < LIMITS.trackingEm.min || roleObj.trackingEm > LIMITS.trackingEm.max) {
+        errors.push({ code: 'OUT_OF_RANGE', path: base + '.trackingEm', message: 'trackingEm must be between ' + LIMITS.trackingEm.min + ' and ' + LIMITS.trackingEm.max + '.' });
+      }
+    }
+    if (roleObj.openType !== undefined) {
+      if (!isPlainObject(roleObj.openType)) {
+        errors.push({ code: 'INVALID_OPENTYPE', path: base + '.openType', message: 'openType must be an object of booleans.' });
+      } else {
+        for (const [fk, fv] of Object.entries(roleObj.openType)) {
+          if (!['palt', 'kern', 'tnum'].includes(fk) || typeof fv !== 'boolean') {
+            errors.push({ code: 'INVALID_OPENTYPE', path: base + '.openType.' + fk, message: 'openType flags must be palt/kern/tnum booleans.' });
+          }
+        }
+      }
+    }
+  }
+
+  function validate(doc) {
+    const errors = [];
+    const warnings = [];
+    if (!isPlainObject(doc)) {
+      return { ok: false, errors: [{ code: 'INVALID_DOCUMENT', path: '', message: 'Document must be a JSON object.' }], warnings };
+    }
+    if (doc.schemaVersion !== SCHEMA_VERSION) {
+      errors.push({
+        code: 'UNSUPPORTED_SCHEMA_VERSION',
+        path: 'schemaVersion',
+        message: 'Expected schemaVersion ' + SCHEMA_VERSION + ', got ' + String(doc.schemaVersion) + '.'
+      });
+    }
+    if (!isPlainObject(doc.typography)) {
+      errors.push({ code: 'MISSING_TYPOGRAPHY', path: 'typography', message: 'Missing required typography namespace object.' });
+      return { ok: false, errors, warnings };
+    }
+
+    const t = doc.typography;
+    if (t.presetId !== undefined) {
+      if (typeof t.presetId !== 'string' || hasUnsafeCssChars(t.presetId)) {
+        errors.push({ code: 'INVALID_PRESET_ID', path: 'typography.presetId', message: 'presetId must be a safe string.' });
+      } else if (!PRESET_MAP.has(t.presetId)) {
+        if (isPlainObject(t.effective)) {
+          warnings.push({ code: 'MISSING_PRESET_FALLBACK', path: 'typography.presetId', message: 'Preset "' + t.presetId + '" not found; effective snapshot is available.' });
+        } else {
+          errors.push({ code: 'UNKNOWN_PRESET', path: 'typography.presetId', message: 'Unknown presetId: ' + t.presetId });
+        }
+      }
+    }
+    if (t.mode !== undefined && !MODES.includes(t.mode)) {
+      errors.push({ code: 'INVALID_MODE', path: 'typography.mode', message: 'mode must be one of: ' + MODES.join(', ') });
+    }
+    if (t.roles !== undefined) {
+      if (!isPlainObject(t.roles)) {
+        errors.push({ code: 'INVALID_ROLES', path: 'typography.roles', message: 'typography.roles must be an object.' });
+      } else {
+        for (const [roleName, roleObj] of Object.entries(t.roles)) {
+          if (!ROLES.includes(roleName)) {
+            errors.push({ code: 'UNKNOWN_ROLE', path: 'typography.roles.' + roleName, message: 'Unknown role: ' + roleName });
+            continue;
+          }
+          validateRoleOverride(roleObj, roleName, errors);
+        }
+      }
+    }
+
+    // Validate weight compatibility after inheriting family from preset/original
+    if (errors.length === 0 && isPlainObject(t.roles)) {
+      const preset = (t.presetId && PRESET_MAP.get(t.presetId)) || PRESET_MAP.get('original');
+      for (const [roleName, roleObj] of Object.entries(t.roles)) {
+        const baseRole = (t.effective && isPlainObject(t.effective.roles) && t.effective.roles[roleName]) || preset.roles[roleName];
+        for (const scriptKey of ['latin', 'ja']) {
+          const ov = roleObj[scriptKey];
+          if (!ov || ov.weight === undefined) continue;
+          const fam = ov.family !== undefined ? ov.family : (baseRole && baseRole[scriptKey] ? baseRole[scriptKey].family : undefined);
+          const entry = getFontEntry(fam);
+          if (entry && entry.selectable && !entry.weights.includes(ov.weight)) {
+            errors.push({
+              code: 'UNSUPPORTED_WEIGHT',
+              path: 'typography.roles.' + roleName + '.' + scriptKey + '.weight',
+              message: fam + ' does not support weight ' + ov.weight + ' (supported: ' + entry.weights.join(', ') + ').'
+            });
+          }
+        }
+      }
+    }
+
+    // Unknown top-level namespaces are intentionally preserved (spec v1).
+    const preservedNamespaces = Object.keys(doc).filter(k => k !== 'schemaVersion' && k !== 'typography');
+    return { ok: errors.length === 0, errors, warnings, preservedNamespaces };
+  }
+
+  function mergeRole(base, patch) {
+    if (!isPlainObject(patch)) return clone(base);
+    const out = clone(base);
+    if (isPlainObject(patch.latin)) {
+      if (patch.latin.family !== undefined) out.latin.family = patch.latin.family;
+      if (patch.latin.weight !== undefined) out.latin.weight = patch.latin.weight;
+    }
+    if (isPlainObject(patch.ja)) {
+      if (patch.ja.family !== undefined) out.ja.family = patch.ja.family;
+      if (patch.ja.weight !== undefined) out.ja.weight = patch.ja.weight;
+    }
+    if (patch.sizePx !== undefined) out.sizePx = patch.sizePx;
+    if (patch.lineHeight !== undefined) out.lineHeight = patch.lineHeight;
+    if (patch.trackingEm !== undefined) out.trackingEm = patch.trackingEm;
+    if (isPlainObject(patch.openType)) {
+      out.openType = Object.assign({}, out.openType, patch.openType);
+    }
+    return out;
+  }
+
+  function resolve(doc, pageOverrides) {
+    const t = (isPlainObject(doc) && isPlainObject(doc.typography)) ? doc.typography : {};
+    const presetId = typeof t.presetId === 'string' && PRESET_MAP.has(t.presetId)
+      ? t.presetId
+      : (typeof t.presetId === 'string' ? t.presetId : 'original');
+    const mode = MODES.includes(t.mode) ? t.mode : 'full-pair';
+    const basePreset = ORIGINAL_SNAPSHOT_RAW;
+    const selectedPreset = PRESET_MAP.get(presetId) || null;
+    const effectiveFallback = (!selectedPreset && isPlainObject(t.effective) && isPlainObject(t.effective.roles))
+      ? t.effective.roles
+      : null;
+
+    const roles = {};
+    const requiredAssetsMap = new Map();
+    const compositePairsMap = new Map();
+
+    for (const roleName of ROLES) {
+      // 1. Base (original)
+      let current = clone(basePreset.roles[roleName]);
+      // 2. Selected preset (or saved effective fallback when preset was removed)
+      if (selectedPreset && selectedPreset.roles[roleName]) {
+        current = mergeRole(current, selectedPreset.roles[roleName]);
+      } else if (effectiveFallback && effectiveFallback[roleName]) {
+        current = mergeRole(current, effectiveFallback[roleName]);
+      }
+      // 3. Current Latin Locked holds Original Latin face & weight
+      if (mode === 'current-latin-locked') {
+        current.latin = clone(basePreset.roles[roleName].latin);
+      }
+      // 4. Explicit user overrides (undefined inherits, 0 applies)
+      if (isPlainObject(t.roles) && isPlainObject(t.roles[roleName])) {
+        const userPatch = clone(t.roles[roleName]);
+        if (mode === 'current-latin-locked' && userPatch.latin !== undefined) {
+          delete userPatch.latin;
+        }
+        current = mergeRole(current, userPatch);
+      }
+      // 5. Optional host pageOverrides (applied last)
+      if (isPlainObject(pageOverrides) && isPlainObject(pageOverrides[roleName])) {
+        current = mergeRole(current, pageOverrides[roleName]);
+      }
+
+      const lineHeightPx = round4(current.sizePx * current.lineHeight);
+      const latinEntry = getFontEntry(current.latin.family);
+      const jaEntry = getFontEntry(current.ja.family);
+      const needsComposite = current.latin.family !== current.ja.family &&
+        (current.latin.weight !== current.ja.weight || (latinEntry && latinEntry.script === 'ja'));
+      const compositeLatinAlias = needsComposite ? makeCompositeAlias(current.latin.family, current.latin.weight) : null;
+
+      if (latinEntry && latinEntry.selectable) {
+        requiredAssetsMap.set(current.latin.family + '@' + current.latin.weight, {
+          family: current.latin.family,
+          weight: current.latin.weight,
+          script: 'latin'
+        });
+      }
+      if (jaEntry && jaEntry.selectable) {
+        requiredAssetsMap.set(current.ja.family + '@' + current.ja.weight, {
+          family: current.ja.family,
+          weight: current.ja.weight,
+          script: 'ja'
+        });
+      }
+      if (needsComposite) {
+        const cKey = compositeLatinAlias + '->' + current.ja.weight;
+        compositePairsMap.set(cKey, {
+          alias: compositeLatinAlias,
+          latinFamily: current.latin.family,
+          latinWeight: current.latin.weight,
+          targetWeight: current.ja.weight
+        });
+      }
+
+      roles[roleName] = {
+        latin: {
+          family: current.latin.family,
+          weight: current.latin.weight,
+          fallbacks: latinEntry ? clone(latinEntry.fallbacks) : clone(DEFAULT_LATIN_SANS_FALLBACK)
+        },
+        ja: {
+          family: current.ja.family,
+          weight: current.ja.weight,
+          fallbacks: jaEntry ? clone(jaEntry.fallbacks) : clone(DEFAULT_JA_FALLBACK)
+        },
+        sizePx: current.sizePx,
+        lineHeight: current.lineHeight,
+        lineHeightPx: lineHeightPx,
+        trackingEm: current.trackingEm,
+        openType: clone(current.openType || { palt: false, kern: true, tnum: false }),
+        compositeLatinAlias: compositeLatinAlias
+      };
+    }
+
+    const requiredAssets = [...requiredAssetsMap.values()].sort((a, b) =>
+      a.family === b.family ? a.weight - b.weight : (a.family < b.family ? -1 : 1)
+    );
+    const compositePairs = [...compositePairsMap.values()].sort((a, b) =>
+      a.alias === b.alias ? a.targetWeight - b.targetWeight : (a.alias < b.alias ? -1 : 1)
+    );
+
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      presetId: presetId,
+      mode: mode,
+      roles: roles,
+      requiredAssets: requiredAssets,
+      compositePairs: compositePairs
+    };
+  }
+
+  function quoteFamily(name) {
+    return '"' + String(name).replace(/["\\]/g, '') + '"';
+  }
+
+  function buildRoleFontStack(role) {
+    const latinEntry = getFontEntry(role.latin.family);
+    const latinIsCJK = !!(latinEntry && latinEntry.script === 'ja');
+    const latinHead = role.compositeLatinAlias
+      ? quoteFamily(role.compositeLatinAlias)
+      : quoteFamily(role.latin.family);
+    const parts = [latinHead];
+    if (role.compositeLatinAlias && !latinIsCJK) {
+      parts.push(quoteFamily(role.latin.family));
+    }
+    if (role.ja.family !== role.latin.family) {
+      parts.push(quoteFamily(role.ja.family));
+    }
+    for (const fb of role.ja.fallbacks) {
+      if (!parts.includes(fb)) parts.push(fb);
+    }
+    return parts.join(', ');
+  }
+
+  function toCSS(resolved, options) {
+    const opts = isPlainObject(options) ? options : {};
+    const scope = opts.scope !== undefined ? opts.scope : '[data-tk-scope="preview"]';
+    if (typeof scope !== 'string' || !scope.trim() || hasUnsafeCssChars(scope)) {
+      throw new Error('Unsafe or invalid CSS scope selector.');
+    }
+    const cleanScope = scope.trim();
+    const lines = [];
+    lines.push('/* Generated by Typography Kit v' + KIT_VERSION + ' (scoped typography only; no color or layout rules) */');
+    lines.push(cleanScope + ' {');
+    lines.push('  font-synthesis: none;');
+    for (const roleName of ROLES) {
+      const r = resolved.roles[roleName];
+      const stack = buildRoleFontStack(r);
+      lines.push('  --tk-' + roleName + '-font: ' + stack + ';');
+      lines.push('  --tk-' + roleName + '-latin-font: ' + [quoteFamily(r.latin.family)].concat(r.latin.fallbacks).join(', ') + ';');
+      lines.push('  --tk-' + roleName + '-ja-font: ' + [quoteFamily(r.ja.family)].concat(r.ja.fallbacks).join(', ') + ';');
+      lines.push('  --tk-' + roleName + '-latin-weight: ' + r.latin.weight + ';');
+      lines.push('  --tk-' + roleName + '-ja-weight: ' + r.ja.weight + ';');
+      lines.push('  --tk-' + roleName + '-size: ' + r.sizePx + 'px;');
+      lines.push('  --tk-' + roleName + '-line-height: ' + r.lineHeight + ';');
+      lines.push('  --tk-' + roleName + '-line-height-px: ' + r.lineHeightPx + 'px;');
+      lines.push('  --tk-' + roleName + '-tracking: ' + r.trackingEm + 'em;');
+    }
+    lines.push('}');
+
+    for (const roleName of ROLES) {
+      const r = resolved.roles[roleName];
+      const feats = [];
+      if (r.openType && r.openType.palt) feats.push('"palt" 1');
+      const sel = cleanScope + ' [data-tk-role="' + roleName + '"]';
+      lines.push(sel + ' {');
+      lines.push('  font-family: var(--tk-' + roleName + '-font);');
+      lines.push('  font-weight: var(--tk-' + roleName + '-ja-weight);');
+      lines.push('  font-size: var(--tk-' + roleName + '-size);');
+      lines.push('  line-height: var(--tk-' + roleName + '-line-height);');
+      lines.push('  letter-spacing: var(--tk-' + roleName + '-tracking);');
+      lines.push('  font-kerning: ' + ((r.openType && r.openType.kern === false) ? 'none' : 'normal') + ';');
+      lines.push('  font-synthesis: none;');
+      if (feats.length) {
+        lines.push('  font-feature-settings: ' + feats.join(', ') + ';');
+      } else {
+        lines.push('  font-feature-settings: normal;');
+      }
+      if (r.openType && r.openType.tnum) {
+        lines.push('  font-variant-numeric: tabular-nums;');
+      } else {
+        lines.push('  font-variant-numeric: normal;');
+      }
+      lines.push('}');
+      lines.push(sel + ' [data-tk-script="latin"] {');
+      lines.push('  font-family: var(--tk-' + roleName + '-latin-font);');
+      lines.push('  font-weight: var(--tk-' + roleName + '-latin-weight);');
+      lines.push('}');
+      lines.push(sel + ' [data-tk-script="ja"] {');
+      lines.push('  font-family: var(--tk-' + roleName + '-ja-font);');
+      lines.push('  font-weight: var(--tk-' + roleName + '-ja-weight);');
+      lines.push('}');
+    }
+    return lines.join('\n');
+  }
+
+  function buildGoogleFontsURL(family, weights) {
+    const uniq = [...new Set(weights)].sort((a, b) => a - b);
+    const encoded = encodeURIComponent(family).replace(/%20/g, '+');
+    return 'https://fonts.googleapis.com/css2?family=' + encoded + ':wght@' + uniq.join(';') + '&display=swap';
+  }
+
+  function filterNonCJKRange(rangeText) {
+    const kept = [];
+    const tokens = String(rangeText || '').split(',');
+    for (const raw of tokens) {
+      const tok = raw.trim();
+      const m = /^U\+([0-9A-Fa-f]+)(?:-([0-9A-Fa-f]+))?$/.exec(tok);
+      if (!m) continue;
+      const start = parseInt(m[1], 16);
+      const end = m[2] ? parseInt(m[2], 16) : start;
+      if (start >= 0x2E80) continue;
+      if (end >= 0x2E80) {
+        kept.push('U+' + m[1].toUpperCase() + '-2E7F');
+      } else {
+        kept.push(tok);
+      }
+    }
+    return kept.join(', ');
+  }
+
+  function extractCompositeFontFaces(cssText, alias, targetWeight) {
+    const out = [];
+    const blocks = String(cssText || '').match(/@font-face\s*\{[^}]*\}/g) || [];
+    for (const block of blocks) {
+      const rangeMatch = block.match(/unicode-range\s*:\s*([^;]+);/i);
+      const srcMatch = block.match(/src\s*:\s*([^;]+);/i);
+      if (!srcMatch) continue;
+      let filteredRange = '';
+      if (rangeMatch) {
+        filteredRange = filterNonCJKRange(rangeMatch[1]);
+        if (!filteredRange) continue;
+      }
+      const lines = [
+        '@font-face {',
+        '  font-family: ' + quoteFamily(alias) + ';',
+        '  font-style: normal;',
+        '  font-weight: ' + targetWeight + ';',
+        '  font-display: swap;',
+        '  src: ' + srcMatch[1].trim() + ';'
+      ];
+      if (filteredRange) {
+        lines.push('  unicode-range: ' + filteredRange + ';');
+      }
+      lines.push('}');
+      out.push(lines.join('\n'));
+    }
+    return out.join('\n');
+  }
+
+  // Runtime cache for loaded font CSS & assets (never persisted into saved JSON)
+  const LOADED_LINKS = new Set();
+  const COMPOSITE_CSS_CACHE = new Map();
+
+  async function loadFonts(resolved, options) {
+    const opts = isPlainObject(options) ? options : {};
+    const doc = opts.doc || (typeof document !== 'undefined' ? document : null);
+    const fetchImpl = opts.fetchImpl || (typeof fetch === 'function' ? fetch.bind(typeof globalThis !== 'undefined' ? globalThis : window) : null);
+    const simulateFailure = !!opts.simulateFailure;
+    const timeoutMs = isFiniteNum(opts.timeoutMs) ? opts.timeoutMs : 12000;
+
+    const assets = Array.isArray(resolved && resolved.requiredAssets) ? resolved.requiredAssets : [];
+    const composites = Array.isArray(resolved && resolved.compositePairs) ? resolved.compositePairs : [];
+    const loaded = [];
+    const missing = [];
+    const errors = [];
+    const compositeAliases = [];
+
+    if (simulateFailure) {
+      for (const a of assets) {
+        missing.push(a.family + ' ' + a.weight);
+      }
+      return {
+        status: assets.length ? 'failed' : 'loaded',
+        loaded: [],
+        missing: missing,
+        fallbackActive: missing.length > 0,
+        compositeAliases: [],
+        errors: ['Simulated font load failure (offline fallback active).']
+      };
+    }
+
+    // Group weights per family so we request only needed weights once
+    const byFamily = new Map();
+    for (const a of assets) {
+      if (!byFamily.has(a.family)) byFamily.set(a.family, new Set());
+      byFamily.get(a.family).add(a.weight);
+    }
+
+    function withTimeout(promise, label) {
+      let timer;
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Timeout loading ' + label)), timeoutMs);
+        })
+      ]).finally(() => clearTimeout(timer));
+    }
+
+    // 1. Inject Google Fonts stylesheets only for uncached family@weight pairs
+    const head = doc && (doc.head || doc.documentElement);
+    const linkPromises = [];
+    for (const [family, wSet] of byFamily.entries()) {
+      for (const weight of [...wSet].sort((a, b) => a - b)) {
+        const key = family + '@' + weight;
+        if (LOADED_LINKS.has(key) || !head) continue;
+        const url = buildGoogleFontsURL(family, [weight]);
+        const p = new Promise(resolveLink => {
+          const link = doc.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = url;
+          link.setAttribute('data-tk-font', key);
+          let done = false;
+          const finish = ok => {
+            if (done) return;
+            done = true;
+            if (ok) LOADED_LINKS.add(key);
+            else errors.push('Stylesheet failed: ' + key);
+            resolveLink(ok);
+          };
+          link.onload = () => finish(true);
+          link.onerror = () => finish(false);
+          head.appendChild(link);
+        });
+        linkPromises.push(withTimeout(p, key).catch(err => {
+          errors.push(err.message);
+          return false;
+        }));
+      }
+    }
+    if (linkPromises.length) await Promise.all(linkPromises);
+
+    // 2. Build composite aliases so mixed Latin+JP runs get true independent weights
+    if (composites.length && fetchImpl) {
+      let compositeCssParts = [];
+      for (const c of composites) {
+        const cacheKey = c.alias + '->' + c.targetWeight;
+        compositeAliases.push(c.alias + ' (' + c.latinFamily + ' ' + c.latinWeight + ' @ ' + c.targetWeight + ')');
+        if (COMPOSITE_CSS_CACHE.has(cacheKey)) {
+          compositeCssParts.push(COMPOSITE_CSS_CACHE.get(cacheKey));
+          continue;
+        }
+        try {
+          const url = buildGoogleFontsURL(c.latinFamily, [c.latinWeight]);
+          const res = await withTimeout(fetchImpl(url), cacheKey);
+          if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 'error') + ' for ' + c.latinFamily + ' ' + c.latinWeight);
+          const cssText = await res.text();
+          const aliased = extractCompositeFontFaces(cssText, c.alias, c.targetWeight);
+          if (aliased) {
+            COMPOSITE_CSS_CACHE.set(cacheKey, aliased);
+            compositeCssParts.push(aliased);
+          } else {
+            errors.push('No @font-face extracted for ' + cacheKey);
+          }
+        } catch (err) {
+          errors.push('Composite alias failed (' + cacheKey + '): ' + err.message);
+        }
+      }
+      if (head && compositeCssParts.length) {
+        let styleEl = doc.querySelector('style[data-tk-composite]');
+        if (!styleEl) {
+          styleEl = doc.createElement('style');
+          styleEl.setAttribute('data-tk-composite', '1');
+          head.appendChild(styleEl);
+        }
+        styleEl.textContent = compositeCssParts.join('\n\n');
+      }
+    }
+
+    // 3. Verify faces via document.fonts.load when available
+    if (doc && doc.fonts && typeof doc.fonts.load === 'function') {
+      for (const a of assets) {
+        const label = a.family + ' ' + a.weight;
+        const sample = a.script === 'ja' ? 'あ永16' : 'Aa01';
+        try {
+          const faces = await withTimeout(doc.fonts.load(a.weight + ' 16px ' + quoteFamily(a.family), sample), label);
+          if (faces && faces.length > 0 && faces.some(f => f.status === 'loaded')) {
+            loaded.push(label);
+          } else {
+            missing.push(label);
+          }
+        } catch (err) {
+          missing.push(label);
+          errors.push('Face check failed (' + label + '): ' + err.message);
+        }
+      }
+      if (typeof doc.fonts.ready === 'object' && doc.fonts.ready) {
+        await doc.fonts.ready;
+      }
+    } else {
+      // Non-DOM or mock environment without FontFaceSet
+      for (const a of assets) {
+        const key = a.family + '@' + a.weight;
+        if (LOADED_LINKS.has(key) || !doc) loaded.push(a.family + ' ' + a.weight);
+        else missing.push(a.family + ' ' + a.weight);
+      }
+    }
+
+    const status = missing.length === 0
+      ? 'loaded'
+      : (loaded.length > 0 ? 'partial' : 'failed');
+
+    return {
+      status: status,
+      loaded: loaded,
+      missing: missing,
+      fallbackActive: missing.length > 0,
+      compositeAliases: compositeAliases,
+      errors: errors
+    };
+  }
+
+  function resetLoadCache() {
+    LOADED_LINKS.clear();
+    COMPOSITE_CSS_CACHE.clear();
+  }
+
+  return Object.freeze({
+    schemaVersion: SCHEMA_VERSION,
+    version: KIT_VERSION,
+    roles: ROLES,
+    modes: MODES,
+    limits: LIMITS,
+    getOriginalSnapshot,
+    listFonts,
+    listPresets,
+    validate,
+    resolve,
+    toCSS,
+    buildGoogleFontsURL,
+    extractCompositeFontFaces,
+    loadFonts,
+    resetLoadCache
+  });
+});
+
+/*</plugin:typography-kit>*/</script>
+
+<script>
+(function () {
+  'use strict';
+
+  const TK = window.TypographyKit;
+  if (!TK) {
+    document.getElementById('font-status-summary').textContent = 'TypographyKit plugin not loaded.';
+    return;
+  }
+
+  const STORAGE_KEY = 'tk-typography-studio-v1';
+  const I18N = {
+    ja: {
+      subtitle: 'Kit v1 · 単体ワークベンチ（サイト編集タブなし）',
+      modeTitle: 'ペアリングモード',
+      modeFull: 'Full Pair（推奨ペア）',
+      modeLocked: 'Current Latin Locked',
+      presetsTitle: 'プリセット',
+      resetOriginal: 'Original に戻す',
+      roleEditorTitle: 'ロール別調整',
+      resetRole: 'ロールを戻す',
+      latinLockNote: 'Current Latin Locked: 欧文ファミリー・ウェイトは Original に固定されています。',
+      latinFamily: '欧文ファミリー',
+      jaFamily: '和文ファミリー',
+      weight: 'ウェイト',
+      setTrackZero: '字間 → 0em',
+      statusTitle: 'フォント読み込み状態',
+      retryFonts: '再確認',
+      persistenceTitle: '保存・JSON 入出力',
+      openIO: 'JSON 入出力',
+      downloadJSON: 'JSON 保存',
+      viewAll: 'すべて',
+      viewHeadline: '大見出し・尺度',
+      viewListing: '記事一覧',
+      viewArticle: '記事詳細',
+      effectiveTitle: '実効値（解決結果）',
+      close: '閉じる',
+      applyJSON: '検証して読み込み',
+      copyJSON: 'コピー',
+      loading: 'フォントを読み込み中…',
+      loaded: '読み込み完了',
+      partial: '一部未読み込み（フォールバック使用中）',
+      failed: '読み込み失敗（フォールバック使用中）',
+      missing: '未取得:',
+      aliases: '混植別名:',
+      preserved: '保持中の別名前空間:',
+      none: 'なし',
+      copied: 'JSON をコピーしました。',
+      imported: 'JSON を検証して反映しました。',
+      resetDone: 'typography のみ Original に戻しました（別名前空間・テーマは保持）。',
+      roleResetDone: '選択ロールの上書きを解除しました。',
+      catOriginal: '基準（不変）',
+      catComparison: '比較用',
+      catRecommended: 'Gyan 推奨'
+    },
+    en: {
+      subtitle: 'Kit v1 · Standalone workbench (no site editor tabs)',
+      modeTitle: 'Pairing Mode',
+      modeFull: 'Full Pair',
+      modeLocked: 'Current Latin Locked',
+      presetsTitle: 'Presets',
+      resetOriginal: 'Reset to Original',
+      roleEditorTitle: 'Per-Role Override',
+      resetRole: 'Reset Role',
+      latinLockNote: 'Current Latin Locked: Latin family & weight stay pinned to Original.',
+      latinFamily: 'Latin Family',
+      jaFamily: 'Japanese Family',
+      weight: 'Weight',
+      setTrackZero: 'tracking → 0em',
+      statusTitle: 'Font Load Status',
+      retryFonts: 'Reload',
+      persistenceTitle: 'Persistence & JSON',
+      openIO: 'Import / Export JSON',
+      downloadJSON: 'Download JSON',
+      viewAll: 'All',
+      viewHeadline: 'Headline & Scale',
+      viewListing: 'Listing',
+      viewArticle: 'Article Detail',
+      effectiveTitle: 'Effective Values (Resolved)',
+      close: 'Close',
+      applyJSON: 'Validate & Import',
+      copyJSON: 'Copy',
+      loading: 'Loading fonts…',
+      loaded: 'Loaded',
+      partial: 'Partial load (fallback active)',
+      failed: 'Load failed (fallback active)',
+      missing: 'Missing:',
+      aliases: 'Composite:',
+      preserved: 'Preserved namespaces:',
+      none: 'none',
+      copied: 'JSON copied to clipboard.',
+      imported: 'JSON validated and applied.',
+      resetDone: 'Reset typography to Original (sibling namespaces & UI prefs preserved).',
+      roleResetDone: 'Cleared override for selected role.',
+      catOriginal: 'baseline',
+      catComparison: 'comparison',
+      catRecommended: 'Gyan Rec'
+    }
+  };
+
+  let lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'ja';
+  let activeRole = 'body';
+  let activeView = 'all';
+  let loadSeq = 0;
+
+  const SPECIMENS = JSON.parse(document.getElementById('specimens-data').textContent);
+  const SELECTABLE_FONTS = TK.listFonts();
+  const PRESETS = TK.listPresets();
+
+  function defaultDoc() {
+    return {
+      schemaVersion: 1,
+      typography: {
+        presetId: 'original',
+        mode: 'full-pair',
+        roles: {}
+      }
+    };
+  }
+
+  function loadStoredDoc() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultDoc();
+      const parsed = JSON.parse(raw);
+      const v = TK.validate(parsed);
+      if (!v.ok) return defaultDoc();
+      return parsed;
+    } catch (e) {
+      return defaultDoc();
+    }
+  }
+
+  let stateDoc = loadStoredDoc();
+  if (!stateDoc.typography.roles || typeof stateDoc.typography.roles !== 'object') {
+    stateDoc.typography.roles = {};
+  }
+  let lastResolved = TK.resolve(stateDoc);
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || I18N.ja[key] || key;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function persist() {
+    const resolved = TK.resolve(stateDoc);
+    stateDoc.typography.effective = {
+      roles: JSON.parse(JSON.stringify(resolved.roles))
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateDoc));
+    } catch (e) {
+      // Ignore storage quota errors cleanly
+    }
+    return resolved;
+  }
+
+  function siblingKeys() {
+    return Object.keys(stateDoc).filter(k => k !== 'schemaVersion' && k !== 'typography');
+  }
+
+  function hasCustomOverrides() {
+    const r = stateDoc.typography.roles;
+    if (!r || typeof r !== 'object') return false;
+    return Object.keys(r).some(k => r[k] && Object.keys(r[k]).length > 0);
+  }
+
+  function flashInline(msg, kind) {
+    const el = document.getElementById('inline-msg');
+    el.hidden = false;
+    el.className = 'json-msg ' + (kind || 'ok');
+    el.textContent = msg;
+  }
+
+  function renderSpecimens() {
+    const box = document.getElementById('specimens-container');
+    const headlineHtml =
+      '<section class="pv-block" data-section="headline">' +
+        '<p class="pv-label">01 / Headline &amp; Mixed Display</p>' +
+        '<div class="sp-headline">' +
+          '<p class="sp-meta" data-tk-role="meta">' + esc(SPECIMENS.headline.meta) + '</p>' +
+          '<h2 data-tk-role="title">' + esc(SPECIMENS.headline.title) + '</h2>' +
+          '<p class="sp-caption" data-tk-role="caption">' + esc(SPECIMENS.headline.caption) + '</p>' +
+        '</div>' +
+      '</section>';
+
+    const listingCards = SPECIMENS.listing.map(item =>
+      '<article class="sp-card">' +
+        '<p class="sp-meta" data-tk-role="meta">' + esc(item.meta) + '</p>' +
+        '<h3 data-tk-role="heading">' + esc(item.title) + '</h3>' +
+        '<p data-tk-role="body">' + esc(item.excerpt) + '</p>' +
+      '</article>'
+    ).join('');
+    const listingHtml =
+      '<section class="pv-block" data-section="listing">' +
+        '<p class="pv-label">02 / Article Listing (3-Column Fixed Grid)</p>' +
+        '<div class="sp-listing">' + listingCards + '</div>' +
+      '</section>';
+
+    const art = SPECIMENS.article;
+    const articleHtml =
+      '<section class="pv-block" data-section="article">' +
+        '<p class="pv-label">03 / Long-Form Article Detail</p>' +
+        '<article class="sp-article">' +
+          '<p class="sp-meta" data-tk-role="meta">' + esc(art.meta) + '</p>' +
+          '<h2 data-tk-role="title">' + esc(art.title) + '</h2>' +
+          '<h3 data-tk-role="heading">' + esc(art.h2_1) + '</h3>' +
+          '<p data-tk-role="body">' + esc(art.p1) + '</p>' +
+          '<p data-tk-role="body">' + esc(art.p2) + '</p>' +
+          '<blockquote>' +
+            '<p data-tk-role="heading">' + esc(art.blockquote) + '</p>' +
+            '<p class="sp-meta" data-tk-role="meta">' + esc(art.blockquoteMeta) + '</p>' +
+          '</blockquote>' +
+          '<h3 data-tk-role="heading">' + esc(art.h3_1) + '</h3>' +
+          '<p data-tk-role="body">' + esc(art.p3) + '</p>' +
+          '<figure class="sp-figure">' +
+            '<figcaption class="sp-caption" data-tk-role="caption">' + esc(art.caption) + '</figcaption>' +
+          '</figure>' +
+        '</article>' +
+      '</section>';
+
+    const scaleRows = SPECIMENS.scale.map(row =>
+      '<tr>' +
+        '<td class="role-col" data-scale-meta="' + esc(row.role) + '">' +
+          '<strong>' + esc(row.label) + '</strong><span>—</span>' +
+        '</td>' +
+        '<td><p class="sp-scale-sample" data-tk-role="' + esc(row.role) + '">' + esc(row.sample) + '</p></td>' +
+      '</tr>'
+    ).join('');
+    const scaleHtml =
+      '<section class="pv-block" data-section="headline">' +
+        '<p class="pv-label">04 / Role Scale Matrix</p>' +
+        '<table class="sp-scale-table">' + scaleRows + '</table>' +
+      '</section>';
+
+    box.innerHTML = headlineHtml + listingHtml + articleHtml + scaleHtml;
+  }
+
+  function applyViewFilter() {
+    document.querySelectorAll('.pv-bar [data-view]').forEach(btn => {
+      const on = btn.dataset.view === activeView;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('#specimens-container .pv-block').forEach(sec => {
+      sec.hidden = activeView !== 'all' && sec.dataset.section !== activeView;
+    });
+  }
+
+  function catLabel(cat) {
+    if (cat === 'original') return t('catOriginal');
+    if (cat === 'comparison') return t('catComparison');
+    return t('catRecommended');
+  }
+
+  function renderPresets() {
+    const list = document.getElementById('preset-list');
+    list.innerHTML = PRESETS.map(p => {
+      const active = stateDoc.typography.presetId === p.id;
+      const name = lang === 'ja' ? p.labelJa : p.label;
+      return '<button type="button" class="preset-btn' + (active ? ' active' : '') + '" data-preset="' + esc(p.id) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+        '<span class="p-top"><span class="p-name">' + esc(name) + '</span><span class="p-cat">' + esc(catLabel(p.category)) + '</span></span>' +
+        '<span class="p-pair">' + esc(p.latinPair) + ' × ' + esc(p.jaPair) + '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderRoleTabs() {
+    const el = document.getElementById('role-tabs');
+    el.innerHTML = TK.roles.map(r => {
+      const on = r === activeRole;
+      return '<button type="button" role="tab" data-role-tab="' + esc(r) + '" aria-selected="' + (on ? 'true' : 'false') + '" class="' + (on ? 'active' : '') + '">' + esc(r) + '</button>';
+    }).join('');
+  }
+
+  function fillWeightSelect(selectEl, family, currentWeight) {
+    const entry = SELECTABLE_FONTS.find(f => f.family === family);
+    const weights = entry ? entry.weights : [400];
+    selectEl.innerHTML = weights.map(w => '<option value="' + w + '">' + w + '</option>').join('');
+    selectEl.value = weights.includes(currentWeight) ? String(currentWeight) : String(weights[0]);
+  }
+
+  function renderRoleEditor(resolved) {
+    const r = resolved.roles[activeRole];
+    const locked = resolved.mode === 'current-latin-locked';
+    document.getElementById('latin-lock-note').hidden = !locked;
+
+    const selLatFam = document.getElementById('sel-latin-family');
+    const selLatW = document.getElementById('sel-latin-weight');
+    const selJaFam = document.getElementById('sel-ja-family');
+    const selJaW = document.getElementById('sel-ja-weight');
+
+    if (!selLatFam.options.length) {
+      selLatFam.innerHTML = SELECTABLE_FONTS.map(f => '<option value="' + esc(f.family) + '">' + esc(f.family) + '</option>').join('');
+      selJaFam.innerHTML = SELECTABLE_FONTS.map(f => '<option value="' + esc(f.family) + '">' + esc(f.family) + '</option>').join('');
+    }
+    selLatFam.value = r.latin.family;
+    fillWeightSelect(selLatW, r.latin.family, r.latin.weight);
+    selLatFam.disabled = locked;
+    selLatW.disabled = locked;
+
+    selJaFam.value = r.ja.family;
+    fillWeightSelect(selJaW, r.ja.family, r.ja.weight);
+
+    document.getElementById('inp-size').value = String(r.sizePx);
+    document.getElementById('inp-lh').value = String(r.lineHeight);
+    document.getElementById('out-lh-px').textContent = r.lineHeightPx + 'px';
+    document.getElementById('inp-track').value = String(r.trackingEm);
+  }
+
+  function renderEffective(resolved) {
+    document.getElementById('badge-preset').textContent = resolved.presetId;
+    document.getElementById('badge-custom').hidden = !hasCustomOverrides();
+    document.getElementById('badge-mode').textContent = resolved.mode;
+
+    document.getElementById('mode-full').classList.toggle('active', resolved.mode === 'full-pair');
+    document.getElementById('mode-full').setAttribute('aria-pressed', resolved.mode === 'full-pair' ? 'true' : 'false');
+    document.getElementById('mode-locked').classList.toggle('active', resolved.mode === 'current-latin-locked');
+    document.getElementById('mode-locked').setAttribute('aria-pressed', resolved.mode === 'current-latin-locked' ? 'true' : 'false');
+
+    const tbody = document.querySelector('#effective-table tbody');
+    tbody.innerHTML = TK.roles.map(roleName => {
+      const r = resolved.roles[roleName];
+      const cell = document.querySelector('[data-scale-meta="' + roleName + '"] span');
+      if (cell) {
+        cell.textContent = r.latin.family + ' ' + r.latin.weight + ' / ' + r.ja.family + ' ' + r.ja.weight + ' · ' + r.sizePx + 'px / ' + r.lineHeightPx + 'px · ' + r.trackingEm + 'em';
+      }
+      return '<tr>' +
+        '<td><strong>' + esc(roleName) + '</strong></td>' +
+        '<td>' + esc(r.latin.family + ' ' + r.latin.weight) + '</td>' +
+        '<td>' + esc(r.ja.family + ' ' + r.ja.weight) + '</td>' +
+        '<td>' + esc(r.sizePx + 'px') + '</td>' +
+        '<td>' + esc(r.lineHeight + ' (' + r.lineHeightPx + 'px)') + '</td>' +
+        '<td>' + esc(r.trackingEm + 'em') + '</td>' +
+        '<td>' + esc(r.compositeLatinAlias || '—') + '</td>' +
+      '</tr>';
+    }).join('');
+
+    const ns = siblingKeys();
+    document.getElementById('preserved-ns-hint').textContent = t('preserved') + ' ' + (ns.length ? ns.join(', ') : t('none'));
+  }
+
+  function renderI18n() {
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+    document.getElementById('btn-lang').textContent = lang === 'ja' ? 'EN' : 'JA';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    const th = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    document.getElementById('btn-theme').textContent = th === 'dark' ? 'Light' : 'Dark';
+  }
+
+  async function refreshFontLoad(resolved) {
+    const seq = ++loadSeq;
+    const box = document.getElementById('font-status-box');
+    const summary = document.getElementById('font-status-summary');
+    const detail = document.getElementById('font-status-detail');
+    box.className = 'status-box';
+    box.dataset.status = 'loading';
+    summary.textContent = t('loading');
+    detail.textContent = '';
+
+    const result = await TK.loadFonts(resolved);
+    if (seq !== loadSeq) return;
+    box.className = 'status-box ' + result.status;
+    box.dataset.status = result.status;
+    summary.textContent = t(result.status) + ' (' + result.loaded.length + '/' + (result.loaded.length + result.missing.length) + ')';
+    const parts = [];
+    if (result.loaded.length) parts.push('OK: ' + result.loaded.join(', '));
+    if (result.missing.length) parts.push(t('missing') + ' ' + result.missing.join(', '));
+    if (result.compositeAliases.length) parts.push(t('aliases') + ' ' + result.compositeAliases.join(', '));
+    detail.textContent = parts.join(' | ');
+  }
+
+  function renderAll(triggerLoad) {
+    const resolved = persist();
+    lastResolved = resolved;
+    const css = TK.toCSS(resolved, { scope: '[data-tk-scope="preview"]' });
+    document.getElementById('tk-preview-style').textContent = css;
+    renderI18n();
+    renderPresets();
+    renderRoleTabs();
+    renderRoleEditor(resolved);
+    renderEffective(resolved);
+    applyViewFilter();
+    if (triggerLoad !== false) {
+      refreshFontLoad(resolved);
+    }
+  }
+
+  function ensureRolePatch(roleName) {
+    if (!stateDoc.typography.roles || typeof stateDoc.typography.roles !== 'object') {
+      stateDoc.typography.roles = {};
+    }
+    if (!stateDoc.typography.roles[roleName]) {
+      stateDoc.typography.roles[roleName] = {};
+    }
+    return stateDoc.typography.roles[roleName];
+  }
+
+  function bindEvents() {
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      lang = lang === 'ja' ? 'en' : 'ja';
+      try {
+        localStorage.setItem('tk-studio-lang', lang);
+        document.cookie = 'tk_studio_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax';
+      } catch (e) {}
+      renderAll(false);
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      document.documentElement.style.colorScheme = next;
+      try { localStorage.setItem('tk-studio-theme', next); } catch (e) {}
+      renderI18n();
+    });
+
+    document.getElementById('mode-full').addEventListener('click', () => {
+      stateDoc.typography.mode = 'full-pair';
+      renderAll(true);
+    });
+    document.getElementById('mode-locked').addEventListener('click', () => {
+      stateDoc.typography.mode = 'current-latin-locked';
+      renderAll(true);
+    });
+
+    document.getElementById('preset-list').addEventListener('click', e => {
+      const btn = e.target.closest('[data-preset]');
+      if (!btn) return;
+      stateDoc.typography.presetId = btn.dataset.preset;
+      stateDoc.typography.roles = {};
+      renderAll(true);
+    });
+
+    document.getElementById('btn-reset-original').addEventListener('click', () => {
+      // Preserve unrelated sibling namespaces and UI preferences
+      stateDoc.typography = {
+        presetId: 'original',
+        mode: 'full-pair',
+        roles: {}
+      };
+      renderAll(true);
+      flashInline(t('resetDone'), 'ok');
+    });
+
+    document.getElementById('role-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('[data-role-tab]');
+      if (!btn) return;
+      activeRole = btn.dataset.roleTab;
+      renderRoleTabs();
+      renderRoleEditor(lastResolved);
+    });
+
+    document.getElementById('btn-reset-role').addEventListener('click', () => {
+      if (stateDoc.typography.roles && stateDoc.typography.roles[activeRole]) {
+        delete stateDoc.typography.roles[activeRole];
+      }
+      renderAll(true);
+      flashInline(t('roleResetDone'), 'ok');
+    });
+
+    document.getElementById('sel-latin-family').addEventListener('change', e => {
+      const fam = e.target.value;
+      const entry = SELECTABLE_FONTS.find(f => f.family === fam);
+      const curW = lastResolved.roles[activeRole].latin.weight;
+      const nextW = entry && entry.weights.includes(curW) ? curW : (entry && entry.weights.includes(400) ? 400 : entry.weights[0]);
+      const p = ensureRolePatch(activeRole);
+      p.latin = { family: fam, weight: nextW };
+      renderAll(true);
+    });
+
+    document.getElementById('sel-latin-weight').addEventListener('change', e => {
+      const w = Number(e.target.value);
+      const fam = lastResolved.roles[activeRole].latin.family;
+      const p = ensureRolePatch(activeRole);
+      p.latin = { family: fam, weight: w };
+      renderAll(true);
+    });
+
+    document.getElementById('sel-ja-family').addEventListener('change', e => {
+      const fam = e.target.value;
+      const entry = SELECTABLE_FONTS.find(f => f.family === fam);
+      const curW = lastResolved.roles[activeRole].ja.weight;
+      const nextW = entry && entry.weights.includes(curW) ? curW : (entry && entry.weights.includes(400) ? 400 : entry.weights[0]);
+      const p = ensureRolePatch(activeRole);
+      p.ja = { family: fam, weight: nextW };
+      renderAll(true);
+    });
+
+    document.getElementById('sel-ja-weight').addEventListener('change', e => {
+      const w = Number(e.target.value);
+      const fam = lastResolved.roles[activeRole].ja.family;
+      const p = ensureRolePatch(activeRole);
+      p.ja = { family: fam, weight: w };
+      renderAll(true);
+    });
+
+    document.getElementById('inp-size').addEventListener('change', e => {
+      const v = Number(e.target.value);
+      if (!Number.isFinite(v) || v < TK.limits.sizePx.min || v > TK.limits.sizePx.max) {
+        e.target.value = String(lastResolved.roles[activeRole].sizePx);
+        return;
+      }
+      ensureRolePatch(activeRole).sizePx = v;
+      renderAll(false);
+    });
+
+    document.getElementById('inp-lh').addEventListener('change', e => {
+      const v = Number(e.target.value);
+      if (!Number.isFinite(v) || v < TK.limits.lineHeight.min || v > TK.limits.lineHeight.max) {
+        e.target.value = String(lastResolved.roles[activeRole].lineHeight);
+        return;
+      }
+      ensureRolePatch(activeRole).lineHeight = v;
+      renderAll(false);
+    });
+
+    document.getElementById('inp-track').addEventListener('change', e => {
+      const v = Number(e.target.value);
+      if (!Number.isFinite(v) || v < TK.limits.trackingEm.min || v > TK.limits.trackingEm.max) {
+        e.target.value = String(lastResolved.roles[activeRole].trackingEm);
+        return;
+      }
+      ensureRolePatch(activeRole).trackingEm = v;
+      renderAll(false);
+    });
+
+    document.getElementById('btn-track-zero').addEventListener('click', () => {
+      ensureRolePatch(activeRole).trackingEm = 0;
+      renderAll(false);
+    });
+
+    document.getElementById('btn-retry-fonts').addEventListener('click', () => {
+      refreshFontLoad(lastResolved);
+    });
+
+    document.querySelectorAll('.pv-bar [data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeView = btn.dataset.view;
+        applyViewFilter();
+      });
+    });
+
+    // JSON Import/Export modal
+    const dlg = document.getElementById('io-dialog');
+    const ioText = document.getElementById('io-text');
+    const dlgMsg = document.getElementById('dlg-msg');
+
+    function setDlgMsg(msg, kind) {
+      dlgMsg.hidden = false;
+      dlgMsg.className = 'json-msg ' + (kind || 'ok');
+      dlgMsg.textContent = msg;
+    }
+
+    document.getElementById('btn-open-io').addEventListener('click', () => {
+      persist();
+      ioText.value = JSON.stringify(stateDoc, null, 2);
+      dlgMsg.hidden = true;
+      dlg.showModal();
+    });
+
+    document.getElementById('btn-close-io').addEventListener('click', () => dlg.close());
+
+    document.getElementById('btn-copy-json').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(ioText.value);
+        setDlgMsg(t('copied'), 'ok');
+      } catch (e) {
+        setDlgMsg('Clipboard unavailable.', 'err');
+      }
+    });
+
+    document.getElementById('btn-apply-json').addEventListener('click', () => {
+      let parsed;
+      try {
+        parsed = JSON.parse(ioText.value);
+      } catch (err) {
+        setDlgMsg('Invalid JSON: ' + err.message, 'err');
+        return;
+      }
+      const res = TK.validate(parsed);
+      if (!res.ok) {
+        const msg = res.errors.map(e => e.code + ' (' + e.path + '): ' + e.message).join(' / ');
+        setDlgMsg(msg, 'err');
+        return;
+      }
+      // Atomic replace after full validation; unrelated namespaces preserved
+      stateDoc = parsed;
+      if (!stateDoc.typography.roles || typeof stateDoc.typography.roles !== 'object') {
+        stateDoc.typography.roles = {};
+      }
+      renderAll(true);
+      setDlgMsg(t('imported'), 'ok');
+      flashInline(t('imported'), 'ok');
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      persist();
+      const blob = new Blob([JSON.stringify(stateDoc, null, 2) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'typography-studio-config.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  // Expose minimal read-only inspection API for tests & debugging
+  window.TypographyStudio = Object.freeze({
+    version: '1.0.0',
+    storageKey: STORAGE_KEY,
+    getState: () => JSON.parse(JSON.stringify(stateDoc)),
+    getResolved: () => JSON.parse(JSON.stringify(lastResolved))
+  });
+
+  renderSpecimens();
+  bindEvents();
+  renderAll(true);
+})();
+</script>
+</body>
+</html>

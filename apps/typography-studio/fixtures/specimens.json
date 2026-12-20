@@ -1,0 +1,45 @@
+{
+  "fixtureVersion": 1,
+  "note": "Fixed mixed-language specimens for Typography Studio. Content and margins stay identical across preset comparisons.",
+  "headline": {
+    "meta": "EDITION 014 / 2026-12-20 · ZÜRICH & TOKYO",
+    "title": "文字組みの設計と秩序。Swiss Typography & Japanese Rhythm",
+    "caption": "混合組版テスト — Latin Mono × Japanese Sans / 16px × 1.75 = 28px · café, naïve, résumé, über, diseño"
+  },
+  "listing": [
+    {
+      "meta": "2026-12-20 · TYPOGRAPHY · 07 MIN",
+      "title": "等幅欧文と和文ゴシックの光学的バランス（Optical Weight）",
+      "excerpt": "IBM Plex Mono や Geist Mono の 400 と、和文の 300 / 400 を並べたときの黒み（Ink Density）と字面の高さを固定原稿で検証します。"
+    },
+    {
+      "meta": "2026-12-18 · GRID SYSTEM · 09 MIN",
+      "title": "行長 em 指定と 28px ベースライン——日本語記事の設計メモ",
+      "excerpt": "35em（約35文字）の本文列に対し、行高 1.75 を掛けるとちょうど 28px。数字・単位・記号が混在してもリズムが崩れない条件を整理します。"
+    },
+    {
+      "meta": "2026-12-12 · DESIGN OPS · 05 MIN",
+      "title": "Design Token v1 と Kit 分離：色・形・余白を混ぜない理由",
+      "excerpt": "Typography Kit は文字の定義だけを所有し、margin・padding・color を変更しない。将来の Website Design Studio へそのまま渡す前提です。"
+    }
+  ],
+  "article": {
+    "meta": "TYPOGRAPHY STUDY / 2026-12-20 / 編集部 · READ 08 MIN",
+    "title": "会わない設計、迷わない組版——Mixed-Script Editorial Specimen",
+    "h2_1": "01 / 混植テキストにおける欧文と和文の密度差",
+    "p1": "日本語の本文に欧文の等幅書体を混ぜるとき、問題になりやすいのはウェイト（太さ）と x-height の差です。たとえば 16px × 1.75 = 28px の行送りで「café」「naïve」「résumé」「Zürich」「über」「diseño」のようなアクセント付きラテン文字と、漢字・ひらがな・カタカナ・約物（、。「」『』・——）が同じ行に並ぶと、書体の骨格の違いがすぐに表れます。",
+    "p2": "数値や日付は表やメタデータで桁が揃うことが重要です：2026-12-20、123,456.78%、1440×900px、390×844px、APCA Lc 75、WCAG 4.5:1。また、合成ボールド（synthetic bold）に頼らず、各書体が実在して持つウェイトだけを読み込むことで、画面と印刷の印象を安定させます。",
+    "blockquote": "良い組版とは、装飾を増やすことではなく、読み手が文字を意識せずに内容の秩序へ入れる状態を作ることである。",
+    "blockquoteMeta": "— REFERENCE NOTE · INTERNATIONAL TYPOGRAPHIC STYLE",
+    "h3_1": "約物・括弧・英語フレーズの折り返し確認",
+    "p3": "「設計の正本は 1 か所に置く」——これが共通ルールです。長い英語の識別子（typography-kit-v1 / current-latin-locked）や丸括弧（例：16px、1.75倍、0em）、ダッシュ記号が文末に来たときの改行位置、段落間の余白が変わらないこと、見出し前後の空き（heading gap）が自然に保たれていることを同じ画面で確認します。",
+    "caption": "図 01 — 固定見本（margin・padding・color はプリセット変更で一切変化しない）。16px × 1.75 = 28px / 2026-12-20"
+  },
+  "scale": [
+    { "role": "title", "label": "title", "sample": "構造と秩序 / Swiss Grid 2026" },
+    { "role": "heading", "label": "heading", "sample": "02 / 混植の見出しと余白バランス（400 / 500 / 700）" },
+    { "role": "body", "label": "body", "sample": "本文サンプル：日本語と English Mono が混ざる段落で 16px × 1.75 = 28px、café・Zürich・123,456.78% の見え方を比較する。「」『』・——。" },
+    { "role": "caption", "label": "caption", "sample": "図版キャプション：実測値とフォールバック状態をそのまま確認できる小さな説明文。2026-12-20" },
+    { "role": "meta", "label": "meta", "sample": "META / 2026-12-20 · v1.0.0 · 1440×900px · READ 08 MIN" }
+  ]
+}

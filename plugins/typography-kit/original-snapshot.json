@@ -1,0 +1,735 @@
+{
+  "id": "original-editorial-v1",
+  "version": "1.0.0",
+  "immutable": true,
+  "capturedAt": "2026-12-20T22:47:00+09:00",
+  "capturedBy": "gemini (Antigravity)",
+  "source": {
+    "repository": "azmok/design-catalog",
+    "path": "apps/article-editor/index.html",
+    "commit": "06f571c320ac2e8280b568aeb7aeefce53666d24",
+    "fontStylesheet": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap"
+  },
+  "stacks": {
+    "--jp": "\"Noto Sans JP\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",Meiryo,system-ui,sans-serif",
+    "--lat": "\"Inter Tight\",\"Noto Sans JP\",\"Hiragino Sans\",Arial,system-ui,sans-serif",
+    "--mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+  },
+  "roles": {
+    "title": {
+      "latin": {
+        "family": "Noto Sans JP",
+        "weight": 900
+      },
+      "ja": {
+        "family": "Noto Sans JP",
+        "weight": 900
+      },
+      "sizePx": 48,
+      "lineHeight": 1.08,
+      "trackingEm": -0.035,
+      "openType": {
+        "palt": true,
+        "kern": true,
+        "tnum": false
+      },
+      "sourceSelector": ".hero h1 (uses clamp(40px, 6.6vw, 84px) and round(up, 1.08em, 14px); .mark uses Inter Tight 800)"
+    },
+    "heading": {
+      "latin": {
+        "family": "Noto Sans JP",
+        "weight": 700
+      },
+      "ja": {
+        "family": "Noto Sans JP",
+        "weight": 700
+      },
+      "sizePx": 30,
+      "lineHeight": 1.4,
+      "trackingEm": -0.02,
+      "openType": {
+        "palt": true,
+        "kern": true,
+        "tnum": false
+      },
+      "sourceSelector": ".prose h2 (30px / 42px = 1.4)"
+    },
+    "body": {
+      "latin": {
+        "family": "Noto Sans JP",
+        "weight": 400
+      },
+      "ja": {
+        "family": "Noto Sans JP",
+        "weight": 400
+      },
+      "sizePx": 16,
+      "lineHeight": 1.75,
+      "trackingEm": 0.01,
+      "openType": {
+        "palt": false,
+        "kern": true,
+        "tnum": false
+      },
+      "sourceSelector": "body, .prose p (16px / 28px = 1.75)"
+    },
+    "caption": {
+      "latin": {
+        "family": "Noto Sans JP",
+        "weight": 400
+      },
+      "ja": {
+        "family": "Noto Sans JP",
+        "weight": 400
+      },
+      "sizePx": 13,
+      "lineHeight": 1.6154,
+      "trackingEm": 0,
+      "openType": {
+        "palt": false,
+        "kern": true,
+        "tnum": false
+      },
+      "sourceSelector": "figcaption (13px / 21px ≈ 1.6154)"
+    },
+    "meta": {
+      "latin": {
+        "family": "Inter Tight",
+        "weight": 500
+      },
+      "ja": {
+        "family": "Noto Sans JP",
+        "weight": 500
+      },
+      "sizePx": 13,
+      "lineHeight": 1.6154,
+      "trackingEm": 0,
+      "openType": {
+        "palt": false,
+        "kern": true,
+        "tnum": true
+      },
+      "sourceSelector": ".hmeta dt (Inter Tight 500, 13px/21px); .hmeta dd (700, 14px/21px, tabular-nums)"
+    }
+  },
+  "openTypeContext": {
+    "body": "font-kerning: normal; line-break: strict; overflow-wrap: anywhere",
+    "headingsAndLead": "font-feature-settings: \"palt\"",
+    "metaAndTables": "font-variant-numeric: tabular-nums"
+  },
+  "responsiveAnchors": [
+    {
+      "viewport": 320,
+      "measureEm": 35,
+      "bodyPx": 14,
+      "baselinePx": 22
+    },
+    {
+      "viewport": 390,
+      "measureEm": 35,
+      "bodyPx": 14.5,
+      "baselinePx": 24
+    },
+    {
+      "viewport": 768,
+      "measureEm": 35,
+      "bodyPx": 16,
+      "baselinePx": 28
+    },
+    {
+      "viewport": 820,
+      "measureEm": 35,
+      "bodyPx": 16,
+      "baselinePx": 28
+    },
+    {
+      "viewport": 1024,
+      "measureEm": 35,
+      "bodyPx": 16,
+      "baselinePx": 28
+    },
+    {
+      "viewport": 1180,
+      "measureEm": 35,
+      "bodyPx": 16,
+      "baselinePx": 28
+    },
+    {
+      "viewport": 1440,
+      "measureEm": 35,
+      "bodyPx": 18,
+      "baselinePx": 32
+    }
+  ],
+  "spacingContextFixture": {
+    "note": "Stored as fixture reference only. Typography Kit does NOT emit margin, padding, gap, or layout rules.",
+    "baselinePx": 28,
+    "halfLinePx": 14,
+    "gutterPx": 28,
+    "measureEm": 35,
+    "h2Margin": "112px 0 28px",
+    "h3Margin": "56px 0 14px",
+    "pMargin": "0 0 28px",
+    "captionMarginTop": "14px"
+  },
+  "auditObservations": [
+    "Baseline Chromium 1440/1024/768/390 loaded Inter Tight (400..800) and Noto Sans JP (400..900) cleanly.",
+    "In 390px baseline capture (apps/article-editor/index.html, unmodified), .hmeta overlaps .poster in the hero band. Recorded as pre-existing baseline evidence only."
+  ],
+  "baselineScreenshots": {
+    "390": "ai-brains/projects/design-catalog/handoff/reports/2026-12-20-gemini-typography-studio-shots/baseline-article-editor-390.png",
+    "768": "ai-brains/projects/design-catalog/handoff/reports/2026-12-20-gemini-typography-studio-shots/baseline-article-editor-768.png",
+    "1024": "ai-brains/projects/design-catalog/handoff/reports/2026-12-20-gemini-typography-studio-shots/baseline-article-editor-1024.png",
+    "1440": "ai-brains/projects/design-catalog/handoff/reports/2026-12-20-gemini-typography-studio-shots/baseline-article-editor-1440.png"
+  },
+  "liveMeasured": {
+    "390": {
+      "rootVars": {
+        "--fs": "14.5px",
+        "--B": "24px",
+        "--b": "12px",
+        "--G": "16px",
+        "--ls": "0.0000em",
+        "--jp": "\"Noto Sans JP\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",Meiryo,system-ui,sans-serif",
+        "--lat": "\"Inter Tight\",\"Noto Sans JP\",\"Hiragino Sans\",Arial,system-ui,sans-serif",
+        "--mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
+        "--h2-line": "48px",
+        "--h3-line": "24px"
+      },
+      "roles": {
+        "mark": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "800",
+          "fontSize": "21.9994px",
+          "lineHeight": "28px",
+          "letterSpacing": "-0.659982px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "title_h1": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "900",
+          "fontSize": "39.9997px",
+          "lineHeight": "56px",
+          "letterSpacing": "-1.39999px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "lead": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "500",
+          "fontSize": "19.9998px",
+          "lineHeight": "28px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "24px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "meta_dt": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "500",
+          "fontSize": "13.0007px",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "meta_dd": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "13.9998px",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "tabular-nums",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "heading_h2": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "30.0005px",
+          "lineHeight": "48px",
+          "letterSpacing": "-0.60001px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "107px",
+          "marginBottom": "24px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "heading_h3": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "19.9998px",
+          "lineHeight": "24px",
+          "letterSpacing": "-0.199998px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "59px",
+          "marginBottom": "12px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "body_p": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14.5px",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "24px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "caption": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "13.0007px",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "12px",
+          "marginBottom": "0px",
+          "color": "rgb(91, 100, 102)"
+        }
+      },
+      "loadedFonts": [
+        "Inter Tight:400",
+        "Inter Tight:500",
+        "Inter Tight:600",
+        "Inter Tight:700",
+        "Inter Tight:800",
+        "Noto Sans JP:400",
+        "Noto Sans JP:500",
+        "Noto Sans JP:600",
+        "Noto Sans JP:700",
+        "Noto Sans JP:800",
+        "Noto Sans JP:900"
+      ]
+    },
+    "768": {
+      "rootVars": {
+        "--fs": "16px",
+        "--B": "28px",
+        "--b": "14px",
+        "--G": "28px",
+        "--ls": "0.0100em",
+        "--jp": "\"Noto Sans JP\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",Meiryo,system-ui,sans-serif",
+        "--lat": "\"Inter Tight\",\"Noto Sans JP\",\"Hiragino Sans\",Arial,system-ui,sans-serif",
+        "--mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
+        "--h2-line": "42px",
+        "--h3-line": "28px"
+      },
+      "roles": {
+        "mark": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "800",
+          "fontSize": "22px",
+          "lineHeight": "28px",
+          "letterSpacing": "-0.66px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "title_h1": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "900",
+          "fontSize": "50.688px",
+          "lineHeight": "56px",
+          "letterSpacing": "-1.77408px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "lead": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "500",
+          "fontSize": "20px",
+          "lineHeight": "28px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "28px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "meta_dt": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "500",
+          "fontSize": "13px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "meta_dd": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "14px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "tabular-nums",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "heading_h2": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "30px",
+          "lineHeight": "42px",
+          "letterSpacing": "-0.6px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "112px",
+          "marginBottom": "28px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "heading_h3": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "20px",
+          "lineHeight": "28px",
+          "letterSpacing": "-0.2px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "63px",
+          "marginBottom": "14px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "body_p": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "16px",
+          "lineHeight": "28px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "28px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "caption": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "13px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "14px",
+          "marginBottom": "0px",
+          "color": "rgb(91, 100, 102)"
+        }
+      },
+      "loadedFonts": [
+        "Inter Tight:400",
+        "Inter Tight:500",
+        "Inter Tight:600",
+        "Inter Tight:700",
+        "Inter Tight:800",
+        "Noto Sans JP:400",
+        "Noto Sans JP:500",
+        "Noto Sans JP:600",
+        "Noto Sans JP:700",
+        "Noto Sans JP:800",
+        "Noto Sans JP:900"
+      ]
+    },
+    "1024": {
+      "rootVars": {
+        "--fs": "16px",
+        "--B": "28px",
+        "--b": "14px",
+        "--G": "28px",
+        "--ls": "0.0100em",
+        "--jp": "\"Noto Sans JP\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",Meiryo,system-ui,sans-serif",
+        "--lat": "\"Inter Tight\",\"Noto Sans JP\",\"Hiragino Sans\",Arial,system-ui,sans-serif",
+        "--mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
+        "--h2-line": "42px",
+        "--h3-line": "28px"
+      },
+      "roles": {
+        "mark": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "800",
+          "fontSize": "22px",
+          "lineHeight": "28px",
+          "letterSpacing": "-0.66px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "title_h1": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "900",
+          "fontSize": "67.584px",
+          "lineHeight": "84px",
+          "letterSpacing": "-2.36544px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "lead": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "500",
+          "fontSize": "20px",
+          "lineHeight": "28px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "28px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "meta_dt": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "500",
+          "fontSize": "13px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "meta_dd": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "14px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "tabular-nums",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "heading_h2": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "30px",
+          "lineHeight": "42px",
+          "letterSpacing": "-0.6px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "112px",
+          "marginBottom": "28px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "heading_h3": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "20px",
+          "lineHeight": "28px",
+          "letterSpacing": "-0.2px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "63.016px",
+          "marginBottom": "14px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "body_p": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "16px",
+          "lineHeight": "28px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "28px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "caption": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "13px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "14px",
+          "marginBottom": "0px",
+          "color": "rgb(91, 100, 102)"
+        }
+      },
+      "loadedFonts": [
+        "Inter Tight:400",
+        "Inter Tight:500",
+        "Inter Tight:600",
+        "Inter Tight:700",
+        "Inter Tight:800",
+        "Noto Sans JP:400",
+        "Noto Sans JP:500",
+        "Noto Sans JP:600",
+        "Noto Sans JP:700",
+        "Noto Sans JP:800",
+        "Noto Sans JP:900"
+      ]
+    },
+    "1440": {
+      "rootVars": {
+        "--fs": "18px",
+        "--B": "32px",
+        "--b": "16px",
+        "--G": "28px",
+        "--ls": "0.0100em",
+        "--jp": "\"Noto Sans JP\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",Meiryo,system-ui,sans-serif",
+        "--lat": "\"Inter Tight\",\"Noto Sans JP\",\"Hiragino Sans\",Arial,system-ui,sans-serif",
+        "--mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
+        "--h2-line": "48px",
+        "--h3-line": "32px"
+      },
+      "roles": {
+        "mark": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "800",
+          "fontSize": "23.6412px",
+          "lineHeight": "28px",
+          "letterSpacing": "-0.709236px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "title_h1": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "900",
+          "fontSize": "90.2682px",
+          "lineHeight": "98px",
+          "letterSpacing": "-3.15939px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "lead": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "500",
+          "fontSize": "21.492px",
+          "lineHeight": "28px",
+          "letterSpacing": "0.18px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "32px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "meta_dt": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "500",
+          "fontSize": "13.9698px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.18px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "meta_dd": {
+          "fontFamily": "\"Inter Tight\", \"Noto Sans JP\", \"Hiragino Sans\", Arial, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "15.0444px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.18px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "tabular-nums",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "heading_h2": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "32.238px",
+          "lineHeight": "48px",
+          "letterSpacing": "-0.64476px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "128px",
+          "marginBottom": "32px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "heading_h3": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "700",
+          "fontSize": "21.492px",
+          "lineHeight": "32px",
+          "letterSpacing": "-0.21492px",
+          "fontFeatureSettings": "\"palt\"",
+          "fontVariantNumeric": "normal",
+          "marginTop": "71px",
+          "marginBottom": "16px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "body_p": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "18px",
+          "lineHeight": "32px",
+          "letterSpacing": "0.18px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "0px",
+          "marginBottom": "32px",
+          "color": "rgb(17, 17, 17)"
+        },
+        "caption": {
+          "fontFamily": "\"Noto Sans JP\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, system-ui, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "13.9698px",
+          "lineHeight": "21px",
+          "letterSpacing": "0.18px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "marginTop": "16px",
+          "marginBottom": "0px",
+          "color": "rgb(91, 100, 102)"
+        }
+      },
+      "loadedFonts": [
+        "Inter Tight:400",
+        "Inter Tight:500",
+        "Inter Tight:600",
+        "Inter Tight:700",
+        "Inter Tight:800",
+        "Noto Sans JP:400",
+        "Noto Sans JP:500",
+        "Noto Sans JP:600",
+        "Noto Sans JP:700",
+        "Noto Sans JP:800",
+        "Noto Sans JP:900"
+      ]
+    }
+  }
+}

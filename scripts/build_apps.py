@@ -22,11 +22,13 @@ PLUGIN_FILES = {
     'texture-kit': 'plugins/texture-kit/texture.js',
     'poster-kit': 'plugins/poster-kit/poster.js',
     'color-area': 'plugins/color-kit/core/area-editor.js',
+    'typography-kit': 'plugins/typography-kit/typography-kit.js',
 }
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
     'apps/article-editor/index.html': ['table-fit'],
     'apps/color-studio/index.html': ['texture-kit', 'poster-kit', 'color-area'],
+    'apps/typography-studio/index.html': ['typography-kit'],
 }
 
 def read(rel):
