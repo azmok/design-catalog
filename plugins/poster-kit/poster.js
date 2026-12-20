@@ -427,10 +427,8 @@
     const lo = rgb(m[0]).map(v => v / 255), hi = rgb(m[1]).map(v => v / 255);
     let b = `<defs><filter id="${p}-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
       ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${lo[i].toFixed(3)} ${hi[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
-    b += text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
-    b += text(30, 128, 'JOURNAL · HERO IMAGE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 });
-    b += `<image href="${src}" x="0" y="${o.amount == null ? 0 : 145}" width="${W}" height="${o.amount == null ? H : Math.min(620,390+o.amount*700)}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
-    b += text(30, 800, 'MONOTONE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 }) + text(570, 800, '12/26', { size: 13, weight: 700, fill: c.ink, family: MONO, anchor: 'end' });
+    /* 画像だけ（あずま 2026-12-20：上と下の文字は消す）。横いっぱい・縦横とも中央（meet）。16:9 なら上下に地が残り、記事では 16:9 の枠で切り出す */
+    b += `<image href="${src}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
     b += grainLayer(p, 'film', 0.35);
     return frame(p, b, g);
   }
