@@ -2640,13 +2640,21 @@ function syncHero(){sgcsHero=heroDefault?{...heroDefault,...heroSettings[heroTyp
 const sgcsSafeBg=v=&gt;/^(url\(&quot;data:image\/svg\+xml,|(?:repeating-)?(?:linear|radial)-gradient\()/.test(v)&amp;&amp;!/[&lt;&gt;]|javascript:|expression\(/i.test(v);
 const SGCS_TEXT=':scope&gt;.wrap .crumb ol,:scope&gt;.wrap hgroup h1,:scope&gt;.wrap hgroup p,:scope&gt;.wrap .hmeta,:scope&gt;.wrap .sample';
 (()=&gt;{const st=document.createElement('style');st.id='sgcs-hero-css';st.textContent='.hero.sgcs-art{background:transparent!important;position:relative;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--B)*3 + var(--sgcs-art-zone,0px))}.hero.sgcs-art&gt;.wrap{position:relative;z-index:1}.hero.sgcs-art .poster{display:none!important}.hero.sgcs-art .crumb,.hero.sgcs-art .crumb ol{background:transparent}.sgcs-hero-art{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}.sgcs-art-in{position:absolute;transform-origin:50% 50%}.sgcs-art-in&gt;svg{display:block;width:100%!important;height:100%!important;max-height:none!important}.hero.sgcs-two .crumb ol,.hero.sgcs-two hgroup h1,.hero.sgcs-two hgroup p,.hero.sgcs-two .hmeta,.hero.sgcs-two .sample{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat;caret-color:var(--ink)}.hero.sgcs-two h1 span{-webkit-text-fill-color:var(--sgcs-hero-accent,var(--or))}.sgcs-poster-media img[data-art=picture]{aspect-ratio:3/2;object-fit:contain;width:100%}.sgcs-poster-media video[data-art]{object-fit:contain}';document.head.append(st)})();
+// 横長の写真の型：「位置を指定」の既定は、題と説明の下に本文の幅いっぱい・この縦横比の枠で置き、画像は枠の中で縦横とも中央（あずま 2026-12-20）
+const SGCS_WIDE={'hero-photo':9/16};
 function sgcsArtGeom(hero){
  const W=hero.clientWidth;if(!W||!sgcsHero)return null;
- const h=sgcsHero,d=h.def||{},narrow=W&lt;1000,place=h.mode==='place';
+ const h=sgcsHero,d=h.def||{},narrow=W&lt;1000,place=h.mode==='place',wide=place&amp;&amp;SGCS_WIDE[heroType];
  hero.classList.toggle('sgcs-art-placed',place);
- hero.classList.toggle('sgcs-art-stacked',place&amp;&amp;narrow);
+ hero.classList.toggle('sgcs-art-stacked',place&amp;&amp;(narrow||!!wide));
  let bw,bh,left,top,tx,ty,scale;
- if(place){
+ if(wide){
+  const hr=hero.getBoundingClientRect(),wrap=hero.querySelector(':scope&gt;.wrap').getBoundingClientRect(),gap=narrow?14:24;
+  bw=wrap.width;bh=bw*wide;left=wrap.left-hr.left;top=wrap.bottom-hr.top+gap;
+  hero.style.setProperty('--sgcs-art-zone',Math.ceil(bh+gap)+'px');
+  tx=(+h.x||0)-(+d.x||0);ty=(+h.y||0)-(+d.y||0);
+  scale=(+h.s||100)/(+d.s||100);
+ }else if(place){
   const hr=hero.getBoundingClientRect(),wrap=hero.querySelector(':scope&gt;.wrap').getBoundingClientRect();
   const gap=narrow?14:0;
   const width=narrow?Math.min(wrap.width,460):wrap.width*.38;
@@ -2667,18 +2675,18 @@ function sgcsArtGeom(hero){
   ty=narrow?(+h.y||0)-(+d.y||0):(+h.y||0);
   scale=narrow?(+h.s||100)/(+d.s||100):(+h.s||100)/100;
  }
- return {W,H:hero.clientHeight,bw,bh,left,top,tx,ty,r:+h.r||0,s:scale,place};
+ return {W,H:hero.clientHeight,bw,bh,left,top,tx,ty,r:+h.r||0,s:scale,place,oc:!place||!!wide,par:wide?'xMidYMid slice':'xMidYMid meet'};
 }
 function sgcsHeroArt(){const hero=document.querySelector('header.hero');if(!hero)return;let box=hero.querySelector(':scope&gt;.sgcs-hero-art');const on=!!(sgcsPosterSVG&amp;&amp;sgcsLastP&amp;&amp;sgcsHero);hero.classList.toggle('sgcs-art',on);
  if(!on){box?.remove();sgcsArtKey='';hero.classList.remove('sgcs-two','sgcs-art-placed','sgcs-art-stacked');for(const k of ['--sgcs-art-zone','--sgcs-on-band'])hero.style.removeProperty(k);for(const el of hero.querySelectorAll(SGCS_TEXT))for(const k of ['backgroundImage','backgroundSize','backgroundPosition'])el.style[k]='';return}
  if(!box){box=document.createElement('div');box.className='sgcs-hero-art';box.setAttribute('aria-hidden','true');box.innerHTML='&lt;div class=&quot;sgcs-art-in&quot;&gt;&lt;/div&gt;';hero.prepend(box)}
- const inn=box.firstElementChild;if(sgcsArtKey!==sgcsPosterSVG){sgcsArtKey=sgcsPosterSVG;inn.innerHTML=sgcsPosterSVG;const sv=inn.querySelector('svg');if(sv){sv.removeAttribute('width');sv.removeAttribute('height');sv.removeAttribute('role');sv.removeAttribute('aria-label');sv.setAttribute('aria-hidden','true');sv.setAttribute('preserveAspectRatio','xMidYMid meet')}}
- const g=sgcsArtGeom(hero);if(!g)return;Object.assign(inn.style,{left:g.left+'px',top:g.top+'px',width:g.bw+'px',height:g.bh+'px',transformOrigin:g.place?'100% 0':'50% 50%',transform:'translate('+g.tx+'px,'+g.ty+'px) rotate('+g.r+'deg) scale('+g.s+')'});sgcsTone(hero,g)}
+ const inn=box.firstElementChild;if(sgcsArtKey!==sgcsPosterSVG){sgcsArtKey=sgcsPosterSVG;inn.innerHTML=sgcsPosterSVG;const sv=inn.querySelector('svg');if(sv){sv.removeAttribute('width');sv.removeAttribute('height');sv.removeAttribute('role');sv.removeAttribute('aria-label');sv.setAttribute('aria-hidden','true');}}
+ const g=sgcsArtGeom(hero);if(!g)return;inn.querySelector('svg')?.setAttribute('preserveAspectRatio',g.par);Object.assign(inn.style,{left:g.left+'px',top:g.top+'px',width:g.bw+'px',height:g.bh+'px',transformOrigin:g.oc?'50% 50%':'100% 0',transform:'translate('+g.tx+'px,'+g.ty+'px) rotate('+g.r+'deg) scale('+g.s+')'});sgcsTone(hero,g)}
 // 2色の画像：紙の上に絵を同じ位置で描き、明るさで白（暗い所）と黒（明るい所）に分ける
 function sgcsToneImage(g,paper,ink){const v=parseInt(ink.slice(1),16),ic=[v&gt;&gt;16&amp;255,v&gt;&gt;8&amp;255,v&amp;255].map(x=&gt;(x/255).toFixed(3)),tab=i=&gt;Array.from({length:20},(_,k)=&gt;k&lt;10?'1':ic[i]).join(' ');
  const inner=sgcsArtKey.replace(/^&lt;svg[^&gt;]*&gt;/,'').replace(/&lt;\/svg&gt;\s*$/,'');
  return '&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; width=&quot;'+g.W+'&quot; height=&quot;'+g.H+'&quot; viewBox=&quot;0 0 '+g.W+' '+g.H+'&quot;&gt;&lt;defs&gt;&lt;filter id=&quot;sgtone&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;100%&quot; height=&quot;100%&quot; color-interpolation-filters=&quot;sRGB&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;5&quot;/&gt;&lt;feColorMatrix type=&quot;matrix&quot; values=&quot;0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1&quot;/&gt;&lt;feComponentTransfer&gt;&lt;feFuncR type=&quot;discrete&quot; tableValues=&quot;'+tab(0)+'&quot;/&gt;&lt;feFuncG type=&quot;discrete&quot; tableValues=&quot;'+tab(1)+'&quot;/&gt;&lt;feFuncB type=&quot;discrete&quot; tableValues=&quot;'+tab(2)+'&quot;/&gt;&lt;/feComponentTransfer&gt;&lt;/filter&gt;&lt;/defs&gt;'+
-  '&lt;g filter=&quot;url(#sgtone)&quot;&gt;&lt;rect width=&quot;'+g.W+'&quot; height=&quot;'+g.H+'&quot; fill=&quot;'+paper+'&quot;/&gt;&lt;g transform=&quot;translate('+(g.left+(g.place?g.bw:g.bw/2)+g.tx)+' '+(g.top+(g.place?0:g.bh/2)+g.ty)+') rotate('+g.r+') scale('+g.s+')&quot;&gt;&lt;svg x=&quot;'+(g.place?-g.bw:-g.bw/2)+'&quot; y=&quot;'+(g.place?0:-g.bh/2)+'&quot; width=&quot;'+g.bw+'&quot; height=&quot;'+g.bh+'&quot; viewBox=&quot;0 0 600 840&quot; preserveAspectRatio=&quot;none&quot; overflow=&quot;hidden&quot;&gt;'+inner+'&lt;/svg&gt;&lt;/g&gt;&lt;/g&gt;&lt;/svg&gt;'}
+  '&lt;g filter=&quot;url(#sgtone)&quot;&gt;&lt;rect width=&quot;'+g.W+'&quot; height=&quot;'+g.H+'&quot; fill=&quot;'+paper+'&quot;/&gt;&lt;g transform=&quot;translate('+(g.left+(g.oc?g.bw/2:g.bw)+g.tx)+' '+(g.top+(g.oc?g.bh/2:0)+g.ty)+') rotate('+g.r+') scale('+g.s+')&quot;&gt;&lt;svg x=&quot;'+(g.oc?-g.bw/2:-g.bw)+'&quot; y=&quot;'+(g.oc?-g.bh/2:0)+'&quot; width=&quot;'+g.bw+'&quot; height=&quot;'+g.bh+'&quot; viewBox=&quot;0 0 600 840&quot; preserveAspectRatio=&quot;'+(g.oc&amp;&amp;g.place?'xMidYMid slice':'none')+'&quot; overflow=&quot;hidden&quot;&gt;'+inner+'&lt;/svg&gt;&lt;/g&gt;&lt;/g&gt;&lt;/svg&gt;'}
 function sgcsTone(hero,g){const p=sgcsLastP,h=sgcsHero,els=[...hero.querySelectorAll(SGCS_TEXT)];
  if(h.tone==='dark'||h.tone==='light'){hero.classList.remove('sgcs-two');hero.style.setProperty('--sgcs-on-band',h.tone==='dark'?p.foreground:'#FFFFFF');for(const el of els)for(const k of ['backgroundImage','backgroundSize','backgroundPosition'])el.style[k]='';return}
  hero.style.setProperty('--sgcs-on-band',p.foreground);const svg=sgcsToneImage(g,p.background,p.foreground);
@@ -3282,10 +3290,8 @@ AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels()})
     const lo = rgb(m[0]).map(v => v / 255), hi = rgb(m[1]).map(v => v / 255);
     let b = `<defs><filter id="${p}-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>` +
       ['R', 'G', 'B'].map((ch, i) => `<feFunc${ch} type="table" tableValues="${lo[i].toFixed(3)} ${hi[i].toFixed(3)}"/>`).join('') + `</feComponentTransfer></filter></defs>`;
-    b += text(30, 92, 'NOE SHIFTICA', { size: 64, weight: 900, fill: c.ink, ls: -2, fit: 540 });
-    b += text(30, 128, 'JOURNAL · HERO IMAGE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 });
-    b += `<image href="${src}" x="0" y="${o.amount == null ? 0 : 145}" width="${W}" height="${o.amount == null ? H : Math.min(620,390+o.amount*700)}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
-    b += text(30, 800, 'MONOTONE', { size: 13, weight: 700, fill: c.ink, family: MONO, ls: 1.2 }) + text(570, 800, '12/26', { size: 13, weight: 700, fill: c.ink, family: MONO, anchor: 'end' });
+    /* 画像だけ（あずま 2026-12-20：上と下の文字は消す）。横いっぱい・縦横とも中央（meet）。16:9 なら上下に地が残り、記事では 16:9 の枠で切り出す */
+    b += `<image href="${src}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-mono)"/>`;
     b += grainLayer(p, 'film', 0.35);
     return frame(p, b, g);
   }

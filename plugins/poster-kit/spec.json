@@ -42,7 +42,7 @@
     "reeded": "heavily blurred blobs displaced by a 24px sawtooth map (fluted glass)",
     "collage": "canvas halftone portrait, vivid card, knockout giant word, torn edge, dust",
     "duotone": "grayscale photo mapped to dark-accent / accent / paper",
-    "hero-photo": "article hero image (photo.hero) mapped to the primary darkest->lightest step (options.mono; fallback: primary mixed toward black/white), fitted without cropping (meet); transparent ground when bare",
+    "hero-photo": "article hero image (photo.hero) mapped to the primary darkest->lightest step (options.mono; fallback: primary mixed toward black/white), image only (no text), full width, centered both ways, fitted without cropping (meet); transparent ground when bare",
     "plain-photo": "photo.plain as the only art, grayscale mapped to dark-accent / accent / paper (same as duotone), fitted without cropping, with original transparency"
   },
   "options": {

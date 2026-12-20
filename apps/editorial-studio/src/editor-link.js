@@ -151,13 +151,21 @@ function syncHero(){sgcsHero=heroDefault?{...heroDefault,...heroSettings[heroTyp
 const sgcsSafeBg=v=>/^(url\("data:image\/svg\+xml,|(?:repeating-)?(?:linear|radial)-gradient\()/.test(v)&&!/[<>]|javascript:|expression\(/i.test(v);
 const SGCS_TEXT=':scope>.wrap .crumb ol,:scope>.wrap hgroup h1,:scope>.wrap hgroup p,:scope>.wrap .hmeta,:scope>.wrap .sample';
 (()=>{const st=document.createElement('style');st.id='sgcs-hero-css';st.textContent='.hero.sgcs-art{background:transparent!important;position:relative;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--B)*3 + var(--sgcs-art-zone,0px))}.hero.sgcs-art>.wrap{position:relative;z-index:1}.hero.sgcs-art .poster{display:none!important}.hero.sgcs-art .crumb,.hero.sgcs-art .crumb ol{background:transparent}.sgcs-hero-art{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}.sgcs-art-in{position:absolute;transform-origin:50% 50%}.sgcs-art-in>svg{display:block;width:100%!important;height:100%!important;max-height:none!important}.hero.sgcs-two .crumb ol,.hero.sgcs-two hgroup h1,.hero.sgcs-two hgroup p,.hero.sgcs-two .hmeta,.hero.sgcs-two .sample{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat;caret-color:var(--ink)}.hero.sgcs-two h1 span{-webkit-text-fill-color:var(--sgcs-hero-accent,var(--or))}.sgcs-poster-media img[data-art=picture]{aspect-ratio:3/2;object-fit:contain;width:100%}.sgcs-poster-media video[data-art]{object-fit:contain}';document.head.append(st)})();
+// 横長の写真の型：「位置を指定」の既定は、題と説明の下に本文の幅いっぱい・この縦横比の枠で置き、画像は枠の中で縦横とも中央（あずま 2026-12-20）
+const SGCS_WIDE={'hero-photo':9/16};
 function sgcsArtGeom(hero){
  const W=hero.clientWidth;if(!W||!sgcsHero)return null;
- const h=sgcsHero,d=h.def||{},narrow=W<1000,place=h.mode==='place';
+ const h=sgcsHero,d=h.def||{},narrow=W<1000,place=h.mode==='place',wide=place&&SGCS_WIDE[heroType];
  hero.classList.toggle('sgcs-art-placed',place);
- hero.classList.toggle('sgcs-art-stacked',place&&narrow);
+ hero.classList.toggle('sgcs-art-stacked',place&&(narrow||!!wide));
  let bw,bh,left,top,tx,ty,scale;
- if(place){
+ if(wide){
+  const hr=hero.getBoundingClientRect(),wrap=hero.querySelector(':scope>.wrap').getBoundingClientRect(),gap=narrow?14:24;
+  bw=wrap.width;bh=bw*wide;left=wrap.left-hr.left;top=wrap.bottom-hr.top+gap;
+  hero.style.setProperty('--sgcs-art-zone',Math.ceil(bh+gap)+'px');
+  tx=(+h.x||0)-(+d.x||0);ty=(+h.y||0)-(+d.y||0);
+  scale=(+h.s||100)/(+d.s||100);
+ }else if(place){
   const hr=hero.getBoundingClientRect(),wrap=hero.querySelector(':scope>.wrap').getBoundingClientRect();
   const gap=narrow?14:0;
   const width=narrow?Math.min(wrap.width,460):wrap.width*.38;
@@ -178,18 +186,18 @@ function sgcsArtGeom(hero){
   ty=narrow?(+h.y||0)-(+d.y||0):(+h.y||0);
   scale=narrow?(+h.s||100)/(+d.s||100):(+h.s||100)/100;
  }
- return {W,H:hero.clientHeight,bw,bh,left,top,tx,ty,r:+h.r||0,s:scale,place};
+ return {W,H:hero.clientHeight,bw,bh,left,top,tx,ty,r:+h.r||0,s:scale,place,oc:!place||!!wide,par:wide?'xMidYMid slice':'xMidYMid meet'};
 }
 function sgcsHeroArt(){const hero=document.querySelector('header.hero');if(!hero)return;let box=hero.querySelector(':scope>.sgcs-hero-art');const on=!!(sgcsPosterSVG&&sgcsLastP&&sgcsHero);hero.classList.toggle('sgcs-art',on);
  if(!on){box?.remove();sgcsArtKey='';hero.classList.remove('sgcs-two','sgcs-art-placed','sgcs-art-stacked');for(const k of ['--sgcs-art-zone','--sgcs-on-band'])hero.style.removeProperty(k);for(const el of hero.querySelectorAll(SGCS_TEXT))for(const k of ['backgroundImage','backgroundSize','backgroundPosition'])el.style[k]='';return}
  if(!box){box=document.createElement('div');box.className='sgcs-hero-art';box.setAttribute('aria-hidden','true');box.innerHTML='<div class="sgcs-art-in"></div>';hero.prepend(box)}
- const inn=box.firstElementChild;if(sgcsArtKey!==sgcsPosterSVG){sgcsArtKey=sgcsPosterSVG;inn.innerHTML=sgcsPosterSVG;const sv=inn.querySelector('svg');if(sv){sv.removeAttribute('width');sv.removeAttribute('height');sv.removeAttribute('role');sv.removeAttribute('aria-label');sv.setAttribute('aria-hidden','true');sv.setAttribute('preserveAspectRatio','xMidYMid meet')}}
- const g=sgcsArtGeom(hero);if(!g)return;Object.assign(inn.style,{left:g.left+'px',top:g.top+'px',width:g.bw+'px',height:g.bh+'px',transformOrigin:g.place?'100% 0':'50% 50%',transform:'translate('+g.tx+'px,'+g.ty+'px) rotate('+g.r+'deg) scale('+g.s+')'});sgcsTone(hero,g)}
+ const inn=box.firstElementChild;if(sgcsArtKey!==sgcsPosterSVG){sgcsArtKey=sgcsPosterSVG;inn.innerHTML=sgcsPosterSVG;const sv=inn.querySelector('svg');if(sv){sv.removeAttribute('width');sv.removeAttribute('height');sv.removeAttribute('role');sv.removeAttribute('aria-label');sv.setAttribute('aria-hidden','true');}}
+ const g=sgcsArtGeom(hero);if(!g)return;inn.querySelector('svg')?.setAttribute('preserveAspectRatio',g.par);Object.assign(inn.style,{left:g.left+'px',top:g.top+'px',width:g.bw+'px',height:g.bh+'px',transformOrigin:g.oc?'50% 50%':'100% 0',transform:'translate('+g.tx+'px,'+g.ty+'px) rotate('+g.r+'deg) scale('+g.s+')'});sgcsTone(hero,g)}
 // 2色の画像：紙の上に絵を同じ位置で描き、明るさで白（暗い所）と黒（明るい所）に分ける
 function sgcsToneImage(g,paper,ink){const v=parseInt(ink.slice(1),16),ic=[v>>16&255,v>>8&255,v&255].map(x=>(x/255).toFixed(3)),tab=i=>Array.from({length:20},(_,k)=>k<10?'1':ic[i]).join(' ');
  const inner=sgcsArtKey.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+g.W+'" height="'+g.H+'" viewBox="0 0 '+g.W+' '+g.H+'"><defs><filter id="sgtone" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1"/><feComponentTransfer><feFuncR type="discrete" tableValues="'+tab(0)+'"/><feFuncG type="discrete" tableValues="'+tab(1)+'"/><feFuncB type="discrete" tableValues="'+tab(2)+'"/></feComponentTransfer></filter></defs>'+
-  '<g filter="url(#sgtone)"><rect width="'+g.W+'" height="'+g.H+'" fill="'+paper+'"/><g transform="translate('+(g.left+(g.place?g.bw:g.bw/2)+g.tx)+' '+(g.top+(g.place?0:g.bh/2)+g.ty)+') rotate('+g.r+') scale('+g.s+')"><svg x="'+(g.place?-g.bw:-g.bw/2)+'" y="'+(g.place?0:-g.bh/2)+'" width="'+g.bw+'" height="'+g.bh+'" viewBox="0 0 600 840" preserveAspectRatio="none" overflow="hidden">'+inner+'</svg></g></g></svg>'}
+  '<g filter="url(#sgtone)"><rect width="'+g.W+'" height="'+g.H+'" fill="'+paper+'"/><g transform="translate('+(g.left+(g.oc?g.bw/2:g.bw)+g.tx)+' '+(g.top+(g.oc?g.bh/2:0)+g.ty)+') rotate('+g.r+') scale('+g.s+')"><svg x="'+(g.oc?-g.bw/2:-g.bw)+'" y="'+(g.oc?-g.bh/2:0)+'" width="'+g.bw+'" height="'+g.bh+'" viewBox="0 0 600 840" preserveAspectRatio="'+(g.oc&&g.place?'xMidYMid slice':'none')+'" overflow="hidden">'+inner+'</svg></g></g></svg>'}
 function sgcsTone(hero,g){const p=sgcsLastP,h=sgcsHero,els=[...hero.querySelectorAll(SGCS_TEXT)];
  if(h.tone==='dark'||h.tone==='light'){hero.classList.remove('sgcs-two');hero.style.setProperty('--sgcs-on-band',h.tone==='dark'?p.foreground:'#FFFFFF');for(const el of els)for(const k of ['backgroundImage','backgroundSize','backgroundPosition'])el.style[k]='';return}
  hero.style.setProperty('--sgcs-on-band',p.foreground);const svg=sgcsToneImage(g,p.background,p.foreground);
