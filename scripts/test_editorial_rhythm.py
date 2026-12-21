@@ -22,16 +22,19 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     page.set_default_timeout(10000)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
+    def console(msg):
+        if msg.type == 'error':
+            errors.append(msg.text)
+            if len(errors)<=3:
+                print(app,width,msg.text[:180],msg.location,flush=True)
+    page.on('console',console)
     path = ROOT / 'apps' / app / 'index.html'
     # Offline fixture. Return empty stylesheets for hosted fonts.
     page.route(re.compile(r'^https?://'), lambda r: r.fulfill(path=path) if r.request.url == 'http://localhost/'
                else r.fulfill(status=200, content_type='text/css', body=''))
-    page.add_init_script("""window.claude={use:async n=>n==='downloads'?{
-      save:({data})=>{const r=new FileReader();r.onload=()=>window.archive=r.result;r.readAsDataURL(data)}
-    }:null}""")
     if old:
-        page.add_init_script(f"localStorage.setItem('{KEY}',JSON.stringify({json.dumps(old)}))")
+        page.goto('http://localhost/seed')
+        page.evaluate("item=>localStorage.setItem('swiss-blog-ui-v1',JSON.stringify(item))",old)
     page.goto('http://localhost/')
     if app == 'editorial-studio':
         if page.evaluate("document.documentElement.dataset.theme==='dark'") != dark:
@@ -162,7 +165,11 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     code=f.locator('#code').text_content()
     assert '--grid-step:7px' in code and 'rh-paint' not in code
     if width==1280:
-        ev("document.getElementById('xdl').click()")
+        # Install the download stub only in the editor. Never inject code into the
+        # sandboxed, script-free comparison documents.
+        ev("""async()=>{window.claude={use:async n=>n==='downloads'?{
+          save:({data})=>{const r=new FileReader();r.onload=()=>window.archive=r.result;r.readAsDataURL(data)}
+        }:null};await capabilities();document.getElementById('xdl').click()}""")
         f.wait_for_function("!!window.archive")
         blob=base64.b64decode(ev("window.archive.split(',')[1]"))
         with zipfile.ZipFile(io.BytesIO(blob)) as z:

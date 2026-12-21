@@ -2662,14 +2662,17 @@ function compareMetrics(st,width){
 }
 function articleCopy(doc,comparison=false){
  const fragment=doc.createDocumentFragment();
+ const inertDoc=document.implementation.createHTMLDocument('');
  for(const el of document.querySelectorAll('body>header.hero,body>main.art,body>section.related,body>footer.foot')){
-  const n=doc.importNode(el,true);
+  const n=inertDoc.importNode(el,true);
   const copy=[n,...n.querySelectorAll('*')],source=[el,...el.querySelectorAll('*')];
   copy.forEach((item,i)=>{
    // The two comparison panes are read-only. Avoid initializing duplicate native players.
    if(comparison&&item.matches('audio,video')){
-    item.removeAttribute('controls');item.removeAttribute('autoplay');
-    item.preload='none';item.style.height=getComputedStyle(source[i]).height;
+    const still=inertDoc.createElement(item.poster?'img':'span');
+    if(item.poster){still.src=item.poster;still.alt=''}
+    still.style.display='block';still.style.height=getComputedStyle(source[i]).height;
+    still.style.width=getComputedStyle(source[i]).width;item.replaceWith(still);
    }
    if(snapped.has(source[i]))item.style.marginTop=snapped.get(source[i]);
    item.classList.remove('pg-hide');
