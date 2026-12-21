@@ -60,7 +60,7 @@ def fill(s, rel, names):
 
 # Editorial Studio：Color Studio＋記事エディター（iframe の srcdoc）＋つなぎ。設計：spec/ai/modular-apps.md の 2〜4
 ED = 'apps/editorial-studio'
-EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed', 'typeface': 'zen'}
+EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed', 'typeface': 'journal'}
 
 def noe_posts_json():
     """data/noe-posts.json の記事に、data/noe-hero/<slug>.jpg を data URL（hero.data）で足して、埋め込める JSON にする"""

@@ -112,14 +112,16 @@ body[data-view=split][data-config=open] .article-host{grid-column:1;grid-row:1}
 .header-tools [aria-pressed="true"],.header-tools #config-toggle[aria-expanded="true"]{background:var(--soft);border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
 #article-toolbar-toggle svg,#article-properties-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
-/* 記事の書体の切り替え「Noto | Zen」（あずま 2026-12-21）。今の方を文字色の地で塗る。押すと反対へ */
-.header-tools #article-face-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;font-weight:600;font-size:12px;line-height:1;letter-spacing:0}
+/* 記事の書体。狭い画面ではタブを固定して操作欄だけ横に送る。 */
+.header-tools #article-face-toggle{width:78px;padding:3px;font-weight:600;font-size:12px;min-height:36px}
 .header-tools #article-face-toggle[hidden]{display:none}
-.header-tools #article-face-toggle[aria-pressed]{background:transparent;box-shadow:none}
-#article-face-toggle span{padding:6px 7px;border-radius:6px;color:var(--muted)}
-#article-face-toggle span.on{background:var(--fg);color:var(--bg)}
 @media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
 @media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}
+@media(max-width:760px){
+ .app-header:has(#article-toolbar-toggle:not([hidden])) .tabs{flex:none}
+ .app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools{flex:0 1 auto;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+ .header-tools>*,.header-tools [data-slot="header-actions"]>*{flex:none}
+}
 /*</host-css:14>*/
 /*<host-css:15>*/
 .chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}
@@ -127,6 +129,6 @@ html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:n
 .fs-tools{display:none;position:fixed;z-index:35;top:10px;right:62px;gap:8px}
 body.chrome-hidden .fs-tools{display:flex}
 .fs-tools .chrome-restore{position:static;display:grid;place-items:center}
-.fs-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#fs-view svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body:not([data-view=article]):not([data-view=split]) #fs-view{display:none}
 /*</host-css:15>*/

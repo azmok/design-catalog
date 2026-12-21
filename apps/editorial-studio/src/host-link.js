@@ -33,11 +33,10 @@ function syncPanelButtons(){
  for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
  faceButton.hidden=!view.active;
 }
-// 記事の書体を1タップで Noto Sans JP ⇄ Zen Kaku（あずま 2026-12-21）。記事側の「書体プリセット」のボタンを押すのと同じ（履歴・保存も同じ）。
-// 今の書体は記事側の sgcs-type-layout（layout.face）で受けて、押されている方を濃くする
-const faceButton=$('article-face-toggle');let articleFace='';
-function syncFace(f){if(f!=='zen'&&f!=='original')return;articleFace=f;faceButton.setAttribute('aria-pressed',String(f==='zen'));for(const s of faceButton.children)s.classList.toggle('on',s.dataset.f===f)}
-faceButton.onclick=()=>{let f=articleFace;try{f=frameWin()?.swissTypeState?.()?.face||f}catch{}toFrame({type:'sgcs-face-set',face:f==='zen'?'original':'zen'})};
+// 記事側の書体プリセットと同期し、履歴・保存を共有する。
+const faceButton=$('article-face-toggle');
+function syncFace(f){if(['journal','original','zen'].includes(f))faceButton.value=f}
+faceButton.onchange=()=>toFrame({type:'sgcs-face-set',face:faceButton.value});
 addEventListener('message',e=>{if(e.source===frameWin()&&e.data?.type==='sgcs-type-layout')syncFace(e.data.layout?.face)});
 // 各アイコンは、いつでも自分のパネルだけを開閉する。ほかのパネル（サイドパネル含む）は閉じない（あずま 2026-12-11）
 // 送る関数は中括弧で包む。'use strict' で postMessage を末尾で呼ぶ（return や => の直後）と、Safari（WebKit）は送り主を記事側の窓と取り違え、
@@ -50,17 +49,20 @@ addEventListener('message',e=>{
 });
 
 // 全画面の右上（••• の左）に、ライト／ダークと「縦に全部／ページごと」の切り替え。Noe の個別記事と同じ作り（あずま 2026-12-20）
-// 絵は上の見出しのテーマのボタン（太陽／月。Noe と同じ SVG）と、記事の縦長の道具バーの閲覧ボタン（目／本）と同じ。押した結果も同じ（見出しのテーマのボタンを押す・記事は sgcs-view-set）
-const VIEW_ICON={scroll:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+// 絵は上の見出しのテーマのボタン（太陽／月。Noe と同じ SVG）と、記事の縦長の道具バーの閲覧ボタン（縦長のページ／本）と同じ。押した結果も同じ（見出しのテーマのボタンを押す・記事は sgcs-view-set）
+const VIEW_ICON={scroll:'<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="12" height="20" rx="2"/><path d="M6.5 6h5M6.5 10h5M6.5 14h5M6.5 18h3M20 5v14m-2-12 2-2 2 2m-4 10 2 2 2-2"/></svg>',
  paged:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg>'};
 const fsTools=document.createElement('div');fsTools.className='fs-tools';
 fsTools.innerHTML='<button id="fs-view" class="chrome-restore" type="button"></button><button id="fs-theme" class="chrome-restore" type="button"></button>';
 document.body.append(fsTools);
 let articlePaged=false;
 function syncFsTools(){
- const th=$('theme'),ft=$('fs-theme');if(ft.dataset.ic!==th.dataset.ic){ft.innerHTML=th.innerHTML;ft.dataset.ic=th.dataset.ic||''}$('fs-theme').setAttribute('aria-label',th.getAttribute('aria-label')||'テーマ切り替え');$('fs-theme').title='テーマ切り替え';
+ const th=$('theme'),ft=$('fs-theme');
+ if(!ft.firstChild){ft.innerHTML=th.innerHTML;ft.setAttribute('role','switch');ft.setAttribute('aria-label',th.getAttribute('aria-label'))}
+ ft.setAttribute('aria-checked',th.getAttribute('aria-checked'));ft.title=th.title;
  const v=$('fs-view'),k=articlePaged?'paged':'scroll';if(v.dataset.ic!==k){v.innerHTML=VIEW_ICON[k];v.dataset.ic=k}
- v.setAttribute('aria-label',articlePaged?'ページごと（押すと縦に全部）':'縦に全部（押すとページごと）');v.title=articlePaged?'閲覧：ページごと':'閲覧：縦に全部';
+ v.title=articlePaged?'現在はページめくり。縦スクロールに切り替える':'現在は縦スクロール。ページめくりに切り替える';
+ v.setAttribute('aria-label',v.title);
 }
 $('fs-theme').onclick=()=>{$('theme').click();syncFsTools()};
 $('fs-view').onclick=()=>{postArticle({type:'sgcs-view-set',paged:!articlePaged})};

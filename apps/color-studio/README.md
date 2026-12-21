@@ -267,5 +267,5 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 ## 組み込みの配色と、テーマの絵（クラやん 2026-12-21）
 
 - 「保存した配色」の一番上に、消せない組み込みの配色 **indigo-yellow-duo**（Primary #37308E・Secondary #F7D700・Neutral Pure・Avant-garde 79%）がいつも出る。端末の保存（キャッシュ）が消えても残る。中身は 2026-12-20 にあずまがチャットに貼った Color Studio の書き出しで、正本は `projects/noe-shiftica-redesign/specs/palettes/indigo-yellow-duo.sgcs-presets.json`。コードでは `FIXED_PRESETS`。削除のボタンは無く、「JSON出力」には入らない（自分で保存した配色だけ）。
-- 見出しのライト／ダークのボタンの絵を、文字の「☾」「☀」から Noe Shiftica の siteTheme と同じ太陽・月の SVG（`THEME_ICON`）にした。ライトのときは月（押すとダーク）、ダークのときは太陽。Editorial Studio の全画面の右上のボタンも同じ絵を写す。
+- 太陽と月のスイッチでテーマを選ぶ。現在のモードを塗りで示す。Editorial Studio の全画面でも同じスイッチを使う。
 

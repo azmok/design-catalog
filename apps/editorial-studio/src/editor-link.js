@@ -252,10 +252,10 @@ AE.on('history',h=>{if(parent!==window)parent.postMessage({type:'sgcs-hist',...h
 addEventListener('message',e=>{if(e.source!==parent||parent===window||e.data?.type!=='sgcs-hist-cmd')return;if(e.data.cmd==='undo')AE.undo();else if(e.data.cmd==='redo')AE.redo();else if(e.data.cmd==='state')parent.postMessage({type:'sgcs-hist',...AE.historyState()},'*')});
 addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='sgcs-chrome')AE.setChromeHidden(e.data.hidden)});
 // 上の見出しの「Noto | Zen」（あずま 2026-12-21）：記事側の書体プリセットのボタンを押す（履歴・保存・お気に入りと同じ道）
-addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='sgcs-face-set')return;const f=e.data.face;if(f!=='zen'&&f!=='original')return;document.querySelector('#ly-face [data-face="'+f+'"]')?.click()});
+addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='sgcs-face-set')return;const f=e.data.face;if(!['journal','zen','original'].includes(f))return;document.querySelector('#ly-face [data-face="'+f+'"]')?.click()});
 AE.on('chrome-toggle',()=>{let main=false;try{main=window.frameElement?.id==='article-frame'}catch{}if(main)AE.setChromeHidden(!document.documentElement.classList.contains('chrome-hidden'));parent.postMessage({type:'sgcs-toggle-chrome'},'*')});
 addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='sgcs-article')AE.loadArticle(e.data.post&&typeof e.data.post==='object'?e.data.post:null)});
-// 全画面の右上の「縦に全部／ページごと」（あずま 2026-12-20）：親の sgcs-view-set で、縦長の道具バーの閲覧ボタン（目／本）を押すのと同じことをする
+// 全画面の右上の「縦に全部／ページごと」（あずま 2026-12-20）：親の sgcs-view-set で、縦長の道具バーの閲覧ボタン（縦長のページ／本）を押すのと同じことをする
 // （閲覧ツールでなければ、1回目は閲覧ツールにするだけなので2回押す）。今の表示は sgcs-view で親に知らせる（html の paged の印を見る）
 let viewSent=null;
 const sendView=()=>{const p=document.documentElement.classList.contains('paged');if(p===viewSent)return;viewSent=p;if(parent!==window)parent.postMessage({type:'sgcs-view',paged:p},'*')};
