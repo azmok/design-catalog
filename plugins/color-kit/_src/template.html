@@ -69,6 +69,7 @@ try {
   .seg button:disabled {opacity:.5;cursor:default}
   .hv { font: 600 13px var(--lat); width: 3.2em; }
 </style>
+<!--ck:engine-->
 <div class="lab">
   <div class="ctl" role="toolbar" aria-label="配色を作る条件">
     <div class="primary-input">
@@ -155,6 +156,7 @@ try {
   </section>
 </div>
 <div class="lab"><div class="res" id="res" aria-live="polite"></div></div>
+<!--/ck:engine-->
 
 <style>
   .pv { border-top: 1px solid var(--ink); padding: 28px 0 56px; }
@@ -214,6 +216,7 @@ try {
   .sv .work>svg { height: auto; }
   .sv figcaption { font-size: 11px; color: var(--mute); padding: 4px 0 0; }
 </style>
+<!--ck:bottom-->
 <div class="lab">
   <section class="pv" aria-labelledby="pvh">
     <h2 id="pvh">プレビュー</h2>
@@ -290,6 +293,7 @@ try {
   <p class="foot">色の式の正本：apps/color-studio（core/cs-core.js は build.py が抜き出す写し）。生成：core/engine.js。分布：swiss/model.json。参考画像の権利は各作者にある。お気に入りを足したら plugins/color-kit/_src/build.py を流すだけで分布が更新される。</p>
 </div>
 
+<!--/ck:bottom-->
 <script type="application/json" id="data">/*DATA*/</script>
 <script src="../core/cs-core.js" data-src="cs-core"></script>
 <script src="../core/engine.js" data-src="engine"></script>
@@ -301,11 +305,14 @@ try {
 <script src="sets/sets.js" data-src="swiss-sets"></script>
 <script>
 {
-  const D = JSON.parse(document.getElementById('data').textContent);
+  // H：Color Studio などに埋めたとき（build.py が作る embed.js が置く）。単体のページでは無い。埋めたときは2つの shadow root（作る所・見本）をまたいで探す
+  const H = window.ColorKitHost || null;
+  const D = H ? H.data : JSON.parse(document.getElementById('data').textContent);
   const C = window.CSCore, E = ColorKit.create(D.model, C);
-  const $ = (s) => document.querySelector(s);
+  const $ = (s) => (H ? H.q(s) : document.querySelector(s));
+  const $$ = (s) => (H ? H.qa(s) : document.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  $('#sty').textContent = D.label;
+  if ($('#sty')) $('#sty').textContent = D.label;
   let st = { hue: 25, free: false, accents: 1, ink: 'auto', seed: 1, tension: 15 };
 
   // 役割：文字は墨。帯とポスターは面積に合わせる。淡い面は主色・副色の淡い段（Color Studio の scale）
@@ -389,12 +396,12 @@ try {
     $('#favn').textContent = favs.length ? `${favs.length} 件（このブラウザだけに保存。ほかの端末には出ない）` : 'まだ無い。プレビューの「この配色を保存」で足す（このブラウザだけに保存）';
     const clr = $('#favClear'); clr.hidden = !favs.length; clr.dataset.armed = 'false'; clr.textContent = '全部消す';
     syncPicked();
-    document.querySelectorAll('[data-pk]').forEach((c) => c.onchange = () => { const k = keyOf(favs[+c.dataset.pk]); if (c.checked) picked.add(k); else picked.delete(k); syncPicked(); });
-    document.querySelectorAll('[data-fav]').forEach((b) => b.onclick = () => { const f = favs[+b.dataset.fav]; pin = finish({ paper: f.paper, ink: f.ink, primary: f.primary, accent2: f.accent2 || null, secondary: f.secondary, inkMode: f.inkMode, area: f.area || null, tension: f.tension, label: '保存した配色：' + f.name }); show(); });
-    document.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { favs.splice(+b.dataset.rm, 1); saveFav(favs); drawFav(); });
+    $$('[data-pk]').forEach((c) => c.onchange = () => { const k = keyOf(favs[+c.dataset.pk]); if (c.checked) picked.add(k); else picked.delete(k); syncPicked(); });
+    $$('[data-fav]').forEach((b) => b.onclick = () => { const f = favs[+b.dataset.fav]; pin = finish({ paper: f.paper, ink: f.ink, primary: f.primary, accent2: f.accent2 || null, secondary: f.secondary, inkMode: f.inkMode, area: f.area || null, tension: f.tension, label: '保存した配色：' + f.name }); show(); });
+    $$('[data-rm]').forEach((b) => b.onclick = () => { favs.splice(+b.dataset.rm, 1); saveFav(favs); drawFav(); });
   }
-  function show() { if (!pin) syncPrimary(); drawCards(); drawCorpusSel(); preview(); drawFav(); $('#pvh').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-  function drawCorpusSel() { document.querySelectorAll('.it').forEach((el) => el.classList.toggle('on', !!pin && el.dataset.id === pin.from)); }
+  function show() { if (!pin) syncPrimary(); drawCards(); drawCorpusSel(); preview(); drawFav(); if (H) H.onPick?.(curP()); else $('#pvh').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  function drawCorpusSel() { $$('.it').forEach((el) => el.classList.toggle('on', !!pin && el.dataset.id === pin.from)); }
   async function copy(text, btn) {
     const old = btn.textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'コピーした'; } catch (e) { btn.textContent = 'コピーできない'; }
@@ -410,9 +417,9 @@ try {
   }
   function drawCards() {
     $('#res').innerHTML = cur.map(card).join('') || '<p>条件に合う案が出なかった。墨か色相を変えて作り直す。</p>';
-    document.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => { sel = +b.dataset.pick; pin = null; show(); });
-    document.querySelectorAll('[data-cs]').forEach((b) => b.onclick = () => copy(JSON.stringify({ format: 'sgcs-presets/v1', presets: [E.toColorStudio(cur[+b.dataset.cs], 'Swiss engine ' + cur[+b.dataset.cs].primary)] }, null, 2), b));
-    document.querySelectorAll('[data-fk]').forEach((b) => b.onclick = () => copy(JSON.stringify(E.toFormKit(cur[+b.dataset.fk])), b));
+    $$('[data-pick]').forEach((b) => b.onclick = () => { sel = +b.dataset.pick; pin = null; show(); });
+    $$('[data-cs]').forEach((b) => b.onclick = () => copy(JSON.stringify({ format: 'sgcs-presets/v1', presets: [E.toColorStudio(cur[+b.dataset.cs], 'Swiss engine ' + cur[+b.dataset.cs].primary)] }, null, 2), b));
+    $$('[data-fk]').forEach((b) => b.onclick = () => copy(JSON.stringify(E.toFormKit(cur[+b.dataset.fk])), b));
   }
   // ---- プレビュー ----
 
@@ -468,20 +475,21 @@ try {
     observer=SwissPreview.watch(panel,palette,active);
   }
   for (const [id, name] of [['#t-sets', 'sets'], ['#t-poster', 'poster'], ['#t-form', 'form'], ['#t-article', 'article'], ['#t-ui', 'ui']]) {
-    $(id).onclick = () => { tab = name; document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name))); preview(); };
+    $(id).onclick = () => { tab = name; $$('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name))); preview(); };
   }
   const tension = $('#tension');
   function syncLevel() {
     st.tension = Number(tension.value);
     $('#level').textContent = String(st.tension);
-    document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === st.tension)));
+    $$('#modes button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === st.tension)));
   }
   tension.oninput = syncLevel;
   tension.onchange = () => { syncLevel(); run(); };
-  document.querySelectorAll('#modes button').forEach(b => b.onclick = () => {
+  $$('#modes button').forEach(b => b.onclick = () => {
     tension.value = b.dataset.level; syncLevel(); run();
   });
-  const themeButtons=document.querySelectorAll('#themes button');
+  const themeButtons=$$('#themes button');
+  if (!H) { // 埋めたときは、操作画面のテーマを埋めた側に合わせる（embed.js）
   function theme(mode) {
     const root=document.documentElement;
     if (mode==='auto') delete root.dataset.theme;
@@ -493,6 +501,7 @@ try {
     theme(b.dataset.mode);
     try { localStorage.setItem('color-kit.theme',b.dataset.mode); } catch {}
   });
+  }
 
   const hue = $('#hue'), picker=$('#picker'), hex=$('#hex'), fix=$('#fix'), status=$('#primaryStatus');
   function syncPrimary() {
@@ -537,9 +546,9 @@ try {
   hue.onchange = () => { st.primary=null; run(); };
   $('#free').onchange = (e) => { st.primary=null; st.free = e.target.checked; hue.disabled = st.free; run(); };
   for (const [id, key] of [['#acc', 'accents'], ['#ink', 'ink']]) {
-    document.querySelectorAll(id + ' button').forEach((b) => b.onclick = () => {
+    $$(id + ' button').forEach((b) => b.onclick = () => {
       st[key] = key === 'accents' ? +b.dataset.v : b.dataset.v;
-      document.querySelectorAll(id + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $$(id + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       run();
     });
   }
@@ -572,7 +581,7 @@ try {
     const head = it.url ? `<a href="${esc(it.url)}" rel="noopener" target="_blank">${esc(it.title)}</a>　<span style="color:var(--mute)">${esc(it.author)}・${esc(it.award)}・重み ${it.w}・${esc(it.swiss)}</span>` : esc(it.title);
     return `<div class="it" data-id="${esc(it.id)}">${img}<div><h3>${esc(it.id)}　${head}</h3>${bar}<div class="roles"><span>${sw(it.paper)}紙 ${it.paper}</span><span>${it.ink ? sw(it.ink) + '墨 ' + it.ink : '墨なし'}</span>${it.accents.map((a) => `<span>${sw(a.hex)}強い色 ${a.hex}</span>`).join('')}<span>${kindJa}</span><span>${use}</span></div><button class="use" data-use="${esc(it.id)}">この配色で見る</button></div></div>`;
   }).join('');
-  document.querySelectorAll('[data-use]').forEach((b) => b.onclick = () => { const it = D.corpus.items.find((x) => x.id === b.dataset.use); if (!it) return; pin = Object.assign(fromItem(it), { from: it.id }); show(); });
+  $$('[data-use]').forEach((b) => b.onclick = () => { const it = D.corpus.items.find((x) => x.id === b.dataset.use); if (!it) return; pin = Object.assign(fromItem(it), { from: it.id }); show(); });
   $('#save').onclick = () => {
     const p = curP();
     if (!p || favs.some((f) => keyOf(f) === keyOf(p))) return;
