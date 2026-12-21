@@ -16,7 +16,14 @@
   "grid": {
     "baseline_px": 28,
     "half_line_px": 14,
-    "rule": "縦の寸法（line-height・margin・padding・gap）は 14px の倍数。注とキャプションだけ 7px 単位（13/21）",
+    "rule": "上の数値は本文16px・行送り28pxの例。--B は行送り、--b はその半分。画面の 1B は --grid-step。",
+    "rhythm": {
+      "storage": "lay.rhythm.version=2",
+      "mode": ["auto", "fixed", "off"],
+      "default": "auto, divisor 4. Legacy synchronized layouts use divisor 2. Preserve manual px and origin.",
+      "precision": "Compute in CSS pixels without rounding. Interval tolerance 0.01px, measured position tolerance 0.5px.",
+      "links": "h1…h6, gap, section, media. n is a grid multiple when linked and CSS px when unlinked."
+    },
     "columns": {
       "desktop": 12,
       "tablet_max_1100": 12,
@@ -34,7 +41,7 @@
       "notes": "PC は箱の右3段に float",
       "tablet_phone": "目次と本文を 1〜12段に置き、--m の幅で中央寄せ"
     },
-    "section_snap": "header・main・section・footer と本文の h2・h3 の頭を 14px の線に吸着（スクリプト）"
+    "section_snap": "header・main・section・footer と本文の h2・h3 の頭を現在のグリッド線に吸着（スクリプト）"
   },
   "type_scale": {
     "fonts": {
