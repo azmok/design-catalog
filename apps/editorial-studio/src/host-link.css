@@ -42,6 +42,15 @@
 .hero-range input{grid-column:1/-1}
 .hero-range output{font-variant-numeric:tabular-nums;font-size:12px}
 .hero-range{align-items:center}
+/* 大きさの基準点（3×3。あずま 2026-12-21） */
+.hero-anchor-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-anchor-row .hero-sub b{font-weight:600;margin-left:8px;opacity:1}
+.hero-anchor{display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px);border:1px solid #8886;border-radius:8px;flex:none}
+.hero-anchor label{position:relative;display:grid;place-items:center;cursor:pointer}
+.hero-anchor input{position:absolute;opacity:0;width:1px;height:1px}
+.hero-anchor span{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.55}
+.hero-anchor input:checked+span{width:12px;height:12px;background:var(--fg,#111);border-color:var(--fg,#111);opacity:1}
+.hero-anchor input:focus-visible+span{outline:3px solid #2858C8;outline-offset:3px}
 .hero-num{display:inline-flex;align-items:center;gap:4px}
 .hero-num input{width:72px;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;text-align:right;padding:3px 6px;border:1px solid #8886;border-radius:6px;background:transparent;color:inherit}
 .hero-num em{font-style:normal;font-size:12px;opacity:.7;min-width:1.4em}

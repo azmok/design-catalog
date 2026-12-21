@@ -78,19 +78,23 @@ const ptype=()=>poster?.config?.type||'swiss-grid';
 // 縦向きと横向きで別々に覚える（あずま 2026-12-20）：HERO[型] が横向き、HERO[型].p が縦向き。縦向きをまだ触っていなければ横向きと同じ。
 // 向きは記事の画面（#article-frame）の縦横で決める（端末で見るのスマホ・iPad の枠も、その枠の向き）。
 const heroPortrait=()=>{try{const w=frameWin();if(w&&w.innerWidth>40&&w.innerHeight>40)return w.innerHeight>w.innerWidth}catch{}return innerHeight>innerWidth};
-const heroClean=(d,src)=>{const v={...d,...(src&&typeof src==='object'?src:{})};delete v.p;for(const k of ['x','y','s','r'])if(!Number.isFinite(+v[k]))v[k]=d[k];if(!['cover','place'].includes(v.mode))v.mode=d.mode;if(!['auto','dark','light'].includes(v.tone))v.tone=d.tone;return v};
+// 大きさの基準点（a）：tl・t・tr・l・c・r・bl・b・br。無ければ今までどおり（位置を指定の型は右上、それ以外は中央。editor-link の sgcsArtGeom と同じ決め方）
+const HERO_ANCHORS={tl:[0,0,'左上'],t:[.5,0,'上'],tr:[1,0,'右上'],l:[0,.5,'左'],c:[.5,.5,'中央'],r:[1,.5,'右'],bl:[0,1,'左下'],b:[.5,1,'下'],br:[1,1,'右下']};
+const heroAnchor=(t,h)=>Object.hasOwn(HERO_ANCHORS,h.a)?h.a:h.mode==='place'&&t!=='hero-photo'?'tr':'c';
+const heroClean=(d,src)=>{const v={...d,...(src&&typeof src==='object'?src:{})};delete v.p;if(!Object.hasOwn(HERO_ANCHORS,v.a))delete v.a;for(const k of ['x','y','s','r'])if(!Number.isFinite(+v[k]))v[k]=d[k];if(!['cover','place'].includes(v.mode))v.mode=d.mode;if(!['auto','dark','light'].includes(v.tone))v.tone=d.tone;return v};
 const heroOwn=t=>HERO&&typeof HERO[t]==='object'&&HERO[t]?HERO[t]:{};
 const heroOf=(t,portrait=heroPortrait())=>{const d=HERO_DEF[t]||HERO_DEF['swiss-grid'],own=heroOwn(t);return heroClean(d,portrait&&own.p&&typeof own.p==='object'?own.p:own)};
 for(const type of Object.keys(HERO_DEF))if(Object.hasOwn(HERO,type)){const own=heroOwn(type),d=HERO_DEF[type];HERO[type]={...heroClean(d,own),...(own.p&&typeof own.p==='object'?{p:heroClean(d,own.p)}:{})}}
 const posterMsg=m=>({type:'sgcs-poster',svg:m.svg,posterType:m.config.type,heroDefault:HERO_DEF[m.config.type]||HERO_DEF['swiss-grid'],heroSettings:HERO,surface:m.surface});
-const heroLabels={x:'横位置',y:'縦位置',s:'大きさ',r:'回転',mode:'置き方',tone:'題の色'};
+const heroLabels={x:'横位置',y:'縦位置',s:'大きさ',r:'回転',mode:'置き方',tone:'題の色',a:'大きさの基準点'};
 let heroLastPortrait=null;
 function syncHeroUI(force=false){
  const t=ptype(),portrait=heroPortrait(),h=heroOf(t,portrait);
  // 向きが変わったら、入力中の欄も含めて今の向きの値に書き換える
  if(portrait!==heroLastPortrait){heroLastPortrait=portrait;force=true}
  $('hero-type').textContent=(window.PosterKit?.TYPES[t]?.label||'')+(portrait?' · 縦向き':' · 横向き');
- for(const r of document.querySelectorAll('#hero-set input[type=radio]'))r.checked=(r.name==='hero-mode'?h.mode:h.tone)===r.value;
+ const an=heroAnchor(t,h);for(const r of document.querySelectorAll('#hero-set input[type=radio]'))r.checked=(r.name==='hero-mode'?h.mode:r.name==='hero-anchor'?an:h.tone)===r.value;
+ $('hero-anchor-name').textContent=HERO_ANCHORS[an][2];
  for(const k of ['x','y','s','r']){
   const el=$('hero-'+k),n=$('hero-'+k+'-num');
   if(force||document.activeElement!==el)el.value=h[k];
@@ -104,15 +108,21 @@ function heroNum(k,raw){
  const el=$('hero-'+k),min=+el.min,max=+el.max,step=+el.step||1;
  return +(min+Math.round((Math.min(max,Math.max(min,v))-min)/step)*step).toFixed(2);
 }
+// 基準点を変えても絵は動かさない：今の大きさ・回転のまま、基準点の差だけ横・縦をずらす（今の画面の大きさで計算。記事側の sgcsHeroGeom）
+function heroKeepPlace(h,from,to){let g=null;try{g=frameWin()?.sgcsHeroGeom?.()}catch{}if(!g||!(g.s!==1))return;
+ const A=HERO_ANCHORS[from],B=HERO_ANCHORS[to],dx=(A[0]-B[0])*g.bw*(1-g.s),dy=(A[1]-B[1])*g.bh*(1-g.s),rad=g.r*Math.PI/180,c=Math.cos(rad),n=Math.sin(rad);
+ h.x=heroNum('x',(+h.x||0)+c*dx-n*dy);h.y=heroNum('y',(+h.y||0)+n*dx+c*dy)}
 function sendHero(label=''){postArticle({type:'sgcs-hero',settings:HERO,label})}
 function editHero(e){
  const t=e.target,number=t.dataset.heroNum||t.dataset.hero;
- const k=number||{ 'hero-mode':'mode','hero-tone':'tone' }[t.name];
+ const k=number||{ 'hero-mode':'mode','hero-tone':'tone','hero-anchor':'a' }[t.name];
  if(!k)return;
  const type=ptype(),portrait=heroPortrait(),h=heroOf(type,portrait),v=number?heroNum(k,t.value):t.value;
- if(v!==null&&v!==h[k]){
-  const own=heroOwn(type);
-  HERO[type]=portrait?{...heroClean(HERO_DEF[type]||HERO_DEF['swiss-grid'],own),p:{...h,[k]:v}}:{...h,[k]:v,...(own.p?{p:own.p}:{})};
+ if(k==='a'&&e.type==='input')return;
+ if(v!==null&&(k==='a'?v!==heroAnchor(type,h):v!==h[k])){
+  const own=heroOwn(type),next={...h,[k]:v};
+  if(k==='a')heroKeepPlace(next,heroAnchor(type,h),v);
+  HERO[type]=portrait?{...heroClean(HERO_DEF[type]||HERO_DEF['swiss-grid'],own),p:next}:{...next,...(own.p?{p:own.p}:{})};
   CS.setPosterExtra('hero',HERO);
  }
  const commit=e.type==='change';
