@@ -122,4 +122,4 @@ claude.ai 以外で開いたときは、お気に入りはブラウザ内に保�
 - 状態は `layout.face`。履歴（取り消し・やり直し）・保存・お気に入り・書き出しの CSS（Zen の `@import` と別名の `@font-face` が付く）に載る。`face` の無い古いお気に入りは Original として当てる。保存した状態に `face` が無いときは設定 `typeface` の既定。
 - 単体の既定は Original（`typeface` が無いとき）。Editorial Studio は `scripts/build_apps.py` の設定で Zen。
 - Zen Kaku Gothic New（Google Fonts 版）には字詰め（`palt`）が無い。Original で `palt` が効いていた見出し・題・説明は、Zen では字間がやや広く見える（30px の「行長とグリッド」：Noto 191px → Zen 210px）。字間の値は変えていない。
-
+- プロパティパネルの書体とウェイトの選択欄は、編集していないとき「Zen Kaku Gothic New（デフォルト）」「300（デフォルト）」のように、その要素のいまの書体名と太さを出す（前は「元のまま」）。下の行にも「デフォルト：書体 太さ」を出す。狭いパネルでは Google Fonts ＋ のボタンが次の行に回る（あずま 2026-12-21）。
