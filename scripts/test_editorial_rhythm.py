@@ -1,5 +1,6 @@
 """Run directly with Playwright. Set BROWSER=webkit for the WebKit build."""
 import base64
+import html
 import io
 import zipfile
 import json
@@ -30,11 +31,21 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     page.on('console',console)
     path = ROOT / 'apps' / app / 'index.html'
     # Offline fixture. Return empty stylesheets for hosted fonts.
-    page.route(re.compile(r'^https?://'), lambda r: r.fulfill(path=path) if r.request.url == 'http://localhost/'
+    # Supply only the editor's host API. A global init script would also run
+    # inside the script-free, sandboxed comparison frames in WebKit.
+    seed=f"localStorage.setItem('{KEY}',JSON.stringify({json.dumps(old)}));" if old else ''
+    host="""window.claude={use:async n=>n==='downloads'?{
+      save:({data})=>{const r=new FileReader();r.onload=()=>window.archive=r.result;r.readAsDataURL(data)}
+    }:null};"""
+    preamble='<script>'+seed+host+'</script>'
+    if app=='editorial-studio':
+        preamble=html.escape(preamble,quote=False).replace('"','&quot;')
+        tag='&lt;head&gt;'
+    else:
+        tag='<head>'
+    fixture=path.read_text().replace(tag,tag+preamble,1)
+    page.route(re.compile(r'^https?://'), lambda r: r.fulfill(body=fixture, content_type='text/html') if r.request.url == 'http://localhost/'
                else r.fulfill(status=200, content_type='text/css', body=''))
-    if old:
-        page.goto('http://localhost/seed')
-        page.evaluate("item=>localStorage.setItem('swiss-blog-ui-v1',JSON.stringify(item))",old)
     page.goto('http://localhost/')
     if app == 'editorial-studio':
         if page.evaluate("document.documentElement.dataset.theme==='dark'") != dark:
@@ -165,11 +176,7 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     code=f.locator('#code').text_content()
     assert '--grid-step:7px' in code and 'rh-paint' not in code
     if width==1280:
-        # Install the download stub only in the editor. Never inject code into the
-        # sandboxed, script-free comparison documents.
-        ev("""async()=>{window.claude={use:async n=>n==='downloads'?{
-          save:({data})=>{const r=new FileReader();r.onload=()=>window.archive=r.result;r.readAsDataURL(data)}
-        }:null};await capabilities();document.getElementById('xdl').click()}""")
+        ev("document.getElementById('xdl').click()")
         f.wait_for_function("!!window.archive")
         blob=base64.b64decode(ev("window.archive.split(',')[1]"))
         with zipfile.ZipFile(io.BytesIO(blob)) as z:
