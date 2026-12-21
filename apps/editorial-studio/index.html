@@ -1038,7 +1038,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
 
     &lt;div class=&quot;pn&quot; data-p=&quot;lay&quot;&gt;
       &lt;details class=&quot;grp&quot; open&gt;&lt;summary&gt;Typeface / 書体プリセット&lt;/summary&gt;
-        &lt;div id=&quot;ly-face&quot; class=&quot;sg&quot; style=&quot;display:flex;flex-wrap:wrap;gap:4px&quot;&gt;&lt;button type=&quot;button&quot; data-face=&quot;zen&quot;&gt;Zen Kaku 300/500&lt;/button&gt;&lt;button type=&quot;button&quot; data-face=&quot;original&quot;&gt;Original（Noto Sans JP）&lt;/button&gt;&lt;/div&gt;
+        &lt;div id=&quot;ly-face&quot; class=&quot;sg&quot; style=&quot;display:flex;flex-wrap:wrap;gap:4px&quot;&gt;&lt;button type=&quot;button&quot; data-face=&quot;zen&quot;&gt;Zen Kaku 400/700&lt;/button&gt;&lt;button type=&quot;button&quot; data-face=&quot;original&quot;&gt;Original（Noto Sans JP）&lt;/button&gt;&lt;/div&gt;
         &lt;p class=&quot;msg&quot; id=&quot;ly-face-info&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
         &lt;p class=&quot;msg&quot;&gt;和文の書体だけを切り替える。欧文・大きさ・行高さ・余白はそのまま。Zen では元の書体と行の幅がそろうよう字間を少し詰める（行の高さは同じ）。個別に編集した書体は優先する。&lt;/p&gt;
       &lt;/details&gt;
@@ -1358,19 +1358,19 @@ function buildPG(){
 function togglePG(k){S.pg[k]=!S.pg[k];pgRender();saveUI()}
 
 /* ---------- typeface presets（#015・クラやん 2026-12-21） ----------
-   original = 今までの書体（Noto Sans JP・Inter Tight）。zen = 和文だけ Zen Kaku Gothic New（本文・説明 300／見出し・強調 500）。
+   original = 今までの書体（Noto Sans JP・Inter Tight）。zen = 和文だけ Zen Kaku Gothic New（太さは original と同じ割り当て：本文 400・説明/リード/引用 500・見出し/強調 700・題 900。2026-12-21 あずま、300/500 から変更）。
    欧文は original と同じ Noto Sans JP の同じ太さのまま：Noto の欧文の部分（CJK 以外）を、太さを固定した別名「AE Latin 400/500/700/900」で読み、和文より前に並べる。
-   Zen は 300 と 500 の実在のウェイトだけを読む（擬似の太字は作らない）。読み終わるまで（data-face-ready が付くまで）は original の見た目のまま。 */
-const FACES={zen:{label:'Zen Kaku 300/500',family:'Zen Kaku Gothic New',weights:[300,500]},original:{label:'Original（Noto Sans JP）'}};
+   Zen は 400・500・700・900 の実在のウェイトだけを読む（擬似の太字は作らない）。読み終わるまで（data-face-ready が付くまで）は original の見た目のまま。 */
+const FACES={zen:{label:'Zen Kaku 400/700',family:'Zen Kaku Gothic New',weights:[400,500,700,900]},original:{label:'Original（Noto Sans JP）'}};
 const FACE_FB='&quot;Zen Kaku Gothic New&quot;,&quot;Noto Sans JP&quot;,&quot;Hiragino Sans&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,&quot;Yu Gothic&quot;,Meiryo,system-ui,sans-serif';
 const faceFam=w=&gt;'&quot;AE Latin '+w+'&quot;,'+FACE_FB;
 /* 要素ごとの [セレクタ, 欧文の太さ（original と同じ）, 和文の太さ] */
 const FACE_ROLES=[
-  ['body, .site input[type=search], figcaption, .note, input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],.ui *), select:not(.ui *), textarea:not(.ui *), input[type=file], .opts label',400,300],
-  ['.hero hgroup p, .lead',500,300],
+  ['body, .site input[type=search], figcaption, .note, input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],.ui *), select:not(.ui *), textarea:not(.ui *), input[type=file], .opts label',400,400],
+  ['.hero hgroup p, .lead',500,500],
   ['blockquote p',500,500],
-  ['.prose h2, .prose h3, .prose h4, .prose h5, .spec-h h2, .hs .h2, .hs .h3, .hs .h4, .hs .h5, legend:not(.ui *), dialog h2:not(.ui *), .related h2, .rel .rt, .pgtabs button, .pager button, strong:not(.ui *), b:not(.ui *)',700,500],
-  ['.hero h1, .hs .h1',900,500]];
+  ['.prose h2, .prose h3, .prose h4, .prose h5, .spec-h h2, .hs .h2, .hs .h3, .hs .h4, .hs .h5, legend:not(.ui *), dialog h2:not(.ui *), .related h2, .rel .rt, .pgtabs button, .pager button, strong:not(.ui *), b:not(.ui *)',700,700],
+  ['.hero h1, .hs .h1',900,900]];
 /* Zen の字間（クラやん 2026-12-21）：Zen Kaku には palt（約物・かなを詰める機能）が無いので、Original（Noto Sans JP）と行の幅が重なるよう役割ごとに字間を詰める。
    値は Chromium で、各役割の文字をまとめて1行に並べた幅が Original と同じになるように測って決めた。縦の寸法（ascent 1.16／descent 0.29）は両書体で同じなので行の高さは変えない */
 const FACE_TRACK=[
@@ -1382,9 +1382,9 @@ const FACE_TRACK=[
   ['.prose h3, .hs .h3','calc(-.01em - .0445em)'],
   ['.prose h4, .prose h5, .hs .h4, .hs .h5','var(--ls,.01em)'],
   ['blockquote p','calc(var(--ls,.01em) - .103em)'],
-  ['figcaption','calc(var(--ls,.01em) - .0072em)'],
-  ['.note','calc(var(--ls,.01em) - .0029em)']];
-/* 図番号・注番号（figcaption b・.note b）は元から欧文 Inter Tight 700。Zen でも欧文はそのまま、和文（「図」）は Zen の近い太さ（500）で出す */
+  ['figcaption','calc(var(--ls,.01em) - .0064em)'],
+  ['.note','calc(var(--ls,.01em) - .0021em)']];
+/* 図番号・注番号（figcaption b・.note b）は元から欧文 Inter Tight 700。Zen でも欧文はそのまま、和文（「図」）は Zen の 700 で出す */
 const FACE_LAT_KEEP='figcaption b:not(.ui *), .note b:not(.ui *)';
 const facePre=(pre,sel)=&gt;sel.split(/,\s*(?![^()]*\))/).map(x=&gt;pre+x).join(',');
 function faceRules(pre){return pre.trim()+'{--jp:'+faceFam(400)+';font-synthesis-weight:none}\n'+FACE_ROLES.map(([sel,lw,jw])=&gt;facePre(pre,sel)+'{font-family:'+faceFam(lw)+';font-weight:'+jw+'}').join('\n')+'\n'+FACE_TRACK.map(([sel,ls])=&gt;facePre(pre,sel)+'{letter-spacing:'+ls+'}').join('\n')+'\n'+facePre(pre,FACE_LAT_KEEP)+'{font-family:&quot;Inter Tight&quot;,'+FACE_FB+';font-weight:700}'}
@@ -1398,7 +1398,7 @@ function faceInfo(t){const el=$('ly-face-info');if(el)el.textContent=t}
 function faceStatus(){
   if(S.lay.face!=='zen'){faceInfo('Original：和文・欧文とも Noto Sans JP（欧文の見出しの一部は Inter Tight）。');return}
   const de=document.documentElement;
-  faceInfo(FACE.state==='ready'?'Zen Kaku Gothic New 300／500 を使用中。欧文は '+(de.dataset.faceLatin==='ok'?'Noto Sans JP のまま。':'読めなかったので Zen Kaku の欧文で代替。'):FACE.state==='failed'?'Zen Kaku Gothic New を読み込めない。Original の書体で表示中（通信が戻れば切り替え直すと再取得）。':'Zen Kaku Gothic New 300／500 を読み込み中。読み終わるまで Original で表示。');
+  faceInfo(FACE.state==='ready'?'Zen Kaku Gothic New 400／700（本文 400・説明 500・見出し 700・題 900）を使用中。欧文は '+(de.dataset.faceLatin==='ok'?'Noto Sans JP のまま。':'読めなかったので Zen Kaku の欧文で代替。'):FACE.state==='failed'?'Zen Kaku Gothic New を読み込めない。Original の書体で表示中（通信が戻れば切り替え直すと再取得）。':'Zen Kaku Gothic New 300／500 を読み込み中。読み終わるまで Original で表示。');
 }
 async function faceLatin(){
   /* Noto Sans JP の Google Fonts CSS から CJK 以外の面を取り、太さごとに別名を付ける（Typography Kit と同じ考え方）。読めなければ Zen の欧文で代替 */
@@ -1425,7 +1425,7 @@ function faceApply(){
   if(f==='zen'&amp;&amp;(FACE.state===''||FACE.state==='loading'))faceLoad();faceStatus();gfOptions.last=null;if(selector&amp;&amp;$('pform'))showProps();
 }
 document.head.appendChild(Object.assign(document.createElement('style'),{id:'ae-face',textContent:faceRules(':root[data-face=zen][data-face-ready] ')}));
-function faceExportCSS(){return ['/* 書体プリセット：Zen Kaku 300/500。和文 Zen Kaku Gothic New（本文・説明 300／見出し・強調 500）、欧文は Noto Sans JP の元の太さ */',FACE.latinCSS||'/* 欧文の別名（AE Latin）は未取得：欧文は Zen Kaku Gothic New で代替される */',faceRules(':root ')].join('\n')}
+function faceExportCSS(){return ['/* 書体プリセット：Zen Kaku 400/700。和文 Zen Kaku Gothic New（本文 400・説明/リード/引用 500・見出し/強調 700・題 900。Noto と同じ割り当て）、欧文は Noto Sans JP の元の太さ */',FACE.latinCSS||'/* 欧文の別名（AE Latin）は未取得：欧文は Zen Kaku Gothic New で代替される */',faceRules(':root ')].join('\n')}
 /* ---------- layout: measure + figures ---------- */
 /* Typography presets are part of the existing layout state (undo/favourites/export). */
 window.swissTypeState=()=&gt;({...S.lay});
