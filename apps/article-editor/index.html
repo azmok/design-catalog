@@ -1314,7 +1314,10 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
 })();
 </script>
 <dialog id="gf-dialog" class="ui gf-dialog"><div class="gf-head"><div><small>TYPE / LIBRARY</small><h2>Google Fonts</h2></div><button type="button" class="sb" id="gf-close">閉じる</button></div><div id="gf-catalog-view"><div class="gf-toolbar"><label>試し書き<input id="gf-sample" value="色彩と秩序。 Aa 123" maxlength="60"></label><label>文字サイズ <output id="gf-size-out">32</output>px<input id="gf-size" type="range" min="20" max="52" value="32"></label><label><input id="gf-saved-only" type="checkbox">登録済み</label></div><div class="gf-filters"><label>検索<input type="search" id="gf-query" placeholder="Noto, Zen, Inter…"></label><label>言語<select id="gf-lang"><option value="jp">日本語対応</option><option value="all">すべて</option><option value="latin">日本語非対応</option></select></label><label>分類<select id="gf-category"><option value="all">すべて</option><option>sans-serif</option><option>serif</option><option>monospace</option><option>display</option><option>handwriting</option></select></label><label>ウェイト<select id="gf-weight"><option value="all">すべて</option><option>100</option><option>200</option><option>300</option><option>400</option><option>500</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option></select></label></div><div class="gf-line"><span id="gf-count"></span><button id="gf-more" type="button">さらに表示</button></div><div id="gf-list"></div></div><section class="gf-selected" id="gf-detail" hidden><button id="gf-back" type="button">← 書体一覧</button><h3 id="gf-name">Noto Sans JP</h3><p id="gf-meta"></p><div id="gf-preview" class="gf-preview"><small>DISPLAY / 01</small><div id="gf-preview-title">情報を、明快に。</div><div id="gf-preview-glyphs">あいうえお　アイウエオ　永遠　0123456789　ABCDEFGHIJKLMNOPQRSTUVWXYZ</div><hr><small>EDITORIAL / 02</small><h4>色彩は、情報のために。</h4><p>デザインは、複雑な情報を整理し、読み手の理解を助けるためのものです。文字の形、行の長さ、余白の関係が、ページ全体のリズムを生み出します。</p><p>Good typography brings clarity, rhythm and character to everyday reading.</p></div><p id="gf-preview-status" role="status"></p><div class="gf-install-head"><b>ウェイトの保存と適用</b><small id="gf-cache-status">保存状態を確認中</small></div><div id="gf-weights"></div><label>適用するウェイト<select id="gf-apply-weight"></select></label><label>適用範囲<select id="gf-scope"><option value="selection">選択中の要素</option><option value="body">記事本文</option><option value="heading">記事の見出し</option><option value="all">記事全体</option></select></label><div class="gf-actions"><button id="gf-load" type="button">読み込み・保存</button><button id="gf-apply" type="button" class="pri">保存して適用</button></div><p id="gf-status" role="status"></p></section><details><summary>書体の一覧・フォントファイル</summary><p>内蔵一覧は厳選版。一覧を取得すると、Google Fonts の全書体を同じフィルターで検索できる（一覧は Fontsource から。キー不要）。</p><button type="button" id="gf-refresh">Google Fonts の一覧を取得（キー不要）</button><p id="gf-fetch-status" role="status"></p><a id="gf-specimen" href="https://fonts.google.com/specimen/Noto+Sans+JP" target="_blank" rel="noopener noreferrer">選択した書体の公式ページ・ファイルを入手 ↗</a><p>フォント本体はIndexedDBに保存を試みる。保存できない場合は登録情報と通常のブラウザキャッシュを利用。OSインストールではなく、ブラウザデータ削除や容量制限の影響を受ける。</p><button id="gf-backup" type="button">登録・記事設定をJSON保存</button><label>設定を復元<input id="gf-restore" type="file" accept=".json,application/json"></label><p id="gf-backup-status" role="status"></p></details></dialog>
-<style>#rh{font-variant-numeric:tabular-nums;font-size:12px}
+<style>@media(min-width:701px) and (min-height:501px){
+ body:has(#rail.pin:not([hidden])) .dock:not(.moved):has([data-p="lay"]:not([hidden])){right:78px}
+}
+#rh{font-variant-numeric:tabular-nums;font-size:12px}
 #rh [hidden]{display:none!important}
 #rh-result{display:block;white-space:pre-line;padding:9px 10px;border-inline-start:3px solid var(--gr);background:var(--g-fill);border-radius:6px;line-height:1.6;font-weight:650}
 .rh-line,.rh-control,.rh-layers,.rh-link{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}
@@ -1676,7 +1679,7 @@ function queueRhythm(label,merge=false){
 function buildRhythm(){
  const box=$('rh');
  for(const [k,label,min,max,step] of [['size','本文 px / Size',8,96,.25],['ratio','行送り / Ratio',.5,5,.01],['px','固定 / Line px',4,512,.1]]){
-  $('rh-inputs').insertAdjacentHTML('beforeend','<div class="rh-control"><label for="rh-'+k+'">'+label+'</label>'+(k==='px'?'':'<input type="range" id="rh-'+k+'-range" aria-label="'+label+'" min="'+min+'" max="'+(k==='size'?40:3)+'" step="'+step+'">')+'<input type="number" step="any" id="rh-'+k+'" min="'+min+'" max="'+max+'"></div>');
+  $('rh-inputs').insertAdjacentHTML('beforeend','<div class="rh-control"><label for="rh-'+k+'">'+label+'</label>'+(k==='px'?'':'<input type="range" id="rh-'+k+'-range" aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'">')+'<input type="number" step="any" id="rh-'+k+'" min="'+min+'" max="'+max+'"></div>');
  }
  for(const [k,[label,color]] of Object.entries(layers))$('rh-layers').insertAdjacentHTML('beforeend','<button class="sb" id="rh-'+k+'" style="--tone:'+color+'">'+label+'</button>');
  for(const k of rhythm.keys){
@@ -2581,7 +2584,7 @@ function paintRhythm(){
  const m=metrics,report=$('rh-report');
  const on=m&&!disabledGrid()&&(S.pg.base||Object.values(visibleLayers).some(Boolean));
  ink.hidden=!on;
- if(!on){report.textContent='';return}
+ if(!on){if(report.textContent)report.textContent='';return}
  const w=document.documentElement.clientWidth,h=innerHeight,d=Math.min(3,devicePixelRatio||1);
  if(ink.width!==Math.round(w*d)||ink.height!==Math.round(h*d)){ink.width=Math.round(w*d);ink.height=Math.round(h*d)}
  const c=ink.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
@@ -2635,7 +2638,7 @@ function paintRhythm(){
    notes.push('1em = '+fmt(size)+'px（字形・行高とは別）');
   }else notes.push('文字を選択すると 1em の正方形を表示');
  }
- report.textContent=notes.join(' · ');
+ const summary=notes.join(' · ');if(report.textContent!==summary)report.textContent=summary;
 }
 for(const event of ['scroll','resize','orientationchange','input','selectionchange'])addEventListener(event,queuePaint,{passive:true});
 visualViewport?.addEventListener('resize',queuePaint);
@@ -2657,12 +2660,17 @@ function compareMetrics(st,width){
  const available=width>1100?inner-(inner+28)/4:inner;
  return resolveRh(swissTypeCompute(width,available,st.lay.m,st.lay.type),st.lay.rhythm,st.rules);
 }
-function articleCopy(doc){
+function articleCopy(doc,comparison=false){
  const fragment=doc.createDocumentFragment();
  for(const el of document.querySelectorAll('body>header.hero,body>main.art,body>section.related,body>footer.foot')){
   const n=doc.importNode(el,true);
   const copy=[n,...n.querySelectorAll('*')],source=[el,...el.querySelectorAll('*')];
   copy.forEach((item,i)=>{
+   // The two comparison panes are read-only. Avoid initializing duplicate native players.
+   if(comparison&&item.matches('audio,video')){
+    item.removeAttribute('controls');item.removeAttribute('autoplay');
+    item.preload='none';item.style.height=getComputedStyle(source[i]).height;
+   }
    if(snapped.has(source[i]))item.style.marginTop=snapped.get(source[i]);
    item.classList.remove('pg-hide');
    for(const a of [...item.attributes])if(/^on/i.test(a.name)||a.name==='autofocus')item.removeAttribute(a.name);
@@ -2700,7 +2708,7 @@ function openCompare(){
    root.style.cssText=document.documentElement.style.cssText;
    const m=ms[i];
    for(const [k,v] of Object.entries({...rhVars(m,st.lay.rhythm.mode==='off'),'--ls':m.ls+'em','--band':st.primary,'--or':st.accent,'--outer-top':'0px'}))root.style.setProperty(k,v);
-   doc.body.append(articleCopy(doc));
+   doc.body.append(articleCopy(doc,true));
    doc.querySelector('.art').style.setProperty('--m',st.lay.m);
    doc.querySelector('.prose').style.setProperty('--fhm',st.lay.h);
    const style=doc.createElement('style');

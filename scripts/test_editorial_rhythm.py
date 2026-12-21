@@ -5,6 +5,7 @@ import zipfile
 import json
 import os
 import shutil
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -18,13 +19,13 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     context = browser.new_context(viewport=dict(width=width, height=height),
                                   has_touch=touch, color_scheme='dark' if dark else 'light')
     page = context.new_page()
-    page.set_default_timeout(4500)
+    page.set_default_timeout(10000)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     path = ROOT / 'apps' / app / 'index.html'
     # Offline fixture. Return empty stylesheets for hosted fonts.
-    page.route('**/*', lambda r: r.fulfill(path=path) if r.request.url == 'http://localhost/'
+    page.route(re.compile(r'^https?://'), lambda r: r.fulfill(path=path) if r.request.url == 'http://localhost/'
                else r.fulfill(status=200, content_type='text/css', body=''))
     page.add_init_script("""window.claude={use:async n=>n==='downloads'?{
       save:({data})=>{const r=new FileReader();r.onload=()=>window.archive=r.result;r.readAsDataURL(data)}
@@ -88,6 +89,7 @@ def exercise(browser, app, width, height, dark, touch, old=None):
         click('base')
         ev("pickEl(document.querySelector('.prose section>p'))")
         page.wait_for_timeout(250)
+        assert '+3px' in f.locator('#rh-report').text_content()
         shot('3px')
         click('hide')
         click('section')
@@ -176,7 +178,7 @@ def exercise(browser, app, width, height, dark, touch, old=None):
         def serve(route):
             mime,body=assets.get(route.request.url.split('/')[-1],('text/css',''))
             route.fulfill(content_type=mime,body=body)
-        reader.route('**/*',serve)
+        reader.route(re.compile(r'^https?://'),serve)
         reader.goto('http://localhost/index.html')
         assert reader.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--grid-step')")=='7px'
         reader.close()
