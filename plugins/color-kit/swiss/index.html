@@ -360,6 +360,12 @@ try {
   .favs .go2 { display: grid; grid-template-columns: 30px 14px 14px 10px; height: 44px; min-width: 68px; padding: 0; border: 0; cursor: pointer; background: none; }
   .favs .go2 i { display: block; }
   .favs .nm { font-size: 11px; padding: 0 8px; align-self: center; max-width: 16em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .favs .pk { display: grid; place-items: center; width: 40px; border-right: 1px solid var(--hair); cursor: pointer; }
+  .favs .pk input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+  .favx { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 0 0; font-size: 12px; }
+  .favx[hidden] { display: none; }
+  .favx button { font: 600 12px var(--lat); border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 0 12px; min-height: 44px; cursor: pointer; }
+  .favx span { color: var(--mute); }
   .favs .rm { border: 0; border-left: 1px solid var(--hair); background: none; color: var(--mute); width: 36px; cursor: pointer; font: 16px var(--lat); }
   .pv .nowrow { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
   .pv .nowrow .now { margin: 0; flex: 1 1 20em; }
@@ -370,6 +376,7 @@ try {
   <section class="fav" aria-labelledby="favh">
     <div class="fh"><h2 id="favh">保存した配色</h2><span id="favn">このブラウザに保存する（ほかの端末には出ない）</span><button id="favClear" hidden>全部消す</button></div>
     <div class="favs" id="favs"></div>
+    <div class="favx" id="favx" hidden><button id="favAll">全部選ぶ</button><button id="favFile">JSON保存</button><button id="favCopy">JSONコピー</button><span id="favMsg" role="status">Editorial Studio・Color Studio の「お気に入り」で読み込める</span></div>
   </section>
 </div>
 <div class="lab"><div class="res" id="res" aria-live="polite"></div></div>
@@ -589,11 +596,25 @@ try {
   function loadFav() { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function saveFav(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
   let favs = loadFav();
+  // 書き出しに選んだ配色（あずま 2026-12-21）。1つも選んでいなければ全部。形は Color Studio・Editorial Studio と同じ sgcs-presets/v1
+  const picked = new Set();
+  const pickedFavs = () => (picked.size ? favs.filter((f) => picked.has(keyOf(f))) : favs);
+  const favJSON = () => JSON.stringify({ format: 'sgcs-presets/v1', presets: pickedFavs().map((f) => E.toColorStudio(f, f.name)) }, null, 2);
+  function syncPicked() {
+    const keys = new Set(favs.map(keyOf));
+    for (const k of picked) if (!keys.has(k)) picked.delete(k);
+    const n = picked.size ? `（${pickedFavs().length}件）` : '（全部）';
+    $('#favx').hidden = !favs.length;
+    $('#favFile').textContent = 'JSON保存' + n; $('#favCopy').textContent = 'JSONコピー' + n;
+    $('#favAll').textContent = favs.length && picked.size === keys.size ? '選択を外す' : '全部選ぶ';
+  }
   function drawFav() {
     const on = curP() ? keyOf(curP()) : '';
-    $('#favs').innerHTML = favs.map((f, i) => `<div class="fi${keyOf(f) === on ? ' on' : ''}"><button class="go2" data-fav="${i}" aria-label="保存した配色 ${esc(f.name)} を見る"><i style="background:${esc(f.paper)}"></i><i style="background:${esc(f.ink)}"></i><i style="background:${esc(f.primary)}"></i><i style="background:${esc(f.secondary)}"></i></button><span class="nm">${esc(f.name)}</span><button class="rm" data-rm="${i}" aria-label="${esc(f.name)} を外す">×</button></div>`).join('');
+    $('#favs').innerHTML = favs.map((f, i) => `<div class="fi${keyOf(f) === on ? ' on' : ''}"><label class="pk"><input type="checkbox" data-pk="${i}"${picked.has(keyOf(f)) ? ' checked' : ''} aria-label="${esc(f.name)} を書き出しに選ぶ"></label><button class="go2" data-fav="${i}" aria-label="保存した配色 ${esc(f.name)} を見る"><i style="background:${esc(f.paper)}"></i><i style="background:${esc(f.ink)}"></i><i style="background:${esc(f.primary)}"></i><i style="background:${esc(f.secondary)}"></i></button><span class="nm">${esc(f.name)}</span><button class="rm" data-rm="${i}" aria-label="${esc(f.name)} を外す">×</button></div>`).join('');
     $('#favn').textContent = favs.length ? `${favs.length} 件（このブラウザだけに保存。ほかの端末には出ない）` : 'まだ無い。プレビューの「この配色を保存」で足す（このブラウザだけに保存）';
     const clr = $('#favClear'); clr.hidden = !favs.length; clr.dataset.armed = 'false'; clr.textContent = '全部消す';
+    syncPicked();
+    document.querySelectorAll('[data-pk]').forEach((c) => c.onchange = () => { const k = keyOf(favs[+c.dataset.pk]); if (c.checked) picked.add(k); else picked.delete(k); syncPicked(); });
     document.querySelectorAll('[data-fav]').forEach((b) => b.onclick = () => { const f = favs[+b.dataset.fav]; pin = finish({ paper: f.paper, ink: f.ink, primary: f.primary, accent2: f.accent2 || null, secondary: f.secondary, inkMode: f.inkMode, area: f.area || null, tension: f.tension, label: '保存した配色：' + f.name }); show(); });
     document.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { favs.splice(+b.dataset.rm, 1); saveFav(favs); drawFav(); });
   }
@@ -784,6 +805,21 @@ try {
     favs.unshift({ name, paper: p.paper, ink: p.ink, primary: p.primary, accent2: p.accent2 || null, secondary: p.secondary, inkMode: p.inkMode, area: p.area || null, tension: p.tension, saved: new Date().toISOString() });
     if (!saveFav(favs)) $('#favn').textContent = 'このブラウザでは保存できない（ストレージが使えない）。閉じると消える';
     drawFav(); preview();
+  };
+  $('#favAll').onclick = () => {
+    const all = favs.map(keyOf), every = all.every((k) => picked.has(k));
+    picked.clear(); if (!every) all.forEach((k) => picked.add(k));
+    drawFav();
+  };
+  $('#favFile').onclick = () => {
+    const url = URL.createObjectURL(new Blob([favJSON()], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = 'sgcs-presets.json'; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    $('#favMsg').textContent = `${pickedFavs().length}件を保存した。Editorial Studio の「お気に入り」→「JSONファイルを読込」で入る`;
+  };
+  $('#favCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(favJSON()); $('#favMsg').textContent = `${pickedFavs().length}件をコピーした。Editorial Studio の「お気に入り」→「貼り付けて読込」に貼る`; }
+    catch (e) { $('#favMsg').textContent = 'この画面ではコピーできない。「JSON保存」を使う'; }
   };
   $('#favClear').onclick = (e) => { // 確認のダイアログは使えないので、2回押しで消す
     const b = e.currentTarget;

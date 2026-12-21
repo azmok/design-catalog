@@ -1,0 +1,47 @@
+# 配色エンジンのパネルとお気に入りの JSON を、ブラウザで通しで確かめる（クラやん 2026-12-21）
+# Swiss Palette Engine → Editorial Studio の読み込み、Color Studio の「配色を作る」と書き出し、幅ごと・ダークのはみ出し
+name: color-kit-e2e
+on:
+  pull_request:
+    paths:
+      - 'plugins/color-kit/**'
+      - 'apps/color-studio/**'
+      - 'apps/editorial-studio/**'
+      - 'scripts/build_apps.py'
+      - '.github/workflows/color-kit-e2e.yml'
+permissions:
+  contents: read
+jobs:
+  color-kit-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+          run_install: false
+      - name: Unit tests
+        run: |
+          node plugins/color-kit/swiss/regression.cjs
+          node plugins/color-kit/tests/area-editor.cjs
+      - name: Install browser test dependencies in a temporary directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/ck-qa"
+          printf '{"private":true}\n' > "$RUNNER_TEMP/ck-qa/package.json"
+          pnpm --dir "$RUNNER_TEMP/ck-qa" add --save-exact playwright@1.62.1
+          pnpm --dir "$RUNNER_TEMP/ck-qa" exec playwright install --with-deps chromium
+      - name: Browser tests
+        env:
+          PLAYWRIGHT: ${{ runner.temp }}/ck-qa/node_modules/playwright
+        run: node plugins/color-kit/tests/engine-panel.e2e.cjs "$RUNNER_TEMP/ck-shots"
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: color-kit-e2e-shots
+          path: ${{ runner.temp }}/ck-shots
+          if-no-files-found: ignore
