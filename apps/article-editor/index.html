@@ -836,14 +836,14 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
     <div class="pn" data-p="fonts" hidden><b>FONT / LIBRARY</b><p class="msg">書体・ウェイトを選んでWebフォントを読み込む。</p><button class="sb pri" id="font-library-open">フォントを探す</button><p class="msg" id="font-installed"></p><div id="font-loaded-list"></div></div><div class="pn" data-p="props">
       <div class="empty" id="pempty"><b>要素が選ばれていない</b>選択ツール <span class="kbd">V</span> でページ上の要素をクリック。<br>範囲は上のバーでタグ・クラス単位に広げられる。</div>
       <div id="pform" hidden>
-        <div class="g2" style="margin-bottom:4px"><span class="lbl" id="snaplbl">行送りのスナップ（ページの B）</span><div class="sg" id="esnap" style="justify-self:end"><button data-s="0">なし</button><button data-s="0.5">½</button><button data-s="1">1</button></div></div>
+        <div class="g2" style="margin-bottom:4px"><span class="lbl" id="snaplbl">行高さのスナップ（ページの B）</span><div class="sg" id="esnap" style="justify-self:end"><button data-s="0">なし</button><button data-s="0.5">½</button><button data-s="1">1</button></div></div>
         <details class="grp" open><summary>文字<span class="sp"></span><button class="sb" data-reset="font-family,font-weight,font-size,line-height,letter-spacing,color,text-align">リセット</button></summary>
           <div class="st">
             <div class="fontbar"><select class="tin" id="ep-ff" aria-label="font-family"><option value="">書体（デフォルト）</option></select><button type="button" class="sb" id="font-open">Google Fonts ＋</button></div><p class="msg" id="font-status" role="status"></p>
             <div class="g2"><select class="tin" id="ep-fw" aria-label="font-weight"><option value="">ウェイト</option><option>300</option><option>400</option><option>500</option><option>700</option><option>800</option><option>900</option></select>
               <div class="sg" id="ep-ta" role="group" aria-label="text-align"><button data-v="left" title="左揃え">左</button><button data-v="center" title="中央">中</button><button data-v="right" title="右揃え">右</button><button data-v="justify" title="両端">均</button></div></div>
             <div class="g2"><label class="fld"><span class="fl" data-scrub="ep-fs" data-prop="font-size">サイズ</span><input id="ep-fs" inputmode="decimal" autocomplete="off"><em>px</em><b class="bd" id="bd-ep-fs"></b></label>
-              <label class="fld"><span class="fl" data-scrub="ep-lh" data-prop="line-height">行送り</span><input id="ep-lh" inputmode="decimal" autocomplete="off"><em>em</em><b class="bd" id="bd-ep-lh"></b></label></div>
+              <label class="fld"><span class="fl" data-scrub="ep-lh" data-prop="line-height">行高さ</span><input id="ep-lh" inputmode="decimal" autocomplete="off"><em>em</em><b class="bd" id="bd-ep-lh"></b></label></div>
             <div class="g2"><label class="fld"><span class="fl" data-scrub="ep-ls" data-prop="letter-spacing">字間</span><input id="ep-ls" inputmode="decimal" autocomplete="off"><em>em</em></label>
               <div class="colf"><input type="color" id="ep-col" aria-label="color"><input class="tin mono" id="ep-col-t" maxlength="7" aria-label="color HEX" spellcheck="false"><span></span></div></div>
           </div>
@@ -891,7 +891,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
       <details class="grp" open><summary>Typeface / 書体プリセット</summary>
         <div id="ly-face" class="sg" style="display:flex;flex-wrap:wrap;gap:4px"><button type="button" data-face="zen">Zen Kaku 300/500</button><button type="button" data-face="original">Original（Noto Sans JP）</button></div>
         <p class="msg" id="ly-face-info" role="status"></p>
-        <p class="msg">和文の書体だけを切り替える。欧文・大きさ・行送り・余白はそのまま。個別に編集した書体は優先する。</p>
+        <p class="msg">和文の書体だけを切り替える。欧文・大きさ・行高さ・余白はそのまま。Zen では元の書体と行の幅がそろうよう字間を少し詰める（行の高さは同じ）。個別に編集した書体は優先する。</p>
       </details>
       <details class="grp" open><summary>Typography / 文字組み</summary>
         <div id="ly-type" class="sg" style="display:flex;flex-wrap:wrap;gap:4px">
@@ -1201,7 +1201,7 @@ document.addEventListener('dblclick',e=>{const l=e.target.closest('.fl[data-prop
 /* ---------- page grid controls ---------- */
 function buildPG(){
   const o={pgB:['B',4,64,.1,'ベースライン B'],pgO:['off',0,63,.1,'オフセット'],pgL:['L',1,40,1,'モジュール行数'],pgG:['g',0,8,1,'モジュール間隔'],pgA:['a',5,100,5,'グリッドの濃さ']};
-  for(const [id,[k,a,b,st,lb]] of Object.entries(o))reg(id,{label:lb,min:a,max:b,step:st,get:()=>S.pg[k],set:v=>{S.pg[k]=k==='B'||k==='off'?Math.round(v*10)/10:Math.round(v);if(k==='B'){S.lay.gridSync=false;typePanel()}S.pg.off=Math.min(S.pg.off,S.pg.B-1);saveUI();snapSections();if(selector)blInfo();$('snaplbl').textContent=`行送りのスナップ（B=${S.pg.B}px）`}});
+  for(const [id,[k,a,b,st,lb]] of Object.entries(o))reg(id,{label:lb,min:a,max:b,step:st,get:()=>S.pg[k],set:v=>{S.pg[k]=k==='B'||k==='off'?Math.round(v*10)/10:Math.round(v);if(k==='B'){S.lay.gridSync=false;typePanel()}S.pg.off=Math.min(S.pg.off,S.pg.B-1);saveUI();snapSections();if(selector)blInfo();$('snaplbl').textContent=`行高さのスナップ（B=${S.pg.B}px）`}});
   for(const k of ['cols','base','rows'])$('tg-'+k).onclick=()=>togglePG(k);
   $('pgSnap').onclick=()=>{S.pg.snap=!S.pg.snap;snapSections();saveUI();toast(S.pg.snap?'セクション吸着 オン':'セクション吸着 オフ')};
   document.addEventListener('swiss:toggle-base',()=>togglePG('base'));
@@ -1222,7 +1222,28 @@ const FACE_ROLES=[
   ['blockquote p',500,500],
   ['.prose h2, .prose h3, .prose h4, .prose h5, .spec-h h2, .hs .h2, .hs .h3, .hs .h4, .hs .h5, legend:not(.ui *), dialog h2:not(.ui *), .related h2, .rel .rt, .pgtabs button, .pager button, strong:not(.ui *), b:not(.ui *)',700,500],
   ['.hero h1, .hs .h1',900,500]];
-function faceRules(pre){return pre.trim()+'{--jp:'+faceFam(400)+';font-synthesis-weight:none}\n'+FACE_ROLES.map(([sel,lw,jw])=>sel.split(/,\s*(?![^()]*\))/).map(x=>pre+x).join(',')+'{font-family:'+faceFam(lw)+';font-weight:'+jw+'}').join('\n')}
+/* Zen の字間（クラやん 2026-12-21）：Zen Kaku には palt（約物・かなを詰める機能）が無いので、Original（Noto Sans JP）と行の幅が重なるよう役割ごとに字間を詰める。
+   値は Chromium で、各役割の文字をまとめて1行に並べた幅が Original と同じになるように測って決めた。縦の寸法（ascent 1.16／descent 0.29）は両書体で同じなので行の高さは変えない */
+const FACE_TRACK=[
+  ['body','calc(var(--ls,.01em) - .0028em)'],
+  ['.hero h1, .hs .h1','calc(-.035em - .063em)'],
+  ['.hero hgroup p','calc(var(--ls,.01em) - .0852em)'],
+  ['.lead','calc(var(--ls,.01em) - .0899em)'],
+  ['.prose h2, .hs .h2','calc(-.02em - .056em)'],
+  ['.prose h3, .hs .h3','calc(-.01em - .0445em)'],
+  ['.prose h4, .prose h5, .hs .h4, .hs .h5','var(--ls,.01em)'],
+  ['blockquote p','calc(var(--ls,.01em) - .103em)'],
+  ['figcaption','calc(var(--ls,.01em) - .0072em)'],
+  ['.note','calc(var(--ls,.01em) - .0029em)']];
+/* 図番号・注番号（figcaption b・.note b）は元から欧文 Inter Tight 700。Zen でも欧文はそのまま、和文（「図」）は Zen の近い太さ（500）で出す */
+const FACE_LAT_KEEP='figcaption b:not(.ui *), .note b:not(.ui *)';
+const facePre=(pre,sel)=>sel.split(/,\s*(?![^()]*\))/).map(x=>pre+x).join(',');
+function faceRules(pre){return pre.trim()+'{--jp:'+faceFam(400)+';font-synthesis-weight:none}\n'+FACE_ROLES.map(([sel,lw,jw])=>facePre(pre,sel)+'{font-family:'+faceFam(lw)+';font-weight:'+jw+'}').join('\n')+'\n'+FACE_TRACK.map(([sel,ls])=>facePre(pre,sel)+'{letter-spacing:'+ls+'}').join('\n')+'\n'+facePre(pre,FACE_LAT_KEEP)+'{font-family:"Inter Tight",'+FACE_FB+';font-weight:700}'}
+/* 選んだ要素の Original での書体・太さ・字間（Zen の規則と編集を一時的に外して測る）。Zen のときだけ */
+function faceOrig(){const el=first(),fs=$('ae-face');if(!el||!fs||S.lay.face!=='zen')return null;const on=[edStyle.disabled,fs.disabled];edStyle.disabled=fs.disabled=true;let cs,o;try{cs=getComputedStyle(el);o={fam:cs.fontFamily,w:cs.fontWeight,ls:r4((parseFloat(cs.letterSpacing)||0)/(parseFloat(cs.fontSize)||16))}}finally{[edStyle.disabled,fs.disabled]=on}
+  o.f=o.fam.split(',').map(x=>x.trim().replace(/^["']|["']$/g,'')).find(x=>x&&!/^AE Latin /.test(x))||'';return o.f?o:null}
+/* Zen で別の書体を選んだら、Zen 用に詰めた字間を Original の値に戻す（字間を自分で決めていなければ）。書体をデフォルトに戻したら外す */
+function faceKeepLS(sel,on){if(S.lay.face!=='zen'||selector!==sel)return;const o=faceOrig(),d=rules[sel]||{};if(!o)return;const v=o.ls+'em';if(on){if(!d['letter-spacing'])setProp('letter-spacing',v)}else if(d['letter-spacing']===v)setProp('letter-spacing','')}
 const FACE={state:'',latinCSS:'',job:null};
 function faceInfo(t){const el=$('ly-face-info');if(el)el.textContent=t}
 function faceStatus(){
@@ -1266,7 +1287,7 @@ function typePanel(){
  if(v&&pr){const st=getComputedStyle([...pr.querySelectorAll('section>p:not(.lead)')].find(p=>p.offsetWidth)||pr),fs=parseFloat(st.fontSize)||v.fs,lh=parseFloat(st.lineHeight)||v.L,ls=parseFloat(st.letterSpacing)||0;
  $('ly-type-info').textContent='本文 '+fs.toFixed(2)+'px / 行高 '+lh.toFixed(2)+'px（'+(lh/fs).toFixed(3)+'em） / 字間 '+(ls/fs).toFixed(4)+'em ・半行 '+S.pg.B+'px';}
 }
-window.swissTypeGrid=v=>{if(S.lay.gridSync){S.pg.B=v.q;S.pg.off=Math.min(S.pg.off,v.q-1);$('snaplbl').textContent='行送りのスナップ（B='+v.q+'px）';syncNums()}typePanel()};
+window.swissTypeGrid=v=>{if(S.lay.gridSync){S.pg.B=v.q;S.pg.off=Math.min(S.pg.off,v.q-1);$('snaplbl').textContent='行高さのスナップ（B='+v.q+'px）';syncNums()}typePanel()};
 window.swissTypeRefresh=()=>{layInfo();snapLater();typePanel();if(xsrc==='cur')showCode()};
 function applyLay(){
   const L=S.lay,de=document.documentElement,pr=document.querySelector('.prose');
@@ -1406,7 +1427,7 @@ function buildColors(){
 }
 
 /* ---------- inspector ---------- */
-let selEl=null,selector='',hovEl=null,esnap=.5,blRem=null;
+let selEl=null,selector='',hovEl=null,esnap=0,blRem=null;
 const edStyle=document.createElement('style');edStyle.id='edits';document.head.appendChild(edStyle);
 const inUI=el=>!el||el.nodeType!==1||!!el.closest('.ui,#hl,#ovhl,#pg,#pgtabs,#pager,dialog[open]');
 function matches(sel){if(!sel||/[{}]/.test(sel))return null;try{return [...document.querySelectorAll(sel)].filter(e=>!inUI(e))}catch(e){return null}}
@@ -1477,7 +1498,7 @@ function gfWeights(f){return GF.get(f)?.w||[100,200,300,400,500,600,700,800,900]
 /* 「元のまま」の代わりに、編集していないときの書体名と太さを出す（あずま 2026-12-21「フォント名の横にカッコでデフォルト」）。要素の編集（#edits）を一瞬外して測る。欧文用の別名 AE Latin は飛ばして和文の書体名を出す */
 function gfDefault(){const el=first();if(!el)return null;const on=edStyle.disabled;edStyle.disabled=true;let cs;try{cs=getComputedStyle(el);var fam=cs.fontFamily,w=cs.fontWeight}finally{edStyle.disabled=on}
   const f=fam.split(',').map(x=>x.trim().replace(/^["']|["']$/g,'')).find(x=>x&&!/^AE Latin /.test(x))||'';return {f,w}}
-function gfOptions(f='',w=''){const names=[...new Set([...FAMS,...GF_REGISTERED.keys(),...GF_LOADED.keys(),...(f?[f]:[])])],dv=gfDefault();$('ep-ff').innerHTML='<option value="">'+(dv&&dv.f?esc(dv.f)+'（デフォルト）':'書体（デフォルト）')+'</option>'+names.map(n=>'<option>'+esc(n)+'</option>').join('');$('ep-ff').value=f;$('ep-fw').innerHTML='<option value="">'+(dv&&dv.w?esc(dv.w)+'（デフォルト）':'ウェイト（デフォルト）')+'</option>'+gfWeights(f).map(x=>'<option>'+x+'</option>').join('');$('ep-fw').value=String(w||'');if(dv&&dv.f&&gfOptions.last!==selector){gfOptions.last=selector;$('font-status').textContent='デフォルト：'+dv.f+' '+dv.w+(dv.f==='Zen Kaku Gothic New'?'（欧文は Noto Sans JP）':'')}}
+function gfOptions(f='',w=''){const names=[...new Set([...FAMS,...GF_REGISTERED.keys(),...GF_LOADED.keys(),...(f?[f]:[])])],dv=gfDefault();ov=faceOrig();$('ep-ff').innerHTML='<option value="">'+(dv&&dv.f?esc(dv.f)+'（デフォルト）':'書体（デフォルト）')+'</option>'+(ov&&ov.f!==dv?.f?'<option value="__orig">'+esc(ov.f)+'（元の書体）</option>':'')+names.map(n=>'<option>'+esc(n)+'</option>').join('');$('ep-ff').value=ov&&f===ov.f&&String(w)===String(ov.w)?'__orig':f;$('ep-fw').innerHTML='<option value="">'+(dv&&dv.w?esc(dv.w)+'（デフォルト）':'ウェイト（デフォルト）')+'</option>'+gfWeights(f).map(x=>'<option>'+x+'</option>').join('');$('ep-fw').value=String(w||'');if(dv&&dv.f&&gfOptions.last!==selector){gfOptions.last=selector;$('font-status').textContent='デフォルト：'+dv.f+' '+dv.w+(dv.f==='Zen Kaku Gothic New'?'（欧文は Noto Sans JP）':'')+(ov&&ov.f!==dv.f?'／元の書体：'+ov.f+' '+ov.w:'')}}
 function gfTimeout(p,ms){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('通信タイムアウト')),ms)})]).finally(()=>clearTimeout(timer))}
 
 /* Browser-local font binary cache. No API key or font bytes sent anywhere except the Google font endpoints. */
@@ -1538,7 +1559,7 @@ function gfBoot(){
   gfUpdateLoaded();
 }
 let gfChangeID=0;
-async function gfApplyProperty(f,w,sel){const request=++gfChangeID;if(!sel)return;const status=$('font-status');if(!f){if(request===gfChangeID&&selector===sel){setProp('font-family','');commit('書体を戻す')}return}try{status.textContent='読み込み中…';await gfLoad(f,[w]);if(request!==gfChangeID||selector!==sel)return;const result=gfApplyRules(f,w,sel);gfRegister(f,[w]);gfSaveWeights(f,[w]).catch(()=>{});status.textContent=f+' '+w+' · '+result.applied+'/'+result.total+' 要素に適用'}catch(e){if(request===gfChangeID){status.textContent='読み込み失敗：'+e.message;showProps()}}}
+async function gfApplyProperty(f,w,sel){const request=++gfChangeID;if(!sel)return;const status=$('font-status');if(!f){if(request===gfChangeID&&selector===sel){if(rules[sel]?.['font-weight']===faceOrig()?.w)setProp('font-weight','');setProp('font-family','');faceKeepLS(sel,false);showProps();commit('書体を戻す')}return}try{status.textContent='読み込み中…';await gfLoad(f,[w]);if(request!==gfChangeID||selector!==sel)return;faceKeepLS(sel,true);const result=gfApplyRules(f,w,sel);gfRegister(f,[w]);gfSaveWeights(f,[w]).catch(()=>{});status.textContent=f+' '+w+' · '+result.applied+'/'+result.total+' 要素に適用'}catch(e){if(request===gfChangeID){status.textContent='読み込み失敗：'+e.message;showProps()}}}
 async function gfApplyWeight(w,sel){const request=++gfChangeID,f=gfFamily(rules[sel]?.['font-family'])||gfFamily(getComputedStyle(first()).fontFamily);try{if(w&&f)await gfLoad(f,[+w]);if(request!==gfChangeID||selector!==sel)return;if(w&&f){gfApplyRules(f,+w,sel)}else setProp('font-weight',w);if(w&&f){gfRegister(f,[+w]);gfSaveWeights(f,[+w]).catch(()=>{})}commit('ウェイト');$('font-status').textContent='ウェイト適用済み'}catch(e){if(request===gfChangeID){$('font-status').textContent='読み込み失敗：'+e.message;showProps()}}}
 function gfRequired(rs){const result=new Map();for(const d of Object.values(rs||{})){const f=gfFamily(d['font-family']);if(!GF.has(f))continue;const weights=result.get(f)||new Set(),w=Number(d['font-weight']||400);if(gfWeights(f).includes(w))weights.add(w);else weights.add(gfWeights(f)[0]);result.set(f,weights)}return result}
 function gfSyncRules(){for(const [f,w] of gfRequired(rules))gfLoad(f,[...w]).catch(e=>{$('font-status').textContent=f+' 読み込み失敗：'+e.message})}
@@ -1548,10 +1569,10 @@ function buildProps(){
   const P=(id,p,a,b,st,unit,rt)=>reg(id,{label:()=>`${short(selector)} ${p}`,min:a,max:b,step:st,rate:rt,on:()=>!!first(),get:()=>propNum(p),set:v=>setProp(p,unit==='%'?String(r2(v/100)):(unit==='px'?Math.round(v):r4(v))+unit)});
   /* 文字の大きさ（クラやん 2026-12-08）：本文は px（変えるとページの --fs が変わり、ほかの文字も倍率で追従）、それ以外は本文の何倍（rem） */
   reg('ep-fs',{label:()=>`${short(selector)} font-size`,min:.05,max:400,step:()=>isBodyText(first())?.1:.0001,rate:()=>isBodyText(first())?.1:.002,on:()=>!!first(),get:()=>{const el=first();if(!el)return '';const px=parseFloat(getComputedStyle(el).fontSize)||16;return isBodyText(el)?r4(px):r4(px/rootPx())},set:v=>{const el=first();if(isBodyText(el)){v=Math.max(8,v);rules['html:root']={...(rules['html:root']||{}),'--fs':r4(v)+'px'};applyRules();showProps()}else setProp('font-size',r4(v)+'rem')}});P('ep-ls','letter-spacing',-.2,.5,.001,'em',.0005);P('ep-op','opacity',0,100,1,'%',.25);
-  /* 行送りは em（文字の大きさの何倍か）。刻み 0.0001em。スナップ中は B の倍数へ */
-  reg('ep-lh',{label:()=>`${short(selector)} line-height`,min:0,max:30,step:()=>esnap?PU()*esnap/fsPx():.0001,rate:()=>esnap?PU()*esnap/fsPx()*.25:.002,on:()=>!!first(),get:()=>{const d=rules[selector]||{},v=d['line-height'];if(v&&/^[\d.]+em$/.test(v))return parseFloat(v);const px=lhPx();return px===''?'':r4(px/fsPx())},set:v=>{if(esnap){const u=PU()*esnap;v=Math.round(v*fsPx()/u)*u/fsPx()}setProp('line-height',r4(v)+'em')}});
+  /* 行高さは em（文字の大きさの何倍か）。刻み 0.001em（あずま 2026-12-21）。スナップは既定で「なし」、選ぶと B の倍数へ */
+  reg('ep-lh',{label:()=>`${short(selector)} line-height`,min:0,max:30,step:()=>esnap?PU()*esnap/fsPx():.001,rate:()=>esnap?PU()*esnap/fsPx()*.25:.002,on:()=>!!first(),get:()=>{const d=rules[selector]||{},v=d['line-height'];if(v&&/^[\d.]+em$/.test(v))return r2(parseFloat(v));const px=lhPx();return px===''?'':r2(px/fsPx())},set:v=>{if(esnap){const u=PU()*esnap;v=Math.round(v*fsPx()/u)*u/fsPx();setProp('line-height',r4(v)+'em')}else setProp('line-height',r2(v)+'em')}});
   for(const i of document.querySelectorAll('.bm input')){const p=i.dataset.prop,pad=/^padding/.test(p);P(i.id,p,pad?0:-480,640,1,'px',.25)}
-  $('ep-ff').onchange=e=>{const f=e.target.value,weights=gfWeights(f),w=+(rules[selector]?.['font-weight']||getComputedStyle(first()).fontWeight||400);gfApplyProperty(f,weights.includes(w)?w:weights.includes(400)?400:weights[0],selector)};
+  $('ep-ff').onchange=e=>{if(e.target.value==='__orig'){const o=faceOrig();if(!o)return;++gfChangeID;setProp('font-family',o.fam);setProp('font-weight',String(o.w));faceKeepLS(selector,true);showProps();commit('元の書体');$('font-status').textContent='元の書体：'+o.f+' '+o.w;return}const f=e.target.value,weights=gfWeights(f),w=+(rules[selector]?.['font-weight']||getComputedStyle(first()).fontWeight||400);gfApplyProperty(f,weights.includes(w)?w:weights.includes(400)?400:weights[0],selector)};
   $('ep-fw').onchange=e=>gfApplyWeight(e.target.value,selector);
   $('ep-ta').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=rules[selector]||{};setProp('text-align',d['text-align']===b.dataset.v?'':b.dataset.v);commit('揃え')};
   const col=(id,p)=>{$(id).addEventListener('input',e=>setProp(p,e.target.value.toUpperCase()));$(id).addEventListener('change',()=>commit(p));$(id+'-t').addEventListener('change',e=>{let v=e.target.value.trim();if(v&&!v.startsWith('#'))v='#'+v;if(!v||isHex(v)){setProp(p,v.toUpperCase());commit(p)}})};
@@ -1568,7 +1589,7 @@ function buildProps(){
 }
 const short=s=>s.length>28?'…'+s.slice(-27):s;
 function deselect(){selEl=null;selector='';hovEl=null;$('selin').value='';$('selcount').textContent='';crumb();buildScope();showProps();drawHL()}
-function badge(id,v,u){const b=$('bd-'+id);if(!b)return;if(v===''||!Number.isFinite(+v)){b.textContent='';return}const B=PU();b.textContent=r2(v/B)+'B';b.className='bd '+(u?((Math.abs(v%u)<.01||Math.abs(v%u-u)<.01)?'ok':'ng'):'')}
+function badge(id,v,u){const b=$('bd-'+id);if(!b)return;if(v===''||!Number.isFinite(+v)){b.textContent='';return}const B=PU();b.textContent=r2(v/B)+'B';b.title='B＝ページのベースライン（'+B+'px）。'+Math.round(v*100)/100+'px はその '+r2(v/B)+' 個分'+(u?'（緑＝整数倍で線にそろう／赤＝そろわない）':'');b.className='bd '+(u?((Math.abs(v%u)<.01||Math.abs(v%u-u)<.01)?'ok':'ng'):'')}
 function showProps(){
   const el=first(),d=rules[selector]||{};$('pempty').hidden=!!el;$('pform').hidden=!el;
   if(el){
@@ -1860,7 +1881,7 @@ function initUI(){
   setTab(TT[s.tab]?s.tab:'props');
   showDock(typeof s.open==='boolean'?s.open:innerWidth>1100);
   $('opt').hidden=typeof s.opt==='boolean'?!s.opt:small();
-  $('snaplbl').textContent=`行送りのスナップ（B=${S.pg.B}px）`;
+  $('snaplbl').textContent=`行高さのスナップ（B=${S.pg.B}px）`;
 }
 
 /* ---------- history ---------- */
