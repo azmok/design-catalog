@@ -23,11 +23,14 @@ PLUGIN_FILES = {
     'poster-kit': 'plugins/poster-kit/poster.js',
     'color-area': 'plugins/color-kit/core/area-editor.js',
     'typography-kit': 'plugins/typography-kit/typography-kit.js',
+    'color-engine': 'plugins/color-kit/core/engine.js',
+    'color-model-swiss': 'plugins/color-kit/swiss/model.json',
+    'color-engine-panel': 'plugins/color-kit/core/engine-panel.js',
 }
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
     'apps/article-editor/index.html': ['table-fit'],
-    'apps/color-studio/index.html': ['texture-kit', 'poster-kit', 'color-area'],
+    'apps/color-studio/index.html': ['texture-kit', 'poster-kit', 'color-area', 'color-engine', 'color-model-swiss', 'color-engine-panel'],
     'apps/typography-studio/index.html': ['typography-kit'],
 }
 
@@ -37,6 +40,10 @@ def read(rel):
 
 def plugin_code(name):
     code = read(PLUGIN_FILES[name])
+    if PLUGIN_FILES[name].endswith('.json'):  # データの部品（color-kit の分布）は window.ColorKitModels[流儀] に置く
+        data = json.loads(code)
+        code = ('(window.ColorKitModels=window.ColorKitModels||{})[' + json.dumps(data['style']) + ']='
+                + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';')
     if '</script' in code.lower():
         sys.exit(f'{name} に </script が入っているので埋め込めない')
     return code
