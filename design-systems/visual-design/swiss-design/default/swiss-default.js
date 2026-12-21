@@ -13,12 +13,14 @@ article.style.setProperty('--fhm',S.lay.h);
 }
 window.swissTypeState=()=>S.lay;
 window.swissTypeGrid=v=>{if(S.lay.gridSync)S.pg.B=v.q};
+const snapped=new Map(),disabledGrid=()=>false;
 function snapSections(){
   const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3'+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':''))];
   /* 吸着をやり直すあいだ画面が動かないように（クラやん 2026-12-08）：画面の上から3割の所の要素の位置を覚えて戻す。ブラウザのスクロール固定（overflow-anchor）はこの間だけ止める */
   const de=document.documentElement,at=document.elementFromPoint(innerWidth/2,innerHeight*.3),an=at?{el:at,y:at.getBoundingClientRect().top}:null;de.style.overflowAnchor='none';
-  for(const e of els)e.style.marginTop='';
-  if(S.pg.snap){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;e.style.marginTop=r2(m+B-rem)+'px'}}}
+  for(const e of snapped.keys())e.style.marginTop=snapped.get(e);
+  snapped.clear();
+  if(S.pg.snap&&!disabledGrid()){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;snapped.set(e,e.style.marginTop);e.style.marginTop=(m+B-rem)+'px'}}}
   if(an&&an.el.isConnected){const d=an.el.getBoundingClientRect().top-an.y;if(Math.abs(d)>.5)scrollBy(0,d)}requestAnimationFrame(()=>{de.style.overflowAnchor=''});
   
 }

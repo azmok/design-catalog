@@ -75,6 +75,7 @@ article.style.setProperty('--fhm',S.lay.h);
 }
 window.swissTypeState=()=>S.lay;
 window.swissTypeGrid=v=>{if(S.lay.gridSync)S.pg.B=v.q};
+const snapped=new Map(),disabledGrid=()=>false;
 %s
 window.swissTypeRefresh=snapLater;
 addEventListener('load',snapLater);
