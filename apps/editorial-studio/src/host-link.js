@@ -11,7 +11,7 @@ let {tokens,dark,poster}=CS.getState();
 
 // 記事の画面（上のナビの Article Editor）
 const view=CS.addView({id:'article',label:'Article Editor',tab:'Article<span class="tab-long"> Editor</span>',el:document.querySelector('.article-host'),splitLabel:'記事',
- onShow(){syncPanelButtons();if(!ready)bridge();setTimeout(()=>{if(view.active)postArticle({type:'sgcs-hist-cmd',cmd:'state'})},0)}});
+ onShow(){syncPanelButtons();try{syncFace(frameWin()?.swissTypeState?.()?.face)}catch{}if(!ready)bridge();setTimeout(()=>{if(view.active)postArticle({type:'sgcs-hist-cmd',cmd:'state'})},0)}});
 $('studio-tab').addEventListener('click',syncPanelButtons);
 
 // 配色とポスター：Color Studio → 記事
@@ -31,7 +31,14 @@ headerActions.prepend(configToggle);
 const panelButtons={toolbar:$('article-toolbar-toggle'),properties:$('article-properties-toggle')};
 function syncPanelButtons(){
  for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
+ faceButton.hidden=!view.active;
 }
+// 記事の書体を1タップで Noto Sans JP ⇄ Zen Kaku（あずま 2026-12-21）。記事側の「書体プリセット」のボタンを押すのと同じ（履歴・保存も同じ）。
+// 今の書体は記事側の sgcs-type-layout（layout.face）で受けて、押されている方を濃くする
+const faceButton=$('article-face-toggle');let articleFace='';
+function syncFace(f){if(f!=='zen'&&f!=='original')return;articleFace=f;faceButton.setAttribute('aria-pressed',String(f==='zen'));for(const s of faceButton.children)s.classList.toggle('on',s.dataset.f===f)}
+faceButton.onclick=()=>{let f=articleFace;try{f=frameWin()?.swissTypeState?.()?.face||f}catch{}toFrame({type:'sgcs-face-set',face:f==='zen'?'original':'zen'})};
+addEventListener('message',e=>{if(e.source===frameWin()&&e.data?.type==='sgcs-type-layout')syncFace(e.data.layout?.face)});
 // 各アイコンは、いつでも自分のパネルだけを開閉する。ほかのパネル（サイドパネル含む）は閉じない（あずま 2026-12-11）
 // 送る関数は中括弧で包む。'use strict' で postMessage を末尾で呼ぶ（return や => の直後）と、Safari（WebKit）は送り主を記事側の窓と取り違え、
 // 記事側の「親から来たか」の確かめで捨てられる（2026-12-20 クラやん。ツールバーとプロパティが iPad・iPhone で効かなかった原因）
