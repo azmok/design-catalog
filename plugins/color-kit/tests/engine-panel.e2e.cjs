@@ -118,7 +118,9 @@ const wait = (p, ms) => p.waitForTimeout(ms)
   T('CS: 「お気に入り・JSON へ」で書き出しのボタンまで飛ぶ', await g.locator('#custom-export').evaluate((e) => { const b = e.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight }))
   // Color Studio で作ったお気に入りを Editorial Studio に読み込む
   await g.close()
+  // 同じ端末では保存場所が共通なので、別の端末に持っていった場合として先に消す
   g = await open('apps/editorial-studio/index.html')
+  await g.evaluate(() => localStorage.removeItem('sgcs-custom-presets-v1')); await g.reload(); await wait(g, 1500)
   await g.click('#config-toggle'); await wait(g, 300)
   await g.setInputFiles('#custom-file', path.join(shots, 'cs.json')); await wait(g, 300)
   T('ES: Color Studio で選んだお気に入りも読める', (await g.innerText('#custom-status')).startsWith('1件追加'), await g.innerText('#custom-status'))
