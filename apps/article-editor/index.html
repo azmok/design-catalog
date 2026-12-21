@@ -932,7 +932,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
         <ul class="lst" id="favs"></ul>
       </details>
       <details class="grp" open><summary>書き出し<span class="sp"></span></summary>
-        <div class="seg" style="gap:6px"><button class="sb" id="xcur">いまの設定</button><button class="sb pri" id="xcopy">コピー</button><button class="sb" id="xdl" hidden>zip を保存</button></div>
+        <div class="seg" style="gap:6px"><button class="sb" id="xcur">いまの設定</button><button class="sb" id="xjson">状態 JSON</button><button class="sb pri" id="xcopy">コピー</button><button class="sb" id="xdl" hidden>zip を保存</button></div>
         <p class="msg" id="xmsg"></p>
         <pre class="code" id="code" tabindex="0" aria-label="書き出したCSS"></pre>
       </details>
@@ -1977,6 +1977,8 @@ function zip(files){const en=new TextEncoder(),parts=[],cen=[];let off=0;
 const slug=s=>(s||'current').replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-|-$/g,'').slice(0,60)||'current';
 function buildExport(){
   $('xcur').onclick=()=>{xsrc='cur';xname='current';showCode();$('xmsg').textContent='いまの設定（操作に合わせて更新）'};
+  /* いまの状態を JSON で（あずま 2026-12-21）。お気に入りに保存する中身と同じ。コピーして Claude に渡すと、消せない基準のプリセットに書き込める */
+  $('xjson').onclick=()=>{xsrc='json';const st=snapState();$('code').textContent=JSON.stringify({format:'article-editor-state/v1',at:new Date().toISOString(),...st,...aeJSON(st)},null,1);$('xmsg').textContent='いまの状態（JSON）。「コピー」で写して Claude に渡すと、消せない基準のプリセットに書き込める'};
   $('xcopy').onclick=async()=>{const t=$('code').textContent;try{await navigator.clipboard.writeText(t);$('xmsg').textContent='コピーした'}catch(e){const rg=document.createRange();rg.selectNodeContents($('code'));const s=getSelection();s.removeAllRanges();s.addRange(rg);$('xmsg').textContent='選択した。⌘C / Ctrl+C でコピー'}};
   $('xdl').onclick=async()=>{if(!DL)return;const st=xsrc==='cur'?snapState():xstate,nm=xsrc==='cur'?'current':xname,b=slug(nm);
     try{await DL.save({filename:`swiss-blog-${b}.zip`,data:zip([{name:`swiss-blog-${b}.css`,text:cssFor(st,nm)},{name:`swiss-blog-${b}.json`,text:jsonFor(st,nm)},{name:'swiss-type.js',text:document.getElementById('swiss-type').textContent}])});$('xmsg').textContent='保存した'}
@@ -1985,16 +1987,20 @@ function buildExport(){
 
 /* ---------- favourites ---------- */
 const LK='swiss-blog-favs-v1';let favs=[],dbRef=null;
+/* 消せない基準のプリセット（あずま 2026-12-21「Noto Sans JP の時が一番綺麗。永久的に保存したい」）。
+   いまは何も触っていないときの値（DEF）＋書体 Original（和文・欧文とも Noto Sans JP）。colors:false は「配色と Studio の配色は今のまま」。
+   あずまが iPad で整えた値（書き出しの「状態 JSON」）が届いたら、その中身でここを置き換える。この項目は消さない・上書きで失わない（履歴は git に残る） */
+const FAV_FIXED=[{id:'noto-base',fixed:true,colors:false,name:'Noto Sans JP の基準',at:'2026-12-21 固定',primary:DEF.primary,accent:DEF.accent,gridColor:DEF.gridColor,rules:{},pg:clone(DEF.pg),lay:{...clone(DEF.lay),face:'original'}}];
 try{favs=JSON.parse(localStorage.getItem(LK)||'[]');if(!Array.isArray(favs))favs=[]}catch(e){favs=[]}
 const note=()=>$('favmsg').textContent=dbRef?'あなたのアカウントに保存（他の人には見えない）':'このブラウザに保存';
 async function persist(){try{localStorage.setItem(LK,JSON.stringify(favs))}catch(e){}if(dbRef){try{await dbRef.set({items:favs})}catch(e){$('favmsg').textContent='アカウントへの保存に失敗。このブラウザには残っている'}}}
 const okFav=f=>f&&typeof f==='object'&&typeof f.id==='string'&&isHex(f.primary)&&isHex(f.accent);
 function renderFavs(){
-  const list=favs.filter(okFav);
-  $('favs').innerHTML=list.length?list.map(f=>`<li><span class="nm"><i style="background:${f.primary}"></i><i style="background:${f.accent}"></i>${esc(f.name)}<small>${Object.keys(f.rules||{}).length} ルール・${esc(f.at||'')}</small></span><span class="act"><button class="sb" data-a="use" data-id="${esc(f.id)}">適用</button><button class="sb" data-a="css" data-id="${esc(f.id)}">CSS</button><button class="sb" data-a="del" data-id="${esc(f.id)}">削除</button></span></li>`).join(''):'<li><span class="nm"><small>まだない。気に入った組み合わせに名前を付けて保存する。</small></span></li>';
+  const list=[...FAV_FIXED,...favs.filter(okFav)];
+  $('favs').innerHTML=list.map(f=>`<li><span class="nm"><i style="background:${f.primary}"></i><i style="background:${f.accent}"></i>${esc(f.name)}<small>${f.fixed?'固定・消せない':Object.keys(f.rules||{}).length+' ルール'}・${esc(f.at||'')}</small></span><span class="act"><button class="sb" data-a="use" data-id="${esc(f.id)}">適用</button><button class="sb" data-a="css" data-id="${esc(f.id)}">CSS</button>${f.fixed?'':`<button class="sb" data-a="del" data-id="${esc(f.id)}">削除</button>`}</span></li>`).join('')+(favs.some(okFav)?'':'<li><span class="nm"><small>自分のお気に入りはまだない。気に入った組み合わせに名前を付けて保存する。</small></span></li>');
 }
 function apply(f){
-  aeBusy++;try{for(const k of Object.keys(KL))if(isHex(f[k]))setColor(k,f[k],true);aeRestore(f)}finally{aeBusy--}if(xsrc==='cur')showCode();
+  if(f.colors!==false){aeBusy++;try{for(const k of Object.keys(KL))if(isHex(f[k]))setColor(k,f[k],true);aeRestore(f)}finally{aeBusy--}}if(xsrc==='cur')showCode();
   if(f.pg&&typeof f.pg==='object')for(const k of Object.keys(DEF.pg)){if(typeof f.pg[k]===typeof DEF.pg[k])S.pg[k]=f.pg[k]}
   if(f.lay){readLay(typeof f.lay.face==='string'?f.lay:{...f.lay,face:'original'});applyLay()}
   rules={};if(f.rules&&typeof f.rules==='object')for(const [sel,d] of Object.entries(f.rules)){if(!matches(sel)||!d||typeof d!=='object')continue;const o={};for(const [p,v] of Object.entries(d))if(/^-{0,2}[a-z][a-z0-9-]*$/.test(p)&&typeof v==='string'&&!/[;{}<]/.test(v))o[p]=v;if(Object.keys(o).length)rules[sel]=o}
@@ -2002,10 +2008,10 @@ function apply(f){
 }
 function buildFavs(){
   $('fsave').onclick=async()=>{const name=$('fname').value.trim()||`お気に入り ${favs.length+1}`;favs.unshift({id:Date.now().toString(36),name:name.slice(0,60),at:new Date().toLocaleString('ja-JP'),...snapState()});$('fname').value='';renderFavs();await persist();note();toast('保存した')};
-  $('favs').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const f=favs.find(x=>x.id===b.dataset.id);if(!f)return;
+  $('favs').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const f=favs.find(x=>x.id===b.dataset.id)||FAV_FIXED.find(x=>x.id===b.dataset.id);if(!f)return;
     if(b.dataset.a==='use'){apply(f);toast(`「${f.name}」を適用`)}
     if(b.dataset.a==='css'){xsrc=f.id;xstate=f;xname=f.name;showCode();$('xmsg').textContent=`「${f.name}」の CSS`}
-    if(b.dataset.a==='del'){favs=favs.filter(x=>x!==f);renderFavs();await persist()}};
+    if(b.dataset.a==='del'&&!f.fixed){favs=favs.filter(x=>x!==f);renderFavs();await persist()}};
 }
 async function capabilities(){
   if(!window.claude||!window.claude.use)return;
