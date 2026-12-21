@@ -7,6 +7,7 @@
   2. <流儀>/corpus.json：その流儀の参考画像から、色と面積と役割（紙・墨・強い色）を抜き出す（画像は保存しない。数字だけ）
   3. <流儀>/model.json：corpus から分布を数える。データが少ないうちは style.json の prior（先に置いた値）に寄る
   4. <流儀>/index.html：見本帳（_src/template.html から）
+  5. <流儀>/embed.js：見本帳の「作る所」と「見本」を、ほかのアプリ（Color Studio）に shadow root で埋める部品（同じ template.html から。scripts/build_apps.py が埋める）
 """
 import base64, json, math, re, sys
 from pathlib import Path
@@ -58,6 +59,8 @@ def grab_const(src, name):
 
 def build_core():
     s = CS.read_text(encoding='utf-8')
+    # 埋めたプラグイン（color-core＝この写し自身など）の中身は外して、Color Studio 本体の式だけから抜き出す
+    s = re.sub(r'/\*<plugin:([\w-]+)>\*/.*?/\*</plugin:\1>\*/', '', s, flags=re.S)
     a = s.index('const clamp=(x,a=0,b=1)')
     base = s[a:s.index('const fmt=x=>x.toFixed(2);', a)]
     if any(x in base for x in ('S.', 'document', 'window')):
@@ -402,6 +405,64 @@ def build_page(style, corpus, model, cfg):
     photo = 'data:image/jpeg;base64,' + base64.b64encode(sample.read_bytes()).decode()
     data = json.dumps({'photo': photo, 'style': style, 'label': cfg['label'], 'corpus': corpus, 'model': model, 'refBase': cfg['refBase'], 'sets': sets}, ensure_ascii=False).replace('</', '<\\/')
     put(KIT / style / 'index.html', t.replace('<!--SWISS-HEAD-->', HEAD.read_text(encoding='utf-8')).replace('/*DATA*/', data))
+    build_embed(style, t, {'photo': EMBED_PHOTO, 'style': style, 'label': cfg['label'], 'corpus': corpus, 'model': model,
+                           'refBase': EMBED_BASE + cfg['refBase'].replace('../../../', ''), 'sets': sets})
+
+
+# ---------- 5. ほかのアプリに埋める部品 ----------
+# 埋める先は apps/<アプリ>/index.html（リポジトリの根から2段下）。画像はその場所からの相対パスにする（base64 で持たない）
+EMBED_BASE = '../../'
+EMBED_PHOTO = EMBED_BASE + 'apps/editorial-studio/data/noe-hero/fully-remote-not-cutting-corners.jpg'
+
+
+def shadow_css(css):
+    """ページ全体に掛ける CSS を、shadow root の中で効く形に直す（:root・html・body → :host）"""
+    for a, b in ((':root[data-theme=light]', ':host([data-theme=light])'), (':root[data-theme=dark]', ':host([data-theme=dark])'),
+                 (':root', ':host'), ('body th{', 'th{'), ('html{', ':host{'), ('body{', ':host{'), ('body {', ':host {')):
+        css = css.replace(a, b)
+    return css
+
+
+def build_embed(style, t, data):
+    head = HEAD.read_text(encoding='utf-8')
+    css = re.findall(r'<style[^>]*>(.*?)</style>', head, re.S) + re.findall(r'<style>(.*?)</style>', t, re.S)
+    region = lambda n: re.sub(r'<style>.*?</style>\s*', '', t[t.index(f'<!--ck:{n}-->') + len(f'<!--ck:{n}-->'):t.index(f'<!--/ck:{n}-->')], flags=re.S).strip()
+    scripts = re.findall(r'<script>\n(\{.*?\})\n</script>', t, re.S)
+    if len(scripts) != 1:
+        raise SystemExit('template.html の本体の script（<script>{ … }</script>）が1つでない')
+    fonts = re.search(r'<link href="(https://fonts\.googleapis\.com/[^"]+)" rel="stylesheet">', head)
+    js = ('/* 生成物：plugins/color-kit/_src/build.py が _src/template.html から作る。手で直さない。\n'
+          ' * Swiss Palette Engine の「作る所」（条件・保存した配色・8案）と「見本」（プレビュー・知っている配色・参考）を、\n'
+          ' * ほかのアプリに shadow root で埋める。見た目と動きは単体の swiss/index.html と同じ（同じ template.html から作る）。\n'
+          ' * 先に cs-core.js・engine.js・distribution.js・texture-kit・poster-kit・form-kit・swiss/preview.js・swiss/sets/sets.js を読む。\n'
+          ' *   ColorKitSwissEmbed.mount({ engine: 要素, bottom: 要素, onPick(p) })  // p は選んだ配色（紙・墨・主色・副色・面積）。ColorKitSwissEmbed.model は分布\n'
+          ' *   操作画面のテーマは documentElement の data-theme に合わせる。 */\n'
+          '(function (root) {\n"use strict";\n'
+          f'const CSS = {json.dumps(shadow_css(chr(10).join(css)), ensure_ascii=False)};\n'
+          f'const PARTS = {json.dumps({"engine": region("engine"), "bottom": region("bottom")}, ensure_ascii=False)};\n'
+          f'const FONTS = {json.dumps(fonts.group(1) if fonts else "")};\n'
+          f'const DATA = {json.dumps(data, ensure_ascii=False)};\n'
+          'function run() {\n' + scripts[0] + '\n}\n'
+          'function mount(o) {\n'
+          '  const doc = document, roots = [], hosts = [];\n'
+          '  if (FONTS && !doc.querySelector(\'link[href="\' + FONTS + \'"]\')) { const l = doc.createElement(\'link\'); l.rel = \'stylesheet\'; l.href = FONTS; doc.head.append(l); }\n'
+          '  for (const k of [\'engine\', \'bottom\']) {\n'
+          '    const el = o[k]; if (!el) continue;\n'
+          '    const sr = el.shadowRoot || el.attachShadow({ mode: \'open\' });\n'
+          '    sr.innerHTML = \'<style>\' + CSS + \':host{display:block}</style>\' + PARTS[k];\n'
+          '    el.dataset.ckPart = k; roots.push(sr); hosts.push(el);\n'
+          '  }\n'
+          '  const theme = () => { const t = doc.documentElement.dataset.theme; for (const h of hosts) { if (t === \'dark\' || t === \'light\') h.dataset.theme = t; else delete h.dataset.theme; } };\n'
+          '  theme(); new MutationObserver(theme).observe(doc.documentElement, { attributes: true, attributeFilter: [\'data-theme\'] });\n'
+          '  root.ColorKitHost = { data: DATA, onPick: o.onPick,\n'
+          '    q: (s) => { for (const r of roots) { const e = r.querySelector(s); if (e) return e; } return null; },\n'
+          '    qa: (s) => roots.flatMap((r) => [...r.querySelectorAll(s)]) };\n'
+          '  run();\n'
+          '  return { roots };\n'
+          '}\n'
+          f'root.ColorKitSwissEmbed = {{ mount, style: {json.dumps(style)}, model: DATA.model }};\n'
+          '})(window);\n')
+    put(KIT / style / 'embed.js', js.replace('</script', '<\\/script'))
 
 
 build_core()

@@ -1,5 +1,5 @@
-# 配色エンジンのパネルとお気に入りの JSON を、ブラウザで通しで確かめる（クラやん 2026-12-21）
-# Swiss Palette Engine → Editorial Studio の読み込み、Color Studio の「配色を作る」と書き出し、幅ごと・ダークのはみ出し
+# Swiss Palette Engine と、それを埋めた Color Studio・Editorial Studio を、ブラウザで通しで確かめる（クラやん 2026-12-21）
+# 単体のページ・Editorial Studio の読み込み・Color Studio のメイン画面の作る所と見本・幅ごと・ダークのはみ出し
 name: color-kit-e2e
 on:
   pull_request:
@@ -37,7 +37,7 @@ jobs:
       - name: Browser tests
         env:
           PLAYWRIGHT: ${{ runner.temp }}/ck-qa/node_modules/playwright
-        run: node plugins/color-kit/tests/engine-panel.e2e.cjs "$RUNNER_TEMP/ck-shots"
+        run: node plugins/color-kit/tests/studio-embed.e2e.cjs "$RUNNER_TEMP/ck-shots"
       - name: Keep screenshots
         if: always()
         uses: actions/upload-artifact@v4
