@@ -434,7 +434,7 @@
           "original",
           "zen"
         ],
-        "means": "書体プリセットの既定（保存した設定に face が無いときに使う）。original＝和文・欧文とも Noto Sans JP。zen＝和文 Zen Kaku Gothic New（本文・説明 300／見出し・強調 500）、欧文は Noto Sans JP の元の太さ。Editorial Studio は zen（#015・2026-12-21）。状態は layout.face に入り、履歴・お気に入り・書き出しに載る。face の無い古いお気に入りは original として適用する"
+        "means": "書体プリセットの既定（保存した設定に face が無いときに使う）。original＝和文・欧文とも Noto Sans JP。zen＝和文 Zen Kaku Gothic New（太さは original と同じ割り当て：本文 400・説明/リード/引用 500・見出し/強調 700・題 900。2026-12-21 に 300/500 から変更）、欧文は Noto Sans JP の元の太さ。Editorial Studio は zen（#015・2026-12-21）。状態は layout.face に入り、履歴・お気に入り・書き出しに載る。face の無い古いお気に入りは original として適用する"
       }
     },
     "api": {
