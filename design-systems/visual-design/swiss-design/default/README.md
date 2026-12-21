@@ -10,12 +10,12 @@
 
 | ファイル | 中身 | 大きさ |
 |---|---|---|
-| [`head.html`](head.html) | フォントの link＋CSS＋JS。`<head>` に丸ごと貼る | 38.8 KB（37,804 字） |
-| [`head-lite.html`](head-lite.html) | 貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ。チャットの AI はこれを貼る | 20.2 KB（19,343 字） |
+| [`head.html`](head.html) | フォントの link＋CSS＋JS。`<head>` に丸ごと貼る | 39.0 KB（37,937 字） |
+| [`head-lite.html`](head-lite.html) | 貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ。チャットの AI はこれを貼る | 20.2 KB（19,338 字） |
 | [`table-fit.html`](table-fit.html) | 表の折り返し。表のあるページだけ `head-lite.html` の後に足す（`figures.html` も一緒に） | 13.0 KB（13,133 字） |
 | [`figures.html`](figures.html) | 図・表・コードの幅の計算。`figure`・表・`pre` のあるページだけ足す | 4.4 KB（4,096 字） |
 | [`swiss-default.css`](swiss-default.css) | 土台の CSS | 17.0 KB |
-| [`swiss-default.js`](swiss-default.js) | 画面幅からの文字の計算・図の幅・表・縦の吸着。本文ができてから走る | 21.2 KB |
+| [`swiss-default.js`](swiss-default.js) | 画面幅からの文字の計算・図の幅・表・縦の吸着。本文ができてから走る | 21.3 KB |
 | [`tokens.json`](tokens.json) | AI が読む用：色の役割・文字の段階・行送りの単位・グリッド・フォント・配色ライブラリ | 6.7 KB |
 | [`hero-poster.html`](hero-poster.html) | 記事の型の冒頭の図の見本（移行用） | 0.7 KB |
 

@@ -1,0 +1,205 @@
+"""Run directly with Playwright. Set BROWSER=webkit for the WebKit build."""
+import base64
+import io
+import zipfile
+import json
+import os
+import shutil
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+ENGINE = os.environ.get('BROWSER', 'chromium')
+SHOTS = os.environ.get('RHYTHM_SHOTS')
+KEY = 'swiss-blog-ui-v1'
+
+
+def exercise(browser, app, width, height, dark, touch, old=None):
+    context = browser.new_context(viewport=dict(width=width, height=height),
+                                  has_touch=touch, color_scheme='dark' if dark else 'light')
+    page = context.new_page()
+    page.set_default_timeout(4500)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
+    path = ROOT / 'apps' / app / 'index.html'
+    # Offline fixture. Return empty stylesheets for hosted fonts.
+    page.route('**/*', lambda r: r.fulfill(path=path) if r.request.url == 'http://localhost/'
+               else r.fulfill(status=200, content_type='text/css', body=''))
+    page.add_init_script("""window.claude={use:async n=>n==='downloads'?{
+      save:({data})=>{const r=new FileReader();r.onload=()=>window.archive=r.result;r.readAsDataURL(data)}
+    }:null}""")
+    if old:
+        page.add_init_script(f"localStorage.setItem('{KEY}',JSON.stringify({json.dumps(old)}))")
+    page.goto('http://localhost/')
+    if app == 'editorial-studio':
+        if page.evaluate("document.documentElement.dataset.theme==='dark'") != dark:
+            page.locator('#theme').click()
+        page.locator('#article-tab').click()
+    f = page.frames[-1]
+    ev = f.evaluate
+    page.wait_for_timeout(350)
+    ev("()=>{showDock(true);setTab('lay')}")
+    def field(k, value):
+        ev("""([k,v])=>{const el=document.getElementById('rh-'+k);el.value=v;
+            el.dispatchEvent(new Event('input',{bubbles:true}))}""", [k, value])
+        ev("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
+    def click(k):
+        ev("k=>document.getElementById('rh-'+k).click()", k)
+        ev("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
+    def css(k):
+        return ev("k=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--'+k))", k)
+    def state():
+        return ev('swissTypeState().rhythm')
+    def shot(tag):
+        if SHOTS and width == 1280:
+            page.screenshot(path=Path(SHOTS) / (app+'-'+tag+'.png'))
+    if old:
+        assert json.loads(ev(f"localStorage.getItem('{KEY}-pre-rhythm')")) == old
+        if old['lay']['gridSync']:
+            assert state()['div'] == 2 and css('grid-step') == css('B')/2
+        else:
+            assert state()['mode'] == 'fixed' and css('grid-step') == 12.5
+        before = css('rh-gap')
+        click('quarter')
+        assert state()['div'] == 4 and abs(css('rh-gap')-before)<.01
+        assert not errors, errors[:2]
+        context.close()
+        return
+    assert state()['div'] == 4 and state()['mode'] == 'auto'
+    # Exercise native input paths before setting precise values.
+    if touch:
+        f.locator('#rh-base').tap()
+        f.locator('#rh-base').tap()
+    else:
+        f.locator('#rh-size-range').press('ArrowRight')
+    field('size', 16)
+    field('ratio', 1.75)
+    field('origin', 3)
+    assert css('B') == 28 and css('b') == 14 and css('grid-step') == 7
+    if width==1280:
+        click('section')
+        ev("document.querySelector('.prose section>p').scrollIntoView()")
+        page.wait_for_timeout(250)
+        y=ev("firstBaseline(document.querySelector('.prose section>p'))")
+        assert y is not None
+        field('origin',(y-3)%7)
+        click('baseline')
+        click('base')
+        ev("pickEl(document.querySelector('.prose section>p'))")
+        page.wait_for_timeout(250)
+        shot('3px')
+        click('hide')
+        click('section')
+        ev('deselect();scrollTo(0,0)')
+        field('origin',3)
+    field('n-gap', 2)
+    field('n-media', 2)
+    click('link-media')
+    click('base')
+    page.wait_for_timeout(160)
+    shot('7px')
+    field('ratio', 2)
+    assert css('grid-step') == 8 and css('rh-gap') == 16 and css('rh-media') == 14
+    shot('8px')
+    field('mode', 'fixed')
+    assert css('grid-step') == 8
+    field('fixed', 14)
+    field('ratio', 1.75)
+    assert css('grid-step') == 14
+    field('mode','off')
+    field('size',18)
+    assert css('grid-step') == 0 and css('rh-gap') == 28
+    field('mode','auto')
+    assert css('grid-step') == 7.875
+    field('custom',0)
+    assert state()['div']==4 and f.locator('#rh-error').text_content()
+    field('origin',-1.25)
+    assert css('grid-origin') == 6.625
+    field('px',28)
+    field('size',16)
+    assert css('B')==28
+    field('n-gap',2.4)
+    click('snap-gap')
+    assert css('rh-gap')==14
+    ev('ArticleEditor.undo()')
+    assert abs(css('rh-gap')-16.8)<.01
+    ev('ArticleEditor.redo()')
+    assert css('rh-gap')==14
+    ev("""()=>{const el=document.querySelector('.prose section>p');
+        el.append(' 編集保持 / Latin ');el.scrollIntoView();pickEl(el);
+        setProp('line-height','35px');getSelection().selectAllChildren(el)}""")
+    assert css('B') == 28
+    click('hide')
+    page.wait_for_timeout(250)
+    geometry="""()=>{const e=document.querySelector('.prose section>p');
+    return [e.getBoundingClientRect().top,e.offsetHeight,e.innerHTML,document.body.scrollHeight]}"""
+    before = ev(geometry)
+    for layer in ['line','baseline','em','base']:
+        click(layer)
+        assert ev(geometry)==before, layer
+        click(layer)
+    for layer in ['base','baseline','em','line']:
+        click(layer)
+    assert ev(geometry)==before
+    shot('offset')
+    click('compare')
+    page.wait_for_timeout(250)
+    assert ev("document.querySelectorAll('#rh-panels iframe').length")==2
+    if width<940:
+        click('flip')
+    shot('compare')
+    click('restore')
+    assert '編集保持' in ev(geometry)[2]
+    ev("ArticleEditor.undo()")
+    assert css('B') == 28 and css('grid-step')==7
+    ev("document.getElementById('xjson').click()")
+    saved=json.loads(f.locator('#code').text_content())
+    assert saved['lay']['rhythm']['origin']==-1.25
+    ev("document.getElementById('xcur').click()")
+    code=f.locator('#code').text_content()
+    assert '--grid-step:7px' in code and 'rh-paint' not in code
+    if width==1280:
+        ev("document.getElementById('xdl').click()")
+        f.wait_for_function("!!window.archive")
+        blob=base64.b64decode(ev("window.archive.split(',')[1]"))
+        with zipfile.ZipFile(io.BytesIO(blob)) as z:
+            assert z.testzip() is None
+            assert 'rh-paint' not in z.read('index.html').decode()
+            assert '編集保持' in z.read('index.html').decode()
+            assert json.loads(z.read('swiss-blog-current.json'))['tokens']['gridStep']==7
+            assets={name:(mime,z.read(name)) for name,mime in [
+                ('index.html','text/html'),('swiss-type.js','application/javascript'),
+                ('swiss-blog-current.css','text/css')]}
+        reader=context.new_page()
+        reader.on('pageerror',lambda e:errors.append(str(e)))
+        def serve(route):
+            mime,body=assets.get(route.request.url.split('/')[-1],('text/css',''))
+            route.fulfill(content_type=mime,body=body)
+        reader.route('**/*',serve)
+        reader.goto('http://localhost/index.html')
+        assert reader.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--grid-step')")=='7px'
+        reader.close()
+    page.set_viewport_size(dict(width=height,height=width))
+    page.wait_for_timeout(350)
+    assert css('grid-step')==7
+    ev("window.scrollTo(0,document.body.scrollHeight*.7)")
+    page.wait_for_timeout(200)
+    assert not errors, errors[:4]
+    context.close()
+
+
+if __name__ == '__main__':
+    with sync_playwright() as pw:
+        options = {}
+        if ENGINE=='chromium' and shutil.which('chromium'):
+            options['executable_path']=shutil.which('chromium')
+        browser = getattr(pw,ENGINE).launch(**options)
+        for app in ['article-editor','editorial-studio']:
+            for w,h,dark,touch in [(1280,900,False,False),(820,1180,False,True),(390,844,True,True),(1180,820,True,True)]:
+                exercise(browser,app,w,h,dark,touch)
+                print('PASS',app,w,h,dark,touch,flush=True)
+            for sync in [True,False]:
+                exercise(browser,app,1280,900,False,False,dict(lay=dict(gridSync=sync),pg=dict(B=12.5,off=3.25,snap=False)))
+                print('PASS',app,'legacy',sync,flush=True)
+        browser.close()
