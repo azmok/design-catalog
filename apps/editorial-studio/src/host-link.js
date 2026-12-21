@@ -50,7 +50,7 @@ addEventListener('message',e=>{
 });
 
 // 全画面の右上（••• の左）に、ライト／ダークと「縦に全部／ページごと」の切り替え。Noe の個別記事と同じ作り（あずま 2026-12-20）
-// 絵は上の見出しのテーマのボタン（☾／☀）と、記事の縦長の道具バーの閲覧ボタン（目／本）と同じ。押した結果も同じ（見出しのテーマのボタンを押す・記事は sgcs-view-set）
+// 絵は上の見出しのテーマのボタン（太陽／月。Noe と同じ SVG）と、記事の縦長の道具バーの閲覧ボタン（目／本）と同じ。押した結果も同じ（見出しのテーマのボタンを押す・記事は sgcs-view-set）
 const VIEW_ICON={scroll:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
  paged:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg>'};
 const fsTools=document.createElement('div');fsTools.className='fs-tools';
@@ -58,7 +58,7 @@ fsTools.innerHTML='<button id="fs-view" class="chrome-restore" type="button"></b
 document.body.append(fsTools);
 let articlePaged=false;
 function syncFsTools(){
- const th=$('theme');$('fs-theme').textContent=th.textContent;$('fs-theme').setAttribute('aria-label',th.getAttribute('aria-label')||'テーマ切り替え');$('fs-theme').title='テーマ切り替え';
+ const th=$('theme'),ft=$('fs-theme');if(ft.dataset.ic!==th.dataset.ic){ft.innerHTML=th.innerHTML;ft.dataset.ic=th.dataset.ic||''}$('fs-theme').setAttribute('aria-label',th.getAttribute('aria-label')||'テーマ切り替え');$('fs-theme').title='テーマ切り替え';
  const v=$('fs-view'),k=articlePaged?'paged':'scroll';if(v.dataset.ic!==k){v.innerHTML=VIEW_ICON[k];v.dataset.ic=k}
  v.setAttribute('aria-label',articlePaged?'ページごと（押すと縦に全部）':'縦に全部（押すとページごと）');v.title=articlePaged?'閲覧：ページごと':'閲覧：縦に全部';
 }

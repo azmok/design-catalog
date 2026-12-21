@@ -263,3 +263,9 @@ Studio本体は Chromium で実DOMの操作・マウス・タッチ入力の再�
 - 選択中のポスターは構図を維持して色の役割と既存の amount パラメータを調整し、平面的な代表タイプでは最大6候補を比較する。240px幅のラスタライズで色を分類し、指定比・実測比・差分・その他を別表示する。サムネイルは同じ役割/目標から近似するが、それぞれの実測最適化は選択時のみ。写真、グラデーション、ノイズ、固定形状などでは一致しない。
 - 配分・固定・基準は Undo/Redo、localStorage、ユーザープリセットJSONに保存。既存プリセットも読める。Color Studio と生成される Editorial Studio に適用。記事全体の配色トークンは従来のまま。Form Kit との本接続は次段階。
 - 共通エンジンは `plugins/color-kit/core/area-editor.js`。UIから独立し、`ColorStudio.getAreaState()` で現在の計画と選択ポスターの実測を取得できる。テスト: `node plugins/color-kit/tests/area-editor.cjs`。
+
+## 組み込みの配色と、テーマの絵（クラやん 2026-12-21）
+
+- 「保存した配色」の一番上に、消せない組み込みの配色 **indigo-yellow-duo**（Primary #37308E・Secondary #F7D700・Neutral Pure・Avant-garde 79%）がいつも出る。端末の保存（キャッシュ）が消えても残る。中身は 2026-12-20 にあずまがチャットに貼った Color Studio の書き出しで、正本は `projects/noe-shiftica-redesign/specs/palettes/indigo-yellow-duo.sgcs-presets.json`。コードでは `FIXED_PRESETS`。削除のボタンは無く、「JSON出力」には入らない（自分で保存した配色だけ）。
+- 見出しのライト／ダークのボタンの絵を、文字の「☾」「☀」から Noe Shiftica の siteTheme と同じ太陽・月の SVG（`THEME_ICON`）にした。ライトのときは月（押すとダーク）、ダークのときは太陽。Editorial Studio の全画面の右上のボタンも同じ絵を写す。
+
