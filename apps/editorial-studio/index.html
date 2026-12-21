@@ -2860,32 +2860,41 @@ function openCompare(){
   $('rh-diff').textContent='行送り '+compare(m=&gt;m.L)+'px · 1B '+ms.map((m,i)=&gt;states[i].lay.rhythm.mode==='off'?'Off':fmt(m.step)).join(' → ')+'px · '+width+'px幅'+(diff.length?' ｜ '+diff.map(k=&gt;rhLabels[k]+' '+compare(m=&gt;m.values[k])).join(' · '):'');
   const scale=Math.min(1,(panels.clientWidth-(both?8:0))/(both?2:1)/width);
   const frames=states.map((st,i)=&gt;{
-   const frame=document.createElement('iframe'),pane=document.createElement('div');
-   frame.title=i?'B · 現在':'A · 変更前';frame.setAttribute('sandbox','allow-same-origin');
-   pane.textContent=frame.title;panels.append(pane);pane.append(frame);
-   frame.style.cssText='display:block;border:0;max-width:none;transform-origin:top left;width:'+width+'px;height:'+((panels.clientHeight-22)/scale)+'px;transform:scale('+scale+')';
-   const doc=frame.contentDocument,root=doc.documentElement;
-   root.lang='ja';root.dataset.face=st.lay.face;root.dataset.typeProfile=st.lay.type;
-   for(const el of document.querySelectorAll('style:not(#ae-face)'))if(el!==edStyle)doc.head.append(doc.importNode(el,true));
-   if(st.lay.face==='zen'){doc.head.append(doc.importNode($('ae-face'),true));root.dataset.faceReady='true'}
+   // Each inert copy gets its own style scope, with the same viewport media queries
+   // and font faces as the live page. Only the outer region handles scrolling.
+   const win=document.createElement('div'),pane=document.createElement('div');
+   const label=i?'B · 現在':'A · 変更前';
+   win.className='rh-preview';win.setAttribute('role','region');win.setAttribute('aria-label',label);win.tabIndex=0;
+   pane.textContent=label;panels.append(pane);pane.append(win);
+   win.style.cssText='overflow:auto;overscroll-behavior:contain;scrollbar-width:none;transform-origin:top left;width:'+width+'px;height:'+((panels.clientHeight-22)/scale)+'px;transform:scale('+scale+')';
+   const scope=win.attachShadow({mode:'open'}),root=document.createElement('html'),body=document.createElement('body');
+   root.inert=true;root.lang='ja';root.dataset.face=st.lay.face;root.dataset.typeProfile=st.lay.type;
    root.style.cssText=document.documentElement.style.cssText;
+   function addCSS(text){
+    const style=document.createElement('style');
+    style.textContent=text.replace(/html:root|:root/g,'html');
+    scope.append(style);
+   }
+   for(const el of document.querySelectorAll('style'))if(el!==edStyle&amp;&amp;el.id!=='ae-face')addCSS(el.textContent);
+   if(st.lay.face==='zen'){addCSS($('ae-face').textContent);root.dataset.faceReady='true'}
    const m=ms[i];
    for(const [k,v] of Object.entries({...rhVars(m,st.lay.rhythm.mode==='off'),'--ls':m.ls+'em','--band':st.primary,'--or':st.accent,'--outer-top':'0px'}))root.style.setProperty(k,v);
-   doc.body.append(articleCopy(doc,true));
-   doc.querySelector('.art').style.setProperty('--m',st.lay.m);
-   doc.querySelector('.prose').style.setProperty('--fhm',st.lay.h);
-   const style=doc.createElement('style');
-   style.textContent=Object.entries(st.rules).map(([sel,d])=&gt;sel+'{'+Object.entries(d).map(([k,v])=&gt;k+':'+v+'!important').join(';')+'}').join('\n');
-   doc.head.append(style);doc.addEventListener('click',e=&gt;e.preventDefault());
-   return {doc,win:frame.contentWindow,pane,items:[...doc.querySelectorAll('header.hero,#article&gt;*,#article&gt;section&gt;*,footer.foot')]};
+   const copy=articleCopy(document,true);
+   copy.querySelectorAll('style,link,base,meta,template').forEach(el=&gt;el.remove());
+   body.append(copy);root.append(body);scope.append(root);
+   root.querySelector('.art').style.setProperty('--m',st.lay.m);
+   root.querySelector('.prose').style.setProperty('--fhm',st.lay.h);
+   addCSS(Object.entries(st.rules).map(([sel,d])=&gt;sel+'{'+Object.entries(d).map(([k,v])=&gt;k+':'+v+'!important').join(';')+'}').join('\n'));
+   const top=el=&gt;(el.getBoundingClientRect().top-win.getBoundingClientRect().top)/scale;
+   return {win,pane,top,items:[...root.querySelectorAll('header.hero,#article&gt;*,#article&gt;section&gt;*,footer.foot')]};
   });
   // Sync by content block and fraction, not raw pixel distance.
   let lock=false;
   function sync(a,b){
-   const j=a.items.findLastIndex(el=&gt;el.getBoundingClientRect().top&lt;=1);
+   const j=a.items.findLastIndex(el=&gt;a.top(el)&lt;=1);
    if(j&lt;0)return;
-   const r=a.items[j].getBoundingClientRect(),t=b.items[j].getBoundingClientRect();
-   b.win.scrollBy(0,t.top-r.top*t.height/Math.max(1,r.height));
+   const x=a.items[j],y=b.items[j];
+   b.win.scrollBy(0,b.top(y)-a.top(x)*y.offsetHeight/Math.max(1,x.offsetHeight));
   }
   for(const [i,a] of frames.entries()){
    a.win.addEventListener('scroll',()=&gt;{if(lock)return;lock=true;sync(a,frames[1-i]);requestAnimationFrame(()=&gt;lock=false)});
@@ -2897,7 +2906,7 @@ function openCompare(){
   }
   flip.onclick=()=&gt;{side=1-side;display()};display();
   const start=[...document.querySelectorAll('header.hero,#article&gt;*,#article&gt;section&gt;*,footer.foot')].findIndex(el=&gt;el.getBoundingClientRect().bottom&gt;innerHeight*.3&amp;&amp;!el.matches('#article&gt;section'));
-  const init=requestAnimationFrame(()=&gt;{for(const f of frames)if(start&gt;=0)f.items[start]?.scrollIntoView()});
+  const init=requestAnimationFrame(()=&gt;{for(const f of frames)if(f.items[start])f.win.scrollBy(0,f.top(f.items[start]))});
   unwatch=()=&gt;cancelAnimationFrame(init);
  }
  $('rh-close').onclick=()=&gt;dialog.close();

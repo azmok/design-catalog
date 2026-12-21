@@ -161,7 +161,9 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     shot('offset')
     click('compare')
     page.wait_for_timeout(250)
-    assert ev("document.querySelectorAll('#rh-panels iframe').length")==2
+    assert ev("""()=>{const panes=[...document.querySelectorAll('#rh-panels .rh-preview')];
+        return panes.length===2 && panes.every(p=>p.shadowRoot.querySelector('.prose').textContent.includes('編集保持'))
+            && panes[0].clientWidth===panes[1].clientWidth}""")
     if width<940:
         click('flip')
     shot('compare')
