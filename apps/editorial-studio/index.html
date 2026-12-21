@@ -5162,7 +5162,7 @@ function run() {
   const D = H ? H.data : JSON.parse(document.getElementById('data').textContent);
   const C = window.CSCore, E = ColorKit.create(D.model, C);
   const $ = (s) => (H ? H.q(s) : document.querySelector(s));
-  const $$ = (s) => (H ? H.qa(s) : $$(s));
+  const $$ = (s) => (H ? H.qa(s) : document.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   if ($('#sty')) $('#sty').textContent = D.label;
   let st = { hue: 25, free: false, accents: 1, ink: 'auto', seed: 1, tension: 15 };
