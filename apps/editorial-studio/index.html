@@ -109,8 +109,60 @@ html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:n
 .fs-tools{display:none;position:fixed;z-index:35;top:10px;right:62px;gap:8px}
 body.chrome-hidden .fs-tools{display:flex}
 .fs-tools .chrome-restore{position:static;display:grid;place-items:center}
+/* テーマのスイッチは position:relative なので、••• 用の top・right が残ると下と左にずれる */
+.fs-tools #fs-theme{top:auto;right:auto}
 #fs-view svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-body:not([data-view=article]):not([data-view=split]) #fs-view{display:none}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
+body:not([data-view=article]):not([data-view=split]) #fs-view{display:none}
+/* ニューモーフィズム（あずま 2026-12-22）：道具の面（上の見出し・サイドパネル・全画面のボタン）だけ。記事と Studio の中身は今まで通り。
+   面は地と同じ色で、浮いているものは明暗2つの影、押されているものは内側の影。記事側（縦長の道具バー・プロパティ）は editor-link.css。 */
+html[data-theme=light]{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#C2C8D3;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4}
+html[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#363A43;--neu-lo:#1A1C20;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF}
+/* 記事や絵の上に浮く大きな面は、外に白い光を出すと色の濃い絵の上できつく見えるので、縁の内側に光、外は柔らかい影だけ */
+html[data-theme=light]{--neu-up:inset 1.5px 1.5px 2px var(--neu-hi),inset -1.5px -1.5px 2px var(--neu-lo),0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14)}
+html[data-theme=dark]{--neu-up:inset 1.5px 1.5px 2px #41464F,inset -1.5px -1.5px 2px var(--neu-lo),0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4)}
+html[data-theme]{--neu-up-s:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 3px 3px 7px var(--neu-lo),inset -3px -3px 7px var(--neu-hi)}
+html[data-theme] header.app-header{background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:20px;box-shadow:var(--neu-up);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme] .app-header .brandmark{background:var(--neu-bg);color:var(--neu-ink);border-radius:10px;box-shadow:var(--neu-up-s)}
+html[data-theme] .app-header h1{color:var(--neu-ink)}
+html[data-theme] .app-header .tabs{padding:4px;border-radius:15px;background:var(--neu-bg);box-shadow:var(--neu-in)}
+html[data-theme] .app-header .tabs button{background:transparent;color:var(--neu-mute);border:0;border-radius:11px;box-shadow:none;transition:box-shadow .18s ease,color .18s ease}
+html[data-theme] .app-header .tabs button[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up-s)}
+html[data-theme] .header-tools button:where(:not(#theme)){background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-up-s);transition:box-shadow .18s ease,color .18s ease}
+@media(hover:hover){html[data-theme] .header-tools button:where(:not(#theme):not([aria-pressed=true]):not([aria-expanded=true]):not(:disabled):not(:active)):hover{background:var(--neu-bg);box-shadow:4px 4px 9px var(--neu-lo),-4px -4px 9px var(--neu-hi)}}
+html[data-theme] .header-tools button:where(:not(#theme)):active,html[data-theme] .header-tools button[aria-pressed=true],html[data-theme] .header-tools #config-toggle[aria-expanded=true]{background:var(--neu-bg);color:var(--neu-acc);border:0;box-shadow:var(--neu-in)}
+html[data-theme] .header-tools button:where(:not(#theme)):disabled{box-shadow:none;opacity:.4}
+html[data-theme] .header-tools button svg{stroke-width:1.8}
+html[data-theme] .header-tools select{background-color:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-in)}
+/* 狭い画面では見出しのボタンが右にはみ出して押せなかったので、見出しの中を横に送れるようにする */
+@media(max-width:640px){html[data-theme] header.app-header{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;justify-content:flex-start}html[data-theme] header.app-header::-webkit-scrollbar{display:none}html[data-theme] .app-header>*{flex:none}html[data-theme] .app-header .tabs{padding:2px}}
+/* テーマのスイッチ：溝（内側の影）の上を、浮いたつまみが動く。今の側の絵は色、反対側は薄く */
+html[data-theme] :is(#theme,#fs-theme){color:var(--neu-mute)}
+html[data-theme] :is(#theme,#fs-theme)::before{background:var(--neu-bg);border:0;box-shadow:var(--neu-in)}
+html[data-theme] :is(#theme,#fs-theme):hover::before{border:0}
+html[data-theme] :is(#theme,#fs-theme)::after{background:var(--neu-bg);box-shadow:var(--neu-up-s)}
+html[data-theme] :is(#theme,#fs-theme)[aria-checked=false] .sun,html[data-theme] :is(#theme,#fs-theme)[aria-checked=true] .moon{color:var(--neu-acc)}
+/* サイドパネル：浮いた面。中の入力欄は溝、ボタンは浮き、選んでいるものは押されている */
+html[data-theme] .controls-panel,html[data-theme] body[data-view=split] .controls-panel{background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:22px;box-shadow:var(--neu-up);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme] .controls-panel :is(.split-option button,.hero-set button){background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up-s)}
+html[data-theme] .controls-panel .split-option button[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in)}
+html[data-theme] .controls-panel :is(.device-set,.hero-seg) span{background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up-s);transition:box-shadow .18s ease,color .18s ease}
+html[data-theme] .controls-panel :is(.device-set,.hero-seg) input:checked+span{background:var(--neu-bg);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
+html[data-theme] .controls-panel :is(input[type=text],input[type=number],input:not([type]),select,textarea,.direct-hex){background-color:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-in)}
+html[data-theme] .article-source input[type=radio]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--neu-bg);box-shadow:inset 2px 2px 4px var(--neu-lo),inset -2px -2px 4px var(--neu-hi);display:grid;place-items:center;cursor:pointer}
+html[data-theme] .article-source input[type=radio]:checked::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--neu-acc);box-shadow:1px 1px 2px var(--neu-lo)}
+html[data-theme] .controls-panel :is(.article-source,.device-set,.hero-set,.split-option) small{color:var(--neu-mute);opacity:1}
+/* 文字だけのボタン。色見本・ポスターの絵・無彩色の選択肢は、色を見せる部品なので触らない */
+html[data-theme] .controls-panel :is(.photo-row button,.preset-save button,.preset-files button,.preset-paste button,.area-profile button,.neutral-foot button,button.wide,.buttons button,.presets button,.role button){background:var(--neu-bg);color:var(--neu-ink);border-color:transparent;border-radius:12px;box-shadow:var(--neu-up-s)}
+html[data-theme] .controls-panel :is(.role button.active,.recommend.active,.presets button[aria-pressed=true],.presets button.active){background:var(--neu-bg);color:var(--neu-acc);border-color:transparent;border-radius:12px;box-shadow:var(--neu-in)}
+html[data-theme] .controls-panel :is(button,.device-set span,.hero-seg span):active{box-shadow:var(--neu-in)}
+html[data-theme] .controls-panel input[type=file]::file-selector-button{background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;padding:8px 12px;margin:4px 10px 4px 4px;box-shadow:var(--neu-up-s)}
+/* 選択欄：Safari は枠と色の付いた元の見た目が残るので、矢印ごと描き直す */
+html[data-theme] :is(.header-tools,.controls-panel) select{appearance:none;-webkit-appearance:none;border-radius:12px;padding-right:26px;background-repeat:no-repeat;background-position:right 9px center;background-size:10px 6px}
+html[data-theme=light] :is(.header-tools,.controls-panel) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-theme=dark] :is(.header-tools,.controls-panel) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-theme] .header-tools #article-face-toggle{width:88px;padding:3px 22px 3px 10px}
+/* 全画面の右上のボタンも浮いた丸 */
+html[data-theme] .chrome-restore:where(:not(#fs-theme)){background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up-s);-webkit-backdrop-filter:none;backdrop-filter:none}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
 .split-option{padding:0 48px 12px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}.split-option button{width:100%;min-height:44px;display:flex;gap:8px;align-items:center;text-align:left;background:var(--glass-strong);border-color:var(--glass-border)}.split-option button span{flex:1}.split-option button[aria-pressed=true]{border-color:var(--fg)}.split-option>small{display:block;font-size:11px;margin-top:5px}.preset-save,.preset-files{display:flex;gap:6px}.preset-save input{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:6px;background:var(--glass-strong);color:var(--fg);padding:8px;font:inherit}.preset-save button,.preset-files button{min-height:42px}.preset-files button{flex:1}.custom-list{display:grid;gap:6px;max-height:265px;overflow:auto;margin:9px 0}#ck-engine,#ck-bottom{--pad:0px}.ck-block{margin-top:var(--space-5,40px)}.custom-row{display:flex;gap:4px}.custom-pick{display:grid;place-items:center;flex:none;width:36px;cursor:pointer}.custom-pick input{width:20px;height:20px;margin:0;accent-color:var(--fg)}.preset-files+.preset-files{margin-top:6px}.preset-paste{display:grid;gap:6px;margin-top:6px}.preset-paste[hidden]{display:none}.preset-paste textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--glass-strong);color:var(--fg);padding:8px;font:12px/1.5 ui-monospace,Menlo,monospace;resize:vertical}.preset-paste button{min-height:42px}.custom-load{display:grid;gap:4px;flex:1;min-width:0;text-align:left;background:var(--glass-strong);padding:8px}.custom-load b{overflow-wrap:anywhere}.custom-load small{font-size:11px}.custom-strip{display:flex;height:16px;overflow:hidden;border:1px solid var(--line);border-radius:3px}.custom-strip i{flex:1}.custom-row>button:last-child{min-width:38px;background:transparent;font-size:18px}.preset-library details p{font-size:12px}.preset-library #custom-status{min-height:18px;overflow-wrap:anywhere}
 /* Studio split mirrors the article workspace without changing the active preview. */
 @media(min-width:761px){
@@ -3374,6 +3426,48 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 
 /* 横に置くときは、記事の文字にポスターが重ならない列幅を確保する。 */
 .hero.sgcs-art-placed:not(.sgcs-art-stacked)&gt;.wrap&gt;:is(hgroup,.hmeta,.sample){grid-column:1/8}
+
+/* 3. ニューモーフィズム（あずま 2026-12-22）：道具の面（縦長の道具バー・上の道具バー・プロパティ）だけ。記事の中身は今まで通り。
+   色の組は host-link.css と同じ。面は地と同じ色で、浮いているものは明暗2つの影、押されているもの・入力欄は内側の影。絵は細い線のまま、色と太さだけ合わせる */
+:root{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#C2C8D3;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4}
+:root[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#363A43;--neu-lo:#1A1C20;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF}
+:root{--neu-up:inset 1.5px 1.5px 2px var(--neu-hi),inset -1.5px -1.5px 2px var(--neu-lo),0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14)}
+:root[data-theme=dark]{--neu-up:inset 1.5px 1.5px 2px #41464F,inset -1.5px -1.5px 2px var(--neu-lo),0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4)}
+:root:root{--neu-up-s:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 3px 3px 7px var(--neu-lo),inset -3px -3px 7px var(--neu-hi);--neu-in-s:inset 2px 2px 4px var(--neu-lo),inset -2px -2px 4px var(--neu-hi);--g-ink:var(--neu-ink);--g-mute:var(--neu-mute);--g-fill:color-mix(in srgb,var(--neu-lo) 40%,transparent);--g-fill2:color-mix(in srgb,var(--neu-lo) 60%,transparent);--g-sep:var(--neu-lo)}
+.ui.glass{background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up);-webkit-backdrop-filter:none;backdrop-filter:none}
+.trail.glass{border-radius:20px;padding:7px;gap:3px}
+.trail hr{width:22px;height:2px;background:none;border-top:1px solid var(--neu-lo);border-bottom:1px solid var(--neu-hi);margin:2px auto}
+.ui .ib{color:var(--neu-ink);border-radius:12px;transition:box-shadow .18s ease,color .18s ease}
+.ui .ib svg{stroke-width:1.8}
+@media(hover:hover){.ui .ib:not([aria-pressed=true],:active):hover{background:var(--neu-bg);box-shadow:var(--neu-up-s)}}
+.ui .ib[aria-pressed=true],.ui .ib:active{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in)}
+.ui .sb{background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up-s);transition:box-shadow .18s ease,color .18s ease}
+.ui .sb:hover{background:var(--neu-bg);box-shadow:4px 4px 8px var(--neu-lo),-4px -4px 8px var(--neu-hi)}
+.ui .sb.pri,.ui .sb[aria-pressed=true],.ui .sb:active{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in-s)}
+.ui .fld{background:var(--neu-bg);box-shadow:var(--neu-in-s)}
+.ui .fld:focus-within{background:var(--neu-bg);box-shadow:var(--neu-in-s),0 0 0 2px var(--neu-acc)}
+.ui .fld input{color:var(--neu-ink)}
+.opt.glass{border-radius:18px}
+.dock.glass{border-radius:20px}
+.dh,.dtabs{border-bottom-color:transparent;box-shadow:0 1px 0 var(--neu-hi),0 -1px 0 var(--neu-lo) inset}
+.dtabs{padding:6px 6px 8px;gap:4px}
+.dtabs button{border-bottom:0;border-radius:10px;padding:6px 8px;color:var(--neu-mute)}
+.dtabs button[aria-selected=true]{color:var(--neu-acc);background:var(--neu-bg);box-shadow:var(--neu-in-s)}
+/* 区分けの切り替え＝溝の上に浮いたつまみ。入力欄・選択欄＝溝 */
+.ui .sg{background:var(--neu-bg);box-shadow:var(--neu-in-s);border-radius:10px}
+.ui .sg button{color:var(--neu-mute);border-radius:8px}
+.ui .sg button[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-acc);box-shadow:2px 2px 4px var(--neu-lo),-1px -1px 3px var(--neu-hi)}
+.ui.glass :is(.tin,.bm input:not(:focus)){background-color:var(--neu-bg);color:var(--neu-ink);border-color:transparent;border-radius:8px;box-shadow:var(--neu-in-s)}
+.ui.glass :is(.tin,.bm input):focus{background-color:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-in-s),0 0 0 2px var(--neu-acc)}
+.ui.glass select{appearance:none;-webkit-appearance:none;border:0;padding-right:22px;background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px;background-image:var(--neu-arrow)}
+/* 矢印。#rh（レイアウトの欄）は id の規則で消されるので、下でもう一度付ける */
+:root{--neu-arrow:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E&quot;)}
+:root[data-theme=dark]{--neu-arrow:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E&quot;)}
+#rh :is(input:not([type=range]),select){background-color:var(--neu-bg);color:var(--neu-ink);border-color:transparent;border-radius:8px;box-shadow:var(--neu-in-s)}
+#rh select{padding:4px 22px 4px 8px;background-image:var(--neu-arrow);background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px}
+#rh input[type=range]{background:transparent;border:0;box-shadow:none;accent-color:var(--neu-acc)}
+#rh .sb[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in-s)}
+#rh-result{background:var(--neu-bg);border-inline-start:0;border-radius:10px;box-shadow:var(--neu-in-s)}
 &lt;/style&gt;
 &lt;script id=&quot;editor-link&quot;&gt;/* Editorial Studio のつなぎ（記事エディター側）。クラやん 2026-12-10。設計：spec/ai/modular-apps.md の 3・5。
    記事エディターの正本（apps/article-editor）には触らず、差し込み口 window.ArticleEditor だけを使う。
