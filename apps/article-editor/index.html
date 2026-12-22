@@ -1533,7 +1533,11 @@ function togglePG(k){if(disabledGrid())return;S.pg[k]=!S.pg[k];pgRender();syncLa
    Zen は 400・500・700・900 の実在のウェイトだけを読む（擬似の太字は作らない）。読み終わるまで（data-face-ready が付くまで）は original の見た目のまま。 */
 const FACES={journal:{label:'Journal（JetBrains Mono）'},zen:{label:'Zen Kaku 400/700',family:'Zen Kaku Gothic New',weights:[400,500,700,900]},original:{label:'Original（Noto Sans JP）'}};
 const FACE_FB='"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif';
-const faceFam=w=>'"AE Latin '+w+'",'+FACE_FB;
+const faceFam=w=>'"AE Latin '+w+'","AE Zen",'+FACE_FB;
+/* Zen の見た目の大きさ（あずま 2026-12-22「Noto Sans JP が原本。トレーシングペーパーみたいに重ねて同じ大きさに」）：px が同じでも Zen Kaku の字は Noto Sans JP より小さく見える。
+   字の黒い部分の幅と高さを、本文によく出る漢字・ひらがな・カタカナで測った比（Chromium、漢字 35%・ひらがな 50%・カタカナ 15%）で、太さごとに字だけを大きくする（@font-face の size-adjust。
+   font-size は変えないので行の高さ・ベースライン・字間の em は動かない）。別名「AE Zen」に付ける。読めなければ素の Zen Kaku（大きさはそのまま） */
+const ZEN_SIZE={400:105,500:104.4,700:104,900:103.6};
 /* 要素ごとの [セレクタ, 欧文の太さ（original と同じ）, 和文の太さ] */
 const FACE_ROLES=[
   ['body, .site input[type=search], figcaption, .note, input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],.ui *), select:not(.ui *), textarea:not(.ui *), input[type=file], .opts label',400,400],
@@ -1542,28 +1546,30 @@ const FACE_ROLES=[
   ['.prose h2, .prose h3, .prose h4, .prose h5, .spec-h h2, .hs .h2, .hs .h3, .hs .h4, .hs .h5, legend:not(.ui *), dialog h2:not(.ui *), .related h2, .rel .rt, .pgtabs button, .pager button, strong:not(.ui *), b:not(.ui *)',700,700],
   ['.hero h1, .hs .h1',900,900]];
 /* Zen の字間（クラやん 2026-12-21）：Zen Kaku には palt（約物・かなを詰める機能）が無いので、Original（Noto Sans JP）と行の幅が重なるよう役割ごとに字間を詰める。
-   値は Chromium で、各役割の文字をまとめて1行に並べた幅が Original と同じになるように測って決めた。縦の寸法（ascent 1.16／descent 0.29）は両書体で同じなので行の高さは変えない */
+   値は Chromium で、各役割の文字をまとめて1行に並べた幅が Original と同じになるように測って決めた（2026-12-22、字を ZEN_SIZE で大きくした分を含めて測り直した）。縦の寸法（ascent 1.16／descent 0.29）は両書体で同じなので行の高さは変えない */
 const FACE_TRACK=[
-  ['body','calc(var(--ls,.01em) - .0028em)'],
-  ['.hero h1, .hs .h1','calc(-.035em - .063em)'],
-  ['.hero hgroup p','calc(var(--ls,.01em) - .0852em)'],
-  ['.lead','calc(var(--ls,.01em) - .0899em)'],
-  ['.prose h2, .hs .h2','calc(-.02em - .056em)'],
-  ['.prose h3, .hs .h3','calc(-.01em - .0445em)'],
-  ['.prose h4, .prose h5, .hs .h4, .hs .h5','var(--ls,.01em)'],
-  ['blockquote p','calc(var(--ls,.01em) - .103em)'],
-  ['figcaption','calc(var(--ls,.01em) - .0064em)'],
-  ['.note','calc(var(--ls,.01em) - .0021em)']];
+  ['body','calc(var(--ls,.01em) - .0441em)'],
+  ['.hero h1, .hs .h1','calc(-.035em - .0801em)'],
+  ['.hero hgroup p','calc(var(--ls,.01em) - .1271em)'],
+  ['.lead','calc(var(--ls,.01em) - .1292em)'],
+  ['.prose h2, .hs .h2','calc(-.02em - .0942em)'],
+  ['.prose h3, .hs .h3','calc(-.01em - .0704em)'],
+  ['.prose h4, .prose h5, .hs .h4, .hs .h5','calc(var(--ls,.01em) - .0326em)'],
+  ['blockquote p','calc(var(--ls,.01em) - .1485em)'],
+  ['figcaption','calc(var(--ls,.01em) - .0474em)'],
+  ['.note','calc(var(--ls,.01em) - .0318em)'],
+  /* 題の下の公開日・著者など：数字（欧文は Noto のまま）が多く、本文の詰めでは詰まりすぎるので別に測った */
+  ['.hero .hmeta','calc(var(--ls,.01em) + .0033em)']];
 /* 図番号・注番号（figcaption b・.note b）は元から欧文 Inter Tight 700。Zen でも欧文はそのまま、和文（「図」）は Zen の 700 で出す */
 const FACE_LAT_KEEP='figcaption b:not(.ui *), .note b:not(.ui *)';
 const facePre=(pre,sel)=>sel.split(/,\s*(?![^()]*\))/).map(x=>pre+x).join(',');
-function faceRules(pre){return pre.trim()+'{--jp:'+faceFam(400)+';font-synthesis-weight:none}\n'+FACE_ROLES.map(([sel,lw,jw])=>facePre(pre,sel)+'{font-family:'+faceFam(lw)+';font-weight:'+jw+'}').join('\n')+'\n'+FACE_TRACK.map(([sel,ls])=>facePre(pre,sel)+'{letter-spacing:'+ls+'}').join('\n')+'\n'+facePre(pre,FACE_LAT_KEEP)+'{font-family:"Inter Tight",'+FACE_FB+';font-weight:700}'}
+function faceRules(pre){return pre.trim()+'{--jp:'+faceFam(400)+';font-synthesis-weight:none}\n'+FACE_ROLES.map(([sel,lw,jw])=>facePre(pre,sel)+'{font-family:'+faceFam(lw)+';font-weight:'+jw+'}').join('\n')+'\n'+FACE_TRACK.map(([sel,ls])=>facePre(pre,sel)+'{letter-spacing:'+ls+'}').join('\n')+'\n'+facePre(pre,FACE_LAT_KEEP)+'{font-family:"Inter Tight","AE Zen",'+FACE_FB+';font-weight:700}'}
 /* 選んだ要素の Original での書体・太さ・字間（Zen の規則と編集を一時的に外して測る）。Zen のときだけ */
 function faceOrig(){const el=first(),fs=$('ae-face');if(!el||!fs||S.lay.face!=='zen')return null;const on=[edStyle.disabled,fs.disabled];edStyle.disabled=fs.disabled=true;let cs,o;try{cs=getComputedStyle(el);o={fam:cs.fontFamily,w:cs.fontWeight,ls:r4((parseFloat(cs.letterSpacing)||0)/(parseFloat(cs.fontSize)||16))}}finally{[edStyle.disabled,fs.disabled]=on}
   o.f=o.fam.split(',').map(x=>x.trim().replace(/^["']|["']$/g,'')).find(x=>x&&!/^AE Latin /.test(x))||'';return o.f?o:null}
 /* Zen で別の書体を選んだら、Zen 用に詰めた字間を Original の値に戻す（字間を自分で決めていなければ）。書体をデフォルトに戻したら外す */
 function faceKeepLS(sel,on){if(S.lay.face!=='zen'||selector!==sel)return;const o=faceOrig(),d=rules[sel]||{};if(!o)return;const v=o.ls+'em';if(on){if(!d['letter-spacing'])setProp('letter-spacing',v)}else if(d['letter-spacing']===v)setProp('letter-spacing','')}
-const FACE={state:'',latinCSS:'',job:null};
+const FACE={state:'',latinCSS:'',zenCSS:'',job:null};
 function faceInfo(t){const el=$('ly-face-info');if(el)el.textContent=t}
 function faceStatus(){
   if(S.lay.face==='journal'){faceInfo('Journal：ブログ一覧と同じ JetBrains Mono と端末の日本語書体。');return}
@@ -1582,11 +1588,22 @@ async function faceLatin(){
   FACE.latinCSS=out.join('\n');let st=document.getElementById('ae-face-latin');if(!st){st=document.createElement('style');st.id='ae-face-latin';document.head.appendChild(st)}st.textContent=FACE.latinCSS;
   const got=await gfTimeout(Promise.all([400,500,700,900].map(w=>document.fonts.load(w+' 16px "AE Latin '+w+'"','Aa 123'))),20000);if(got.some(f=>!f.length))throw Error('欧文を読み込めない');
 }
+async function faceZen(){
+  /* Zen Kaku の Google Fonts CSS の面を、太さごとの size-adjust を付けた別名「AE Zen」で並べ直す（ファイルは同じなので二重には読まない） */
+  const css=await (await gfFetch(gfURL(FACES.zen.family,FACES.zen.weights))).text(),out=[];
+  for(const b of css.match(/@font-face\s*\{[^}]*\}/g)||[]){const w=+(b.match(/font-weight\s*:\s*(\d+)/)||[])[1],src=(b.match(/src\s*:\s*([^;]+);/)||[])[1],r=(b.match(/unicode-range\s*:\s*([^;]+);/)||[])[1];
+    if(!ZEN_SIZE[w]||!src||!/^url\(https:\/\/fonts\.gstatic\.com\/[^)\s]+\)\s*format\('woff2'\)$/.test(src.trim()))continue;
+    out.push('@font-face{font-family:"AE Zen";font-style:normal;font-weight:'+w+';font-display:swap;src:'+src.trim()+';size-adjust:'+ZEN_SIZE[w]+'%'+(r&&/^[U+0-9A-Fa-f,\s-]+$/.test(r)?';unicode-range:'+r.trim():'')+'}')}
+  if(!out.length)throw Error('Zen の面がない');
+  FACE.zenCSS=out.join('\n');let st=document.getElementById('ae-face-zen');if(!st){st=document.createElement('style');st.id='ae-face-zen';document.head.appendChild(st)}st.textContent=FACE.zenCSS;
+  const got=await gfTimeout(Promise.all(Object.keys(ZEN_SIZE).map(w=>document.fonts.load(w+' 16px "AE Zen"','あ漢ア'))),20000);if(got.some(f=>!f.length))throw Error('Zen を読み込めない');
+}
 function faceLoad(){
   if(FACE.job)return FACE.job;const de=document.documentElement;FACE.state='loading';faceStatus();
   FACE.job=(async()=>{
     const latin=faceLatin().then(()=>{de.dataset.faceLatin='ok'},()=>{de.dataset.faceLatin='fallback'});
     try{await gfLoad(FACES.zen.family,FACES.zen.weights)}catch(e){FACE.state='failed';FACE.job=null;de.removeAttribute('data-face-ready');faceStatus();return}
+    await faceZen().then(()=>{de.dataset.faceSize='ok'},()=>{de.dataset.faceSize='fallback'});
     await latin;FACE.state='ready';de.dataset.faceReady='';faceStatus();relayout();gfOptions.last=null;if(selector)showProps();
   })();return FACE.job;
 }
@@ -1596,7 +1613,7 @@ function faceApply(){
   if(f==='zen'&&(FACE.state===''||FACE.state==='loading'))faceLoad();faceStatus();gfOptions.last=null;if(selector&&$('pform'))showProps();
 }
 document.head.appendChild(Object.assign(document.createElement('style'),{id:'ae-face',textContent:faceRules(':root[data-face=zen][data-face-ready] ')}));
-function faceExportCSS(){return ['/* 書体プリセット：Zen Kaku 400/700。和文 Zen Kaku Gothic New（本文 400・説明/リード/引用 500・見出し/強調 700・題 900。Noto と同じ割り当て）、欧文は Noto Sans JP の元の太さ */',FACE.latinCSS||'/* 欧文の別名（AE Latin）は未取得：欧文は Zen Kaku Gothic New で代替される */',faceRules(':root ')].join('\n')}
+function faceExportCSS(){return ['/* 書体プリセット：Zen Kaku 400/700。和文 Zen Kaku Gothic New（本文 400・説明/リード/引用 500・見出し/強調 700・題 900。Noto と同じ割り当て）、欧文は Noto Sans JP の元の太さ */',FACE.latinCSS||'/* 欧文の別名（AE Latin）は未取得：欧文は Zen Kaku Gothic New で代替される */',FACE.zenCSS||'/* 大きさをそろえた別名（AE Zen）は未取得：素の Zen Kaku Gothic New で表示される */',faceRules(':root ')].join('\n')}
 /* ---------- layout: measure + figures ---------- */
 /* Typography presets are part of the existing layout state (undo/favourites/export). */
 window.swissTypeState=()=>clone(S.lay);
