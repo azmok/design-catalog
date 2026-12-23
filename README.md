@@ -69,6 +69,7 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
+| 2026-12-24 | UI の原則 | どの見た目でも守る操作の決まり10個、部品の種類、ニューモーフィズムの弱点と補い方、確かめ方5つ。同じ3つの意味を3つのスタイルで見せる比較図つき | [解説](spec/human/ui-principles.html)（AI 用 [`ui-principles.md`](spec/ai/ui-principles.md)・[ニューモーフィズム](design-systems/visual-design/neumorphism/spec.md)） | — |
 | 2026-12-23 | ニューモーフィズム：ボタンの状態 | 出っ張り＝押せる、へこみ＋色＋線＝オン、平ら＝無効。オン・オフ、1つだけ選ぶ、1回だけの操作、選択欄、入力欄を押して確かめる。ライト・ダーク | [見本](design-systems/visual-design/neumorphism/button-states-claude-2026-12-23.html)（色と影の正本 [`neu.css`](apps/editorial-studio/src/neu.css)） | — |
 | 2026-12-20 | Typography Studio（#014） | Typography Kit v1 を使った単体の文字組み比較アプリ。Original（現行基準）・Zen Kaku 300/500（現行欧文）・Gyan 推奨 7組を1クリック比較。Full Pair／Current Latin Locked、ロール別の実在ウェイト・行高・字間、JSON 入出力（別名前空間保持）、フォント読み込み／フォールバック状態表示、日英・明暗 | [アプリ](apps/typography-studio/index.html) · [説明](apps/typography-studio/README.md)（部品 [`typography-kit.js`](plugins/typography-kit/typography-kit.js)・[`spec.json`](plugins/typography-kit/spec.json)・基準 [`original-snapshot.json`](plugins/typography-kit/original-snapshot.json)） | — |
 | 2026-12-19 | 連続する入れ子ズーム（Recursive Zoom） | 近づくと親が透けて中から子が育ち、画面いっぱいで段が上がる。ピンチだけで「全体→プロジェクト→モジュール→タスク→手順」に出入りでき、タップは同じ道を自動で飛ぶ（架空データ）。パンくず・連続した段の値・中身の一覧・日英・ダーク/ライト・動きの切り替え。止まった媒体用の「拡大のコマ」も | [見本](plugins/zoom-kit/index.html) · [説明](spec/human/recursive-zoom.html)（AI用 [`recursive-zoom.md`](spec/ai/recursive-zoom.md)・部品 [`recursive-zoom.js`](plugins/zoom-kit/recursive-zoom.js)・[`spec.json`](plugins/zoom-kit/spec.json)） | — |
