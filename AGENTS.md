@@ -16,6 +16,7 @@
 - `spec/ai/progress.json`（`phases`・`map`）・`data/info/`・`apps/*/plan.json` を変えたら `python scripts/build_project_map.py` で `project-map.html` も作り直す。マージしたら ai-brains で `node tools/project-map/build.mjs` を流して全体（ai-brains のルートの `project-map.html`）も作り直す
 - あずまに見せる見本（配色・部品・デザインの比較などの HTML）は、このリポジトリの適切な場所に保存し、`README.md` の「あずま用サンプル（見本）」の表に、ファイルへのリンク（と公開したなら Claude で開くリンク）付きで1行足す（あずま 2026-12-12）
 - `apps/`・`plugins/` を変えたら `python scripts/build_apps.py` を流し、`python scripts/build_apps.py --check` が 0 で終わるのを確かめる（PR では `build-check` が同じものを流す）
+- ボタン・切り替え・入力など、操作する部品を作る・直すときは、先に [UI の原則](spec/ai/ui-principles.md) を読む。スタイルごとの対応表（例：[ニューモーフィズム](design-systems/visual-design/neumorphism/spec.md)）を埋めてから実装する（あずま 2026-12-24）
 
 ## 構成
 

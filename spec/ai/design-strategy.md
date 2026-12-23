@@ -33,6 +33,10 @@ Design Strategy を Information Design と Visual Design に共通する上位�
 
 情報が多いときは、同じ中身を抽象度の段（全体→中間→細部）で持ち、いまの段と上の段（パンくず）を見せたまま、上下に何度でも移れるようにする。画面ではピンチ・ボタン・キーで段を移るセマンティックズーム、動かない媒体では結論→要点→本文→出典の階段と目次。決まりと根拠は [abstraction-levels.md](abstraction-levels.md)、人間用は [abstraction-levels.html](../human/abstraction-levels.html)。
 
+## 操作する画面の決まり（2026-12-24）
+
+ボタン・切り替え・入力など、操作する部品を作るときは、5原則に加えて [UI の原則](ui-principles.md) に従う。意味（何ができて、今どうなっているか）を先に決め、スタイルごとの対応表で見た目に訳す。人間用は [ui-principles.html](../human/ui-principles.html)。
+
 ## 説明の調整と見直し
 
 | 調整するもの | 読者の反応 | 試す変更 |
