@@ -9,7 +9,7 @@ import os
 import sys
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = (ROOT / 'apps/editorial-studio/index.html').as_uri()
@@ -155,7 +155,11 @@ def run(browser, w, h, dark):
     check(f'{tag} 全画面', page)
     shot('full')
     page.locator('#fs-view').click()
-    page.wait_for_timeout(300)
+    # 記事の枠へ伝えて返事が戻るまで、WebKit では 0.3〜1.5 秒かかる。決まった時間ではなく、切り替わるまで待つ（5秒で来なければ不合格）
+    try:
+        page.wait_for_function("document.getElementById('fs-view').getAttribute('aria-pressed')==='true'", timeout=5000)
+    except PlaywrightTimeout:
+        pass
     ok(f'{tag} ▸ 全画面のページごとが効かない', paged() and page.locator('#fs-view').get_attribute('aria-pressed') == 'true')
     page.locator('#fs-theme').click()
     page.wait_for_timeout(200)
