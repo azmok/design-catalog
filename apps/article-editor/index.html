@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ブログ記事エディタ</title>
 <script>/* 設定（apps/article-editor/spec.json の config）。統合版は、この前に window.ARTICLE_EDITOR_CONFIG を置く */
-const AE_CFG=Object.freeze(Object.assign({embedded:false,outerTop:0,heroPhotoPanel:true,startPanels:'open'},window.ARTICLE_EDITOR_CONFIG||{}));
+const AE_CFG=Object.freeze(Object.assign({embedded:false,outerTop:0,heroPhotoPanel:true,startPanels:'open',splitView:false},window.ARTICLE_EDITOR_CONFIG||{}));
 document.write('<style id="ae-config">:root{--outer-top:'+(Math.max(0,+AE_CFG.outerTop||0))+'px}</style>');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -2101,13 +2101,18 @@ addEventListener('scroll',drawHL,{passive:true});
 const PGV={on:false,pages:[],tabs:$('pgtabs'),pager:$('pager')};
 const SCROLL_ICON=$('rail').querySelector('[data-tool="browse"]').innerHTML;
 const BOOK='<svg viewBox="0 0 24 24"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg>';
-function updateBrowseIcon(){const b=$('rail').querySelector('[data-tool="browse"]');if(!b)return;const p=S.view==='paged';
+/* splitView（統合版の設定。既定はオフ）：閲覧ツールと「ページごとに表示」を別のボタンにする。オフのときは今まで通り1つのボタン */
+const HAND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5v-1a1.5 1.5 0 013 0V11m0-5.5a1.5 1.5 0 013 0V12m0-3.5a1.5 1.5 0 013 0V15a6.5 6.5 0 01-6.5 6.5h-1.6a6.5 6.5 0 01-4.7-2l-4-4.3a1.6 1.6 0 012.3-2.2L8 14.6"/></svg>';
+if(AE_CFG.splitView){const b=$('rail').querySelector('[data-tool="browse"]'),v=document.createElement('button');b.innerHTML=HAND;v.className='ib';v.id='tg-view';v.innerHTML=BOOK;v.dataset.tip='ページごとに表示';v.setAttribute('aria-label',v.dataset.tip);v.onclick=()=>{PGV.ready=true;const on=!(tool==='browse'&&S.view==='paged');S.view=on?'paged':'scroll';setTool('browse');saveUI();toast(on?'ページごとに表示':'縦に全部表示')};$('tg-cols').before(v)}
+function updateBrowseIcon(){if(AE_CFG.splitView){$('tg-view').setAttribute('aria-pressed',String(tool==='browse'&&S.view==='paged'));return}
+  const b=$('rail').querySelector('[data-tool="browse"]');if(!b)return;const p=S.view==='paged';
   if(b.dataset.ic!==S.view){b.innerHTML=p?BOOK:SCROLL_ICON;b.dataset.ic=S.view}
   const mode=p?'ページめくり':'縦スクロール',next=p?'縦スクロール':'ページめくり';
   b.dataset.tip=tool==='browse'?mode+' → '+next:mode+'で閲覧';
   b.setAttribute('aria-label',tool==='browse'?'現在は'+mode+'。'+next+'に切り替える':b.dataset.tip)}
 function browseClick(){PGV.ready=true;
   if(tool!=='browse'){setTool('browse');return}
+  if(AE_CFG.splitView)return;
   S.view=S.view==='paged'?'scroll':'paged';setView(S.view==='paged');updateBrowseIcon();saveUI();toast(S.view==='paged'?'ページごとに表示':'縦に全部表示');
 }
 function buildPages(){

@@ -85,6 +85,7 @@ scripts/
 | `outerTop` | `0` | `58` | 親の見出しの高さ（px）。今の `--sgcs-outer-top` |
 | `heroPhotoPanel` | `true` | `false` | ヒーロー画像の読み込み欄を出す（統合版ではポスターが受け持つ） |
 | `startPanels` | `"open"` | `"closed"` | 起動時にドックとオプションを開くか（今の写しは閉じる） |
+| `splitView` | `false` | `true` | 「閲覧」と「ページごとに表示」を別のボタンにするか（2026-12-23） |
 
 ### 関数とイベント
 

@@ -411,7 +411,7 @@
       }
     },
     "used_by": [
-      "apps/editorial-studio（iframe の srcdoc。設定は embedded:true, outerTop:58, heroPhotoPanel:false, startPanels:\"closed\"）"
+      "apps/editorial-studio（iframe の srcdoc。設定は embedded:true, outerTop:58, heroPhotoPanel:false, startPanels:\"closed\", typeface:\"journal\", splitView:true）"
     ],
     "config": {
       "global": "window.ARTICLE_EDITOR_CONFIG（起動前に置く）",
@@ -426,6 +426,10 @@
       "heroPhotoPanel": {
         "default": true,
         "means": "ヒーロー画像の読み込み欄を出す"
+      },
+      "splitView": {
+        "default": false,
+        "means": "true で「閲覧」と「ページごとに表示」を別のボタンにする"
       },
       "startPanels": {
         "default": "open",

@@ -15,6 +15,7 @@
 | `outerTop` | `0` | 親の見出しの高さ（px） |
 | `heroPhotoPanel` | `true` | ヒーロー画像の読み込み欄を出す |
 | `startPanels` | `"open"` | 起動時にドックとオプションを開く |
+| `splitView` | `false` | `true` で「閲覧」と「ページごとに表示」を別のボタンにする（統合版。2026-12-23） |
 | `typeface` | `"original"` | 書体プリセットの既定（`original`／`zen`）。Editorial Studio は `zen` |
 
 | 差し込み口 | 中身 |

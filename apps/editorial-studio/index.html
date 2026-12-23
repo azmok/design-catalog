@@ -95,74 +95,107 @@ body[data-view=split][data-config=open] .workspace{display:grid;grid-template-co
 .header-tools [aria-pressed="true"],.header-tools #config-toggle[aria-expanded="true"]{background:var(--soft);border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
 #article-toolbar-toggle svg,#article-properties-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
-/* 記事の書体。狭い画面ではタブを固定して操作欄だけ横に送る。 */
+/* 記事の書体。狭い画面では見出しが2段になる（下の 680px の決まり）。 */
 .header-tools #article-face-toggle{width:78px;padding:3px;font-weight:600;font-size:12px;min-height:36px}
 .header-tools #article-face-toggle[hidden]{display:none}
 @media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
 @media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}
 @media(max-width:760px){
- .app-header:has(#article-toolbar-toggle:not([hidden])) .tabs{flex:none}
- .app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools{flex:0 1 auto;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
  .header-tools>*,.header-tools [data-slot="header-actions"]>*{flex:none}
 }.chrome-hidden .app-header,.chrome-hidden .floating-config,body.chrome-hidden[data-view] .controls-panel{opacity:0;visibility:hidden;pointer-events:none}.chrome-hidden .article-info{opacity:0;visibility:hidden;pointer-events:none}
 /* 全画面の右上：••• の左に、テーマと「縦に全部／ページごと」。見た目は ••• と同じ（あずま 2026-12-20）。ページごとは記事の画面のときだけ */
 .fs-tools{display:none;position:fixed;z-index:35;top:10px;right:62px;gap:8px}
 body.chrome-hidden .fs-tools{display:flex}
 .fs-tools .chrome-restore{position:static;display:grid;place-items:center}
-/* テーマのスイッチは position:relative なので、••• 用の top・right が残ると下と左にずれる */
+/* テーマのボタンは position:relative なので、••• 用の top・right が残ると下と左にずれる */
 .fs-tools #fs-theme{top:auto;right:auto}
 #fs-view svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body:not([data-view=article]):not([data-view=split]) #fs-view{display:none}
-/* ニューモーフィズム（あずま 2026-12-22）：道具の面（上の見出し・サイドパネル・全画面のボタン）だけ。記事と Studio の中身は今まで通り。
-   面は地と同じ色で、浮いているものは明暗2つの影、押されているものは内側の影。記事側（縦長の道具バー・プロパティ）は editor-link.css。 */
-html[data-theme=light]{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#C2C8D3;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4}
-html[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#363A43;--neu-lo:#1A1C20;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF}
-/* 記事や絵の上に浮く大きな面は、外に白い光を出すと色の濃い絵の上できつく見えるので、縁の内側に光、外は柔らかい影だけ */
-html[data-theme=light]{--neu-up:inset 1.5px 1.5px 2px var(--neu-hi),inset -1.5px -1.5px 2px var(--neu-lo),0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14)}
-html[data-theme=dark]{--neu-up:inset 1.5px 1.5px 2px #41464F,inset -1.5px -1.5px 2px var(--neu-lo),0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4)}
-html[data-theme]{--neu-up-s:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 3px 3px 7px var(--neu-lo),inset -3px -3px 7px var(--neu-hi)}
+/* ニューモーフィズム（あずま 2026-12-22、状態の決まりは 2026-12-23）：道具の面（上の見出し・サイドパネル・全画面のボタン）だけ。記事と Studio の中身は今まで通り。
+   色・影・決まりの正本は neu.css（下の印に build_apps.py が入れる）。記事側（縦長の道具バー・プロパティ）は editor-link.css。 */
+/* ニューモーフィズムの正本（クラやん 2026-12-23）。build_apps.py が host-link.css と editor-link.css の印（@neu）に同じものを入れる。
+   決まり（あずま 2026-12-23）：出っ張り＝押せる。へこみ＝オン・選択中・押している間。平ら＝押せない（無効・飾り）。入力欄＝下線。
+   影の明暗差は 3:1 に届かないので、オンは「へこみ＋アクセント色＋下の短い線」の3つで示す（線と地の明暗差はライト 5.4・ダーク 6.9）。
+   使い方：ボタン background:var(--neu-bg);box-shadow:var(--neu-up-s)／オン background:var(--neu-on);color:var(--neu-acc);box-shadow:var(--neu-in) */
+:root{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#B4BBC9;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4;--neu-edge:#FFFFFF;--neu-drop:0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#3D424C;--neu-lo:#131518;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF;--neu-edge:#41464F;--neu-drop:0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* --neu-up は記事や絵の上に浮く大きな面。外に白い光を出すと濃い絵の上できついので、縁の内側に光、外は影だけ */
+:root{--neu-up:inset 1.5px 1.5px 2px var(--neu-edge),inset -1.5px -1.5px 2px var(--neu-lo),var(--neu-drop);--neu-up-s:2px 2px 5px var(--neu-lo),-2px -2px 5px var(--neu-hi);--neu-up-h:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 2px 2px 5px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);--neu-on:linear-gradient(var(--neu-acc),var(--neu-acc)) 50% calc(100% - 3px)/14px 2px no-repeat var(--neu-bg);--neu-line:inset 0 -1.5px 0 var(--neu-mute);--neu-line-f:inset 0 -2px 0 var(--neu-acc)}
 html[data-theme] header.app-header{background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:20px;box-shadow:var(--neu-up);-webkit-backdrop-filter:none;backdrop-filter:none}
-html[data-theme] .app-header .brandmark{background:var(--neu-bg);color:var(--neu-ink);border-radius:10px;box-shadow:var(--neu-up-s)}
+html[data-theme] .app-header .brandmark{background:none;color:var(--neu-ink);box-shadow:none}
 html[data-theme] .app-header h1{color:var(--neu-ink)}
-html[data-theme] .app-header .tabs{padding:4px;border-radius:15px;background:var(--neu-bg);box-shadow:var(--neu-in)}
-html[data-theme] .app-header .tabs button{background:transparent;color:var(--neu-mute);border:0;border-radius:11px;box-shadow:none;transition:box-shadow .18s ease,color .18s ease}
-html[data-theme] .app-header .tabs button[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up-s)}
-html[data-theme] .header-tools button:where(:not(#theme)){background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-up-s);transition:box-shadow .18s ease,color .18s ease}
-@media(hover:hover){html[data-theme] .header-tools button:where(:not(#theme):not([aria-pressed=true]):not([aria-expanded=true]):not(:disabled):not(:active)):hover{background:var(--neu-bg);box-shadow:4px 4px 9px var(--neu-lo),-4px -4px 9px var(--neu-hi)}}
-html[data-theme] .header-tools button:where(:not(#theme)):active,html[data-theme] .header-tools button[aria-pressed=true],html[data-theme] .header-tools #config-toggle[aria-expanded=true]{background:var(--neu-bg);color:var(--neu-acc);border:0;box-shadow:var(--neu-in)}
-html[data-theme] .header-tools button:where(:not(#theme)):disabled{box-shadow:none;opacity:.4}
+html[data-theme] .app-header .tabs{padding:0;gap:8px;background:none;box-shadow:none}
+html[data-theme] .header-tools,html[data-theme] .header-tools [data-slot="header-actions"]{gap:8px}
+/* 押せるもの＝出っ張り。テーマも1つのボタン（オン＝ダーク。絵は月のまま） */
+html[data-theme] :is(.app-header .tabs button,.header-tools button,.chrome-restore),html[data-theme] :is(#theme,#fs-theme){background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-up-s);-webkit-backdrop-filter:none;backdrop-filter:none;transition:box-shadow .15s ease,color .15s ease}
+html[data-theme] .app-header :is(.tabs button,.header-tools button,.header-tools select){min-height:36px;height:36px}
+html[data-theme] :is(#theme,#fs-theme){display:grid;grid-template-columns:1fr;width:auto;padding:4px 7px}
+html[data-theme] .header-tools #theme{width:36px;height:36px;min-height:36px}
+html[data-theme] .fs-tools #fs-theme{width:44px;height:44px;border-radius:12px}
+html[data-theme] :is(#theme,#fs-theme)::before,html[data-theme] :is(#theme,#fs-theme)::after{content:none}
+html[data-theme] :is(#theme,#fs-theme) .sun{display:none}
+html[data-theme] :is(#theme,#fs-theme)[aria-pressed] .moon{color:inherit}
 html[data-theme] .header-tools button svg{stroke-width:1.8}
-html[data-theme] .header-tools select{background-color:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-in)}
-/* 狭い画面では見出しのボタンが右にはみ出して押せなかったので、見出しの中を横に送れるようにする */
-@media(max-width:640px){html[data-theme] header.app-header{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;justify-content:flex-start}html[data-theme] header.app-header::-webkit-scrollbar{display:none}html[data-theme] .app-header>*{flex:none}html[data-theme] .app-header .tabs{padding:2px}}
-/* テーマのスイッチ：溝（内側の影）の上を、浮いたつまみが動く。今の側の絵は色、反対側は薄く */
-html[data-theme] :is(#theme,#fs-theme){color:var(--neu-mute)}
-html[data-theme] :is(#theme,#fs-theme)::before{background:var(--neu-bg);border:0;box-shadow:var(--neu-in)}
-html[data-theme] :is(#theme,#fs-theme):hover::before{border:0}
-html[data-theme] :is(#theme,#fs-theme)::after{background:var(--neu-bg);box-shadow:var(--neu-up-s)}
-html[data-theme] :is(#theme,#fs-theme)[aria-checked=false] .sun,html[data-theme] :is(#theme,#fs-theme)[aria-checked=true] .moon{color:var(--neu-acc)}
-/* サイドパネル：浮いた面。中の入力欄は溝、ボタンは浮き、選んでいるものは押されている */
+@media(hover:hover){html[data-theme] :is(.app-header .tabs button,.header-tools button,.chrome-restore):where(:not(:disabled)):hover,html[data-theme] :is(#theme,#fs-theme):hover{background-color:var(--neu-bg);box-shadow:var(--neu-up-h)}}
+html[data-theme] :is(.app-header .tabs button,.header-tools button,.chrome-restore):active,html[data-theme] :is(#theme,#fs-theme):active{background:var(--neu-bg);box-shadow:var(--neu-in)}
+/* オン・選択中＝へこみ＋色＋線 */
+html[data-theme] :is(.app-header .tabs button,.header-tools button,.chrome-restore)[aria-pressed=true],html[data-theme] :is(#theme,#fs-theme)[aria-pressed=true],html[data-theme] .header-tools #config-toggle[aria-expanded=true]{background:var(--neu-on);color:var(--neu-acc);border:0;box-shadow:var(--neu-in)}
+html[data-theme] .app-header .tabs button[aria-pressed=true]{font-weight:700}
+/* 無効＝平ら */
+html[data-theme] .header-tools button:disabled{background:var(--neu-bg);box-shadow:none;opacity:.4}
+/* リセットは表示の切り替えと離す */
+html[data-theme] .header-tools #reset{margin-left:14px}
+/* サイドパネル：浮いた面 */
 html[data-theme] .controls-panel,html[data-theme] body[data-view=split] .controls-panel{background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:22px;box-shadow:var(--neu-up);-webkit-backdrop-filter:none;backdrop-filter:none}
-html[data-theme] .controls-panel :is(.split-option button,.hero-set button){background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up-s)}
-html[data-theme] .controls-panel .split-option button[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in)}
-html[data-theme] .controls-panel :is(.device-set,.hero-seg) span{background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up-s);transition:box-shadow .18s ease,color .18s ease}
-html[data-theme] .controls-panel :is(.device-set,.hero-seg) input:checked+span{background:var(--neu-bg);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
-html[data-theme] .controls-panel :is(input[type=text],input[type=number],input:not([type]),select,textarea,.direct-hex){background-color:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-in)}
-html[data-theme] .article-source input[type=radio]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--neu-bg);box-shadow:inset 2px 2px 4px var(--neu-lo),inset -2px -2px 4px var(--neu-hi);display:grid;place-items:center;cursor:pointer}
-html[data-theme] .article-source input[type=radio]:checked::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--neu-acc);box-shadow:1px 1px 2px var(--neu-lo)}
 html[data-theme] .controls-panel :is(.article-source,.device-set,.hero-set,.split-option) small{color:var(--neu-mute);opacity:1}
-/* 文字だけのボタン。色見本・ポスターの絵・無彩色の選択肢は、色を見せる部品なので触らない */
-html[data-theme] .controls-panel :is(.photo-row button,.preset-save button,.preset-files button,.preset-paste button,.area-profile button,.neutral-foot button,button.wide,.buttons button,.presets button,.role button){background:var(--neu-bg);color:var(--neu-ink);border-color:transparent;border-radius:12px;box-shadow:var(--neu-up-s)}
-html[data-theme] .controls-panel :is(.role button.active,.recommend.active,.presets button[aria-pressed=true],.presets button.active){background:var(--neu-bg);color:var(--neu-acc);border-color:transparent;border-radius:12px;box-shadow:var(--neu-in)}
-html[data-theme] .controls-panel :is(button,.device-set span,.hero-seg span):active{box-shadow:var(--neu-in)}
-html[data-theme] .controls-panel input[type=file]::file-selector-button{background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;padding:8px 12px;margin:4px 10px 4px 4px;box-shadow:var(--neu-up-s)}
-/* 選択欄：Safari は枠と色の付いた元の見た目が残るので、矢印ごと描き直す */
-html[data-theme] :is(.header-tools,.controls-panel) select{appearance:none;-webkit-appearance:none;border-radius:12px;padding-right:26px;background-repeat:no-repeat;background-position:right 9px center;background-size:10px 6px}
-html[data-theme=light] :is(.header-tools,.controls-panel) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-html[data-theme=dark] :is(.header-tools,.controls-panel) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* 文字のボタン・選ぶ札＝出っ張り。色見本・ポスターの絵は、色を見せる部品なので影を付けない */
+html[data-theme] .controls-panel #config-close,html[data-theme] .controls-panel :is(.split-option button,.hero-set button,.device-set span,.hero-seg span,.photo-row button,.preset-save button,.preset-files button,.preset-paste button,.area-profile button,.neutral-foot button,button.wide,.buttons button,.presets button,.role button,.custom-load,.seed-select,.neutral-card .neutral-option,.recommend){background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-up-s);transition:box-shadow .15s ease,color .15s ease}
+html[data-theme] .controls-panel :is(.seed-select,.neutral-card .neutral-option){padding:4px 10px;min-height:38px}
+html[data-theme] .controls-panel .recommend{margin:8px 0;padding:6px 10px}
+html[data-theme] .controls-panel #config-close:active,html[data-theme] .controls-panel :is(button:not(.neutral-swatch,.seed-sample,.scale-chip,.area-handle),.device-set span,.hero-seg span):active{background:var(--neu-bg);box-shadow:var(--neu-in)}
+html[data-theme] .controls-panel :is(.device-set,.hero-seg) input:checked+span,html[data-theme] .controls-panel :is(.split-option button,.presets button,.role button,.seed-select,.neutral-card .neutral-option)[aria-pressed=true],html[data-theme] .controls-panel :is(.recommend.active,.presets button.active,.role button.active){background:var(--neu-on);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
+html[data-theme] .controls-panel :is(button,#_):disabled{background:var(--neu-bg);box-shadow:none}
+html[data-theme] .device-set,html[data-theme] .hero-seg{gap:10px}
+html[data-theme] .controls-panel input[type=file]::file-selector-button{background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;padding:8px 12px;margin:5px 10px 5px 5px;box-shadow:var(--neu-up-s)}
+/* 丸い選択：選んでいないものは出っ張り、選んだものはへこんで中に点 */
+html[data-theme] .article-source input[type=radio]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--neu-bg);box-shadow:var(--neu-up-s);display:grid;place-items:center;cursor:pointer}
+html[data-theme] .article-source input[type=radio]:checked{box-shadow:var(--neu-in)}
+html[data-theme] .article-source input[type=radio]:checked::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--neu-acc)}
+html[data-theme] .article-source label:has(:checked) span{color:var(--neu-acc)}
+/* 入力欄＝下線 */
+html[data-theme] .controls-panel :is(input[type=text],input[type=number],input:not([type]),textarea,.direct-hex){background-color:transparent;color:var(--neu-ink);border:0;border-radius:3px 3px 0 0;box-shadow:var(--neu-line)}
+html[data-theme] .controls-panel :is(input[type=text],input[type=number],input:not([type]),textarea,.direct-hex):focus{box-shadow:var(--neu-line-f);outline:0}
+/* 選択欄＝出っ張り＋矢印（Safari は元の見た目が残るので、矢印ごと描き直す） */
+html[data-theme] :is(.header-tools,.controls-panel) select{appearance:none;-webkit-appearance:none;background:var(--neu-arrow) right 9px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-up-s);padding-right:26px;cursor:pointer}
+html[data-theme] :is(.header-tools,.controls-panel) select:hover{box-shadow:var(--neu-up-h)}
 html[data-theme] .header-tools #article-face-toggle{width:88px;padding:3px 22px 3px 10px}
-/* 全画面の右上のボタンも浮いた丸 */
-html[data-theme] .chrome-restore:where(:not(#fs-theme)){background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up-s);-webkit-backdrop-filter:none;backdrop-filter:none}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
+/* 閉じ開きの見出し＝平ら＋矢印 */
+html[data-theme] .poster-config>summary::after{content:"";flex:none;width:10px;height:6px;margin:0 6px 0 auto;background:var(--neu-arrow) center/contain no-repeat}
+html[data-theme] .poster-config[open]>summary::after{transform:rotate(180deg)}
+/* 色見本・ポスターの選択中＝枠＋チェック */
+html[data-theme] .controls-panel .opt-set label:has(.pv){position:relative}
+html[data-theme] .controls-panel .opt-set input:checked+.pv{outline:2.5px solid var(--neu-acc);outline-offset:2px}
+html[data-theme] .controls-panel .opt-set label:has(input:checked+.pv)::after{content:"✓";position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;background:var(--neu-acc);color:var(--neu-bg);font:700 13px/20px system-ui,sans-serif;text-align:center}
+/* 狭い画面：見出しを2段にして、全部のボタンを画面の中に置く（前は右端が画面の外だった） */
+@media(max-width:680px){
+ :root:root{--header:98px}
+ html[data-theme] header.app-header{height:92px!important;flex-wrap:wrap;align-content:center;row-gap:8px!important;padding:6px 10px!important}
+ html[data-theme] header.app-header.app-header .tabs{flex:1 0 100%;order:0;margin:0}
+ html[data-theme] .app-header .tabs button{flex:1}
+ html[data-theme] header.app-header.app-header .header-tools{flex:1 0 100%;overflow:visible;gap:7px}
+ html[data-theme] .app-header .header-tools [data-slot="header-actions"]{flex:1;gap:7px}
+ html[data-theme] .app-header .header-tools button{min-width:32px;padding:4px}
+ html[data-theme] .header-tools #theme{width:32px}
+ html[data-theme] .header-tools #article-face-toggle{width:80px;padding:3px 20px 3px 8px}
+ html[data-theme] .header-tools #reset{margin-left:auto}
+}
+@media(max-width:360px){
+ html[data-theme] header.app-header.app-header .header-tools,html[data-theme] .app-header .header-tools [data-slot="header-actions"]{gap:4px}
+ html[data-theme] .app-header .header-tools button{min-width:27px;padding:2px}
+ html[data-theme] .header-tools #theme{width:27px}
+ html[data-theme] .header-tools #article-face-toggle{width:70px;font-size:11px;padding:3px 16px 3px 5px;background-position:right 5px center}
+}
+@media(forced-colors:active){html[data-theme] :is(.app-header,.fs-tools,.controls-panel) :is([aria-pressed=true],[aria-expanded=true],input:checked+span){outline:2px solid Highlight;outline-offset:-2px}}.chrome-hidden .app-header{transform:translateY(-12px)}.chrome-hidden .floating-config,.chrome-hidden .controls-panel{transform:translateX(12px)}.chrome-hidden[data-view=split][data-config=open] .workspace{display:block}body.chrome-hidden[data-view=split][data-config=open] .controls-panel{position:fixed}.chrome-restore{position:fixed;z-index:35;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);font-size:17px;letter-spacing:1px}
 .split-option{padding:0 48px 12px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}.split-option button{width:100%;min-height:44px;display:flex;gap:8px;align-items:center;text-align:left;background:var(--glass-strong);border-color:var(--glass-border)}.split-option button span{flex:1}.split-option button[aria-pressed=true]{border-color:var(--fg)}.split-option>small{display:block;font-size:11px;margin-top:5px}.preset-save,.preset-files{display:flex;gap:6px}.preset-save input{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:6px;background:var(--glass-strong);color:var(--fg);padding:8px;font:inherit}.preset-save button,.preset-files button{min-height:42px}.preset-files button{flex:1}.custom-list{display:grid;gap:6px;max-height:265px;overflow:auto;margin:9px 0}#ck-engine,#ck-bottom{--pad:0px}.ck-block{margin-top:var(--space-5,40px)}.custom-row{display:flex;gap:4px}.custom-pick{display:grid;place-items:center;flex:none;width:36px;cursor:pointer}.custom-pick input{width:20px;height:20px;margin:0;accent-color:var(--fg)}.preset-files+.preset-files{margin-top:6px}.preset-paste{display:grid;gap:6px;margin-top:6px}.preset-paste[hidden]{display:none}.preset-paste textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--glass-strong);color:var(--fg);padding:8px;font:12px/1.5 ui-monospace,Menlo,monospace;resize:vertical}.preset-paste button{min-height:42px}.custom-load{display:grid;gap:4px;flex:1;min-width:0;text-align:left;background:var(--glass-strong);padding:8px}.custom-load b{overflow-wrap:anywhere}.custom-load small{font-size:11px}.custom-strip{display:flex;height:16px;overflow:hidden;border:1px solid var(--line);border-radius:3px}.custom-strip i{flex:1}.custom-row>button:last-child{min-width:38px;background:transparent;font-size:18px}.preset-library details p{font-size:12px}.preset-library #custom-status{min-height:18px;overflow-wrap:anywhere}
 /* Studio split mirrors the article workspace without changing the active preview. */
 @media(min-width:761px){
@@ -207,17 +240,17 @@ body[data-view=studio][data-studio-split=on][data-config=open]:not(.chrome-hidde
 @media(forced-colors:active){:is(#theme,#fs-theme)::after{outline:2px solid Highlight}}
 </style></head><body data-view="studio" data-config="closed" data-studio-split="off"><header class="app-header"><div class="brand"><span class="brandmark">C/</span><div><h1>COLOR / STUDIO</h1><small>GENERATIVE COLOR SYSTEM · 02.9</small></div></div><nav class="tabs" aria-label="作業モード"><button id="studio-tab" data-view-tab="studio" aria-pressed="true" aria-label="Color Studio">Color<span class="tab-long"> Studio</span></button></nav><div class="header-tools"><button id="undo" aria-label="取り消し" title="取り消し（⌘Z）"><svg class="hist-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button><button id="redo" aria-label="やり直し" title="やり直し（⇧⌘Z）"><svg class="hist-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button><button id="theme" type="button" role="switch" aria-label="ダークモード" aria-checked="false" title="現在はライト。ダークに切り替える"><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.25" style="fill:currentColor;stroke:none"/><g style="fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round"><path d="M12 2.75v2.5M12 18.75v2.5M2.75 12h2.5M18.75 12h2.5"/><path d="M5.46 5.46l1.77 1.77M16.77 16.77l1.77 1.77M5.46 18.54l1.77-1.77M16.77 7.23l1.77-1.77"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19.9 14.9A8.25 8.25 0 0 1 9.1 4.1a8.25 8.25 0 1 0 10.8 10.8Z" style="fill:currentColor;stroke:none"/><circle cx="17.25" cy="4.75" r="1.1" style="fill:currentColor;stroke:none"/><circle cx="20.5" cy="9" r=".75" style="fill:currentColor;stroke:none"/></svg></button><div data-slot="header-actions">
 <select id="article-face-toggle" aria-label="記事の書体" hidden><option value="journal">Journal</option><option value="original">Noto</option><option value="zen">Zen</option></select>
-<button id="article-toolbar-toggle" type="button" aria-label="ツールバー" title="ツールバー" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 8h4m-4 4h4m-4 4h4"/></svg></button>
-<button id="article-properties-toggle" type="button" aria-label="プロパティパネル" title="プロパティパネル" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16m3-11h4m-4 3h4m-4 3h4"/></svg></button>
+<button id="article-toolbar-toggle" type="button" aria-label="ツールバーを表示" title="ツールバーを表示" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 8h4m-4 4h4m-4 4h4"/></svg></button>
+<button id="article-properties-toggle" type="button" aria-label="プロパティパネルを表示" title="プロパティパネルを表示" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16m3-11h4m-4 3h4m-4 3h4"/></svg></button>
 <button id="reset" aria-label="記事CSSをリセット" title="記事CSSだけを初期化。テーマ・配色・フォント登録は保持"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button></div></div></header><button id="chrome-restore" class="chrome-restore" hidden type="button" aria-label="操作ツールを表示" title="操作ツールを表示">•••</button><button id="config-toggle" class="floating-config" type="button" aria-label="配色設定" aria-controls="configuration" aria-expanded="false" title="配色設定"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5h14M5 12h14M5 19h14"/><circle cx="9" cy="5" r="2" fill="var(--panel)"/><circle cx="15" cy="12" r="2" fill="var(--panel)"/><circle cx="10" cy="19" r="2" fill="var(--panel)"/></svg></button><noscript>JavaScriptを有効にしてブラウザで開いてください。</noscript><div class="workspace"><aside class="controls-panel" id="configuration" aria-label="Color Studioの配色設定" inert><div class="split-option" id="split-option"><button id="split-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>Split view</span><small id="split-label">OFF</small></button><small id="split-hint">広い画面では記事と設定を横並びに表示。</small></div><div data-slot="config-top"><fieldset class="article-source" id="article-source"><legend>別の記事でプレビュー<small>記事エディタで表示</small></legend></fieldset><fieldset class="device-set" id="device-set"><legend>端末で見る<small>記事エディタ</small></legend><label><input type="radio" name="device" value="full"><span>画面いっぱい</span></label><label><input type="radio" name="device" value="phone"><span>スマホ</span></label><label><input type="radio" name="device" value="tablet"><span>iPad</span></label><label><input type="radio" name="device" value="pc"><span>PC</span></label><label><input type="radio" name="device" value="trio"><span>3台同時</span></label></fieldset></div><details class="poster-config" id="poster-config" open><summary>Poster / Surface<small>ポスターと背景</small></summary><fieldset class="opt-set poster-set" id="set-type"><legend>ポスター</legend></fieldset><fieldset class="photo-row"><legend>画像をアップロード</legend><label>人物の写真<input type="file" id="photo-person" accept="image/*"></label><label>建物の写真<input type="file" id="photo-building" accept="image/*"></label><label>プレーン画像<input type="file" id="photo-plain" accept="image/*"></label><button type="button" id="photo-reset">読み込んだ画像をクリア</button><small id="poster-status" role="status" class="muted">写真はこの画面の中だけで使い、保存しない。</small></fieldset><div data-slot="poster-extra"><fieldset class="hero-set" id="hero-set"><legend>記事の先頭の絵<small id="hero-type"></small></legend><div class="hero-seg"><label><input type="radio" name="hero-mode" value="cover"><span>背景いっぱい</span></label><label><input type="radio" name="hero-mode" value="place"><span>位置を指定</span></label></div><div class="opt-range hero-range"><label for="hero-x-num">横位置</label><span class="hero-num"><input type="number" id="hero-x-num" data-hero-num="x" min="-800" max="800" step="0.5" inputmode="decimal" aria-label="横位置（px）"><em>px</em></span><input type="range" id="hero-x" data-hero="x" min="-800" max="800" step="0.5" aria-label="横位置"></div><div class="opt-range hero-range"><label for="hero-y-num">縦位置</label><span class="hero-num"><input type="number" id="hero-y-num" data-hero-num="y" min="-600" max="600" step="0.5" inputmode="decimal" aria-label="縦位置（px）"><em>px</em></span><input type="range" id="hero-y" data-hero="y" min="-600" max="600" step="0.5" aria-label="縦位置"></div><div class="opt-range hero-range"><label for="hero-s-num">大きさ</label><span class="hero-num"><input type="number" id="hero-s-num" data-hero-num="s" min="40" max="500" step="0.5" inputmode="decimal" aria-label="大きさ（%）"><em>%</em></span><input type="range" id="hero-s" data-hero="s" min="40" max="500" step="0.5" aria-label="大きさ"></div><div class="hero-anchor-row"><span class="hero-sub" id="hero-anchor-label">大きさの基準点<b id="hero-anchor-name"></b></span><div class="hero-anchor" role="radiogroup" aria-labelledby="hero-anchor-label"><label title="左上"><input type="radio" name="hero-anchor" value="tl" aria-label="左上"><span></span></label><label title="上"><input type="radio" name="hero-anchor" value="t" aria-label="上"><span></span></label><label title="右上"><input type="radio" name="hero-anchor" value="tr" aria-label="右上"><span></span></label><label title="左"><input type="radio" name="hero-anchor" value="l" aria-label="左"><span></span></label><label title="中央"><input type="radio" name="hero-anchor" value="c" aria-label="中央"><span></span></label><label title="右"><input type="radio" name="hero-anchor" value="r" aria-label="右"><span></span></label><label title="左下"><input type="radio" name="hero-anchor" value="bl" aria-label="左下"><span></span></label><label title="下"><input type="radio" name="hero-anchor" value="b" aria-label="下"><span></span></label><label title="右下"><input type="radio" name="hero-anchor" value="br" aria-label="右下"><span></span></label></div></div><div class="opt-range hero-range"><label for="hero-r-num">回転</label><span class="hero-num"><input type="number" id="hero-r-num" data-hero-num="r" min="-180" max="180" step="1" inputmode="numeric" aria-label="回転（°）"><em>°</em></span><input type="range" id="hero-r" data-hero="r" min="-180" max="180" step="1" aria-label="回転"></div><span class="hero-sub">題の色</span><div class="hero-seg"><label><input type="radio" name="hero-tone" value="auto"><span>自動</span></label><label><input type="radio" name="hero-tone" value="dark"><span>黒</span></label><label><input type="radio" name="hero-tone" value="light"><span>白</span></label></div><button type="button" id="hero-reset">この型の初期値に戻す</button><small class="muted">位置や大きさはポスターの型ごと、縦向き・横向きごとに覚える。初期値に戻すのは今の向きだけ。</small></fieldset></div><fieldset class="opt-set" id="set-pattern"><legend>ポスターの背景</legend></fieldset><fieldset class="opt-set" id="set-noise"><legend>ポスターのノイズ</legend></fieldset><fieldset class="opt-set" id="set-surface-noise"><legend>ページの背景のノイズ</legend></fieldset><label class="opt-range">ノイズの濃さ<input type="range" id="surface-opacity" min="0.03" max="0.3" step="0.01" value="0.08"></label><fieldset class="opt-set" id="set-surface-pattern"><legend>ページの背景のパターン</legend></fieldset><p id="surface-tex-note" class="tex-note" role="status" hidden></p></details><div class="config-head"><span class="eyebrow">COLOR / PROPERTIES</span><button id="config-close" type="button" aria-label="設定パネルを閉じる" title="閉じる">×</button></div><div class="mini-preview" id="mini-preview"></div><div class="intro"><div><span class="eyebrow">01 / CONFIGURATION</span><h2>色彩を設計する。</h2></div><small id="seed-count"></small></div><section class="section preset-library" id="preset-library"><div class="section-head"><h2>お気に入り</h2><small>Custom presets</small></div><div class="preset-save"><input id="custom-name" type="text" maxlength="80" placeholder="例：Swiss / Purple" aria-label="プリセット名"><button id="custom-save" type="button">保存</button></div><div id="custom-list" class="custom-list"></div><div class="preset-files"><button id="custom-export" type="button">JSON保存</button><button id="custom-copy" type="button">JSONコピー</button></div><div class="preset-files"><button id="custom-import" type="button">JSONファイルを読込</button><button id="custom-paste-toggle" type="button" aria-expanded="false" aria-controls="custom-paste">貼り付けて読込</button><input id="custom-file" type="file" accept=".json,application/json" hidden></div><div id="custom-paste" class="preset-paste" hidden><textarea id="custom-paste-text" rows="4" spellcheck="false" autocapitalize="off" aria-label="配色の JSON" placeholder="コピーした JSON をここに貼り付け"></textarea><button id="custom-paste-go" type="button">追加する</button></div><p class="muted" id="custom-status" role="status" aria-live="polite"></p><details><summary>保存する内容</summary><p>色ファミリー、戦略、テンション、配色モデル、Primary / Secondary、白黒の設定、階調の役割、ライト・ダーク、図形の変形・影・テクスチャ・写真処理を保存。差し替え画像本体は含まない。記事個別CSSやフォント本体は含めない。JSONを別端末で読み込むと同じ設定を再現できる。</p></details></section><div class="field"><label for="count">有彩色ファミリー</label><select id="count"><option value="0">Monochrome / 0色</option><option value="1">Single / 1色</option><option value="2" selected>Dual / 2色</option><option value="3" disabled>Triple / 今後対応</option></select></div><div class="field"><label for="strategy">デザイン戦略</label><select id="strategy"><option>Swiss</option><option>Editorial</option><option>Nordic</option><option>Avant-garde</option><option>Neo-Brutalism</option><option>Complementary</option></select></div><div class="range-head"><label for="tension">Visual tension</label><b id="tension-value">15%</b></div><input type="range" id="tension" min="0" max="100" value="15"><div class="range-label"><span>Harmony / 調和</span><span>Experiment / 実験性</span></div><div class="field"><label for="mode">配色モデル</label><select id="mode"><option value="neutral">Neutral</option><option value="type">Chromatic Type</option><option value="surface">Chromatic Surface</option><option value="tonal">Tonal</option><option value="duo">Duotone</option></select></div><section class="section"><div class="section-head"><h2>Page texture / Area</h2><small>ページの質感・面積配分</small></div><details class="visual-details"><summary>Texture / Noise — 96 presets</summary><label>パターン<select id="texture-select"></select></label><div id="texture-gallery" class="texture-gallery"></div><label class="visual-control">間隔<output id="vis-spacing-out"></output><input id="vis-spacing" data-visual="spacing" type="range" min="3" max="48" step="1"></label><label class="visual-control">粒サイズ<output id="vis-dot-out"></output><input id="vis-dot" data-visual="dot" type="range" min="0.3" max="8" step="0.1"></label><label class="visual-control">不透明度 (%)<output id="vis-opacity-out"></output><input id="vis-opacity" data-visual="opacity" type="range" min="0" max="100" step="1"></label><label class="visual-control">ノイズ強度<output id="vis-intensity-out"></output><input id="vis-intensity" data-visual="intensity" type="range" min="0" max="100" step="1"></label><label class="visual-control">角度 (°)<output id="vis-angle-out"></output><input id="vis-angle" data-visual="angle" type="range" min="-180" max="180" step="1"></label><label class="visual-control">ぼかし<output id="vis-soft-out"></output><input id="vis-soft" data-visual="soft" type="range" min="0" max="5" step="0.1"></label><label class="visual-control">色の参照<select id="vis-source" data-visual="source"><option value="auto">auto</option><option value="primary">primary</option><option value="secondary">secondary</option><option value="fourth">fourth</option><option value="foreground">foreground</option><option value="white">white</option><option value="black">black</option></select></label><label class="visual-control">合成<select id="vis-blend" data-visual="blend"><option value="normal">normal</option><option value="multiply">multiply</option><option value="screen">screen</option><option value="soft-light">soft-light</option></select></label><p class="muted">背景レイヤー。写真や文字への直接ノイズ処理ではない。コントラスト監査はベース色のみ。</p></details><div id="area-config"></div><details><summary>配分の考え方</summary><p>面積対比：強く見える色は小さくても効く。黄色と紫の歴史的な比は25:75。SGCSの推奨比は配色モデル・緊張感・明度・彩度から計算した実験値であり、固定ルールではない。</p><p>現在の図形は図版内のみの面積。全文は別途検討。詳しくはColor Studioの「色の強さと面積」。</p></details></section><section class="section"><div class="section-head"><h2>Seed colors</h2><small>色名：選択 / 色見本：微調整 / HEX：直接入力</small></div><div id="seeds"></div><small id="preset-target" aria-live="polite">Primary に適用</small><div class="presets" id="primary-presets"></div></section><section class="section"><div class="section-head"><h2>Neutral foundation</h2><small>白・黒を個別編集</small></div><div id="neutral"></div></section><section class="section" id="recommend-box"><div class="section-head"><h2>Recommended / Secondary</h2><small>スコア順</small></div><p class="muted" id="follow-status"></p><div id="recommendations"></div><button class="wide" id="auto-best">最上位候補に戻す</button><details><summary>適合度の内訳</summary><p class="muted" id="rank-detail"></p><p class="muted">評価は数式の目標値との一致度。統計的な美的確率ではない。</p></details></section><section class="section" id="single-box" hidden><div class="section-head"><h2>Tonal roles</h2><small>同じ色相の階調</small></div><p class="muted">役割を選び、下の12段階から割り当てる。手動選択した階調は戦略変更でも維持。</p><div id="roles"></div><p><strong id="selected-role"></strong> に割り当て</p><div class="tone-choices" id="tone-choices"></div></section><section class="section"><div class="section-head"><h2>Generated scales</h2><small id="scale-target">選択中のSeedに適用</small></div><div id="scales"></div><details><summary>Design tokens / CSS・JSON</summary><div class="buttons"><button id="copy-css">CSS</button><button id="copy-json">JSON</button><button id="download-json">JSON保存</button></div><textarea id="export" class="export" readonly aria-label="生成トークン"></textarea><small id="copy-status" role="status"></small></details></section><footer>SGCS / 2.9 · Gやん · 2026-12-06<br>研究用モデル。美的評価の校正前。</footer></aside><main class="preview-panel"><div class="preview-head"><div><span class="eyebrow">02 / LIVE COMPOSITION</span><h2>Color in context.</h2></div><div data-slot="preview-actions"><button class="primary" id="apply-article">記事で編集 →</button></div></div><div class="live" id="live"><div class="live-top"><span>SWISS GENERATIVE COLOR SYSTEM</span><span>VOL. 02</span></div><div class="live-title">Order &amp;<br>Expression.</div><p>色彩は、情報の意味と優先順位を伝える。少数の色から、豊かな視覚的秩序を生成する。</p><div id="art-preview" class="art-poster" role="img" aria-label="ポスター"></div><div class="live-actions"><span>主要な操作</span><span>補足情報</span></div><div class="alerts" id="alerts"></div></div><div class="palette-preview" id="palette-preview"></div><section class="study-block"><div class="section-head"><div><span class="eyebrow">03 / COLOR EXTENSION</span><h2>色の強さと面積。</h2></div><small>Area balance</small></div><div id="area-studio"></div><details class="study-details"><summary>なぜ強い色は少量でも効くのか？</summary><p>同じ色でも背景、隣接色、面積によって見え方が変わる（Albers）。Ittenの面積対比は、色の明るさと面積の釣り合いを考える。歴史的な目安では黄色9・紫3なので、面積は黄色1：紫3。</p><div class="historic-bar"><i style="background:#F5C400;width:25%"></i><i style="background:#6B2E8E;width:75%"></i></div><p class="muted">黄色25% / 紫75% — 歴史的な補色の例。どんな黄色・紫にも成立する絶対ルールではない。</p><p>SGCSでは画面の配色モデルとVisual Tensionで白黒の予算を決め、色の強さ W = 0.2 + L + 2C + 0.5×|L−地のL|（OKLCH）を使い、有彩色の面積を概ね1/Wに比例して配分する。色地・トーナルはPrimaryの主役性を重くする。これは独自の未校正ヒューリスティック。Swiss Designの公式数式ではない。</p><p>明るい黄色は小面積でも強く見えやすい。一方、意図的に大きく使うと緊張感が増す。60/30/10は参考となる経験則であって、固定の正解ではない。読みやすさは別途コントラストで検証する。</p><p><a href="../../research/visual-design/color/claude/human.html" target="_blank" rel="noopener">色彩研究 — Itten・Albers・面積対比</a> · <a href="../../research/visual-design/color/chatgpt/human.html" target="_blank" rel="noopener">SGCS研究報告</a></p></details></section><section class="study-block ck-block"><div class="section-head"><div><span class="eyebrow">04 / SWISS PALETTE ENGINE</span><h2>配色を作る。</h2></div><small>Swiss ⇄ Avant-garde</small></div><p class="muted">案を押すと、上のポスターと面積配分にそのまま入る。面積は上のスライダーで動かせる。</p><div id="ck-engine"></div></section><div class="section-head"><h2>Contrast audit</h2><small id="check-summary"></small></div><div id="checks" class="checks"></div><p class="muted">生成された色ペアを検証。記事全体や個別編集後のWCAG適合を保証するものではない。</p><section class="ck-block ck-bottom" aria-label="Swiss Palette Engine の見本"><div id="ck-bottom"></div></section></main><div data-slot="views"><section class="article-host"><div class="article-info"><span id="article-state">エディター接続待ち</span><button id="reapply">Studio配色を再適用</button><small>Claude原版の編集機能 / SGCS連携</small></div><div class="frame-box" id="frame-box"><iframe id="article-frame" title="ブログ記事エディター" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ja&quot;&gt;
 &lt;head&gt;
-&lt;script&gt;window.ARTICLE_EDITOR_CONFIG={&quot;embedded&quot;:true,&quot;outerTop&quot;:58,&quot;heroPhotoPanel&quot;:false,&quot;startPanels&quot;:&quot;closed&quot;,&quot;typeface&quot;:&quot;journal&quot;}&lt;/script&gt;
+&lt;script&gt;window.ARTICLE_EDITOR_CONFIG={&quot;embedded&quot;:true,&quot;outerTop&quot;:58,&quot;heroPhotoPanel&quot;:false,&quot;startPanels&quot;:&quot;closed&quot;,&quot;typeface&quot;:&quot;journal&quot;,&quot;splitView&quot;:true}&lt;/script&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;ブログ記事エディタ&lt;/title&gt;
 &lt;script&gt;/* 設定（apps/article-editor/spec.json の config）。統合版は、この前に window.ARTICLE_EDITOR_CONFIG を置く */
-const AE_CFG=Object.freeze(Object.assign({embedded:false,outerTop:0,heroPhotoPanel:true,startPanels:'open'},window.ARTICLE_EDITOR_CONFIG||{}));
+const AE_CFG=Object.freeze(Object.assign({embedded:false,outerTop:0,heroPhotoPanel:true,startPanels:'open',splitView:false},window.ARTICLE_EDITOR_CONFIG||{}));
 document.write('&lt;style id=&quot;ae-config&quot;&gt;:root{--outer-top:'+(Math.max(0,+AE_CFG.outerTop||0))+'px}&lt;/style&gt;');&lt;/script&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
 &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&amp;family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
@@ -2313,13 +2346,18 @@ addEventListener('scroll',drawHL,{passive:true});
 const PGV={on:false,pages:[],tabs:$('pgtabs'),pager:$('pager')};
 const SCROLL_ICON=$('rail').querySelector('[data-tool=&quot;browse&quot;]').innerHTML;
 const BOOK='&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z&quot;/&gt;&lt;path d=&quot;M12 6.3v13&quot;/&gt;&lt;/svg&gt;';
-function updateBrowseIcon(){const b=$('rail').querySelector('[data-tool=&quot;browse&quot;]');if(!b)return;const p=S.view==='paged';
+/* splitView（統合版の設定。既定はオフ）：閲覧ツールと「ページごとに表示」を別のボタンにする。オフのときは今まで通り1つのボタン */
+const HAND='&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5v-1a1.5 1.5 0 013 0V11m0-5.5a1.5 1.5 0 013 0V12m0-3.5a1.5 1.5 0 013 0V15a6.5 6.5 0 01-6.5 6.5h-1.6a6.5 6.5 0 01-4.7-2l-4-4.3a1.6 1.6 0 012.3-2.2L8 14.6&quot;/&gt;&lt;/svg&gt;';
+if(AE_CFG.splitView){const b=$('rail').querySelector('[data-tool=&quot;browse&quot;]'),v=document.createElement('button');b.innerHTML=HAND;v.className='ib';v.id='tg-view';v.innerHTML=BOOK;v.dataset.tip='ページごとに表示';v.setAttribute('aria-label',v.dataset.tip);v.onclick=()=&gt;{PGV.ready=true;const on=!(tool==='browse'&amp;&amp;S.view==='paged');S.view=on?'paged':'scroll';setTool('browse');saveUI();toast(on?'ページごとに表示':'縦に全部表示')};$('tg-cols').before(v)}
+function updateBrowseIcon(){if(AE_CFG.splitView){$('tg-view').setAttribute('aria-pressed',String(tool==='browse'&amp;&amp;S.view==='paged'));return}
+  const b=$('rail').querySelector('[data-tool=&quot;browse&quot;]');if(!b)return;const p=S.view==='paged';
   if(b.dataset.ic!==S.view){b.innerHTML=p?BOOK:SCROLL_ICON;b.dataset.ic=S.view}
   const mode=p?'ページめくり':'縦スクロール',next=p?'縦スクロール':'ページめくり';
   b.dataset.tip=tool==='browse'?mode+' → '+next:mode+'で閲覧';
   b.setAttribute('aria-label',tool==='browse'?'現在は'+mode+'。'+next+'に切り替える':b.dataset.tip)}
 function browseClick(){PGV.ready=true;
   if(tool!=='browse'){setTool('browse');return}
+  if(AE_CFG.splitView)return;
   S.view=S.view==='paged'?'scroll':'paged';setView(S.view==='paged');updateBrowseIcon();saveUI();toast(S.view==='paged'?'ページごとに表示':'縦に全部表示');
 }
 function buildPages(){
@@ -3427,47 +3465,50 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 /* 横に置くときは、記事の文字にポスターが重ならない列幅を確保する。 */
 .hero.sgcs-art-placed:not(.sgcs-art-stacked)&gt;.wrap&gt;:is(hgroup,.hmeta,.sample){grid-column:1/8}
 
-/* 3. ニューモーフィズム（あずま 2026-12-22）：道具の面（縦長の道具バー・上の道具バー・プロパティ）だけ。記事の中身は今まで通り。
-   色の組は host-link.css と同じ。面は地と同じ色で、浮いているものは明暗2つの影、押されているもの・入力欄は内側の影。絵は細い線のまま、色と太さだけ合わせる */
-:root{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#C2C8D3;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4}
-:root[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#363A43;--neu-lo:#1A1C20;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF}
-:root{--neu-up:inset 1.5px 1.5px 2px var(--neu-hi),inset -1.5px -1.5px 2px var(--neu-lo),0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14)}
-:root[data-theme=dark]{--neu-up:inset 1.5px 1.5px 2px #41464F,inset -1.5px -1.5px 2px var(--neu-lo),0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4)}
-:root:root{--neu-up-s:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 3px 3px 7px var(--neu-lo),inset -3px -3px 7px var(--neu-hi);--neu-in-s:inset 2px 2px 4px var(--neu-lo),inset -2px -2px 4px var(--neu-hi);--g-ink:var(--neu-ink);--g-mute:var(--neu-mute);--g-fill:color-mix(in srgb,var(--neu-lo) 40%,transparent);--g-fill2:color-mix(in srgb,var(--neu-lo) 60%,transparent);--g-sep:var(--neu-lo)}
+/* 3. ニューモーフィズム（あずま 2026-12-22、状態の決まりは 2026-12-23）：道具の面（縦長の道具バー・上の道具バー・プロパティ）だけ。記事の中身は今まで通り。
+   色・影・決まりの正本は neu.css（下の印に build_apps.py が入れる） */
+/* ニューモーフィズムの正本（クラやん 2026-12-23）。build_apps.py が host-link.css と editor-link.css の印（@neu）に同じものを入れる。
+   決まり（あずま 2026-12-23）：出っ張り＝押せる。へこみ＝オン・選択中・押している間。平ら＝押せない（無効・飾り）。入力欄＝下線。
+   影の明暗差は 3:1 に届かないので、オンは「へこみ＋アクセント色＋下の短い線」の3つで示す（線と地の明暗差はライト 5.4・ダーク 6.9）。
+   使い方：ボタン background:var(--neu-bg);box-shadow:var(--neu-up-s)／オン background:var(--neu-on);color:var(--neu-acc);box-shadow:var(--neu-in) */
+:root{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#B4BBC9;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4;--neu-edge:#FFFFFF;--neu-drop:0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14);--neu-arrow:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E&quot;)}
+:root[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#3D424C;--neu-lo:#131518;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF;--neu-edge:#41464F;--neu-drop:0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4);--neu-arrow:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E&quot;)}
+/* --neu-up は記事や絵の上に浮く大きな面。外に白い光を出すと濃い絵の上できついので、縁の内側に光、外は影だけ */
+:root{--neu-up:inset 1.5px 1.5px 2px var(--neu-edge),inset -1.5px -1.5px 2px var(--neu-lo),var(--neu-drop);--neu-up-s:2px 2px 5px var(--neu-lo),-2px -2px 5px var(--neu-hi);--neu-up-h:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 2px 2px 5px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);--neu-on:linear-gradient(var(--neu-acc),var(--neu-acc)) 50% calc(100% - 3px)/14px 2px no-repeat var(--neu-bg);--neu-line:inset 0 -1.5px 0 var(--neu-mute);--neu-line-f:inset 0 -2px 0 var(--neu-acc)}
+:root:root{--g-ink:var(--neu-ink);--g-mute:var(--neu-mute);--g-fill:color-mix(in srgb,var(--neu-lo) 30%,transparent);--g-fill2:color-mix(in srgb,var(--neu-lo) 50%,transparent);--g-sep:var(--neu-lo)}
 .ui.glass{background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up);-webkit-backdrop-filter:none;backdrop-filter:none}
-.trail.glass{border-radius:20px;padding:7px;gap:3px}
-.trail hr{width:22px;height:2px;background:none;border-top:1px solid var(--neu-lo);border-bottom:1px solid var(--neu-hi);margin:2px auto}
-.ui .ib{color:var(--neu-ink);border-radius:12px;transition:box-shadow .18s ease,color .18s ease}
-.ui .ib svg{stroke-width:1.8}
-@media(hover:hover){.ui .ib:not([aria-pressed=true],:active):hover{background:var(--neu-bg);box-shadow:var(--neu-up-s)}}
-.ui .ib[aria-pressed=true],.ui .ib:active{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in)}
-.ui .sb{background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up-s);transition:box-shadow .18s ease,color .18s ease}
-.ui .sb:hover{background:var(--neu-bg);box-shadow:4px 4px 8px var(--neu-lo),-4px -4px 8px var(--neu-hi)}
-.ui .sb.pri,.ui .sb[aria-pressed=true],.ui .sb:active{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in-s)}
-.ui .fld{background:var(--neu-bg);box-shadow:var(--neu-in-s)}
-.ui .fld:focus-within{background:var(--neu-bg);box-shadow:var(--neu-in-s),0 0 0 2px var(--neu-acc)}
-.ui .fld input{color:var(--neu-ink)}
+.trail.glass{border-radius:20px;padding:9px;gap:8px}
+.trail hr{width:22px;height:2px;background:none;border-top:1px solid var(--neu-lo);border-bottom:1px solid var(--neu-hi);margin:1px auto}
 .opt.glass{border-radius:18px}
 .dock.glass{border-radius:20px}
+/* 押せるもの＝出っ張り */
+.ui :is(.ib,.sb,.sg button,.dtabs button){background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:10px;box-shadow:var(--neu-up-s);transition:box-shadow .15s ease,color .15s ease}
+.ui .ib{border-radius:12px}
+.ui .ib svg{stroke-width:1.8}
+.ui .sb.pri{color:var(--neu-acc);font-weight:700}
+@media(hover:hover){.ui :is(.ib,.sb,.sg button,.dtabs button):hover{background:var(--neu-bg);box-shadow:var(--neu-up-h)}}
+/* 押している間＝へこみ。オン・選択中＝へこみ＋色＋線 */
+.ui :is(.ib,.sb,.sg button,.dtabs button):active{background:var(--neu-bg);box-shadow:var(--neu-in)}
+.ui :is(.ib,.sb,.sg button)[aria-pressed=true],.ui .dtabs button[aria-selected=true],#rh .sb[aria-pressed=true]{background:var(--neu-on);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
+/* 無効＝平ら */
+.ui :is(.ib,.sb,.sg button):disabled{background:var(--neu-bg);box-shadow:none}
+.ui .sg{background:none;box-shadow:none;border-radius:0;padding:3px;gap:8px}
+.ui .sg button{min-height:28px}
 .dh,.dtabs{border-bottom-color:transparent;box-shadow:0 1px 0 var(--neu-hi),0 -1px 0 var(--neu-lo) inset}
-.dtabs{padding:6px 6px 8px;gap:4px}
-.dtabs button{border-bottom:0;border-radius:10px;padding:6px 8px;color:var(--neu-mute)}
-.dtabs button[aria-selected=true]{color:var(--neu-acc);background:var(--neu-bg);box-shadow:var(--neu-in-s)}
-/* 区分けの切り替え＝溝の上に浮いたつまみ。入力欄・選択欄＝溝 */
-.ui .sg{background:var(--neu-bg);box-shadow:var(--neu-in-s);border-radius:10px}
-.ui .sg button{color:var(--neu-mute);border-radius:8px}
-.ui .sg button[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-acc);box-shadow:2px 2px 4px var(--neu-lo),-1px -1px 3px var(--neu-hi)}
-.ui.glass :is(.tin,.bm input:not(:focus)){background-color:var(--neu-bg);color:var(--neu-ink);border-color:transparent;border-radius:8px;box-shadow:var(--neu-in-s)}
-.ui.glass :is(.tin,.bm input):focus{background-color:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-in-s),0 0 0 2px var(--neu-acc)}
-.ui.glass select{appearance:none;-webkit-appearance:none;border:0;padding-right:22px;background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px;background-image:var(--neu-arrow)}
-/* 矢印。#rh（レイアウトの欄）は id の規則で消されるので、下でもう一度付ける */
-:root{--neu-arrow:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E&quot;)}
-:root[data-theme=dark]{--neu-arrow:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E&quot;)}
-#rh :is(input:not([type=range]),select){background-color:var(--neu-bg);color:var(--neu-ink);border-color:transparent;border-radius:8px;box-shadow:var(--neu-in-s)}
-#rh select{padding:4px 22px 4px 8px;background-image:var(--neu-arrow);background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px}
+.dtabs{padding:8px 8px 10px;gap:8px}
+.dtabs button{padding:6px 8px 7px}
+.seg,.fontbar{gap:8px!important}
+/* 入力欄＝下線（へこみはオンのボタンだけ） */
+.ui .fld,.ui.glass .tin:not(select),.ui.glass .bm input,#rh input:not([type=range]){background-color:transparent;color:var(--neu-ink);border:0;border-radius:3px 3px 0 0;box-shadow:var(--neu-line)}
+.ui .fld input{color:var(--neu-ink)}
+.ui .fld:focus-within,.ui.glass .tin:not(select):focus,.ui.glass .bm input:focus,#rh input:not([type=range]):focus{background-color:transparent;box-shadow:var(--neu-line-f)}
+/* 選択欄＝出っ張り＋矢印 */
+.ui.glass select{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:var(--neu-arrow) right 8px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up-s);padding-right:22px;cursor:pointer}
+#rh select{padding:4px 22px 4px 8px;border:0;border-radius:10px;background:var(--neu-arrow) right 8px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink)}
 #rh input[type=range]{background:transparent;border:0;box-shadow:none;accent-color:var(--neu-acc)}
-#rh .sb[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in-s)}
-#rh-result{background:var(--neu-bg);border-inline-start:0;border-radius:10px;box-shadow:var(--neu-in-s)}
+#rh .rh-layers,#rh .rh-line{gap:9px}
+#rh-result{background:none;border-inline-start:0;border-radius:0;padding-inline:0}
+@media(forced-colors:active){.ui :is([aria-pressed=true],[aria-selected=true]){outline:2px solid Highlight;outline-offset:-2px}}
 &lt;/style&gt;
 &lt;script id=&quot;editor-link&quot;&gt;/* Editorial Studio のつなぎ（記事エディター側）。クラやん 2026-12-10。設計：spec/ai/modular-apps.md の 3・5。
    記事エディターの正本（apps/article-editor）には触らず、差し込み口 window.ArticleEditor だけを使う。
@@ -3726,13 +3767,12 @@ addEventListener('message',e=&gt;{if(e.source===parent&amp;&amp;e.data?.type==='
 addEventListener('message',e=&gt;{if(e.source!==parent||e.data?.type!=='sgcs-face-set')return;const f=e.data.face;if(!['journal','zen','original'].includes(f))return;document.querySelector('#ly-face [data-face=&quot;'+f+'&quot;]')?.click()});
 AE.on('chrome-toggle',()=&gt;{let main=false;try{main=window.frameElement?.id==='article-frame'}catch{}if(main)AE.setChromeHidden(!document.documentElement.classList.contains('chrome-hidden'));parent.postMessage({type:'sgcs-toggle-chrome'},'*')});
 addEventListener('message',e=&gt;{if(e.source===parent&amp;&amp;e.data?.type==='sgcs-article')AE.loadArticle(e.data.post&amp;&amp;typeof e.data.post==='object'?e.data.post:null)});
-// 全画面の右上の「縦に全部／ページごと」（あずま 2026-12-20）：親の sgcs-view-set で、縦長の道具バーの閲覧ボタン（縦長のページ／本）を押すのと同じことをする
-// （閲覧ツールでなければ、1回目は閲覧ツールにするだけなので2回押す）。今の表示は sgcs-view で親に知らせる（html の paged の印を見る）
+// 全画面の右上の「ページごとに表示」：親の sgcs-view-set で、縦長の道具バーの同じ名前のボタンを押す。今の表示は sgcs-view で親に知らせる（html の paged の印を見る）
 let viewSent=null;
 const sendView=()=&gt;{const p=document.documentElement.classList.contains('paged');if(p===viewSent)return;viewSent=p;if(parent!==window)parent.postMessage({type:'sgcs-view',paged:p},'*')};
 new MutationObserver(sendView).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-addEventListener('message',e=&gt;{if(e.source!==parent||e.data?.type!=='sgcs-view-set')return;const b=document.querySelector('#rail [data-tool=&quot;browse&quot;]');
- if(!b||document.documentElement.classList.contains('paged')===!!e.data.paged)return;if(b.getAttribute('aria-pressed')!=='true')b.click();b.click()});
+addEventListener('message',e=&gt;{if(e.source!==parent||e.data?.type!=='sgcs-view-set')return;
+ if(document.documentElement.classList.contains('paged')!==!!e.data.paged)document.getElementById('tg-view')?.click()});
 AE.on('ready',()=&gt;{parent.postMessage({type:'sgcs-ready'},'*');sendPanels();viewSent=null;sendView()});
 })();
 &lt;/script&gt;
@@ -6663,11 +6703,12 @@ function bridge(){const st=CS.getState();({tokens,dark,poster}=st);if(tokens){la
 CS.on('chrome',h=>{chromeHidden=h;const ai=document.querySelector('.article-info');if(ai)ai.inert=h;frameWin()?.postMessage({type:'sgcs-chrome',hidden:h},'*')});
 
 // 最上部のナビから各パネルを個別に開閉する。
-const configToggle=$('config-toggle'),headerActions=document.querySelector('[data-slot="header-actions"]');
+const configToggle=$('config-toggle');
 configToggle.classList.remove('floating-config');
-configToggle.setAttribute('aria-label','サイドパネル');
-configToggle.title='サイドパネル';
-headerActions.prepend(configToggle);
+configToggle.setAttribute('aria-label','サイドパネルを表示');
+configToggle.title='サイドパネルを表示';
+// 表示の切り替え3つ（サイドパネル・ツールバー・プロパティ）は隣同士に置く（あずま 2026-12-23）
+$('article-toolbar-toggle').before(configToggle);
 const panelButtons={toolbar:$('article-toolbar-toggle'),properties:$('article-properties-toggle')};
 function syncPanelButtons(){
  for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
@@ -6688,25 +6729,30 @@ addEventListener('message',e=>{
  for(const [panel,button] of Object.entries(panelButtons))button.setAttribute('aria-pressed',String(!!e.data[panel]));
 });
 
-// 全画面の右上（••• の左）に、ライト／ダークと「縦に全部／ページごと」の切り替え。Noe の個別記事と同じ作り（あずま 2026-12-20）
-// 絵は上の見出しのテーマのボタン（太陽／月。Noe と同じ SVG）と、記事の縦長の道具バーの閲覧ボタン（縦長のページ／本）と同じ。押した結果も同じ（見出しのテーマのボタンを押す・記事は sgcs-view-set）
-const VIEW_ICON={scroll:'<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="12" height="20" rx="2"/><path d="M6.5 6h5M6.5 10h5M6.5 14h5M6.5 18h3M20 5v14m-2-12 2-2 2 2m-4 10 2 2 2-2"/></svg>',
- paged:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg>'};
+// テーマは1つのボタン：出っ張り＝ライト、へこみ＝ダーク。名前と絵（月）は変えない（あずま 2026-12-23）。
+// Color Studio の正本はスイッチ（role=switch・aria-checked）のままなので、ここで aria-pressed に置き換える
+const themeButton=$('theme');
+function syncTheme(){
+ const c=themeButton.getAttribute('aria-checked');
+ if(c!==null){themeButton.setAttribute('aria-pressed',c);themeButton.removeAttribute('aria-checked')}
+ if(themeButton.title!=='ダークモード')themeButton.title='ダークモード';
+}
+themeButton.removeAttribute('role');syncTheme();
+new MutationObserver(()=>{syncTheme();syncFsTools()}).observe(themeButton,{attributes:true,attributeFilter:['aria-checked','title']});
+
+// 全画面の右上（••• の左）に、ダークモードと「ページごとに表示」。Noe の個別記事と同じ置き方（あずま 2026-12-20）。
+// 形と決まりは上の見出し・縦長の道具バーのボタンと同じ（へこみ＝オン）。記事へは sgcs-view-set
 const fsTools=document.createElement('div');fsTools.className='fs-tools';
-fsTools.innerHTML='<button id="fs-view" class="chrome-restore" type="button"></button><button id="fs-theme" class="chrome-restore" type="button"></button>';
+fsTools.innerHTML='<button id="fs-view" class="chrome-restore" type="button" aria-label="ページごとに表示" title="ページごとに表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg></button><button id="fs-theme" class="chrome-restore" type="button" aria-label="ダークモード" title="ダークモード"></button>';
 document.body.append(fsTools);
+$('fs-theme').innerHTML=themeButton.innerHTML;
 let articlePaged=false;
 function syncFsTools(){
- const th=$('theme'),ft=$('fs-theme');
- if(!ft.firstChild){ft.innerHTML=th.innerHTML;ft.setAttribute('role','switch');ft.setAttribute('aria-label',th.getAttribute('aria-label'))}
- ft.setAttribute('aria-checked',th.getAttribute('aria-checked'));ft.title=th.title;
- const v=$('fs-view'),k=articlePaged?'paged':'scroll';if(v.dataset.ic!==k){v.innerHTML=VIEW_ICON[k];v.dataset.ic=k}
- v.title=articlePaged?'現在はページめくり。縦スクロールに切り替える':'現在は縦スクロール。ページめくりに切り替える';
- v.setAttribute('aria-label',v.title);
+ $('fs-theme').setAttribute('aria-pressed',themeButton.getAttribute('aria-pressed'));
+ $('fs-view').setAttribute('aria-pressed',String(articlePaged));
 }
-$('fs-theme').onclick=()=>{$('theme').click();syncFsTools()};
+$('fs-theme').onclick=()=>themeButton.click();
 $('fs-view').onclick=()=>{postArticle({type:'sgcs-view-set',paged:!articlePaged})};
-CS.on('palette',()=>{syncFsTools()});
 addEventListener('message',e=>{
  if(e.source!==frameWin()||e.data?.type!=='sgcs-view')return;
  articlePaged=!!e.data.paged;syncFsTools();
@@ -6715,7 +6761,10 @@ syncFsTools();
 
 // 道具バーとボタン、記事エディターからの知らせ
 $('reset').onclick=()=>{if(!ready){$('article-state').textContent='記事の接続を確認して再試行';return}frameWin().postMessage({type:'sgcs-reset-styles',tokens,dark},'*')};
-$('apply-article').onclick=()=>{view.show();bridge()};$('reapply').onclick=()=>bridge();$('article-frame').onload=()=>{lastBridge='';bridge()};
+$('apply-article').onclick=()=>{view.show();bridge()};$('reapply').onclick=()=>bridge();$('article-frame').onload=()=>{lastBridge='';syncOuterTop();bridge()};
+// 狭い画面では見出しが2段になる分、記事側の道具の上端も下げる（記事が画面いっぱいのときだけ）
+function syncOuterTop(){const root=frameWin()?.document?.documentElement;if(root)root.style.setProperty('--outer-top',innerWidth<=680&&device==='full'?'102px':'')}
+addEventListener('resize',syncOuterTop);
 window.addEventListener('message',e=>{if(e.source!==frameWin())return;if(e.data?.type==='sgcs-ready'){ready=true;$('article-state').textContent='エディター接続済み';lastBridge='';bridge();CS.setChromeHidden(chromeHidden)}else if(e.data?.type==='sgcs-toggle-chrome'){CS.setChromeHidden(!chromeHidden)}else if(e.data?.type==='sgcs-reset-done'){$('article-state').textContent='記事CSSをリセット · テーマと配色は維持'}else if(e.data?.type==='sgcs-applied'){$('article-state').textContent='配色連携済み'}else if(e.data?.type==='sgcs-override'){$('article-state').textContent='記事側で調整中 · Studioの再適用で戻す'}});
 
 // 記事の先頭の絵：型ごとの初期値（置き方・横・縦・大きさ・回転・題の色）。あずまの調整は、ポスターの保存（sgcs-poster-v1）の hero[型] に覚える（ColorStudio.setPosterExtra）
@@ -6859,7 +6908,7 @@ function layoutDevices(){const host=document.querySelector('.article-host');if(!
  if(DEVICES[device]&&box.clientWidth>40){const d=DEVICES[device],k=Math.max(.1,Math.min(1,(box.clientWidth-32)/d.w,(box.clientHeight-80)/d.h));fr.style.width=d.w+'px';fr.style.height=d.h+'px';fr.style.transform=`scale(${k})`;fr.style.marginRight=`${d.w*(k-1)}px`;fr.style.marginBottom=`${d.h*(k-1)}px`}
  else if(!DEVICES[device]){for(const p of ['width','height','transform','marginRight','marginBottom'])fr.style[p]=''}
  for(const r of document.querySelectorAll('#device-set input'))r.checked=r.value===device;syncPanelButtons();syncHeroUI()}
-$('device-set').addEventListener('change',e=>{if(e.target.name!=='device')return;device=e.target.value;try{localStorage.setItem(DEV_KEY,device)}catch{}if(device!=='trio'&&!view.active)view.show();layoutDevices()});
+$('device-set').addEventListener('change',e=>{if(e.target.name!=='device')return;device=e.target.value;try{localStorage.setItem(DEV_KEY,device)}catch{}if(device!=='trio'&&!view.active)view.show();layoutDevices();syncOuterTop()});
 window.addEventListener('message',e=>{if(e.data?.type!=='sgcs-ready')return;const f=trioFrames().find(x=>x.contentWindow===e.source);if(f)setTimeout(()=>sendAllTo(f.contentWindow),60)});
 {let t,lastView=document.body.dataset.view;const relay=()=>{clearTimeout(t);t=setTimeout(layoutDevices,60)};addEventListener('resize',relay);new MutationObserver(()=>{const v=document.body.dataset.view;if(v===lastView)return;lastView=v;const host=document.querySelector('.article-host');if(host)host.inert=v==='studio';layoutDevices()}).observe(document.body,{attributes:true,attributeFilter:['data-view','data-config']});document.querySelector('.article-host').inert=lastView==='studio';if(window.ResizeObserver)new ResizeObserver(relay).observe(document.querySelector('.article-host'))}
 layoutDevices();

@@ -7,44 +7,40 @@
 /* 横に置くときは、記事の文字にポスターが重ならない列幅を確保する。 */
 .hero.sgcs-art-placed:not(.sgcs-art-stacked)>.wrap>:is(hgroup,.hmeta,.sample){grid-column:1/8}
 
-/* 3. ニューモーフィズム（あずま 2026-12-22）：道具の面（縦長の道具バー・上の道具バー・プロパティ）だけ。記事の中身は今まで通り。
-   色の組は host-link.css と同じ。面は地と同じ色で、浮いているものは明暗2つの影、押されているもの・入力欄は内側の影。絵は細い線のまま、色と太さだけ合わせる */
-:root{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#C2C8D3;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4}
-:root[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#363A43;--neu-lo:#1A1C20;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF}
-:root{--neu-up:inset 1.5px 1.5px 2px var(--neu-hi),inset -1.5px -1.5px 2px var(--neu-lo),0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14)}
-:root[data-theme=dark]{--neu-up:inset 1.5px 1.5px 2px #41464F,inset -1.5px -1.5px 2px var(--neu-lo),0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4)}
-:root:root{--neu-up-s:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 3px 3px 7px var(--neu-lo),inset -3px -3px 7px var(--neu-hi);--neu-in-s:inset 2px 2px 4px var(--neu-lo),inset -2px -2px 4px var(--neu-hi);--g-ink:var(--neu-ink);--g-mute:var(--neu-mute);--g-fill:color-mix(in srgb,var(--neu-lo) 40%,transparent);--g-fill2:color-mix(in srgb,var(--neu-lo) 60%,transparent);--g-sep:var(--neu-lo)}
+/* 3. ニューモーフィズム（あずま 2026-12-22、状態の決まりは 2026-12-23）：道具の面（縦長の道具バー・上の道具バー・プロパティ）だけ。記事の中身は今まで通り。
+   色・影・決まりの正本は neu.css（下の印に build_apps.py が入れる） */
+/*@neu*/
+:root:root{--g-ink:var(--neu-ink);--g-mute:var(--neu-mute);--g-fill:color-mix(in srgb,var(--neu-lo) 30%,transparent);--g-fill2:color-mix(in srgb,var(--neu-lo) 50%,transparent);--g-sep:var(--neu-lo)}
 .ui.glass{background:var(--neu-bg);color:var(--neu-ink);border:0;box-shadow:var(--neu-up);-webkit-backdrop-filter:none;backdrop-filter:none}
-.trail.glass{border-radius:20px;padding:7px;gap:3px}
-.trail hr{width:22px;height:2px;background:none;border-top:1px solid var(--neu-lo);border-bottom:1px solid var(--neu-hi);margin:2px auto}
-.ui .ib{color:var(--neu-ink);border-radius:12px;transition:box-shadow .18s ease,color .18s ease}
-.ui .ib svg{stroke-width:1.8}
-@media(hover:hover){.ui .ib:not([aria-pressed=true],:active):hover{background:var(--neu-bg);box-shadow:var(--neu-up-s)}}
-.ui .ib[aria-pressed=true],.ui .ib:active{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in)}
-.ui .sb{background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up-s);transition:box-shadow .18s ease,color .18s ease}
-.ui .sb:hover{background:var(--neu-bg);box-shadow:4px 4px 8px var(--neu-lo),-4px -4px 8px var(--neu-hi)}
-.ui .sb.pri,.ui .sb[aria-pressed=true],.ui .sb:active{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in-s)}
-.ui .fld{background:var(--neu-bg);box-shadow:var(--neu-in-s)}
-.ui .fld:focus-within{background:var(--neu-bg);box-shadow:var(--neu-in-s),0 0 0 2px var(--neu-acc)}
-.ui .fld input{color:var(--neu-ink)}
+.trail.glass{border-radius:20px;padding:9px;gap:8px}
+.trail hr{width:22px;height:2px;background:none;border-top:1px solid var(--neu-lo);border-bottom:1px solid var(--neu-hi);margin:1px auto}
 .opt.glass{border-radius:18px}
 .dock.glass{border-radius:20px}
+/* 押せるもの＝出っ張り */
+.ui :is(.ib,.sb,.sg button,.dtabs button){background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:10px;box-shadow:var(--neu-up-s);transition:box-shadow .15s ease,color .15s ease}
+.ui .ib{border-radius:12px}
+.ui .ib svg{stroke-width:1.8}
+.ui .sb.pri{color:var(--neu-acc);font-weight:700}
+@media(hover:hover){.ui :is(.ib,.sb,.sg button,.dtabs button):hover{background:var(--neu-bg);box-shadow:var(--neu-up-h)}}
+/* 押している間＝へこみ。オン・選択中＝へこみ＋色＋線 */
+.ui :is(.ib,.sb,.sg button,.dtabs button):active{background:var(--neu-bg);box-shadow:var(--neu-in)}
+.ui :is(.ib,.sb,.sg button)[aria-pressed=true],.ui .dtabs button[aria-selected=true],#rh .sb[aria-pressed=true]{background:var(--neu-on);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
+/* 無効＝平ら */
+.ui :is(.ib,.sb,.sg button):disabled{background:var(--neu-bg);box-shadow:none}
+.ui .sg{background:none;box-shadow:none;border-radius:0;padding:3px;gap:8px}
+.ui .sg button{min-height:28px}
 .dh,.dtabs{border-bottom-color:transparent;box-shadow:0 1px 0 var(--neu-hi),0 -1px 0 var(--neu-lo) inset}
-.dtabs{padding:6px 6px 8px;gap:4px}
-.dtabs button{border-bottom:0;border-radius:10px;padding:6px 8px;color:var(--neu-mute)}
-.dtabs button[aria-selected=true]{color:var(--neu-acc);background:var(--neu-bg);box-shadow:var(--neu-in-s)}
-/* 区分けの切り替え＝溝の上に浮いたつまみ。入力欄・選択欄＝溝 */
-.ui .sg{background:var(--neu-bg);box-shadow:var(--neu-in-s);border-radius:10px}
-.ui .sg button{color:var(--neu-mute);border-radius:8px}
-.ui .sg button[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-acc);box-shadow:2px 2px 4px var(--neu-lo),-1px -1px 3px var(--neu-hi)}
-.ui.glass :is(.tin,.bm input:not(:focus)){background-color:var(--neu-bg);color:var(--neu-ink);border-color:transparent;border-radius:8px;box-shadow:var(--neu-in-s)}
-.ui.glass :is(.tin,.bm input):focus{background-color:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-in-s),0 0 0 2px var(--neu-acc)}
-.ui.glass select{appearance:none;-webkit-appearance:none;border:0;padding-right:22px;background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px;background-image:var(--neu-arrow)}
-/* 矢印。#rh（レイアウトの欄）は id の規則で消されるので、下でもう一度付ける */
-:root{--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-:root[data-theme=dark]{--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-#rh :is(input:not([type=range]),select){background-color:var(--neu-bg);color:var(--neu-ink);border-color:transparent;border-radius:8px;box-shadow:var(--neu-in-s)}
-#rh select{padding:4px 22px 4px 8px;background-image:var(--neu-arrow);background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px}
+.dtabs{padding:8px 8px 10px;gap:8px}
+.dtabs button{padding:6px 8px 7px}
+.seg,.fontbar{gap:8px!important}
+/* 入力欄＝下線（へこみはオンのボタンだけ） */
+.ui .fld,.ui.glass .tin:not(select),.ui.glass .bm input,#rh input:not([type=range]){background-color:transparent;color:var(--neu-ink);border:0;border-radius:3px 3px 0 0;box-shadow:var(--neu-line)}
+.ui .fld input{color:var(--neu-ink)}
+.ui .fld:focus-within,.ui.glass .tin:not(select):focus,.ui.glass .bm input:focus,#rh input:not([type=range]):focus{background-color:transparent;box-shadow:var(--neu-line-f)}
+/* 選択欄＝出っ張り＋矢印 */
+.ui.glass select{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:var(--neu-arrow) right 8px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up-s);padding-right:22px;cursor:pointer}
+#rh select{padding:4px 22px 4px 8px;border:0;border-radius:10px;background:var(--neu-arrow) right 8px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink)}
 #rh input[type=range]{background:transparent;border:0;box-shadow:none;accent-color:var(--neu-acc)}
-#rh .sb[aria-pressed=true]{background:var(--neu-bg);color:var(--neu-acc);box-shadow:var(--neu-in-s)}
-#rh-result{background:var(--neu-bg);border-inline-start:0;border-radius:10px;box-shadow:var(--neu-in-s)}
+#rh .rh-layers,#rh .rh-line{gap:9px}
+#rh-result{background:none;border-inline-start:0;border-radius:0;padding-inline:0}
+@media(forced-colors:active){.ui :is([aria-pressed=true],[aria-selected=true]){outline:2px solid Highlight;outline-offset:-2px}}

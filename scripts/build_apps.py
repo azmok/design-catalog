@@ -67,7 +67,12 @@ def fill(s, rel, names):
 
 # Editorial Studio：Color Studio＋記事エディター（iframe の srcdoc）＋つなぎ。設計：spec/ai/modular-apps.md の 2〜4
 ED = 'apps/editorial-studio'
-EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed', 'typeface': 'journal'}
+EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed', 'typeface': 'journal', 'splitView': True}
+
+def neu(css, what):
+    """ニューモーフィズムの色・影の正本（neu.css）を、つなぎの CSS の印へ入れる"""
+    once(css, '/*@neu*/', what)
+    return css.replace('/*@neu*/', read(f'{ED}/src/neu.css').rstrip('\n'))
 
 def noe_posts_json():
     """data/noe-posts.json の記事に、data/noe-hero/<slug>.jpg を data URL（hero.data）で足して、埋め込める JSON にする"""
@@ -95,7 +100,7 @@ def article_doc(editor):
     cfg = '<script>window.ARTICLE_EDITOR_CONFIG=' + json.dumps(EDITOR_CONFIG, separators=(',', ':')) + '</script>'
     i = once(editor, '<head>', '記事エディター') + len('<head>')
     doc = editor[:i] + '\n' + cfg + editor[i:]
-    tail = ('<style id="editor-link-css">' + read(f'{ED}/src/editor-link.css') + '</style>\n'
+    tail = ('<style id="editor-link-css">' + neu(read(f'{ED}/src/editor-link.css'), 'editor-link.css') + '</style>\n'
             '<script id="editor-link">' + script_ok(read(f'{ED}/src/editor-link.js'), 'editor-link.js') + '</script>\n')
     j = once(doc, '</body>', '記事エディター')
     return doc[:j] + tail + doc[j:]
@@ -119,7 +124,7 @@ def build_editorial(apps):
             html_part = html_part.replace('{{article-editor}}', doc)
         studio = studio.replace(f'<div data-slot="{name}"></div>', f'<div data-slot="{name}">{html_part}</div>', 1)
     # 2. 見た目：host-link.css の塊を、Color Studio の CSS の印 /*<host-css:N>*/ の所へ（規則の順番を元のままに）
-    chunks = dict(re.findall(r'/\*<host-css:(\d+)>\*/\n?(.*?)\n?/\*</host-css:\1>\*/', read(f'{ED}/src/host-link.css'), re.S))
+    chunks = dict(re.findall(r'/\*<host-css:(\d+)>\*/\n?(.*?)\n?/\*</host-css:\1>\*/', neu(read(f'{ED}/src/host-link.css'), 'host-link.css'), re.S))
     marks = re.findall(r'/\*<host-css:(\d+)>\*/', studio)
     if sorted(marks) != sorted(chunks) or len(set(marks)) != len(marks):
         sys.exit(f'CSS の印が合わない：Color Studio {sorted(marks)} / host-link.css {sorted(chunks)}')
@@ -148,6 +153,7 @@ def main():
     ed = build_editorial(out)
     if ed is not None:
         out['apps/editorial-studio/index.html'] = ed
+    out['design-systems/visual-design/neumorphism/button-states-claude-2026-12-23.html'] = neu(read(f'{ED}/src/neu-sample.html'), 'neu-sample.html')
     out.update(exports(out))
     bad = []
     for rel, s in out.items():
