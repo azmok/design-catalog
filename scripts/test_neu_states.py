@@ -18,7 +18,7 @@ SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 
 # 影なしでよいもの：色を見せる部品・色の境目のつまみ・文字だけの道（パンくず）・閉じ開きの見出しの中身
 SKIP = '.neutral-swatch,.seed-sample,.scale-chip,.area-handle,.ocrumb button,#sc-ramps button,#sw-primary button,#sw-accent button,#sw-gridColor button,.rh-help,.lst button:not(.sb)'
-AREAS = '.app-header,.controls-panel,.fs-tools,#chrome-restore,#rail,#opt,#dock,#helpbox'
+AREAS = '.app-header,.controls-panel,.fs-tools,#chrome-restore,#rail,#opt,#dock,#helpbox,.neu-menu'
 JS = r'''([areas,skip])=>{
  const dir=s=>{if(!s||s==='none')return 'flat';const parts=s.replace(/\([^)]*\)/g,'').split(',');
    const n=parts.filter(p=>/inset/.test(p)).length;if(n===parts.length)return parts.length===1?'line':'in';return n?'mix':'up'};
@@ -90,6 +90,11 @@ def run(browser, w, h, dark):
     page.locator('#config-toggle').click()
     settle()
     check(f'{tag} Studio のサイドパネル', page)
+    # 大きさの基準点：9つの丸が枠の中で上下左右とも真ん中にそろう
+    off = page.evaluate('''()=>{const B=document.querySelector('.hero-anchor');if(!B.offsetWidth)for(let e=B;e;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true;
+      const b=B.getBoundingClientRect(),m=(r,k,s)=>r[k]+r[s]/2;return [...B.querySelectorAll('span')].map((e,i)=>{const r=e.getBoundingClientRect();
+      return Math.max(Math.abs(m(r,'left','width')-m(b,'left','width')-(i%3-1)*32),Math.abs(m(r,'top','height')-m(b,'top','height')-(Math.floor(i/3)-1)*32))}).reduce((a,x)=>Math.max(a,x),b.width?0:99)}''')
+    ok(f'{tag} ▸ 大きさの基準点の丸が真ん中にない（{off}px）', off < .6)
     shot('panel')
     page.locator('#config-toggle').click()
 
@@ -123,6 +128,36 @@ def run(browser, w, h, dark):
         bar.click()
         page.wait_for_timeout(120)
         ok(f'{tag} ▸ ツールバーの状態が実際と違う', bar.get_attribute('aria-pressed') == str(frame.locator('#rail').is_visible()).lower())
+    # 書体の一覧（端末の標準の選択欄は使わない）：開く・選ぶ・閉じる
+    menu, face = page.locator('#face-menu'), page.locator('#article-face-toggle')
+    frame_face = lambda want: frame.wait_for_function("f=>document.documentElement.dataset.face===f", arg=want, timeout=5000)
+    face.click()
+    settle()
+    check(f'{tag} 書体の一覧', page)
+    shot('face-menu')
+    ok(f'{tag} ▸ 書体の一覧が画面からはみ出す', menu.evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight}"))
+    ok(f'{tag} ▸ 書体の一覧の上に別の面が重なる', menu.evaluate("e=>[...e.children].every(o=>{const r=o.getBoundingClientRect();return o.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))})"))
+    menu.locator('[data-face=original]').click()
+    try:
+        frame_face('original')
+    except PlaywrightTimeout:
+        fails.append(f'{tag} ▸ 書体を選んでも記事に届かない')
+    ok(f'{tag} ▸ 選んだ書体の名前にならない', face.text_content() == 'Noto' and menu.is_hidden())
+    face.focus()
+    page.keyboard.press('ArrowDown')
+    page.keyboard.press('ArrowUp')
+    page.keyboard.press('Enter')
+    try:
+        frame_face('journal')
+    except PlaywrightTimeout:
+        fails.append(f'{tag} ▸ 書体の一覧がキーボードで選べない')
+    face.click()
+    page.keyboard.press('Escape')
+    ok(f'{tag} ▸ Esc で書体の一覧が閉じない', menu.is_hidden() and face.evaluate('e=>e===document.activeElement'))
+    face.click()
+    page.mouse.click(w / 2, h - 60)
+    page.wait_for_timeout(150)
+    ok(f'{tag} ▸ 記事を押しても書体の一覧が閉じない', menu.is_hidden() and face.get_attribute('aria-expanded') == 'false')
     # 要素を選んでプロパティの6タブ
     frame.locator('#rail [data-tool=select]').click()
     frame.evaluate("document.querySelector('#article p').scrollIntoView({block:'start'});scrollBy(0,-170)")

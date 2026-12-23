@@ -20,7 +20,7 @@ CS.on('palette',(t,d,{commit})=>{tokens=t;dark=d;const key=JSON.stringify([t,d])
 CS.on('poster',(m,{force})=>{poster=m;syncHeroUI();if(ready||force)postArticle(posterMsg(m))});
 // 今の配色とポスターを記事に当て直す（元の bridge(true)）
 function bridge(){const st=CS.getState();({tokens,dark,poster}=st);if(tokens){lastBridge=JSON.stringify([tokens,dark]);postArticle({type:'sgcs-palette',tokens,dark,commit:true})}postArticle(posterMsg(poster))}
-CS.on('chrome',h=>{chromeHidden=h;const ai=document.querySelector('.article-info');if(ai)ai.inert=h;frameWin()?.postMessage({type:'sgcs-chrome',hidden:h},'*')});
+CS.on('chrome',h=>{chromeHidden=h;if(h)closeFaceMenu();const ai=document.querySelector('.article-info');if(ai)ai.inert=h;frameWin()?.postMessage({type:'sgcs-chrome',hidden:h},'*')});
 
 // 最上部のナビから各パネルを個別に開閉する。
 const configToggle=$('config-toggle');
@@ -33,11 +33,47 @@ const panelButtons={toolbar:$('article-toolbar-toggle'),properties:$('article-pr
 function syncPanelButtons(){
  for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
  faceButton.hidden=!view.active;
+ if(!view.active)closeFaceMenu();
 }
 // 記事側の書体プリセットと同期し、履歴・保存を共有する。
-const faceButton=$('article-face-toggle');
-function syncFace(f){if(['journal','original','zen'].includes(f))faceButton.value=f}
-faceButton.onchange=()=>toFrame({type:'sgcs-face-set',face:faceButton.value});
+// 選ぶ一覧は端末の標準の見た目を使わず、ほかのボタンと同じ見た目で出す（あずま 2026-12-24）。見出しの角や影に切られないよう body の直下に置く
+const FACES=[['journal','Journal','JetBrains Mono'],['original','Noto','Noto Sans JP'],['zen','Zen','Zen Kaku Gothic New']];
+const faceButton=$('article-face-toggle'),faceMenu=document.createElement('div');
+faceMenu.id='face-menu';faceMenu.className='neu-menu';faceMenu.hidden=true;faceMenu.setAttribute('role','listbox');faceMenu.setAttribute('aria-label','記事の書体');
+faceMenu.innerHTML=FACES.map(([k,n,d])=>'<button type="button" role="option" tabindex="-1" data-face="'+k+'"><b>'+n+'</b><small>'+d+'</small></button>').join('');
+document.body.append(faceMenu);
+const faceOptions=[...faceMenu.children];
+let faceMenuOff=null;
+function syncFace(f){
+ const face=FACES.find(x=>x[0]===f);if(!face)return;
+ faceButton.textContent=face[1];faceButton.title='記事の書体';faceButton.setAttribute('aria-label','記事の書体：'+face[1]);
+ for(const o of faceOptions)o.setAttribute('aria-selected',String(o.dataset.face===f));
+}
+syncFace('journal');
+function closeFaceMenu(refocus){
+ if(faceMenu.hidden)return;
+ faceMenu.hidden=true;faceButton.setAttribute('aria-expanded','false');faceMenuOff?.abort();faceMenuOff=null;if(refocus)faceButton.focus();
+}
+function openFaceMenu(){
+ faceMenu.hidden=false;faceButton.setAttribute('aria-expanded','true');
+ const r=faceButton.getBoundingClientRect(),w=faceMenu.offsetWidth;
+ faceMenu.style.top=r.bottom+10+'px';faceMenu.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+ (faceOptions.find(o=>o.getAttribute('aria-selected')==='true')||faceOptions[0]).focus({preventScroll:true});
+ // 外を押したら閉じる。記事は枠（iframe）の中なので、枠の中の押しも聞く
+ faceMenuOff=new AbortController();const on={capture:true,signal:faceMenuOff.signal};
+ document.addEventListener('pointerdown',e=>{if(!faceMenu.contains(e.target)&&!faceButton.contains(e.target))closeFaceMenu()},on);
+ for(const f of document.querySelectorAll('iframe'))try{f.contentDocument?.addEventListener('pointerdown',()=>closeFaceMenu(),on)}catch{}
+ addEventListener('resize',()=>closeFaceMenu(),on);
+}
+faceButton.onclick=()=>{faceMenu.hidden?openFaceMenu():closeFaceMenu()};
+faceButton.onkeydown=e=>{if(faceMenu.hidden&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();openFaceMenu()}};
+faceMenu.onclick=e=>{const o=e.target.closest('[data-face]');if(!o)return;syncFace(o.dataset.face);toFrame({type:'sgcs-face-set',face:o.dataset.face});closeFaceMenu(true)};
+faceMenu.onkeydown=e=>{
+ const i=faceOptions.indexOf(document.activeElement),n=faceOptions.length,to={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];
+ if(to!==undefined){e.preventDefault();faceOptions[to].focus()}
+ else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeFaceMenu(true)}
+ else if(e.key==='Tab')closeFaceMenu(true);
+};
 addEventListener('message',e=>{if(e.source===frameWin()&&e.data?.type==='sgcs-type-layout')syncFace(e.data.layout?.face)});
 // 各アイコンは、いつでも自分のパネルだけを開閉する。ほかのパネル（サイドパネル含む）は閉じない（あずま 2026-12-11）
 // 送る関数は中括弧で包む。'use strict' で postMessage を末尾で呼ぶ（return や => の直後）と、Safari（WebKit）は送り主を記事側の窓と取り違え、

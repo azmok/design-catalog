@@ -46,7 +46,8 @@
 .hero-anchor-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hero-anchor-row .hero-sub b{font-weight:600;margin-left:8px;opacity:1}
 .hero-anchor{display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px);border:1px solid #8886;border-radius:8px;flex:none}
-.hero-anchor label{position:relative;display:grid;place-items:center;cursor:pointer}
+/* パネルのほかの項目用の「2列・上下の余白」（.poster-config label）を打ち消し、丸をマスの真ん中に置く */
+.hero-anchor-row .hero-anchor label{position:relative;display:grid;grid-template-columns:1fr;gap:0;margin:0;place-items:center;cursor:pointer}
 .hero-anchor input{position:absolute;opacity:0;width:1px;height:1px}
 .hero-anchor span{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.55}
 .hero-anchor input:checked+span{width:12px;height:12px;background:var(--fg,#111);border-color:var(--fg,#111);opacity:1}
@@ -113,7 +114,8 @@ body[data-view=split][data-config=open] .article-host{grid-column:1;grid-row:1}
 #article-toolbar-toggle svg,#article-properties-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html:has(body:is([data-view=article],[data-view=split])){overscroll-behavior-x:none}
 /* 記事の書体。狭い画面では見出しが2段になる（下の 680px の決まり）。 */
-.header-tools #article-face-toggle{width:78px;padding:3px;font-weight:600;font-size:12px;min-height:36px}
+.header-tools #article-face-toggle{align-items:center;justify-content:space-between;gap:6px;font-weight:600;font-size:12px;white-space:nowrap}
+.header-tools #article-face-toggle:not([hidden]){display:inline-flex}
 .header-tools #article-face-toggle[hidden]{display:none}
 @media(max-width:470px){.app-header:has(#article-toolbar-toggle:not([hidden])) .brand{display:none}}
 @media(max-width:390px){.app-header:has(#article-toolbar-toggle:not([hidden])) .header-tools button{min-width:29px;padding-inline:4px}}
@@ -181,7 +183,21 @@ html[data-theme] .controls-panel :is(input[type=text],input[type=number],input:n
 /* 選択欄＝出っ張り＋矢印（Safari は元の見た目が残るので、矢印ごと描き直す） */
 html[data-theme] :is(.header-tools,.controls-panel) select{appearance:none;-webkit-appearance:none;background:var(--neu-arrow) right 9px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-up-s);padding-right:26px;cursor:pointer}
 html[data-theme] :is(.header-tools,.controls-panel) select:hover{box-shadow:var(--neu-up-h)}
-html[data-theme] .header-tools #article-face-toggle{width:88px;padding:3px 22px 3px 10px}
+html[data-theme] .header-tools #article-face-toggle{width:88px;padding:3px 10px}
+html[data-theme] .header-tools #article-face-toggle::after{content:"";flex:none;width:10px;height:6px;background:var(--neu-arrow) center/contain no-repeat}
+html[data-theme] .header-tools #article-face-toggle[aria-expanded=true]{background:var(--neu-on);color:var(--neu-acc);box-shadow:var(--neu-in)}
+html[data-theme] .header-tools #article-face-toggle[aria-expanded=true]::after{transform:rotate(180deg)}
+/* 選ぶ一覧：浮いた面の中に、出っ張り＝選べる、へこみ＋色＋線＝選択中（あずま 2026-12-24） */
+.neu-menu{position:fixed;z-index:60;display:grid;gap:10px;min-width:204px;padding:12px;box-sizing:border-box;background:var(--neu-bg);color:var(--neu-ink);border-radius:20px;box-shadow:var(--neu-up)}
+.neu-menu[hidden]{display:none}
+.neu-menu button{display:grid;gap:1px;min-height:52px;padding:7px 14px 11px;text-align:left;font:inherit;background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:12px;box-shadow:var(--neu-up-s);cursor:pointer;transition:box-shadow .15s ease,color .15s ease}
+.neu-menu b{font-size:14px;line-height:1.3;font-weight:600}
+.neu-menu small{font-size:11px;line-height:1.35;color:var(--neu-mute)}
+@media(hover:hover){.neu-menu button:hover{box-shadow:var(--neu-up-h)}}
+.neu-menu button:is([aria-selected=true],:active){color:var(--neu-acc);box-shadow:var(--neu-in)}
+.neu-menu button[aria-selected=true]{background:var(--neu-on);background-position:14px calc(100% - 5px)}
+.neu-menu button:focus-visible{outline:2px solid var(--neu-acc);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.neu-menu:not([hidden]){animation:neu-menu .14s ease-out}@keyframes neu-menu{from{opacity:0;transform:translateY(-6px)}}}
 /* 閉じ開きの見出し＝平ら＋矢印 */
 html[data-theme] .poster-config>summary::after{content:"";flex:none;width:10px;height:6px;margin:0 6px 0 auto;background:var(--neu-arrow) center/contain no-repeat}
 html[data-theme] .poster-config[open]>summary::after{transform:rotate(180deg)}
@@ -199,14 +215,14 @@ html[data-theme] .controls-panel .opt-set label:has(input:checked+.pv)::after{co
  html[data-theme] .app-header .header-tools [data-slot="header-actions"]{flex:1;gap:7px}
  html[data-theme] .app-header .header-tools button{min-width:32px;padding:4px}
  html[data-theme] .header-tools #theme{width:32px}
- html[data-theme] .header-tools #article-face-toggle{width:80px;padding:3px 20px 3px 8px}
+ html[data-theme] .header-tools #article-face-toggle{width:80px;padding:3px 8px}
  html[data-theme] .header-tools #reset{margin-left:auto}
 }
 @media(max-width:360px){
  html[data-theme] header.app-header.app-header .header-tools,html[data-theme] .app-header .header-tools [data-slot="header-actions"]{gap:4px}
  html[data-theme] .app-header .header-tools button{min-width:27px;padding:2px}
  html[data-theme] .header-tools #theme{width:27px}
- html[data-theme] .header-tools #article-face-toggle{width:70px;font-size:11px;padding:3px 16px 3px 5px;background-position:right 5px center}
+ html[data-theme] .header-tools #article-face-toggle{width:70px;font-size:11px;gap:3px;padding:3px 6px}
 }
-@media(forced-colors:active){html[data-theme] :is(.app-header,.fs-tools,.controls-panel) :is([aria-pressed=true],[aria-expanded=true],input:checked+span){outline:2px solid Highlight;outline-offset:-2px}}
+@media(forced-colors:active){html[data-theme] :is(.app-header,.fs-tools,.controls-panel,.neu-menu) :is([aria-pressed=true],[aria-expanded=true],[aria-selected=true],input:checked+span){outline:2px solid Highlight;outline-offset:-2px}}
 /*</host-css:15>*/
