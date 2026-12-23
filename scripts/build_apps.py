@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 
 PLUGIN_FILES = {
+    'zen-text': 'plugins/zen-text/zen-text.js',
     'table-fit': 'plugins/table-fit/table-fit.js',
     'texture-kit': 'plugins/texture-kit/texture.js',
     'poster-kit': 'plugins/poster-kit/poster.js',
@@ -33,7 +34,7 @@ PLUGIN_FILES = {
 }
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
-    'apps/article-editor/index.html': ['table-fit'],
+    'apps/article-editor/index.html': ['zen-text', 'table-fit'],
     'apps/color-studio/index.html': ['texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
     'apps/typography-studio/index.html': ['typography-kit'],
 }
