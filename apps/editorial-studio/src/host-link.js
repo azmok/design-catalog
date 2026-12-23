@@ -23,11 +23,12 @@ function bridge(){const st=CS.getState();({tokens,dark,poster}=st);if(tokens){la
 CS.on('chrome',h=>{chromeHidden=h;const ai=document.querySelector('.article-info');if(ai)ai.inert=h;frameWin()?.postMessage({type:'sgcs-chrome',hidden:h},'*')});
 
 // 最上部のナビから各パネルを個別に開閉する。
-const configToggle=$('config-toggle'),headerActions=document.querySelector('[data-slot="header-actions"]');
+const configToggle=$('config-toggle');
 configToggle.classList.remove('floating-config');
-configToggle.setAttribute('aria-label','サイドパネル');
-configToggle.title='サイドパネル';
-headerActions.prepend(configToggle);
+configToggle.setAttribute('aria-label','サイドパネルを表示');
+configToggle.title='サイドパネルを表示';
+// 表示の切り替え3つ（サイドパネル・ツールバー・プロパティ）は隣同士に置く（あずま 2026-12-23）
+$('article-toolbar-toggle').before(configToggle);
 const panelButtons={toolbar:$('article-toolbar-toggle'),properties:$('article-properties-toggle')};
 function syncPanelButtons(){
  for(const button of Object.values(panelButtons))button.hidden=!view.active||device==='trio';
@@ -48,25 +49,30 @@ addEventListener('message',e=>{
  for(const [panel,button] of Object.entries(panelButtons))button.setAttribute('aria-pressed',String(!!e.data[panel]));
 });
 
-// 全画面の右上（••• の左）に、ライト／ダークと「縦に全部／ページごと」の切り替え。Noe の個別記事と同じ作り（あずま 2026-12-20）
-// 絵は上の見出しのテーマのボタン（太陽／月。Noe と同じ SVG）と、記事の縦長の道具バーの閲覧ボタン（縦長のページ／本）と同じ。押した結果も同じ（見出しのテーマのボタンを押す・記事は sgcs-view-set）
-const VIEW_ICON={scroll:'<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="12" height="20" rx="2"/><path d="M6.5 6h5M6.5 10h5M6.5 14h5M6.5 18h3M20 5v14m-2-12 2-2 2 2m-4 10 2 2 2-2"/></svg>',
- paged:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg>'};
+// テーマは1つのボタン：出っ張り＝ライト、へこみ＝ダーク。名前と絵（月）は変えない（あずま 2026-12-23）。
+// Color Studio の正本はスイッチ（role=switch・aria-checked）のままなので、ここで aria-pressed に置き換える
+const themeButton=$('theme');
+function syncTheme(){
+ const c=themeButton.getAttribute('aria-checked');
+ if(c!==null){themeButton.setAttribute('aria-pressed',c);themeButton.removeAttribute('aria-checked')}
+ if(themeButton.title!=='ダークモード')themeButton.title='ダークモード';
+}
+themeButton.removeAttribute('role');syncTheme();
+new MutationObserver(()=>{syncTheme();syncFsTools()}).observe(themeButton,{attributes:true,attributeFilter:['aria-checked','title']});
+
+// 全画面の右上（••• の左）に、ダークモードと「ページごとに表示」。Noe の個別記事と同じ置き方（あずま 2026-12-20）。
+// 形と決まりは上の見出し・縦長の道具バーのボタンと同じ（へこみ＝オン）。記事へは sgcs-view-set
 const fsTools=document.createElement('div');fsTools.className='fs-tools';
-fsTools.innerHTML='<button id="fs-view" class="chrome-restore" type="button"></button><button id="fs-theme" class="chrome-restore" type="button"></button>';
+fsTools.innerHTML='<button id="fs-view" class="chrome-restore" type="button" aria-label="ページごとに表示" title="ページごとに表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg></button><button id="fs-theme" class="chrome-restore" type="button" aria-label="ダークモード" title="ダークモード"></button>';
 document.body.append(fsTools);
+$('fs-theme').innerHTML=themeButton.innerHTML;
 let articlePaged=false;
 function syncFsTools(){
- const th=$('theme'),ft=$('fs-theme');
- if(!ft.firstChild){ft.innerHTML=th.innerHTML;ft.setAttribute('role','switch');ft.setAttribute('aria-label',th.getAttribute('aria-label'))}
- ft.setAttribute('aria-checked',th.getAttribute('aria-checked'));ft.title=th.title;
- const v=$('fs-view'),k=articlePaged?'paged':'scroll';if(v.dataset.ic!==k){v.innerHTML=VIEW_ICON[k];v.dataset.ic=k}
- v.title=articlePaged?'現在はページめくり。縦スクロールに切り替える':'現在は縦スクロール。ページめくりに切り替える';
- v.setAttribute('aria-label',v.title);
+ $('fs-theme').setAttribute('aria-pressed',themeButton.getAttribute('aria-pressed'));
+ $('fs-view').setAttribute('aria-pressed',String(articlePaged));
 }
-$('fs-theme').onclick=()=>{$('theme').click();syncFsTools()};
+$('fs-theme').onclick=()=>themeButton.click();
 $('fs-view').onclick=()=>{postArticle({type:'sgcs-view-set',paged:!articlePaged})};
-CS.on('palette',()=>{syncFsTools()});
 addEventListener('message',e=>{
  if(e.source!==frameWin()||e.data?.type!=='sgcs-view')return;
  articlePaged=!!e.data.paged;syncFsTools();
@@ -75,7 +81,10 @@ syncFsTools();
 
 // 道具バーとボタン、記事エディターからの知らせ
 $('reset').onclick=()=>{if(!ready){$('article-state').textContent='記事の接続を確認して再試行';return}frameWin().postMessage({type:'sgcs-reset-styles',tokens,dark},'*')};
-$('apply-article').onclick=()=>{view.show();bridge()};$('reapply').onclick=()=>bridge();$('article-frame').onload=()=>{lastBridge='';bridge()};
+$('apply-article').onclick=()=>{view.show();bridge()};$('reapply').onclick=()=>bridge();$('article-frame').onload=()=>{lastBridge='';syncOuterTop();bridge()};
+// 狭い画面では見出しが2段になる分、記事側の道具の上端も下げる（記事が画面いっぱいのときだけ）
+function syncOuterTop(){const root=frameWin()?.document?.documentElement;if(root)root.style.setProperty('--outer-top',innerWidth<=680&&device==='full'?'102px':'')}
+addEventListener('resize',syncOuterTop);
 window.addEventListener('message',e=>{if(e.source!==frameWin())return;if(e.data?.type==='sgcs-ready'){ready=true;$('article-state').textContent='エディター接続済み';lastBridge='';bridge();CS.setChromeHidden(chromeHidden)}else if(e.data?.type==='sgcs-toggle-chrome'){CS.setChromeHidden(!chromeHidden)}else if(e.data?.type==='sgcs-reset-done'){$('article-state').textContent='記事CSSをリセット · テーマと配色は維持'}else if(e.data?.type==='sgcs-applied'){$('article-state').textContent='配色連携済み'}else if(e.data?.type==='sgcs-override'){$('article-state').textContent='記事側で調整中 · Studioの再適用で戻す'}});
 
 // 記事の先頭の絵：型ごとの初期値（置き方・横・縦・大きさ・回転・題の色）。あずまの調整は、ポスターの保存（sgcs-poster-v1）の hero[型] に覚える（ColorStudio.setPosterExtra）
@@ -219,7 +228,7 @@ function layoutDevices(){const host=document.querySelector('.article-host');if(!
  if(DEVICES[device]&&box.clientWidth>40){const d=DEVICES[device],k=Math.max(.1,Math.min(1,(box.clientWidth-32)/d.w,(box.clientHeight-80)/d.h));fr.style.width=d.w+'px';fr.style.height=d.h+'px';fr.style.transform=`scale(${k})`;fr.style.marginRight=`${d.w*(k-1)}px`;fr.style.marginBottom=`${d.h*(k-1)}px`}
  else if(!DEVICES[device]){for(const p of ['width','height','transform','marginRight','marginBottom'])fr.style[p]=''}
  for(const r of document.querySelectorAll('#device-set input'))r.checked=r.value===device;syncPanelButtons();syncHeroUI()}
-$('device-set').addEventListener('change',e=>{if(e.target.name!=='device')return;device=e.target.value;try{localStorage.setItem(DEV_KEY,device)}catch{}if(device!=='trio'&&!view.active)view.show();layoutDevices()});
+$('device-set').addEventListener('change',e=>{if(e.target.name!=='device')return;device=e.target.value;try{localStorage.setItem(DEV_KEY,device)}catch{}if(device!=='trio'&&!view.active)view.show();layoutDevices();syncOuterTop()});
 window.addEventListener('message',e=>{if(e.data?.type!=='sgcs-ready')return;const f=trioFrames().find(x=>x.contentWindow===e.source);if(f)setTimeout(()=>sendAllTo(f.contentWindow),60)});
 {let t,lastView=document.body.dataset.view;const relay=()=>{clearTimeout(t);t=setTimeout(layoutDevices,60)};addEventListener('resize',relay);new MutationObserver(()=>{const v=document.body.dataset.view;if(v===lastView)return;lastView=v;const host=document.querySelector('.article-host');if(host)host.inert=v==='studio';layoutDevices()}).observe(document.body,{attributes:true,attributeFilter:['data-view','data-config']});document.querySelector('.article-host').inert=lastView==='studio';if(window.ResizeObserver)new ResizeObserver(relay).observe(document.querySelector('.article-host'))}
 layoutDevices();

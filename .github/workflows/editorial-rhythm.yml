@@ -6,6 +6,7 @@ on:
       - 'apps/editorial-studio/**'
       - 'scripts/test_editorial_rhythm.py'
       - 'scripts/test_rhythm.mjs'
+      - 'scripts/test_neu_states.py'
       - '.github/workflows/editorial-rhythm.yml'
 permissions:
   contents: read
@@ -26,5 +27,9 @@ jobs:
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - run: python scripts/test_editorial_rhythm.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - name: ボタンの状態と影の向き（ニューモーフィズム）
+        run: python scripts/test_neu_states.py
         env:
           BROWSER: ${{ matrix.browser }}

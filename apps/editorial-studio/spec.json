@@ -54,7 +54,9 @@
           "embedded": true,
           "outerTop": 58,
           "heroPhotoPanel": false,
-          "startPanels": "closed"
+          "startPanels": "closed",
+          "typeface": "journal",
+          "splitView": true
         },
         "added": "head の最初に window.ARTICLE_EDITOR_CONFIG、body の最後に editor-link.css・editor-link.js"
       },
