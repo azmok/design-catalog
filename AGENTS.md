@@ -6,6 +6,10 @@
 2. このリポジトリの仕様は `spec/ai/SPEC.md` を読む
 3. 共通の入口は `node scripts/ai-learning.mjs`（`sync`＝教訓と引き継ぎ・`report <報告.oui>`＝報告の HTML・`now`＝日本時間・`record`＝ミスの記録）。noe-shiftica と同じ中身
 
+## Noe Shiftica のリデザイン限定
+
+欧文書体を含むデザイン案・部品・実装の作成とレビューの前に、[書体仕様](projects/noe-shiftica-redesign/specs/README.md#typography) と [決定事項](projects/noe-shiftica-redesign/handoff/decisions.md) を読む。Helvetica 系と等幅の候補を比較し、提案と採用済み設定を区別する。他プロジェクトの既定にはしない。
+
 ## 必ずやること
 
 - 動きの見本では今後も、端末の「動きの軽減」にかかわらず、再生・停止・つまみ・キーフレームなど、その見本に必要な操作を常に表示し、実行できるようにする。初回は静止。自動再生を避け、本人の操作で動かす。軽減のオン・オフを両方試す。 [仕様](spec/ai/motion-demo-spec.md)（あずま 2026-12-18）
