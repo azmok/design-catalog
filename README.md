@@ -1,6 +1,12 @@
 # design-catalog
 
-A versatile design catalog for information and visual design.
+## 情報デザイン × 視覚デザイン　5＋1（正式採用）
+
+**[原則を図と実例で読む](spec/human/gpt-design-principles.html)**　｜　[進捗ボード](project-map.html#catalog)　｜　[AI向けの設計指針](spec/ai/design-strategy.md)　｜　[初回の調査要約](spec/human/progress/2026-12-24-gpt-design-principles.html)
+
+**情報**で何をどう判断してほしいかを決め、**視覚**で読む順序と関係が伝わるようにする。前提を先に伝える、重要なことを先に見せる、違いを区別する、読めて操作できるようにする、判断材料をその場に置く。操作があれば、結果と戻り方・直し方まで伝える。
+
+原則の採用は完了。次は進捗図で担当と着手条件がわかるか、記事で元の位置に戻れるかを確かめる。HTMLはダウンロードしてブラウザで開く。
 
 ## 進捗を探す
 
@@ -69,6 +75,7 @@ python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
+| 2026-12-25 | 情報と視覚の5＋1 | 共通原則、2領域の分担、比較例と文献 | [採用版](spec/human/gpt-design-principles.html) · [調査時点](spec/human/progress/2026-12-24-gpt-design-principles.html) | — |
 | 2026-12-24 | UI の原則 | どの見た目でも守る操作の決まり10個、部品の種類、ニューモーフィズムの弱点と補い方、確かめ方5つ。同じ3つの意味を3つのスタイルで見せる比較図つき | [解説](spec/human/ui-principles.html)（AI 用 [`ui-principles.md`](spec/ai/ui-principles.md)・[ニューモーフィズム](design-systems/visual-design/neumorphism/spec.md)） | — |
 | 2026-12-23 | ニューモーフィズム：ボタンの状態 | 出っ張り＝押せる、へこみ＋色＋線＝オン、平ら＝無効。オン・オフ、1つだけ選ぶ、1回だけの操作、選択欄、入力欄を押して確かめる。ライト・ダーク | [見本](design-systems/visual-design/neumorphism/button-states-claude-2026-12-23.html)（色と影の正本 [`neu.css`](apps/editorial-studio/src/neu.css)） | — |
 | 2026-12-20 | Typography Studio（#014） | Typography Kit v1 を使った単体の文字組み比較アプリ。Original（現行基準）・Zen Kaku 300/500（現行欧文）・Gyan 推奨 7組を1クリック比較。Full Pair／Current Latin Locked、ロール別の実在ウェイト・行高・字間、JSON 入出力（別名前空間保持）、フォント読み込み／フォールバック状態表示、日英・明暗 | [アプリ](apps/typography-studio/index.html) · [説明](apps/typography-studio/README.md)（部品 [`typography-kit.js`](plugins/typography-kit/typography-kit.js)・[`spec.json`](plugins/typography-kit/spec.json)・基準 [`original-snapshot.json`](plugins/typography-kit/original-snapshot.json)） | — |

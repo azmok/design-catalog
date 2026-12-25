@@ -7,7 +7,7 @@
     "todo": "未着手",
     "undecided": "やるか未定"
   },
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "phases": [
     {
       "id": "p0",
@@ -84,6 +84,15 @@
       "status": "undecided",
       "owner": "あずま",
       "detail": "作るか、何で作るかは決まっていない"
+    },
+    {
+      "id": "design-principles",
+      "name": "情報と視覚の共通原則 5＋1",
+      "status": "done",
+      "owner": "Gやん",
+      "date": "2026-12-25",
+      "detail": "共通5項目と、操作後の結果・回復を正式採用。設計指針と図解を公開。読者テストは情報フェーズ2で扱う。",
+      "ref": "spec/ai/design-strategy.md"
     }
   ],
   "map": {
@@ -92,8 +101,16 @@
         "Design Catalog",
         "情報と視覚の進捗"
       ],
-      "lead": "情報デザインはフェーズ2のテーマが決まり、成果物の困りごとから型を取る。視覚デザインはフェーズ1の担当が決まり、基礎の調査に入る。",
+      "lead": "情報と視覚の共通原則 5＋1を採用。次は読者が担当と開始条件を判断できるか確認する。各領域の調査状況は下のカードから。",
       "links": [
+        [
+          "5＋1 図解",
+          "https://github.com/azmok/design-catalog/blob/main/spec/human/gpt-design-principles.html"
+        ],
+        [
+          "AI向け原則",
+          "https://github.com/azmok/design-catalog/blob/main/spec/ai/design-strategy.md"
+        ],
         [
           "カタログの計画 ↓",
           "#catalog"
@@ -163,7 +180,7 @@
         "plan": "計画あり · {phases_n}項目",
         "role": "設計の型を集め、記事やアプリで再利用する。共通基盤の工程は両領域で一度だけ数える。",
         "past": "分類を2領域・9分類に更新。",
-        "now": "情報と視覚の2領域を個別に追跡。共通の工程はここで確認。",
+        "now": "情報と視覚の共通原則 5＋1は採用済み。読者テストは未実施。",
         "next": "情報フェーズ2の最初の課題（Project Map の読者テスト）と、視覚フェーズ1の分担の境目を決める。",
         "action": "あずま ｜ 報告・Project Map・記事で困ったことを挙げる。クラやん・おジェ ｜ 視覚フェーズ1の分担の境目を決める。",
         "facts": "catalog",
@@ -231,6 +248,18 @@
         ],
         "links": [
           [
+            "5＋1 図解",
+            "https://github.com/azmok/design-catalog/blob/main/spec/human/gpt-design-principles.html"
+          ],
+          [
+            "AI向け原則",
+            "https://github.com/azmok/design-catalog/blob/main/spec/ai/design-strategy.md"
+          ],
+          [
+            "初回調査",
+            "https://github.com/azmok/design-catalog/blob/main/spec/human/progress/2026-12-24-gpt-design-principles.html"
+          ],
+          [
             "進捗台帳",
             "https://github.com/azmok/design-catalog/blob/main/spec/ai/progress.json"
           ],
@@ -284,6 +313,14 @@
             ],
             "links": [
               [
+                "5＋1 図解",
+                "spec/human/gpt-design-principles.html"
+              ],
+              [
+                "AI向け原則",
+                "spec/ai/design-strategy.md"
+              ],
+              [
                 "調査記録",
                 "research/info-design-phase-1.md"
               ],
@@ -328,6 +365,14 @@
               ]
             ],
             "links": [
+              [
+                "5＋1 図解",
+                "spec/human/gpt-design-principles.html"
+              ],
+              [
+                "AI向け原則",
+                "spec/ai/design-strategy.md"
+              ],
               [
                 "Swiss Design",
                 "design-systems/visual-design/swiss-design/foundations/README.md"
