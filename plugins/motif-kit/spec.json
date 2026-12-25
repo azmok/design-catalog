@@ -1,0 +1,50 @@
+{
+  "name": "motif-kit / MotifKit",
+  "id": "plugin-motif-kit",
+  "version": "0.1.0",
+  "status": "experimental",
+  "updated": "2026-12-26",
+  "author": "クラやん（claude-chat）",
+  "source": "plugins/motif-kit/motif-kit.js",
+  "human": "plugins/motif-kit/README.md",
+  "tests": "plugins/motif-kit/motif-kit.test.cjs",
+  "decision": "採用する造形は未決定。比較用",
+  "api": {
+    "list": "() -> [{id,name,ja,idea,motion,rest}]",
+    "mount": "(el, {motif,tokens,type,articles,index,t?,onSelect?,word?,brand?}) -> {set(patch),refresh(),destroy(),motif,t}"
+  },
+  "input": {
+    "tokens": {
+      "paper": "#RRGGBB ページの地",
+      "surface": "板の面",
+      "ink": "文字と線",
+      "form": "造形の主役の色",
+      "accent": "起点・印の色",
+      "accentText": "accent を小さい文字に使うときの色（板との比 4.5 以上を渡す側で保証）",
+      "dark": "boolean"
+    },
+    "type": {
+      "display": "font-family",
+      "displayWeight": "number",
+      "displayTrack": "em",
+      "mono": "font-family",
+      "ja": "font-family",
+      "jaWeight": "number"
+    },
+    "articles": "[{no:'013',title,lines:[題を2行に分けたもの],ja,date:'YYYY.MM.DD'}]",
+    "t": "0..1。省略時は造形ごとの rest。同じ t なら同じ絵"
+  },
+  "boundaries": {
+    "owns": [
+      "板の四隅・厚み・影",
+      "造形の描画",
+      "板の上の文字の並びと大きさ"
+    ],
+    "excludes": [
+      "配色の生成",
+      "書体の読み込み",
+      "保存",
+      "再生の時計"
+    ]
+  }
+}

@@ -32,12 +32,19 @@ PLUGIN_FILES = {
     'color-swiss-preview': 'plugins/color-kit/swiss/preview.js',
     'color-swiss-sets': 'plugins/color-kit/swiss/sets/sets.js',
     'color-swiss-embed': 'plugins/color-kit/swiss/embed.js',
+    'motif-kit': 'plugins/motif-kit/motif-kit.js',
+    # JSON の正本は、名前を付けて window.KitData に入れる
+    'data-swiss-model': 'plugins/color-kit/swiss/model.json',
+    'data-type-tokens': 'plugins/mixed-type/tokens.json',
+    'data-noe-indigo': 'projects/noe-shiftica-redesign/specs/palettes/indigo-yellow-duo.sgcs-presets.json',
+    'data-noe-duo': 'projects/noe-shiftica-redesign/specs/palettes/noe-duo.sgcs-presets.json',
 }
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
     'apps/article-editor/index.html': ['mixed-type', 'zen-text', 'table-fit'],
     'apps/color-studio/index.html': ['texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
     'apps/typography-studio/index.html': ['typography-kit'],
+    'apps/website-studio/index.html': ['color-core', 'color-engine', 'data-swiss-model', 'data-type-tokens', 'data-noe-indigo', 'data-noe-duo', 'motif-kit'],
 }
 
 def read(rel):
@@ -46,6 +53,8 @@ def read(rel):
 
 def plugin_code(name):
     code = read(PLUGIN_FILES[name])
+    if PLUGIN_FILES[name].endswith('.json'):
+        code = f'(window.KitData=window.KitData||{{}})[{json.dumps(name[5:])}]=' + json.dumps(json.loads(code), ensure_ascii=False, separators=(',', ':')) + ';'
     if '</script' in code.lower():
         sys.exit(f'{name} に </script が入っているので埋め込めない')
     return code

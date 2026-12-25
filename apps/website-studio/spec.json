@@ -1,0 +1,52 @@
+{
+  "name": "Website Studio",
+  "id": "app-website-studio",
+  "version": "0.1.0",
+  "status": "experimental",
+  "updated": "2026-12-26",
+  "author": "クラやん（claude-chat）",
+  "files": {
+    "page": "index.html",
+    "human": "README.md"
+  },
+  "module": {
+    "kind": "app",
+    "standalone": true,
+    "source_of_truth": "apps/website-studio/index.html",
+    "filled_by": "python scripts/build_apps.py",
+    "plugins": [
+      "color-core",
+      "color-engine",
+      "data-swiss-model",
+      "data-type-tokens",
+      "data-noe-indigo",
+      "data-noe-duo",
+      "motif-kit"
+    ],
+    "storage_key": "website-studio:v1"
+  },
+  "formats": {
+    "out": [
+      "website-studio/v1",
+      "sgcs-presets/v1"
+    ],
+    "in": [
+      "website-studio/v1",
+      "sgcs-presets/v1（先頭の1件）"
+    ]
+  },
+  "color_roles": {
+    "form": "primary（swap で secondary）",
+    "accent": "secondary（swap で primary）",
+    "surface": "paper と白の中間",
+    "dark": "paper は ink の色相を暗くした色。form・accent は板との比 3 以上に直す"
+  },
+  "pages": [
+    "journal-index"
+  ],
+  "undecided": [
+    "採用する造形",
+    "採用する書体",
+    "Layout Kit を作るか"
+  ]
+}

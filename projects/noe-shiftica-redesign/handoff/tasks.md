@@ -11,7 +11,12 @@
 - [x] バリエーションからサイトの配色 01 Riso Federal を決定。01・02・04・05・06 を Form Kit の配色と Color Studio のプリセット JSON に保存（クラやん 2026-12-12）。
 - [x] 閲覧用 HTML の画像欠落を解消（ZIP の画像3枚を `conversations/2026-12-12/assets/` に置き、暫定の注記を正式アーカイブへのリンクに変えた。デモは ZIP の中身と同じ（末尾の改行1つだけ違う）。クラやん 2026-12-12）。
 
+- [x] Journal の造形 09 A〜G を HTML で1ページずつ再現し、配色・文字・動きを切り替えられるようにした（[Website Studio](../../../apps/website-studio/index.html)・[Motif Kit](../../../plugins/motif-kit/README.md)、クラやん 2026-12-26）。
+
 ## 次の作業
+- [ ] Website Studio を iPhone・iPad で触り、残す造形を選ぶ（担当：あずま）。
+- [ ] 選んだ造形で記事ページを足し、一覧→記事のつながりを作る（担当：クラやん。造形が決まってから）。
+- [ ] Layout Kit を作るか決める（担当：あずま。今は未作成で、値はアプリに直書き）。
 - [ ] Color Studio に Noe の配色プリセット5つを読み込む：Color Studio の「JSON読込」で `specs/palettes/noe-duo.sgcs-presets.json` を選ぶ（担当：あずま。プリセットは端末ごとの保存なので、使う端末ごとに1回）。
 - [ ] Modular Wave の実WebGL・iPhone/iPad Safari検証、負荷・タッチ操作・静的フォールバック確認。
 - [ ] Plastic Human の個々のシーンの実ブラウザ分析（本体直接アクセスは前回失敗）。
