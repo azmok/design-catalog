@@ -8,6 +8,22 @@ Working Copy の最上位を Textastic に外部フォルダとして追加し�
 - **noe-posts**：[トップ](../noe-posts/README.md)
 - **noe-shiftica**：[トップ](../noe-shiftica/README.md) · [リニューアル資料](../noe-shiftica/docs/renewal/README.md) · [行送りとグリッドの復習](../noe-shiftica/docs/renewal/typography/gpt-type-lab.html)
 
+### リンクの書き方テスト
+
+1. [A: Working Copy から（先頭 / あり）](/Working%20Copy/design-catalog/README.md)
+2. [B: Working Copy から（先頭 / なし）](Working%20Copy/design-catalog/README.md)
+3. [C: 最上位から ai-brains へ](/ai-brains/README.md)
+4. [D: Working Copy から ai-brains へ](/Working%20Copy/ai-brains/README.md)
+
+### パスの書き方テスト（一時的）
+
+Working Copy の最上位を追加した側から開いて、1つずつタップする。
+
+1. [A：Working Copy から（noe-shiftica の md）](/Working%20Copy/noe-shiftica/README.md)
+2. [B：最上位から（noe-shiftica の md）](/noe-shiftica/README.md)
+3. [C：Working Copy から（HTML）](/Working%20Copy/noe-shiftica/docs/renewal/typography/gpt-type-lab.html)
+4. [D：最上位から（HTML）](/noe-shiftica/docs/renewal/typography/gpt-type-lab.html)
+
 ## Noe Shiftica 関連リンク
 
 | リポジトリ | ディレクトリ | 役割 |
