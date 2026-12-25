@@ -55,7 +55,7 @@
           "outerTop": 58,
           "heroPhotoPanel": false,
           "startPanels": "closed",
-          "typeface": "journal",
+          "typeface": "jetbrains-zen",
           "splitView": true
         },
         "added": "head の最初に window.ARTICLE_EDITOR_CONFIG、body の最後に editor-link.css・editor-link.js"

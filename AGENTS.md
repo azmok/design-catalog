@@ -34,7 +34,7 @@
 - `data/` — カタログの項目（柱ごとのフォルダ）
 - `scripts/` — 検証スクリプト。`scripts/build_apps.py` はアプリの組み立ての道具（プラグインを埋める・Editorial Studio を作る。`--check` で組み立て忘れを止める）
 - `apps/` — 単体で動くアプリ（モジュール）：`article-editor`（記事エディターの正本）・`color-studio`（配色）・`editorial-studio`（統合版。`index.html` は生成物で手で直さない）。設計は `spec/ai/modular-apps.md`
-- `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`。アプリの `<script data-plugin="…">` の印へ `build_apps.py` が埋める
+- `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`・`mixed-type`（共通の文字設定 `tokens.json` の正本）。アプリの `<script data-plugin="…">` の印へ `build_apps.py` が埋める
 - `templates/` — ページの型：`intelligent-report`・`type-grid-lab`
 - `prompts/` — チャットのクラやんが書いた、Claude Code 向けの作業の指示
 

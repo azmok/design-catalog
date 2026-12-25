@@ -408,10 +408,15 @@
         "from": "plugins/table-fit/table-fit.js",
         "marker": "<script data-plugin=\"table-fit\">",
         "filled_by": "python scripts/build_apps.py"
+      },
+      "mixed-type": {
+        "from": "plugins/mixed-type/mixed-type.js",
+        "marker": "<script data-plugin=\"mixed-type\">",
+        "filled_by": "python scripts/build_apps.py"
       }
     },
     "used_by": [
-      "apps/editorial-studio（iframe の srcdoc。設定は embedded:true, outerTop:58, heroPhotoPanel:false, startPanels:\"closed\", typeface:\"journal\", splitView:true）"
+      "apps/editorial-studio（iframe の srcdoc。設定は embedded:true, outerTop:58, heroPhotoPanel:false, startPanels:\"closed\", typeface:\"jetbrains-zen\", splitView:true）"
     ],
     "config": {
       "global": "window.ARTICLE_EDITOR_CONFIG（起動前に置く）",
@@ -440,13 +445,15 @@
         "means": "起動時にドックとオプションを開くか"
       },
       "typeface": {
-        "default": "journal",
+        "default": "jetbrains-zen",
         "enum": [
+          "jetbrains-zen",
+          "roboto-zen",
           "journal",
           "original",
           "zen"
         ],
-        "means": "書体プリセットの既定（保存した設定に face が無いときに使う）。original＝和文・欧文とも Noto Sans JP。zen＝和文 Zen Kaku Gothic New（太さは original と同じ割り当て：本文 400・説明/リード/引用 500・見出し/強調 700・題 900。2026-12-21 に 300/500 から変更）、欧文は Noto Sans JP の元の太さ。journal はブログ一覧の JetBrains Mono。単体と Editorial Studio の既定。状態は layout.face に入り、履歴・お気に入り・書き出しに載る。face の無い古いお気に入りは original として適用する"
+        "means": "書体プリセットの既定（保存した設定に face が無いときに使う）。jetbrains-zen＝あずまのデフォルト：欧文 JetBrains Mono＋和文 Zen Kaku Gothic New（2026-12-26 から単体と Editorial Studio の既定）。roboto-zen＝「Atlas」：欧文だけ Roboto Mono。どちらも値の正本は plugins/mixed-type/tokens.json。original＝和文・欧文とも Noto Sans JP。zen＝和文 Zen Kaku Gothic New（太さは original と同じ割り当て：本文 400・説明/リード/引用 500・見出し/強調 700・題 900。2026-12-21 に 300/500 から変更）、欧文は Noto Sans JP の元の太さ。journal はブログ一覧の JetBrains Mono（和文は端末の書体）。状態は layout.face に入り、履歴・お気に入り・書き出しに載る。face の無い古いお気に入りは original として適用する"
       }
     },
     "api": {

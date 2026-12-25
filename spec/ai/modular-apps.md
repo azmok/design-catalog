@@ -62,7 +62,7 @@ scripts/
 | `python scripts/build_apps.py` | 1. 各アプリの正本の `data-plugin` の印を、`plugins/<名前>/` の正本で埋め直す 2. `apps/editorial-studio/index.html` を組み立てる |
 | `python scripts/build_apps.py --check` | 書き換えずに比べる。違いがあれば 1 で終わる（埋め込みの手直し・組み立て忘れを止める） |
 
-- 埋める表：`apps/article-editor` ← `zen-text`（2026-12-24）・`table-fit`。`apps/color-studio` ← `texture-kit`・`poster-kit`（今の `sgcs-kits` の所）。ほかに手で写したプラグインがあれば（`TableLayout` で探す）同じ形にする。
+- 埋める表：`apps/article-editor` ← `zen-text`（2026-12-24）・`mixed-type`（2026-12-26）・`table-fit`。`apps/color-studio` ← `texture-kit`・`poster-kit`（今の `sgcs-kits` の所）。ほかに手で写したプラグインがあれば（`TableLayout` で探す）同じ形にする。
 - プラグインのコードに `</script` があれば止める（今の embed_kits.py と同じ）。
 
 ### Editorial Studio の組み立て方

@@ -19,6 +19,7 @@ P = lambda *a: os.path.join(ROOT, *a)
 
 PLUGIN_FILES = {
     'zen-text': 'plugins/zen-text/zen-text.js',
+    'mixed-type': 'plugins/mixed-type/mixed-type.js',
     'table-fit': 'plugins/table-fit/table-fit.js',
     'texture-kit': 'plugins/texture-kit/texture.js',
     'poster-kit': 'plugins/poster-kit/poster.js',
@@ -34,7 +35,7 @@ PLUGIN_FILES = {
 }
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
-    'apps/article-editor/index.html': ['zen-text', 'table-fit'],
+    'apps/article-editor/index.html': ['mixed-type', 'zen-text', 'table-fit'],
     'apps/color-studio/index.html': ['texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
     'apps/typography-studio/index.html': ['typography-kit'],
 }
@@ -68,7 +69,7 @@ def fill(s, rel, names):
 
 # Editorial Studio：Color Studio＋記事エディター（iframe の srcdoc）＋つなぎ。設計：spec/ai/modular-apps.md の 2〜4
 ED = 'apps/editorial-studio'
-EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed', 'typeface': 'journal', 'splitView': True}
+EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed', 'typeface': 'jetbrains-zen', 'splitView': True}
 
 def neu(css, what):
     """ニューモーフィズムの色・影の正本（neu.css）を、つなぎの CSS の印へ入れる"""
