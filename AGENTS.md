@@ -6,6 +6,10 @@
 2. このリポジトリの仕様は `spec/ai/SPEC.md` を読む
 3. 共通の入口は `node scripts/ai-learning.mjs`（`sync`＝教訓と引き継ぎ・`report <報告.oui>`＝報告の HTML・`now`＝日本時間・`record`＝ミスの記録）。noe-shiftica と同じ中身
 
+## 文章・デザインを作る前に
+
+[共通設計指針 5＋1](spec/ai/design-strategy.md) の「役割と参照先」と該当箇所を読み、読者・判断・情報の順序・視覚表現を確認する。操作があれば結果と回復経路も確認する。[人間向け要約](spec/human/gpt-design-principles.html) は説明用。進捗は共通工程で一度だけ数える。
+
 ## Noe Shiftica のリデザイン限定
 
 欧文書体を含むデザイン案・部品・実装の作成とレビューの前に、[書体仕様](projects/noe-shiftica-redesign/specs/README.md#typography) と [決定事項](projects/noe-shiftica-redesign/handoff/decisions.md) を読む。Helvetica 系と等幅の候補を比較し、提案と採用済み設定を区別する。他プロジェクトの既定にはしない。

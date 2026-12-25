@@ -9,7 +9,7 @@
 
 | 段 | 文書 | 決めること |
 |---|---|---|
-| 上 | [Design Strategy](design-strategy.md) の5原則 | 情報と見た目の全体（目的・重要度・読めること） |
+| 上 | [Design Strategy](design-strategy.md) の5＋1原則 | 情報と見た目の全体（目的・重要度・読めること） |
 | 中 | **この文書** | 押す・選ぶ・入力する部品の見せ方（スタイルに関係なく同じ） |
 | 下 | スタイルごとの仕様（例：[ニューモーフィズム](../../design-systems/visual-design/neumorphism/spec.md)） | 中の決まりを、影・線・色などに訳した対応表 |
 

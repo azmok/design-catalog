@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project Map — 計画と現在地</title>
-<meta name="map-input" content="design-catalog b0d026aac96e627f57b822f4d44b03397d9e25b16fcaec51e22265f27ae0f595">
+<meta name="map-input" content="design-catalog 2a6427ea1ccd479f565018951ec202138ac26c3f39fa669f51bdd7f4c7ad077a">
 <style>
 :root{color-scheme:light;--paper:#fafafb;--ink:#15151a;--sub:#60616b;--rule:#dbdce2;--violet:#483dc5;--soft:#edecfc;--good:#176e4b;--warm:#94480a;--panel:white}
 :root[data-theme=dark]{color-scheme:dark;--paper:#0d0d11;--ink:#f4f3fa;--sub:#b4b5bf;--rule:#35353d;--violet:#b2abff;--soft:#232039;--good:#83dcad;--warm:#ffc083;--panel:#16161b}
@@ -96,12 +96,12 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 </style></head>
 <body><main id="top">
 <header>
-<div class="top">WORKSPACE　/　2026.12.18 JST<button id="theme" aria-label="明暗を切り替え">◐ 明暗</button></div>
+<div class="top">WORKSPACE　/　2026.12.25 JST<button id="theme" aria-label="明暗を切り替え">◐ 明暗</button></div>
 <h1>Project Map</h1>
 <div class="lead">
 <h2>Design Catalog<br>情報と視覚の進捗</h2>
-<p>情報デザインはフェーズ2のテーマが決まり、成果物の困りごとから型を取る。視覚デザインはフェーズ1の担当が決まり、基礎の調査に入る。</p>
-<div class="links"><a href="#information">情報デザイン ↓</a><a href="#visual">視覚デザイン ↓</a><a href="#catalog">カタログの計画 ↓</a><a href="#flow">流体の検証 ↓</a><a href="#relations">関係図 ↓</a><a href="https://github.com/azmok/ai-brains/blob/main/project-map.html">全体のマップ（ai-brains） ↗</a></div>
+<p>情報と視覚の共通原則 5＋1を採用。次は読者が担当と開始条件を判断できるか確認する。各領域の調査状況は下のカードから。</p>
+<div class="links"><a href="#information">情報デザイン ↓</a><a href="#visual">視覚デザイン ↓</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/human/gpt-design-principles.html">5＋1 図解</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/ai/design-strategy.md">AI向け原則</a><a href="#catalog">カタログの計画 ↓</a><a href="#flow">流体の検証 ↓</a><a href="#relations">関係図 ↓</a><a href="https://github.com/azmok/ai-brains/blob/main/project-map.html">全体のマップ（ai-brains） ↗</a></div>
 </div></header>
 <nav aria-label="マップの操作">
 <div class="tools">
@@ -116,12 +116,12 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 
 <article id="catalog">
 <details class="project">
-<summary><span class="title"><b>Design Catalog</b><em>計画あり · 9項目</em></span>
-<span class="now">情報と視覚の2領域を個別に追跡。共通の工程はここで確認。</span><span class="expand" aria-hidden="true"></span></summary>
+<summary><span class="title"><b>Design Catalog</b><em>計画あり · 10項目</em></span>
+<span class="now">情報と視覚の共通原則 5＋1は採用済み。読者テストは未実施。</span><span class="expand" aria-hidden="true"></span></summary>
 <div class="detail">
-<p class="role">設計の型を集め、記事やアプリで再利用する。共通基盤の工程は両領域で一度だけ数える。</p><div class="track"><div><small>PAST　完了</small><i></i>分類を2領域・9分類に更新。</div><div><small>NOW　現在</small><i></i>情報と視覚の2領域を個別に追跡。共通の工程はここで確認。</div><div><small>NEXT　次</small><i></i>情報フェーズ2の最初の課題（Project Map の読者テスト）と、視覚フェーズ1の分担の境目を決める。</div></div>
+<p class="role">設計の型を集め、記事やアプリで再利用する。共通基盤の工程は両領域で一度だけ数える。</p><div class="track"><div><small>PAST　完了</small><i></i>分類を2領域・9分類に更新。</div><div><small>NOW　現在</small><i></i>情報と視覚の共通原則 5＋1は採用済み。読者テストは未実施。</div><div><small>NEXT　次</small><i></i>情報フェーズ2の最初の課題（Project Map の読者テスト）と、視覚フェーズ1の分担の境目を決める。</div></div>
 <div class="action"><strong>次の一手</strong>あずま ｜ 報告・Project Map・記事で困ったことを挙げる。クラやん・おジェ ｜ 視覚フェーズ1の分担の境目を決める。</div>
-<div class="phases"><h3>共通の計画　2026-12-18</h3><p class="note">完了 3　未定 1。両領域に関わる基盤やツール。</p><details class="row done">
+<div class="phases"><h3>共通の計画　2026-12-25</h3><p class="note">完了 4　未定 1。両領域に関わる基盤やツール。</p><details class="row done">
 <summary><small>01</small><b>分類と仕様 v0</b><span>完了</span></summary>
 <p>チャットのクラやん ｜ 4本の柱と粒度、JSON Schema、初期データ36件、検証スクリプト、AI 用と人間用の仕様書</p></details>
 <details class="row done">
@@ -132,7 +132,10 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <p>チャットのクラやん ｜ スイスデザインのブログ記事の型と、文字組み・色・余白の編集＋CSS 書き出しの道具。index.html・README.md・spec.json</p></details>
 <details class="row undecided">
 <summary><small>04</small><b>閲覧用の画面</b><span>未定</span></summary>
-<p>あずま ｜ 作るか、何で作るかは決まっていない</p></details><h3>分類の更新履歴</h3><p class="note">台帳と重複する作業を含むため、上の件数には加算しない。</p><details class="row done">
+<p>あずま ｜ 作るか、何で作るかは決まっていない</p></details>
+<details class="row done">
+<summary><small>05</small><b>情報と視覚の共通原則 5＋1</b><span>完了</span></summary>
+<p>Gやん ｜ 共通5項目と、操作後の結果・回復を正式採用。設計指針と図解を公開。読者テストは情報フェーズ2で扱う。</p></details><h3>分類の更新履歴</h3><p class="note">台帳と重複する作業を含むため、上の件数には加算しない。</p><details class="row done">
 <summary><small>C</small><b>2領域・9分類へ移行　#64</b><span>完了</span></summary>
 <p>Information Design は Structure / Language / Representation / Flow。Visual Design は Foundations / Imagery / Style / Motion / Simulation。既存IDを維持し、12月13日にmainへ反映。</p></details>
 <details class="row done">
@@ -152,7 +155,7 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <details class="row active">
 <summary><small>05</small><b>Flow Studioの実装に戻る</b><span>検証中</span></summary>
 <p>v0.2の文字収束からv0.4.1の6章版まで実装。実機での確認が残る。</p></details><a class="jump" href="#flow">Flow Studioの工程へ ↓</a></div>
-<footer><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/ai/progress.json">進捗台帳 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/research/info-design-phase-1.md">15サイトの調査 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/64">分類 #64 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/65">一覧 #65 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/ai/html-routes.json">7用途の設計 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/58">実装 #58 ↗</a></footer>
+<footer><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/human/gpt-design-principles.html">5＋1 図解 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/ai/design-strategy.md">AI向け原則 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/human/progress/2026-12-24-gpt-design-principles.html">初回調査 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/ai/progress.json">進捗台帳 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/research/info-design-phase-1.md">15サイトの調査 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/64">分類 #64 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/65">一覧 #65 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/blob/main/spec/ai/html-routes.json">7用途の設計 ↗</a><a target="_blank" rel="noopener" href="https://github.com/azmok/design-catalog/pull/58">実装 #58 ↗</a></footer>
 </div></details>
 <div class="domains"><details class="domain" id="information">
 <summary>
@@ -182,7 +185,7 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <details class="row wait">
 <summary><small>B</small><b>追加の実例を探す</b><span>確認待ち</span></summary>
 <p>訪問者別の入口、下の階層への入口（ハブ）、FAQ、横に流れるカードの列。各1サイトのため、別のサイトで確認するか、あずまが採用を判断。既存36件の残り24件も実例を補える。</p></details>
-<footer><a href="https://github.com/azmok/design-catalog/blob/main/research/info-design-phase-1.md" target="_blank" rel="noopener">調査記録 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/ai/progress.json" target="_blank" rel="noopener">進捗台帳 ↗</a></footer>
+<footer><a href="https://github.com/azmok/design-catalog/blob/main/spec/human/gpt-design-principles.html" target="_blank" rel="noopener">5＋1 図解 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/ai/design-strategy.md" target="_blank" rel="noopener">AI向け原則 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/research/info-design-phase-1.md" target="_blank" rel="noopener">調査記録 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/ai/progress.json" target="_blank" rel="noopener">進捗台帳 ↗</a></footer>
 </div></details><details class="domain" id="visual">
 <summary>
 <small>Visual Design</small>
@@ -214,7 +217,7 @@ select{width:76px}.project>summary{grid-template-columns:1fr 28px;gap:7px 4px;pa
 <details class="row active">
 <summary><small>D</small><b>Swiss Color Kit の面積検証</b><span>検証中</span></summary>
 <p>40種類の配分と実測を表示。線画と写真などは目標との差が残る。実機確認は未了。</p></details>
-<footer><a href="https://github.com/azmok/design-catalog/blob/main/design-systems/visual-design/swiss-design/foundations/README.md" target="_blank" rel="noopener">Swiss Design ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/design-systems/visual-design/favorite-forms/README.md" target="_blank" rel="noopener">Favorite Forms ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/human/color-distribution.html" target="_blank" rel="noopener">配分と実測 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/apps/flow-studio/plan.json" target="_blank" rel="noopener">流体の計画 ↗</a></footer>
+<footer><a href="https://github.com/azmok/design-catalog/blob/main/spec/human/gpt-design-principles.html" target="_blank" rel="noopener">5＋1 図解 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/ai/design-strategy.md" target="_blank" rel="noopener">AI向け原則 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/design-systems/visual-design/swiss-design/foundations/README.md" target="_blank" rel="noopener">Swiss Design ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/design-systems/visual-design/favorite-forms/README.md" target="_blank" rel="noopener">Favorite Forms ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/spec/human/color-distribution.html" target="_blank" rel="noopener">配分と実測 ↗</a><a href="https://github.com/azmok/design-catalog/blob/main/apps/flow-studio/plan.json" target="_blank" rel="noopener">流体の計画 ↗</a></footer>
 </div></details></div></article>
 
 <article id="flow">
