@@ -94,7 +94,8 @@ SIZE_NAME = {390: 'phone', 820: 'tablet', 1280: 'desktop'}
 
 def main():
     with sync_playwright() as p:
-        b = getattr(p, ENGINE).launch()
+        # 低解像度の Linux は字の幅を整数 px に丸める（ヒンティング）。iPad・iPhone・Mac と同じ、丸めない幅で測る
+        b = getattr(p, ENGINE).launch(args=['--font-render-hinting=none'] if ENGINE == 'chromium' else [])
         # 1. 単体：既定・全要素・英数字の幅・切り替え・保存・リセット
         for w, h in [(390, 844), (820, 1180), (1280, 900)]:
             if PART not in ('', str(w)):
