@@ -12,7 +12,7 @@ Color Studio（配色）と記事エディターを1つにした統合版。前�
 | 部品 | 置き場所 | 役目 |
 | --- | --- | --- |
 | Color Studio | `apps/color-studio/index.html` | 本体。差し込み口 `window.ColorStudio` と `data-slot` を持つ |
-| 記事エディター | `apps/article-editor/index.html` | iframe（`#article-frame`）の srcdoc に入る。設定 `{embedded:true, outerTop:58, heroPhotoPanel:false, startPanels:"closed", typeface:"journal", splitView:true}` |
+| 記事エディター | `apps/article-editor/index.html` | iframe（`#article-frame`）の srcdoc に入る。設定 `{embedded:true, outerTop:58, heroPhotoPanel:false, startPanels:"closed", typeface:"jetbrains-zen", splitView:true}` |
 | つなぎ（Color Studio 側） | `src/host-link.js`・`.html`・`.css` | 記事の画面のタブ・端末で見る・別の記事でプレビュー・記事の先頭の絵・Reset CSS・再適用。`.html` の部品は Color Studio の `data-slot` に、`.css` の塊は CSS の印 `/*<host-css:N>*/` の所に入る |
 | つなぎ（記事エディター側） | `src/editor-link.js`・`.css` | 配色を記事に塗る（`--sgcs-*`）・ポスターと記事の先頭の絵・履歴や道具の出し入れの受け渡し |
 | Noe の記事 | `data/noe-posts.json`・`data/noe-hero/*.jpg` | 「別の記事でプレビュー」。組み立てのとき画像を data URL にして埋め込む |
@@ -43,8 +43,8 @@ apps/article-editor/index.html ┴─（＋設定＋editor-link）→ #article-f
 - iPad・iPhone の Safari でツールバーとプロパティパネルのアイコンが効かなかったのを直した（2026-12-20）。原因：`'use strict'` の中で `postMessage` を末尾で呼ぶ（`()=>w.postMessage(...)`）と、Safari（WebKit）は送り主を記事側の窓と取り違え、記事側の「親から来たか」の確かめで捨てられていた。つなぎから記事へ送るときは `toFrame()`（中括弧で包んだ関数）を使う。見出しの取り消し・やり直し（記事の画面）も同じ原因で直った。
 - 全画面（••• が出ている間）は、右上の ••• の左に「ページごとに表示」（本）と「ダークモード」（月）が出る（2026-12-20。2026-12-23 にどちらもへこみ＝オンに）。働きは、記事の縦長の道具バーと上の見出しの同じ名前のボタンと同じ。「ページごとに表示」は記事の画面のときだけ。
 
-- 見本と実記事はブログ一覧と同じ Journal 書体とフッターを使う。付録「要素の見本帳」は見本だけで表示し、実記事ではページ数にも含めない。
-- 書体欄で Journal、Noto、Zen を選べる。保存済みの書体は維持する。一覧は端末の標準の選択欄ではなく、ほかのボタンと同じ見た目の自前のもの（出っ張り＝選べる、へこみ＋色＋線＝選択中。矢印キー・Enter・Esc、外を押すと閉じる。あずま 2026-12-24）。
+- 見本と実記事はブログ一覧と同じフッターを使い、書体は JetBrains Mono＋Zen Kaku（2026-12-26 から）。付録「要素の見本帳」は見本だけで表示し、実記事ではページ数にも含めない。
+- 書体欄で JetBrains＋Zen（既定）、Atlas（Roboto Mono＋Zen）、Journal、Noto、Zen を選べる。保存済みの書体は維持する。一覧は端末の標準の選択欄ではなく、ほかのボタンと同じ見た目の自前のもの（出っ張り＝選べる、へこみ＋色＋線＝選択中。矢印キー・Enter・Esc、外を押すと閉じる。あずま 2026-12-24）。
 - 道具の面（上の見出し・サイドパネル・縦長の道具バー・選択中の道具バー・プロパティ・全画面のボタン）はニューモーフィズム（あずま 2026-12-22）。Editorial Studio だけで、単体の Color Studio と記事エディターは今まで通り。状態の決まり（あずま 2026-12-23）：**出っ張り＝押せる、へこみ＋色＋下の線＝オン・選択中、押している間もへこみ、平ら＝押せない、入力欄＝下線、選択欄＝出っ張り＋矢印**。色見本・ポスターは影なしで、選択中は枠（ポスターはチェックも）。色と影の正本は `src/neu.css`（`build_apps.py` が両方の CSS の `/*@neu*/` に入れる）。[見本](../../design-systems/visual-design/neumorphism/button-states-claude-2026-12-23.html)・検査 `scripts/test_neu_states.py`。
 - テーマは1つのボタン（出っ張り＝ライト、へこみ＝ダーク。絵は月、名前は「ダークモード」のまま。`aria-pressed`）。表示の切り替え3つは隣同士、リセットは離す。幅 680px 以下では見出しを2段にして、全部のボタンを画面の中に置く（2026-12-23）。
 - 縦長の道具バーの「閲覧」と「ページごとに表示」は別のボタン（記事エディターの設定 `splitView:true`。単体は今まで通り1つ）。

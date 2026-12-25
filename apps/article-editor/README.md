@@ -5,7 +5,7 @@
 ## モジュールとしての使い方（2026-12-10）
 
 - これが記事エディターの**正本**。ここだけを直す。Editorial Studio（`apps/editorial-studio/`）は `python scripts/build_apps.py` でこれを組み込んで作る（手で写さない）。
-- 単体で開くと Noe Shiftica Journal の見た目で動く。ヒーロー画像の読み込み欄あり。
+- 単体で開くと Noe Shiftica Journal の見た目（書体は JetBrains Mono＋Zen Kaku）で動く。ヒーロー画像の読み込み欄あり。
 - 表の部品は `plugins/table-fit/table-fit.js`（TableLayout 2.0）を、`<script data-plugin="table-fit">` の印の所へ組み立ての道具が埋める。印の中は手で直さない。
 - 外からつなぐ口：設定 `window.ARTICLE_EDITOR_CONFIG`（起動前に置く）と差し込み口 `window.ArticleEditor`（api 1.1）。形は `spec.json` の `module`。設計は `spec/ai/modular-apps.md` の 3。
 
@@ -124,7 +124,10 @@ claude.ai 以外で開いたときは、お気に入りはブラウザ内に保�
   - 残る違い：Zen の字は Noto より字の高さの約3%ぶん上に座っている（書体の作り）。CSS では Zen の字だけを下げられないので、そのまま。漢字は Noto より約3%大きく、カタカナは少し小さい（1つの倍率で平均を合わせたため）。
 - 大きさ（上の `ZEN_SIZE`）・行の高さ・余白・色は変えない（字間は下の「Zen の字間」だけ）。個別に編集した書体（要素の編集・Google Fonts の適用）は優先する。編集の道具の画面（`.ui`）の書体は変えない。
 - 状態は `layout.face`。履歴（取り消し・やり直し）・保存・お気に入り・書き出しの CSS（Zen の `@import` と別名の `@font-face` が付く）に載る。`face` の無い古いお気に入りは Original として当てる。保存した状態に `face` が無いときは設定 `typeface` の既定。
-- 単体と Editorial Studio の既定は Journal（欧文は JetBrains Mono）。Original と Zen も選べる。
+- **混植：JetBrains＋Zen（既定）と Atlas（あずま 2026-12-26 承認）**：和文はどちらも Zen Kaku Gothic New、欧文だけ JetBrains Mono／Roboto Mono。新しく開いたとき・リセットしたときは JetBrains＋Zen。Journal・Zen・Original も今までどおり選べ、保存済みの書体は変えない。
+  - 書体・太さ・大きさ・行の高さ・字間の正本は [`plugins/mixed-type`](../../plugins/mixed-type/README.md)（`tokens.json`、版つき）。余白・段組みは含まない。
+  - 欧文は埋め込みなので通信が要らない。漢字は Google Fonts の Zen を使うので、オフラインのときは Journal の書体で表示し、パネルに理由を出す。
+  - 大きさと行の高さは Journal と同じ。英数字は Journal と同じ幅で並ぶ。確認は `scripts/test_mixed_type.py`（記事の全要素を調べる）。
 - **Zen の字間（あずま 2026-12-21「トレーシングペーパーみたいに重ねてぴったり」、2026-12-23「副題のベタスペーシングが元の Noto と違う」）**：1字ずつ Original と同じ位置に来る。2026-12-24 に作り直した。
   - 前の方式の誤り：Zen Kaku Gothic New には字詰め（`palt`＝仮名と約物だけを1字ずつ詰める機能）が無いので、全部の字を同じだけ詰めて行の長さを合わせていた。長さは合うが、漢字（−0.083em）と欧文（−0.127em）が詰まりすぎ、句読点が空いた（+0.417em）。
   - 今の方式：仮名・約物・欧文は、送り幅・`palt`・`kern` を Noto Sans JP から写し、仮名と約物の形を Zen にした小さなフォント「AE Zen Text」（[`plugins/zen-text`](../../plugins/zen-text/README.md)、4つの太さで約 220KB、埋め込み）で並べる。`FACE_TRACK` で引くのは、漢字を `ZEN_SIZE` で大きくした分の送り幅だけ。元の字間は body で1回だけ px に決まって受け継がれるので、長さとして登録した `--ae-ls` で同じ受け継ぎ方にする。

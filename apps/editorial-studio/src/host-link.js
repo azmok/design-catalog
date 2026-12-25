@@ -37,7 +37,7 @@ function syncPanelButtons(){
 }
 // 記事側の書体プリセットと同期し、履歴・保存を共有する。
 // 選ぶ一覧は端末の標準の見た目を使わず、ほかのボタンと同じ見た目で出す（あずま 2026-12-24）。見出しの角や影に切られないよう body の直下に置く
-const FACES=[['journal','Journal','JetBrains Mono'],['original','Noto','Noto Sans JP'],['zen','Zen','Zen Kaku Gothic New']];
+const FACES=[['jetbrains-zen','JetBrains＋Zen','既定・Zen Kaku Gothic New'],['roboto-zen','Atlas','Roboto Mono＋Zen'],['journal','Journal','JetBrains Mono'],['original','Noto','Noto Sans JP'],['zen','Zen','Zen Kaku Gothic New']];
 const faceButton=$('article-face-toggle'),faceMenu=document.createElement('div');
 faceMenu.id='face-menu';faceMenu.className='neu-menu';faceMenu.hidden=true;faceMenu.setAttribute('role','listbox');faceMenu.setAttribute('aria-label','記事の書体');
 faceMenu.innerHTML=FACES.map(([k,n,d])=>'<button type="button" role="option" tabindex="-1" data-face="'+k+'"><b>'+n+'</b><small>'+d+'</small></button>').join('');
@@ -49,7 +49,7 @@ function syncFace(f){
  faceButton.textContent=face[1];faceButton.title='記事の書体';faceButton.setAttribute('aria-label','記事の書体：'+face[1]);
  for(const o of faceOptions)o.setAttribute('aria-selected',String(o.dataset.face===f));
 }
-syncFace('journal');
+syncFace('jetbrains-zen');
 function closeFaceMenu(refocus){
  if(faceMenu.hidden)return;
  faceMenu.hidden=true;faceButton.setAttribute('aria-expanded','false');faceMenuOff?.abort();faceMenuOff=null;if(refocus)faceButton.focus();
