@@ -81,9 +81,9 @@ AUDIT = r"""()=>{const out=[];const scope=':is(.site,.hero,.art,.related,.foot,.
  for(const el of document.querySelectorAll('body>'+scope+' *')){if(el.closest('.ui,svg,script,style,math'))continue;
   if(![...el.childNodes].some(n=>n.nodeType===3&&n.data.trim()))continue;const c=getComputedStyle(el);
   out.push({k:el.localName+'.'+(el.className||'')+'<'+(el.parentElement.className||el.parentElement.localName),w:+c.fontWeight,c:c.getPropertyValue('--ae-c').trim(),ae:parseFloat(c.getPropertyValue('--ae-ls'))||0,ls:parseFloat(c.letterSpacing)||0,fs:parseFloat(c.fontSize),fam:c.fontFamily.split(',')[0].replace(/"/g,''),lh:c.lineHeight})}return out}"""
-# 英数字だけの行の幅（書体・太さ・字間をその要素のまま）
-LATIN = r"""()=>['.hero h1','.hero hgroup p','.prose p:not(.lead)','.prose h2','.prose h3','.site nav a','.foot .brand','.hmeta dd'].map(s=>{const e=document.querySelector(s);if(!e)return null;
- const t=document.createElement('span');t.style.cssText='position:absolute;white-space:nowrap;visibility:hidden';t.textContent='Layered Atlas 2026';e.append(t);const w=t.getBoundingClientRect().width;t.remove();return [s,w]}).filter(Boolean)"""
+# 英数字だけの行の [実際の幅, JetBrains Mono の字幅 0.6em と字間から出した幅]（書体・太さ・字間をその要素のまま）
+LATIN = r"""()=>['.hero h1','.hero hgroup p','.prose p:not(.lead)','.prose h2','.prose h3','.site .mark','.site nav a','.spec dt','.foot .brand','.hmeta dd'].map(s=>{const e=document.querySelector(s);if(!e)return null;
+ const t=document.createElement('span');t.style.cssText='position:absolute;white-space:nowrap;visibility:hidden';t.textContent='Layered Atlas 2026';e.append(t);const w=t.getBoundingClientRect().width,c=getComputedStyle(t),x=t.textContent.length*(parseFloat(c.fontSize)*.6+(parseFloat(c.letterSpacing)||0));t.remove();return [s,[w,x]]}).filter(Boolean)"""
 
 # 文字の役割（tokens.json の roles）を、記事エディターの実際の表示から測る
 ROLES = r"""map=>Object.fromEntries(Object.entries(map).map(([k,s])=>{const e=document.querySelector(s);if(!e)return [k,null];const c=getComputedStyle(e),z=parseFloat(c.fontSize),n=(x,d=1e3)=>Math.round(x*d)/d;
@@ -102,6 +102,8 @@ def main():
             ctx, page, f, errors = openapp(b, 'article-editor', w, h)
             ok(f'{w} 新しく開くと JetBrains＋Zen', face(f) == 'jetbrains-zen', face(f))
             ready(f)
+            # 隠れているナビと検索も出してから測る（WebKit は表示していない要素の計算値を更新しない）
+            f.evaluate("()=>document.querySelectorAll('.site nav,.site search').forEach(e=>e.style.setProperty('display','block','important'))")
             pick(f, 'journal'); f.wait_for_timeout(120)
             jr, jl = f.evaluate(AUDIT), dict(f.evaluate(LATIN))
             for m in MIXES:
@@ -119,7 +121,10 @@ def main():
                 bad = {k: (got[k], v[SIZE_NAME[w]]) for k, v in TOKENS['roles'].items() if not got[k] or {**{x: v[x] for x in ('weight', 'style')}, **v[SIZE_NAME[w]]} != got[k]}
                 ok(f'{w} {m} 役割の値が tokens.json と同じ', len(got) > 15 and not bad, bad)
                 if m == 'jetbrains-zen':
-                    bad = {k: (v, lat.get(k)) for k, v in jl.items() if abs(v - lat.get(k, 0)) > max(.6, v * .004)}
+                    # 基準は計算値。JetBrains Mono が入っていない環境（CI）では Journal が代わりの書体で出るので、実測どうしは本物の書体のときだけ比べる
+                    bad = {k: (x, lat[k][0]) for k, (_, x) in jl.items() if not lat[k][0] or abs(x - lat[k][0]) > max(.6, x * .004)}
+                    if LIVE:
+                        bad.update({k + ' 実測': (v, lat[k][0]) for k, (v, _) in jl.items() if abs(v - lat[k][0]) > max(.6, v * .004)})
                     ok(f'{w} 英数字の幅が Journal と同じ', not bad, bad)
                 if SHOTS:
                     page.evaluate("()=>document.querySelectorAll('.ui').forEach(e=>e.style.visibility='hidden')")
@@ -156,7 +161,7 @@ def main():
         ctx, page, f, errors = openapp(b, 'article-editor', 820, 1180, offline=True)
         f.wait_for_function("()=>/読み込めない/.test(document.getElementById('ly-face-info').textContent)")
         fam = f.evaluate("getComputedStyle(document.querySelector('.prose p')).fontFamily")
-        ok('オフラインは Journal の書体で読める', fam.startswith('"JetBrains Mono"'), fam); ok('オフラインでも JS エラーなし', not errors, errors)
+        ok('オフラインは Journal の書体で読める', fam.replace('"', '').startswith('JetBrains Mono,'), fam); ok('オフラインでも JS エラーなし', not errors, errors)
         ctx.close()
         # 5. Editorial Studio：既定・一覧からの選択・同期・保存
         ctx, page, f, errors = openapp(b, 'editorial-studio', 1180, 820)
@@ -197,4 +202,5 @@ def finish(b):
     raise SystemExit(1 if fails else 0)
 
 
-main()
+if __name__ == '__main__':
+    main()
