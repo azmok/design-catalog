@@ -1,5 +1,13 @@
 # design-catalog
 
+## Textastic 用リンク（ローカル）
+
+Working Copy の最上位を Textastic に外部フォルダとして追加し、そこから開いて使う。GitHub 上では開けない。
+
+- **ai-brains**：[トップ](../ai-brains/README.md) · [全案件の進捗ボード](../ai-brains/project-map.html)
+- **noe-posts**：[トップ](../noe-posts/README.md)
+- **noe-shiftica**：[トップ](../noe-shiftica/README.md) · [リニューアル資料](../noe-shiftica/docs/renewal/README.md) · [行送りとグリッドの復習](../noe-shiftica/docs/renewal/typography/gpt-type-lab.html)
+
 ## Noe Shiftica 関連リンク
 
 | リポジトリ | ディレクトリ | 役割 |
