@@ -10,6 +10,7 @@
 - サイトの配色は Théâtre Duo のバリエーション 01 Riso Federal（紙 #F4F1EA・墨 #2F4472・主色 #F15060・副色 #3D5588）（2026-12-12 23:05）。02 Teal Fluoro・04 Emerald Coral・05 Bordeaux Cornflower・06 Mono Bleu もプリセットとして保存する（同 23:06）。
 - **2026-12-20 置き換え**：/blog・/dev（一覧と記事）の配色は、あずまの Color Studio のプリセット **indigo-yellow-duo**（Primary #37308E・Secondary #F7D700・Neutral Pure・Avant-garde 79%）。Riso Federal と「旧パレット（紫×黄）は使わない」は、ここで置き換え。プリセットは [`specs/palettes/indigo-yellow-duo.sgcs-presets.json`](../specs/palettes/indigo-yellow-duo.sgcs-presets.json)。LP など他のページは順に変える（あずま 2026-12-20）。
 - 2026-12-25 欧文は Helvetica 系を優先し、モノスペースも候補に残す。[用途別の候補と比較手順](../specs/README.md#typography)を参照。具体的な書体と配分は未確定。
+- 2026-12-26 リデザインと統合アプリの進行役を Gやん からクラやんへ交代（あずま。費用のため「一旦」）。Kit とリデザインは1つのアプリ [Website Studio](../../../apps/website-studio/README.md) にまとめる。最初に再現する造形は 09 の A〜G。採用案は未決定。
 
 ## 設計案（未確定の詳細）
 - Paper #FFFFFF / Ink #000000 / Primary #37308E / Secondary #F7D700 / Tertiary #FCEDA5 / Fourth #888CEB（添付スクショ由来。ローカル個別設定の完全復元は未確認）。

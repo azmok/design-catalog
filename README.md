@@ -37,6 +37,7 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 | [Color Studio](apps/color-studio/index.html) | 配色・面積・プレビュー |
 | [Editorial Studio](apps/editorial-studio/index.html) | 記事組版・配色の統合 |
 | [Flow Studio](apps/flow-studio/index.html) | 流体・文字・スクロール |
+| [Website Studio](apps/website-studio/index.html) | 造形・配色・文字を組み合わせて Noe のページで確かめる（試作） |
 
 ## あずま用サンプル（見本）
 
@@ -45,6 +46,7 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 | タイポグラフィ | [Type / Grid Lab](templates/type-grid-lab/index.html) |
 | 配色 | [Swiss Palette Engine](plugins/color-kit/swiss/index.html) · [面積検証](spec/human/color-distribution.html) |
 | 図形・レイアウト | [Form Kit](plugins/form-kit/index.html) · [Swiss Forms](plugins/form-kit/swiss/index.html) · [Swiss Layouts](templates/swiss-layouts/index.html) |
+| サイトの造形 | [Journal 7案（Website Studio）](apps/website-studio/index.html) · [Claude](https://claude.ai/artifact/SQVXGjaxYZZJSYZ6sdkdVX) |
 | ポスター | [Poster Atlas](spec/human/poster-studio/poster-atlas.html) |
 | 動き | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [Recursive Zoom](plugins/zoom-kit/index.html) |
 | UI・情報設計 | [ボタン状態](design-systems/visual-design/neumorphism/button-states-claude-2026-12-23.html) · [HTML設計マップ](spec/human/html-map.html) |
