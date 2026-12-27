@@ -231,6 +231,7 @@ def simulated(_):
                     real.hover()
                     if k == 'active':
                         t.p.mouse.down()
+                        real.evaluate('e=>e.blur()')  # 前の検査の輪が残らないように
                 got = real.evaluate(look)
                 if k == 'active':
                     t.p.mouse.up()
