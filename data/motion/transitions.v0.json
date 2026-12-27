@@ -109,5 +109,96 @@
       }
     ],
     "status": "review"
+  },
+  {
+    "id": "motion-trans-003",
+    "name": "題が広がる（中へ・外へ）",
+    "pillar": "motion",
+    "branch": "Transitions",
+    "granularity": "component",
+    "summary": "親から子へ移るとき、押した言葉がそのまま次のページの題に広がり、紙面は押した所から育つ。子から親へは、ちょうど逆。上のタブは動かさない。0.42 秒。",
+    "when": "押した先が、今の物の「中」にあるとき。一覧から1つを開く、入口から段へ入る、パンくずで上へ戻る。",
+    "why": "押した物と着いた先が、1つの物としてつながって見える。説明を読まなくても「これの中に入った」と分かり、戻る先も分かる。",
+    "avoid": "同じ段どうしの移動に使うこと。つなぐ物を2つ以上にすること。動いている間の操作を取りこぼすこと。動きを減らす設定を無視すること。動きだけで場所を伝えること（タブとパンくずを必ず置く）。",
+    "related": [
+      {
+        "id": "info-ia-009",
+        "relation": "part-of"
+      },
+      {
+        "id": "motion-trans-004",
+        "relation": "alternative"
+      },
+      {
+        "id": "motion-trans-002",
+        "relation": "alternative"
+      }
+    ],
+    "facets": {
+      "page_type": [
+        "docs",
+        "saas",
+        "media",
+        "portfolio"
+      ],
+      "interactive": true,
+      "tone": "productive",
+      "form": "structure",
+      "intent": "understand"
+    },
+    "references": [
+      {
+        "url": "plugins/page-nav/README.md",
+        "note": "部品の正本。ページをまたぐ View Transitions で動かす"
+      },
+      {
+        "url": "spec/ai/hierarchy-transitions.md",
+        "note": "決まり（AI 用）。関係と動きの対応表"
+      }
+    ],
+    "status": "review"
+  },
+  {
+    "id": "motion-trans-004",
+    "name": "横に滑る（隣へ）",
+    "pillar": "motion",
+    "branch": "Transitions",
+    "granularity": "component",
+    "summary": "同じ段のページへ移るとき、並び順の向きに紙面が横へ滑る。右にある物へ進むと右から入り、左へ戻ると左から入る。上のタブは動かさない。0.42 秒。",
+    "when": "タブなどで、同じ段の別のページへ移るとき。枝をまたぐときは、分かれた所の段の順で向きを決める。",
+    "why": "横の動きは「深さは変わっていない」を伝える。向きがタブの並びと合うので、どちらへ戻ればよいかも分かる。",
+    "avoid": "親子の移動に使うこと。並び順と逆の向きに動かすこと。順番に意味の無い、ばらばらのページの間で使うこと。",
+    "related": [
+      {
+        "id": "info-ia-009",
+        "relation": "part-of"
+      },
+      {
+        "id": "motion-trans-003",
+        "relation": "alternative"
+      }
+    ],
+    "facets": {
+      "page_type": [
+        "docs",
+        "saas",
+        "media"
+      ],
+      "interactive": true,
+      "tone": "productive",
+      "form": "structure",
+      "intent": "understand"
+    },
+    "references": [
+      {
+        "url": "plugins/page-nav/README.md",
+        "note": "部品の正本。ページをまたぐ View Transitions で動かす"
+      },
+      {
+        "url": "spec/ai/hierarchy-transitions.md",
+        "note": "決まり（AI 用）。関係と動きの対応表"
+      }
+    ],
+    "status": "review"
   }
 ]

@@ -41,6 +41,11 @@ PLUGIN_FILES = {
     'motif-kit': 'plugins/motif-kit/motif-kit.js',
     'movable-panel-css': 'plugins/movable-panel/movable-panel.css',
     'movable-panel': 'plugins/movable-panel/movable-panel.js',
+    'focus-view-css': 'plugins/focus-view/focus-view.css',
+    'focus-view': 'plugins/focus-view/focus-view.js',
+    'page-nav-css': 'plugins/page-nav/page-nav.css',
+    'page-nav': 'plugins/page-nav/page-nav.js',
+    'page-moves': 'plugins/page-nav/page-moves.js',
     'search-filter-css': 'plugins/search-filter/search-filter.css',
     'search-filter': 'plugins/search-filter/search-filter.js',
     # JSON の正本は、名前を付けて window.KitData に入れる
@@ -56,7 +61,7 @@ APPS = {
     'apps/article-editor/index.html': ['neu', 'mixed-type', 'zen-text', 'table-fit'],
     'apps/color-studio/index.html': ['neu', 'texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
     'apps/typography-studio/index.html': ['neu', 'neu-shadow', 'neu-parts', 'neu-kit', 'typography-kit'],
-    'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'movable-panel-css', 'movable-panel', 'data-swiss-chosen'],
+    'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'data-swiss-chosen'],
     'spec/human/azuma-defaults.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'data-azuma-defaults', 'data-swiss-chosen'],
     'apps/website-studio/index.html': ['color-core', 'color-engine', 'data-swiss-model', 'data-type-tokens', 'data-noe-indigo', 'data-noe-duo', 'motif-kit'],
 }

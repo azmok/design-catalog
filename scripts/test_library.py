@@ -286,17 +286,17 @@ def works(size):
         else:
             spot.dblclick()
         t.p.wait_for_timeout(300)
-        t.ok('', '2回押しても道具が隠れない', not t.p.locator('.lib-bar').is_visible() and t.p.locator('.focus-back').is_visible())
+        t.ok('', '2回押しても道具が隠れない', not t.p.locator('.pn-bar').is_visible() and t.p.locator('.focus-back').is_visible())
         press(t.p.locator('.focus-back button'))
         t.p.wait_for_timeout(300)
-        t.ok('', '道具が戻らない', t.p.locator('.lib-bar').is_visible() and not t.p.locator('.focus-back').is_visible())
+        t.ok('', '道具が戻らない', t.p.locator('.pn-bar').is_visible() and not t.p.locator('.focus-back').is_visible())
         t.at('component.toggle', '.neu-btn').first.dblclick()
-        t.ok('', 'ボタンの上なのに道具が隠れる', t.p.locator('.lib-bar').is_visible())
+        t.ok('', 'ボタンの上なのに道具が隠れる', t.p.locator('.pn-bar').is_visible())
         # 目次：節へ飛ぶと、下線がその項目へ移る
-        a = t.p.locator('.lib-toc a').nth(1)
+        a = t.p.locator('.pn-toc a').nth(1)
         press(a)
         t.p.wait_for_timeout(500)
-        t.ok('', '目次の印が移らない', a.get_attribute('aria-current') == 'location' and t.p.evaluate("Math.abs(document.querySelector('.lib-toc i').getBoundingClientRect().left-document.querySelector('.lib-toc [aria-current]').getBoundingClientRect().left)<2"))
+        t.ok('', '目次の印が移らない', a.get_attribute('aria-current') == 'location' and t.p.evaluate("Math.abs(document.querySelector('.pn-toc i').getBoundingClientRect().left-document.querySelector('.pn-toc [aria-current]').getBoundingClientRect().left)<2"))
         bad += t.close()
 
         for page, entry, opener in (('components/overlay.html', 'component.dialog', '.neu-btn'), ('elements/media.html', 'element.dialog', '.b')):
@@ -429,10 +429,10 @@ def moves(_):
     url = f'http://127.0.0.1:{server.server_port}/{lib.HUMAN}/'
     # 印（data-nav）が付いた瞬間を記録する。あとから見ると、重いページでは動きが先に終わっている
     log = """addEventListener('pagereveal',e=>{const h=document.documentElement,put=v=>{sessionStorage.moved=JSON.stringify(v)};put([false,'','']);
-      sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('library-nav')});
+      sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('page-nav')});
       new MutationObserver((_,o)=>{if(h.dataset.nav){put([!!e.viewTransition,h.dataset.nav,document.querySelector('[data-vt]')?.textContent.replace('.','')||'']);o.disconnect()}}).observe(h,{attributes:true,attributeFilter:['data-nav']})})"""
-    steps = [('.lib-doors a[href^="elements"]', 'down', '要素'), ('.lib-list a >> nth=1', 'down', '見出し h2–h6'), ('.lib-tabs a >> nth=3', 'next', ''), ('.lib-tabs a >> nth=1', 'prev', ''),
-             ('.lib-tabs a >> nth=3', 'next', ''), ('.lib-group h2 a >> nth=0', 'down', '操作'), ('.lib-crumb a >> nth=1', 'up', '操作'), ('.lib-tabs a >> nth=0', 'up', '部品')]
+    steps = [('.lib-doors a[href^="elements"]', 'down', '要素'), ('.lib-list a >> nth=1', 'down', '見出し h2–h6'), ('.pn-tabs a >> nth=3', 'next', ''), ('.pn-tabs a >> nth=1', 'prev', ''),
+             ('.pn-tabs a >> nth=3', 'next', ''), ('.lib-group h2 a >> nth=0', 'down', '操作'), ('.pn-crumb a >> nth=1', 'up', '操作'), ('.pn-tabs a >> nth=0', 'up', '部品')]
     bad = []
     with sync_playwright() as pw:
         b = engine(pw)

@@ -48,7 +48,8 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 | --- | --- |
 | 要素と部品の実物 | [Design Library](spec/human/library/index.html)（[Claude で開く](https://claude.ai/artifact/NXNq5viVaSF658cuGVmVMo)） · [要素](spec/human/library/elements/index.html) · [部品](spec/human/library/components/index.html) · [検索と絞り込み](spec/human/library/compositions/index.html) |
 | Design Library の移動と操作（検討用） | [タブ・目次・入力・画面遷移・動かせるパネルを切り替えて比べる](design-systems/visual-design/neumorphism/library-navigation-claude-2026-12-27.html)（[Claude で開く](https://claude.ai/artifact/C2tkcwXm82HgCV3KCrbPCz)） |
-| 既定の一覧・出発点 | [俺の既定](spec/human/azuma-defaults.html) · [新しいアプリの出発点](templates/neu-swiss-app/index.html) |
+| 既定の一覧・出発点 | [俺の既定](spec/human/azuma-defaults.html) · [新しいアプリの出発点](templates/neu-swiss-app/index.html) · [何ページもある HTML の出発点](templates/neu-swiss-pages/index.html) |
+| 階層の移動（中へ・外へ・隣へ） | [図入りの説明](spec/human/hierarchy-transitions.html) |
 | タイポグラフィ | [Type / Grid Lab](templates/type-grid-lab/index.html) |
 | 配色 | [Swiss Palette Engine](plugins/color-kit/swiss/index.html) · [面積検証](spec/human/color-distribution.html) |
 | 図形・レイアウト | [Form Kit](plugins/form-kit/index.html) · [Swiss Forms](plugins/form-kit/swiss/index.html) · [Swiss Layouts](templates/swiss-layouts/index.html) |

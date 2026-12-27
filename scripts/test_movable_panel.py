@@ -87,11 +87,37 @@ def run(browser, w, h):
     ok(f'{w} 横にはみ出す', page.evaluate('document.documentElement.scrollWidth') <= w)
 
 
+def pages(browser, w, h):
+    """何ページもある HTML の出発点：移動の動き・題のつながり・目次・道具を隠す・設定が次のページへ続く"""
+    page = browser.new_context(viewport=dict(width=w, height=h)).new_page()
+    page.on('pageerror', lambda e: fails.append(f'{w} pages JS エラー {e}'))
+    page.add_init_script("addEventListener('pagereveal',()=>{const h=document.documentElement;sessionStorage.moved='';new MutationObserver((_,o)=>{if(h.dataset.nav){sessionStorage.moved=h.dataset.nav+' '+(document.querySelector('[data-vt]')?.textContent||'');o.disconnect()}}).observe(h,{attributes:true})})")
+    page.goto(URL.replace('neu-swiss-app', 'neu-swiss-pages'))
+    page.locator('#set').click()
+    page.locator('[data-view=palette] [value=teal-fluoro]').click()
+    can = page.evaluate("'onpagereveal' in window")
+    for sel, want in (('.doors a >> nth=0', 'down 作品'), ('.doors a >> nth=1', 'down 作品 2'), ('.pn-crumb a >> nth=1', 'up 作品 2'), ('.pn-tabs a >> nth=2', 'next '), ('.pn-tabs a >> nth=0', 'up 記録')):
+        page.locator(sel).click()
+        page.wait_for_timeout(1100)
+        got = page.evaluate('sessionStorage.moved')
+        ok(f'{w} pages {sel} は {want!r} のはずが {got!r}', not can or got == want)
+        ok(f'{w} pages 横にはみ出す {sel}', page.evaluate('document.documentElement.scrollWidth') <= w)
+        ok(f'{w} pages 配色が次のページへ続かない', page.evaluate('document.documentElement.dataset.palette') == 'teal-fluoro')
+    page.locator('.site-page h1').dblclick()
+    page.wait_for_timeout(300)
+    ok(f'{w} pages ダブルクリックで道具が隠れない', not page.locator('.pn-bar').is_visible())
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(300)
+    ok(f'{w} pages Esc で道具が戻らない', page.locator('.pn-bar').is_visible())
+    page.context.close()
+
+
 with sync_playwright() as pw:
     opt = dict(executable_path=os.environ['CHROME']) if os.environ.get('CHROME') else {}
     b = getattr(pw, os.environ.get('BROWSER', 'chromium')).launch(**opt)
     for size in ((390, 800), (820, 1180), (1280, 860)):
         run(b, *size)
+        pages(b, *size)
     b.close()
-print('\n'.join(fails) if fails else '動かせるパネル：OK')
+print('\n'.join(fails) if fails else '動かせるパネル・ページの出発点：OK')
 sys.exit(bool(fails))

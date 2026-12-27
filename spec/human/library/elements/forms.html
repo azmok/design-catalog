@@ -14,29 +14,32 @@
 <link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
 <link rel="stylesheet" href="../../../../plugins/movable-panel/movable-panel.css">
 <link rel="stylesheet" href="../../../../plugins/focus-view/focus-view.css">
+<link rel="stylesheet" href="../../../../plugins/page-nav/page-nav.css">
 <link rel="stylesheet" href="../assets/library.css">
 <link rel="stylesheet" href="../assets/library-palettes.css">
 <link rel="stylesheet" href="../assets/simulated-states.css">
 <style>:root{--band:#5A1F3D;--or:#62A8E5}</style>
 <link rel="expect" href="#lib-end" blocking="render">
-<script>window.LIBRARY_PAGES=["index.html","foundations/index.html","elements/index.html","elements/text.html","elements/lists.html","elements/quote-code.html","elements/tables.html","elements/media.html","elements/forms.html","components/index.html","components/actions.html","components/input.html","components/containers.html","components/overlay.html","components/navigation.html","components/content.html","compositions/index.html"]</script>
-<script src="../assets/library-nav.js"></script>
+<script>window.PAGE_NAV={"root":"../","pages":["index.html","foundations/index.html","elements/index.html","elements/text.html","elements/lists.html","elements/quote-code.html","elements/tables.html","elements/media.html","elements/forms.html","components/index.html","components/actions.html","components/input.html","components/containers.html","components/overlay.html","components/navigation.html","components/content.html","compositions/index.html"]}</script>
+<script src="../assets/library-view.js"></script>
+<script src="../../../../plugins/page-nav/page-moves.js"></script>
 <script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
 <script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
 <script defer src="../../../../plugins/movable-panel/movable-panel.js"></script>
 <script defer src="../../../../plugins/focus-view/focus-view.js"></script>
+<script defer src="../../../../plugins/page-nav/page-nav.js"></script>
 <script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.js"></script>
 <script defer src="../assets/library.js"></script>
 </head>
 <body>
-<header class="ui neu-app lib-bar" data-focus-hide><div class="lib-tabs"><nav aria-label="ライブラリの段"><a href="../index.html" class="neu-btn">入口</a><a href="../foundations/index.html" class="neu-btn">基礎</a><a href="index.html" class="neu-btn" aria-current="true">要素</a><a href="../components/index.html" class="neu-btn">部品</a><a href="../compositions/index.html" class="neu-btn">構成と型</a></nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
-<nav class="lib-toc" aria-label="このページの目次"><i aria-hidden="true"></i><a href="#element-text-field">1行の入力</a><a href="#element-number">数の入力</a><a href="#element-textarea">長い文の入力</a><a href="#element-select">一覧から選ぶ</a><a href="#element-checkbox">チェック</a><a href="#element-radio">1つだけ選ぶ</a><a href="#element-range">範囲のつまみ</a><a href="#element-other-inputs">日付・色・ファイル</a><a href="#element-button">ボタン</a><a href="#element-fieldset">入力のまとまり</a><a href="#element-progress">進み具合</a><a href="#element-meter">量の目盛り</a><a href="#element-output">計算の結果</a></nav></header>
+<header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段"><a href="../index.html" class="neu-btn">入口</a><a href="../foundations/index.html" class="neu-btn">基礎</a><a href="index.html" class="neu-btn" aria-current="true">要素</a><a href="../components/index.html" class="neu-btn">部品</a><a href="../compositions/index.html" class="neu-btn">構成と型</a></nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
+<nav class="pn-toc" aria-label="このページの目次"><i aria-hidden="true"></i><a href="#element-text-field">1行の入力</a><a href="#element-number">数の入力</a><a href="#element-textarea">長い文の入力</a><a href="#element-select">一覧から選ぶ</a><a href="#element-checkbox">チェック</a><a href="#element-radio">1つだけ選ぶ</a><a href="#element-range">範囲のつまみ</a><a href="#element-other-inputs">日付・色・ファイル</a><a href="#element-button">ボタン</a><a href="#element-fieldset">入力のまとまり</a><a href="#element-progress">進み具合</a><a href="#element-meter">量の目盛り</a><a href="#element-output">計算の結果</a></nav></header>
 <aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="見た目の調整" data-movable="library-view" data-focus-hide hidden><fieldset class="neu-opts" data-view="palette"><legend class="neu-label">配色</legend><button type="button" class="neu-btn" value="" aria-pressed="true">段ごと</button><button type="button" class="neu-btn" value="riso-federal" aria-pressed="false"><i class="lib-sw" style="--a:#2F4472;--b:#F15060"></i>Riso Federal</button><button type="button" class="neu-btn" value="teal-fluoro" aria-pressed="false"><i class="lib-sw" style="--a:#004F54;--b:#FF48B0"></i>Teal Fluoro</button><button type="button" class="neu-btn" value="emerald-coral" aria-pressed="false"><i class="lib-sw" style="--a:#0B4D3C;--b:#FF6F5E"></i>Emerald Coral</button><button type="button" class="neu-btn" value="bordeaux-cornflower" aria-pressed="false"><i class="lib-sw" style="--a:#5A1F3D;--b:#62A8E5"></i>Bordeaux Cornflower</button><button type="button" class="neu-btn" value="mono-bleu" aria-pressed="false"><i class="lib-sw" style="--a:#24288A;--b:#5A5FD6"></i>Mono Bleu</button><button type="button" class="neu-btn" value="editorial" aria-pressed="false"><i class="lib-sw" style="--a:#075056;--b:#FF5B04"></i>Article Editor の既定</button></fieldset><fieldset class="neu-opts" data-view="size"><legend class="neu-label">文字の大きさ</legend><button type="button" class="neu-btn" value="small" aria-pressed="false">小</button><button type="button" class="neu-btn" value="" aria-pressed="true">中</button><button type="button" class="neu-btn" value="large" aria-pressed="false">大</button></fieldset><fieldset class="neu-opts" data-view="motion"><legend class="neu-label">ページの動き</legend><button type="button" class="neu-btn" value="slow" aria-pressed="false">ゆっくり</button><button type="button" class="neu-btn" value="" aria-pressed="true">ふつう</button><button type="button" class="neu-btn" value="off" aria-pressed="false">なし</button></fieldset>
 <div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div></aside>
-<div class="hero lib-hero"><div class="wrap g12"><nav class="lib-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span><a href="index.html">要素</a><span aria-hidden="true">›</span></nav><hgroup><h1>フォーム<span>.</span></h1><p>記事の中で使う入力。道具としての操作には「部品」を使う</p></hgroup></div></div>
+<div class="hero lib-hero"><div class="wrap g12"><nav class="pn-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span><a href="index.html">要素</a><span aria-hidden="true">›</span></nav><hgroup><h1 data-page-title>フォーム<span>.</span></h1><p>記事の中で使う入力。道具としての操作には「部品」を使う</p></hgroup></div></div>
 <main class="wrap g12 art lib-art">
 <div class="lib"><section class="entry" id="element-text-field" data-entry="element.text-field"><div class="prose"><h2>1行の入力</h2><p>名前・メール・検索語・パスワード</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>label + input</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi"><label for="tf-name">名前</label><input id="tf-name" type="text" autocomplete="off" placeholder="あずま"></div>
   <div class="fi"><label for="tf-mail">メール <span class="hint">公開されない</span></label><input id="tf-mail" type="email" autocomplete="off" required placeholder="name@example.com"></div>
@@ -49,7 +52,7 @@
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;tf-q&quot;&gt;検索&lt;/label&gt;&lt;input id=&quot;tf-q&quot; type=&quot;search&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;tf-pw&quot;&gt;パスワード&lt;/label&gt;&lt;input id=&quot;tf-pw&quot; type=&quot;password&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
 &lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
-<div class="compare wide"><div><p class="stage-name"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p><div class="stage prose" inert data-simulated>
+<div class="compare wide"><div><p class="stage-name"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p><div class="stage prose" data-page-nav-skip inert data-simulated>
 <form class="f">
   <div class="fi"><label for="tfs-a">ふつう</label><input id="tfs-a" value="文字"></div>
   <div class="fi"><label for="tfs-b">入力中</label><input id="tfs-b" value="文字" data-sim="focus"></div>
@@ -68,7 +71,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-number" data-entry="element.number"><div class="prose"><h2>数の入力</h2><p>数を打つか、± で1つずつ変える</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>input[type=number]</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi"><label for="nm-a">冊数</label><div class="num-step"><button type="button" data-step="-1" aria-label="冊数を減らす">−</button><input id="nm-a" type="number" min="1" max="9" value="1"><button type="button" data-step="1" aria-label="冊数を増やす">+</button></div></div>
   <div class="fi"><label for="nm-b">± なし</label><input id="nm-b" type="number" min="1" max="9" value="1"></div>
@@ -86,7 +89,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-textarea" data-entry="element.textarea"><div class="prose"><h2>長い文の入力</h2><p>2行以上の文</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>textarea</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi full"><label for="ta-a">本文</label><textarea id="ta-a" placeholder="感想や質問"></textarea></div>
 </form>
@@ -101,7 +104,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-select" data-entry="element.select"><div class="prose"><h2>一覧から選ぶ</h2><p>4つ以上から1つ選ぶ</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>select &gt; option, optgroup</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi"><label for="se-a">話題</label><select id="se-a"><optgroup label="記事"><option>見出し</option><option>グリッド</option></optgroup><optgroup label="その他"><option>色</option></optgroup></select></div>
   <div class="fi"><label for="se-b">無効</label><select id="se-b" disabled><option>選べない</option></select></div>
@@ -119,7 +122,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-checkbox" data-entry="element.checkbox"><div class="prose"><h2>チェック</h2><p>それぞれを、選ぶ・選ばない</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>input[type=checkbox]</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <fieldset><legend>通知</legend>
     <div class="opts"><label><input type="checkbox" checked>返信</label><label><input type="checkbox">新しい記事</label><label><input type="checkbox" disabled>無効</label></div>
@@ -140,7 +143,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-radio" data-entry="element.radio"><div class="prose"><h2>1つだけ選ぶ</h2><p>2〜4個を見比べて1つ選ぶ</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>input[type=radio]</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <fieldset><legend>役に立った？</legend>
     <div class="opts"><label><input type="radio" name="rd" checked>とても</label><label><input type="radio" name="rd">少し</label><label><input type="radio" name="rd">いいえ</label></div>
@@ -161,7 +164,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-range" data-entry="element.range"><div class="prose"><h2>範囲のつまみ</h2><p>だいたいの量を、動かして決める</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>input[type=range]</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi"><label for="rg-a">文字の大きさ</label><input id="rg-a" type="range" min="14" max="20" value="16"></div>
 </form>
@@ -176,7 +179,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-other-inputs" data-entry="element.other-inputs"><div class="prose"><h2>日付・色・ファイル</h2><p>OS の道具を開いて入れる</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>input[type=date], input[type=color], input[type=file]</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi"><label for="ot-d">日付</label><input id="ot-d" type="date" value="2026-12-27"></div>
   <div class="fi"><label for="ot-c">色</label><input id="ot-c" type="color" value="#075056"></div>
@@ -197,7 +200,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-button" data-entry="element.button"><div class="prose"><h2>ボタン</h2><p>その場で何かを実行する</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>button</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <div class="btns">
   <button class="b pri" type="button">送る</button>
   <button class="b" type="button">消す</button>
@@ -208,7 +211,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
   &lt;button class=&quot;b&quot; type=&quot;button&quot;&gt;消す&lt;/button&gt;
   &lt;button class=&quot;b&quot; type=&quot;button&quot; disabled&gt;無効&lt;/button&gt;
 &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
-<div class="compare wide"><div><p class="stage-name"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p><div class="stage prose" inert data-simulated>
+<div class="compare wide"><div><p class="stage-name"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p><div class="stage prose" data-page-nav-skip inert data-simulated>
 <div class="btns">
   <button class="b" type="button">ふつう</button>
   <button class="b" type="button" data-sim="hover">重ねた</button>
@@ -226,7 +229,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-fieldset" data-entry="element.fieldset"><div class="prose"><h2>入力のまとまり</h2><p>関係する入力を、1つの問いにまとめる</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>fieldset &gt; legend</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <fieldset><legend>届け先</legend>
     <div class="fi"><label for="fs-a">郵便番号</label><input id="fs-a" inputmode="numeric"></div>
@@ -250,7 +253,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-progress" data-entry="element.progress"><div class="prose"><h2>進み具合</h2><p>終わりのある作業が、どこまで進んだか</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>progress</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi"><label for="pg-a">読み込み 60%</label><progress class="p" id="pg-a" max="100" value="60">60%</progress></div>
 </form>
@@ -265,7 +268,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-meter" data-entry="element.meter"><div class="prose"><h2>量の目盛り</h2><p>決まった範囲の中の、今の量</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>meter</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi"><label for="mt-a">難しさ 5 / 10</label><meter id="mt-a" min="0" max="10" low="3" high="7" optimum="2" value="5">5 / 10</meter></div>
 </form>
@@ -280,7 +283,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js
 design-systems/visual-design/swiss-design/default/swiss-elements.css
 design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section>
 <section class="entry" id="element-output" data-entry="element.output"><div class="prose"><h2>計算の結果</h2><p>操作の結果の値を、その場に出す</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>output</code></li></ul></div>
-<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <form class="f">
   <div class="fi"><label for="op-a">幅 <output for="op-a">16</output> px</label><input id="op-a" type="range" min="14" max="20" value="16" oninput="this.previousElementSibling.querySelector('output').value=this.value"></div>
 </form>
