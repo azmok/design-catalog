@@ -16,6 +16,7 @@ Status: **work in progress / design exploration** (2026-12-12 JST).
 Noe Shiftica の LP とブログ一覧を Swiss Editorial × Computational Design × Scrollytelling で再設計するための共同作業拠点。Gやん・クラやん・あずまが継続更新する。公開サイトへの実装はまだ承認・実施していない。
 
 ## 入口
+- [Journal アートディレクション画像ギャラリー（63枚・11系統）](https://github.com/azmok/ai-brains/blob/main/projects/noe-shiftica/design-map/art-direction-gallery/index.html) — 閲覧用画像とHTMLを分離。原本はDrive、ギャラリーはprivate ai-brainsに一元保存（要アクセス権）。Working Copyでai-brainsをPullし、Textasticで `projects/noe-shiftica/design-map/art-direction-gallery/index.html` を開く。[保存・更新手順](https://github.com/azmok/ai-brains/blob/main/projects/noe-shiftica/design-map/art-direction-gallery/README.md)。
 - [決定事項](handoff/decisions.md)
 - [次の作業](handoff/tasks.md)
 - [2026-12-12 会話アーカイブ（暫定HTML）](handoff/conversations/2026-12-12/index.html)
