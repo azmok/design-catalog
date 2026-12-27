@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ja" data-palette="riso-federal" data-toc="line" data-field="well" data-down="morph"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja" data-palette="riso-federal" data-toc="pill" data-field="well" data-down="zoom"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design Library の移動と操作（検討用）</title>
 <meta name="claude:search" content="Design Library の移動・入力・絞り込み・画面遷移の見せ方を、切り替えながら比べる検討用の見本。上に凹凸のタブと平らな目次、右または下に見た目の調整がある。ニューモーフィズムとスイスデザイン。">
 <!-- 検討用の見本。クラやん（claude-chat）2026-12-27・design-catalog/018。Design Library の本体ではない。
      中身の名前・説明・件数は spec/human/library/index.html から写した（2026-12-27 時点）。色と影は plugins/neu-kit。
+     最初の設定は、あずまの決定（2026-12-27 23:20）：入力欄はへこみ・目次の印は楕円・子へは奥へ寄る。ほかの案も見比べ用に残してある。
      動きの見本なので、端末の「動きの軽減」にかかわらず、押したときだけ動く（spec/ai/motion-demo-spec.md）。自動では動かない -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -181,7 +182,7 @@ const sw=(a,b)=>`<span class="sw" style="--a:${a};--b:${b}"></span>`;
 const C=[['palette','配色',DATA.palettes.map(([v,t,a,b])=>[v,t,sw(a,b)])],['theme','明るさ',[['','端末'],['light','明るい'],['dark','暗い']]],
  ['toc','目次の「いまここ」',[['line','下線'],['pill','楕円']]],['field','入力欄',[['well','へこみ'],['both','へこみ＋下線'],['line','今のまま']]],
  ['down','子へ入る動き',[['morph','題が広がる'],['zoom','奥へ寄る']]],['speed','動きの速さ',[['900','ゆっくり'],['420','ふつう'],['240','速い']]],['size','文字の大きさ',[['14','小'],['15','中'],['17','大']]]];
-const S={palette:'riso-federal',theme:'',toc:'line',field:'well',down:'morph',speed:'420',size:'15'};
+const S={palette:'riso-federal',theme:'',toc:'pill',field:'well',down:'zoom',speed:'420',size:'15'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('library-nav-sample')||'{}'))}catch{}
 function apply(){for(const k of['palette','toc','field','down'])S[k]?root.dataset[k]=S[k]:delete root.dataset[k];
   if(S.theme)root.dataset.theme=S.theme;
