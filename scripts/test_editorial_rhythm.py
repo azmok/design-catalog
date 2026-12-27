@@ -86,8 +86,10 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     assert state()['div'] == 4 and state()['mode'] == 'auto'
     # Exercise native input paths before setting precise values.
     if touch:
+        ev("setTab('grid')")
         f.locator('#rh-base').tap()
         f.locator('#rh-base').tap()
+        ev("setTab('lay')")
     else:
         f.locator('#rh-size-range').press('ArrowRight')
     field('size', 16)

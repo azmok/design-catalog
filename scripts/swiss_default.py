@@ -48,6 +48,10 @@ def css_parts(s):
     return parts
 
 
+# DEF のうち、編集の画面だけで使う項目（#017）。読むページには出さない
+EDIT_ONLY = ",bl:false,blP:true,blH:true,mod:'page',ov:{}"
+
+
 def defaults(s):
     """const DEF={...}; を JSON にする（キーに引用符を足し、' を " に）"""
     src = one(r'\nconst DEF=(\{primary:[^\n]+\});', s, 'const DEF')
@@ -60,6 +64,21 @@ def palette_css(s, D):
     tpl = one(r'\nconst grVal=h=>`([^`]+)`;', s, 'const grVal')
     gr = tpl.replace('${h}', 'var(--band)')
     return (':root{--band:%s;--or:%s;--gr:%s}' % (D['primary'], D['accent'], gr)), gr
+
+
+# 読むページの縦の吸着（上端だけ）。もとは Article Editor の snapSections。編集の側は #017（2026-12-27）で文字の基準線・要素ごとの設定が付いたので、
+# 読むページの動きを変えないよう、軽い版をここに置く
+SNAP = r'''function snapSections(){
+  const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3'+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':''))];
+  /* 吸着をやり直すあいだ画面が動かないように（クラやん 2026-12-08）：画面の上から3割の所の要素の位置を覚えて戻す。ブラウザのスクロール固定（overflow-anchor）はこの間だけ止める */
+  const de=document.documentElement,at=document.elementFromPoint(innerWidth/2,innerHeight*.3),an=at?{el:at,y:at.getBoundingClientRect().top}:null;de.style.overflowAnchor='none';
+  for(const e of snapped.keys())e.style.marginTop=snapped.get(e);
+  snapped.clear();
+  if(S.pg.snap&&!disabledGrid()){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;snapped.set(e,e.style.marginTop);e.style.marginTop=(m+B-rem)+'px'}}}
+  if(an&&an.el.isConnected){const d=an.el.getBoundingClientRect().top-an.y;if(Math.abs(d)>.5)scrollBy(0,d)}requestAnimationFrame(()=>{de.style.overflowAnchor=''});
+  
+}
+const snapLater=()=>{clearTimeout(snapLater.k);snapLater.k=setTimeout(snapSections,90)};'''
 
 
 def js_source(s, def_src):
@@ -79,10 +98,7 @@ const snapped=new Map(),disabledGrid=()=>false;
 %s
 window.swissTypeRefresh=snapLater;
 addEventListener('load',snapLater);
-}""" % (def_src, one(r'\n(const r2=[^\n]+;)', s, 'const r2'),
-        one(r'\n(function snapSections\(\).*?const snapLater=[^\n]+;)', s, 'snapSections'))
-    # 読むページには、編集の画面・グリッドの重ね・選択の枠が無い
-    init = init.replace('&&!inUI(at)', '').replace('pgRender();drawHL();', '')
+}""" % (def_src.replace(EDIT_ONLY, ''), one(r'\n(const r2=[^\n]+;)', s, 'const r2'), SNAP)
     pieces = [
         ('1. 既定値と縦の吸着（Article Editor の DEF・snapSections）', init),
         ('2. 図の幅（figures）', inner('script', r'>(?=\s*/\* ---------- figures:)', s, 'figures の script')),
