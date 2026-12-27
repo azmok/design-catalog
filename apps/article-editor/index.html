@@ -2483,7 +2483,9 @@ function measuredLines(el){
   const ys=[];
   for(const {span,part,line} of markers){
    const pos=rects(part)[0];
-   if(!pos||Math.abs(pos.top-line.top)>.6||Math.abs(pos.width-line.width)>.6)return [];
+   // 行末の空白は、元の行では幅に入らず、印を挟むと入る（「英単語 ／和文」で折れる行）。その分だけ広いのは許す
+   const wider=pos?pos.width-line.width:0;
+   if(!pos||Math.abs(pos.top-line.top)>.6||wider<-.6||wider>.6+(/\s$/.test(part.data)?fs:0))return [];
    const y=span.getBoundingClientRect().top-base.top+rect.top;
    if(!ys.some(p=>Math.abs(p-y)<.5))ys.push(y);
   }
