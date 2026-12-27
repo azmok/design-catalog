@@ -2,7 +2,7 @@
 # - python scripts/build_apps.py --check：apps/ の印の中と apps/editorial-studio/index.html が正本どおりか（標準の Python だけで動く）
 # - python scripts/validate.py：data/ が schema/ に合うか（jsonschema が要る。uv で入れる。pip は使わない）
 # - python scripts/check_stray_files.py：キャッシュ（__pycache__・.pyc）や .DS_Store などが入っていないか（クラやん 2026-12-12）
-# - python scripts/build_project_map.py --check と test_build_project_map.py：project-map.html が進み具合の正本どおりか（クラやん 2026-12-13）
+# - python scripts/test_build_overview.py：全体像（overview.html）の集計で、工程と項目を1回ずつ数えているか（クラやん 2026-12-28）
 # - python scripts/build_library.py と test_library.py --static：Design Library の台帳・リンク・件数（クラやん 2026-12-27）
 name: build-check
 on:
@@ -29,5 +29,5 @@ jobs:
         run: uv run --no-project --python 3.12 --with jsonschema python scripts/build_library.py && python3 -B scripts/test_library.py --static
       - name: 入れてはいけないファイルが無いか（check_stray_files.py）
         run: python3 scripts/check_stray_files.py
-      - name: Project Map が正本どおりか（build_project_map.py --check）
-        run: python3 -B scripts/build_project_map.py --check && python3 -B scripts/test_build_project_map.py
+      - name: 全体像の集計（test_build_overview.py）
+        run: python3 -B scripts/test_build_overview.py

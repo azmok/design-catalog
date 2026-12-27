@@ -23,7 +23,7 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 
 ## デザイン体系
 
-**[情報と視覚の共通原則 5＋1](spec/human/gpt-design-principles.html)** · [全体像](spec/human/overview.html) · [このリポジトリの Project Map](project-map.html)
+**[情報と視覚の共通原則 5＋1](spec/human/gpt-design-principles.html)** · [全体像](spec/human/overview.html)
 
 | 領域 | 分類 |
 | --- | --- |

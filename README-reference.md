@@ -4,7 +4,7 @@
 
 ## 情報デザイン × 視覚デザイン　5＋1（正式採用）
 
-**[原則を図と実例で読む](spec/human/gpt-design-principles.html)**　｜　[進捗ボード](project-map.html#catalog)　｜　[AI向けの設計指針](spec/ai/design-strategy.md)　｜　[初回の調査要約](spec/human/progress/2026-12-24-gpt-design-principles.html)
+**[原則を図と実例で読む](spec/human/gpt-design-principles.html)**　｜　[進捗ボード（Layered Atlas）](https://github.com/azmok/ai-brains/blob/main/layered-atlas.html)　｜　[AI向けの設計指針](spec/ai/design-strategy.md)　｜　[初回の調査要約](spec/human/progress/2026-12-24-gpt-design-principles.html)
 
 **情報**で何をどう判断してほしいかを決め、**視覚**で読む順序と関係が伝わるようにする。前提を先に伝える、重要なことを先に見せる、違いを区別する、読めて操作できるようにする、判断材料をその場に置く。操作があれば、結果と戻り方・直し方まで伝える。
 
@@ -17,7 +17,6 @@
 | 見たい範囲 | 進捗ファイル | 分かること |
 | --- | --- | --- |
 | 全プロジェクト | [Layered Atlas（ai-brains・要アクセス権）](https://github.com/azmok/ai-brains/blob/main/layered-atlas.html) | リポジトリをまたぐ案件と担当 |
-| このリポジトリ | [Project Map](project-map.html) | Design Catalog・Flow Studio・Editorial Studio・Noe Shiftica の工程 |
 | デザイン領域・分類 | [情報と視覚の全体像](spec/human/overview.html) · [進捗データ](spec/ai/progress.json) | 領域ごとの進み具合と登録件数 |
 | Dynamic の調査 | [日付別の記録](spec/human/progress/) · [仮分類の検証](spec/human/progress/2026-12-18-motion.html) · [当初の計画](spec/ai/motion-catalog-plan.md) | 分類の検証とデモ制作を分けて確認 |
 | 個別の見本 | [B11 波](spec/human/motion/modular-wave.html#b11) · [E04 現在地](spec/human/motion/modular-wave.html#e04) · [C03 押下](spec/human/motion/modular-wave.html#c03) · [仕様](spec/ai/motion-demo-spec.md) | 時間、スクロール、押下と実行の違い |
@@ -44,17 +43,16 @@ Shared time facet: **Static / Temporal**. Existing pillar keys encode domain × 
 
 - AI別スキルと導入方法：[`skills/information-visual-design/`](skills/information-visual-design/)（ChatGPT / Claude / Gemini、Gやん独立案）
 
-- [HTML設計マップ](spec/human/html-map.html) · [用途別の実装キット](spec/ai/html-routes.json) · [このリポジトリの進捗](project-map.html)（全体は ai-brains のルートの `layered-atlas.html`）
+- [HTML設計マップ](spec/human/html-map.html) · [用途別の実装キット](spec/ai/html-routes.json) · [進捗（Layered Atlas）](https://github.com/azmok/ai-brains/blob/main/layered-atlas.html)
 
-### Project Map の更新
+### 進捗の更新
 
-- 情報デザイン（info・flow）と視覚デザイン（visual・motion）は、各領域のカードで個別に開ける。工程は `phases` の `pillar` を `spec/ai/taxonomy.json` の分類から領域に対応付けて集計する。共通工程は `pillar` を省略して1回だけ数える。
+- 工程は `phases` の `pillar` を `spec/ai/taxonomy.json` の分類から領域に対応付けて集計する。共通工程は `pillar` を省略して1回だけ数える。
 - 進捗を変えたら `phases` の状態と担当、`map.projects` の catalog にある `domains` の現在地・次の判断・担当・関連資料を更新する。登録件数は `data/` から集計する。関連する試作や資料は工程の件数に含めない。
 
-- [design-catalog の4案件の現在地と計画](project-map.html) は単体で開ける。案件名で開閉し、工程を選ぶと担当や確認点を読める。ほかのリポジトリを含む全体は ai-brains のルートの `layered-atlas.html`（同じ正本から作る。2026-12-28 あずまの決定）。
+- 案件の現在地と計画は、ai-brains のルートの [Layered Atlas](https://github.com/azmok/ai-brains/blob/main/layered-atlas.html) で見る（2026-12-28 あずまの決定）。
 - 新しい案件では着手前に目的・工程・担当・完了条件・次の判断を記録する。全体の工程表が確認できない間は「計画書なし」と表示し、タスクや提案と区別する。
 - 案件の中身（役目・現在地・次の一手・工程）の正本は `spec/ai/progress.json` の `map`。件数や工程は `spec/ai/progress.json` の `phases`、`data/info/`、`apps/flow-studio/plan.json` から数える。最新のPR・レビュー・引き継ぎに合わせて `map` を直す（道具と型には中身を書かない）。
-- `python scripts/build_project_map.py` で再生成し、`python scripts/build_project_map.py --check` と表示確認を行う。生成したHTMLも同時にコミットする。PR の build-check も同じ確認をする。
 - 全体（ai-brains の `layered-atlas.html`）は、マージのあと3時間以内に自動で作り直される。
 
 ## 検証
@@ -95,7 +93,7 @@ uv run --with jsonschema python scripts/validate.py
 | 2026-12-13 | Swiss Default の比較表 | AI 用カードだけで作った「3つの案」の比較表。`head-lite.html`＋`table-fit.html`＋`figures.html` を貼った形（画面写真：`templates/swiss-default/screens/`） | [比較表の見本](templates/swiss-default/example-compare.html) | — |
 | 2026-12-13 | Swiss Default（人間用） | 固定する所・変えてよい所・情報の手順・使い方・配色の選び方 | [人間用カード](spec/human/swiss-default.html) | — |
 | 2026-12-13 | Design Strategy | Swiss Default。目的と2領域の関係図、書き出しと進捗表示のA/B比較 | [設計書と見本](spec/human/design-strategy.html) | — |
-| 2026-12-13 | Project Map / Workspace | design-catalog の4案件の計画・現在地・次の作業・関係図（全体は ai-brains の Layered Atlas） | [進捗マップ](project-map.html) | — |
+| 2026-12-13 | Project Map / Workspace | design-catalog の4案件の計画・現在地・次の作業・関係図（全体は ai-brains の Layered Atlas） | 2026-12-28 に Layered Atlas へまとめて削除 | — |
 | 2026-12-13 | HTML設計マップ | 7用途から設計・実装・検証へ | [設計マップ](spec/human/html-map.html) | — |
 | 2026-12-13 | Development Plan | 進捗の型と実例 | [見本](templates/development-plan/index.html)・[Flow Studio](apps/flow-studio/plan.html) | — |
 | 2026-12-13 | Flow Studio v0.4 | 6章の文字・背景と二層流体 | [6章版](apps/flow-studio/index.html)・[GPU実験版](apps/flow-studio/gpu.html)・[CPU版](apps/flow-studio/cpu.html) | — |

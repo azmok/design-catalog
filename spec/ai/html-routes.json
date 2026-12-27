@@ -21,7 +21,7 @@
       "when": "並行する作業と依存関係をひと目で見たい。",
       "how": "案件ごとに過去・現在・次をそろえ、依存関係を別の図にする。",
       "check": "待機中を明記し、ピンチ以外でも詳細を開けるようにする。",
-      "files": {"情報設計": "design-systems/information-design/components/project-map/spec.md", "視覚設計": "design-systems/visual-design/chat-native-maps/README.md", "基本形": "templates/project-map/index.html", "操作例": "project-map.html"}
+      "files": {"情報設計": "design-systems/information-design/components/project-map/spec.md", "視覚設計": "design-systems/visual-design/chat-native-maps/README.md", "基本形": "templates/project-map/index.html"}
     },
     "report": {
       "title": "作業結果を報告する", "kit": "Intelligent Report",
