@@ -291,5 +291,55 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "info-ia-009",
+    "name": "いまいる場所の2段（段のタブ＋このページの目次）",
+    "pillar": "info",
+    "branch": "Information Architecture",
+    "granularity": "component",
+    "summary": "上に2段を固定する。1段目は、ページを替える段のタブ。2段目は、同じページの中の目次。タブは凹凸、目次は平らにして、別の働きだと見せる。読んでいる節へ下線が移る。",
+    "when": "2段以上の階層があり、1ページも長いとき。見本帳・仕様書・設定・ドキュメント。",
+    "why": "「どのページにいるか」と「ページのどこを読んでいるか」は別の問い。同じ見た目にすると、押したときにページが替わるのか、下へ送られるのかが分からない。",
+    "avoid": "ページが1つだけのとき（目次だけにする）。2段とも同じ凹凸にすること。目次の印を、大きな塗りで動かすこと（タブより目立ち、動きがうるさい）。段が8つ以上のとき（タブに並べない）。",
+    "related": [
+      {
+        "id": "info-ia-004",
+        "relation": "next"
+      },
+      {
+        "id": "info-ia-001",
+        "relation": "alternative"
+      },
+      {
+        "id": "motion-trans-003",
+        "relation": "next"
+      },
+      {
+        "id": "motion-trans-004",
+        "relation": "next"
+      }
+    ],
+    "facets": {
+      "page_type": [
+        "docs",
+        "saas",
+        "report"
+      ],
+      "interactive": true,
+      "tone": "productive",
+      "intent": "act"
+    },
+    "references": [
+      {
+        "url": "spec/human/library/index.html",
+        "note": "実物。部品は plugins/page-nav（クラやん 2026-12-28）"
+      },
+      {
+        "url": "spec/ai/hierarchy-transitions.md",
+        "note": "決まり（AI 用）。人間用は spec/human/hierarchy-transitions.html"
+      }
+    ],
+    "status": "review"
   }
 ]

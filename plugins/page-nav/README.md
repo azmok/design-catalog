@@ -1,0 +1,36 @@
+# ページの移動（page-nav）
+
+段のタブ・このページの目次・パンくず・ページの間の動き。「今どこにいて、押したらどこへ行くか」を、位置と動きの両方で伝える。クラやん（claude-chat）・2026-12-28。あずまの既定。
+決まりは [階層の移動](../../spec/ai/hierarchy-transitions.md)（UI の原則 UI13）。
+
+- 実際に使っている所：[Design Library](../../spec/human/library/index.html)。写して始める：[templates/neu-swiss-pages](../../templates/neu-swiss-pages/index.html)
+
+| ファイル | 中身 | 読み方 |
+|---|---|---|
+| `page-nav.css` | 見た目と、動きの形 | neu-kit の CSS のあと |
+| `page-moves.js` | 中へ・外へ・隣への見分けと、題のつながり | `<head>` で、`defer` を付けない（最初の描画の前に要る） |
+| `page-nav.js` | 目次の下線の追従 | `defer` |
+
+## 骨組み
+
+```html
+<script>window.PAGE_NAV={root:'../',pages:['index.html','work/index.html','work/one.html','notes/index.html']}</script>
+<script src="…/page-moves.js"></script>
+…
+<header class="neu-app pn-bar" data-focus-hide>
+  <div class="pn-tabs"><nav aria-label="段"><a class="neu-btn" href="../index.html">入口</a><a class="neu-btn" href="index.html" aria-current="page">作品</a></nav></div>
+  <nav class="pn-toc" aria-label="このページの目次"><i aria-hidden="true"></i><a href="#a">節の名前</a></nav>
+</header>
+<nav class="pn-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span></nav>
+<h1 data-page-title>作品</h1>
+```
+
+- 今いる段のタブは、そのページなら `aria-current="page"`、その下のページなら `aria-current="true"`。
+- `pages` は全部のページ。木は置き場所から作る：`index.html` → `<フォルダ>/index.html` → `<フォルダ>/<名前>.html`。並びが、同じ段の左右の順になる。
+- カードのように丸ごと押せるリンクでは、中の見出し・`<b>`・`<strong>` だけが次の題につながる。別の言葉にしたいときは `data-nav-title` を付ける。
+- 見本など、押しても移動の印にしたくない所は `data-page-nav-skip`。
+- 1ページのアプリでは `PageMoves.run('down', 中身を替える関数, {from: 押した要素, to: () => 題の要素})`。中身は、動きが無くても必ず替わる。
+- 動いている間に押された物は、動きを終わらせてから押し直すので、取りこぼさない。
+- ページをまたぐ動きは、`http(s)://` で開いたときだけ出る。`file://`・未対応のブラウザ・「動きを減らす」設定では、ふつうに切り替わる。
+
+検査：`python scripts/test_library.py`。未確認：iPad・iPhone の実機。

@@ -11,6 +11,7 @@ on:
       - 'plugins/search-filter/**'
       - 'plugins/movable-panel/**'
       - 'plugins/focus-view/**'
+      - 'plugins/page-nav/**'
       - 'templates/**'
       - 'scripts/build_library.py'
       - 'scripts/test_library.py'

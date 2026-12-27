@@ -13,28 +13,31 @@
 <link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
 <link rel="stylesheet" href="../../../../plugins/movable-panel/movable-panel.css">
 <link rel="stylesheet" href="../../../../plugins/focus-view/focus-view.css">
+<link rel="stylesheet" href="../../../../plugins/page-nav/page-nav.css">
 <link rel="stylesheet" href="../assets/library.css">
 <link rel="stylesheet" href="../assets/library-palettes.css">
 <link rel="stylesheet" href="../assets/simulated-states.css">
 <style>:root{--band:#0B4D3C;--or:#FF6F5E}</style>
 <link rel="expect" href="#lib-end" blocking="render">
-<script>window.LIBRARY_PAGES=["index.html","foundations/index.html","elements/index.html","elements/text.html","elements/lists.html","elements/quote-code.html","elements/tables.html","elements/media.html","elements/forms.html","components/index.html","components/actions.html","components/input.html","components/containers.html","components/overlay.html","components/navigation.html","components/content.html","compositions/index.html"]</script>
-<script src="../assets/library-nav.js"></script>
+<script>window.PAGE_NAV={"root":"../","pages":["index.html","foundations/index.html","elements/index.html","elements/text.html","elements/lists.html","elements/quote-code.html","elements/tables.html","elements/media.html","elements/forms.html","components/index.html","components/actions.html","components/input.html","components/containers.html","components/overlay.html","components/navigation.html","components/content.html","compositions/index.html"]}</script>
+<script src="../assets/library-view.js"></script>
+<script src="../../../../plugins/page-nav/page-moves.js"></script>
 <script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
 <script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
 <script defer src="../../../../plugins/movable-panel/movable-panel.js"></script>
 <script defer src="../../../../plugins/focus-view/focus-view.js"></script>
+<script defer src="../../../../plugins/page-nav/page-nav.js"></script>
 <script defer src="../assets/library.js"></script>
 </head>
 <body>
-<header class="ui neu-app lib-bar" data-focus-hide><div class="lib-tabs"><nav aria-label="ライブラリの段"><a href="../index.html" class="neu-btn">入口</a><a href="../foundations/index.html" class="neu-btn">基礎</a><a href="../elements/index.html" class="neu-btn">要素</a><a href="index.html" class="neu-btn" aria-current="true">部品</a><a href="../compositions/index.html" class="neu-btn">構成と型</a></nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
-<nav class="lib-toc" aria-label="このページの目次"><i aria-hidden="true"></i><a href="#component-bar">上のバー</a><a href="#component-panel">道具のパネル</a><a href="#component-sheet">紙面</a><a href="#component-card">カード</a></nav></header>
+<header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段"><a href="../index.html" class="neu-btn">入口</a><a href="../foundations/index.html" class="neu-btn">基礎</a><a href="../elements/index.html" class="neu-btn">要素</a><a href="index.html" class="neu-btn" aria-current="true">部品</a><a href="../compositions/index.html" class="neu-btn">構成と型</a></nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
+<nav class="pn-toc" aria-label="このページの目次"><i aria-hidden="true"></i><a href="#component-bar">上のバー</a><a href="#component-panel">道具のパネル</a><a href="#component-sheet">紙面</a><a href="#component-card">カード</a></nav></header>
 <aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="見た目の調整" data-movable="library-view" data-focus-hide hidden><fieldset class="neu-opts" data-view="palette"><legend class="neu-label">配色</legend><button type="button" class="neu-btn" value="" aria-pressed="true">段ごと</button><button type="button" class="neu-btn" value="riso-federal" aria-pressed="false"><i class="lib-sw" style="--a:#2F4472;--b:#F15060"></i>Riso Federal</button><button type="button" class="neu-btn" value="teal-fluoro" aria-pressed="false"><i class="lib-sw" style="--a:#004F54;--b:#FF48B0"></i>Teal Fluoro</button><button type="button" class="neu-btn" value="emerald-coral" aria-pressed="false"><i class="lib-sw" style="--a:#0B4D3C;--b:#FF6F5E"></i>Emerald Coral</button><button type="button" class="neu-btn" value="bordeaux-cornflower" aria-pressed="false"><i class="lib-sw" style="--a:#5A1F3D;--b:#62A8E5"></i>Bordeaux Cornflower</button><button type="button" class="neu-btn" value="mono-bleu" aria-pressed="false"><i class="lib-sw" style="--a:#24288A;--b:#5A5FD6"></i>Mono Bleu</button><button type="button" class="neu-btn" value="editorial" aria-pressed="false"><i class="lib-sw" style="--a:#075056;--b:#FF5B04"></i>Article Editor の既定</button></fieldset><fieldset class="neu-opts" data-view="size"><legend class="neu-label">文字の大きさ</legend><button type="button" class="neu-btn" value="small" aria-pressed="false">小</button><button type="button" class="neu-btn" value="" aria-pressed="true">中</button><button type="button" class="neu-btn" value="large" aria-pressed="false">大</button></fieldset><fieldset class="neu-opts" data-view="motion"><legend class="neu-label">ページの動き</legend><button type="button" class="neu-btn" value="slow" aria-pressed="false">ゆっくり</button><button type="button" class="neu-btn" value="" aria-pressed="true">ふつう</button><button type="button" class="neu-btn" value="off" aria-pressed="false">なし</button></fieldset>
 <div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div></aside>
-<div class="hero lib-hero"><div class="wrap g12"><nav class="lib-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span><a href="index.html">部品</a><span aria-hidden="true">›</span></nav><hgroup><h1>入れ物<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
+<div class="hero lib-hero"><div class="wrap g12"><nav class="pn-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span><a href="index.html">部品</a><span aria-hidden="true">›</span></nav><hgroup><h1 data-page-title>入れ物<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
 <main class="wrap g12 art lib-art">
 <div class="lib"><section class="entry" id="component-bar" data-entry="component.bar"><div class="prose"><h2>上のバー</h2><p>画面の名前と、いつも使う操作</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>header.neu-bar</code></li></ul></div>
-<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app" data-page-nav-skip>
 <header class="neu-bar">
   <b>App</b>
   <button type="button" class="neu-btn neu-gap" data-icon="undo" aria-label="取り消し"></button>
@@ -52,7 +55,7 @@ plugins/neu-kit/shadow.css
 plugins/neu-kit/parts.css
 plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
 <section class="entry" id="component-panel" data-entry="component.panel"><div class="prose"><h2>道具のパネル</h2><p>設定や道具をまとめて置く、浮いた面</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>aside.neu-panel</code></li></ul></div>
-<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app" data-page-nav-skip>
 <aside class="neu-panel" aria-label="見本の設定">
   <div class="neu-row"><span class="neu-label">表示</span><button type="button" class="neu-btn neu-gap" data-icon="minus" aria-label="縮める"></button><button type="button" class="neu-btn" data-icon="plus" aria-label="広げる"></button></div>
 </aside>
@@ -66,7 +69,7 @@ plugins/neu-kit/shadow.css
 plugins/neu-kit/parts.css
 plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
 <section class="entry" id="component-sheet" data-entry="component.sheet"><div class="prose"><h2>紙面</h2><p>中身を載せる、大きな紙</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>.neu-sheet</code></li></ul></div>
-<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app" data-page-nav-skip>
 <div class="neu-sheet" style="padding:24px"><b>紙面</b><p>影だけを落とす。押せない。</p></div>
 </div></div></div>
 <div class="prose"><dl><dt>守ること</dt><dd>押せない面。ボタンの代わりにしない</dd><dt>足りない所</dt><dd>内側の余白は持たない。使う側が決める</dd><dt>関係</dt><dd><a href="containers.html#component-card">カード（部品）</a>、<a href="../foundations/index.html#foundation-elevation">影（基礎）</a>、<a href="../compositions/index.html#composition-search-filter">検索と絞り込み（構成）</a>、<a href="../compositions/index.html#template-neu-swiss-app">アプリの出発点（型）</a></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../templates/neu-swiss-app/index.html"><code>templates/neu-swiss-app/index.html</code></a></dd></dl>
@@ -76,7 +79,7 @@ plugins/neu-kit/shadow.css
 plugins/neu-kit/parts.css
 plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
 <section class="entry" id="component-card" data-entry="component.card"><div class="prose"><h2>カード</h2><p>中身を小さなまとまりで見せる</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>.neu-card</code></li></ul></div>
-<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app" data-page-nav-skip>
 <div class="neu-row">
   <section class="neu-card" style="padding:14px 18px"><b>行の高さ</b><br>28px</section>
   <section class="neu-card" style="padding:14px 18px"><b>段</b><br>12</section>

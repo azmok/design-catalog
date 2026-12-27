@@ -29,7 +29,7 @@
                 "info-ia-004",
                 "info-ia-005",
                 "info-ia-006",
-                "info-ia-007"
+                "info-ia-007", "info-ia-009"
               ]
             }
           ]
@@ -379,10 +379,10 @@
           "name": "Transitions",
           "children": [
             {
-              "name": "Container transform"
+              "name": "Container transform", "entries": ["motion-trans-003"]
             },
             {
-              "name": "Shared axis"
+              "name": "Shared axis", "entries": ["motion-trans-004"]
             },
             {
               "name": "Fade through"

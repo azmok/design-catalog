@@ -20,6 +20,7 @@ SD = 'design-systems/visual-design/swiss-design/default/'
 NK = 'plugins/neu-kit/'
 MP = 'plugins/movable-panel/'
 FV = 'plugins/focus-view/'
+PN = 'plugins/page-nav/'
 NOTE = '生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない'
 TABS = [('index.html', '入口'), ('foundations/index.html', '基礎'), ('elements/index.html', '要素'), ('components/index.html', '部品'), ('compositions/index.html', '構成と型')]
 GITHUB = 'https://github.com/azmok/design-catalog/blob/main/'
@@ -243,13 +244,13 @@ class Page:
         colors = {c['id']: c for c in json.loads(self.src(SD + 'tokens.json'))['color']['palettes']}
         me = self.path.removeprefix(HUMAN + '/')
         fonts = re.search(r'<link rel="preconnect".*?display=swap"[^>]*>', self.src(SD + 'head.html'), re.S)[0]
-        sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', *[c for c in css if not c.startswith(SD)]]
-        scripts = [SD + 'swiss-default.js', NK + 'neu-kit.js', MP + 'movable-panel.js', FV + 'focus-view.js', *js, f'{HUMAN}/assets/library.js']
+        sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', PN + 'page-nav.css', *[c for c in css if not c.startswith(SD)]]
+        scripts = [SD + 'swiss-default.js', NK + 'neu-kit.js', MP + 'movable-panel.js', FV + 'focus-view.js', PN + 'page-nav.js', *js, f'{HUMAN}/assets/library.js']
         nav = ''.join(self.a(f'{HUMAN}/{p}', n, **{'class': 'neu-btn'}, **({'aria_current': 'page' if p == me else 'true'} if p == here else {})) for p, n in TABS)
         secs = '<i aria-hidden="true"></i>' + ''.join(f'<a href="#{i}">{esc(n)}</a>' for i, n in toc)
         # いまの場所：入口 › 段。今のページの名前は題にあるので書かない
         up = [] if me == 'index.html' else TABS[:1] + [t for t in TABS if t[0] == here and here != me]
-        crumb = '<nav class="lib-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{HUMAN}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
+        crumb = '<nav class="pn-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{HUMAN}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
         swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
         panel = (opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
                  + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('', 'ふつう'), ('off', 'なし')], 'data-view'))
@@ -264,15 +265,16 @@ class Page:
 {links}
 <style>:root{{--band:{colors[palette[0]]['primary']};--or:{colors[palette[0]]['accent']}}}</style>
 <link rel="expect" href="#lib-end" blocking="render">
-<script>window.LIBRARY_PAGES={json.dumps(tree(), separators=(',', ':'))}</script>
-<script src="{self.to(f'{HUMAN}/assets/library-nav.js')}"></script>
+<script>window.PAGE_NAV={json.dumps(dict(root=self.to(HUMAN) + '/', pages=tree()), separators=(',', ':'))}</script>
+<script src="{self.to(f'{HUMAN}/assets/library-view.js')}"></script>
+<script src="{self.to(PN + 'page-moves.js')}"></script>
 {''.join(f'<script defer src="{self.to(f)}"></script>' + chr(10) for f in scripts)}</head>
 <body>
-<header class="ui neu-app lib-bar" data-focus-hide><div class="lib-tabs"><nav aria-label="ライブラリの段">{nav}</nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
-<nav class="lib-toc" aria-label="このページの目次">{secs}</nav></header>
+<header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段">{nav}</nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
+<nav class="pn-toc" aria-label="このページの目次">{secs}</nav></header>
 <aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="見た目の調整" data-movable="library-view" data-focus-hide hidden>{panel}
 <div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div></aside>
-<div class="hero lib-hero"><div class="wrap g12">{crumb}<hgroup><h1>{esc(title)}<span>.</span></h1><p>{esc(lead)}</p></hgroup></div></div>
+<div class="hero lib-hero"><div class="wrap g12">{crumb}<hgroup><h1 data-page-title>{esc(title)}<span>.</span></h1><p>{esc(lead)}</p></hgroup></div></div>
 <main class="wrap g12 art lib-art">
 {main}
 </main>
@@ -312,7 +314,7 @@ def native(e, html):
 
 def entry_html(p, e, by_id, verdict):
     src, neu = p.src, e['surface'] == 'neu'
-    stage = lambda html, extra='': f'<div class="stage {"ui neu-app" if neu else "prose"}"{extra}>\n{html}\n</div>'
+    stage = lambda html, extra='': f'<div class="stage {"ui neu-app" if neu else "prose"}" data-page-nav-skip{extra}>\n{html}\n</div>'
     parts = [f'<section class="entry" id="{anchor(e)}" data-entry="{e["id"]}"><div class="prose"><h2>{esc(e["name"])}</h2><p>{esc(e["purpose"])}</p>'
              f'<ul class="lib-status">{status(e, verdict)}{f'<li><code>{esc(e["semantic"])}</code></li>' if e["semantic"] != "—" else ""}</ul></div>']
     fx = e.get('fixtures', {})

@@ -1,0 +1,39 @@
+/* ページの移動（クラやん claude-chat 2026-12-28）：段のタブ・このページの目次・パンくず・ページの間の動き。
+   使い方と決まりは README.md。色と影は plugins/neu-kit の --neu-* を読む。クラスは pn- で始まる */
+html{scroll-padding-top:128px}
+/* 上の2段：段のタブ（出っ張り。今いる段はへこみ）と、このページの目次（平ら。読んでいる節へ下線が移る） */
+.neu-app.pn-bar{position:sticky;top:8px;z-index:20;min-height:0;margin:8px;padding:10px 12px 0;border-radius:20px;background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up)}
+.pn-tabs{display:flex;align-items:start;gap:7px}
+.pn-tabs nav{display:flex;flex-wrap:wrap;gap:7px;margin-right:auto;min-width:0}
+.pn-tabs a.neu-btn{min-height:44px;padding-inline:clamp(6px,2.4vw,18px);white-space:nowrap}
+.pn-tabs>.neu-btn{flex:none;min-width:44px;min-height:44px}
+.pn-toc{position:relative;display:flex;gap:4px;margin-top:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.pn-toc::-webkit-scrollbar{display:none}
+.pn-toc a{flex:none;display:grid;align-items:center;min-height:44px;padding:0 12px;color:var(--neu-mute);font-size:13px;text-decoration:none;white-space:nowrap}
+.pn-toc a:hover{color:var(--neu-ink)}
+.pn-toc a[aria-current]{color:var(--neu-acc);font-weight:700}
+.pn-toc i{position:absolute;left:0;bottom:3px;width:0;height:3px;pointer-events:none;transition:transform .3s ease-out,width .3s ease-out}
+.pn-toc i::before{content:"";position:absolute;inset:0 12px;border-radius:2px;background:var(--neu-acc)}
+.pn-toc a:focus-visible{outline-offset:-3px!important}
+/* いまの場所 */
+.pn-crumb{display:flex;flex-wrap:wrap;gap:0 8px;font-size:14px;line-height:28px}
+.pn-crumb a{color:inherit;text-underline-offset:4px}
+[data-page-title]{width:fit-content}
+/* ===== ページの間の動き。関係（data-nav）は page-moves.js が決める ===== */
+@view-transition{navigation:auto}
+:root{--pn-time:420ms;--pn-ease:cubic-bezier(.3,.7,.2,1)}
+.pn-bar{view-transition-name:pn-bar}.neu-panel[data-movable]:not([hidden]){view-transition-name:pn-panel}
+::view-transition{background:var(--pn-ground,var(--bg,var(--neu-bg)))}
+::view-transition-group(*){animation-duration:var(--pn-time);animation-timing-function:var(--pn-ease)}
+::view-transition-group(title){z-index:3}::view-transition-group(pn-bar){z-index:5}::view-transition-group(pn-panel){z-index:6}
+::view-transition-old(title),::view-transition-new(title){height:100%;width:auto;animation-duration:calc(var(--pn-time)*.6)}
+::view-transition-old(root),::view-transition-new(root){animation:none var(--pn-time) var(--pn-ease) both;mix-blend-mode:normal;transform-origin:var(--pn-x,50vw) var(--pn-y,40vh)}
+:root[data-nav=down]::view-transition-old(root){animation-name:pn-near}:root[data-nav=down]::view-transition-new(root){animation-name:pn-grow}
+:root[data-nav=up]::view-transition-old(root){animation-name:pn-shrink}:root[data-nav=up]::view-transition-new(root){animation-name:pn-settle}
+:root[data-nav=next]::view-transition-old(root){animation-name:pn-out-l}:root[data-nav=next]::view-transition-new(root){animation-name:pn-in-r}
+:root[data-nav=prev]::view-transition-old(root){animation-name:pn-out-r}:root[data-nav=prev]::view-transition-new(root){animation-name:pn-in-l}
+@keyframes pn-near{to{transform:scale(1.35);opacity:0}}@keyframes pn-grow{from{transform:scale(.72);opacity:0}}
+@keyframes pn-shrink{to{transform:scale(.72);opacity:0}}@keyframes pn-settle{from{transform:scale(1.35);opacity:0}}
+@keyframes pn-out-l{to{transform:translateX(-100%)}}@keyframes pn-in-r{from{transform:translateX(100%)}}
+@keyframes pn-out-r{to{transform:translateX(100%)}}@keyframes pn-in-l{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.pn-toc i{transition:none}}

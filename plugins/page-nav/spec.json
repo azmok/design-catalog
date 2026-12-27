@@ -1,0 +1,19 @@
+{
+  "id": "page-nav",
+  "version": "1.0.0",
+  "updated": "2026-12-28",
+  "author": "クラやん（claude-chat）",
+  "purpose": "段のタブ・目次・パンくずと、親子・隣の関係が分かるページの動き（UI13）。単体では起動しない",
+  "plugins": {
+    "page-nav-css": "page-nav.css",
+    "page-nav": "page-nav.js",
+    "page-moves": "page-moves.js"
+  },
+  "requires": [
+    "neu-kit"
+  ],
+  "used_by": [
+    "spec/human/library/index.html",
+    "templates/neu-swiss-pages/index.html"
+  ]
+}
