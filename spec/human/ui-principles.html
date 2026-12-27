@@ -592,7 +592,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <style id="page-css"></style><style>:root{--band:#2F3746;--or:#e0752d;--gr:light-dark(#4650C4,#AAB2FF)}.hero .poster{display:none}.hero{padding-bottom:calc(var(--B)*2)}.art section .tbl table{min-width:0;width:100%}#ten th:first-child{width:3em;white-space:nowrap}@media(max-width:700px){.st b{min-height:2.8em}.art section .tbl table{table-layout:fixed;width:100%!important;min-width:0!important}.art section .tbl col{width:auto!important;min-width:0!important}#ten .tbl col:first-child{width:2.4em!important}.art section .tbl :is(th,td){white-space:normal;min-width:0;padding-right:8px}}</style></head>
 <body><header class="hero" id="top"><div class="wrap g12">
 <hgroup><h1>UI の原則<span>.</span></h1><p>見た目を決める前に、「何ができて、今どうなっているか」を決める</p></hgroup><figure class="poster" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".18"><path d="M0 50H300M0 100H300M0 150H300M0 200H300M0 250H300M0 300H300M0 350H300M75 0V400M150 0V400M225 0V400"/></g><circle cx="190" cy="170" r="110" fill="var(--or)"/><rect x="0" y="300" width="150" height="10" fill="#fff"/><rect x="0" y="322" width="112" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="334" width="130" height="4" fill="#fff" fill-opacity=".7"/><rect x="0" y="346" width="96" height="4" fill="#fff" fill-opacity=".7"/><rect x="225" y="300" width="60" height="4" fill="#fff" fill-opacity=".5"/></svg></figure></div></header>
-<main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#core">いちばん大事なこと</a></li><li><a href="#ten">どの見た目でも守る10の原則</a></li><li><a href="#kinds">ボタンを作る前に、種類を分ける</a></li><li><a href="#neu">ニューモーフィズムの場合</a></li><li><a href="#check">できあがったら、5つ試す</a></li><li><a href="#next">新しいスタイルを作るとき</a></li><li><a href="#source">根拠と、まだ確かめていないこと</a></li></ol></nav></aside>
+<main class="wrap g12 art" id="main"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#core">いちばん大事なこと</a></li><li><a href="#ten">どの見た目でも守る11の原則</a></li><li><a href="#kinds">ボタンを作る前に、種類を分ける</a></li><li><a href="#neu">ニューモーフィズムの場合</a></li><li><a href="#check">できあがったら、5つ試す</a></li><li><a href="#next">新しいスタイルを作るとき</a></li><li><a href="#source">根拠と、まだ確かめていないこと</a></li></ol></nav></aside>
 <article class="prose" id="article"><section id="core"><h2>いちばん大事なこと</h2>
 <p><strong>先に「何ができて、今どうなっているか」を決める。見た目は、それを訳すだけにする。</strong></p>
 <p>Editorial Studio のボタンが分かりにくかったのは、影の付け方が下手だったからではない。同じ「選択中」が、上のタブでは出っ張り、下のタブではへこんでいた。意味を決める前に、見た目を付けていた。</p>
@@ -611,7 +611,7 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <div class="n"><b>ニューモーフィズム</b><span class="u">押せる</span><span class="o">オン</span><span class="x">押せない</span></div>
 </div><figcaption>意味は同じ3つ。変わるのは訳し方だけ（線と塗り・ガラスは案）</figcaption></figure>
 </section>
-<section id="ten"><h2>どの見た目でも守る10の原則</h2>
+<section id="ten"><h2>どの見た目でも守る11の原則</h2>
 <div class="tbl" tabindex="0"><table><caption>UI の原則</caption><thead><tr><th scope="col">#</th><th scope="col">原則</th><th scope="col">たとえば</th></tr></thead><tbody>
 <tr><th scope="row">1</th><td>押せる物は押せると見せる</td><td>押せないロゴを、ボタンと同じ形にしない</td></tr>
 <tr><th scope="row">2</th><td>1つの状態に、1つの見せ方</td><td>「選択中」はどのタブでも同じ</td></tr>
@@ -623,8 +623,9 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <tr><th scope="row">8</th><td>仲間は近くに、危ない物は離す</td><td>リセットを、よく押すボタンの隣に置かない</td></tr>
 <tr><th scope="row">9</th><td>画面の中に、押せる大きさで</td><td>スマホでもボタンが画面の外に出ない</td></tr>
 <tr><th scope="row">10</th><td>道具と中身を分ける</td><td>影は道具だけ。記事や色見本には付けない</td></tr>
+<tr><th scope="row">11</th><td>よく知られた操作は、文字ではなくアイコンで</td><td>閉じるは×、全画面は外向きの角</td></tr>
 </tbody></table></div>
-<p>スタイルの美しさとぶつかったら、この10個が勝つ。</p>
+<p>スタイルの美しさとぶつかったら、この11個が勝つ。</p>
 </section>
 <section id="kinds"><h2>ボタンを作る前に、種類を分ける</h2>
 <div class="tbl" tabindex="0"><table><caption>部品の種類と、押したあとの動き</caption><thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">押したあと</th></tr></thead><tbody>
