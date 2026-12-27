@@ -1500,9 +1500,11 @@ function keepView(run){
   if(an&&an.el.isConnected){const d=an.el.getBoundingClientRect().top-an.y;if(Math.abs(d)>.5)scrollBy(0,d)}requestAnimationFrame(()=>{de.style.overflowAnchor=''});
   return out;
 }
+/* 吸着し終わったときのページの高さ。画像・表紙・表などが後から届いて変わったら、測り直す（下の ResizeObserver） */
+let snapH=null;
 function snapSections(){
   clearTimeout(snapLater.k);
-  keepView(()=>{alignPass();snapCSS=PGV.on?null:measuredCSS()});
+  keepView(()=>{alignPass();snapCSS=PGV.on?null:measuredCSS()});snapH=document.body.getBoundingClientRect().height;
   pgRender();drawHL();snapReport();if(selector&&dtab==='props')blInfo();if(xsrc==='cur')showCode();
 }
 const snapLater=()=>{clearTimeout(snapLater.k);snapLater.k=setTimeout(snapSections,90)};
@@ -2880,7 +2882,7 @@ if(AE_CFG.embedded)for(const id of ['undo','redo','history-divider','tg-dock'])$
 gfBoot();buildPG();buildColors();buildSelColor();buildProps();buildLay();if(AE_CFG.heroPhotoPanel)buildHeroPhoto();else $('hp-grp')?.remove();buildDock();buildHist();buildExport();buildFavs();
 initUI();initBars();addGrips();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');if(AE_CFG.startPanels==='closed'){showDock(false);$('opt').hidden=true}
 HS=[{lb:'開始',t:Date.now(),s:snapAll()}];hi=0;renderHist();showCode();
-new ResizeObserver(()=>{clearTimeout(pgRender.k);pgRender.k=setTimeout(()=>{pgRender();drawHL()},80)}).observe(document.body);
+new ResizeObserver(()=>{if(snapH!=null&&Math.abs(document.body.getBoundingClientRect().height-snapH)>.1)snapLater();clearTimeout(pgRender.k);pgRender.k=setTimeout(()=>{pgRender();drawHL()},80)}).observe(document.body);
 const ready=()=>snapSections();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ready);setTimeout(ready,350);
 for(const d of document.querySelectorAll('details:not(.grp)'))d.addEventListener('toggle',snapLater);
 

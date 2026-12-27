@@ -61,6 +61,9 @@ class App:
         self.f.wait_for_function("document.readyState==='complete'&&typeof snapSections==='function'")
         self.page.wait_for_timeout(700)
         self.ev = self.f.evaluate
+        self.rest()
+        self.rest()
+        self.ev = self.f.evaluate
 
     def click(self, i):
         self.ev("i=>document.getElementById(i).click()", i)
@@ -199,7 +202,7 @@ def painted(a, scale):
             d = (k / scale + sy) % 63
             assert d <= 7 + 1 / scale + .6 or d >= 63 - 1 / scale - .6, (scale, y, k, d)
         # 線 40%：#2979FF の赤 41 → 255-(255-41)*.4 = 169。帯（12%）に重なる線は 154
-        assert min(px) >= 150 and any(abs(px[k] - 169) <= 4 or abs(px[min(k + 1, len(px) - 1)] - 169) <= 4 for k in major), min(px)
+        assert min(px) >= 150 and any(abs(px[k] - 169) <= 4 or abs(px[min(k + 1, len(px) - 1)] - 169) <= 4 for k in major), (y, min(px), px.index(min(px)), px[max(0, px.index(min(px)) - 12):px.index(min(px)) + 12])
     a.ev("()=>document.getElementById('bare').remove()")
     a.field('pgA', 5)
     a.click('rh-hide')
@@ -238,6 +241,14 @@ def snapping(a):
     ev = a.ev
     a.tab('grid')
     assert a.pressed('rh-text')
+    same(bases, a.m('.prose :is(h2,h3,h4),' + P1))
+    # 吸着のあとで上の要素の高さが変わっても（画像の到着など）、測り直して線に乗る
+    ev("()=>{const d=document.createElement('div');d.id='late';d.style.height='3.3px';document.querySelector('.prose section>*').before(d)}")
+    a.rest()
+    late = [x for x in a.m('.prose :is(h2,h3,h4),' + P1) if x['base'] is not None]
+    assert all(on(x['db']) for x in late), [x for x in late if not on(x['db'])][:3]
+    ev("()=>document.getElementById('late').remove()")
+    a.rest()
     same(bases, a.m('.prose :is(h2,h3,h4),' + P1))
     # 対象を見出しだけに
     a.click('rh-text-p')
@@ -390,7 +401,8 @@ def exported(a):
     r.goto('http://localhost/index.html')
     r.wait_for_timeout(400)
     # 書き出しには吸着の余白が1回だけ入る：どの要素の余白も画面と同じ値（表・画像の高さは環境で変わるので、位置でなく余白と段落の間隔で比べる）
-    assert r.evaluate(margins) == live
+    out = r.evaluate(margins)
+    assert out == live, [x for x in zip(live, out) if x[0] != x[1]][:5]
     r_gap = r.evaluate(gaps)
     assert len(r_gap) > 1 and all(abs(x - y) <= 1 for x, y in zip(live_gap, r_gap)), (live_gap, r_gap)
     r.close()
