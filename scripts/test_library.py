@@ -231,10 +231,11 @@ def simulated(_):
                     real.hover()
                     if k == 'active':
                         t.p.mouse.down()
-                        real.evaluate('e=>e.blur()')  # 前の検査の輪が残らないように
                 got = real.evaluate(look)
                 if k == 'active':
                     t.p.mouse.up()
+                if k == 'active':  # 押すと焦点も付くので、輪（outline）は比べない
+                    want, got = (['|'.join(v.split('|')[:5]) for v in (want, got)])
                 t.ok(entry, f'再現した {k} が本物と違う：{want} ≠ {got}', want == got)
             bad += t.close()
         b.close()
@@ -426,7 +427,10 @@ def moves(_):
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))  # file:// ではページをまたぐ動きが出ない
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}/{lib.HUMAN}/'
-    log = "addEventListener('pagereveal',e=>setTimeout(()=>{sessionStorage.moved=JSON.stringify([!!e.viewTransition&&!!document.documentElement.dataset.nav,document.documentElement.dataset.nav||'',document.querySelector('[data-vt]')?.textContent.replace('.','')||'']);sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('library-nav')})},0))"
+    # 印（data-nav）が付いた瞬間を記録する。あとから見ると、重いページでは動きが先に終わっている
+    log = """addEventListener('pagereveal',e=>{const h=document.documentElement,put=v=>{sessionStorage.moved=JSON.stringify(v)};put([false,'','']);
+      sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('library-nav')});
+      new MutationObserver((_,o)=>{if(h.dataset.nav){put([!!e.viewTransition,h.dataset.nav,document.querySelector('[data-vt]')?.textContent.replace('.','')||'']);o.disconnect()}}).observe(h,{attributes:true,attributeFilter:['data-nav']})})"""
     steps = [('.lib-doors a[href^="elements"]', 'down', '要素'), ('.lib-list a >> nth=1', 'down', '見出し h2–h6'), ('.lib-tabs a >> nth=3', 'next', ''), ('.lib-tabs a >> nth=1', 'prev', ''),
              ('.lib-tabs a >> nth=3', 'next', ''), ('.lib-group h2 a >> nth=0', 'down', '操作'), ('.lib-crumb a >> nth=1', 'up', '操作'), ('.lib-tabs a >> nth=0', 'up', '部品')]
     bad = []
