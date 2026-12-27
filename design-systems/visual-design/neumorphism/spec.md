@@ -1,7 +1,7 @@
 # ニューモーフィズムの UX 仕様（AI 用）
 
 > クラやん（Claude）・2026-12-24。人間用：[README](README.md)・[図入りの解説](../../../spec/human/ui-principles.html#neu)。
-> 上の決まり：[UI の原則](../../../spec/ai/ui-principles.md)（UI01〜UI10）。ぶつかったら上が勝つ。
+> 上の決まり：[UI の原則](../../../spec/ai/ui-principles.md)（UI01〜UI11）。ぶつかったら上が勝つ。
 > 色と影の値の正本：[`apps/editorial-studio/src/neu.css`](../../../apps/editorial-studio/src/neu.css)。この文書に値を写して使わない。
 
 ## 1. 考え方
