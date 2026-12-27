@@ -4,7 +4,7 @@
   LIVE_FONTS=1 python scripts/test_mixed_type.py    本物の Google Fonts で動かし、実際に使われた書体も見る（Chromium）
 
 見ること：既定・リセット・保存と読み直し・保存済みの書体の維持・Editorial Studio との同期・
-記事の全部の要素で太さごとの補正が合っているか・英数字の幅が Journal と同じか・書き出し・オフラインの控え。
+一覧が Noto と Zen の2つだけか・記事の全部の要素で太さごとの補正が合っているか・大きさと行の高さが Noto と同じか・英数字の幅・書き出し・オフラインの控え。
 """
 import json, os, re
 from pathlib import Path
@@ -76,7 +76,7 @@ def ready(f):
 face = lambda f: f.evaluate('document.documentElement.dataset.face')
 pick = lambda f, k: f.evaluate("k=>document.querySelector('#ly-face [data-face=\"'+k+'\"]').click()", k)
 
-# 全要素：太さごとの補正（--ae-c）が合うか・本来の字間（--ae-ls）が Journal の letter-spacing と同じか
+# 全要素：太さごとの補正（--ae-c）が合うか・本来の字間（--ae-ls）が Noto の letter-spacing と同じか
 AUDIT = r"""()=>{const out=[];const scope=':is(.site,.hero,.art,.related,.foot,.spec,.pager,.pgtabs)';
  for(const el of document.querySelectorAll('body>'+scope+' *')){if(el.closest('.ui,svg,script,style,math'))continue;
   if(![...el.childNodes].some(n=>n.nodeType===3&&n.data.trim()))continue;const c=getComputedStyle(el);
@@ -101,11 +101,13 @@ def main():
             if PART not in ('', str(w)):
                 continue
             ctx, page, f, errors = openapp(b, 'article-editor', w, h)
-            ok(f'{w} 新しく開くと Roboto＋Zen', face(f) == 'roboto-zen', face(f))
+            ok(f'{w} 新しく開くと Zen', face(f) == 'roboto-zen', face(f))
             ready(f)
             # 隠れているナビと検索も出してから測る（WebKit は表示していない要素の計算値を更新しない）
             f.evaluate("()=>document.querySelectorAll('.site nav,.site search').forEach(e=>e.style.setProperty('display','block','important'))")
-            pick(f, 'journal'); f.wait_for_timeout(120)
+            names = f.evaluate("()=>[...document.querySelectorAll('#ly-face [data-face]')].map(b=>b.dataset.face)")
+            ok(f'{w} プリセットは Zen と Noto の2つ', names == ['roboto-zen', 'original'], names)
+            pick(f, 'original'); f.wait_for_timeout(120)
             jr, jl = f.evaluate(AUDIT), dict(f.evaluate(LATIN))
             for m in MIXES:
                 pick(f, m); f.wait_for_timeout(150)
@@ -114,28 +116,25 @@ def main():
                 bad = sorted({(r['k'], r['w'], r['c']) for r in rows if abs(float(r['c'] or 0) - comp(r['w'])) > 1e-6})
                 ok(f'{w} {m} 太さごとの補正が全要素で合う', not bad, bad[:60])
                 bad = sorted({(r['k'], round(j['ls'], 3), round(r['ae'], 3)) for r, j in zip(rows, jr) if abs(r['ae'] - j['ls']) > .02})
-                ok(f'{w} {m} 本来の字間が Journal と同じ', len(rows) == len(jr) and not bad, bad[:12])
+                ok(f'{w} {m} 本来の字間が Noto と同じ', len(rows) == len(jr) and not bad, bad[:12])
                 bad = sorted({(r['k'], j['fs'], r['fs'], j['lh'], r['lh']) for r, j in zip(rows, jr) if abs(r['fs'] - j['fs']) > .01 or r['lh'] != j['lh']})
-                ok(f'{w} {m} 大きさと行の高さが Journal と同じ', not bad, bad[:6])
+                ok(f'{w} {m} 大きさと行の高さが Noto と同じ', not bad, bad[:6])
                 ok(f'{w} {m} 欧文の別名が先頭', all(r['fam'].startswith('AE Latin') for r in rows), {r['fam'] for r in rows})
                 got = f.evaluate(ROLES, {k: v['selector'] for k, v in TOKENS['roles'].items()})
                 bad = {k: (got[k], v[SIZE_NAME[w]]) for k, v in TOKENS['roles'].items() if not got[k] or {**{x: v[x] for x in ('weight', 'style')}, **v[SIZE_NAME[w]]} != got[k]}
                 ok(f'{w} {m} 役割の値が tokens.json と同じ', len(got) > 15 and not bad, bad)
                 if m == 'roboto-zen':
-                    # 基準は計算値。JetBrains Mono が入っていない環境（CI）では Journal が代わりの書体で出るので、実測どうしは本物の書体のときだけ比べる
+                    # 基準は計算値：等幅の字幅 0.6em と、Noto のときの大きさ・字間から出す
                     bad = {k: (x, lat[k][0]) for k, (_, x) in jl.items() if not lat[k][0] or abs(x - lat[k][0]) > max(.6, x * .004)}
-                    if LIVE:
-                        bad.update({k + ' 実測': (v, lat[k][0]) for k, (v, _) in jl.items() if abs(v - lat[k][0]) > max(.6, v * .004)})
-                    ok(f'{w} 英数字の幅が Journal と同じ', not bad, bad)
+                    ok(f'{w} 英数字の幅が Roboto Mono だけのときと同じ', not bad, bad)
                 if SHOTS:
                     page.evaluate("()=>document.querySelectorAll('.ui').forEach(e=>e.style.visibility='hidden')")
                     page.screenshot(path=f'{SHOTS}/{ENGINE}-{w}-{m}.png')
-            pick(f, 'zen'); f.wait_for_timeout(300)
+            pick(f, 'original'); f.wait_for_timeout(300)
             page.reload(); f = page.frames[-1]
-            ok(f'{w} 選んだ書体が読み直しても残る', face(f) == 'zen', face(f))
-            ready(f)
-            f.evaluate("()=>window.ArticleEditor.resetStyles()"); f.wait_for_timeout(150)
-            ok(f'{w} リセットで Roboto＋Zen に戻る', face(f) == 'roboto-zen', face(f))
+            ok(f'{w} 選んだ書体が読み直しても残る', face(f) == 'original', face(f))
+            f.evaluate("()=>window.ArticleEditor.resetStyles()"); ready(f)
+            ok(f'{w} リセットで Zen に戻る', face(f) == 'roboto-zen', face(f))
             ok(f'{w} JS エラーなし', not errors, errors)
             ctx.close()
         if PART not in ('', 'rest'):
@@ -151,6 +150,13 @@ def main():
         r = f.evaluate("""()=>{const M=window.MixedType;return [M.edit([['letter-spacing','.02em'],['font-weight','700']]),M.edit([['font-family','"Lora",serif'],['letter-spacing','0em'],['font-weight','700']])]}""")
         ok('編集：字間は --ae-ls、太さで補正が変わる', r[0] == {'decls': [['--ae-ls', '.02em'], ['font-weight', '700'], ['--ae-c', '0.04']], 'own': False}, r[0])
         ok('編集：書体を替えると補正が外れる', r[1]['own'] and ['--ae-c', '0'] in r[1]['decls'], r[1])
+        # 要素の書体を元（Noto）に戻す選択肢が Zen でも出て、効く
+        f.evaluate("()=>{const e=document.getElementById('selin');e.value='.prose h2';for(const t of ['input','change'])e.dispatchEvent(new Event(t,{bubbles:true}));e.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}"); f.wait_for_timeout(300)
+        opts = f.evaluate("()=>[...(document.getElementById('ep-ff')?.options||[])].map(o=>o.textContent)")
+        ok('編集：Zen で「元の書体」に Noto が出る', any('Noto Sans JP（元の書体）' in o for o in opts), opts[:4])
+        f.evaluate("()=>{const e=document.getElementById('ep-ff');e.value='__orig';e.dispatchEvent(new Event('change',{bubbles:true}))}"); f.wait_for_timeout(200)
+        got = f.evaluate("()=>{const c=getComputedStyle(document.querySelector('.prose h2'));return [c.fontFamily.split(',')[0].replace(/\"/g,''),c.fontWeight,Math.round(parseFloat(c.letterSpacing)/parseFloat(c.fontSize)*1e3)/1e3]}")
+        ok('編集：選ぶと、その要素だけ Noto の書体・太さ・字間になる', got == ['Noto Sans JP', '700', -.02], got)
         ok('編集：JS エラーなし', not errors, errors)
         ctx.close()
         # 3. 保存済みの書体を変えない
@@ -160,24 +166,26 @@ def main():
             ctx, page, f, errors = openapp(b, 'article-editor', 1280, 900, saved=dict(lay={**lay, 'face': old}))
             ok(f'保存済みの {old} は {want} で開く', face(f) == want, face(f)); ok(f'{old} JS エラーなし', not errors, errors)
             ctx.close()
-        # 4. オフライン：Journal の見た目で開き、理由を出す
+        # 4. オフライン：欧文は Roboto Mono、和文は端末の書体で開き、理由を出す
         ctx, page, f, errors = openapp(b, 'article-editor', 820, 1180, offline=True)
         f.wait_for_function("()=>/読み込めない/.test(document.getElementById('ly-face-info').textContent)")
         fam = f.evaluate("getComputedStyle(document.querySelector('.prose p')).fontFamily")
-        ok('オフラインは Journal の書体で読める', fam.replace('"', '').startswith('JetBrains Mono,'), fam); ok('オフラインでも JS エラーなし', not errors, errors)
+        ok('オフラインでも欧文は Roboto Mono で読める', fam.replace('"', '').startswith('AE Latin Roboto Mono,') and 'JetBrains' not in fam, fam); ok('オフラインでも JS エラーなし', not errors, errors)
         ctx.close()
         # 5. Editorial Studio：既定・一覧からの選択・同期・保存
         ctx, page, f, errors = openapp(b, 'editorial-studio', 1180, 820)
         f.wait_for_function("()=>document.documentElement.dataset.face"); ready(f)
         btn = page.locator('#article-face-toggle')
-        ok('Studio の既定', face(f) == 'roboto-zen' and btn.text_content() == 'Roboto＋Zen', btn.text_content())
-        for k, label in [('journal', 'Journal'), ('zen', 'Zen'), ('original', 'Noto'), ('roboto-zen', 'Roboto＋Zen'), ('journal', 'Journal')]:
+        ok('Studio の既定', face(f) == 'roboto-zen' and btn.text_content() == 'Zen', btn.text_content())
+        names = page.evaluate("()=>[...document.querySelectorAll('#face-menu [data-face]')].map(b=>b.querySelector('b').textContent)")
+        ok('Studio の一覧は Zen と Noto の2つ', names == ['Zen', 'Noto'], names)
+        for k, label in [('original', 'Noto'), ('roboto-zen', 'Zen'), ('original', 'Noto')]:
             btn.click(); page.locator(f'#face-menu [data-face="{k}"]').click()
             f.wait_for_function('k=>document.documentElement.dataset.face===k', arg=k)
             ok(f'Studio で {k} を選ぶと名前もそろう', btn.text_content() == label, btn.text_content())
         page.reload(); page.locator('#article-tab').click(); f = page.frames[-1]
         f.wait_for_function("()=>document.documentElement.dataset.face"); page.wait_for_timeout(500)
-        ok('Studio を読み直しても選んだ書体のまま', face(f) == 'journal' and btn.text_content() == 'Journal', (face(f), btn.text_content()))
+        ok('Studio を読み直しても選んだ書体のまま', face(f) == 'original' and btn.text_content() == 'Noto', (face(f), btn.text_content()))
         ok('Studio JS エラーなし', not errors, errors)
         ctx.close()
         # 6. 本物の書体が描かれているか（Chromium の DevTools）

@@ -37,7 +37,7 @@ function syncPanelButtons(){
 }
 // 記事側の書体プリセットと同期し、履歴・保存を共有する。
 // 選ぶ一覧は端末の標準の見た目を使わず、ほかのボタンと同じ見た目で出す（あずま 2026-12-24）。見出しの角や影に切られないよう body の直下に置く
-const FACES=[['roboto-zen','Roboto＋Zen','既定・Zen Kaku Gothic New'],['journal','Journal','JetBrains Mono'],['original','Noto','Noto Sans JP'],['zen','Zen','Zen Kaku Gothic New']];
+const FACES=[['roboto-zen','Zen','Zen Kaku＋Roboto Mono'],['original','Noto','Noto Sans JP']];
 const faceButton=$('article-face-toggle'),faceMenu=document.createElement('div');
 faceMenu.id='face-menu';faceMenu.className='neu-menu';faceMenu.hidden=true;faceMenu.setAttribute('role','listbox');faceMenu.setAttribute('aria-label','記事の書体');
 faceMenu.innerHTML=FACES.map(([k,n,d])=>'<button type="button" role="option" tabindex="-1" data-face="'+k+'"><b>'+n+'</b><small>'+d+'</small></button>').join('');

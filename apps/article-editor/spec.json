@@ -448,11 +448,9 @@
         "default": "roboto-zen",
         "enum": [
           "roboto-zen",
-          "journal",
-          "original",
-          "zen"
+          "original"
         ],
-        "means": "書体プリセットの既定（保存した設定に face が無いときに使う）。roboto-zen＝あずまのデフォルト：欧文 Roboto Mono＋和文 Zen Kaku Gothic New（2026-12-27 から単体と Editorial Studio の既定）。前の既定 jetbrains-zen で保存した分は roboto-zen で開く。値の正本は plugins/mixed-type/tokens.json。original＝和文・欧文とも Noto Sans JP。zen＝和文 Zen Kaku Gothic New（太さは original と同じ割り当て：本文 400・説明/リード/引用 500・見出し/強調 700・題 900。2026-12-21 に 300/500 から変更）、欧文は Noto Sans JP の元の太さ。journal はブログ一覧の JetBrains Mono（和文は端末の書体）。状態は layout.face に入り、履歴・お気に入り・書き出しに載る。face の無い古いお気に入りは original として適用する"
+        "means": "書体プリセットの既定（保存した設定に face が無いときに使う）。roboto-zen＝Zen：和文 Zen Kaku Gothic New＋欧文 Roboto Mono（単体と Editorial Studio の既定）。値の正本は plugins/mixed-type/tokens.json。original＝Noto：和文・欧文とも Noto Sans JP。2026-12-27 に2つへ統一。なくした jetbrains-zen・journal・zen で保存した分は roboto-zen で開く（tokens.json の legacyFaces）。状態は layout.face に入り、履歴・お気に入り・書き出しに載る。face の無い古いお気に入りは original として適用する"
       }
     },
     "api": {
