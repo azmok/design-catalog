@@ -14,7 +14,6 @@ import pathlib
 import sys
 from zoneinfo import ZoneInfo
 
-from build_project_map import split_progress
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS_CANDIDATES = [ROOT.parent / "ai-brains/skills/answer-style/answer.css"]
@@ -42,6 +41,34 @@ EXTRA_CSS = """
 .ov-progress-table { margin-top: 24px; }
 .ov-foot { margin-top: 48px; color: var(--ans-faint); font-size: var(--ans-text-footnote); }
 """
+
+
+def split_progress(prog, taxonomy, entries):
+    """Assign phases and entries once via the same categories used by the catalog tree."""
+    catalog = next(p for p in prog['map']['projects'] if p['key'] == 'catalog')
+    categories = {c['name']: c['pillar'] for c in taxonomy['categories']}
+    domains = {d['name']: d['categories'] for d in taxonomy['domains']}
+    tracks = []
+    owners = {}
+    shared = []
+    for spec in catalog['domains']:
+        names = domains[spec['name']]
+        track = dict(spec, categories=names, phases=[], entries=[])
+        tracks.append(track)
+        for pillar in {categories[name] for name in names}:
+            if pillar in owners:
+                raise ValueError(f'Duplicate domain for {pillar}')
+            owners[pillar] = track
+    if len(tracks) != len(domains):
+        raise ValueError('Every design domain needs a progress record')
+    for phase in prog['phases']:
+        if phase.get('pillar'):
+            owners[phase['pillar']]['phases'].append(phase)
+        else:
+            shared.append(phase)
+    for entry in entries:
+        owners[entry['pillar']]['entries'].append(entry)
+    return tracks, shared
 
 
 def esc(s):

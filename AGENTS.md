@@ -25,7 +25,7 @@
 - タグの値と意味は `schema/catalog-entry.schema.json` を正本として読む。推測で値を作らない
 - 仕様やデータの重要な変更は、AI 用（`spec/ai/`・`schema/`・`data/`）と人間用（`spec/human/`）の両方に反映する
 - データ・`spec/ai/taxonomy.json`・`spec/ai/progress.json` を変えたら `python scripts/build_overview.py` で全体像（`spec/human/overview.html`）を作り直す
-- `spec/ai/progress.json`（`phases`・`map`）・`data/info/`・`apps/*/plan.json` を変えたら `python scripts/build_project_map.py` で `project-map.html` も作り直す。全体（ai-brains のルートの `layered-atlas.html`）は、マージのあと自動で作り直される
+- 案件の進み具合は `spec/ai/progress.json`（`phases`・`map`）・`data/info/`・`apps/*/plan.json` を直す。見る場所は ai-brains のルートの `layered-atlas.html` だけで、マージのあと自動で作り直される（あずま 2026-12-28）
 - あずまに見せる見本（配色・部品・デザインの比較などの HTML）は、このリポジトリの適切な場所に保存し、`README.md` の「あずま用サンプル（見本）」の表に、ファイルへのリンク（と公開したなら Claude で開くリンク）付きで1行足す（あずま 2026-12-12）
 - `apps/`・`plugins/` を変えたら `python scripts/build_apps.py` を流し、`python scripts/build_apps.py --check` が 0 で終わるのを確かめる（PR では `build-check` が同じものを流す）
 - ボタン・切り替え・入力など、操作する部品を作る・直すときは、先に [UI の原則](spec/ai/ui-principles.md) を読む。スタイルごとの対応表（例：[ニューモーフィズム](design-systems/visual-design/neumorphism/spec.md)）を埋めてから実装する（あずま 2026-12-24）
