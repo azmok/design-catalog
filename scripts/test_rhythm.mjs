@@ -30,4 +30,13 @@ r.px=28;r.size=20;assert.equal(calc().L,28);
 assert.equal(R.read({gridSync:true},{B:14},true).div,2);
 assert.equal(R.read({gridSync:false},{B:12.5},true).fixed,12.5);
 assert.equal(R.read({rhythm:JSON.parse(JSON.stringify(r))}).fixed,14);
+// 行の高さの自動：既定を通り、大きいほど倍率が下がり、1B は整数 px。手の倍率はそのまま
+const at=(size,o={})=>R.compute(v,{...R.read(),size,...o},56);
+assert.equal(at(null).L,28);assert.equal(at(16).L,28);
+assert.equal(at(25.25).L,40);assert.equal(at(25.25).values.h1,80);
+assert.equal(at(12).values.h1,60);
+for(let s=8,last=0;s<=96;s+=.25){const m=at(s);assert.ok(m.L>=last&&Number.isInteger(m.step)&&m.L/s>1.25&&m.L/s<2.1,s+' '+m.L);last=m.L}
+assert.ok(at(48).L/48<28/16);
+assert.equal(at(18,{ratio:1.75}).L,31.5);
+assert.equal(at(25.25,{ratio:28/25.25}).L,28);
 console.log('Rhythm model OK');
