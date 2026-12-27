@@ -131,7 +131,7 @@ class Tab:
         self.p.on('pageerror', lambda e: self.errors.append(str(e)))
         self.p.on('console', lambda m: self.errors.append(m.text) if m.type == 'error' and 'fonts.g' not in m.text + str(m.location) else None)
         self.p.goto(url or (HUMAN / page).as_uri(), wait_until='domcontentloaded')
-        self.p.evaluate("async()=>{for(const f of document.querySelectorAll('iframe'))f.loading='eager';await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,4000))]);await new Promise(r=>setTimeout(r,250))}")
+        self.p.evaluate("async()=>{for(const f of document.querySelectorAll('iframe'))f.loading='eager';await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,4000))]);for(let i=0;i<80&&[...document.querySelectorAll('iframe.native')].some(f=>!f.contentDocument?.body?.childElementCount);i++)await new Promise(r=>setTimeout(r,100));await new Promise(r=>setTimeout(r,250))}")
 
     def ok(self, entry, what, cond):
         if not cond:
