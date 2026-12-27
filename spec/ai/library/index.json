@@ -92,7 +92,7 @@
  "compositions.json":[
   ["search-filter","並んだ項目から、探している物を見つける","yes","passed"]],
  "templates.json":[
-  ["neu-swiss-app","新しいアプリは、これを写して始める","yes","stale"],
+  ["neu-swiss-app","新しいアプリは、これを写して始める","yes","passed"],
   ["swiss-page","スイスの土台だけで組んだ、読み物と表","yes","passed"],
   ["swiss-layouts","記事・大余白・モジュール・巨大文字・左右分割・索引カード","yes","passed"],
   ["development-plan","1つの計画の工程・担当・残り","yes","passed"],

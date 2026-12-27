@@ -1,0 +1,10 @@
+/* 道具を隠して中身だけにする（クラやん claude-chat 2026-12-28）。動きは focus-view.js */
+html{touch-action:manipulation}
+[data-focus-hide]{transition:opacity .18s ease,visibility 0s}
+[data-focus-view] [data-focus-hide]{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s .18s}
+[data-focus-view] .neu-work{grid-template-columns:minmax(0,1fr)}
+.focus-back{position:fixed;z-index:40;right:12px;top:12px;opacity:.72}
+.focus-back:is(:hover,:focus-visible){opacity:1}
+.focus-back[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){[data-focus-hide],[data-focus-view] [data-focus-hide]{transition:none}}
+@media print{.focus-back{display:none!important}}

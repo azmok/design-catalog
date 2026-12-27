@@ -11,18 +11,29 @@
 <link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
 <link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
 <link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../../../../plugins/movable-panel/movable-panel.css">
+<link rel="stylesheet" href="../../../../plugins/focus-view/focus-view.css">
 <link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/library-palettes.css">
 <link rel="stylesheet" href="../assets/simulated-states.css">
 <style>:root{--band:#0B4D3C;--or:#FF6F5E}</style>
+<link rel="expect" href="#lib-end" blocking="render">
+<script>window.LIBRARY_PAGES=["index.html","foundations/index.html","elements/index.html","elements/text.html","elements/lists.html","elements/quote-code.html","elements/tables.html","elements/media.html","elements/forms.html","components/index.html","components/actions.html","components/input.html","components/containers.html","components/overlay.html","components/navigation.html","components/content.html","compositions/index.html"]</script>
+<script src="../assets/library-nav.js"></script>
 <script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
 <script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../../../../plugins/movable-panel/movable-panel.js"></script>
+<script defer src="../../../../plugins/focus-view/focus-view.js"></script>
 <script defer src="../assets/library.js"></script>
 </head>
 <body>
-<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="../elements/index.html">要素</a><a href="index.html" aria-current="true">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
-<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>重ねる・知らせる<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
-<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#component-dialog">ダイアログ</a></li><li><a href="#component-tooltip">吹き出し</a></li><li><a href="#component-toast">短い知らせ</a></li><li><a href="#component-progress">進み具合</a></li></ol></nav></aside>
-<div class="lib"><section class="entry" id="component-dialog" data-entry="component.dialog"><div class="prose"><h2>ダイアログ</h2><p>続ける前に、答えが要るとき</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>dialog.neu-dialog</code></li></ul></div>
+<header class="ui neu-app lib-bar" data-focus-hide><div class="lib-tabs"><nav aria-label="ライブラリの段"><a href="../index.html" class="neu-btn">入口</a><a href="../foundations/index.html" class="neu-btn">基礎</a><a href="../elements/index.html" class="neu-btn">要素</a><a href="index.html" class="neu-btn" aria-current="true">部品</a><a href="../compositions/index.html" class="neu-btn">構成と型</a></nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
+<nav class="lib-toc" aria-label="このページの目次"><i aria-hidden="true"></i><a href="#component-dialog">ダイアログ</a><a href="#component-tooltip">吹き出し</a><a href="#component-toast">短い知らせ</a><a href="#component-progress">進み具合</a></nav></header>
+<aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="見た目の調整" data-movable="library-view" data-focus-hide hidden><fieldset class="neu-opts" data-view="palette"><legend class="neu-label">配色</legend><button type="button" class="neu-btn" value="" aria-pressed="true">段ごと</button><button type="button" class="neu-btn" value="riso-federal" aria-pressed="false"><i class="lib-sw" style="--a:#2F4472;--b:#F15060"></i>Riso Federal</button><button type="button" class="neu-btn" value="teal-fluoro" aria-pressed="false"><i class="lib-sw" style="--a:#004F54;--b:#FF48B0"></i>Teal Fluoro</button><button type="button" class="neu-btn" value="emerald-coral" aria-pressed="false"><i class="lib-sw" style="--a:#0B4D3C;--b:#FF6F5E"></i>Emerald Coral</button><button type="button" class="neu-btn" value="bordeaux-cornflower" aria-pressed="false"><i class="lib-sw" style="--a:#5A1F3D;--b:#62A8E5"></i>Bordeaux Cornflower</button><button type="button" class="neu-btn" value="mono-bleu" aria-pressed="false"><i class="lib-sw" style="--a:#24288A;--b:#5A5FD6"></i>Mono Bleu</button><button type="button" class="neu-btn" value="editorial" aria-pressed="false"><i class="lib-sw" style="--a:#075056;--b:#FF5B04"></i>Article Editor の既定</button></fieldset><fieldset class="neu-opts" data-view="size"><legend class="neu-label">文字の大きさ</legend><button type="button" class="neu-btn" value="small" aria-pressed="false">小</button><button type="button" class="neu-btn" value="" aria-pressed="true">中</button><button type="button" class="neu-btn" value="large" aria-pressed="false">大</button></fieldset><fieldset class="neu-opts" data-view="motion"><legend class="neu-label">ページの動き</legend><button type="button" class="neu-btn" value="slow" aria-pressed="false">ゆっくり</button><button type="button" class="neu-btn" value="" aria-pressed="true">ふつう</button><button type="button" class="neu-btn" value="off" aria-pressed="false">なし</button></fieldset>
+<div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div></aside>
+<div class="hero lib-hero"><div class="wrap g12"><nav class="lib-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span><a href="index.html">部品</a><span aria-hidden="true">›</span></nav><hgroup><h1>重ねる・知らせる<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art">
+<div class="lib"><section class="entry" id="component-dialog" data-entry="component.dialog"><div class="prose"><h2>ダイアログ</h2><p>続ける前に、答えが要るとき</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>dialog.neu-dialog</code></li></ul></div>
 <div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
 <button type="button" class="neu-btn" onclick="this.nextElementSibling.showModal()">開く</button>
 <dialog class="neu-dialog" aria-labelledby="co-dlg-h">
@@ -53,5 +64,5 @@ plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
 <section class="entry" id="component-progress" data-entry="component.progress"><div class="prose"><h2>進み具合</h2><p>終わりのある作業の、今の位置</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>progress</code></li></ul></div>
 <div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-progress">進み具合（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">進み具合</a> <code>info-content-015</code></dd></dl></div></section></div>
 </main>
-<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+<footer class="wrap lib-foot" id="lib-end">クラやん（claude-code）・2026-12-27 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
 </body></html>

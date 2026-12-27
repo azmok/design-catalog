@@ -2,18 +2,18 @@
    使い方：<aside class="neu-panel" id="settings" aria-label="設定" data-movable>…</aside>
    ・見出しの帯：つかんですぐ動く。中身：横・斜めなら動く、縦はスクロール。はじくと、その向きの端まで滑る
    ・四隅：大きさを変える
-   ・引っぱれない人のため：点々のボタンを押すと次の隅へ、拡大のボタンで大小、戻すボタンで元の場所。矢印キー＝動かす、Shift＋矢印＝大きさ、Home＝元
+   ・引っぱらない方法：拡大のボタンで大小、戻すボタンで元の場所。見出しに合わせて矢印キー＝動かす、Shift＋矢印＝大きさ、Home＝元
    ・場所と大きさは、広い画面（821px 以上）と狭い画面で別々に、この端末に覚える */
 (function(root){'use strict';
 const MINW=240,MINH=160,M=8,NO='input,select,textarea,[contenteditable],[data-scrub]';
 const lim=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
 function attach(p){
   if(p.classList.contains('mp'))return;
-  const name=p.getAttribute('aria-label')||'パネル',key='movable-panel:'+location.pathname+'#'+(p.id||name);
+  const name=p.getAttribute('aria-label')||'パネル',key='movable-panel:'+(p.dataset.movable||location.pathname+'#'+(p.id||name));
   const el=(t,c,h)=>{const e=document.createElement(t);e.className=c;if(h)e.innerHTML=h;return e};
   const body=el('div','mp-body');body.append(...p.childNodes);
-  const head=el('div','mp-head','<button type="button" class="neu-btn mp-grip"></button><b class="mp-name"></b><button type="button" class="neu-btn" data-icon="expand"></button><button type="button" class="neu-btn" data-icon="reset" aria-label="元の場所と大きさに戻す"></button><button type="button" class="neu-btn" data-icon="close" aria-label="閉じる"></button>');
-  const [grip,title,big,reset,close]=head.children;title.textContent=name;grip.title=name+'を動かす';grip.setAttribute('aria-label',name+'を動かす（押すと次の隅へ、矢印キーで少しずつ）');
+  const head=el('div','mp-head','<b class="mp-name"></b><button type="button" class="neu-btn" data-icon="expand"></button><button type="button" class="neu-btn" data-icon="reset" aria-label="元の場所と大きさに戻す"></button><button type="button" class="neu-btn" data-icon="close" aria-label="閉じる"></button>');
+  const [title,big,reset,close]=head.children;title.textContent=name;head.tabIndex=0;head.setAttribute('role','group');head.setAttribute('aria-label',name+'の見出し：矢印キーで動かす、Shift と矢印で大きさ、Home で元に戻す');
   p.append(head,body);p.classList.add('mp');
   let boxes={};try{boxes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
   const kind=()=>innerWidth>820?'wide':'narrow',get=()=>boxes[kind()];
@@ -52,11 +52,10 @@ function attach(p){
       if(c[1]==='e')b.w=lim(b.w+dx,MINW,innerWidth-b.l-4);else{b.w=lim(b.w-dx,MINW,r-4);b.l=r-b.w}
       if(c[0]==='s')b.h=lim(b.h+dy,MINH,innerHeight-b.t-4);else{b.h=lim(b.h-dy,MINH,o-4);b.t=o-b.h}put(b)});
     const end=()=>{if(s){s=null;save()}};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
-  /* 引っぱらずに、押すだけ・キーだけでもできるようにする（WCAG 2.5.7） */
-  grip.addEventListener('click',()=>{const b=now(),R=innerWidth-b.w-M,B=innerHeight-b.h-M,right=b.l>R/2,low=b.t>B/2;put({...b,l:low===right?(low?M:R):b.l,t:low===right?b.t:(low?M:B)},1);save()});
+  /* 引っぱらずに、ボタンとキーでもできるようにする */
   big.addEventListener('click',()=>{const b=now();put(isBig(b)&&b.back?{...b.back}:{l:b.l+b.w/2>innerWidth/2?innerWidth:M,t:M,w:Math.min(640,maxW()),h:maxH(),big:true,back:get()&&!isBig(b)?{l:b.l,t:b.t,w:b.w,h:b.h}:{l:b.l,t:b.t,w:b.w,h:b.h}},1);save()});
   const home=()=>{delete boxes[kind()];p.classList.remove('mp-fly');apply();save()};reset.addEventListener('click',home);
-  grip.addEventListener('keydown',e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(e.key==='Home'){e.preventDefault();home()}if(!d)return;e.preventDefault();const b=now();if(e.shiftKey){b.w+=d[0];b.h+=d[1];b.big=false}else{b.l+=d[0];b.t+=d[1]}put(b);boxes[kind()]=now();save()});
+  head.addEventListener('keydown',e=>{if(e.target!==head)return;const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(e.key==='Home'){e.preventDefault();home()}if(!d)return;e.preventDefault();const b=now();if(e.shiftKey){b.w+=d[0];b.h+=d[1];b.big=false}else{b.l+=d[0];b.t+=d[1]}put(b);boxes[kind()]=now();save()});
   /* 閉じる：開け閉めのボタン（aria-controls）に任せる。パネルがそのボタンを隠していても閉じられる */
   const opener=()=>p.id&&document.querySelector('[aria-controls="'+CSS.escape(p.id)+'"]');close.hidden=!opener();
   close.addEventListener('click',()=>{const o=opener();if(o){o.click();opener()?.focus()}});

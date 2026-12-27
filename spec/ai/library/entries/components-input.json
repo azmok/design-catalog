@@ -30,7 +30,7 @@
       "normal",
       "focus"
     ],
-    "a11y": "label を必ずつなぐ。入力中は、下線が色つきで太くなる",
+    "a11y": "label を必ずつなぐ。入力中は、色つきの輪が付く。へこみはオンのボタンと同じ向きなので、色と短い線を付けず、底を少し暗くして見分ける",
     "gap": "誤りと無効の見た目が Neu Kit に無い",
     "related": [
       "element.text-field",
@@ -75,17 +75,13 @@
       "focus",
       "disabled"
     ],
-    "a11y": "label を必ずつなぐ。矢印が「一覧が開く」の印",
+    "a11y": "label を必ずつなぐ。矢印が「一覧が開く」の印。新しい画面では使わない：7つまではタブの組（.neu-opts）、8つ以上は検索つきの一覧（あずま 2026-12-27）",
     "interaction": "↑↓ で変わる。一覧の見た目は OS のもの",
     "related": [
       "element.select",
       "composition.search-filter"
     ],
     "used_by": [
-      {
-        "file": "templates/neu-swiss-app/index.html",
-        "match": "class=\"neu-select\""
-      },
       {
         "file": "apps/typography-studio/index.html",
         "match": "class=\"neu-select\""

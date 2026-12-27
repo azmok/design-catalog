@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 AI, HUMAN = 'spec/ai/library', 'spec/human/library'
 SD = 'design-systems/visual-design/swiss-design/default/'
 NK = 'plugins/neu-kit/'
+MP = 'plugins/movable-panel/'
+FV = 'plugins/focus-view/'
 NOTE = '生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない'
+TABS = [('index.html', '入口'), ('foundations/index.html', '基礎'), ('elements/index.html', '要素'), ('components/index.html', '部品'), ('compositions/index.html', '構成と型')]
 GITHUB = 'https://github.com/azmok/design-catalog/blob/main/'
 
 # 段：見せる名前・配色・配色の理由
@@ -36,6 +39,7 @@ CATEGORIES = {
 }
 IMPL = {'implemented': ('●', 'あり'), 'partial': ('△', '一部'), 'planned': ('○', 'まだ'), 'deprecated': ('✕', '廃止')}
 VERIFY = {'passed': '確認済み', 'unverified': '未確認', 'failed': '不合格', 'stale': '要再確認'}
+MANY = 7  # これより多い選択肢は、タブでなく検索つきの一覧にする（あずま 2026-12-27）
 STATES = {'normal': 'ふつう', 'hover': '重ねた', 'active': '押している間', 'focus': 'キーボード・入力中', 'disabled': '無効', 'invalid': '誤り', 'visited': '訪問済み', 'checked': '選んだ', 'unchecked': '選んでいない',
           'on': 'オン', 'off': 'オフ', 'open': '開', 'closed': '閉', 'selected': '選択中', 'unselected': '選んでいない', 'initial': '最初', 'filtered': '絞った', 'empty': '合う物なし', 'reset': '戻した'}
 SIM = [(':focus-visible', 'focus'), (':focus', 'focus'), (':hover', 'hover'), (':active', 'active'), (':user-invalid', 'invalid')]
@@ -205,6 +209,19 @@ def simulated(src):
 
 
 # ---------- ページ
+def tree():
+    """ページの並び（同じ段の中の左右の順）"""
+    return ['index.html', 'foundations/index.html', *(f'{lv}s/{c}.html' for lv, cats in CATEGORIES.items() for c in ('index', *dict(cats))), 'compositions/index.html']
+
+
+def opts(name, label, pairs, attr='data-sf-filter'):
+    """1つだけ選ぶタブの組。空の値が最初の選択"""
+    if len(pairs) > MANY:
+        raise SystemExit(f'{label}：選択肢が {len(pairs)} 個。{MANY} 個を超えたら、検索つきの一覧にする')
+    return (f'<fieldset class="neu-opts" {attr}="{name}"><legend class="neu-label">{esc(label)}</legend>'
+            + ''.join(f'<button type="button" class="neu-btn" value="{v}" aria-pressed="{"false" if v else "true"}">{t}</button>' for v, t in pairs) + '</fieldset>')
+
+
 class Page:
     def __init__(self, src, path):
         self.src, self.path = src, f'{HUMAN}/{path}'
@@ -222,14 +239,21 @@ class Page:
         """ファイルへの道。手元でも GitHub でも開ける相対のリンク"""
         return self.a(rel, f'<code>{esc(label or rel)}</code>')
 
-    def render(self, title, lead, palette, main, *, css=(), js=(), layout, toc='', here=''):
-        colors = {c['id']: c for c in json.loads(self.src(SD + 'tokens.json'))['color']['palettes']}[palette[0]]
+    def render(self, title, lead, palette, main, *, css=(), js=(), layout, toc=(), here=''):
+        colors = {c['id']: c for c in json.loads(self.src(SD + 'tokens.json'))['color']['palettes']}
+        me = self.path.removeprefix(HUMAN + '/')
         fonts = re.search(r'<link rel="preconnect".*?display=swap"[^>]*>', self.src(SD + 'head.html'), re.S)[0]
-        sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), *[c for c in css if not c.startswith(SD)]]
-        scripts = [SD + 'swiss-default.js', NK + 'neu-kit.js', *js, f'{HUMAN}/assets/library.js']
-        nav = ''.join(self.a(f'{HUMAN}/{p}', n, **({'aria_current': 'page' if p == self.path.removeprefix(HUMAN + '/') else 'true'} if p == here else {}))
-                      for p, n in (('index.html', '入口'), ('foundations/index.html', '基礎'), ('elements/index.html', '要素'), ('components/index.html', '部品'), ('compositions/index.html', '構成と型')))
-        links = '\n'.join(f'<link rel="stylesheet" href="{self.to(f)}">' for f in (*sheets, f'{HUMAN}/assets/library.css', f'{HUMAN}/assets/simulated-states.css'))
+        sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', *[c for c in css if not c.startswith(SD)]]
+        scripts = [SD + 'swiss-default.js', NK + 'neu-kit.js', MP + 'movable-panel.js', FV + 'focus-view.js', *js, f'{HUMAN}/assets/library.js']
+        nav = ''.join(self.a(f'{HUMAN}/{p}', n, **{'class': 'neu-btn'}, **({'aria_current': 'page' if p == me else 'true'} if p == here else {})) for p, n in TABS)
+        secs = '<i aria-hidden="true"></i>' + ''.join(f'<a href="#{i}">{esc(n)}</a>' for i, n in toc)
+        # いまの場所：入口 › 段。今のページの名前は題にあるので書かない
+        up = [] if me == 'index.html' else TABS[:1] + [t for t in TABS if t[0] == here and here != me]
+        crumb = '<nav class="lib-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{HUMAN}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
+        swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
+        panel = (opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
+                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('', 'ふつう'), ('off', 'なし')], 'data-view'))
+        links = '\n'.join(f'<link rel="stylesheet" href="{self.to(f)}">' for f in (*sheets, f'{HUMAN}/assets/library.css', f'{HUMAN}/assets/library-palettes.css', f'{HUMAN}/assets/simulated-states.css'))
         return f"""<!doctype html>
 <!-- {NOTE} -->
 <html lang="ja" data-palette="{palette[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -238,15 +262,21 @@ class Page:
 <meta name="swiss:layout" content="{esc(layout)}">
 {fonts}
 {links}
-<style>:root{{--band:{colors['primary']};--or:{colors['accent']}}}</style>
+<style>:root{{--band:{colors[palette[0]]['primary']};--or:{colors[palette[0]]['accent']}}}</style>
+<link rel="expect" href="#lib-end" blocking="render">
+<script>window.LIBRARY_PAGES={json.dumps(tree(), separators=(',', ':'))}</script>
+<script src="{self.to(f'{HUMAN}/assets/library-nav.js')}"></script>
 {''.join(f'<script defer src="{self.to(f)}"></script>' + chr(10) for f in scripts)}</head>
 <body>
-<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ">{nav}</nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
-<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>{esc(title)}<span>.</span></h1><p>{esc(lead)}</p></hgroup></div></div>
-<main class="wrap g12 art lib-art">{toc}
+<header class="ui neu-app lib-bar" data-focus-hide><div class="lib-tabs"><nav aria-label="ライブラリの段">{nav}</nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
+<nav class="lib-toc" aria-label="このページの目次">{secs}</nav></header>
+<aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="見た目の調整" data-movable="library-view" data-focus-hide hidden>{panel}
+<div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div></aside>
+<div class="hero lib-hero"><div class="wrap g12">{crumb}<hgroup><h1>{esc(title)}<span>.</span></h1><p>{esc(lead)}</p></hgroup></div></div>
+<main class="wrap g12 art lib-art">
 {main}
 </main>
-<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 {palette[0]}：{esc(palette[1])} ／ {self.file(f'{AI}/README.md', 'AI 用の読み方')}</footer>
+<footer class="wrap lib-foot" id="lib-end">クラやん（claude-code）・2026-12-27 ／ 配色 {palette[0]}：{esc(palette[1])} ／ {self.file(f'{AI}/README.md', 'AI 用の読み方')}</footer>
 </body></html>
 """
 
@@ -311,14 +341,10 @@ def entry_html(p, e, by_id, verdict):
     return '\n'.join(parts) + '</div></section>'
 
 
-def listing(p, entries, verdict, title, tag='h3', group=''):
+def listing(p, entries, verdict, title, tag='h3', group='', ident=''):
     rows = ''.join(f'<li data-sf-item data-level="{e["level"]}" data-impl="{e["implementation"]}" data-sf-text="{esc(e["id"] + " " + e["semantic"] + " " + e["purpose"])}">'
                    f'<span>{p.a(f"{HUMAN}/{page_of(e)}#{anchor(e)}", esc(e["name"]))}</span><span>{esc(e["purpose"])}</span><span>{IMPL[e["implementation"]][0]} {IMPL[e["implementation"]][1]}</span></li>\n' for e in entries)
-    return f'<div class="lib-group"{" data-sf-group" if group else ""}><{tag}>{title}</{tag}><ul class="lib-list">\n{rows}</ul></div>'
-
-
-def toc(items):
-    return '<aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol>' + ''.join(f'<li><a href="#{i}">{esc(n)}</a></li>' for i, n in items) + '</ol></nav></aside>'
+    return f'<div class="lib-group"{" data-sf-group" if group else ""}{f' id="{ident}"' if ident else ""}><{tag}>{title}</{tag}><ul class="lib-list">\n{rows}</ul></div>'
 
 
 def counts_table(p, entries, verdict):
@@ -365,57 +391,57 @@ def build(pending=None):
     if bad:
         raise SystemExit('Design Library の台帳：\n' + '\n'.join(bad))
     by_id, verdict = {e['id']: e for e in entries}, verdicts(entries, src)
-    out = {f'{HUMAN}/assets/simulated-states.css': simulated(src)}
+    out = {f'{HUMAN}/assets/simulated-states.css': simulated(src), f'{HUMAN}/assets/library-palettes.css': f'/* {NOTE}。「見た目の調整」で配色を選んだときの、帯と点の色 */\n' + ''.join(f':root[data-pick][data-palette={c["id"]}]{{--band:{c["primary"]};--or:{c["accent"]}}}\n' for c in json.loads(src(SD + 'tokens.json'))['color']['palettes'])}
     of = lambda lv, cat=None: [e for e in entries if e['level'] == lv and cat in (None, e['category'])]
 
     # 要素・部品：段の入口と、分類ごとのページ
     for lv, cats in CATEGORIES.items():
         name, lead, *palette = LEVELS[lv]
         p = Page(src, f'{lv}s/index.html')
-        main = '<div class="lib prose">' + ''.join(listing(p, of(lv, c), verdict, p.a(f'{HUMAN}/{lv}s/{c}.html', esc(n)), 'h2') for c, n in cats) + '</div>'
-        out[p.path] = p.render(name, lead, palette, main, layout='P06 一覧から選ぶページなので索引', here=f'{lv}s/index.html', toc=toc([]).replace('<ol></ol>', '<ol>' + ''.join(f'<li><a href="{c}.html">{n}</a></li>' for c, n in cats) + '</ol>'))
+        main = '<div class="lib prose">' + ''.join(listing(p, of(lv, c), verdict, p.a(f'{HUMAN}/{lv}s/{c}.html', esc(n)), 'h2', ident=f'group-{c}') for c, n in cats) + '</div>'
+        out[p.path] = p.render(name, lead, palette, main, layout='P06 一覧から選ぶページなので索引', here=f'{lv}s/index.html', toc=[(f'group-{c}', n) for c, n in cats])
         for c, n in cats:
             p, es = Page(src, f'{lv}s/{c}.html'), of(lv, c)
             imports = [f for e in es for f in e['imports']]
             css = list(dict.fromkeys(f for f in imports if f.endswith('.css') and f != SD + 'swiss-default.css' and not f.startswith(NK)))
             js = list(dict.fromkeys(f for f in imports if f.endswith('.js') and f not in (SD + 'swiss-default.js', NK + 'neu-kit.js', 'plugins/table-fit/table-fit.js')))
             lead2 = {'forms': '記事の中で使う入力。道具としての操作には「部品」を使う'}.get(c, f'{name}の見本。あずまの既定と、ブラウザそのままを並べる' if lv == 'element' else f'{name}の見本。まだ無い物も、そう書いて並べる')
-            out[p.path] = p.render(n, lead2, palette, '<div class="lib">' + '\n'.join(entry_html(p, e, by_id, verdict[e['id']]) for e in es) + '</div>', css=css, js=js, layout='P01 見本を上から順に読むページ', toc=toc([(anchor(e), e['name']) for e in es]), here=f'{lv}s/index.html')
+            out[p.path] = p.render(n, lead2, palette, '<div class="lib">' + '\n'.join(entry_html(p, e, by_id, verdict[e['id']]) for e in es) + '</div>', css=css, js=js, layout='P01 見本を上から順に読むページ', toc=[(anchor(e), e['name']) for e in es], here=f'{lv}s/index.html')
 
     # 基礎
     p, name = Page(src, 'foundations/index.html'), LEVELS['foundation']
     demo, es = foundations(p, entries), of('foundation')
-    out[p.path] = p.render(name[0], name[1], name[2:], '<div class="lib">' + '\n'.join(plain_entry(p, e, by_id, verdict[e['id']], demo.get(e['id'], '')) for e in es) + '</div>', layout='P01 決まりを順に読むページ', toc=toc([(anchor(e), e['name']) for e in es]), here='foundations/index.html')
+    out[p.path] = p.render(name[0], name[1], name[2:], '<div class="lib">' + '\n'.join(plain_entry(p, e, by_id, verdict[e['id']], demo.get(e['id'], '')) for e in es) + '</div>', layout='P01 決まりを順に読むページ', toc=[(anchor(e), e['name']) for e in es], here='foundations/index.html')
 
     # 構成と型
     p, name = Page(src, 'compositions/index.html'), LEVELS['composition']
     comps, types = of('composition'), of('template')
     sf = ['plugins/search-filter/search-filter.css'], ['plugins/search-filter/search-filter.js']
     main = '<div class="lib">' + '\n'.join(entry_html(p, e, by_id, verdict[e['id']]) for e in comps) + '<div id="types"></div>' + '\n'.join(plain_entry(p, e, by_id, verdict[e['id']]) for e in types) + '</div>'
-    out[p.path] = p.render('構成と型', '部品を組んで用事を済ませる形と、ページの出発点', name[2:], main, css=sf[0], js=sf[1], layout='P01 実物を試してから型を選ぶページ', toc=toc([(anchor(e), e['name']) for e in comps + types]), here='compositions/index.html')
+    out[p.path] = p.render('構成と型', '部品を組んで用事を済ませる形と、ページの出発点', name[2:], main, css=sf[0], js=sf[1], layout='P01 実物を試してから型を選ぶページ', toc=[(anchor(e), e['name']) for e in comps + types], here='compositions/index.html')
 
     # 入口
     p = Page(src, 'index.html')
-    door = lambda lv: (f'<div>{p.a(f"{HUMAN}/{lv}s/index.html", LEVELS[lv][0])}<p>{LEVELS[lv][1]}</p></div>')
+    door = lambda lv, name, lead: f'<div>{p.a(f"{HUMAN}/{lv}s/index.html", name)}<p>{lead}</p></div>'
     jumps = lambda lv: f'<p>{LEVELS[lv][0]}：' + '、'.join(p.a(f'{HUMAN}/{lv}s/{c}.html', esc(n)) for c, n in CATEGORIES[lv]) + '</p>'
-    opts = lambda pairs: '<option value="">すべて</option>' + ''.join(f'<option value="{v}">{t}</option>' for v, t in pairs)
     groups = ''.join(listing(p, of(lv), verdict, LEVELS[lv][0], group='y') for lv in ('element', 'component', 'composition', 'template', 'foundation'))
     main = f"""<div class="lib lib-wide">
-<div class="prose"><div class="lib-doors">{door('element')}{door('component')}</div>
-<div class="tbl" tabindex="0" role="group" aria-label="いまの状態">{counts_table(p, entries, verdict)}</div>
-{jumps('element')}{jumps('component')}</div>
+<div class="prose"><h2 id="doors">段を選ぶ</h2><div class="lib-doors">{door('foundation', *LEVELS['foundation'][:2])}{door('element', *LEVELS['element'][:2])}{door('component', *LEVELS['component'][:2])}{door('composition', '構成と型', '部品を組んだ場面と、ページの出発点')}</div>
+{jumps('element')}{jumps('component')}
+<h2 id="state">いまの状態</h2><div class="tbl" tabindex="0" role="group" aria-label="いまの状態">{counts_table(p, entries, verdict)}</div>
+<h2 id="find">探す</h2></div>
 <div class="ui neu-app lib-find" data-search-filter>
 <search class="neu-panel sf" aria-label="見本を探す">
-<label class="sf-query"><span class="neu-label">言葉</span><input class="neu-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-sf-query></label>
+<label class="sf-query neu-field" data-icon="search"><span class="neu-label">言葉</span><input class="neu-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-sf-query></label>
 <button type="button" class="neu-btn" data-icon="close" aria-label="言葉を消す" data-sf-clear></button>
-<label><span class="neu-label">段</span><select class="neu-select" data-sf-filter="level">{opts((k, v[0]) for k, v in LEVELS.items())}</select></label>
-<label><span class="neu-label">実装</span><select class="neu-select" data-sf-filter="impl">{opts((k, v[1]) for k, v in IMPL.items() if k != 'deprecated')}</select></label>
+{opts('level', '段', [('', 'すべて')] + [(k, v[0]) for k, v in LEVELS.items()])}
+{opts('impl', '実装', [('', 'すべて')] + [(k, v[1]) for k, v in IMPL.items() if k != 'deprecated'])}
 <button type="button" class="neu-btn" data-icon="reset" data-sf-reset>戻す</button>
 <output class="neu-label" data-sf-count></output>
 </search>
 <div class="prose lib-sheet">{groups}<p data-sf-empty hidden>合う物が無い。言葉を短くするか、「戻す」を押す。</p></div>
 </div></div>"""
-    out[p.path] = p.render('Design Library', '実物を見て、そのまま使う', INDEX_PALETTE, main, css=sf[0], js=sf[1], layout='P06 一覧から選ぶ入口なので索引', here='index.html')
+    out[p.path] = p.render('Design Library', '実物を見て、そのまま使う', INDEX_PALETTE, main, css=sf[0], js=sf[1], layout='P06 一覧から選ぶ入口なので索引', here='index.html', toc=[('doors', '段を選ぶ'), ('state', 'いまの状態'), ('find', '探す')])
 
     # AI の目次：段 → 台帳のファイル → [id, 使うとき, 実装, 確認]
     short = {'implemented': 'yes', 'partial': 'partial', 'planned': 'planned', 'deprecated': 'deprecated'}

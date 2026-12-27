@@ -50,7 +50,7 @@
     "source": {
       "file": "plugins/neu-kit/parts.css",
       "match": [
-        ".neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true]){"
+        ".neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){"
       ]
     },
     "imports": [

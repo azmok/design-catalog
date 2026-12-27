@@ -1,0 +1,7 @@
+/* 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない。「見た目の調整」で配色を選んだときの、帯と点の色 */
+:root[data-pick][data-palette=riso-federal]{--band:#2F4472;--or:#F15060}
+:root[data-pick][data-palette=teal-fluoro]{--band:#004F54;--or:#FF48B0}
+:root[data-pick][data-palette=emerald-coral]{--band:#0B4D3C;--or:#FF6F5E}
+:root[data-pick][data-palette=bordeaux-cornflower]{--band:#5A1F3D;--or:#62A8E5}
+:root[data-pick][data-palette=mono-bleu]{--band:#24288A;--or:#5A5FD6}
+:root[data-pick][data-palette=editorial]{--band:#075056;--or:#FF5B04}
