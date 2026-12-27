@@ -63,11 +63,11 @@ class App:
 
     def click(self, i):
         self.ev("i=>document.getElementById(i).click()", i)
-        self.page.wait_for_timeout(160)
+        self.rest()
 
     def field(self, i, v):
         self.ev("([i,v])=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}", [i, v])
-        self.page.wait_for_timeout(200)
+        self.rest()
 
     def tab(self, t):
         self.ev("t=>{showDock(true);setTab(t)}", t)
@@ -78,7 +78,11 @@ class App:
 
     def own(self, kind, v):
         self.ev("([k,v])=>document.querySelector(`#al-${k} [data-v=\"${v}\"]`).click()", [kind, v])
-        self.page.wait_for_timeout(120)
+        self.rest()
+
+    def rest(self):
+        """吸着は 90ms まとめてから走る。遅い機械でも必ずその後に測るよう、ページの中の時計で待つ"""
+        self.ev("()=>new Promise(r=>setTimeout(()=>requestAnimationFrame(()=>setTimeout(()=>requestAnimationFrame(r),150)),100))")
 
     def m(self, sel=P1):
         return self.ev(MEASURE, sel)
