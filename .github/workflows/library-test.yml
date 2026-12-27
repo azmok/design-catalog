@@ -9,9 +9,11 @@ on:
       - 'design-systems/visual-design/swiss-design/default/**'
       - 'plugins/neu-kit/**'
       - 'plugins/search-filter/**'
+      - 'plugins/movable-panel/**'
       - 'templates/**'
       - 'scripts/build_library.py'
       - 'scripts/test_library.py'
+      - 'scripts/test_movable_panel.py'
       - '.github/workflows/library-test.yml'
 permissions:
   contents: read
@@ -30,6 +32,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python scripts/test_movable_panel.py
+        env:
+          BROWSER: ${{ matrix.browser }}
       - run: python scripts/test_library.py --out library-${{ matrix.browser }}.json
         env:
           BROWSER: ${{ matrix.browser }}

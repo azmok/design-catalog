@@ -1,0 +1,31 @@
+# 動かせるパネル（movable-panel）
+
+設定・プロパティなどのパネルを、使う人が動かせて、大きさも変えられるようにする。クラやん（claude-chat）・2026-12-27。
+あずまの既定。決まりは [UI の原則](../../spec/ai/ui-principles.md) の UI12、動きの元は [Editorial Studio](../../apps/editorial-studio/README.md) のプロパティのパネル。
+
+- 触れる見本：[新しいアプリの出発点](../../templates/neu-swiss-app/index.html)・[Design Library の移動と操作（検討用）](../../design-systems/visual-design/neumorphism/library-navigation-claude-2026-12-27.html)
+
+## 使い方
+
+`neu.css`・`parts.css`・`neu-kit.js` のあとに `movable-panel.css`・`movable-panel.js` を読み、パネルに `data-movable` を付ける。`id` と `aria-label` は必ず書く（場所を覚える名前と、見出しになる）。
+
+```html
+<button type="button" class="neu-btn" data-icon="settings" data-neu-panel="settings" aria-label="設定"></button>
+<aside class="neu-panel" id="settings" aria-label="設定" data-movable>…</aside>
+```
+
+- 中身は `.mp-body` に包まれる。並べ方の CSS は `aside` でなく、中に置いた箱に付ける。
+- あとから作ったパネルは `MovablePanel.attach(要素)`。
+
+## できること
+
+| したいこと | つかむ・はじく | 押すだけ | キー（点々のボタンに合わせて） |
+|---|---|---|---|
+| 動かす | 見出しの帯。中身は横・斜め。はじくと端まで滑る | 点々のボタンを押すと次の隅へ | 矢印 |
+| 大きさを変える | 四隅 | 拡大・縮小のボタン | Shift＋矢印 |
+| 元に戻す | ― | 戻すボタン | Home |
+| 閉じる | ― | × | Esc（狭い画面。neu-kit） |
+
+中身を縦になぞるとスクロールのまま。場所と大きさは、広い画面（821px 以上）と狭い画面で別々に、その端末に覚える。
+
+検査：`python scripts/test_movable_panel.py`。未確認：iPad・iPhone の実機。

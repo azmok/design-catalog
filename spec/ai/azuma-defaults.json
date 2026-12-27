@@ -1,6 +1,6 @@
 {
   "title": "あずまの既定（Azuma Defaults）",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "updated": "2026-12-27",
   "author": "クラやん（claude-chat・claude-code）",
   "purpose": "新しいアプリ・HTML を作る AI が、最初に読むリファレンス。ここに書いた値を、何も言われなくても使う。あずまがその場で別の指示をしたら、そちらが勝つ。",
@@ -45,6 +45,14 @@
       "also": ["templates/swiss-layouts/README.md"]
     },
     {
+      "id": "panel",
+      "label": "動かせるパネル",
+      "value": "設定・プロパティ・道具バーは、動かせて、大きさも変えられる",
+      "rules": ["パネルに data-movable を付ける。マウスでも指でも、つかむ・はじくで動き、四隅で大きさが変わる", "場所と大きさは、広い画面と狭い画面で別々に覚える。いつでも元に戻せる", "引っぱらずに、押すだけ・キーだけでも同じことができる"],
+      "source": "plugins/movable-panel/README.md",
+      "also": ["spec/ai/ui-principles.md"]
+    },
+    {
       "id": "color",
       "label": "配色",
       "value": "スイスの6配色から、内容に合わせて AI が選ぶ",
@@ -78,5 +86,5 @@
     }
   ],
   "priority": ["その場のあずまの指示", "プロジェクトの decisions.md", "このファイル", "source のファイルの既定値"],
-  "check": ["書体が Roboto Mono と Zen Kaku で実際に描かれている", "絵だけのボタン全部に aria-label がある", "390px と 1280px、ライトとダークで、はみ出し・エラーが無い", "オンのボタンを、白黒にしても全部言える"]
+  "check": ["書体が Roboto Mono と Zen Kaku で実際に描かれている", "絵だけのボタン全部に aria-label がある", "390px と 1280px、ライトとダークで、はみ出し・エラーが無い", "オンのボタンを、白黒にしても全部言える", "390px と 1280px で、パネルを動かす・大きさを変える・閉じる・元に戻すができる"]
 }
