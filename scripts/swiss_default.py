@@ -7,6 +7,8 @@ design-systems/visual-design/swiss-design/default/ に書き出す中身を作�
   swiss-default.css  文字・グリッド・本文・題の帯・配色の役割
   swiss-default.js   画面幅からの文字の計算（swiss-type）・図の幅・表・縦の吸着
   head.html          フォントの link＋CSS＋JS を1つにまとめた、<head> に貼れる形
+  swiss-elements.css フォーム・ボタン・進み具合・ダイアログの見た目（要る時だけ足す。#018）
+  swiss-elements.js  範囲のつまみの塗りと、数の ± ボタン（同上）
   tokens.json        AI が読む用（色の役割・文字の段階・行送りの単位・グリッド・フォント）
   hero-poster.html   記事の型の冒頭の図の見本（scripts/article_html.py が使う。移行用）
   README.md          使い方・大きさ・仕分け
@@ -177,6 +179,8 @@ def tokens(s, css, colors, D, gr, fonts_href):
         'files': {
             'swiss-default.css': '土台の CSS',
             'swiss-default.js': '画面幅からの文字の計算・図の幅・表・縦の吸着（本文ができてから走る）',
+            'swiss-elements.css': 'フォーム・ボタン・進み具合・ダイアログの見た目。使うページだけ swiss-default.css の後に足す',
+            'swiss-elements.js': '範囲のつまみの塗りと、数の ± ボタン。swiss-elements.css と一緒に足す',
             'head.html': 'フォントの link＋CSS＋JS。<head> に丸ごと貼る',
             'head-lite.html': '貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ',
             'table-fit.html': '表の折り返し。表のあるページだけ head-lite.html の後に貼る（figures.html も一緒に）',
@@ -230,6 +234,35 @@ def tokens(s, css, colors, D, gr, fonts_href):
     }
 
 
+# フォームの動き。もとは Article Editor の syncRangeFill・bindNumStep（id が1つに決め打ち）。同じ動きを、ページの中の全部の form.f に当てる
+ELEMENTS_JS = r'''for(const el of document.querySelectorAll('form.f input[type=range]')){
+  const fill=()=>el.style.setProperty('--fill-pct',Math.max(0,Math.min(100,100*(+el.value-(+el.min||0))/((+el.max||100)-(+el.min||0)||1)))+'%');
+  el.addEventListener('input',fill);el.form?.addEventListener('reset',()=>setTimeout(fill,0));fill()}
+for(const box of document.querySelectorAll('form.f .num-step')){
+  const input=box.querySelector('input'),end=(v,b)=>b!==''&&(v<0?+input.value<=+b:+input.value>=+b);
+  const update=()=>{for(const b of box.querySelectorAll('[data-step]'))b.disabled=input.value!==''&&end(+b.dataset.step,+b.dataset.step<0?input.min:input.max)};
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;
+    if(input.value==='')input.value=input.min||0;else if(+b.dataset.step<0)input.stepDown();else input.stepUp();
+    input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));update()});
+  input.addEventListener('input',update);input.form?.addEventListener('reset',()=>setTimeout(update,0));update()}'''
+
+
+def elements_css(s):
+    """フォーム・ボタン・ダイアログの CSS（#018）。見本帳のカードなどは除く。#cform（見本のフォームの id）は form.f に読み替える"""
+    el = inner('style', ' data-export="elements">', s, 'data-export="elements"')
+    colors = inner('style', ' id="article-colors">', s, 'id="article-colors"')
+    parts = [
+        ('フォーム・ボタン・進み具合', one(r'/\* forms \*/\n(.*?)/\* media \+ misc \*/', el, 'forms の塊')),
+        ('ダイアログ', one(r'\n(dialog\{.*?)@media\(max-width:1100px\)', el, 'dialog の塊')),
+        ('狭い画面は1列', '@media(max-width:800px){%s}' % one(r'(form\.f,fieldset\{[^}]*\})\}', el, 'form.f の1列')),
+        ('配色の役割を当てる', one(r'\.site search button,(\.btns button\.b\.pri\{.*?)\.ib\[aria-pressed=true\]', colors, 'ボタンとフォームの色').replace(',.site search button:hover', '')),
+        ('配色の役割を当てる（強制カラー・数の ± ボタン）', one(r'(@media\(forced-colors:active\)\{#cform.*?\}\})\.hero \.hmeta dt', colors, '強制カラー')
+         + one(r'(#cform input\[type=number\]\{border-color.*?)\.gf-dialog\{', colors, '数の ± ボタン')),
+    ]
+    css = f'/* {NOTE}。swiss-default.css の後に読む。チェック・範囲・数の見た目は <form class="f"> の中だけに効く。道具としての操作には plugins/neu-kit を使う */\n'
+    return css + '\n'.join(f'/* ===== {t} ===== */\n{c.strip()}' for t, c in parts).replace('#cform', 'form.f') + '\n'
+
+
 def exports(apps):
     """書き出す中身：{相対パス: 文字列}。apps は build_apps.py が組み立てたアプリの正本（埋め込み済み）"""
     s = apps[EDITOR]
@@ -261,6 +294,8 @@ def exports(apps):
     files = {
         f'{OUT}/swiss-default.css': css,
         f'{OUT}/swiss-default.js': js,
+        f'{OUT}/swiss-elements.css': elements_css(s),
+        f'{OUT}/swiss-elements.js': f'/* {NOTE}。swiss-elements.css と一緒に読む */\n' + wrap([('フォームの動き', ELEMENTS_JS)]),
         f'{OUT}/head.html': head,
         f'{OUT}/head-lite.html': lite,
         f'{OUT}/table-fit.html': table,
@@ -286,10 +321,12 @@ SORT = [
     ('figures・`plugins/table-fit`・`#swiss-type` の `<script>`', '土台', '図の幅・表・画面幅からの文字と行送り'),
     ('フォントの `<link>`', '土台', '`head.html` に入れる'),
     ('`figure.poster`', '見本（移行用）', '記事の型の冒頭の図。`scripts/article_html.py` が使う。Ph6 で内容から作る図に替える'),
-    ('`#article-colors` の後半（`#cform`・ボタン・Google Fonts の窓）', '持ち出さない', '見本帳のフォームと編集 UI'),
+    ('`#article-colors` の後半（`#cform`・ボタン）', '別のファイル（swiss-elements.css）', '`#cform` を `form.f` に読み替えて出す（#018）'),
+    ('`#article-colors` の Google Fonts の窓', '持ち出さない', '編集 UI'),
     ('`.site`（サイトの見出し）', '持ち出さない', '見本記事（Noe Shiftica Journal）の見出し'),
     ('`<style data-export="paged">`', '持ち出さない（Ph3 で見る）', 'ページごとの表示。報告のタブに使えるかは Ph3'),
-    ('`<style data-export="elements">`・`.related`・`.foot`', '持ち出さない', '見本帳のカード・見本の関連記事とフッター'),
+    ('`<style data-export="elements">` のフォーム・ダイアログ', '別のファイル（swiss-elements.css）', '使うページだけが足す。土台の CSS は変えない（#018）'),
+    ('`<style data-export="elements">` の見本帳のカード・`.related`・`.foot`', '持ち出さない', '見本帳のカード・見本の関連記事とフッター'),
     ('ガラスの道具・グリッドの重ね・選択の枠・`#ae-config`', '持ち出さない', '編集 UI'),
     ('見本のスクリプト（目次の追従・図1・canvas・フォーム・共有）とエディター本体', '持ち出さない', '見本記事と編集の専用。目次の追従は `article_html.py` が自分で持つ'),
 ]
@@ -319,6 +356,8 @@ def readme(files, D):
 | [`figures.html`](figures.html) | 図・表・コードの幅の計算。`figure`・表・`pre` のあるページだけ足す | {kb(size['figures.html'])}（{chars('figures.html'):,} 字） |
 | [`swiss-default.css`](swiss-default.css) | 土台の CSS | {kb(size['swiss-default.css'])} |
 | [`swiss-default.js`](swiss-default.js) | 画面幅からの文字の計算・図の幅・表・縦の吸着。本文ができてから走る | {kb(size['swiss-default.js'])} |
+| [`swiss-elements.css`](swiss-elements.css) | フォーム・ボタン・進み具合・ダイアログの見た目。使うページだけ `swiss-default.css` の後に足す | {kb(size['swiss-elements.css'])} |
+| [`swiss-elements.js`](swiss-elements.js) | 範囲のつまみの塗りと、数の ± ボタン | {kb(size['swiss-elements.js'])} |
 | [`tokens.json`](tokens.json) | AI が読む用：色の役割・文字の段階・行送りの単位・グリッド・フォント・配色ライブラリ | {kb(size['tokens.json'])} |
 | [`hero-poster.html`](hero-poster.html) | 記事の型の冒頭の図の見本（移行用） | {kb(size['hero-poster.html'])} |
 

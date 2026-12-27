@@ -1,0 +1,209 @@
+[
+  {
+    "id": "component.input",
+    "level": "component",
+    "category": "input",
+    "name": "1行の入力",
+    "purpose": "名前や数を打つ",
+    "semantic": "input.neu-input",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-input{",
+        ".neu-input:focus{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.input.html",
+      "states": "fixtures/component.input.states.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "states": [
+      "normal",
+      "focus"
+    ],
+    "a11y": "label を必ずつなぐ。入力中は、下線が色つきで太くなる",
+    "gap": "誤りと無効の見た目が Neu Kit に無い",
+    "related": [
+      "element.text-field",
+      "component.textarea"
+    ],
+    "used_by": [
+      {
+        "file": "apps/typography-studio/index.html",
+        "match": "class=\"neu-input\""
+      }
+    ]
+  },
+  {
+    "id": "component.select",
+    "level": "component",
+    "category": "input",
+    "name": "選択欄",
+    "purpose": "一覧から1つ選ぶ",
+    "semantic": "select.neu-select",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-select{",
+        ".neu-select:disabled{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.select.html",
+      "states": "fixtures/component.select.states.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "states": [
+      "normal",
+      "focus",
+      "disabled"
+    ],
+    "a11y": "label を必ずつなぐ。矢印が「一覧が開く」の印",
+    "interaction": "↑↓ で変わる。一覧の見た目は OS のもの",
+    "related": [
+      "element.select",
+      "composition.search-filter"
+    ],
+    "used_by": [
+      {
+        "file": "templates/neu-swiss-app/index.html",
+        "match": "class=\"neu-select\""
+      },
+      {
+        "file": "apps/typography-studio/index.html",
+        "match": "class=\"neu-select\""
+      }
+    ]
+  },
+  {
+    "id": "component.range",
+    "level": "component",
+    "category": "input",
+    "name": "つまみ",
+    "purpose": "だいたいの量を、動かして決める",
+    "semantic": "input[type=range].neu-range",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-range{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.range.html"
+    },
+    "surface": "neu",
+    "implementation": "partial",
+    "states": [
+      "normal",
+      "focus"
+    ],
+    "a11y": "今の値を、数字でも見せる",
+    "interaction": "←→ で動く",
+    "gap": "色を付けただけで、溝とつまみの形はブラウザのもの",
+    "related": [
+      "element.range"
+    ]
+  },
+  {
+    "id": "component.textarea",
+    "level": "component",
+    "category": "input",
+    "name": "長い文の入力",
+    "purpose": "2行以上の文を打つ",
+    "semantic": "textarea",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "element.textarea",
+      "component.input"
+    ],
+    "gap": "Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う"
+  },
+  {
+    "id": "component.checkbox",
+    "level": "component",
+    "category": "input",
+    "name": "チェック",
+    "purpose": "それぞれを、選ぶ・選ばない",
+    "semantic": "input[type=checkbox]",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "element.checkbox"
+    ],
+    "gap": "Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う"
+  },
+  {
+    "id": "component.radio",
+    "level": "component",
+    "category": "input",
+    "name": "1つだけ選ぶ",
+    "purpose": "2〜4個を見比べて1つ選ぶ",
+    "semantic": "input[type=radio]",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "element.radio"
+    ],
+    "gap": "Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う"
+  },
+  {
+    "id": "component.switch",
+    "level": "component",
+    "category": "input",
+    "name": "スイッチ",
+    "purpose": "設定を、その場でオン・オフ",
+    "semantic": "input[type=checkbox][role=switch]",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "component.toggle",
+      "element.checkbox"
+    ],
+    "gap": "Neu Kit に無い。Phase 04 で作る。それまでは切り替えボタンを使う"
+  }
+]

@@ -1,17 +1,18 @@
 {
   "title": "あずまの既定（Azuma Defaults）",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "updated": "2026-12-27",
-  "author": "クラやん（claude-chat）",
+  "author": "クラやん（claude-chat・claude-code）",
   "purpose": "新しいアプリ・HTML を作る AI が、最初に読むリファレンス。ここに書いた値を、何も言われなくても使う。あずまがその場で別の指示をしたら、そちらが勝つ。",
   "how_to_edit": "好みが変わったら、このファイルの該当する項目だけを直し、python scripts/build_apps.py を流す（人が見る一覧 spec/human/azuma-defaults.html が作り直される）。細かい数値はここに写さず、source のファイルを直す。",
   "scope": {
-    "applies": ["新しいアプリ", "新しい HTML（仕様書・見本・資料・説明ページ）"],
-    "excludes": ["報告 HTML のレイアウト（ai-brains tools/report の形のまま。変えるのは配色だけ）", "Noe Shiftica の本番サイト（projects/noe-shiftica-redesign の決定に従う）", "既存アプリの、あずまが個別に決めた見た目"]
+    "applies": ["新しいアプリ", "新しい HTML（仕様書・見本・資料・報告・説明ページ。あずま 2026-12-27）"],
+    "excludes": ["Noe Shiftica の本番サイト（projects/noe-shiftica-redesign の決定に従う）", "既存アプリの、あずまが個別に決めた見た目"]
   },
   "start": {
     "app": "templates/neu-swiss-app/index.html",
-    "page": "spec/ai/swiss-default.md"
+    "page": "spec/ai/swiss-default.md",
+    "library": "spec/ai/library/README.md"
   },
   "defaults": [
     {
@@ -58,6 +59,14 @@
       "rules": ["閉じる＝×、全画面＝外向きの角、設定＝つまみ、保存＝下向きの矢印", "文字を残すのは、絵の意味が割れるとき・戻せない操作・選ぶために中身を読む必要があるとき", "絵だけのボタンにも、読み上げの名前を必ず付ける"],
       "source": "spec/ai/ui-principles.md",
       "also": ["plugins/neu-kit/neu-kit.js"]
+    },
+    {
+      "id": "library",
+      "label": "部品を探す",
+      "value": "作る前に Design Library を見て、ある物を使う",
+      "rules": ["実物・使い方・写す HTML が1か所にある。まだ無い物も「まだ」と書いてある", "CSS を書き写さない。直すのは正本だけ"],
+      "source": "spec/human/library/index.html",
+      "also": ["spec/ai/library/README.md"]
     },
     {
       "id": "principle",

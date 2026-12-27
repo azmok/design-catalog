@@ -1,0 +1,109 @@
+[
+  {
+    "id": "component.dialog",
+    "level": "component",
+    "category": "overlay",
+    "name": "ダイアログ",
+    "purpose": "続ける前に、答えが要るとき",
+    "semantic": "dialog.neu-dialog",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-dialog{",
+        ".neu-dialog::backdrop{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.dialog.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "scripted": true,
+    "states": [
+      "closed",
+      "open"
+    ],
+    "a11y": "題を aria-labelledby でつなぐ。閉じると、開いたボタンへ焦点が戻る",
+    "interaction": "Esc で閉じる。開いている間は、後ろを触れない（showModal）",
+    "related": [
+      "element.dialog",
+      "component.button"
+    ],
+    "patterns": [
+      "info-ui-001"
+    ],
+    "used_by": [
+      {
+        "file": "apps/typography-studio/index.html",
+        "match": "class=\"neu-dialog\""
+      }
+    ]
+  },
+  {
+    "id": "component.tooltip",
+    "level": "component",
+    "category": "overlay",
+    "name": "吹き出し",
+    "purpose": "絵の名前を、近くに出す",
+    "semantic": "[popover]",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "element.inline-text"
+    ],
+    "gap": "Neu Kit に無い。今は aria-label と title だけ。指では title が出ない"
+  },
+  {
+    "id": "component.toast",
+    "level": "component",
+    "category": "overlay",
+    "name": "短い知らせ",
+    "purpose": "終わったことを、少しの間だけ知らせる",
+    "semantic": "[role=status]",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "element.output"
+    ],
+    "gap": "Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う"
+  },
+  {
+    "id": "component.progress",
+    "level": "component",
+    "category": "overlay",
+    "name": "進み具合",
+    "purpose": "終わりのある作業の、今の位置",
+    "semantic": "progress",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "element.progress"
+    ],
+    "gap": "Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う",
+    "patterns": [
+      "info-content-015"
+    ]
+  }
+]

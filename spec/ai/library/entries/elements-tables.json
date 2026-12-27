@@ -1,0 +1,37 @@
+[
+  {
+    "id": "element.table",
+    "level": "element",
+    "category": "tables",
+    "name": "表",
+    "purpose": "同じ項目で比べる",
+    "semantic": "table, caption, colgroup, thead, tbody, tfoot, th[scope], td",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "table{width:100%",
+        "caption{caption-side",
+        "thead th{",
+        "td.n,th.n{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.table.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "列の見出しは scope=\"col\"、行の見出しは scope=\"row\"。題は caption",
+    "related": [
+      "component.table",
+      "element.dl"
+    ],
+    "patterns": [
+      "info-content-016"
+    ],
+    "compare": true
+  }
+]

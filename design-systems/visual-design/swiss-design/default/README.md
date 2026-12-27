@@ -16,7 +16,9 @@
 | [`figures.html`](figures.html) | 図・表・コードの幅の計算。`figure`・表・`pre` のあるページだけ足す | 4.4 KB（4,096 字） |
 | [`swiss-default.css`](swiss-default.css) | 土台の CSS | 18.8 KB |
 | [`swiss-default.js`](swiss-default.js) | 画面幅からの文字の計算・図の幅・表・縦の吸着。本文ができてから走る | 21.3 KB |
-| [`tokens.json`](tokens.json) | AI が読む用：色の役割・文字の段階・行送りの単位・グリッド・フォント・配色ライブラリ | 8.1 KB |
+| [`swiss-elements.css`](swiss-elements.css) | フォーム・ボタン・進み具合・ダイアログの見た目。使うページだけ `swiss-default.css` の後に足す | 9.0 KB |
+| [`swiss-elements.js`](swiss-elements.js) | 範囲のつまみの塗りと、数の ± ボタン | 1.4 KB |
+| [`tokens.json`](tokens.json) | AI が読む用：色の役割・文字の段階・行送りの単位・グリッド・フォント・配色ライブラリ | 8.4 KB |
 | [`hero-poster.html`](hero-poster.html) | 記事の型の冒頭の図の見本（移行用） | 0.7 KB |
 
 ## 使い方
@@ -64,9 +66,11 @@
 | figures・`plugins/table-fit`・`#swiss-type` の `<script>` | 土台 | 図の幅・表・画面幅からの文字と行送り |
 | フォントの `<link>` | 土台 | `head.html` に入れる |
 | `figure.poster` | 見本（移行用） | 記事の型の冒頭の図。`scripts/article_html.py` が使う。Ph6 で内容から作る図に替える |
-| `#article-colors` の後半（`#cform`・ボタン・Google Fonts の窓） | 持ち出さない | 見本帳のフォームと編集 UI |
+| `#article-colors` の後半（`#cform`・ボタン） | 別のファイル（swiss-elements.css） | `#cform` を `form.f` に読み替えて出す（#018） |
+| `#article-colors` の Google Fonts の窓 | 持ち出さない | 編集 UI |
 | `.site`（サイトの見出し） | 持ち出さない | 見本記事（Noe Shiftica Journal）の見出し |
 | `<style data-export="paged">` | 持ち出さない（Ph3 で見る） | ページごとの表示。報告のタブに使えるかは Ph3 |
-| `<style data-export="elements">`・`.related`・`.foot` | 持ち出さない | 見本帳のカード・見本の関連記事とフッター |
+| `<style data-export="elements">` のフォーム・ダイアログ | 別のファイル（swiss-elements.css） | 使うページだけが足す。土台の CSS は変えない（#018） |
+| `<style data-export="elements">` の見本帳のカード・`.related`・`.foot` | 持ち出さない | 見本帳のカード・見本の関連記事とフッター |
 | ガラスの道具・グリッドの重ね・選択の枠・`#ae-config` | 持ち出さない | 編集 UI |
 | 見本のスクリプト（目次の追従・図1・canvas・フォーム・共有）とエディター本体 | 持ち出さない | 見本記事と編集の専用。目次の追従は `article_html.py` が自分で持つ |

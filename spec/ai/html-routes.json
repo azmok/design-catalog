@@ -3,6 +3,8 @@
   "order": ["依頼・媒体・読者の目的を確認", "伝えたい内容の形を選ぶ", "Swiss Default のカードで配置・文字・余白・配色を設計", "用途別の型と必要なカタログ部品を組み合わせる", "実際の表示と操作を検証"],
   "common": {
     "カード": "spec/ai/swiss-default.md",
+    "部品の実物（Design Library）": "spec/human/library/index.html",
+    "部品の読み方（AI）": "spec/ai/library/README.md",
     "土台": "design-systems/visual-design/swiss-design/default/README.md",
     "検証項目": "skills/information-visual-design/chatgpt/information-visual-design/references/VALIDATION.md"
   },

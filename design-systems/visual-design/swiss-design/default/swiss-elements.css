@@ -1,0 +1,49 @@
+/* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。swiss-default.css の後に読む。チェック・範囲・数の見た目は <form class="f"> の中だけに効く。道具としての操作には plugins/neu-kit を使う */
+/* ===== フォーム・ボタン・進み具合 ===== */
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--b) var(--G)}
+fieldset{grid-column:1/-1;margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--b) var(--G)}
+legend{font:700 var(--fz20)/28px var(--jp);padding:0;margin-bottom:var(--b)}
+.fi{display:grid;gap:0}
+.fi.full{grid-column:1/-1}
+label:not(.ui *),.lab{font:700 var(--fz13)/21px var(--lat)}
+.hint{font-size:var(--fz12);line-height:21px;color:var(--mute);font-weight:400}
+input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],.ui *),select:not(.ui *),textarea:not(.ui *){font:400 16px/1.4 var(--jp);color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0;height:42px;padding:0 12px;width:100%}
+textarea:not(.ui *){height:auto;min-height:112px;padding:10px 12px;line-height:28px;resize:vertical}
+select:not(.ui *){appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:6px 6px;background-position:calc(100% - 18px) 18px,calc(100% - 12px) 18px;background-repeat:no-repeat;padding-right:36px}
+input:not(.ui *):focus,select:not(.ui *):focus,textarea:not(.ui *):focus{outline:2px solid var(--or);outline-offset:0}
+input:user-invalid,textarea:user-invalid{border-color:var(--or)}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mute) 80%,transparent)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--gr)}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px}
+input[type=range]{width:100%;height:42px;margin:0}
+input[type=color]{width:56px;height:42px;padding:0;border:1.5px solid var(--ink);background:none}
+input[type=file]{font:400 var(--fz13)/42px var(--jp);width:100%;max-width:100%}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
+input[type=file]::file-selector-button{font:700 var(--fz13)/1 var(--lat);height:42px;margin-right:12px;padding:0 14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.opts{display:flex;flex-wrap:wrap;gap:0 var(--G)}
+.opts label{font:400 var(--fz15)/42px var(--jp)}
+.btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--b)}
+button.b{font:700 var(--fz14)/1 var(--lat);height:42px;padding:0 18px;border:1.5px solid var(--ink);border-radius:0;cursor:pointer;background:transparent;color:var(--ink)}
+button.b.pri{background:var(--ink);color:var(--bg)}
+button.b:hover{background:var(--gr);border-color:var(--gr);color:#fff}
+button.b:disabled{opacity:.35;cursor:not-allowed;background:transparent;color:var(--ink);border-color:var(--ink)}
+output{font:700 var(--fz16)/28px var(--lat);font-variant-numeric:tabular-nums;color:var(--gr)}
+progress.p,meter{width:100%;height:14px;display:block;margin-top:7px}
+progress.p{appearance:none;-webkit-appearance:none;border:0;background:var(--soft);color:var(--gr)}
+progress.p::-webkit-progress-bar{background:var(--soft)}progress.p::-webkit-progress-value{background:var(--gr)}progress.p::-moz-progress-bar{background:var(--gr)}
+meter{background:var(--soft)}
+meter::-webkit-meter-bar{background:var(--soft);border:0;border-radius:0;height:14px}
+meter::-webkit-meter-optimum-value{background:var(--gr)}meter::-webkit-meter-suboptimum-value{background:var(--or)}meter::-moz-meter-bar{background:var(--gr)}
+.fmsg{grid-column:1/-1;font-size:var(--fz13);line-height:21px;color:var(--gr);min-height:21px;margin:0}
+/* ===== ダイアログ ===== */
+dialog{border:0;padding:var(--B);width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--or),0 0 0 1px var(--hair)}
+dialog::backdrop{background:color-mix(in srgb,#000 55%,transparent)}
+dialog h2{font:700 var(--fz20)/28px var(--jp);margin:0 0 var(--b)}
+dialog p{margin:0 0 var(--b)}
+/* ===== 狭い画面は1列 ===== */
+@media(max-width:800px){form.f,fieldset{grid-template-columns:minmax(0,1fr)}}
+/* ===== 配色の役割を当てる ===== */
+.btns button.b.pri{background:var(--button,var(--gr));color:var(--on-button,var(--bg));border-color:var(--button,var(--gr))}.btns button.b:not(.pri):not(:disabled),button.b:not(.pri):not(:disabled){border-color:var(--button,var(--gr));color:var(--gr)}button.b:not(:disabled):hover{background:var(--button,var(--gr));border-color:var(--button,var(--gr));color:var(--on-button,var(--bg))}.btns button.b:disabled{border-color:var(--mute);color:var(--mute)}:where(.art,.spec,.site,dialog:not(.ui)){accent-color:var(--button,var(--gr))}form.f input:is([type=radio],[type=checkbox]){appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;background:var(--bg);border:1.5px solid var(--button,var(--gr));color:var(--on-button,var(--bg));cursor:pointer}form.f input[type=radio]{border-radius:50%}form.f input[type=radio]:checked{background:radial-gradient(circle,var(--button,var(--gr)) 0 45%,var(--bg) 48% 100%)}form.f input[type=checkbox]{border-radius:2px}form.f input[type=checkbox]:checked{background:var(--button,var(--gr))}form.f input[type=checkbox]:checked::after{content:"";width:10px;height:8px;background:var(--on-button,var(--bg));clip-path:polygon(0 45%,18% 25%,40% 58%,83% 0,100% 20%,40% 100%)}form.f input[type=range]{appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;--fill-pct:33.333%}form.f input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--button,var(--gr)) 0 var(--fill-pct),var(--hair) var(--fill-pct) 100%)}form.f input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border:2px solid var(--bg);border-radius:50%;background:var(--button,var(--gr));box-shadow:0 0 0 1px var(--button,var(--gr))}form.f input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--hair)}form.f input[type=range]::-moz-range-progress{height:6px;background:var(--button,var(--gr));border-radius:3px}form.f input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid var(--bg);border-radius:50%;background:var(--button,var(--gr));box-shadow:0 0 0 1px var(--button,var(--gr))}form.f input[type=color]{border-color:var(--button,var(--gr))}form.f input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),form.f select,form.f textarea{border-color:var(--hair)}form.f input:user-invalid,form.f textarea:user-invalid{border-color:var(--or)}form.f input:focus-visible,form.f select:focus-visible,form.f textarea:focus-visible{outline-color:var(--button,var(--gr))}form.f input[type=file]::file-selector-button{border-color:var(--button,var(--gr));color:var(--gr)}form.f progress.p::-webkit-progress-value{background:var(--button,var(--gr))}form.f progress.p::-moz-progress-bar{background:var(--button,var(--gr))}form.f meter::-webkit-meter-optimum-value,form.f meter::-webkit-meter-suboptimum-value,form.f meter::-webkit-meter-even-less-good-value{background:var(--button,var(--gr))}form.f meter::-moz-meter-bar{background:var(--button,var(--gr))}form.f meter{accent-color:var(--button,var(--gr))}
+/* ===== 配色の役割を当てる（強制カラー・数の ± ボタン） ===== */
+@media(forced-colors:active){form.f input:is([type=checkbox],[type=radio],[type=range]){appearance:auto;-webkit-appearance:auto;forced-color-adjust:auto}form.f input[type=checkbox]:checked::after{content:none}}form.f input[type=number]{border-color:var(--button,var(--gr))}form.f input[type=number]::-webkit-inner-spin-button{opacity:1}.btns button.b:not(.pri):not(:disabled):hover,.btns button.b:not(.pri):not(:disabled):focus-visible{background:var(--button,var(--gr));border-color:var(--button,var(--gr));color:var(--on-button,var(--bg))}form.f .num-step{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:stretch}form.f .num-step input{appearance:textfield;-moz-appearance:textfield;text-align:center;padding:0 5px;border-inline:0}form.f .num-step input::-webkit-inner-spin-button,form.f .num-step input::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}form.f .num-step button{font:700 20px/1 var(--lat);min-height:42px;padding:0;color:var(--link-on-soft,var(--gr));border:1.5px solid var(--button,var(--gr));border-radius:0;background:var(--soft);touch-action:manipulation;cursor:pointer}form.f .num-step button:not(:disabled):hover{background:var(--button,var(--gr));color:var(--on-button,var(--bg))}form.f .num-step button:disabled{opacity:.45;cursor:default}form.f .num-step button:focus-visible{outline:2px solid var(--button,var(--gr));outline-offset:2px}form.f .num-step input:focus{position:relative;z-index:1}

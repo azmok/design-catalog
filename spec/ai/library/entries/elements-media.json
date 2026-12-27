@@ -1,0 +1,180 @@
+[
+  {
+    "id": "element.figure",
+    "level": "element",
+    "category": "media",
+    "name": "図と説明",
+    "purpose": "図・写真・グラフに、短い説明を付ける",
+    "semantic": "figure > figcaption",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "figure{margin",
+        "figcaption{font"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.figure.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "svg には role=\"img\" と名前。飾りなら aria-hidden=\"true\"",
+    "related": [
+      "element.img",
+      "foundation.elevation"
+    ],
+    "patterns": [
+      "info-content-021",
+      "info-content-023"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.img",
+    "level": "element",
+    "category": "media",
+    "name": "画像",
+    "purpose": "写真や絵を1枚置く",
+    "semantic": "img[alt]",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "img{height:auto}"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.img.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "alt に、絵が伝える中身を書く。飾りは alt=\"\"",
+    "interaction": "width と height を必ず書く（読み込み中に下がずれない）",
+    "related": [
+      "element.figure"
+    ],
+    "patterns": [
+      "info-content-023"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.av",
+    "level": "element",
+    "category": "media",
+    "name": "動画と音声",
+    "purpose": "再生の道具つきで置く",
+    "semantic": "video[controls], audio[controls]",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "video{width:100%",
+        "audio{width:100%"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.av.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "gap": "見本には動画・音声の中身を入れていない。道具の見た目はブラウザごとに違う",
+    "a11y": "自動で再生しない。動画には字幕（track）を付ける",
+    "related": [
+      "element.figure"
+    ],
+    "patterns": [
+      "info-content-025"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.details",
+    "level": "element",
+    "category": "media",
+    "name": "折りたたみ",
+    "purpose": "要る人だけが開く補足",
+    "semantic": "details > summary",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "details:not(.grp){",
+        "details:not(.grp)[open]>summary::after"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.details.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "states": [
+      "closed",
+      "open",
+      "focus"
+    ],
+    "a11y": "開閉はブラウザが読み上げる。大事な結論を中に隠さない",
+    "interaction": "クリック・Enter・Space で開閉",
+    "related": [
+      "component.accordion"
+    ],
+    "patterns": [
+      "info-content-031"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.dialog",
+    "level": "element",
+    "category": "media",
+    "name": "ダイアログ",
+    "purpose": "続ける前に、答えが要るとき",
+    "semantic": "dialog",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "dialog{border:0",
+        "dialog::backdrop{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.dialog.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "scripted": true,
+    "min_height": 260,
+    "states": [
+      "closed",
+      "open"
+    ],
+    "a11y": "題を aria-labelledby でつなぐ。閉じると、開いたボタンへ焦点が戻る",
+    "interaction": "Esc で閉じる。開いている間は、後ろを触れない（showModal）",
+    "related": [
+      "component.dialog"
+    ],
+    "patterns": [
+      "info-ui-001"
+    ],
+    "compare": true
+  }
+]

@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="emerald-coral"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>入れ物 — Design Library</title>
+<meta name="swiss:palette" content="emerald-coral 地が温かい生成りで、出っ張りとへこみの影が見やすい">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#0B4D3C;--or:#FF6F5E}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="../elements/index.html">要素</a><a href="index.html" aria-current="true">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>入れ物<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#component-bar">上のバー</a></li><li><a href="#component-panel">道具のパネル</a></li><li><a href="#component-sheet">紙面</a></li><li><a href="#component-card">カード</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="component-bar" data-entry="component.bar"><div class="prose"><h2>上のバー</h2><p>画面の名前と、いつも使う操作</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>header.neu-bar</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<header class="neu-bar">
+  <b>App</b>
+  <button type="button" class="neu-btn neu-gap" data-icon="undo" aria-label="取り消し"></button>
+  <button type="button" class="neu-btn primary" data-icon="download" aria-label="保存"></button>
+</header>
+</div></div></div>
+<div class="prose"><dl><dt>操作</dt><dd>上に貼り付いて残る。狭いと折り返す（横に送らない）</dd><dt>守ること</dt><dd>バーの中の h1 が画面の名前</dd><dt>足りない所</dt><dd>右へ寄せる .neu-gap は .neu-row の中だけで効く。バーでは h1 が押し広げる</dd><dt>関係</dt><dd><a href="containers.html#component-panel">道具のパネル（部品）</a>、<a href="actions.html#component-button">ボタン（部品）</a>、<a href="../compositions/index.html#template-neu-swiss-app">アプリの出発点（型）</a></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../templates/neu-swiss-app/index.html"><code>templates/neu-swiss-app/index.html</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="上のバーの HTML"><code>&lt;header class=&quot;neu-bar&quot;&gt;
+  &lt;b&gt;App&lt;/b&gt;
+  &lt;button type=&quot;button&quot; class=&quot;neu-btn neu-gap&quot; data-icon=&quot;undo&quot; aria-label=&quot;取り消し&quot;&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;neu-btn primary&quot; data-icon=&quot;download&quot; aria-label=&quot;保存&quot;&gt;&lt;/button&gt;
+&lt;/header&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
+<section class="entry" id="component-panel" data-entry="component.panel"><div class="prose"><h2>道具のパネル</h2><p>設定や道具をまとめて置く、浮いた面</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>aside.neu-panel</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<aside class="neu-panel" aria-label="見本の設定">
+  <div class="neu-row"><span class="neu-label">表示</span><button type="button" class="neu-btn neu-gap" data-icon="minus" aria-label="縮める"></button><button type="button" class="neu-btn" data-icon="plus" aria-label="広げる"></button></div>
+</aside>
+</div></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>aside に名前（aria-label）を付ける</dd><dt>関係</dt><dd><a href="actions.html#component-panel-toggle">パネルの開閉（部品）</a>、<a href="containers.html#component-bar">上のバー（部品）</a>、<a href="../foundations/index.html#foundation-elevation">影（基礎）</a>、<a href="../foundations/index.html#foundation-shape">形（基礎）</a>、<a href="../compositions/index.html#composition-search-filter">検索と絞り込み（構成）</a>、<a href="../compositions/index.html#template-neu-swiss-app">アプリの出発点（型）</a></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../templates/neu-swiss-app/index.html"><code>templates/neu-swiss-app/index.html</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="道具のパネルの HTML"><code>&lt;aside class=&quot;neu-panel&quot; aria-label=&quot;見本の設定&quot;&gt;
+  &lt;div class=&quot;neu-row&quot;&gt;&lt;span class=&quot;neu-label&quot;&gt;表示&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;neu-btn neu-gap&quot; data-icon=&quot;minus&quot; aria-label=&quot;縮める&quot;&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;neu-btn&quot; data-icon=&quot;plus&quot; aria-label=&quot;広げる&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/aside&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
+<section class="entry" id="component-sheet" data-entry="component.sheet"><div class="prose"><h2>紙面</h2><p>中身を載せる、大きな紙</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>.neu-sheet</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<div class="neu-sheet" style="padding:24px"><b>紙面</b><p>影だけを落とす。押せない。</p></div>
+</div></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>押せない面。ボタンの代わりにしない</dd><dt>足りない所</dt><dd>内側の余白は持たない。使う側が決める</dd><dt>関係</dt><dd><a href="containers.html#component-card">カード（部品）</a>、<a href="../foundations/index.html#foundation-elevation">影（基礎）</a>、<a href="../compositions/index.html#composition-search-filter">検索と絞り込み（構成）</a>、<a href="../compositions/index.html#template-neu-swiss-app">アプリの出発点（型）</a></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../templates/neu-swiss-app/index.html"><code>templates/neu-swiss-app/index.html</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="紙面の HTML"><code>&lt;div class=&quot;neu-sheet&quot; style=&quot;padding:24px&quot;&gt;&lt;b&gt;紙面&lt;/b&gt;&lt;p&gt;影だけを落とす。押せない。&lt;/p&gt;&lt;/div&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
+<section class="entry" id="component-card" data-entry="component.card"><div class="prose"><h2>カード</h2><p>中身を小さなまとまりで見せる</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>.neu-card</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<div class="neu-row">
+  <section class="neu-card" style="padding:14px 18px"><b>行の高さ</b><br>28px</section>
+  <section class="neu-card" style="padding:14px 18px"><b>段</b><br>12</section>
+</div>
+</div></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>カードは押せない。移動させたいときは、中の題をリンクにする</dd><dt>足りない所</dt><dd>内側の余白は持たない。使う側が決める</dd><dt>関係</dt><dd><a href="containers.html#component-sheet">紙面（部品）</a>、<a href="../elements/text.html#element-link">リンク（要素）</a>、<a href="../foundations/index.html#foundation-elevation">影（基礎）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/ui.v0.json">カード</a> <code>info-ui-006</code></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../templates/neu-swiss-app/index.html"><code>templates/neu-swiss-app/index.html</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="カードの HTML"><code>&lt;div class=&quot;neu-row&quot;&gt;
+  &lt;section class=&quot;neu-card&quot; style=&quot;padding:14px 18px&quot;&gt;&lt;b&gt;行の高さ&lt;/b&gt;&lt;br&gt;28px&lt;/section&gt;
+  &lt;section class=&quot;neu-card&quot; style=&quot;padding:14px 18px&quot;&gt;&lt;b&gt;段&lt;/b&gt;&lt;br&gt;12&lt;/section&gt;
+&lt;/div&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

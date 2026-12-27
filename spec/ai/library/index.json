@@ -1,0 +1,102 @@
+{
+ "about": "Design Library の目次（生成物）。読み方は README.md。詳しい記録は entries/<file>、写す HTML は fixtures/<level>.<name>.html",
+ "row": [
+  "name（id は <level>.<name>）",
+  "purpose",
+  "implementation",
+  "verification"
+ ],
+ "level_of_file": "ファイル名の先頭（elements-text.json → element）",
+ "entries":{
+ "foundations.json":[
+  ["typography","書体・大きさ・行の高さを、19の役割から選ぶ","yes","unverified"],
+  ["color","スイスの6配色から、内容で選ぶ","yes","unverified"],
+  ["layout","12段（スマホ4段）。縦は行の高さの倍数","yes","unverified"],
+  ["elevation","紙・図・主役の3段。押せる物の影とは別","yes","unverified"],
+  ["icons","操作の絵 24個","yes","unverified"],
+  ["shape","道具は角が丸い。紙は角がほぼ立つ","partial","unverified"],
+  ["interaction","押せる物・今の状態が、触る前に分かる","yes","unverified"],
+  ["motion","押した時の影だけ 0.15 秒。軽減の設定では止める","partial","unverified"],
+  ["responsive","700・820・1100px で組み方が変わる","yes","unverified"]],
+ "elements-text.json":[
+  ["h1","1ページに1つ。何のページかを一言で言う","yes","passed"],
+  ["headings","節の始まりと、中身の深さを示す","yes","passed"],
+  ["paragraph","本文と、最初の要約（.lead）","yes","passed"],
+  ["emphasis","文の中で、重み・変更・補足を区別する","yes","passed"],
+  ["inline-text","用語・略語・日時・添え字・ふりがなを正しく書く","yes","passed"],
+  ["link","別のページや節へ移る","yes","passed"],
+  ["sectioning","読み上げや目次が使う、区画の意味","yes","passed"],
+  ["hr","見出しを立てるほどでない話題の変わり目","yes","passed"]],
+ "elements-lists.json":[
+  ["ul","順番に意味が無い並び","yes","passed"],
+  ["ol","順番に意味がある並び","yes","passed"],
+  ["dl","用語と説明、項目名と値","yes","passed"]],
+ "elements-quote-code.json":[
+  ["quote","ほかの人の言葉を、出典と一緒に置く","yes","passed"],
+  ["code-inline","コード・キー・出力・変数","yes","passed"],
+  ["code-block","写して使うコード・整形済みの文字","yes","passed"]],
+ "elements-tables.json":[
+  ["table","同じ項目で比べる","yes","passed"]],
+ "elements-media.json":[
+  ["figure","図・写真・グラフに、短い説明を付ける","yes","passed"],
+  ["img","写真や絵を1枚置く","yes","passed"],
+  ["av","再生の道具つきで置く","yes","passed"],
+  ["details","要る人だけが開く補足","yes","passed"],
+  ["dialog","続ける前に、答えが要るとき","yes","passed"]],
+ "elements-forms.json":[
+  ["text-field","名前・メール・検索語・パスワード","yes","passed"],
+  ["number","数を打つか、± で1つずつ変える","yes","passed"],
+  ["textarea","2行以上の文","yes","passed"],
+  ["select","4つ以上から1つ選ぶ","yes","passed"],
+  ["checkbox","それぞれを、選ぶ・選ばない","yes","passed"],
+  ["radio","2〜4個を見比べて1つ選ぶ","yes","passed"],
+  ["range","だいたいの量を、動かして決める","yes","passed"],
+  ["other-inputs","OS の道具を開いて入れる","yes","passed"],
+  ["button","その場で何かを実行する","yes","passed"],
+  ["fieldset","関係する入力を、1つの問いにまとめる","yes","passed"],
+  ["progress","終わりのある作業が、どこまで進んだか","yes","passed"],
+  ["meter","決まった範囲の中の、今の量","yes","passed"],
+  ["output","操作の結果の値を、その場に出す","yes","passed"]],
+ "components-actions.json":[
+  ["button","1回だけの操作。押すと、その場で何かが起きる","yes","passed"],
+  ["toggle","オンとオフを、押すたびに入れ替える","yes","passed"],
+  ["icon","同じ操作に、どの画面でも同じ絵","yes","passed"],
+  ["panel-toggle","設定のパネルを出し入れする","yes","unverified"]],
+ "components-input.json":[
+  ["input","名前や数を打つ","yes","passed"],
+  ["select","一覧から1つ選ぶ","yes","passed"],
+  ["range","だいたいの量を、動かして決める","partial","passed"],
+  ["textarea","2行以上の文を打つ","planned","unverified"],
+  ["checkbox","それぞれを、選ぶ・選ばない","planned","unverified"],
+  ["radio","2〜4個を見比べて1つ選ぶ","planned","unverified"],
+  ["switch","設定を、その場でオン・オフ","planned","unverified"]],
+ "components-containers.json":[
+  ["bar","画面の名前と、いつも使う操作","yes","passed"],
+  ["panel","設定や道具をまとめて置く、浮いた面","yes","passed"],
+  ["sheet","中身を載せる、大きな紙","yes","passed"],
+  ["card","中身を小さなまとまりで見せる","yes","passed"]],
+ "components-overlay.json":[
+  ["dialog","続ける前に、答えが要るとき","yes","passed"],
+  ["tooltip","絵の名前を、近くに出す","planned","unverified"],
+  ["toast","終わったことを、少しの間だけ知らせる","planned","unverified"],
+  ["progress","終わりのある作業の、今の位置","planned","unverified"]],
+ "components-navigation.json":[
+  ["toc","長いページの中の、節への入口","partial","passed"],
+  ["tabs","同じ場所の中身を、入れ替えて見る","partial","passed"],
+  ["accordion","道具の面の中で、設定の組を開閉する","planned","unverified"],
+  ["menu","操作の一覧を、押して開く","planned","unverified"]],
+ "components-content.json":[
+  ["hero","ページの題・副題を、主色の面に置く","yes","passed"],
+  ["table","狭い画面でも、横に送るか折り返して読める表","yes","passed"],
+  ["sidenote","本文の横に置く、小さい補足","yes","passed"]],
+ "compositions.json":[
+  ["search-filter","並んだ項目から、探している物を見つける","yes","passed"]],
+ "templates.json":[
+  ["neu-swiss-app","新しいアプリは、これを写して始める","yes","passed"],
+  ["swiss-page","スイスの土台だけで組んだ、読み物と表","yes","passed"],
+  ["swiss-layouts","記事・大余白・モジュール・巨大文字・左右分割・索引カード","yes","passed"],
+  ["development-plan","1つの計画の工程・担当・残り","yes","passed"],
+  ["project-map","いくつもの案件の進み具合","yes","passed"],
+  ["intelligent-report","作業の結果を、結論から見せる","partial","passed"],
+  ["type-grid-lab","行の長さと段を、動かして比べる","yes","passed"]]}
+}

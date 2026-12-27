@@ -1,0 +1,109 @@
+[
+  {
+    "id": "component.hero",
+    "level": "component",
+    "category": "content",
+    "name": "題の帯",
+    "purpose": "ページの題・副題を、主色の面に置く",
+    "semantic": "header.hero",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".hero{background",
+        ".hero hgroup p{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.hero.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "wide": true,
+    "a11y": "帯と文字の明暗差は 4.5 以上。題の点は色だけの飾り",
+    "related": [
+      "element.h1",
+      "foundation.color"
+    ],
+    "patterns": [
+      "info-section-002"
+    ],
+    "used_by": [
+      {
+        "file": "scripts/article_html.py",
+        "match": "class=\"hero\""
+      }
+    ]
+  },
+  {
+    "id": "component.table",
+    "level": "component",
+    "category": "content",
+    "name": "幅に合う表",
+    "purpose": "狭い画面でも、横に送るか折り返して読める表",
+    "semantic": ".tbl > table",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".tbl{overflow-x:auto",
+        ".prose .tbl{background"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "plugins/table-fit/table-fit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.table.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "横に送れるように tabindex=\"0\" と名前を付ける",
+    "interaction": "入りきらないときだけ、表の中で横に送る。ページは動かない",
+    "related": [
+      "element.table"
+    ],
+    "patterns": [
+      "info-content-016"
+    ],
+    "used_by": [
+      {
+        "file": "templates/swiss-default/example-compare.html",
+        "match": "class=\"tbl\""
+      }
+    ]
+  },
+  {
+    "id": "component.sidenote",
+    "level": "component",
+    "category": "content",
+    "name": "わき注",
+    "purpose": "本文の横に置く、小さい補足",
+    "semantic": "aside.note",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".note{float:right",
+        ".note b{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.sidenote.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "本文より先に読まれる。無くても通じる中身だけを置く",
+    "related": [
+      "element.sectioning",
+      "element.emphasis"
+    ]
+  }
+]

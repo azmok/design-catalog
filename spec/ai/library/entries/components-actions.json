@@ -1,0 +1,195 @@
+[
+ {
+  "id": "component.button",
+  "level": "component",
+  "category": "actions",
+  "name": "ボタン",
+  "purpose": "1回だけの操作。押すと、その場で何かが起きる",
+  "semantic": "button.neu-btn",
+  "source": {
+   "file": "plugins/neu-kit/parts.css",
+   "match": [
+    ".neu-btn{",
+    ".neu-btn.primary{",
+    ".neu-btn:disabled{"
+   ]
+  },
+  "imports": [
+   "plugins/neu-kit/neu.css",
+   "plugins/neu-kit/palettes.css",
+   "plugins/neu-kit/shadow.css",
+   "plugins/neu-kit/parts.css",
+   "plugins/neu-kit/neu-kit.js"
+  ],
+  "fixtures": {
+   "default": "fixtures/component.button.html",
+   "states": "fixtures/component.button.states.html",
+   "context": "fixtures/component.button.context.html"
+  },
+  "surface": "neu",
+  "implementation": "implemented",
+  "variants": [
+   "絵だけ",
+   "文字だけ",
+   "絵と文字",
+   "主役（.primary）"
+  ],
+  "states": [
+   "normal",
+   "hover",
+   "active",
+   "focus",
+   "disabled"
+  ],
+  "a11y": "絵だけのときは aria-label が必須（無いと neu-kit.js が絵を入れない）。押せる範囲は、マウス 36px・指 44px",
+  "interaction": "Enter と Space。離すと元に戻る",
+  "gap": "処理中（loading）の見た目が無い。マウスでは、押している間もへこまない（:hover の影の指定が :active より強い。指では正しくへこむ）",
+  "related": [
+   "component.toggle",
+   "element.button",
+   "foundation.icons",
+   "foundation.interaction"
+  ],
+  "patterns": [
+   "info-ui-004"
+  ],
+  "used_by": [
+   {
+    "file": "templates/neu-swiss-app/index.html",
+    "match": "class=\"neu-btn primary\""
+   },
+   {
+    "file": "apps/typography-studio/index.html",
+    "match": "class=\"neu-btn\""
+   }
+  ]
+ },
+ {
+  "id": "component.toggle",
+  "level": "component",
+  "category": "actions",
+  "name": "切り替えボタン",
+  "purpose": "オンとオフを、押すたびに入れ替える",
+  "semantic": "button.neu-btn[aria-pressed]",
+  "source": {
+   "file": "plugins/neu-kit/parts.css",
+   "match": [
+    ".neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true]){"
+   ]
+  },
+  "imports": [
+   "plugins/neu-kit/neu.css",
+   "plugins/neu-kit/palettes.css",
+   "plugins/neu-kit/shadow.css",
+   "plugins/neu-kit/parts.css",
+   "plugins/neu-kit/neu-kit.js"
+  ],
+  "fixtures": {
+   "default": "fixtures/component.toggle.html",
+   "states": "fixtures/component.toggle.states.html"
+  },
+  "surface": "neu",
+  "implementation": "implemented",
+  "scripted": true,
+  "states": [
+   "off",
+   "on",
+   "focus",
+   "disabled"
+  ],
+  "a11y": "名前は、オンでもオフでも同じ。変わるのは aria-pressed だけ",
+  "interaction": "オン＝へこみ＋色＋下の線。見た目用のクラスは作らない",
+  "related": [
+   "component.button",
+   "component.switch"
+  ],
+  "patterns": [
+   "info-ui-008"
+  ],
+  "used_by": [
+   {
+    "file": "templates/neu-swiss-app/index.html",
+    "match": "aria-pressed=\"false\""
+   }
+  ],
+  "gap": "オンのボタンにマウスを重ねると、重ねている間だけ出っ張って見える（:hover の影の指定が aria-pressed より強い）。色と下の線は残る"
+ },
+ {
+  "id": "component.icon",
+  "level": "component",
+  "category": "actions",
+  "name": "操作の絵",
+  "purpose": "同じ操作に、どの画面でも同じ絵",
+  "semantic": "[data-icon]",
+  "source": {
+   "file": "plugins/neu-kit/neu-kit.js",
+   "match": [
+    "function mount("
+   ]
+  },
+  "imports": [
+   "plugins/neu-kit/neu.css",
+   "plugins/neu-kit/palettes.css",
+   "plugins/neu-kit/shadow.css",
+   "plugins/neu-kit/parts.css",
+   "plugins/neu-kit/neu-kit.js"
+  ],
+  "fixtures": {
+   "default": "fixtures/component.icon.html"
+  },
+  "surface": "neu",
+  "implementation": "implemented",
+  "a11y": "絵は読み上げない（aria-hidden）。名前は部品の aria-label に書く",
+  "interaction": "足りない絵は neu-kit.js に足す。画面ごとに描かない",
+  "related": [
+   "foundation.icons",
+   "component.button"
+  ],
+  "used_by": [
+   {
+    "file": "templates/neu-swiss-app/index.html",
+    "match": "data-icon=\"settings\""
+   }
+  ]
+ },
+ {
+  "id": "component.panel-toggle",
+  "level": "component",
+  "category": "actions",
+  "name": "パネルの開閉",
+  "purpose": "設定のパネルを出し入れする",
+  "semantic": "button[data-neu-panel][aria-expanded]",
+  "source": {
+   "file": "plugins/neu-kit/neu-kit.js",
+   "match": [
+    "function panel(b)"
+   ]
+  },
+  "imports": [
+   "plugins/neu-kit/neu.css",
+   "plugins/neu-kit/palettes.css",
+   "plugins/neu-kit/shadow.css",
+   "plugins/neu-kit/parts.css",
+   "plugins/neu-kit/neu-kit.js"
+  ],
+  "surface": "neu",
+  "implementation": "implemented",
+  "states": [
+   "closed",
+   "open"
+  ],
+  "a11y": "aria-expanded と aria-controls は neu-kit.js が付ける",
+  "interaction": "広い画面は最初から開く。820px 以下は閉じておき、下から出す。Esc で閉じる",
+  "gap": "画面の幅で動きが変わるので、ここには置けない。実物は出発点のテンプレートで見る",
+  "related": [
+   "component.panel",
+   "template.neu-swiss-app"
+  ],
+  "used_by": [
+   {
+    "file": "templates/neu-swiss-app/index.html",
+    "match": "data-neu-panel=\"settings\""
+   }
+  ]
+ }
+]

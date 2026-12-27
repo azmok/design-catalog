@@ -1,0 +1,58 @@
+[
+  {
+    "id": "composition.search-filter",
+    "level": "composition",
+    "category": "search",
+    "name": "検索と絞り込み",
+    "purpose": "並んだ項目から、探している物を見つける",
+    "semantic": "search",
+    "source": {
+      "file": "plugins/search-filter/search-filter.js",
+      "match": [
+        "function setup("
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js",
+      "plugins/search-filter/search-filter.css",
+      "plugins/search-filter/search-filter.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/composition.search-filter.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "states": [
+      "initial",
+      "filtered",
+      "empty",
+      "reset"
+    ],
+    "a11y": "件数は output なので、変わると読み上げられる。消す・戻すの後は、入力へ焦点が戻る",
+    "interaction": "打つたびに絞る。空白で区切ると「両方を含む」。Esc で言葉を消す。「戻す」で全部に戻る",
+    "variants": [
+      "絞り込みの欄は、いくつでも足せる（data-sf-filter）"
+    ],
+    "related": [
+      "component.input",
+      "component.select",
+      "component.button",
+      "component.panel",
+      "component.sheet",
+      "element.output"
+    ],
+    "patterns": [
+      "info-content-008"
+    ],
+    "used_by": [
+      {
+        "file": "spec/human/library/index.html",
+        "match": "data-search-filter"
+      }
+    ]
+  }
+]

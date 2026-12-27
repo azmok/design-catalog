@@ -3,6 +3,7 @@
 # - python scripts/validate.py：data/ が schema/ に合うか（jsonschema が要る。uv で入れる。pip は使わない）
 # - python scripts/check_stray_files.py：キャッシュ（__pycache__・.pyc）や .DS_Store などが入っていないか（クラやん 2026-12-12）
 # - python scripts/build_project_map.py --check と test_build_project_map.py：project-map.html が進み具合の正本どおりか（クラやん 2026-12-13）
+# - python scripts/build_library.py と test_library.py --static：Design Library の台帳・リンク・件数（クラやん 2026-12-27）
 name: build-check
 on:
   pull_request:
@@ -24,6 +25,8 @@ jobs:
         run: python3 -B scripts/test_azuma_defaults.py
       - name: データの検証（validate.py）
         run: uv run --no-project --python 3.12 --with jsonschema python scripts/validate.py
+      - name: Design Library の台帳とリンク（build_library.py・test_library.py --static）
+        run: uv run --no-project --python 3.12 --with jsonschema python scripts/build_library.py && python3 -B scripts/test_library.py --static
       - name: 入れてはいけないファイルが無いか（check_stray_files.py）
         run: python3 scripts/check_stray_files.py
       - name: Project Map が正本どおりか（build_project_map.py --check）

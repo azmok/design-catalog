@@ -1,0 +1,266 @@
+[
+  {
+    "id": "element.h1",
+    "level": "element",
+    "category": "text",
+    "name": "ページの題",
+    "purpose": "1ページに1つ。何のページかを一言で言う",
+    "semantic": "h1",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".hero h1{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.h1.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "wide": true,
+    "a11y": "h1 は1ページに1つ。題の点は飾りなので span に入れる",
+    "gap": "h1 の見た目は題の帯（.hero）の中だけにある。本文に裸の h1 を置くと、ブラウザの既定のまま出る",
+    "related": [
+      "component.hero"
+    ],
+    "patterns": [
+      "info-section-002"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.headings",
+    "level": "element",
+    "category": "text",
+    "name": "見出し h2–h6",
+    "purpose": "節の始まりと、中身の深さを示す",
+    "semantic": "h2–h6",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".prose h2{",
+        ".prose h3{",
+        ".prose h6{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.headings.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "段を飛ばさない（h2 の次は h3）。大きさのために選ばない",
+    "related": [
+      "element.h1",
+      "foundation.typography"
+    ],
+    "patterns": [
+      "info-section-001"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.paragraph",
+    "level": "element",
+    "category": "text",
+    "name": "段落",
+    "purpose": "本文と、最初の要約（.lead）",
+    "semantic": "p",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".prose p{",
+        ".lead{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.paragraph.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "related": [
+      "foundation.typography",
+      "foundation.layout"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.emphasis",
+    "level": "element",
+    "category": "text",
+    "name": "強調と印",
+    "purpose": "文の中で、重み・変更・補足を区別する",
+    "semantic": "strong, em, b, i, mark, small, s, del, ins, u",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "strong,b{",
+        "em:not(.ui *){",
+        "mark{",
+        "small:not(.ui *){"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.emphasis.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "色や太さだけに意味を持たせない。重要は strong、強調は em で書く",
+    "related": [
+      "element.inline-text"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.inline-text",
+    "level": "element",
+    "category": "text",
+    "name": "文中の小さい要素",
+    "purpose": "用語・略語・日時・添え字・ふりがなを正しく書く",
+    "semantic": "q, cite, dfn, abbr, time, data, sub, sup, ruby, bdi, bdo",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "q{quotes",
+        "dfn{",
+        "abbr[title]{",
+        "ruby rt{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.inline-text.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "abbr の title は指では出ない。初めて出る略語は、本文でも正式名を書く",
+    "related": [
+      "element.emphasis",
+      "element.quote"
+    ],
+    "patterns": [
+      "info-content-003"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.link",
+    "level": "element",
+    "category": "text",
+    "name": "リンク",
+    "purpose": "別のページや節へ移る",
+    "semantic": "a[href]",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".prose a,.spec a{",
+        ".prose a:hover"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.link.html",
+      "states": "fixtures/element.link.states.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "states": [
+      "normal",
+      "hover",
+      "focus",
+      "visited"
+    ],
+    "a11y": "「こちら」ではなく、行き先の名前を文字にする",
+    "interaction": "Enter で移る。移動はリンク、操作はボタン",
+    "related": [
+      "element.button",
+      "component.button"
+    ],
+    "patterns": [
+      "info-content-032"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.sectioning",
+    "level": "element",
+    "category": "text",
+    "name": "ページの骨組み",
+    "purpose": "読み上げや目次が使う、区画の意味",
+    "semantic": "header, nav, main, article, section, aside, footer",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".prose section{position:relative}"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.sectioning.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "main は1ページに1つ。nav と section が2つ以上あるときは名前（aria-label）を付ける",
+    "gap": "見た目はほぼ持たない（意味だけの要素）。区切りは見出しと余白で作る",
+    "related": [
+      "component.toc",
+      "component.sidenote",
+      "foundation.layout"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.hr",
+    "level": "element",
+    "category": "text",
+    "name": "話題の区切り",
+    "purpose": "見出しを立てるほどでない話題の変わり目",
+    "semantic": "hr",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "hr{border:0"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.hr.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "related": [
+      "element.headings"
+    ],
+    "patterns": [
+      "info-layout-006"
+    ],
+    "compare": true
+  }
+]
