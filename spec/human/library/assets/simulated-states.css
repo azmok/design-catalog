@@ -21,3 +21,4 @@ form.f .num-step input[data-sim=focus]{position:relative;z-index:1}
 .neu-btn[data-sim=active]{background:var(--neu-bg);box-shadow:var(--neu-in)}
 .neu-app .neu-input[data-sim=focus]{outline:2px solid var(--neu-acc);outline-offset:0}
 .neu-app [data-sim=focus]:not(.neu-input){outline:2px solid var(--neu-acc);outline-offset:3px}
+@media(forced-colors:active){.neu-app .neu-input[data-sim=focus]{outline:3px solid Highlight;outline-offset:1px}}
