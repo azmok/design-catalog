@@ -891,9 +891,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
   <button class="ib" data-tool="browse" data-tip="閲覧" data-key="H" aria-label="閲覧ツール"><svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="12" height="20" rx="2"/><path d="M6.5 6h5M6.5 10h5M6.5 14h5M6.5 18h3M20 5v14m-2-12 2-2 2 2m-4 10 2 2 2-2"/></svg></button>
   <button class="ib" data-tool="select" data-tip="選択" data-key="V" aria-label="選択ツール"><svg viewBox="0 0 24 24"><path d="M6 3l12 8.5-5.2 1.3L10 19.5z"/></svg></button>
   <hr>
-  <button class="ib" id="tg-cols" data-tip="列グリッド" data-key="G" aria-label="列グリッド"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16.5" y="4" width="4" height="16" rx="1"/></svg></button>
-  <button class="ib" id="tg-base" data-tip="ベースライン" data-key="B" aria-label="ベースライン"><svg viewBox="0 0 24 24"><path d="M3 5.5h18M3 10h18M3 14.5h18M3 19h18"/></svg></button>
-  <button class="ib" id="tg-rows" data-tip="モジュール行" data-key="R" aria-label="モジュール行"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="6.5" rx="1"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1"/></svg></button>
+  <button class="ib" id="tg-grid" data-tip="グリッド / Grid" aria-label="グリッド / Grid" aria-expanded="false" aria-controls="gd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg><i class="gdot" aria-hidden="true"></i></button>
   <hr>
   <button class="ib" id="undo" data-tip="取り消し" data-key="⌘Z" aria-label="取り消し"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
   <button class="ib" id="redo" data-tip="やり直し" data-key="⇧⌘Z" aria-label="やり直し"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
@@ -905,15 +903,6 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
 
 <div class="ui glass opt" id="opt" role="toolbar" aria-label="オプション">
   <span class="tname" id="tname">閲覧</span>
-  <div class="part" id="opt-grid">
-    <span class="cnt">ページグリッド</span>
-    <label class="fld"><span class="fl" data-scrub="pgB">B</span><input id="pgB" inputmode="decimal" autocomplete="off"><em>px</em></label>
-    <label class="fld"><span class="fl" data-scrub="pgO">オフセット</span><input id="pgO" inputmode="decimal" autocomplete="off"><em>px</em></label>
-    <label class="fld"><span class="fl" data-scrub="pgL">行 L</span><input id="pgL" inputmode="decimal" autocomplete="off"></label>
-    <label class="fld"><span class="fl" data-scrub="pgG">間隔 g</span><input id="pgG" inputmode="decimal" autocomplete="off"></label>
-    <label class="fld"><span class="fl" data-scrub="pgA">濃さ</span><input id="pgA" inputmode="decimal" autocomplete="off"><em>%</em></label>
-    <button class="sb" id="pgSnap" aria-pressed="true" title="各セクションの頭をベースラインに合わせる">セクション吸着</button>
-  </div>
   <div class="part" id="opt-sel" hidden>
     <div class="ocrumb" id="crumb"><span>ページ上の要素をクリック</span></div>
     <span class="vsep"></span>
@@ -928,7 +917,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
   <div class="dh" id="dh"><span class="grip"></span><b id="dtitle">プロパティ</b>
     <button class="ib" id="dclose" aria-label="閉じる" title="閉じる（Tab）"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
   <div class="dtabs" role="tablist" id="dtabs">
-    <button role="tab" data-t="props">プロパティ</button><button role="tab" data-t="swatch">スウォッチ</button><button role="tab" data-t="lay">レイアウト</button><button role="tab" data-t="lib">ライブラリ</button><button role="tab" data-t="hist">履歴</button><button role="tab" data-t="fonts">Fonts</button>
+    <button role="tab" data-t="props">プロパティ</button><button role="tab" data-t="swatch">スウォッチ</button><button role="tab" data-t="lay">レイアウト</button><button role="tab" data-t="grid">グリッド</button><button role="tab" data-t="lib">ライブラリ</button><button role="tab" data-t="hist">履歴</button><button role="tab" data-t="fonts">Fonts</button>
   </div>
   <div class="dbody">
     <div class="pn" data-p="fonts" hidden><b>FONT / LIBRARY</b><p class="msg">書体・ウェイトを選んでWebフォントを読み込む。</p><button class="sb pri" id="font-library-open">フォントを探す</button><p class="msg" id="font-installed"></p><div id="font-loaded-list"></div></div><div class="pn" data-p="props">
@@ -961,9 +950,14 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
           <div class="g2" style="margin-top:8px"><div class="colf"><input type="color" id="ep-bg" aria-label="background-color"><input class="tin mono" id="ep-bg-t" maxlength="7" placeholder="背景" aria-label="background-color HEX" spellcheck="false"><span></span></div>
             <label class="fld"><span class="fl" data-scrub="ep-op" data-prop="opacity">不透明度</span><input id="ep-op" inputmode="decimal" autocomplete="off"><em>%</em></label></div>
         </details>
-        <details class="grp" open><summary>ベースライン</summary>
+        <details class="grp" open id="al"><summary>揃え / Alignment</summary>
+          <div class="al-row"><span class="lbl" id="al-top-l">ブロック上端</span><div class="sg" id="al-top" role="group" aria-labelledby="al-top-l"><button data-v="">継承</button><button data-v="on">オン</button><button data-v="off">オフ</button></div></div>
+          <p class="msg" id="al-top-i"></p>
+          <div class="al-row"><span class="lbl" id="al-base-l">文字の基準線</span><div class="sg" id="al-base" role="group" aria-labelledby="al-base-l"><button data-v="">継承</button><button data-v="on">オン</button><button data-v="off">オフ</button></div></div>
+          <p class="msg" id="al-base-i"></p>
           <p class="msg" id="blinfo" style="margin:0 0 8px"></p>
-          <div class="seg" style="gap:6px"><button class="sb" id="blup">上へ吸着</button><button class="sb" id="bldown">下へ吸着</button></div>
+          <div class="seg" style="gap:6px"><button class="sb" id="blup">上へ</button><button class="sb" id="blnear">近い方へ</button><button class="sb" id="bldown">下へ</button></div>
+          <div class="rh-line"><button class="sb" id="al-grid">グリッド設定へ</button></div>
         </details>
         <details class="grp"><summary>その他のプロパティ</summary>
           <div class="g2"><input class="tin mono" id="cpn" placeholder="property" spellcheck="false" aria-label="プロパティ名"><input class="tin mono" id="cpv" placeholder="value" spellcheck="false" aria-label="値"></div>
@@ -981,8 +975,6 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
         <div class="colf"><input type="color" id="pick-primary" aria-label="メインのカスタムカラー"><input class="tin mono" id="hex-primary" maxlength="7" aria-label="メイン HEX" spellcheck="false"><span></span></div><p class="msg" id="name-primary"></p><p class="msg" style="margin-top:0">題の帯・リンクの文字・フォームの強調</p></details>
       <details class="grp"><summary>記事全体のアクセント色</summary><div id="sw-accent"></div>
         <div class="colf"><input type="color" id="pick-accent" aria-label="アクセントのカスタムカラー"><input class="tin mono" id="hex-accent" maxlength="7" aria-label="アクセント HEX" spellcheck="false"><span></span></div><p class="msg" id="name-accent"></p><p class="msg" style="margin-top:0">題の円・目次の現在地・リンクの下線・傍点・フォーカス</p></details>
-      <details class="grp"><summary>グリッドの色</summary><div id="sw-gridColor"></div>
-        <div class="colf"><input type="color" id="pick-gridColor" aria-label="グリッドのカスタムカラー"><input class="tin mono" id="hex-gridColor" maxlength="7" aria-label="グリッド HEX" spellcheck="false"><span></span></div><p class="msg" id="name-gridColor"></p><p class="msg" style="margin-top:0">ページのグリッド表示と選択枠</p></details>
     </div>
 
     <div class="pn" data-p="lay">
@@ -990,20 +982,10 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
  <output id="rh-result" aria-live="polite"></output>
  <div class="rh-line"><span id="rh-source"></span><button class="sb" id="rh-reset">既定に戻す</button></div>
  <div id="rh-inputs"></div>
- <div class="rh-line"><label>間隔 <select id="rh-mode"><option value="auto">自動 Auto</option><option value="fixed">固定 Fixed</option><option value="off">停止 Off</option></select></label>
- <label id="rh-div-label">分割 <select id="rh-div"><option>1</option><option>2</option><option>4</option><option>8</option><option value="custom">任意</option></select></label></div>
- <div class="rh-line">
- <label id="rh-custom-label">任意 Custom <input type="number" id="rh-custom" min="1" step="1"></label>
- <label id="rh-fixed-label">固定 px <input type="number" id="rh-fixed" min="1" step="any"></label>
- <label>原点 px <input type="number" id="rh-origin" step="any"></label>
- <button id="rh-quarter" class="sb">¼ に換算</button></div>
- <div id="rh-error" role="alert"></div>
- <p class="msg">1B は横線どうしの距離。行送りの倍数と、文字の基準線の位置は別々に確認します。</p>
- <div class="rh-layers" id="rh-layers"></div>
- <div class="rh-line"><button class="sb" id="rh-hide">すべて隠す</button><button class="sb" id="rh-section">段の吸着</button><button class="sb" id="rh-compare">前後を比較</button></div>
- <p id="rh-report" class="msg"></p>
- <details><summary>見出し・余白の連動 / Spacing</summary>
- <p class="msg">連動中は B 倍、解除すると px 固定。吸着は表示した差分だけ変更します。</p>
+ <div id="rh-error-type" class="rh-error" role="alert"></div>
+ <div class="rh-line"><button class="sb" id="rh-grid">グリッド設定へ</button><button class="sb" id="rh-compare">前後を比較</button></div>
+ <details id="rh-spacing"><summary>見出し・余白の連動 / Spacing</summary>
+ <p class="msg">寸法を B の倍数にそろえる操作。連動中は B 倍、解除すると px 固定。「吸着」は表示した差分だけ変える。位置の吸着（グリッドのタブ）を入れても、ここの値は変わらない。</p>
  <div id="rh-links"></div></details>
 </details>
 
@@ -1017,7 +999,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
           <button type="button" data-type="balanced" data-m="35">Balanced 35</button><button type="button" data-type="balanced" data-m="40">Wide 40</button><button type="button" data-type="readable" data-m="35">Readable 35</button><button type="button" data-type="legacy" data-m="">従来方式</button>
         </div>
         <p class="msg" id="ly-type-info" role="status">画面幅から計算中</p>
-        <p class="msg">35 / 40em は最大行長。狭い画面では実幅が優先。見出しの文字サイズは維持。個別に編集した CSS は優先する。手動 B 入力でグリッド連動を解除できる。</p>
+        <p class="msg">35 / 40em は最大行長。狭い画面では実幅が優先。見出しの文字サイズは維持。個別に編集した CSS は優先する。グリッドのタブで「固定」を選ぶとグリッド連動を解除できる。</p>
       </details>
       <details class="grp" open><summary>本文の行長<span class="sp"></span><button class="sb" id="ly-mr">35em に戻す</button></summary>
         <div class="g2"><label class="fld"><span class="fl" data-scrub="ly-m">行長</span><input id="ly-m" inputmode="decimal" autocomplete="off"><em>em</em></label>
@@ -1041,6 +1023,45 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
         <p class="msg" id="hp-msg">読み込んだ画像を、先頭のポスターの位置にモノトーン（帯の色〜文字の色）で出す。画像は保存しない（開き直すと元の図に戻る）。「戻す」で調整を戻し、もう一度押すと画像を外す。</p>
       </details>
       <p class="msg" id="ly-now"></p>
+    </div>
+
+    <div class="pn" data-p="grid" id="gd" hidden>
+      <details class="grp" open><summary>見えるガイド / Guides</summary>
+        <div class="rh-layers" id="rh-layers"></div>
+        <div class="rh-line"><button class="sb" id="rh-hide">すべて隠す</button><label class="fld gd-num"><span class="fl" data-scrub="pgA">濃さ</span><input id="pgA" inputmode="decimal" autocomplete="off"><em>%</em></label></div>
+        <p class="msg" id="gd-alpha"></p>
+        <p id="rh-report" class="msg" role="status"></p>
+      </details>
+      <details class="grp" open><summary>位置を揃える / Snap</summary>
+        <div class="al-row"><b id="gd-top-l">ブロック上端を揃える</b><button class="sb" id="rh-section" aria-labelledby="gd-top-l rh-section"></button></div>
+        <p class="msg">節・見出しなどの箱の上端を横罫線に合わせる。文字の基準線ではない。図は個別にオンにしたときだけ。</p>
+        <div class="al-row"><b id="gd-text-l">文字の基準線を揃える</b><button class="sb" id="rh-text" aria-labelledby="gd-text-l rh-text"></button></div>
+        <div class="al-row"><span class="lbl">対象</span><div class="sg" role="group" aria-label="文字の基準線を揃える対象"><button id="rh-text-p">本文</button><button id="rh-text-h">見出し</button></div></div>
+        <p class="msg">1行目の文字の基準線を横罫線に合わせる。行送りは変えない。</p>
+        <p class="msg" id="gd-snap" role="status"></p>
+        <div class="rh-line" id="gd-own" hidden><span class="msg" id="gd-own-n"></span><button class="sb" id="gd-own-clear">個別設定をすべて外す</button></div>
+        <p class="msg">要素ごとの設定は、選択ツールで選んで「プロパティ → 揃え」。</p>
+      </details>
+      <details class="grp" open><summary>横罫線の間隔 / Baseline grid</summary>
+        <div class="rh-line"><label>間隔 <select id="rh-mode"><option value="auto">自動 Auto</option><option value="fixed">固定 Fixed</option><option value="off">停止 Off</option></select></label>
+        <label id="rh-div-label">分割 <select id="rh-div"><option>1</option><option>2</option><option>4</option><option>8</option><option value="custom">任意</option></select></label></div>
+        <div class="rh-line"><label id="rh-custom-label">任意 Custom <input type="number" id="rh-custom" min="1" step="1"></label>
+        <label id="rh-fixed-label">1B px <input type="number" id="rh-fixed" min="1" step="any"></label>
+        <label>原点 px <input type="number" id="rh-origin" step="any"></label>
+        <button id="rh-quarter" class="sb">¼ に換算</button></div>
+        <div id="rh-error" class="rh-error" role="alert"></div>
+        <p class="msg" id="gd-mode"></p>
+        <div class="rh-line"><button class="sb" id="gd-type">本文と余白の設定へ</button></div>
+      </details>
+      <details class="grp" open><summary>段の帯 / Module rows</summary>
+        <div class="g2"><label class="fld"><span class="fl" data-scrub="pgL">帯の高さ L</span><input id="pgL" inputmode="decimal" autocomplete="off"><em>B</em></label>
+          <label class="fld"><span class="fl" data-scrub="pgG">帯の間 g</span><input id="pgG" inputmode="decimal" autocomplete="off"><em>B</em></label></div>
+        <p class="msg" id="gd-mod"></p>
+        <div class="al-row"><span class="lbl">始まり</span><div class="sg" id="gd-from" role="group" aria-label="段の帯の始まり"><button data-v="page">ページの原点</button><button data-v="section">節ごと</button></div></div>
+        <p class="msg" id="gd-from-i"></p>
+      </details>
+      <details class="grp"><summary>グリッドの色</summary><div id="sw-gridColor"></div>
+        <div class="colf"><input type="color" id="pick-gridColor" aria-label="グリッドのカスタムカラー"><input class="tin mono" id="hex-gridColor" maxlength="7" aria-label="グリッド HEX" spellcheck="false"><span></span></div><p class="msg" id="name-gridColor"></p><p class="msg" style="margin-top:0">ページのグリッド表示と選択枠</p></details>
     </div>
 
     <div class="pn" data-p="lib">
@@ -1204,25 +1225,25 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
 </script>
 <dialog id="gf-dialog" class="ui gf-dialog"><div class="gf-head"><div><small>TYPE / LIBRARY</small><h2>Google Fonts</h2></div><button type="button" class="sb" id="gf-close">閉じる</button></div><div id="gf-catalog-view"><div class="gf-toolbar"><label>試し書き<input id="gf-sample" value="色彩と秩序。 Aa 123" maxlength="60"></label><label>文字サイズ <output id="gf-size-out">32</output>px<input id="gf-size" type="range" min="20" max="52" value="32"></label><label><input id="gf-saved-only" type="checkbox">登録済み</label></div><div class="gf-filters"><label>検索<input type="search" id="gf-query" placeholder="Noto, Zen, Inter…"></label><label>言語<select id="gf-lang"><option value="jp">日本語対応</option><option value="all">すべて</option><option value="latin">日本語非対応</option></select></label><label>分類<select id="gf-category"><option value="all">すべて</option><option>sans-serif</option><option>serif</option><option>monospace</option><option>display</option><option>handwriting</option></select></label><label>ウェイト<select id="gf-weight"><option value="all">すべて</option><option>100</option><option>200</option><option>300</option><option>400</option><option>500</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option></select></label></div><div class="gf-line"><span id="gf-count"></span><button id="gf-more" type="button">さらに表示</button></div><div id="gf-list"></div></div><section class="gf-selected" id="gf-detail" hidden><button id="gf-back" type="button">← 書体一覧</button><h3 id="gf-name">Noto Sans JP</h3><p id="gf-meta"></p><div id="gf-preview" class="gf-preview"><small>DISPLAY / 01</small><div id="gf-preview-title">情報を、明快に。</div><div id="gf-preview-glyphs">あいうえお　アイウエオ　永遠　0123456789　ABCDEFGHIJKLMNOPQRSTUVWXYZ</div><hr><small>EDITORIAL / 02</small><h4>色彩は、情報のために。</h4><p>デザインは、複雑な情報を整理し、読み手の理解を助けるためのものです。文字の形、行の長さ、余白の関係が、ページ全体のリズムを生み出します。</p><p>Good typography brings clarity, rhythm and character to everyday reading.</p></div><p id="gf-preview-status" role="status"></p><div class="gf-install-head"><b>ウェイトの保存と適用</b><small id="gf-cache-status">保存状態を確認中</small></div><div id="gf-weights"></div><label>適用するウェイト<select id="gf-apply-weight"></select></label><label>適用範囲<select id="gf-scope"><option value="selection">選択中の要素</option><option value="body">記事本文</option><option value="heading">記事の見出し</option><option value="all">記事全体</option></select></label><div class="gf-actions"><button id="gf-load" type="button">読み込み・保存</button><button id="gf-apply" type="button" class="pri">保存して適用</button></div><p id="gf-status" role="status"></p></section><details><summary>書体の一覧・フォントファイル</summary><p>内蔵一覧は厳選版。一覧を取得すると、Google Fonts の全書体を同じフィルターで検索できる（一覧は Fontsource から。キー不要）。</p><button type="button" id="gf-refresh">Google Fonts の一覧を取得（キー不要）</button><p id="gf-fetch-status" role="status"></p><a id="gf-specimen" href="https://fonts.google.com/specimen/Noto+Sans+JP" target="_blank" rel="noopener noreferrer">選択した書体の公式ページ・ファイルを入手 ↗</a><p>フォント本体はIndexedDBに保存を試みる。保存できない場合は登録情報と通常のブラウザキャッシュを利用。OSインストールではなく、ブラウザデータ削除や容量制限の影響を受ける。</p><button id="gf-backup" type="button">登録・記事設定をJSON保存</button><label>設定を復元<input id="gf-restore" type="file" accept=".json,application/json"></label><p id="gf-backup-status" role="status"></p></details></dialog>
 <style>@media(min-width:701px) and (min-height:501px){
- body:has(#rail.pin:not([hidden])) .dock:not(.moved):has([data-p="lay"]:not([hidden])){right:78px}
+ body:has(#rail.pin:not([hidden])) .dock:not(.moved):has(:is([data-p="props"],[data-p="lay"],[data-p="grid"]):not([hidden])){right:78px}
 }
-#rh{font-variant-numeric:tabular-nums;font-size:12px}
-#rh [hidden]{display:none!important}
+#rh,#gd{font-variant-numeric:tabular-nums;font-size:12px}
+:is(#rh,#gd) [hidden]{display:none!important}
 #rh-result{display:block;white-space:pre-line;padding:9px 10px;border-inline-start:3px solid var(--gr);background:var(--g-fill);border-radius:6px;line-height:1.6;font-weight:650}
 .rh-line,.rh-control,.rh-layers,.rh-link{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}
 .rh-line{justify-content:space-between}
-#rh :is(input,select){font:inherit;color:inherit;background:var(--g-fill);border:1px solid var(--g-sep);border-radius:6px;padding:4px;min-height:30px;max-width:100%}
-#rh input[type=number]{width:65px;appearance:textfield}
-#rh input::-webkit-inner-spin-button{appearance:none}
-#rh input[type=range]{flex:1;min-width:45px;padding:0;accent-color:var(--gr)}
-#rh .sb{padding:0 7px;min-height:30px}
-#rh [aria-pressed=true]{background:var(--g-ink);color:var(--bg);box-shadow:inset 0 -3px var(--tone,var(--gr))}
-#rh .rh-layers{display:grid;grid-template-columns:1fr 1fr}
+:is(#rh,#gd) :is(input,select):not(:where(.fld input,.colf input)){font:inherit;color:inherit;background:var(--g-fill);border:1px solid var(--g-sep);border-radius:6px;padding:4px;min-height:30px;max-width:100%}
+:is(#rh,#gd) input[type=number]{width:65px;appearance:textfield}
+:is(#rh,#gd) input::-webkit-inner-spin-button{appearance:none}
+:is(#rh,#gd) input[type=range]{flex:1;min-width:45px;padding:0;accent-color:var(--gr)}
+:is(#rh,#gd) .sb{padding:0 7px;min-height:30px}
+:is(#rh,#gd) .sb[aria-pressed=true]{background:var(--g-ink);color:var(--bg);box-shadow:inset 0 -3px var(--tone,var(--gr))}
+:is(#rh,#gd) .rh-layers{display:grid;grid-template-columns:1fr 1fr}
 .rh-layers button::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--tone);border-radius:2px}
 .rh-link{border-top:1px solid var(--g-sep);padding-top:5px}
 .rh-link strong{width:100%;font-weight:500}
-#rh-error:not(:empty){padding:5px;background:var(--g-fill);font-weight:600}
-#rh button:disabled{opacity:.5}
+.rh-error:not(:empty){padding:5px;background:var(--g-fill);font-weight:600}
+:is(#rh,#gd) button:disabled{opacity:.5}
 #rh-paint{position:fixed;inset:0;pointer-events:none;z-index:71;overflow:hidden;contain:strict}
 #rh-paint *{pointer-events:none!important}
 #rh-dialog{width:96vw;height:94dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);border:1px solid var(--hair);border-radius:12px;padding:12px}
@@ -1232,6 +1253,18 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
 #rh-panels{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;flex:1;min-height:0;gap:8px}
 #rh-panels>div{overflow:hidden;border-top:1px solid var(--hair);font-weight:bold;line-height:22px}
 #rh-dialog button{color:inherit;border:1px solid var(--hair)}
+</style>
+<style>
+.al-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px}
+.al-row b{font-size:12px}
+.al-row+.msg{margin-top:0}
+.gd-num{width:130px}
+.gdot{position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--ui);display:none}
+#tg-grid{position:relative}
+#tg-grid[data-guides] .gdot{display:block}
+#gd .rh-layers button{display:flex;align-items:center;justify-content:flex-start;gap:6px;min-width:0;height:auto;min-height:34px;padding:4px 8px;white-space:normal;text-align:left;line-height:1.3}
+#gd .rh-layers button::before{content:none}
+#gd .rh-layers svg{flex:none;width:22px;height:16px;fill:var(--tone);stroke:none}
 </style>
 <style>.fontbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fontbar select{flex:1 1 15em}.fontbar button{flex:none;white-space:nowrap}.gf-dialog{width:min(850px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--button,var(--gr)),0 20px 80px #0004;line-height:1.5}.gf-head,.gf-line,.gf-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}.gf-head h2{font-size:30px;margin:4px 0 12px}.gf-head small,.gf-line{font-size:12px;color:var(--mute)}.gf-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:8px 0}.gf-dialog label{display:grid;gap:4px;font-size:12px}.gf-dialog input:not([type=checkbox]),.gf-dialog select,.gf-dialog button{min-height:42px;background:var(--bg);color:var(--ink);border:1px solid var(--hair);padding:6px 8px;font:inherit}.gf-dialog button:disabled{opacity:.5}.gf-dialog button.pri,.gf-dialog button[aria-pressed=true]{background:var(--button,var(--gr));color:var(--on-button,var(--bg))}.gf-dialog #gf-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:240px;overflow:auto;margin:8px 0 16px}.gf-dialog .gf-item{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}.gf-item small{font-size:10px}.gf-selected{border-top:1px solid var(--hair);padding-top:12px;display:grid;gap:8px}.gf-selected h3{margin:0}.gf-preview{background:var(--soft);color:var(--on-soft,var(--ink));padding:16px;font-size:clamp(23px,4vw,38px);line-height:1.3;min-height:105px}.gf-dialog #gf-weights{display:flex;flex-wrap:wrap;gap:6px}.gf-dialog #gf-weights label{display:flex;align-items:center;min-height:38px;padding:4px 8px;border:1px solid var(--hair);border-radius:4px}.gf-dialog input[type=checkbox]{accent-color:var(--button,var(--gr))}.gf-dialog #gf-status{font-size:13px;margin:0;min-height:20px}.gf-dialog details{font-size:12px;margin-top:14px}.gf-dialog a{color:var(--gr)}.gf-loaded{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}@media(max-width:580px){.gf-filters{grid-template-columns:1fr 1fr}.gf-dialog #gf-list{grid-template-columns:1fr}.gf-dialog{padding:12px}}</style>
 <script data-plugin="mixed-type">/*<plugin:mixed-type>*/
@@ -1276,7 +1309,7 @@ const r2=v=>Math.round(v*1000)/1000;
 const isHex=h=>/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=>t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
 let PGI=0;
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true,bl:false,blP:true,blH:true,mod:'page',ov:{}},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
 /* 記事の種類にかかわらず Roboto Mono＋Zen を既定にする（あずま 2026-12-27・#008）。なくした書体（jetbrains-zen・journal・zen）で保存した分は、開くときに faceNow で読み替える。Noto は維持。 */
 DEF.lay.face=AE_CFG.typeface==='original'?'original':'roboto-zen';
 const faceNow=f=>window.MixedType.tokens.legacyFaces[f]||f;
@@ -1347,37 +1380,142 @@ let rules={},tool='browse',xsrc='cur',xstate=null,xname='current';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),1600)}
 
 /* ---------- page-wide grid ---------- */
+const guideOn=k=>k in visibleLayers?visibleLayers[k]:!!S.pg[k];
+/* 濃さ a%：線はそのまま a%。面（列・段の帯）は広いので 30% に薄めるが、8% までは薄めない（薄い設定で見えなくなるため） */
+const fillAlpha=a=>Math.max(Math.min(a,8),a*.3);
 function pgRender(){
   queuePaint();
   const P=S.pg,pg=$('pg'),de=document.documentElement;
   pg.style.height='0px';const H=de.scrollHeight;pg.style.height=H+'px';
-  for(const k of ['cols','base','rows']){$('tg-'+k).setAttribute('aria-pressed',!disabledGrid()&&P[k]);$('tg-'+k).disabled=disabledGrid()}
-  $('pgSnap').setAttribute('aria-pressed',P.snap);const gb=$('gridbtn');if(gb)gb.setAttribute('aria-pressed',P.base);
-  if(disabledGrid()||(!P.cols&&!P.rows)){pg.textContent='';return}
-  const B=P.B,line=`color-mix(in srgb,var(--gc) ${P.a}%,transparent)`,tint=`color-mix(in srgb,var(--gc) ${Math.round(P.a*.3)}%,transparent)`;
+  const gb=$('gridbtn');if(gb)gb.setAttribute('aria-pressed',P.base);
+  syncLayers();
+  if(disabledGrid()||!P.cols){pg.textContent='';return}
+  const tint=`color-mix(in srgb,var(--gc) ${fillAlpha(P.a)}%,transparent)`;
   const rs=getComputedStyle(de),n=+rs.getPropertyValue('--cols')||12,G=parseFloat(rs.getPropertyValue('--G'))||24;
   const w=document.querySelector('.wrap'),wr=w.getBoundingClientRect(),wc=getComputedStyle(w),pl=parseFloat(wc.paddingLeft)||0,pr=parseFloat(wc.paddingRight)||0;
   const wl=wr.left+scrollX+pl,ww=wr.width-pl-pr,cw=(ww-(n-1)*G)/n;
-  const box=(l,t,wd,h,bg)=>`<div style="left:${l}px;top:${t}px;width:${wd}px;height:${h}px;${bg}"></div>`;
-  let o='';
-  /* modules: restart at the top of every band (header / main / section / footer) */
-  if(P.rows){const per=(P.L+P.g)*B,m=P.L*B;for(const e of document.querySelectorAll('body>header,body>main,body>section,body>footer')){const r=e.getBoundingClientRect();if(r.height<1)continue;o+=box(0,r.top+scrollY,de.clientWidth,r.height,`background-image:linear-gradient(to bottom,${tint} ${m}px,transparent ${m}px);background-size:100% ${per}px`)}}
-  /* columns: one box per column, placed in exact px */
-  if(P.cols)for(let i=0;i<n;i++)o+=box(wl+i*(cw+G),0,cw,H,`background:${tint}`);
+  /* columns: one box per column, placed in exact px. The rows are painted with the baseline grid (paintRhythm) so both share one origin. */
+  let o='';for(let i=0;i<n;i++)o+=`<div style="left:${wl+i*(cw+G)}px;top:0;width:${cw}px;height:${H}px;background:${tint}"></div>`;
   pg.innerHTML=o;
 }
-const snapped=new Map();
-function snapSections(){
-  const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3'+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':''))];
+
+/* ---------- 位置の吸着（#017） ----------
+   上端（top）と、1行目の文字の基準線（base）の2つ。どちらも上の余白を足して、下の一番近い横罫線へ送る（上へは動かさない＝重ならない）。
+   毎回すべて外してから上から順に測り直すので、何度やっても増えない。余白の相殺があっても、動かしたい位置から必要な余白を逆算する。 */
+const BLOCKS='body>header,body>main,body>section,body>footer,.prose h2,.prose h3',BODY='.prose>p,.prose section>p,.prose .lead',HEADS='.prose :is(h2,h3,h4,h5,h6)';
+const topBlocks=()=>BLOCKS+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':'');
+const NOTEXT='img,picture,figure,video,audio,svg,canvas,iframe,table,hr';
+const snapped=new Map();let snapInfo=new Map(),snapCSS='';
+const putMargin=(el,v,p='')=>v?el.style.setProperty('margin-top',v,p):el.style.removeProperty('margin-top');
+function unsnap(){for(const [e,m] of snapped)putMargin(e,...m);snapped.clear()}
+const cleanOv=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).map(([k,v])=>[k,Object.fromEntries(['top','base'].filter(n=>['on','off'].includes(v?.[n])).map(n=>[n,v[n]]))]).filter(([,v])=>Object.keys(v).length));
+/* 保存した設定を読む。#017 より前の保存には無い項目は、既定（基準線の吸着はオフ）に戻す */
+function readPg(p){
+  if(!p||typeof p!=='object')return;
+  for(const k of Object.keys(DEF.pg))if(k==='ov')S.pg.ov=cleanOv(p.ov);
+    else if(typeof p[k]===typeof DEF.pg[k]&&(k!=='mod'||['page','section'].includes(p[k])))S.pg[k]=p[k];
+    else if(['bl','blP','blH','mod'].includes(k))S.pg[k]=DEF.pg[k];
+}
+/* 要素ごとの設定。範囲（一致する件数）が狭いものが優先。上の余白を手で決めた要素は、全体の「上端」では動かさない */
+function snapPlan(){
+  const own=new Map(),manual=new Set();
+  const hits=Object.entries(S.pg.ov).map(([sel,o])=>[matches(sel)||[],o]).sort((a,b)=>b[0].length-a[0].length);
+  for(const [els,o] of hits)for(const e of els)own.set(e,{...own.get(e),...o});
+  for(const [sel,d] of Object.entries(rules))if('margin-top' in d||'margin' in d)for(const e of matches(sel)||[])manual.add(e);
+  return {own,manual};
+}
+function snapWish(el,plan){
+  const o=plan.own.get(el)||{},P=S.pg,manual=plan.manual.has(el);
+  return {own:o,manual,
+    base:o.base?o.base==='on':P.bl&&(P.blP&&el.matches(BODY)||P.blH&&el.matches(HEADS)),
+    top:o.top?o.top==='on':P.snap&&!manual&&el.matches(topBlocks())};
+}
+const canBase=el=>!el.matches(NOTEXT)&&!el.querySelector('p,li,dd,h1,h2,h3,h4,h5,h6,figure,table');
+/* el の上端を target に置く上の余白を求めて付ける。前の余白との相殺も含めて2点で測る。置けなければ null */
+function placeTop(el,target){
+  const top=()=>el.getBoundingClientRect().top+scrollY,at=v=>{putMargin(el,v+'px','important');return top()};
+  const now=top(),y0=at(0),far=at(4096),free=4096-(far-y0),gap=4096-(far-target),was=4096-(far-now);
+  if(gap<Math.min(0,was)-.01)return null;
+  const v=gap>=free?gap:gap-free;
+  return Math.abs(at(v)-target)<=.25?v:null;
+}
+/* fix＝{els,dir}：手動の吸着。求めた余白を [要素, px] で返す（呼ぶ側がルールにする） */
+function alignPass(fix){
+  unsnap();snapInfo=new Map();const out=[];
+  if(disabledGrid())return out;
+  const plan=snapPlan(),B=S.pg.B,off=S.pg.off,near=r=>r<=.5||B-r<=.5,down=y=>{const r=rhythm.mod(y-off,B);return near(r)?0:B-r};
+  const set=new Set([...document.querySelectorAll(topBlocks()+','+BODY+','+HEADS),...plan.own.keys(),...(fix?fix.els:[])]);
+  const list=[...set].filter(e=>e.isConnected&&!inUI(e)).sort((a,b)=>a===b?0:a.compareDocumentPosition(b)&4?-1:1);
+  for(const el of list){
+    const w=snapWish(el,plan),hand=!!fix&&fix.els.includes(el);if(!w.top&&!w.base&&!hand)continue;
+    const box=el.getBoundingClientRect();if(!box.height)continue;   /* ページごとの表示で隠れている */
+    const cs=getComputedStyle(el),top=box.top+scrollY,before=[el.style.getPropertyValue('margin-top'),el.style.getPropertyPriority('margin-top')];
+    const fixed=/^(inline$|contents|table-)/.test(cs.display)||/^(absolute|fixed|sticky)$/.test(cs.position);
+    if(hand&&!w.base&&w.own.top!=='on'&&!fixed&&canBase(el)){
+      const y=firstBaseline(el);
+      if(y!=null){
+        const s=w.top?down(top):0,r=rhythm.mod(y+s-off,B),d=near(r)?0:fix.dir<0?-r:fix.dir>0||r>B/2?B-r:-r;
+        let v=d?placeTop(el,top+s+d):null;
+        if(v==null&&d<0&&!fix.dir)v=placeTop(el,top+s+B-r);   /* 近い方が上でも、重なるなら下へ */
+        if(v!=null){out.push([el,v,before]);continue}
+        putMargin(el,...before);
+      }
+    }
+    if(!w.top&&!w.base)continue;
+    const info={kind:w.base?'base':'top',delta:0,rest:0,why:''};snapInfo.set(el,info);
+    let y=top;
+    if(w.base){y=canBase(el)?firstBaseline(el):null;if(y==null){info.why=canBase(el)?'基準線を測れない':'文字の段落ではない';continue}}
+    const d=down(y);
+    if(d){
+      if(fixed)info.why='この置き方（行の中・固定）では動かせない';
+      else if(placeTop(el,top+d)==null){putMargin(el,...before);info.why='余白だけでは動かせない'}
+      else{snapped.set(el,before);info.delta=d}
+    }
+    info.rest=rhythm.offset(y+el.getBoundingClientRect().top+scrollY-top,{origin:off,step:B});
+  }
+  for(const [el,,before] of out)putMargin(el,...before);
+  return out;
+}
+/* 書き出し用：いまの幅で実測した吸着を、要素ごとの上余白にする。計算し直しはしないので、同じ幅の段（スマホ・タブレット・PC）だけに効かせる */
+function measuredCSS(){
+  const w=document.documentElement.clientWidth,media=w<=700?'(max-width:700px)':w<=1100?'(min-width:701px) and (max-width:1100px)':'(min-width:1101px)',o=[];
+  for(const el of snapped.keys()){
+    const root=el.closest('body>header.hero,body>main.art,body>section.related,body>footer.foot');if(!root)continue;
+    const head='body > '+root.localName+'.'+root.classList[0],sel=el===root?head:uniq(el).replace(/^body > [^>]+?(?= >|$)/,head);
+    o.push('  '+sel+'{margin-top:'+r4(parseFloat(el.style.marginTop))+'px!important}');
+  }
+  return o.length?['/* 位置の吸着：幅 '+w+'px で実測した上の余白。同じ幅の段だけに適用する。',' * 折り返しが変わる別の幅では、線にぴったりは揃わない（余白は 1B 未満の差） */','@media '+media+'{',...o,'}'].join('\n'):'';
+}
+/* ページごとの表示では隠れたページを測っていないので、書き出すときだけ全部出して測る */
+function snapStyles(){
+  if(snapCSS!=null)return snapCSS;
+  const hid=[...document.querySelectorAll('.pg-hide')];for(const e of hid)e.classList.remove('pg-hide');
+  alignPass();snapCSS=measuredCSS();
+  for(const e of hid)e.classList.add('pg-hide');alignPass();return snapCSS;
+}
+function keepView(run){
   /* 吸着をやり直すあいだ画面が動かないように（クラやん 2026-12-08）：画面の上から3割の所の要素の位置を覚えて戻す。ブラウザのスクロール固定（overflow-anchor）はこの間だけ止める */
   const de=document.documentElement,at=document.elementFromPoint(innerWidth/2,innerHeight*.3),an=at&&!inUI(at)?{el:at,y:at.getBoundingClientRect().top}:null;de.style.overflowAnchor='none';
-  for(const e of snapped.keys())e.style.marginTop=snapped.get(e);
-  snapped.clear();
-  if(S.pg.snap&&!disabledGrid()){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;snapped.set(e,e.style.marginTop);e.style.marginTop=(m+B-rem)+'px'}}}
+  const out=run();
   if(an&&an.el.isConnected){const d=an.el.getBoundingClientRect().top-an.y;if(Math.abs(d)>.5)scrollBy(0,d)}requestAnimationFrame(()=>{de.style.overflowAnchor=''});
-  pgRender();drawHL();
+  return out;
+}
+/* 吸着し終わったときのページの高さ。画像・表紙・表などが後から届いて変わったら、測り直す（下の ResizeObserver） */
+let snapH=null;
+function snapSections(){
+  clearTimeout(snapLater.k);
+  keepView(()=>{alignPass();snapCSS=PGV.on?null:measuredCSS()});snapH=document.body.getBoundingClientRect().height;
+  pgRender();drawHL();snapReport();if(selector&&dtab==='props')blInfo();if(xsrc==='cur')showCode();
 }
 const snapLater=()=>{clearTimeout(snapLater.k);snapLater.k=setTimeout(snapSections,90)};
+const plus=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(Math.round(v*100)/100))+'px';
+function snapReport(){
+  const line=(kind,name)=>{const x=[...snapInfo.values()].filter(i=>i.kind===kind);if(!x.length)return '';
+    const moved=x.filter(i=>i.delta),no=x.filter(i=>i.why),rest=Math.max(0,...x.filter(i=>!i.why).map(i=>Math.abs(i.rest)));
+    return name+'：'+x.length+'件中 '+moved.length+'件を動かした'+(moved.length?'（最大 '+plus(Math.max(...moved.map(i=>i.delta)))+'）':'')+'・残りのずれ '+fmt(Math.round(rest*100)/100)+'px 以内'+(no.length?'・揃えられない '+no.length+'件（'+[...new Set(no.map(i=>i.why))].join('、')+'）':'')};
+  $('gd-snap').textContent=disabledGrid()?'間隔が「停止」の間は吸着も休む。設定は残る。':[line('top','上端'),line('base','基準線')].filter(Boolean).join(' ／ ')||'吸着している要素はない';
+  const n=Object.keys(S.pg.ov).length;$('gd-own').hidden=!n;$('gd-own-n').textContent='個別設定 '+n+'件';
+}
 
 /* ---------- numeric fields ---------- */
 const NUM={};
@@ -1436,17 +1574,18 @@ document.addEventListener('dblclick',e=>{const l=e.target.closest('.fl[data-prop
 
 /* ---------- page grid controls ---------- */
 function buildPG(){
-  const o={pgB:['B',1,512,.1,'ベースライン B'],pgO:['off',-1000000,1000000,.1,'オフセット'],pgL:['L',1,40,1,'モジュール行数'],pgG:['g',0,8,1,'モジュール間隔'],pgA:['a',5,100,5,'グリッドの濃さ']};
-  for(const [id,[k,a,b,st,lb]] of Object.entries(o))reg(id,{label:lb,min:a,max:b,step:st,get:()=>S.pg[k],set:v=>{if(k==='B'||k==='off'){
-    const r=S.lay.rhythm;
-    if(k==='B'){rhythm.mode(metrics,r,'fixed');r.fixed=v}else r.origin=v;
-    applyLay();
-  }else S.pg[k]=Math.round(v);saveUI();snapSections();if(selector)blInfo();$('snaplbl').textContent=`行高さのスナップ（B=${S.pg.B}px）`}});
-  for(const k of ['cols','base','rows'])$('tg-'+k).onclick=()=>togglePG(k);
-  $('pgSnap').onclick=()=>{S.pg.snap=!S.pg.snap;syncRhythm();snapSections();saveUI();commit('セクション吸着',false);toast(S.pg.snap?'セクション吸着 オン':'セクション吸着 オフ')};
+  const o={pgL:['L',1,40,1,'段の帯の高さ'],pgG:['g',0,8,1,'段の帯の間'],pgA:['a',5,100,5,'グリッドの濃さ']};
+  for(const [id,[k,a,b,st,lb]] of Object.entries(o))reg(id,{label:lb,min:a,max:b,step:st,get:()=>S.pg[k],set:v=>{S.pg[k]=Math.round(v);pgRender();syncRhythm();saveUI()}});
+  const flip=(id,k,name)=>{$(id).onclick=()=>{S.pg[k]=!S.pg[k];syncRhythm();snapSections();saveUI();commit(name,false);toast(name+' '+(S.pg[k]?'オン':'オフ'))}};
+  flip('rh-section','snap','ブロック上端を揃える');flip('rh-text','bl','文字の基準線を揃える');flip('rh-text-p','blP','基準線の対象：本文');flip('rh-text-h','blH','基準線の対象：見出し');
+  $('gd-from').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pg.mod=b.dataset.v;syncRhythm();queuePaint();saveUI();commit('段の帯の始まり',false)};
+  $('gd-own-clear').onclick=()=>{S.pg.ov={};snapSections();saveUI();commit('個別の揃えをすべて外す',false)};
+  $('tg-grid').onclick=()=>{if(!dock.hidden&&dtab==='grid')closeDock();else openTab('grid')};
+  $('rh-grid').onclick=$('al-grid').onclick=()=>openTab('grid');
+  $('gd-type').onclick=()=>{$('rh').open=$('rh-spacing').open=true;openTab('lay')};
   document.addEventListener('swiss:toggle-base',()=>togglePG('base'));
 }
-function togglePG(k){if(disabledGrid())return;S.pg[k]=!S.pg[k];pgRender();syncLayers();saveUI()}
+function togglePG(k){if(disabledGrid())return;S.pg[k]=!S.pg[k];pgRender();saveUI()}
 
 /* ---------- typeface presets（#015・クラやん 2026-12-21、2つに統一 2026-12-27） ----------
    original（Noto）＝和文・欧文とも Noto Sans JP（小さい欧文は Inter Tight）。roboto-zen（Zen・既定）＝和文 Zen Kaku Gothic New、欧文 Roboto Mono。
@@ -1522,7 +1661,12 @@ function typePanel(){
 let metrics,previewBase,rhFrame=0;
 const disabledGrid=()=>S.lay.rhythm.mode==='off';
 const rhLabels={h1:'H1',h2:'H2',h3:'H3',h4:'H4',h5:'H5',h6:'H6',gap:'段落 Paragraph',section:'節 Section',media:'図 Media'};
-const layers={base:['グリッド Grid','#398df5'],baseline:['基準線 Baseline','#e28c12'],line:['行の箱 Line box','#16ac91'],em:['文字枠 Em','#b480fb']};
+const layers={cols:['列のガイド / Columns','var(--gc)','<rect x="1" width="5" height="16"/><rect x="8.5" width="5" height="16"/><rect x="16" width="5" height="16"/>'],
+ base:['横罫線 / Baseline grid','var(--gc)','<rect y="1" width="22" height="2"/><rect y="5" width="22" height="1"/><rect y="9" width="22" height="1"/><rect y="13" width="22" height="2"/>'],
+ rows:['段の帯 / Module rows','var(--gc)','<rect width="22" height="6"/><rect y="10" width="22" height="6"/>'],
+ baseline:['文字の基準線 / Text baseline','#e28c12','<path d="M7 11l3-9h2l3 9h-2l-.7-2.200H9.700L9 11zM10.200 7h1.600L11 4.300z"/><rect y="12" width="22" height="2"/>'],
+ line:['行の箱 / Line box','#16ac91','<path d="M0 1h22v14H0zM2 3v10h18V3z" fill-rule="evenodd"/>'],
+ em:['文字枠 / Em box','#b480fb','<path d="M4 1h14v14H4zM6 3v10h10V3z" fill-rule="evenodd"/>']};
 const visibleLayers={baseline:false,line:false,em:false};
 function rhVars(m,off){
  const vars={'--fs':m.fs+'px','--B':m.L+'px','--b':m.q+'px','--grid-step':off?'0px':m.step+'px','--grid-origin':m.origin+'px'};
@@ -1547,7 +1691,10 @@ window.swissTypeGrid=v=>{
  syncNums();typePanel();syncRhythm();queuePaint();
 };
 function syncLayers(){
- for(const k in layers)$('rh-'+k)?.setAttribute('aria-pressed',String(!disabledGrid()&&(k==='base'?S.pg.base:visibleLayers[k])));
+ const off=disabledGrid(),on=off?[]:Object.keys(layers).filter(guideOn);
+ for(const k in layers)$('rh-'+k)?.setAttribute('aria-pressed',String(on.includes(k)));
+ const b=$('tg-grid'),names=on.map(k=>layers[k][0].split(' / ')[0]).join('・');
+ b.toggleAttribute('data-guides',!!on.length);b.setAttribute('aria-label','グリッド / Grid'+(names?'（表示中：'+names+'）':''));
 }
 function rhField(id,n){
  const el=$(id);
@@ -1560,18 +1707,24 @@ function syncRhythm(){
  const equation=fmt(m.fs)+'px × '+fmt(m.L/m.fs)+' = '+fmt(m.L)+'px';
  $('rh-result').textContent=equation+'\n'+(off?'Off · 連動値を保持中':'1B = '+(r.mode==='auto'?fmt(m.L)+' ÷ '+r.div+' = ':'')+fmt(m.step)+'px · 本文 '+fmt(rhythm.interval(m.L,m))+'B');
  $('rh-source').textContent=(r.size?'サイズ指定':'サイズ既定')+' · '+(r.px?'px 固定':r.ratio?'倍率指定':'行送り既定');
- for(const [k,n] of Object.entries({size:m.fs,ratio:m.L/m.fs,px:m.L,origin:m.origin,custom:r.div,fixed:r.fixed??m.step})){
+ for(const [k,n] of Object.entries({size:m.fs,ratio:m.L/m.fs,px:m.L,origin:m.origin,custom:r.div,fixed:m.step})){
   rhField('rh-'+k,n);if($( 'rh-'+k+'-range'))rhField('rh-'+k+'-range',n);
  }
  $('rh-mode').value=r.mode;
  $('rh-div').value=[1,2,4,8].includes(r.div)?r.div:'custom';
  $('rh-div-label').hidden=r.mode!=='auto';
  $('rh-custom-label').hidden=r.mode!=='auto'||$('rh-div').value!=='custom';
- $('rh-fixed-label').hidden=r.mode!=='fixed';
+ $('rh-fixed').disabled=r.mode!=='fixed';
  $('rh-quarter').hidden=r.div===4&&r.mode==='auto';
- for(const id of ['rh-origin','rh-section','pgSnap','pgO','pgB','rh-quarter'])$(id).disabled=off;
+ for(const id of ['rh-origin','rh-section','rh-text','rh-text-p','rh-text-h','rh-quarter'])$(id).disabled=off;
+ for(const b of $('gd-from').children){b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===S.pg.mod))}
+ $('gd-mode').textContent=off?'停止中：ガイドも吸着も休む。値は残る。':r.mode==='auto'?'自動：本文の行送り '+fmt(m.L)+'px ÷ '+r.div+' = 1B '+fmt(m.step)+'px。直接入れるときは「固定」を選ぶ。':'固定：1B = '+fmt(m.step)+'px。本文の行送りは '+fmt(rhythm.interval(m.L,m))+'B。';
+ $('gd-mod').textContent='帯 '+S.pg.L+'B = '+fmt(S.pg.L*m.step)+'px・間 '+S.pg.g+'B = '+fmt(S.pg.g*m.step)+'px・くり返し '+fmt((S.pg.L+S.pg.g)*m.step)+'px。行送りや字間とは別の値。';
+ $('gd-from-i').textContent=S.pg.mod==='page'?'帯の上端は、いつも横罫線に重なる。':'節の頭から数え直すので、横罫線とずれることがある。';
+ $('gd-alpha').textContent='線 '+fmt(S.pg.a)+'%・面（列と帯）'+fmt(fillAlpha(S.pg.a))+'%。表示だけの設定で、文字も余白も動かない。';
  for(const b of document.querySelectorAll('#esnap button,#rh-layers button'))b.disabled=off;
- $('rh-section').setAttribute('aria-pressed',String(S.pg.snap&&!off));
+ for(const [id,k] of [['rh-section','snap'],['rh-text','bl'],['rh-text-p','blP'],['rh-text-h','blH']])$(id).setAttribute('aria-pressed',String(S.pg[k]&&!off));
+ for(const [id,k] of [['rh-section','snap'],['rh-text','bl']])$(id).textContent=off?'休止中':S.pg[k]?'オン':'オフ';
  for(const k of rhythm.keys){
   const e=m.links[k],v=m.values[k],n=v/m.step,b=$('rh-link-'+k),snap=$('rh-snap-'+k);
   $('rh-value-'+k).textContent=rhLabels[k]+' · '+fmt(v)+'px'+(off?'':' / '+fmt(rhythm.interval(v,m))+'B');
@@ -1595,7 +1748,7 @@ function buildRhythm(){
  for(const [k,label,min,max,step] of [['size','本文 px / Size',8,96,.25],['ratio','行送り / Ratio',.5,5,.01],['px','固定 / Line px',4,512,.1]]){
   $('rh-inputs').insertAdjacentHTML('beforeend','<div class="rh-control"><label for="rh-'+k+'">'+label+'</label>'+(k==='px'?'':'<input type="range" id="rh-'+k+'-range" aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'">')+'<input type="number" step="any" id="rh-'+k+'" min="'+min+'" max="'+max+'"></div>');
  }
- for(const [k,[label,color]] of Object.entries(layers))$('rh-layers').insertAdjacentHTML('beforeend','<button class="sb" id="rh-'+k+'" style="--tone:'+color+'">'+label+'</button>');
+ for(const [k,[label,color,art]] of Object.entries(layers))$('rh-layers').insertAdjacentHTML('beforeend','<button class="sb" id="rh-'+k+'" style="--tone:'+color+'"><svg viewBox="0 0 22 16" aria-hidden="true">'+art+'</svg><span>'+label+'</span></button>');
  for(const k of rhythm.keys){
   $('rh-links').insertAdjacentHTML('beforeend','<div class="rh-link"><strong id="rh-value-'+k+'"></strong><button class="sb" id="rh-link-'+k+'" title="'+rhLabels[k]+' 連動を切り替え / Link"></button><input type="number" step="any" id="rh-n-'+k+'" aria-labelledby="rh-value-'+k+'"><button class="sb" id="rh-snap-'+k+'" title="'+rhLabels[k]+' 最寄りへ / Snap"></button></div>');
   $('rh-link-'+k).onclick=()=>{rhythm.link(metrics,S.lay.rhythm,k,!metrics.links[k].linked);queueRhythm('連動 '+k)};
@@ -1603,11 +1756,12 @@ function buildRhythm(){
  }
  function invalid(el){
   el.setAttribute('aria-invalid','true');
-  $('rh-error').textContent='範囲外です。正の値と整数の分割数を指定してください（1B ≥ 1px）。前の値を保持します。';
+  $(el.closest('#gd')?'rh-error':'rh-error-type').textContent='範囲外です。正の値と整数の分割数を指定してください（1B ≥ 1px）。前の値を保持します。';
  }
- box.oninput=e=>{
+ const input=e=>{
+  if(!e.target.id.startsWith('rh-'))return;
   const el=e.target,r=S.lay.rhythm,k=el.id.slice(3).replace('-range',''),n=Number(el.value);
-  $('rh-error').textContent='';el.removeAttribute('aria-invalid');
+  $('rh-error').textContent=$('rh-error-type').textContent='';el.removeAttribute('aria-invalid');
   if(k==='mode')rhythm.mode(metrics,r,el.value);
   else if(k==='div'||k==='custom'){
    if(el.value==='custom'){$('rh-custom-label').hidden=false;$('rh-custom').focus();return}
@@ -1628,17 +1782,17 @@ function buildRhythm(){
   }
   queueRhythm('本文とグリッド '+k,el.tagName==='INPUT');
  };
- box.addEventListener('focusout',e=>{if(e.target.matches('input')){
+ for(const part of [box,$('gd')]){part.addEventListener('input',input);part.addEventListener('focusout',e=>{if(e.target.matches('input')){
    e.target.removeAttribute('aria-invalid');requestAnimationFrame(syncRhythm);
-  }});
+  }})}
  $('rh-reset').onclick=()=>{Object.assign(S.lay.rhythm,{size:null,ratio:null,px:null});queueRhythm('本文の既定')};
  $('rh-quarter').onclick=()=>{if(rhythm.divide(metrics,S.lay.rhythm,4))queueRhythm('¼ に換算')};
  for(const k in layers)$('rh-'+k).onclick=()=>{
-  if(k==='base')togglePG('base');else visibleLayers[k]=!visibleLayers[k];
-  syncLayers();queuePaint();
+  if(disabledGrid())return;
+  if(!(k in visibleLayers))return togglePG(k);
+  visibleLayers[k]=!visibleLayers[k];syncLayers();queuePaint();saveUI();
  };
  $('rh-hide').onclick=()=>{for(const k in visibleLayers)visibleLayers[k]=false;S.pg.base=S.pg.cols=S.pg.rows=false;syncLayers();pgRender();saveUI()};
- $('rh-section').onclick=()=>$('pgSnap').click();
  $('rh-compare').onclick=openCompare;
 }
 window.swissTypeRefresh=()=>{layInfo();snapLater();typePanel();if(xsrc==='cur')showCode()};
@@ -1793,8 +1947,8 @@ const tagLabel=el=>el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+[...el.classLis
 function setTool(t){PGV.ready=true;
   tool=t;document.documentElement.classList.toggle('editing',t==='select');
   for(const b of $('rail').querySelectorAll('[data-tool]'))b.setAttribute('aria-pressed',b.dataset.tool===t);
-  $('tname').textContent=t==='select'?'選択':'閲覧';$('opt-sel').hidden=t!=='select';$('opt-grid').hidden=t==='select';
-  if(t==='select'){$('opt').hidden=false;showDock(true);setTab(dtab==='swatch'?'swatch':'props')}else hovEl=null;
+  $('tname').textContent=t==='select'?'選択':'閲覧';$('opt-sel').hidden=$('opt').hidden=t!=='select';
+  if(t==='select'){showDock(true);setTab(dtab==='swatch'?'swatch':'props')}else hovEl=null;
   setView(t==='browse'&&S.view==='paged');updateBrowseIcon();
   drawHL();saveUI();
 }
@@ -1933,7 +2087,7 @@ function buildProps(){
   $('esnap').onclick=e=>{const b=e.target.closest('button');if(!b)return;esnap=+b.dataset.s;showProps()};
   $('pform').addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(!b)return;e.preventDefault();++gfChangeID;++gfActionID;const d=rules[selector];if(d){for(const p of b.dataset.reset.split(','))delete d[p];if(b.dataset.reset.includes('font-family'))delete d.font;if(!Object.keys(d).length)delete rules[selector]}applyRules();showProps();commit('リセット')});
   $('cpadd').onclick=()=>{const n=$('cpn').value.trim().toLowerCase(),v=$('cpv').value.trim();if(!/^-{0,2}[a-z][a-z0-9-]*$/.test(n)){$('emsg').textContent='プロパティ名が正しくない';return}setProp(n,v);commit(n);$('emsg').textContent=v?`${n}: ${v} を追加`:`${n} を戻した`};
-  $('blup').onclick=()=>blFix(-1);$('bldown').onclick=()=>blFix(1);
+  $('blup').onclick=()=>blFix(-1);$('blnear').onclick=()=>blFix(0);$('bldown').onclick=()=>blFix(1);for(const k of ['top','base'])$('al-'+k).onclick=e=>{const b=e.target.closest('button');if(b)setOwn(k,b.dataset.v)};
   $('selin').addEventListener('change',e=>{const v=e.target.value.trim(),m=matches(v);if(m&&m.length)selEl=m[0];setSel(v)});
   $('scope').onclick=e=>{const b=e.target.closest('button');if(b)setSel(b.dataset.s)};
   $('eclear').onclick=deselect;
@@ -1972,14 +2126,47 @@ function showProps(){
 function firstBaseline(el){
  const line=measuredLines(el)[0];return line?line.y+scrollY:null;
 }
+/* 選んだ要素の揃え：継承・オン・オフと、いま実際に効いている状態。手動の吸着は1件ずつ別の差分で動かす */
 function blInfo(){
-  const el=first();if(disabledGrid()){blRem=null;$('blup').disabled=$('bldown').disabled=true;$('blinfo').textContent='Off';return}if(!el){$('blinfo').textContent='';return}const y=firstBaseline(el);
-  if(y==null){blRem=null;$('blinfo').textContent='基準線を計測できません';$('blup').disabled=$('bldown').disabled=true;return}
-  const B=S.pg.B,rem=rhythm.mod(y-S.pg.off,B);blRem=rem;const on=rem<=.5||B-rem<=.5;
-  $('blinfo').innerHTML=on?'<span class="ok">✓</span> 1本目のベースラインがページのグリッド上にある':`1本目のベースラインが線から <b>${rem.toFixed(1)}px</b> 下。上へ ${rem.toFixed(1)}px か、下へ ${(B-rem).toFixed(1)}px で吸着`;
-  $('blup').disabled=$('bldown').disabled=on;
+  const all=(matches(selector)||[]).filter(e=>e.getClientRects().length),off=disabledGrid(),btn=[$('blup'),$('blnear'),$('bldown')],own=S.pg.ov[selector]||{};
+  for(const k of ['top','base'])for(const b of $('al-'+k).children){b.disabled=off||!all.length;b.setAttribute('aria-pressed',String((own[k]||'')===b.dataset.v))}
+  btn.forEach((b,i)=>{b.disabled=true;b.textContent=['上へ','近い方へ','下へ'][i]});$('al-top-i').textContent=$('al-base-i').textContent=$('blinfo').textContent='';
+  if(!all.length)return;
+  if(off){$('blinfo').textContent='間隔が「停止」なので、揃えも休んでいる。設定は残る。';return}
+  const plan=snapPlan(),wish=all.map(e=>snapWish(e,plan)),B=S.pg.B;
+  const state=(k,text)=>{
+    const n=wish.filter(w=>w[k]&&(k==='base'||!w.base)).length,x=snapInfo.get(all[0]);
+    let t=all.length>1?`効いているのは ${all.length}件中 ${n}件`:n?'いま：オン':'いま：オフ';
+    if(all.length===1){t+=wish[0].own[k]?'（個別の設定）':'（全体の設定）';if(x&&x.kind===k)t+=x.why?'・揃えられない：'+x.why:'・'+(x.delta?plus(x.delta)+' 動かした':'動かさなくても線の上')+'・残り '+(plus(x.rest)||'0px')}
+    if(k==='top'&&!n&&wish.some(w=>w.base))t+='。基準線の揃えが優先';
+    else if(k==='top'&&!n&&S.pg.snap&&wish.some(w=>w.manual&&!w.own.top))t+='。手で決めた上の余白が優先';
+    $('al-'+k+'-i').textContent=t};
+  state('top');state('base');
+  const text=all.filter(canBase),part=text.slice(0,40),m=part.map(e=>{const y=firstBaseline(e);return y==null?null:rhythm.mod(y-S.pg.off,B)}),ok=m.filter(r=>r!=null),bad=ok.filter(r=>r>.5&&B-r>.5);
+  if(!text.length){$('blinfo').textContent='画像・図・表は、文字の基準線の対象外。';return}
+  if(!ok.length){$('blinfo').textContent='基準線を計測できない要素（ルビ・部品入りなど）。';return}
+  if(!bad.length){$('blinfo').innerHTML='<span class="ok">✓</span> 1行目の基準線は横罫線の上にある'+(all.length>1?`（測れた ${ok.length}件）`:'');return}
+  const hand=wish.some(w=>!w.base&&w.own.top!=='on');
+  for(const b of btn)b.disabled=!hand;
+  if(all.length===1){const r=bad[0],n=r<=B/2?-r:B-r;$('blinfo').textContent=`1行目の基準線は、線から ${plus(n===-r?r:r-B)} の所`;btn[0].textContent='上へ '+plus(-r);btn[1].textContent='近い方へ '+plus(n);btn[2].textContent='下へ '+plus(B-r)}
+  else{const d=bad.map(r=>r<=B/2?r:r-B);$('blinfo').textContent=`測れた ${ok.length}件のうち ${bad.length}件がずれている（${plus(Math.min(...d))}〜${plus(Math.max(...d))}）。1件ずつ別の差分で動かす。`+(text.length>part.length?`ここの数は最初の ${part.length}件`:'')}
+  if(!hand)$('blinfo').textContent+='。自動の揃えを「オフ」にすると手で動かせる';
 }
-function blFix(dir){blInfo();if(blRem==null||disabledGrid()||$('blup').disabled)return;const B=S.pg.B,cur=propNum('margin-top')||0,v=dir<0?cur-blRem:cur+(B-blRem);setProp('margin-top',r2(v)+'px');commit(dir<0?'上へ吸着':'下へ吸着');setTimeout(blInfo,40)}
+function setOwn(k,v){
+  if(!selector||!first())return;
+  const o={...S.pg.ov[selector]},all={...S.pg.ov};if(v)o[k]=v;else delete o[k];
+  delete all[selector];if(Object.keys(o).length)all[selector]=o;
+  S.pg.ov=all;snapSections();blInfo();saveUI();commit(`${short(selector)} ${k==='top'?'上端':'基準線'}の揃え ${v==='on'?'オン':v==='off'?'オフ':'継承'}`,false);
+}
+/* 手動の吸着：dir −1＝上へ・0＝近い方へ・1＝下へ。複数選んでいるときは、要素ごとのルールにして1件ずつ書く */
+function blFix(dir){
+  const els=matches(selector)||[];if(!els.length||disabledGrid())return;
+  const out=keepView(()=>alignPass({els,dir}));
+  for(const [el,v] of out){const k=els.length===1?selector:uniq(el),d={...rules[k]};delete d['margin-top'];rules[k]={...d,'margin-top':r4(v)+'px'}}
+  applyRules();snapSections();showProps();
+  if(out.length)commit(dir<0?'上へ吸着':dir>0?'下へ吸着':'近い方へ吸着',false);
+  toast(out.length?`${out.length}件を動かした`:'動かせる要素がない（重なる・測れない・揃っている）');
+}
 const rulesCSS=imp=>editCSS(rules,S.lay.face,imp);
 function applyRules(){
   edStyle.textContent=rulesCSS(true);gfSyncRules();window.swissType?.();
@@ -2001,7 +2188,7 @@ const SCROLL_ICON=$('rail').querySelector('[data-tool="browse"]').innerHTML;
 const BOOK='<svg viewBox="0 0 24 24"><path d="M3 5.5c2.8-1.2 5.8-1.2 9 .8 3.2-2 6.2-2 9-.8v13c-2.8-1.2-5.8-1.2-9 .8-3.2-2-6.2-2-9-.8z"/><path d="M12 6.3v13"/></svg>';
 /* splitView（統合版の設定。既定はオフ）：閲覧ツールと「ページごとに表示」を別のボタンにする。オフのときは今まで通り1つのボタン */
 const HAND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5v-1a1.5 1.5 0 013 0V11m0-5.5a1.5 1.5 0 013 0V12m0-3.5a1.5 1.5 0 013 0V15a6.5 6.5 0 01-6.5 6.5h-1.6a6.5 6.5 0 01-4.7-2l-4-4.3a1.6 1.6 0 012.3-2.2L8 14.6"/></svg>';
-if(AE_CFG.splitView){const b=$('rail').querySelector('[data-tool="browse"]'),v=document.createElement('button');b.innerHTML=HAND;v.className='ib';v.id='tg-view';v.innerHTML=BOOK;v.dataset.tip='ページごとに表示';v.setAttribute('aria-label',v.dataset.tip);v.onclick=()=>{PGV.ready=true;const on=!(tool==='browse'&&S.view==='paged');S.view=on?'paged':'scroll';setTool('browse');saveUI();toast(on?'ページごとに表示':'縦に全部表示')};$('tg-cols').before(v)}
+if(AE_CFG.splitView){const b=$('rail').querySelector('[data-tool="browse"]'),v=document.createElement('button');b.innerHTML=HAND;v.className='ib';v.id='tg-view';v.innerHTML=BOOK;v.dataset.tip='ページごとに表示';v.setAttribute('aria-label',v.dataset.tip);v.onclick=()=>{PGV.ready=true;const on=!(tool==='browse'&&S.view==='paged');S.view=on?'paged':'scroll';setTool('browse');saveUI();toast(on?'ページごとに表示':'縦に全部表示')};$('tg-grid').before(v)}
 function updateBrowseIcon(){if(AE_CFG.splitView){$('tg-view').setAttribute('aria-pressed',String(tool==='browse'&&S.view==='paged'));return}
   const b=$('rail').querySelector('[data-tool="browse"]');if(!b)return;const p=S.view==='paged';
   if(b.dataset.ic!==S.view){b.innerHTML=p?BOOK:SCROLL_ICON;b.dataset.ic=S.view}
@@ -2090,13 +2277,16 @@ document.addEventListener('click',e=>{if(!PGV.on)return;const a=e.target.closest
 
 /* ---------- dock ---------- */
 const dock=$('dock'),UK='swiss-blog-ui-v1';let dtab='props';
-const TT={props:'プロパティ',swatch:'スウォッチ',lay:'レイアウト',lib:'ライブラリ',hist:'履歴',fonts:'Fonts'};
-function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,dw:dock.classList.contains('sized')?dock.style.width:'',dhh:dock.classList.contains('sized')?dock.style.height:'',open:!dock.hidden,mv:dock.classList.contains('moved'),tab:dtab,opt:!$('opt').hidden,view:S.view,pg:S.pg,lay:S.lay}))}catch(e){}}
+const TT={props:'プロパティ',swatch:'スウォッチ',lay:'レイアウト',grid:'グリッド',lib:'ライブラリ',hist:'履歴',fonts:'Fonts'};
+function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,dw:dock.classList.contains('sized')?dock.style.width:'',dhh:dock.classList.contains('sized')?dock.style.height:'',open:!dock.hidden,mv:dock.classList.contains('moved'),tab:dtab,opt:!$('opt').hidden,view:S.view,pg:S.pg,vis:visibleLayers,lay:S.lay}))}catch(e){}}
 const panelState=()=>({toolbar:!$('rail').hidden,properties:!dock.hidden});
 function showDock(on){
   dock.hidden=!on;$('tg-dock')?.setAttribute('aria-pressed',on);
-  if(on)clampDock();saveUI();aeEmit('panels',panelState());
+  if(on)clampDock();gridTabState();saveUI();aeEmit('panels',panelState());
 }
+const gridTabState=()=>$('tg-grid').setAttribute('aria-expanded',String(!dock.hidden&&dtab==='grid'));
+function openTab(t){setTab(t);showDock(true);const b=$('dtabs').querySelector(`[data-t=${t}]`);b.scrollIntoView({inline:'nearest',block:'nearest'});b.focus({preventScroll:true})}
+function closeDock(){const back=dtab==='grid'&&!rail.hidden;showDock(false);if(back)$('tg-grid').focus({preventScroll:true})}
 function togglePanel(panel){
   if(panel==='properties'){showDock(dock.hidden);return}
   if(panel!=='toolbar')return;
@@ -2104,14 +2294,14 @@ function togglePanel(panel){
   if(!rail.hidden)pinRail(true);
   aeEmit('panels',panelState());
 }
-function setTab(t){if(t==='lay'&&aeReady&&!reference)reference=captureRhythm();dtab=t;for(const b of $('dtabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const p of dock.querySelectorAll('.pn'))p.hidden=p.dataset.p!==t;$('dtitle').textContent=TT[t];saveUI()}
+function setTab(t){if((t==='lay'||t==='grid')&&aeReady&&!reference)reference=captureRhythm();dtab=t;for(const b of $('dtabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const p of dock.querySelectorAll('.pn'))p.hidden=p.dataset.p!==t;$('dtitle').textContent=TT[t];gridTabState();if(t==='props'&&selector&&metrics)blInfo();saveUI()}
 /* スマホでは最初は画面の下に置く。動かす・大きさを変えると、その位置と大きさで置く（moved。あずま 2026-12-09） */
 function unsheet(){if(dock.classList.contains('moved'))return;const r=dock.getBoundingClientRect();dock.classList.add('moved');Object.assign(dock.style,{left:Math.round(r.left)+'px',top:Math.round(r.top)+'px',right:'auto',bottom:'auto',width:Math.round(r.width)+'px'})}
 function clampDock(){if(!dock.style.left||dock.hidden||(small()&&!dock.classList.contains('moved')))return;const r=dock.getBoundingClientRect();dock.style.left=Math.round(Math.min(Math.max(0,r.left),Math.max(0,innerWidth-r.width)))+'px';dock.style.top=Math.round(Math.min(Math.max(0,r.top),Math.max(0,innerHeight-40)))+'px'}
-function toggleChrome(){const show=dock.hidden;showDock(show);$('opt').hidden=!show;saveUI()}
+function toggleChrome(){const show=dock.hidden;showDock(show);$('opt').hidden=!show||tool!=='select';saveUI()}
 function buildDock(){
   $('dtabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
-  $('dclose').onclick=()=>showDock(false);
+  $('dclose').onclick=closeDock;
   if($('tg-dock'))$('tg-dock').onclick=toggleChrome;
   for(const b of $('rail').querySelectorAll('[data-tool]'))b.onclick=()=>b.dataset.tool==='browse'?browseClick():setTool(b.dataset.tool);
   $('tg-help').onclick=()=>{$('helpbox').hidden=!$('helpbox').hidden};$('tg-ovf').onclick=overflowCheck;$('helpclose').onclick=()=>{$('helpbox').hidden=true};
@@ -2241,7 +2431,7 @@ function initDockMove(){
 }
 function initUI(){
   let s={};try{s=JSON.parse(localStorage.getItem(UK)||'{}')||{}}catch(e){}
-  if(s.pg&&typeof s.pg==='object')for(const k of Object.keys(DEF.pg)){if(typeof s.pg[k]===typeof DEF.pg[k])S.pg[k]=s.pg[k]}
+  readPg(s.pg);for(const k in visibleLayers)visibleLayers[k]=s.vis?.[k]===true;
   if(s.lay||s.pg){
     if(!s.lay?.rhythm)try{if(!localStorage.getItem(UK+'-pre-rhythm'))localStorage.setItem(UK+'-pre-rhythm',JSON.stringify(s))}catch{}
     readLay(s.lay||{},s.pg);
@@ -2250,13 +2440,12 @@ function initUI(){
   const mv=!small()||s.mv===true;if(s.x&&s.y&&mv){dock.style.left=s.x;dock.style.top=s.y;dock.style.right='auto';if(s.mv){dock.classList.add('moved');dock.style.bottom='auto';if(!s.dw)dock.style.width=''}}if(s.dw&&s.dhh&&mv){dock.classList.add('sized');dock.style.width=s.dw;dock.style.height=s.dhh}initDockMove();
   setTab(TT[s.tab]?s.tab:'props');
   showDock(typeof s.open==='boolean'?s.open:innerWidth>1100);
-  $('opt').hidden=typeof s.opt==='boolean'?!s.opt:small();
   $('snaplbl').textContent=`行高さのスナップ（B=${S.pg.B}px）`;
 }
 
 /* ---------- history ---------- */
 let HS=[],hi=-1,restoring=false;
-const snapAll=()=>({...aeSave(true),primary:S.primary,accent:S.accent,gridColor:S.gridColor,rules:clone(rules),lay:clone(S.lay),pg:{snap:S.pg.snap,B:S.pg.B,off:S.pg.off,L:S.pg.L,g:S.pg.g,a:S.pg.a}});
+const snapAll=()=>({...aeSave(true),primary:S.primary,accent:S.accent,gridColor:S.gridColor,rules:clone(rules),lay:clone(S.lay),pg:{snap:S.pg.snap,bl:S.pg.bl,blP:S.pg.blP,blH:S.pg.blH,mod:S.pg.mod,ov:S.pg.ov,B:S.pg.B,off:S.pg.off,L:S.pg.L,g:S.pg.g,a:S.pg.a}});
 function commit(lb,merge=true){
   if(restoring)return;const s=snapAll(),now=Date.now(),top=HS[hi];
   if(top&&JSON.stringify(top.s)===JSON.stringify(s))return;
@@ -2349,7 +2538,7 @@ function typeCSS(ly,st){
  out.push(w?'@media(min-width:'+w+'px){'+css+'}':css);
  }}return out.join('\n');
 }
-function cssFor(st,name){
+function cssFor(st,name,live=false){
   const base=[...document.querySelectorAll('style[data-export]')].map(s=>s.textContent.trim()).join('\n\n');
   const L=['@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap");',gfExport(st.rules),`/* Swiss blog — ${name}`,` * --B は行送り、--b は半行、--grid-step がガイド間隔、12段→4段、2色＋グリッド色`,` * ページのグリッド B=${st.pg.B}px offset ${st.pg.off}px、モジュール ${st.pg.L}行＋${st.pg.g}行 */`,'',
     base,'','/* 色（パネルで選んだ値で上書き） */',':root{',`  --band:${st.primary};`,`  --gr:${grVal(st.primary)};`,`  --or:${st.accent};`,`  --grid-color:${st.gridColor};`,'}'];
@@ -2360,10 +2549,12 @@ function cssFor(st,name){
     ` * HTML に data-mw="${ly.mw}" data-mal="${ly.al}" を付け、幅（--mw/--mx・--fw/--fx）は付属のスクリプトで計算する */`,
     `.art{--m:${ly.m}}`,`.prose{--fhm:${ly.h}}`,typeCSS(ly,st));
   const rs=st.rules||{};if(Object.keys(rs).length){L.push('','/* 要素の編集 — このページの構造に合わせたセレクタ。プレビューは !important で適用 */');L.push(editCSS(rs,ly.face,isMix(ly.face)))}
+  if(live){const t=snapStyles();if(t)L.push('',t)}
+  else if(st.pg?.snap||st.pg?.bl)L.push('','/* 位置の吸着は画面で測った値なので、ここには入らない。適用してから「いまの設定」で書き出す */');
   return L.join('\n')+'\n';
 }
 const jsonFor=(st,name)=>JSON.stringify({name,format:'swiss-blog/v1',...aeJSON(st),colors:{primary:st.primary,accent:st.accent,grid:st.gridColor},pageGrid:st.pg,layout:{...DEF.lay,...st.lay,face:faceNow(st.lay?.face||DEF.lay.face),rhythm:exportGrid(st)},rules:st.rules||{},tokens:{B:exportMetrics(st).L,halfB:exportMetrics(st).q,gridStep:exportGrid(st).mode==='off'?null:exportMetrics(st).step,cols:{desktop:12,phone:4},gutter:{desktop:28,phone:16},type:{body:exportMetrics(st).fs+'/'+exportMetrics(st).L,...exportMetrics(st).values}}},null,2);
-function showCode(){const st=xsrc==='cur'?snapState():xstate;$('code').textContent=cssFor(st,xsrc==='cur'?'current':xname)}
+function showCode(){const st=xsrc==='cur'?snapState():xstate;$('code').textContent=cssFor(st,xsrc==='cur'?'current':xname,xsrc==='cur')}
 let DL=null;
 function crc32(u){let c=~0;for(let i=0;i<u.length;i++){c^=u[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xEDB88320&-(c&1))}return ~c>>>0}
 function zip(files){const en=new TextEncoder(),parts=[],cen=[];let off=0;
@@ -2376,12 +2567,12 @@ function zip(files){const en=new TextEncoder(),parts=[],cen=[];let off=0;
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)])}
 const slug=s=>(s||'current').replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-|-$/g,'').slice(0,60)||'current';
 function buildExport(){
-  $('xcur').onclick=()=>{xsrc='cur';xname='current';showCode();$('xmsg').textContent='いまの設定（操作に合わせて更新）'};
+  $('xcur').onclick=()=>{xsrc='cur';xname='current';snapSections();$('xmsg').textContent='いまの設定（操作に合わせて更新）'};
   /* いまの状態を JSON で（あずま 2026-12-21）。お気に入りに保存する中身と同じ。コピーして Claude に渡すと、消せない基準のプリセットに書き込める */
   $('xjson').onclick=()=>{xsrc='json';const st=snapState();$('code').textContent=JSON.stringify({format:'article-editor-state/v1',at:new Date().toISOString(),...st,...aeJSON(st)},null,1);$('xmsg').textContent='いまの状態（JSON）。「コピー」で写して Claude に渡すと、消せない基準のプリセットに書き込める'};
   $('xcopy').onclick=async()=>{const t=$('code').textContent;try{await navigator.clipboard.writeText(t);$('xmsg').textContent='コピーした'}catch(e){const rg=document.createRange();rg.selectNodeContents($('code'));const s=getSelection();s.removeAllRanges();s.addRange(rg);$('xmsg').textContent='選択した。⌘C / Ctrl+C でコピー'}};
-  $('xdl').onclick=async()=>{if(!DL)return;const st=xsrc==='cur'?snapState():xstate,nm=xsrc==='cur'?'current':xname,b=slug(nm);
-    try{await DL.save({filename:`swiss-blog-${b}.zip`,data:zip([{name:`swiss-blog-${b}.css`,text:cssFor(st,nm)},{name:`swiss-blog-${b}.json`,text:jsonFor(st,nm)},{name:'swiss-type.js',text:readerJS(st)},{name:'index.html',text:readerHTML(st,b)}])});$('xmsg').textContent='保存した'}
+  $('xdl').onclick=async()=>{if(!DL)return;if(xsrc==='cur')snapSections();const st=xsrc==='cur'?snapState():xstate,nm=xsrc==='cur'?'current':xname,b=slug(nm);
+    try{await DL.save({filename:`swiss-blog-${b}.zip`,data:zip([{name:`swiss-blog-${b}.css`,text:cssFor(st,nm,xsrc==='cur')},{name:`swiss-blog-${b}.json`,text:jsonFor(st,nm)},{name:'swiss-type.js',text:readerJS(st)},{name:'index.html',text:readerHTML(st,b)}])});$('xmsg').textContent='保存した'}
     catch(err){$('xmsg').textContent=err&&err.code==='declined'?'保存をキャンセルした':'この表示では保存できない。コピーを使って'}};
 }
 
@@ -2401,7 +2592,7 @@ function renderFavs(){
 }
 function apply(f){
   if(f.colors!==false){aeBusy++;try{for(const k of Object.keys(KL))if(isHex(f[k]))setColor(k,f[k],true);aeRestore(f)}finally{aeBusy--}}if(xsrc==='cur')showCode();
-  if(f.pg&&typeof f.pg==='object')for(const k of Object.keys(DEF.pg)){if(typeof f.pg[k]===typeof DEF.pg[k])S.pg[k]=f.pg[k]}
+  readPg(f.pg);
   if(f.lay){readLay(typeof f.lay.face==='string'?f.lay:{...f.lay,face:'original'});applyLay()}
   rules={};if(f.rules&&typeof f.rules==='object')for(const [sel,d] of Object.entries(f.rules)){if(!matches(sel)||!d||typeof d!=='object')continue;const o={};for(const [p,v] of Object.entries(d))if(/^-{0,2}[a-z][a-z0-9-]*$/.test(p)&&typeof v==='string'&&!/[;{}<]/.test(v))o[p]=v;if(Object.keys(o).length)rules[sel]=o}
   applyRules();showProps();syncNums();snapSections();commit('お気に入り: '+f.name);
@@ -2503,18 +2694,26 @@ function queuePaint(){
 }
 function paintRhythm(){
  const m=metrics,report=$('rh-report');
- const on=m&&!disabledGrid()&&(S.pg.base||Object.values(visibleLayers).some(Boolean));
+ const on=m&&!disabledGrid()&&(S.pg.base||S.pg.rows||Object.values(visibleLayers).some(Boolean));
  ink.hidden=!on;
  if(!on){if(report.textContent)report.textContent='';return}
  const w=document.documentElement.clientWidth,h=innerHeight,d=Math.min(3,devicePixelRatio||1);
  if(ink.width!==Math.round(w*d)||ink.height!==Math.round(h*d)){ink.width=Math.round(w*d);ink.height=Math.round(h*d)}
  const c=ink.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ if(S.pg.rows){
+  const band=S.pg.L*m.step,per=band+S.pg.g*m.step;
+  c.fillStyle=S.gridColor;c.globalAlpha=fillAlpha(S.pg.a)/100;
+  const fill=(from,top,bottom)=>{for(let y=from+Math.floor((top-from)/per)*per;y<bottom;y+=per){const a=Math.max(y,top),b=Math.min(y+band,bottom);if(b>a)c.fillRect(0,a,w,b-a)}};
+  if(S.pg.mod==='page')fill(m.origin-scrollY,0,h);
+  else for(const e of document.querySelectorAll('body>header,body>main,body>section,body>footer')){const r=e.getBoundingClientRect();if(r.height>=1&&inViewport(r))fill(r.top,Math.max(0,r.top),Math.min(h,r.bottom))}
+  c.globalAlpha=1;
+ }
  if(S.pg.base){
   const start=Math.ceil((scrollY-m.origin)/m.step);
   for(let i=start;i<=start+h/m.step+1;i++){
    const major=S.lay.gridSync&&i%S.lay.rhythm.div===0;
-   c.fillStyle=S.gridColor;c.globalAlpha=Math.min(1,S.pg.a/100*(major?1.6:.72));
-   c.fillRect(0,m.origin+i*m.step-scrollY,w,major?1.3:1);
+   c.fillStyle=S.gridColor;c.globalAlpha=S.pg.a/100;
+   c.fillRect(0,m.origin+i*m.step-scrollY,w,major?2:1);
   }
   c.globalAlpha=1;
  }
@@ -2568,7 +2767,7 @@ document.fonts?.addEventListener('loadingdone',()=>{window.swissType?.();snapLat
 let reference=null;
 function captureRhythm(){
  const st=snapAll();
- return {lay:st.lay,pg:st.pg,rules:st.rules,primary:st.primary,accent:st.accent,gridColor:st.gridColor};
+ return {lay:st.lay,pg:st.pg,rules:st.rules,primary:st.primary,accent:st.accent,gridColor:st.gridColor,snapCSS:snapStyles()};
 }
 function restoreRhythm(){
  const a=clone(reference);
@@ -2595,7 +2794,7 @@ function articleCopy(doc,comparison=false){
     still.style.display='block';still.style.height=getComputedStyle(source[i]).height;
     still.style.width=getComputedStyle(source[i]).width;item.replaceWith(still);
    }
-   if(snapped.has(source[i]))item.style.marginTop=snapped.get(source[i]);
+   if(snapped.has(source[i]))putMargin(item,...snapped.get(source[i]));
    item.classList.remove('pg-hide');
    for(const a of [...item.attributes])if(/^on/i.test(a.name)||a.name==='autofocus')item.removeAttribute(a.name);
   });
@@ -2645,7 +2844,7 @@ function openCompare(){
    body.append(copy);root.append(body);scope.append(root);
    root.querySelector('.art').style.setProperty('--m',st.lay.m);
    root.querySelector('.prose').style.setProperty('--fhm',st.lay.h);
-   addCSS(editCSS(st.rules,faceNow(st.lay.face),true));
+   addCSS(editCSS(st.rules,faceNow(st.lay.face),true)+'\n'+st.snapCSS);
    const top=el=>(el.getBoundingClientRect().top-win.getBoundingClientRect().top)/scale;
    return {win,pane,top,items:[...root.querySelectorAll('header.hero,#article>*,#article>section>*,footer.foot')]};
   });
@@ -2683,7 +2882,7 @@ if(AE_CFG.embedded)for(const id of ['undo','redo','history-divider','tg-dock'])$
 gfBoot();buildPG();buildColors();buildSelColor();buildProps();buildLay();if(AE_CFG.heroPhotoPanel)buildHeroPhoto();else $('hp-grp')?.remove();buildDock();buildHist();buildExport();buildFavs();
 initUI();initBars();addGrips();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');if(AE_CFG.startPanels==='closed'){showDock(false);$('opt').hidden=true}
 HS=[{lb:'開始',t:Date.now(),s:snapAll()}];hi=0;renderHist();showCode();
-new ResizeObserver(()=>{clearTimeout(pgRender.k);pgRender.k=setTimeout(()=>{pgRender();drawHL()},80)}).observe(document.body);
+new ResizeObserver(()=>{if(snapH!=null&&Math.abs(document.body.getBoundingClientRect().height-snapH)>.1)snapLater();clearTimeout(pgRender.k);pgRender.k=setTimeout(()=>{pgRender();drawHL()},80)}).observe(document.body);
 const ready=()=>snapSections();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ready);setTimeout(ready,350);
 for(const d of document.querySelectorAll('details:not(.grp)'))d.addEventListener('toggle',snapLater);
 
@@ -2746,6 +2945,7 @@ let artSample=null;
 function loadArticle(p){const hero=document.querySelector('header.hero'),art=document.getElementById('article'),toc=document.querySelector('.toc ol');if(!hero||!art)return;const q=x=>hero.querySelector(x),crumbs=[...hero.querySelectorAll('.crumb li')],dd=[...hero.querySelectorAll('.hmeta dd')];
  $('specimen').hidden=!!p;
  for(const link of document.querySelectorAll('nav li > a[href="#specimen"]'))link.parentElement.hidden=!!p;
+ unsnap(); // 吸着の余白を元の記事として覚えない
  if(!artSample)artSample={h1:q('h1')?.innerHTML,lead:q('hgroup p')?.innerHTML,crumbs:crumbs.map(li=>li.innerHTML),dd:dd.map(d=>d.innerHTML),note:q('.sample')?.innerHTML,art:art.innerHTML,toc:toc?.innerHTML,title:document.title};
  if(!p){if(q('h1'))q('h1').innerHTML=artSample.h1;if(q('hgroup p'))q('hgroup p').innerHTML=artSample.lead;crumbs.forEach((li,i)=>li.innerHTML=artSample.crumbs[i]);dd.forEach((d,i)=>d.innerHTML=artSample.dd[i]);if(q('.sample'))q('.sample').innerHTML=artSample.note;art.innerHTML=artSample.art;if(toc)toc.innerHTML=artSample.toc;document.title=artSample.title}
  else{const [y,m,d]=String(p.published).split('-').map(Number),cat=String(p.categories||'').split(' / ')[0]||'Blog';
@@ -2771,7 +2971,7 @@ window.ArticleEditor=Object.freeze({
     if(!o.silent)for(const [k,h] of done)aeEmit('color',k,h,{manual:false});if(o.commit)commit(String(o.commit));if(xsrc==='cur')showCode()},
   setPalette(p){aePal=p&&typeof p==='object'?p:null},
   loadArticle(p){loadArticle(p&&typeof p==='object'?p:null)},
-  resetStyles(){++gfChangeID;++gfActionID;rules={};S.lay=clone(DEF.lay);applyLay();saveUI();applyRules();showProps();syncNums();commit('記事CSSリセット')},
+  resetStyles(){++gfChangeID;++gfActionID;rules={};S.pg.ov={};S.lay=clone(DEF.lay);applyLay();saveUI();applyRules();showProps();syncNums();commit('記事CSSリセット')},
   commit(label){flushLive();commit(String(label),false)},
   undo(){flushLive();restore(hi-1)},redo(){flushLive();restore(hi+1)},
   canUndo:()=>hi>0,canRedo:()=>hi<HS.length-1,
@@ -2779,7 +2979,7 @@ window.ArticleEditor=Object.freeze({
   panelState,togglePanel,
   setChromeHidden(b){setChromeHidden(!!b)}
 });
-if(dtab==='lay'&&!reference)reference=captureRhythm();
+if((dtab==='lay'||dtab==='grid')&&!reference)reference=captureRhythm();
 aeReady=true;aeEmit('ready');
 
 capabilities();
@@ -3125,7 +3325,7 @@ window.AEZenText={"range":"U+20-7E,U+A0-FF,U+2013-2014,U+2018-2019,U+201C-201D,U
 @media(hover:hover){.ui :is(.ib,.sb,.sg button,.dtabs button):hover{background:var(--neu-bg);box-shadow:var(--neu-up-h)}}
 /* 押している間＝へこみ。オン・選択中＝へこみ＋色＋線 */
 .ui :is(.ib,.sb,.sg button,.dtabs button):active{background:var(--neu-bg);box-shadow:var(--neu-in)}
-.ui :is(.ib,.sb,.sg button)[aria-pressed=true],.ui .dtabs button[aria-selected=true],#rh .sb[aria-pressed=true]{background:var(--neu-on);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
+.ui :is(.ib,.sb,.sg button)[aria-pressed=true],.ui .ib[aria-expanded=true],.ui .dtabs button[aria-selected=true],:is(#rh,#gd) .sb[aria-pressed=true]{background:var(--neu-on);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
 /* 無効＝平ら */
 .ui :is(.ib,.sb,.sg button):disabled{background:var(--neu-bg);box-shadow:none}
 .ui .sg{background:none;box-shadow:none;border-radius:0;padding:3px;gap:8px}
@@ -3135,14 +3335,14 @@ window.AEZenText={"range":"U+20-7E,U+A0-FF,U+2013-2014,U+2018-2019,U+201C-201D,U
 .dtabs button{padding:6px 8px 7px}
 .seg,.fontbar{gap:8px!important}
 /* 入力欄＝下線（へこみはオンのボタンだけ） */
-.ui .fld,.ui.glass .tin:not(select),.ui.glass .bm input,#rh input:not([type=range]){background-color:transparent;color:var(--neu-ink);border:0;border-radius:3px 3px 0 0;box-shadow:var(--neu-line)}
+.ui .fld,.ui.glass .tin:not(select),.ui.glass .bm input,:is(#rh,#gd) input:not([type=range]):not(:where(.fld input,.colf input)){background-color:transparent;color:var(--neu-ink);border:0;border-radius:3px 3px 0 0;box-shadow:var(--neu-line)}
 .ui .fld input{color:var(--neu-ink)}
-.ui .fld:focus-within,.ui.glass .tin:not(select):focus,.ui.glass .bm input:focus,#rh input:not([type=range]):focus{background-color:transparent;box-shadow:var(--neu-line-f)}
+.ui .fld:focus-within,.ui.glass .tin:not(select):focus,.ui.glass .bm input:focus,:is(#rh,#gd) input:not([type=range]):not(:where(.fld input,.colf input)):focus{background-color:transparent;box-shadow:var(--neu-line-f)}
 /* 選択欄＝出っ張り＋矢印 */
 .ui.glass select{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:var(--neu-arrow) right 8px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up-s);padding-right:22px;cursor:pointer}
-#rh select{padding:4px 22px 4px 8px;border:0;border-radius:10px;background:var(--neu-arrow) right 8px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink)}
-#rh input[type=range]{background:transparent;border:0;box-shadow:none;accent-color:var(--neu-acc)}
-#rh .rh-layers,#rh .rh-line{gap:9px}
+:is(#rh,#gd) select{padding:4px 22px 4px 8px;border:0;border-radius:10px;background:var(--neu-arrow) right 8px center/10px 6px no-repeat var(--neu-bg);color:var(--neu-ink)}
+:is(#rh,#gd) input[type=range]{background:transparent;border:0;box-shadow:none;accent-color:var(--neu-acc)}
+:is(#rh,#gd) .rh-layers,:is(#rh,#gd) .rh-line{gap:9px}
 #rh-result{background:none;border-inline-start:0;border-radius:0;padding-inline:0}
 @media(forced-colors:active){.ui :is([aria-pressed=true],[aria-selected=true]){outline:2px solid Highlight;outline-offset:-2px}}
 </style>

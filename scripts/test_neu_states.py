@@ -1,6 +1,6 @@
 """Editorial Studio のニューモーフィズムの検査（クラやん 2026-12-23）。
 決まり（正本は plugins/neu-kit/neu.css）：出っ張り＝押せる／へこみ＝オン・選択中・押している間／平ら＝無効。入力欄＝下線。
-全部の画面（Studio・記事・パネル・プロパティの6タブ・全画面）で、ボタンの状態（aria-*・checked）と影の向きを突き合わせる。
+全部の画面（Studio・記事・パネル・プロパティの7タブ・全画面）で、ボタンの状態（aria-*・checked）と影の向きを突き合わせる。
 
   python scripts/test_neu_states.py [撮影の置き場所]
   BROWSER=webkit で WebKit。CHROME=<道すじ> で手元の Chrome を使う
@@ -158,14 +158,14 @@ def run(browser, w, h, dark):
     page.mouse.click(w / 2, h - 60)
     page.wait_for_timeout(150)
     ok(f'{tag} ▸ 記事を押しても書体の一覧が閉じない', menu.is_hidden() and face.get_attribute('aria-expanded') == 'false')
-    # 要素を選んでプロパティの6タブ
+    # 要素を選んでプロパティの7タブ
     frame.locator('#rail [data-tool=select]').click()
     frame.evaluate("document.querySelector('#article p').scrollIntoView({block:'start'});scrollBy(0,-170)")
     page.wait_for_timeout(200)
     p = frame.locator('#article p').first
     p.click(position=dict(x=20, y=10), force=True)
     settle()
-    for t in ['props', 'swatch', 'lay', 'lib', 'hist', 'fonts']:
+    for t in ['props', 'swatch', 'lay', 'grid', 'lib', 'hist', 'fonts']:
         frame.evaluate("t=>document.querySelector(`#dtabs [data-t=${t}]`).click()", t)
         frame.evaluate("document.querySelectorAll('#dock details').forEach(d=>d.open=true)")
         settle()
