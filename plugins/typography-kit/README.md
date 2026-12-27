@@ -14,6 +14,7 @@
 
 | ID | 表示名 | 欧文 | 和文 | 区分 |
 | --- | --- | --- | --- | --- |
+| `azuma-default` | 俺のデフォルト（既定） | Roboto Mono | Zen Kaku Gothic New | default（値は `plugins/mixed-type` と同じ） |
 | `original` | Original — Editorial Studio | Noto Sans JP / Inter Tight (`meta`) | Noto Sans JP | original（変更不可） |
 | `zen-kaku-current-latin` | Zen Kaku 300/500 (Current Latin) | Noto Sans JP / Inter Tight (`meta`) | Zen Kaku Gothic New (300 / 500) | comparison |
 | `technical-intelligence` | Technical Intelligence | IBM Plex Mono | IBM Plex Sans JP | gyan-recommended |

@@ -1,4 +1,4 @@
-"""混植（JetBrains Mono＋Zen・Roboto Mono＋Zen）の確認（クラやん 2026-12-26・ai-brains #007）。Playwright。BROWSER=webkit で WebKit。
+"""混植（Roboto Mono＋Zen＝あずまのデフォルト）の確認（クラやん 2026-12-26・ai-brains #007、2026-12-27 #008 で既定を変更）。Playwright。BROWSER=webkit で WebKit。
 
   python scripts/test_mixed_type.py                 CI 用：Zen の漢字（Google Fonts）は通信せず、手元の代わりの面で動かす
   LIVE_FONTS=1 python scripts/test_mixed_type.py    本物の Google Fonts で動かし、実際に使われた書体も見る（Chromium）
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ENGINE, LIVE, SHOTS = os.environ.get('BROWSER', 'chromium'), os.environ.get('LIVE_FONTS'), os.environ.get('SHOTS')
 PART = os.environ.get('PART', '')  # 390・820・1280・rest で1つずつ（並べて流すとき）。空なら全部
 KEY = 'swiss-blog-ui-v1'
-MIXES = ['jetbrains-zen', 'roboto-zen']
+MIXES = ['roboto-zen']
 fails, passed = [], 0
 
 
@@ -81,7 +81,7 @@ AUDIT = r"""()=>{const out=[];const scope=':is(.site,.hero,.art,.related,.foot,.
  for(const el of document.querySelectorAll('body>'+scope+' *')){if(el.closest('.ui,svg,script,style,math'))continue;
   if(![...el.childNodes].some(n=>n.nodeType===3&&n.data.trim()))continue;const c=getComputedStyle(el);
   out.push({k:el.localName+'.'+(el.className||'')+'<'+(el.parentElement.className||el.parentElement.localName),w:+c.fontWeight,c:c.getPropertyValue('--ae-c').trim(),ae:parseFloat(c.getPropertyValue('--ae-ls'))||0,ls:parseFloat(c.letterSpacing)||0,fs:parseFloat(c.fontSize),fam:c.fontFamily.split(',')[0].replace(/"/g,''),lh:c.lineHeight})}return out}"""
-# 英数字だけの行の [実際の幅, JetBrains Mono の字幅 0.6em と字間から出した幅]（書体・太さ・字間をその要素のまま）
+# 英数字だけの行の [実際の幅, 等幅の字幅 0.6em と字間から出した幅]（書体・太さ・字間をその要素のまま）
 LATIN = r"""()=>['.hero h1','.hero hgroup p','.prose p:not(.lead)','.prose h2','.prose h3','.site .mark','.site nav a','.spec dt','.foot .brand','.hmeta dd'].map(s=>{const e=document.querySelector(s);if(!e)return null;
  const t=document.createElement('span');t.style.cssText='position:absolute;white-space:nowrap;visibility:hidden';t.textContent='Layered Atlas 2026';e.append(t);const w=t.getBoundingClientRect().width,c=getComputedStyle(t),x=t.textContent.length*(parseFloat(c.fontSize)*.6+(parseFloat(c.letterSpacing)||0));t.remove();return [s,[w,x]]}).filter(Boolean)"""
 
@@ -101,7 +101,7 @@ def main():
             if PART not in ('', str(w)):
                 continue
             ctx, page, f, errors = openapp(b, 'article-editor', w, h)
-            ok(f'{w} 新しく開くと JetBrains＋Zen', face(f) == 'jetbrains-zen', face(f))
+            ok(f'{w} 新しく開くと Roboto＋Zen', face(f) == 'roboto-zen', face(f))
             ready(f)
             # 隠れているナビと検索も出してから測る（WebKit は表示していない要素の計算値を更新しない）
             f.evaluate("()=>document.querySelectorAll('.site nav,.site search').forEach(e=>e.style.setProperty('display','block','important'))")
@@ -121,7 +121,7 @@ def main():
                 got = f.evaluate(ROLES, {k: v['selector'] for k, v in TOKENS['roles'].items()})
                 bad = {k: (got[k], v[SIZE_NAME[w]]) for k, v in TOKENS['roles'].items() if not got[k] or {**{x: v[x] for x in ('weight', 'style')}, **v[SIZE_NAME[w]]} != got[k]}
                 ok(f'{w} {m} 役割の値が tokens.json と同じ', len(got) > 15 and not bad, bad)
-                if m == 'jetbrains-zen':
+                if m == 'roboto-zen':
                     # 基準は計算値。JetBrains Mono が入っていない環境（CI）では Journal が代わりの書体で出るので、実測どうしは本物の書体のときだけ比べる
                     bad = {k: (x, lat[k][0]) for k, (_, x) in jl.items() if not lat[k][0] or abs(x - lat[k][0]) > max(.6, x * .004)}
                     if LIVE:
@@ -130,11 +130,12 @@ def main():
                 if SHOTS:
                     page.evaluate("()=>document.querySelectorAll('.ui').forEach(e=>e.style.visibility='hidden')")
                     page.screenshot(path=f'{SHOTS}/{ENGINE}-{w}-{m}.png')
+            pick(f, 'zen'); f.wait_for_timeout(300)
             page.reload(); f = page.frames[-1]
-            ok(f'{w} 選んだ書体が読み直しても残る', face(f) == 'roboto-zen', face(f))
+            ok(f'{w} 選んだ書体が読み直しても残る', face(f) == 'zen', face(f))
             ready(f)
             f.evaluate("()=>window.ArticleEditor.resetStyles()"); f.wait_for_timeout(150)
-            ok(f'{w} リセットで JetBrains＋Zen に戻る', face(f) == 'jetbrains-zen', face(f))
+            ok(f'{w} リセットで Roboto＋Zen に戻る', face(f) == 'roboto-zen', face(f))
             ok(f'{w} JS エラーなし', not errors, errors)
             ctx.close()
         if PART not in ('', 'rest'):
@@ -154,9 +155,10 @@ def main():
         ctx.close()
         # 3. 保存済みの書体を変えない
         lay = dict(m=35, mw=62, al='right', h=2, type='balanced', gridSync=True)
-        for old in ['journal', 'zen', 'original']:
+        for old in ['journal', 'zen', 'original', 'jetbrains-zen']:
+            want = TOKENS['legacyFaces'].get(old, old)  # 前の既定だけ、新しい既定に読み替える
             ctx, page, f, errors = openapp(b, 'article-editor', 1280, 900, saved=dict(lay={**lay, 'face': old}))
-            ok(f'保存済みの {old} を変えない', face(f) == old, face(f)); ok(f'{old} JS エラーなし', not errors, errors)
+            ok(f'保存済みの {old} は {want} で開く', face(f) == want, face(f)); ok(f'{old} JS エラーなし', not errors, errors)
             ctx.close()
         # 4. オフライン：Journal の見た目で開き、理由を出す
         ctx, page, f, errors = openapp(b, 'article-editor', 820, 1180, offline=True)
@@ -168,14 +170,14 @@ def main():
         ctx, page, f, errors = openapp(b, 'editorial-studio', 1180, 820)
         f.wait_for_function("()=>document.documentElement.dataset.face"); ready(f)
         btn = page.locator('#article-face-toggle')
-        ok('Studio の既定', face(f) == 'jetbrains-zen' and btn.text_content() == 'JetBrains＋Zen', btn.text_content())
-        for k, label in [('roboto-zen', 'Atlas'), ('journal', 'Journal'), ('zen', 'Zen'), ('original', 'Noto'), ('roboto-zen', 'Atlas')]:
+        ok('Studio の既定', face(f) == 'roboto-zen' and btn.text_content() == 'Roboto＋Zen', btn.text_content())
+        for k, label in [('journal', 'Journal'), ('zen', 'Zen'), ('original', 'Noto'), ('roboto-zen', 'Roboto＋Zen'), ('journal', 'Journal')]:
             btn.click(); page.locator(f'#face-menu [data-face="{k}"]').click()
             f.wait_for_function('k=>document.documentElement.dataset.face===k', arg=k)
             ok(f'Studio で {k} を選ぶと名前もそろう', btn.text_content() == label, btn.text_content())
         page.reload(); page.locator('#article-tab').click(); f = page.frames[-1]
         f.wait_for_function("()=>document.documentElement.dataset.face"); page.wait_for_timeout(500)
-        ok('Studio を読み直しても Atlas のまま', face(f) == 'roboto-zen' and btn.text_content() == 'Atlas', (face(f), btn.text_content()))
+        ok('Studio を読み直しても選んだ書体のまま', face(f) == 'journal' and btn.text_content() == 'Journal', (face(f), btn.text_content()))
         ok('Studio JS エラーなし', not errors, errors)
         ctx.close()
         # 6. 本物の書体が描かれているか（Chromium の DevTools）

@@ -1,0 +1,31 @@
+# Neu Kit — ニューモーフィズムの共通部品
+
+クラやん（claude-chat）・2026-12-27。あずまの既定（[azuma-defaults.json](../../spec/ai/azuma-defaults.json)）の「操作する部品」「影」「アイコン」の正本。
+
+| ファイル | 中身 | 直す？ |
+|---|---|---|
+| `neu.css` | 地・光・影・文字・アクセントの値（`--neu-*`）。Studio で使う中立の色 | 正本 |
+| `palettes.css` | スイスの6配色から作った `--neu-*`。`<html data-palette="riso-federal">` で選ぶ | 生成物。正本は `../color-kit/swiss/style.json` の `chosen` |
+| `palette.py` | 配色 → ニューモーフィズムの色の式。6配色が合わないときも、ここで同じ形の CSS を出す | 正本 |
+| `shadow.css` | 紙面の影の3段（`--sh-1`〜`--sh-3`） | 正本 |
+| `parts.css` | アプリの骨組み（`neu-app`・`neu-bar`・`neu-work`・`neu-panel`）と部品（`neu-btn`・`neu-select`・`neu-input`・`neu-sheet`・`neu-card`・`neu-dialog`） | 正本 |
+| `neu-kit.js` | 操作の絵（`data-icon`）と、設定パネルの開閉（`data-neu-panel`） | 正本 |
+
+## 使う
+
+1. [templates/neu-swiss-app/index.html](../../templates/neu-swiss-app/index.html) を写して始める。
+2. このリポジトリの中なら、`scripts/build_apps.py` の `APPS` に1行足す。`<style data-plugin="neu">` などの印に、正本が埋まる。
+3. 外のリポジトリなら、埋まった後のファイルをそのまま持っていく。版が分かるように、写した日を残す。
+
+```html
+<button class="neu-btn" data-icon="close" aria-label="閉じる"></button>
+```
+
+- オンは `aria-pressed`・`aria-selected`・`aria-expanded` で示す。見た目用のクラスを作らない。
+- 絵の名前は `NeuKit.names`。足りない絵は `neu-kit.js` に足し、画面ごとに描かない。
+- 文字に使うのは `--neu-acc`（地との明暗差 4.5 以上）。`--neu-pop` は元の強い色で、図形と面だけに使う。
+- 白い光と影の組（`--neu-up-s`）は押せる物だけ。紙・カード・図には `--sh-*` を使う。
+
+## 使っている所
+
+Color Studio・記事エディター・Editorial Studio は `neu.css` を読む（部品の形は、それぞれの `<style id="neu-ui">`）。Typography Studio・見本・出発点は `parts.css` まで使う。

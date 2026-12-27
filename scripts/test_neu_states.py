@@ -1,5 +1,5 @@
 """Editorial Studio のニューモーフィズムの検査（クラやん 2026-12-23）。
-決まり（正本は apps/editorial-studio/src/neu.css）：出っ張り＝押せる／へこみ＝オン・選択中・押している間／平ら＝無効。入力欄＝下線。
+決まり（正本は plugins/neu-kit/neu.css）：出っ張り＝押せる／へこみ＝オン・選択中・押している間／平ら＝無効。入力欄＝下線。
 全部の画面（Studio・記事・パネル・プロパティの6タブ・全画面）で、ボタンの状態（aria-*・checked）と影の向きを突き合わせる。
 
   python scripts/test_neu_states.py [撮影の置き場所]
@@ -18,7 +18,7 @@ SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 
 # 影なしでよいもの：色を見せる部品・色の境目のつまみ・文字だけの道（パンくず）・閉じ開きの見出しの中身
 SKIP = '.neutral-swatch,.seed-sample,.scale-chip,.area-handle,.ocrumb button,#sc-ramps button,#sw-primary button,#sw-accent button,#sw-gridColor button,.rh-help,.lst button:not(.sb)'
-AREAS = '.app-header,.controls-panel,.fs-tools,#chrome-restore,#rail,#opt,#dock,#helpbox,.neu-menu'
+AREAS = '.app-header,.controls-panel,.fs-tools,#chrome-restore,#rail,#opt,#dock,#helpbox,.neu-menu,.floating-config,.neu-app'
 JS = r'''([areas,skip])=>{
  const dir=s=>{if(!s||s==='none')return 'flat';const parts=s.replace(/\([^)]*\)/g,'').split(',');
    const n=parts.filter(p=>/inset/.test(p)).length;if(n===parts.length)return parts.length===1?'line':'in';return n?'mix':'up'};
@@ -204,12 +204,42 @@ def run(browser, w, h, dark):
     ctx.close()
 
 
+def standalone(browser, w, h, dark):
+    """単体の3アプリと、新しいアプリの出発点（2026-12-27）"""
+    tag = f'{w} {"ダーク" if dark else "ライト"}'
+    for rel, opens in (('apps/color-studio', ['#config-toggle']), ('apps/article-editor', []), ('apps/typography-studio', ['[data-neu-panel]']), ('templates/neu-swiss-app', ['[data-neu-panel]'])):
+        ctx = browser.new_context(viewport=dict(width=w, height=h), color_scheme='dark' if dark else 'light', reduced_motion='reduce')
+        page = ctx.new_page()
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto((ROOT / rel / 'index.html').as_uri(), wait_until='domcontentloaded')
+        page.wait_for_timeout(500)
+        theme = page.locator('#theme,#btn-theme')
+        if theme.count() and (theme.get_attribute('aria-pressed') == 'true') != dark:
+            theme.click()
+        for q in opens:
+            if page.locator(q).get_attribute('aria-expanded') != 'true':
+                page.locator(q).click()
+        page.mouse.move(1, h - 2)
+        page.wait_for_timeout(350)
+        check(f'{tag} {rel}', page)
+        ok(f'{tag} {rel} ▸ 横にはみ出す', page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+        if theme.count():
+            ok(f'{tag} {rel} ▸ テーマのボタンの状態が違う', theme.get_attribute('aria-pressed') == str(dark).lower())
+        for e in errors:
+            fails.append(f'{tag} {rel} ▸ JS エラー {e[:160]}')
+        if SHOTS:
+            page.screenshot(path=str(SHOTS / f"{w}-{'dark' if dark else 'light'}-{rel.split('/')[-1]}.png"))
+        ctx.close()
+
+
 with sync_playwright() as pw:
     opt = dict(executable_path=os.environ['CHROME']) if os.environ.get('CHROME') else {}
     browser = getattr(pw, ENGINE).launch(**opt)
     for w, h in ((1280, 860), (720, 1000), (390, 844), (320, 640)):
         for dark in (False, True):
             run(browser, w, h, dark)
+            standalone(browser, w, h, dark)
     browser.close()
 print(f'{ENGINE}: {total} 個を確かめた')
 if fails:

@@ -1,4 +1,4 @@
-# Mixed Type — あずまのデフォルトの文字設定（v1.0.0）
+# Mixed Type — あずまのデフォルトの文字設定（v2.0.0）
 
 作成：クラやん（claude-code）2026-12-26・ai-brains #007（あずま 2026-12-26 承認）
 
@@ -6,8 +6,9 @@
 
 | プリセット | 欧文 | 和文 | 記事エディターでの名前 |
 |---|---|---|---|
-| `azuma-default`（既定） | JetBrains Mono | Zen Kaku Gothic New | JetBrains＋Zen（`jetbrains-zen`） |
-| `atlas` | Roboto Mono | Zen Kaku Gothic New | Atlas（`roboto-zen`） |
+| `azuma-default`（既定） | Roboto Mono | Zen Kaku Gothic New | Roboto＋Zen（`roboto-zen`） |
+
+2026-12-27（ai-brains #008）に、前の既定 JetBrains Mono＋Zen と「Atlas」をこの1つにまとめた。`jetbrains-zen` で保存した記事は、開くと `roboto-zen` になる（`legacyFaces`）。題（900）の欧文は、Roboto Mono に 800 以上が無いので 700。
 
 ## 値を使う
 
@@ -27,7 +28,7 @@
 - `latinCSS(id)`：埋め込みの欧文の `@font-face`
 - `PROPERTY`・`LS`・`comp(太さ)`：字間の式 `--ae-ls − --ae-c × 1em` に使う
 
-欧文のフォントは、補正で引かれる分だけ送り幅を足してある。だから英数字は、JetBrains Mono だけで組んだときと同じ幅で並ぶ。合字（`->` など）は入れていない。
+欧文のフォントは、補正で引かれる分だけ送り幅を足してある。だから英数字は、等幅の欧文だけで組んだときと同じ幅で並ぶ。合字（`->` など）は入れていない。
 仮名・約物は [`plugins/zen-text`](../zen-text/README.md)、漢字は Google Fonts の Zen を使う。
 
 ## 作り直す
@@ -42,4 +43,4 @@ python scripts/test_mixed_type.py      # 確認。BROWSER=webkit で WebKit、LI
 
 ## ライセンス
 
-JetBrains Mono・Roboto Mono・Zen Kaku Gothic New は、どれも SIL Open Font License 1.1。送り幅を変えたので別名（`AE Latin …`）を付けた。著作権の表示はフォントの中に残してある。全文：https://openfontlicense.org
+Roboto Mono・Zen Kaku Gothic New は、どちらも SIL Open Font License 1.1。送り幅を変えたので別名（`AE Latin …`）を付けた。著作権の表示はフォントの中に残してある。全文：https://openfontlicense.org

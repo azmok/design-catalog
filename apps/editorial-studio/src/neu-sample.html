@@ -28,7 +28,7 @@ small{display:block;margin-top:48px;color:var(--neu-mute);font-size:12px}
 <div class="r"><button disabled>やり直し</button></div>
 <h2>選択欄と入力欄</h2><p>選択欄は押せるので出っ張り、入力欄は下線。</p>
 <div class="r"><select aria-label="書体"><option>Journal</option><option>Noto</option><option>Zen</option></select><input aria-label="文字サイズ" value="16.75 px"></div>
-<small>クラやん（Claude）・2026-12-23。色と影の正本は apps/editorial-studio/src/neu.css。このファイルは scripts/build_apps.py が作る。</small>
+<small>クラやん（Claude）・2026-12-23。色と影の正本は plugins/neu-kit/neu.css。このファイルは scripts/build_apps.py が作る。</small>
 </main><script>
 for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(b.id==='dark')document.documentElement.dataset.theme=on?'dark':'light'};
 for(const b of document.querySelectorAll('#one button'))b.onclick=()=>{for(const x of document.querySelectorAll('#one button'))x.setAttribute('aria-pressed',x===b)};

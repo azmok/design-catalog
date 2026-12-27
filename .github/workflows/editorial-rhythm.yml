@@ -4,16 +4,21 @@ on:
     paths:
       - 'apps/article-editor/**'
       - 'apps/editorial-studio/**'
+      - 'apps/color-studio/**'
+      - 'apps/typography-studio/**'
+      - 'templates/neu-swiss-app/**'
       - 'scripts/test_editorial_rhythm.py'
       - 'scripts/test_rhythm.mjs'
       - 'scripts/test_neu_states.py'
+      - 'plugins/neu-kit/**'
+      - 'plugins/mixed-type/**'
       - '.github/workflows/editorial-rhythm.yml'
 permissions:
   contents: read
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:

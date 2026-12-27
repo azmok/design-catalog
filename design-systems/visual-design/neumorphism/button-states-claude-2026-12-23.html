@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="ja" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ニューモーフィズム：ボタンの状態の見本</title>
 <style>
-/* ニューモーフィズムの正本（クラやん 2026-12-23）。build_apps.py が host-link.css と editor-link.css の印（@neu）に同じものを入れる。
+/* ニューモーフィズムの正本（クラやん 2026-12-23、2026-12-27 に部品 neu-kit へ移した）。build_apps.py が、各アプリの <style data-plugin="neu"> と見本に入れる。
    決まり（あずま 2026-12-23）：出っ張り＝押せる。へこみ＝オン・選択中・押している間。平ら＝押せない（無効・飾り）。入力欄＝下線。
    影の明暗差は 3:1 に届かないので、オンは「へこみ＋アクセント色＋下の短い線」の3つで示す（線と地の明暗差はライト 5.4・ダーク 6.9）。
    使い方：ボタン background:var(--neu-bg);box-shadow:var(--neu-up-s)／オン background:var(--neu-on);color:var(--neu-acc);box-shadow:var(--neu-in) */
 :root{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#B4BBC9;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4;--neu-edge:#FFFFFF;--neu-drop:0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 :root[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#3D424C;--neu-lo:#131518;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF;--neu-edge:#41464F;--neu-drop:0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* data-theme の無いページは、端末の設定に合わせる */
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--neu-bg:#2A2D34;--neu-hi:#3D424C;--neu-lo:#131518;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF;--neu-edge:#41464F;--neu-drop:0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
 /* --neu-up は記事や絵の上に浮く大きな面。外に白い光を出すと濃い絵の上できついので、縁の内側に光、外は影だけ */
 :root{--neu-up:inset 1.5px 1.5px 2px var(--neu-edge),inset -1.5px -1.5px 2px var(--neu-lo),var(--neu-drop);--neu-up-s:2px 2px 5px var(--neu-lo),-2px -2px 5px var(--neu-hi);--neu-up-h:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 2px 2px 5px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);--neu-on:linear-gradient(var(--neu-acc),var(--neu-acc)) 50% calc(100% - 3px)/14px 2px no-repeat var(--neu-bg);--neu-line:inset 0 -1.5px 0 var(--neu-mute);--neu-line-f:inset 0 -2px 0 var(--neu-acc)}
 *{box-sizing:border-box}
@@ -35,7 +37,7 @@ small{display:block;margin-top:48px;color:var(--neu-mute);font-size:12px}
 <div class="r"><button disabled>やり直し</button></div>
 <h2>選択欄と入力欄</h2><p>選択欄は押せるので出っ張り、入力欄は下線。</p>
 <div class="r"><select aria-label="書体"><option>Journal</option><option>Noto</option><option>Zen</option></select><input aria-label="文字サイズ" value="16.75 px"></div>
-<small>クラやん（Claude）・2026-12-23。色と影の正本は apps/editorial-studio/src/neu.css。このファイルは scripts/build_apps.py が作る。</small>
+<small>クラやん（Claude）・2026-12-23。色と影の正本は plugins/neu-kit/neu.css。このファイルは scripts/build_apps.py が作る。</small>
 </main><script>
 for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(b.id==='dark')document.documentElement.dataset.theme=on?'dark':'light'};
 for(const b of document.querySelectorAll('#one button'))b.onclick=()=>{for(const x of document.querySelectorAll('#one button'))x.setAttribute('aria-pressed',x===b)};

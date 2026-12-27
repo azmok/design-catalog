@@ -6,6 +6,10 @@
 2. このリポジトリの仕様は `spec/ai/SPEC.md` を読む
 3. 共通の入口は `node scripts/ai-learning.mjs`（`sync`＝教訓と引き継ぎ・`report <報告.oui>`＝報告の HTML・`now`＝日本時間・`record`＝ミスの記録）。noe-shiftica と同じ中身
 
+## 新しいアプリ・HTML を作るとき（最初に読む）
+
+[あずまの既定](spec/ai/azuma-defaults.json) を読み、書体・部品・影・レイアウト・配色・アイコンを、何も言われなくてもそのとおりにする。アプリは [出発点](templates/neu-swiss-app/index.html) を写して始める。好みを直すのはこの JSON だけ（あずま 2026-12-27）。
+
 ## 文章・デザインを作る前に
 
 [共通設計指針 5＋1](spec/ai/design-strategy.md) の「役割と参照先」と該当箇所を読み、読者・判断・情報の順序・視覚表現を確認する。操作があれば結果と回復経路も確認する。[人間向け要約](spec/human/gpt-design-principles.html) は説明用。進捗は共通工程で一度だけ数える。
@@ -34,8 +38,8 @@
 - `data/` — カタログの項目（柱ごとのフォルダ）
 - `scripts/` — 検証スクリプト。`scripts/build_apps.py` はアプリの組み立ての道具（プラグインを埋める・Editorial Studio を作る。`--check` で組み立て忘れを止める）
 - `apps/` — 単体で動くアプリ（モジュール）：`article-editor`（記事エディターの正本）・`color-studio`（配色）・`editorial-studio`（統合版。`index.html` は生成物で手で直さない）。設計は `spec/ai/modular-apps.md`
-- `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`・`mixed-type`（共通の文字設定 `tokens.json` の正本）。アプリの `<script data-plugin="…">` の印へ `build_apps.py` が埋める
-- `templates/` — ページの型：`intelligent-report`・`type-grid-lab`
+- `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`・`mixed-type`（共通の文字設定 `tokens.json` の正本）・`neu-kit`（ニューモーフィズムの色・影・部品・操作の絵の正本）。アプリの `<script data-plugin="…">`（CSS は `<style data-plugin="…">`）の印へ `build_apps.py` が埋める
+- `templates/` — ページの型：`neu-swiss-app`（新しいアプリの出発点）・`intelligent-report`・`type-grid-lab`
 - `prompts/` — チャットのクラやんが書いた、Claude Code 向けの作業の指示
 
 ## Editing Guardrails

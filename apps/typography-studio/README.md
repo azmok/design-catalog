@@ -7,8 +7,9 @@
 
 ## 特徴
 
-- **初期状態**：`Original — Editorial Studio`（`apps/article-editor/index.html` `06f571c` 基準）
-- **1クリックプリセット**：Original、Zen Kaku 300/500（現行欧文）、Gyan 推奨 7組
+- **初期状態**：`俺のデフォルト`（Roboto Mono＋Zen Kaku。`plugins/mixed-type` の値。2026-12-27 から）。前の `Original` はプリセットに残す
+- **見た目**：道具の面は `plugins/neu-kit`。右が設定（狭い画面では下から出す）、左が見本
+- **1クリックプリセット**：俺のデフォルト、Original、Zen Kaku 300/500（現行欧文）、Gyan 推奨 7組
 - **モード**：`Full Pair`（欧文・和文ペアごと切り替え）と `Current Latin Locked`（欧文を Original に固定して和文のみ比較）
 - **ロール別調整**：`title`・`heading`・`body`・`caption`・`meta` ごとに、欧文・和文ファミリー／実在ウェイト・`sizePx`・`lineHeight`（算出 `px` 表示）・`trackingEm`（`0em` 復帰付き）・ロール単位リセット
 - **固定サンプル**：大見出し・尺度一覧・記事一覧（3列）・長文記事詳細（約物・数値・アクセント付きラテン文字）。余白・背景色・文字色はプリセット変更で不変
