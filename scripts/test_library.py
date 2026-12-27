@@ -281,8 +281,12 @@ def works(size):
         # ダブルクリック（指は2回タップ）で道具が消え、••• で戻る。押す物の上では消えない
         spot = t.p.locator('.lib-hero hgroup p')
         if touch:
-            spot.tap()
-            spot.tap()
+            for _ in range(4):  # 混んだ機械では、2回目が 330ms に間に合わないことがある。間を空けて打ち直す
+                spot.tap()
+                spot.tap()
+                t.p.wait_for_timeout(500)
+                if t.p.evaluate("'focusView' in document.documentElement.dataset"):
+                    break
         else:
             spot.dblclick()
         t.p.wait_for_timeout(300)
