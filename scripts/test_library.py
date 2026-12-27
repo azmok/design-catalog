@@ -281,8 +281,12 @@ def works(size):
         # ダブルクリック（指は2回タップ）で道具が消え、••• で戻る。押す物の上では消えない
         spot = t.p.locator('.lib-hero hgroup p')
         if touch:
-            spot.tap()
-            spot.tap()
+            for _ in range(4):  # 混んだ機械では、2回目が 330ms に間に合わないことがある。間を空けて打ち直す
+                spot.tap()
+                spot.tap()
+                t.p.wait_for_timeout(500)
+                if t.p.evaluate("'focusView' in document.documentElement.dataset"):
+                    break
         else:
             spot.dblclick()
         t.p.wait_for_timeout(300)
@@ -424,7 +428,7 @@ def moves(_):
         def log_message(self, *a):
             pass
 
-    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))  # file:// ではページをまたぐ動きが出ない
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))  # 公開したときと同じ http で見る
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}/{lib.HUMAN}/'
     # 印（data-nav）が付いた瞬間を記録する。あとから見ると、重いページでは動きが先に終わっている
@@ -436,12 +440,14 @@ def moves(_):
     bad = []
     with sync_playwright() as pw:
         b = engine(pw)
-        for reduced in (False, True):
+        for reduced, pick in ((False, ''), (True, ''), (True, 'on')):  # 端末が「減らす」でも、ふつうを選べば動く
             ctx = b.new_context(viewport=dict(width=390, height=844), reduced_motion='reduce' if reduced else 'no-preference')
             page, errors = ctx.new_page(), []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.add_init_script(log)
             page.goto(url + 'index.html')
+            if pick:
+                page.evaluate("v=>LibraryView.set('motion',v)", pick)
             can = page.evaluate("'onpagereveal' in window&&'onpageswap' in window")
             print(f'{ENGINE}：ページをまたぐ動き {"あり" if can else "なし（ふつうに切り替わる）"}')
             for sel, rel, title in steps:
@@ -453,7 +459,7 @@ def moves(_):
                     pass  # 下の「印が残っている」で落とす
                 page.wait_for_timeout(300)
                 got = json.loads(page.evaluate("sessionStorage.moved||'null'") or 'null')
-                want = [False, '', ''] if reduced else [True, rel, title]
+                want = [False, '', ''] if reduced and not pick else [True, rel, title]
                 if can and got != want:
                     bad.append(('', f'動き{"（減らす設定）" if reduced else ""} {sel} ▸ {want} のはずが {got}（{page.evaluate("sessionStorage.why")}）'))
                 left = page.evaluate("[document.documentElement.dataset.nav||'',document.querySelectorAll('[data-vt]').length]")

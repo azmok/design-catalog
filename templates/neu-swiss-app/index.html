@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style data-plugin="neu">/*<plugin:neu>*/
 /* ニューモーフィズムの正本（クラやん 2026-12-23、2026-12-27 に部品 neu-kit へ移した）。build_apps.py が、各アプリの <style data-plugin="neu"> と見本に入れる。
-   決まり（あずま 2026-12-23）：出っ張り＝押せる。へこみ＝オン・選択中・押している間。平ら＝押せない（無効・飾り）。入力欄＝下線。
+   決まり（あずま 2026-12-23）：出っ張り＝押せる。へこみ＝オン・選択中・押している間。平ら＝押せない（無効・飾り）。入力欄＝へこみ＋少し暗い底（色と短い線は付けない。あずま 2026-12-27）。
    影の明暗差は 3:1 に届かないので、オンは「へこみ＋アクセント色＋下の短い線」の3つで示す（線と地の明暗差はライト 5.4・ダーク 6.9）。
    使い方：ボタン background:var(--neu-bg);box-shadow:var(--neu-up-s)／オン background:var(--neu-on);color:var(--neu-acc);box-shadow:var(--neu-in) */
 :root{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#B4BBC9;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4;--neu-edge:#FFFFFF;--neu-drop:0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -19,7 +19,7 @@
 /* data-theme の無いページは、端末の設定に合わせる */
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--neu-bg:#2A2D34;--neu-hi:#3D424C;--neu-lo:#131518;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF;--neu-edge:#41464F;--neu-drop:0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
 /* --neu-up は記事や絵の上に浮く大きな面。外に白い光を出すと濃い絵の上できついので、縁の内側に光、外は影だけ */
-:root{--neu-up:inset 1.5px 1.5px 2px var(--neu-edge),inset -1.5px -1.5px 2px var(--neu-lo),var(--neu-drop);--neu-up-s:2px 2px 5px var(--neu-lo),-2px -2px 5px var(--neu-hi);--neu-up-h:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 2px 2px 5px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);--neu-on:linear-gradient(var(--neu-acc),var(--neu-acc)) 50% calc(100% - 3px)/14px 2px no-repeat var(--neu-bg);--neu-line:inset 0 -1.5px 0 var(--neu-mute);--neu-line-f:inset 0 -2px 0 var(--neu-acc)}
+:root{--neu-up:inset 1.5px 1.5px 2px var(--neu-edge),inset -1.5px -1.5px 2px var(--neu-lo),var(--neu-drop);--neu-up-s:2px 2px 5px var(--neu-lo),-2px -2px 5px var(--neu-hi);--neu-up-h:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 2px 2px 5px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);--neu-on:linear-gradient(var(--neu-acc),var(--neu-acc)) 50% calc(100% - 3px)/14px 2px no-repeat var(--neu-bg);--neu-well:color-mix(in srgb,var(--neu-lo) 24%,var(--neu-bg));--neu-well-in:inset 3px 3px 7px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);--neu-line:inset 0 -1.5px 0 var(--neu-mute);--neu-line-f:inset 0 -2px 0 var(--neu-acc)}
 
 /*</plugin:neu>*/</style>
 <style data-plugin="neu-palettes">/*<plugin:neu-palettes>*/
@@ -94,8 +94,9 @@
 /* 入力・つまみ・選択欄（.neu-select は前からある画面のため。新しい画面では使わない） */
 .neu-select{appearance:none;-webkit-appearance:none;min-height:36px;padding:7px 26px 7px 12px;font:500 13px/20px var(--neu-font);color:var(--neu-ink);background:var(--neu-arrow) right 9px center/10px 6px no-repeat var(--neu-bg);border:0;border-radius:var(--neu-r);box-shadow:var(--neu-up-s);cursor:pointer;min-width:0}
 .neu-select:disabled{box-shadow:none;opacity:.45;cursor:not-allowed}
-.neu-input{min-height:36px;padding:7px 12px;font:500 14px/20px var(--neu-font);color:var(--neu-ink);background:color-mix(in srgb,var(--neu-lo) 24%,var(--neu-bg));border:0;border-radius:10px;box-shadow:inset 3px 3px 7px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);min-width:0}
+.neu-input{min-height:36px;padding:7px 12px;font:500 14px/20px var(--neu-font);color:var(--neu-ink);background:var(--neu-well);border:0;border-radius:10px;box-shadow:var(--neu-well-in);min-width:0}
 .neu-input::placeholder{color:var(--neu-ink);opacity:.78}
+.neu-input:disabled{background:none;box-shadow:none;opacity:.55;cursor:not-allowed}
 .neu-app .neu-input:focus{outline:2px solid var(--neu-acc);outline-offset:0}
 /* 絵つきの入力：<label class="neu-field" data-icon="search"><span class="neu-label">言葉</span><input class="neu-input"></label> */
 .neu-field{position:relative;display:grid;gap:6px;min-width:0}
@@ -112,7 +113,7 @@
 /* ダイアログ */
 .neu-dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border:0;border-radius:22px;background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up)}
 .neu-dialog::backdrop{background:rgb(0 0 0/.45)}
-@media(forced-colors:active){.neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])),.neu-input{outline:2px solid Highlight;outline-offset:-2px}}
+@media(forced-colors:active){.neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){outline:2px solid Highlight;outline-offset:-2px}.neu-input{outline:1px solid ButtonBorder;outline-offset:-1px}.neu-app .neu-input:focus{outline:3px solid Highlight;outline-offset:1px}.neu-input:disabled{outline-color:GrayText}}
 @media(prefers-reduced-motion:reduce){.neu-btn{transition:none}}
 
 /*</plugin:neu-parts>*/</style>
@@ -120,7 +121,14 @@
 /* 動かせるパネル（クラやん claude-chat 2026-12-27）。UI の原則 UI12。並べ方と、つかむ所だけ。色と影は plugins/neu-kit の --neu-* を読む */
 .neu-panel.mp,.neu-work>.neu-panel.mp{display:flex;flex-direction:column;padding:0;overflow:visible}
 .mp-head{border-radius:18px;flex:none;display:flex;align-items:center;gap:7px;padding:12px 18px 8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-.mp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px}
+.mp-name{flex:1;min-width:0;min-height:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;border:0;border-radius:10px;background:none;color:inherit;font:700 14px/20px var(--neu-font);text-align:left;cursor:inherit;touch-action:none}
+/* 置く所を待っている間：名前がへこみ、パネルは薄くなって、下の画面が見える */
+.mp-name[aria-pressed=true]{color:var(--neu-acc);background:var(--neu-on);box-shadow:var(--neu-in)}
+.mp-wait{opacity:.42}
+.mp-wait .mp-body{pointer-events:none}
+.mp-veil{position:fixed;inset:0;z-index:45;min-height:0!important;background:color-mix(in srgb,var(--neu-lo) 22%,transparent)!important;cursor:crosshair;touch-action:none}
+.mp-veil i{position:absolute;opacity:0;border:2px dashed var(--neu-acc);border-radius:22px;pointer-events:none}
+.mp-veil p{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;margin:0;padding:6px 8px 6px 16px;border-radius:16px;background:var(--neu-bg);box-shadow:var(--neu-up);white-space:nowrap;font-weight:700}
 .mp-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 16px 18px}
 /* 四隅：大きさを変える。つまみの印は4つとも見せる */
 .mp-c{position:absolute;z-index:1;width:30px;height:30px;touch-action:none}
@@ -138,7 +146,7 @@
 .neu-work:not([data-panel-closed]):has(>.neu-panel.mp-on){padding-bottom:32px}
 .mp-drag,.mp-drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 .mp-fly{transition:left .25s ease-out,top .25s ease-out,width .25s ease-out,height .25s ease-out}
-@media(pointer:coarse){.mp-c{width:38px;height:38px}.mp-c[data-c^=n]{top:-16px}.mp-c[data-c^=s]{bottom:-16px}.mp-c[data-c$=w]{left:-16px}.mp-c[data-c$=e]{right:-16px}.mp-c[data-c^=n]::after{top:20px}.mp-c[data-c^=s]::after{bottom:20px}.mp-c[data-c$=w]::after{left:20px}.mp-c[data-c$=e]::after{right:20px}}
+@media(pointer:coarse){.mp-name{min-height:44px}.mp-c{width:38px;height:38px}.mp-c[data-c^=n]{top:-16px}.mp-c[data-c^=s]{bottom:-16px}.mp-c[data-c$=w]{left:-16px}.mp-c[data-c$=e]{right:-16px}.mp-c[data-c^=n]::after{top:20px}.mp-c[data-c^=s]::after{bottom:20px}.mp-c[data-c$=w]::after{left:20px}.mp-c[data-c$=e]::after{right:20px}}
 @media(prefers-reduced-motion:reduce){.mp-fly{transition:none}}
 
 /*</plugin:movable-panel-css>*/</style>
@@ -255,7 +263,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.NeuKit;
    使い方：<aside class="neu-panel" id="settings" aria-label="設定" data-movable>…</aside>
    ・見出しの帯：つかんですぐ動く。中身：横・斜めなら動く、縦はスクロール。はじくと、その向きの端まで滑る
    ・四隅：大きさを変える
-   ・引っぱらない方法：拡大のボタンで大小、戻すボタンで元の場所。見出しに合わせて矢印キー＝動かす、Shift＋矢印＝大きさ、Home＝元
+   ・引っぱらない方法：名前を押してから、置きたい所を押す（やめる＝もう一度名前・×・Esc）。拡大のボタンで大小、戻すボタンで元の場所。名前に合わせて矢印キー＝動かす、Shift＋矢印＝大きさ、Home＝元
    ・場所と大きさは、広い画面（821px 以上）と狭い画面で別々に、この端末に覚える */
 (function(root){'use strict';
 const MINW=240,MINH=160,M=8,NO='input,select,textarea,[contenteditable],[data-scrub]';
@@ -265,8 +273,8 @@ function attach(p){
   const name=p.getAttribute('aria-label')||'パネル',key='movable-panel:'+(p.dataset.movable||location.pathname+'#'+(p.id||name));
   const el=(t,c,h)=>{const e=document.createElement(t);e.className=c;if(h)e.innerHTML=h;return e};
   const body=el('div','mp-body');body.append(...p.childNodes);
-  const head=el('div','mp-head','<b class="mp-name"></b><button type="button" class="neu-btn" data-icon="expand"></button><button type="button" class="neu-btn" data-icon="reset" aria-label="元の場所と大きさに戻す"></button><button type="button" class="neu-btn" data-icon="close" aria-label="閉じる"></button>');
-  const [title,big,reset,close]=head.children;title.textContent=name;head.tabIndex=0;head.setAttribute('role','group');head.setAttribute('aria-label',name+'の見出し：矢印キーで動かす、Shift と矢印で大きさ、Home で元に戻す');
+  const head=el('div','mp-head','<button type="button" class="mp-name" aria-pressed="false"></button><button type="button" class="neu-btn" data-icon="expand"></button><button type="button" class="neu-btn" data-icon="reset" aria-label="元の場所と大きさに戻す"></button><button type="button" class="neu-btn" data-icon="close" aria-label="閉じる"></button>');
+  const [title,big,reset,close]=head.children;title.textContent=name;title.setAttribute('aria-label',name+'を動かす：押してから、置きたい所を押す。矢印キーでも動く');title.title='押してから、置きたい所を押す';
   p.append(head,body);p.classList.add('mp');
   let boxes={};try{boxes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
   const kind=()=>innerWidth>820?'wide':'narrow',get=()=>boxes[kind()];
@@ -289,10 +297,10 @@ function attach(p){
       if(d>10){const vx=(z[0]-a[0])/d,vy=(z[1]-a[1])/d;if(Math.max(Math.abs(vx),Math.abs(vy))>.7){if(Math.abs(vx)>Math.abs(vy))b.l=vx>0?innerWidth-b.w-M:M;else b.t=vy>0?innerHeight-b.h-M:M;put(b,1);save();return}}
       boxes[kind()]=b;save()}}};
   p.addEventListener('click',e=>{if(performance.now()<quiet){e.preventDefault();e.stopImmediatePropagation()}},true);
-  let st=null;const wait=(dx,dy,free)=>Math.hypot(dx,dy)<(free?4:10)?'wait':free||Math.abs(dx)>=Math.abs(dy)*.9?'drag':'scroll';
+  let st=null;const wait=(dx,dy,free)=>Math.hypot(dx,dy)<(free?(st.touch?8:4):10)?'wait':free||Math.abs(dx)>=Math.abs(dy)*.9?'drag':'scroll';
   const step=(x,y,t)=>{const dx=x-st.x,dy=y-st.y;if(!st.m){const w=wait(dx,dy,st.free);if(w==='scroll'){st=null;return false}if(w==='wait')return false;st.m=mover();if(st.id!=null)try{p.setPointerCapture(st.id)}catch{}}st.m.go(dx,dy,t);return true};
   const stop=()=>{st?.m?.end();st=null};
-  p.addEventListener('pointerdown',e=>{const h=head.contains(e.target);quiet=0;if(e.button>0||e.target.closest('.mp-c')||(!h&&(e.pointerType==='touch'||e.target.closest(NO)))||(e.target===body&&e.offsetX>body.clientWidth))return;st={id:e.pointerId,x:e.clientX,y:e.clientY,free:h}});
+  p.addEventListener('pointerdown',e=>{const h=head.contains(e.target);quiet=0;if(e.button>0||e.target.closest('.mp-c')||(!h&&(e.pointerType==='touch'||e.target.closest(NO)))||(e.target===body&&e.offsetX>body.clientWidth))return;st={id:e.pointerId,x:e.clientX,y:e.clientY,free:h,touch:e.pointerType==='touch'}});
   p.addEventListener('pointermove',e=>{if(st&&st.id===e.pointerId&&step(e.clientX,e.clientY,e.timeStamp))e.preventDefault()});
   p.addEventListener('pointerup',e=>{if(st&&st.id===e.pointerId)stop()});p.addEventListener('pointercancel',e=>{if(st&&st.id===e.pointerId)stop()});
   body.addEventListener('touchstart',e=>{const t=e.touches[0];st=e.touches.length===1&&!e.target.closest(NO)?{x:t.clientX,y:t.clientY}:null},{passive:true});
@@ -305,13 +313,22 @@ function attach(p){
       if(c[1]==='e')b.w=lim(b.w+dx,MINW,innerWidth-b.l-4);else{b.w=lim(b.w-dx,MINW,r-4);b.l=r-b.w}
       if(c[0]==='s')b.h=lim(b.h+dy,MINH,innerHeight-b.t-4);else{b.h=lim(b.h-dy,MINH,o-4);b.t=o-b.h}put(b)});
     const end=()=>{if(s){s=null;save()}};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
-  /* 引っぱらずに、ボタンとキーでもできるようにする */
-  big.addEventListener('click',()=>{const b=now();put(isBig(b)&&b.back?{...b.back}:{l:b.l+b.w/2>innerWidth/2?innerWidth:M,t:M,w:Math.min(640,maxW()),h:maxH(),big:true,back:get()&&!isBig(b)?{l:b.l,t:b.t,w:b.w,h:b.h}:{l:b.l,t:b.t,w:b.w,h:b.h}},1);save()});
   const home=()=>{delete boxes[kind()];p.classList.remove('mp-fly');apply();save()};reset.addEventListener('click',home);
-  head.addEventListener('keydown',e=>{if(e.target!==head)return;const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(e.key==='Home'){e.preventDefault();home()}if(!d)return;e.preventDefault();const b=now();if(e.shiftKey){b.w+=d[0];b.h+=d[1];b.big=false}else{b.l+=d[0];b.t+=d[1]}put(b);boxes[kind()]=now();save()});
+  /* 引っぱらずに、ボタンとキーでもできるようにする */
+  big.addEventListener('click',()=>{const b=now();if(isBig(b)&&!b.back){home();return}put(isBig(b)?{...b.back}:{l:b.l+b.w/2>innerWidth/2?innerWidth:M,t:M,w:Math.min(640,maxW()),h:maxH(),big:true,back:get()?{l:b.l,t:b.t,w:b.w,h:b.h}:null},1);save()});
+  title.addEventListener('keydown',e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(e.key==='Home'){e.preventDefault();home()}if(!d)return;e.preventDefault();const b=now();if(e.shiftKey){b.w+=d[0];b.h+=d[1];b.big=false}else{b.l+=d[0];b.t+=d[1]}put(b);boxes[kind()]=now();save()});
+  /* 名前を押す → 置きたい所を押す。待っている間は、下の画面の物は押せない（まちがって開かないように） */
+  let veil=null;const box=(x,y)=>{const b=now();return{l:lim(x-b.w/2,4,innerWidth-b.w-4),t:lim(y-28,4,innerHeight-56),w:b.w,h:b.h}};
+  const cancel=()=>{if(!veil)return;veil.remove();veil=null;p.classList.remove('mp-wait');title.setAttribute('aria-pressed','false');removeEventListener('keydown',esc,true)},esc=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancel();title.focus()}};
+  title.addEventListener('click',()=>{if(veil){cancel();return}
+    veil=el('div','neu-app mp-veil','<i></i><p role="status"><span>置きたい所を押す</span><button type="button" class="neu-btn" data-icon="close" aria-label="動かすのをやめる"></button></p>');veil.dataset.focusSkip='';document.body.append(veil);root.NeuKit?.mount(veil);
+    p.classList.add('mp-wait');title.setAttribute('aria-pressed','true');addEventListener('keydown',esc,true);
+    const ghost=veil.firstChild,show=e=>{const b=box(e.clientX,e.clientY);Object.assign(ghost.style,{left:b.l+'px',top:b.t+'px',width:b.w+'px',height:b.h+'px',opacity:1})};
+    veil.addEventListener('pointermove',show);veil.addEventListener('pointerdown',show);
+    veil.addEventListener('click',e=>{if(e.target.closest('button')){cancel();title.focus();return}const b=box(e.clientX,e.clientY);cancel();put({...b,big:false},1);save();title.focus({preventScroll:true})})});
   /* 閉じる：開け閉めのボタン（aria-controls）に任せる。パネルがそのボタンを隠していても閉じられる */
   const opener=()=>p.id&&document.querySelector('[aria-controls="'+CSS.escape(p.id)+'"]');close.hidden=!opener();
-  close.addEventListener('click',()=>{const o=opener();if(o){o.click();opener()?.focus()}});
+  close.addEventListener('click',()=>{cancel();const o=opener();if(o){o.click();opener()?.focus()}});
   addEventListener('resize',apply);apply()}
 const boot=()=>document.querySelectorAll('[data-movable]').forEach(attach);
 root.MovablePanel={attach};

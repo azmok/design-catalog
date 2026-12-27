@@ -66,10 +66,17 @@ def run(browser, w, h):
         drag('.mp-c[data-c=nw]', 60, 0)
         ok(f'{w} 隅で幅が変わらない', abs(box()[2] - moved[2] + 60) < 3)
     a = box()
-    page.locator(f'{PANEL} .mp-head').press('Shift+ArrowUp')
+    page.locator(f'{PANEL} .mp-name').press('Shift+ArrowUp')
     ok(f'{w} キーで大きさが変わらない {a} {box()}', box()[3] == max(160, a[3] - 24))
     page.locator(f'{PANEL} .mp-name').click()
-    ok(f'{w} 見出しを押しただけで動く', box()[:2] == a[:2])
+    veil = page.locator('.mp-veil')
+    ok(f'{w} 名前を押しても、置く場所を聞かない', veil.count() == 1 and box()[:2] == a[:2])
+    page.keyboard.press('Escape')
+    ok(f'{w} Esc で置くのをやめられない', veil.count() == 0 and box()[:2] == a[:2])
+    page.locator(f'{PANEL} .mp-name').click()
+    page.mouse.click(w * .4, h * .35)
+    page.wait_for_timeout(400)
+    ok(f'{w} 押した所へ動かない {a} {box()}', veil.count() == 0 and abs(box()[1] - a[1]) + abs(box()[0] - a[0]) > 20)
     marks = page.locator(f'{PANEL} .mp-c').evaluate_all("es=>es.map(e=>{const c=getComputedStyle(e,'::after');return parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth)+parseFloat(c.borderLeftWidth)+parseFloat(c.borderRightWidth)})")
     ok(f'{w} 四隅のつまみの印が足りない {marks}', len(marks) == 4 and min(marks) >= 4)
     drag('.mp-name', -3000, 3000)
@@ -84,7 +91,53 @@ def run(browser, w, h):
     opener.click()
     page.locator(f'{PANEL} [data-icon=reset]').click()
     ok(f'{w} 元に戻らない {first} {box()}', box() == first)
+    page.locator(f'{PANEL} [data-icon=expand]').click()
+    page.wait_for_timeout(400)
+    page.locator(f'{PANEL} [data-icon=shrink]').click()
+    page.wait_for_timeout(400)
+    ok(f'{w} 拡大して戻すと、元の場所に戻らない {first} {box()}', box() == first)
     ok(f'{w} 横にはみ出す', page.evaluate('document.documentElement.scrollWidth') <= w)
+
+
+def fallback(browser):
+    """ページをまたぐ動きが使えない所：予備の動きで、同じ向きが出る。木の関係（4段・平らなページ）も見る"""
+    page = browser.new_context(viewport=dict(width=390, height=800)).new_page()
+    page.on('pageerror', lambda e: fails.append(f'予備 JS エラー {e}'))
+    page.add_init_script("for(const t of['pagereveal','pageswap'])addEventListener(t,e=>{e.viewTransition?.skipTransition();Object.defineProperty(e,'viewTransition',{value:null})},true);const oa=Element.prototype.animate;window.LOG=[];Element.prototype.animate=function(...a){LOG.push(document.documentElement.dataset.nav+(this.className==='pn-ghost'?' 題':''));return oa.apply(this,a)}")
+    page.goto(URL.replace('neu-swiss-app', 'neu-swiss-pages'))
+    for sel, want in (('.doors a >> nth=0', ['down', 'down 題']), ('.doors a >> nth=1', ['down', 'down 題']), ('.pn-crumb a >> nth=1', ['up', 'up 題']), ('.pn-tabs a >> nth=2', ['next'])):
+        page.locator(sel).click()
+        page.wait_for_timeout(1000)
+        got = page.evaluate('[...new Set(LOG)].sort()')
+        ok(f'予備 {sel} は {want} のはずが {got}', got == want)
+        ok(f'予備 {sel} 印が残る', page.evaluate("!document.documentElement.dataset.nav&&!document.querySelector('.pn-ghost')"))
+    rel = page.evaluate("""async()=>{const src=await(await fetch('/plugins/page-nav/page-moves.js')).text();window.PAGE_NAV={root:'./',pages:['index.html','a/index.html','a/b/index.html','a/b/c.html','a/b/d.html','z/index.html','about.html']};new Function(src)();
+      return [['a/index.html','a/b/c.html'],['a/b/c.html','a/index.html'],['a/b/c.html','a/b/d.html'],['a/b/d.html','z/index.html'],['index.html','about.html'],['a/b/c.html','x.html']].map(p=>PageMoves.relation(...p))}""")
+    ok(f'木の関係が違う {rel}', rel == ['down', 'up', 'next', 'next', 'down', ''])
+    page.context.close()
+
+
+def picker(browser):
+    """選ぶ（plugins/picker）：10個は検索つきの一覧、3個はタブ。決めるまで値は変わらない"""
+    for w, h in ((390, 800), (1280, 860)):
+        page = browser.new_context(viewport=dict(width=w, height=h)).new_page()
+        page.on('pageerror', lambda e: fails.append(f'選ぶ JS エラー {e}'))
+        page.goto(URL.replace('templates/neu-swiss-app/index.html', 'spec/human/library/components/input.html'))
+        value = lambda: page.evaluate("document.querySelector('#pk-font').value")
+        before = value()
+        page.locator('#pk-font-pick').click()
+        page.keyboard.press('ArrowDown')
+        page.keyboard.press('Escape')
+        ok(f'{w} 選ぶ：やめたのに値が変わる', value() == before and page.locator('.pk-pop').count() == 0)
+        page.locator('#pk-font-pick').click()
+        page.keyboard.type('ＮＯＴＯ')
+        ok(f'{w} 選ぶ：全角で探せない', page.locator('.pk-list [role=option]:visible').count() == 1)
+        page.keyboard.press('Enter')
+        ok(f'{w} 選ぶ：Enter で決まらない {value()}', value() == 'Noto Sans JP')
+        ok(f'{w} 選ぶ：閉じたあとの場所が違う', page.evaluate('document.activeElement.id') == 'pk-font-pick')
+        page.locator('#pk-weight ~ .pk button[value="700"]').click()
+        ok(f'{w} 選ぶ：タブで決まらない', page.evaluate("document.querySelector('#pk-weight').value") == '700')
+        page.context.close()
 
 
 def pages(browser, w, h):
@@ -118,6 +171,8 @@ with sync_playwright() as pw:
     for size in ((390, 800), (820, 1180), (1280, 860)):
         run(b, *size)
         pages(b, *size)
+    fallback(b)
+    picker(b)
     b.close()
-print('\n'.join(fails) if fails else '動かせるパネル・ページの出発点：OK')
+print('\n'.join(fails) if fails else '動かせるパネル・ページの出発点・予備の動き・選ぶ：OK')
 sys.exit(bool(fails))

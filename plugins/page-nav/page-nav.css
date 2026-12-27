@@ -22,10 +22,10 @@ html{scroll-padding-top:128px}
 /* ===== ページの間の動き。関係（data-nav）は page-moves.js が決める ===== */
 @view-transition{navigation:auto}
 :root{--pn-time:420ms;--pn-ease:cubic-bezier(.3,.7,.2,1)}
-.pn-bar{view-transition-name:pn-bar}.neu-panel[data-movable]:not([hidden]){view-transition-name:pn-panel}
+.pn-bar{view-transition-name:pn-bar}.neu-panel[data-movable]{view-transition-class:pn-panel}
 ::view-transition{background:var(--pn-ground,var(--bg,var(--neu-bg)))}
 ::view-transition-group(*){animation-duration:var(--pn-time);animation-timing-function:var(--pn-ease)}
-::view-transition-group(title){z-index:3}::view-transition-group(pn-bar){z-index:5}::view-transition-group(pn-panel){z-index:6}
+::view-transition-group(title){z-index:3}::view-transition-group(pn-bar){z-index:5}::view-transition-group(*.pn-panel){z-index:6}
 ::view-transition-old(title),::view-transition-new(title){height:100%;width:auto;animation-duration:calc(var(--pn-time)*.6)}
 ::view-transition-old(root),::view-transition-new(root){animation:none var(--pn-time) var(--pn-ease) both;mix-blend-mode:normal;transform-origin:var(--pn-x,50vw) var(--pn-y,40vh)}
 :root[data-nav=down]::view-transition-old(root){animation-name:pn-near}:root[data-nav=down]::view-transition-new(root){animation-name:pn-grow}

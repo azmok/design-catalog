@@ -253,7 +253,7 @@ class Page:
         crumb = '<nav class="pn-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{HUMAN}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
         swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
         panel = (opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
-                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('', 'ふつう'), ('off', 'なし')], 'data-view'))
+                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view'))
         links = '\n'.join(f'<link rel="stylesheet" href="{self.to(f)}">' for f in (*sheets, f'{HUMAN}/assets/library.css', f'{HUMAN}/assets/library-palettes.css', f'{HUMAN}/assets/simulated-states.css'))
         return f"""<!doctype html>
 <!-- {NOTE} -->

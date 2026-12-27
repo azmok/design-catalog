@@ -1,7 +1,14 @@
 /* 動かせるパネル（クラやん claude-chat 2026-12-27）。UI の原則 UI12。並べ方と、つかむ所だけ。色と影は plugins/neu-kit の --neu-* を読む */
 .neu-panel.mp,.neu-work>.neu-panel.mp{display:flex;flex-direction:column;padding:0;overflow:visible}
 .mp-head{border-radius:18px;flex:none;display:flex;align-items:center;gap:7px;padding:12px 18px 8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-.mp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px}
+.mp-name{flex:1;min-width:0;min-height:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;border:0;border-radius:10px;background:none;color:inherit;font:700 14px/20px var(--neu-font);text-align:left;cursor:inherit;touch-action:none}
+/* 置く所を待っている間：名前がへこみ、パネルは薄くなって、下の画面が見える */
+.mp-name[aria-pressed=true]{color:var(--neu-acc);background:var(--neu-on);box-shadow:var(--neu-in)}
+.mp-wait{opacity:.42}
+.mp-wait .mp-body{pointer-events:none}
+.mp-veil{position:fixed;inset:0;z-index:45;min-height:0!important;background:color-mix(in srgb,var(--neu-lo) 22%,transparent)!important;cursor:crosshair;touch-action:none}
+.mp-veil i{position:absolute;opacity:0;border:2px dashed var(--neu-acc);border-radius:22px;pointer-events:none}
+.mp-veil p{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;margin:0;padding:6px 8px 6px 16px;border-radius:16px;background:var(--neu-bg);box-shadow:var(--neu-up);white-space:nowrap;font-weight:700}
 .mp-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 16px 18px}
 /* 四隅：大きさを変える。つまみの印は4つとも見せる */
 .mp-c{position:absolute;z-index:1;width:30px;height:30px;touch-action:none}
@@ -19,5 +26,5 @@
 .neu-work:not([data-panel-closed]):has(>.neu-panel.mp-on){padding-bottom:32px}
 .mp-drag,.mp-drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 .mp-fly{transition:left .25s ease-out,top .25s ease-out,width .25s ease-out,height .25s ease-out}
-@media(pointer:coarse){.mp-c{width:38px;height:38px}.mp-c[data-c^=n]{top:-16px}.mp-c[data-c^=s]{bottom:-16px}.mp-c[data-c$=w]{left:-16px}.mp-c[data-c$=e]{right:-16px}.mp-c[data-c^=n]::after{top:20px}.mp-c[data-c^=s]::after{bottom:20px}.mp-c[data-c$=w]::after{left:20px}.mp-c[data-c$=e]::after{right:20px}}
+@media(pointer:coarse){.mp-name{min-height:44px}.mp-c{width:38px;height:38px}.mp-c[data-c^=n]{top:-16px}.mp-c[data-c^=s]{bottom:-16px}.mp-c[data-c$=w]{left:-16px}.mp-c[data-c$=e]{right:-16px}.mp-c[data-c^=n]::after{top:20px}.mp-c[data-c^=s]::after{bottom:20px}.mp-c[data-c$=w]::after{left:20px}.mp-c[data-c$=e]::after{right:20px}}
 @media(prefers-reduced-motion:reduce){.mp-fly{transition:none}}

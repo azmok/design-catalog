@@ -1,5 +1,5 @@
 """Editorial Studio のニューモーフィズムの検査（クラやん 2026-12-23）。
-決まり（正本は plugins/neu-kit/neu.css）：出っ張り＝押せる／へこみ＝オン・選択中・押している間／平ら＝無効。入力欄＝下線（Neu Kit の .neu-input はへこみ。あずま 2026-12-27）。
+決まり（正本は plugins/neu-kit/neu.css）：出っ張り＝押せる／へこみ＝オン・選択中・押している間／平ら＝無効。入力欄＝へこみ（オンの線は付けない。あずま 2026-12-27）。
 全部の画面（Studio・記事・パネル・プロパティの7タブ・全画面）で、ボタンの状態（aria-*・checked）と影の向きを突き合わせる。
 
   python scripts/test_neu_states.py [撮影の置き場所]
@@ -30,9 +30,9 @@ JS = r'''([areas,skip])=>{
   let want,on=false;
   if(e.tagName==='SPAN'){const i=e.parentNode.querySelector('input[type=radio],input[type=checkbox]');if(!i||!e.closest('.device-set,.hero-seg'))continue;on=i.checked;want=on?'in':'up'}
   else if(e.tagName==='INPUT'){if(e.type==='radio'&&c.opacity!=='0'){on=e.checked;want=on?'in':'up'}
-    else if(['text','number'].includes(e.type)){if(e.closest('.fld'))continue;want=e.matches('.neu-input')?'in':'line'}else continue}
+    else if(['text','number'].includes(e.type)){if(e.closest('.fld'))continue;want='in';if(!e.closest('.bm')&&/gradient/.test(c.backgroundImage))bad.push((e.id||e.ariaLabel)+': 入力欄に、オンの線が付いている')}else continue}
   else if(e.tagName==='SELECT')want='up';
-  else{on=['aria-pressed','aria-selected','aria-expanded'].some(a=>e.getAttribute(a)==='true')||!!e.getAttribute('aria-current')||e.classList.contains('active');want=e.disabled?'flat':on?'in':'up'}
+  else{on=['aria-pressed','aria-selected','aria-expanded'].some(a=>e.getAttribute(a)==='true')||!!e.getAttribute('aria-current')||e.classList.contains('active');want=e.disabled||(!on&&e.matches('.mp-name'))?'flat':on?'in':'up'}
   n++;const got=dir(c.boxShadow),name=(e.id||e.getAttribute('aria-label')||e.textContent).trim().slice(0,30);
   if(got!==want)bad.push(`${name}: ${want} のはずが ${got}`);
   if(e.tagName==='SELECT'&&!/url/.test(c.backgroundImage))bad.push(`${name}: 選択欄の矢印が無い`);

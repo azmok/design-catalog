@@ -22,7 +22,7 @@
 ```
 
 - オンは `aria-pressed`・`aria-selected`・`aria-expanded`・`aria-current` で示す。見た目用のクラスを作らない。
-- 選ぶ物は、7つまで `<fieldset class="neu-opts">` のタブ。8つ以上は検索つきの一覧（部品はまだ無い）。`.neu-select` は前からある画面のために残してある。
+- 選ぶ物は、7つまで `<fieldset class="neu-opts">` のタブ。8つ以上は検索つきの一覧。どちらも `<select data-picker>` と書けば [picker](../picker/README.md) が自動で変える。`.neu-select` は前からある画面のために残してある。
 - 入力（`.neu-input`）はへこみ。絵を付けるときは `<label class="neu-field" data-icon="search">` で包む。
 - 絵の名前は `NeuKit.names`。足りない絵は `neu-kit.js` に足し、画面ごとに描かない。
 - 文字に使うのは `--neu-acc`（地との明暗差 4.5 以上）。`--neu-pop` は元の強い色で、図形と面だけに使う。

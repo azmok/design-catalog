@@ -33,8 +33,9 @@
 /* 入力・つまみ・選択欄（.neu-select は前からある画面のため。新しい画面では使わない） */
 .neu-select{appearance:none;-webkit-appearance:none;min-height:36px;padding:7px 26px 7px 12px;font:500 13px/20px var(--neu-font);color:var(--neu-ink);background:var(--neu-arrow) right 9px center/10px 6px no-repeat var(--neu-bg);border:0;border-radius:var(--neu-r);box-shadow:var(--neu-up-s);cursor:pointer;min-width:0}
 .neu-select:disabled{box-shadow:none;opacity:.45;cursor:not-allowed}
-.neu-input{min-height:36px;padding:7px 12px;font:500 14px/20px var(--neu-font);color:var(--neu-ink);background:color-mix(in srgb,var(--neu-lo) 24%,var(--neu-bg));border:0;border-radius:10px;box-shadow:inset 3px 3px 7px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);min-width:0}
+.neu-input{min-height:36px;padding:7px 12px;font:500 14px/20px var(--neu-font);color:var(--neu-ink);background:var(--neu-well);border:0;border-radius:10px;box-shadow:var(--neu-well-in);min-width:0}
 .neu-input::placeholder{color:var(--neu-ink);opacity:.78}
+.neu-input:disabled{background:none;box-shadow:none;opacity:.55;cursor:not-allowed}
 .neu-app .neu-input:focus{outline:2px solid var(--neu-acc);outline-offset:0}
 /* 絵つきの入力：<label class="neu-field" data-icon="search"><span class="neu-label">言葉</span><input class="neu-input"></label> */
 .neu-field{position:relative;display:grid;gap:6px;min-width:0}
@@ -51,5 +52,5 @@
 /* ダイアログ */
 .neu-dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border:0;border-radius:22px;background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up)}
 .neu-dialog::backdrop{background:rgb(0 0 0/.45)}
-@media(forced-colors:active){.neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])),.neu-input{outline:2px solid Highlight;outline-offset:-2px}}
+@media(forced-colors:active){.neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){outline:2px solid Highlight;outline-offset:-2px}.neu-input{outline:1px solid ButtonBorder;outline-offset:-1px}.neu-app .neu-input:focus{outline:3px solid Highlight;outline-offset:1px}.neu-input:disabled{outline-color:GrayText}}
 @media(prefers-reduced-motion:reduce){.neu-btn{transition:none}}
