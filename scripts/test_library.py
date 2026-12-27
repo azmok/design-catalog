@@ -212,7 +212,7 @@ def simulated(_):
     bad = []
     with sync_playwright() as pw:
         b = engine(pw)
-        for page, entry, base, kinds in (('components/actions.html', 'component.button', '.neu-btn', ('hover', 'active', 'focus')), ('components/input.html', 'component.input', '.neu-input', ('focus',)),
+        for page, entry, base, kinds in (('components/actions.html', 'component.button', '.neu-btn', ('hover', 'focus', 'active')), ('components/input.html', 'component.input', '.neu-input', ('focus',)),
                                          ('components/input.html', 'component.select', '.neu-select', ('focus',)), ('elements/forms.html', 'element.button', '.b', ('hover', 'focus')),
                                          ('elements/text.html', 'element.link', 'a', ('hover', 'focus')), ('elements/forms.html', 'element.text-field', 'input', ('focus',))):
             t = Tab(b, SIZES[2], page=page)
@@ -425,7 +425,7 @@ def moves(_):
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))  # file:// ではページをまたぐ動きが出ない
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}/{lib.HUMAN}/'
-    log = "addEventListener('pagereveal',e=>setTimeout(()=>{sessionStorage.moved=JSON.stringify([!!e.viewTransition&&!!document.documentElement.dataset.nav,document.documentElement.dataset.nav||'',document.querySelector('[data-vt]')?.textContent.replace('.','')||''])},0))"
+    log = "addEventListener('pagereveal',e=>setTimeout(()=>{sessionStorage.moved=JSON.stringify([!!e.viewTransition&&!!document.documentElement.dataset.nav,document.documentElement.dataset.nav||'',document.querySelector('[data-vt]')?.textContent.replace('.','')||'']);sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('library-nav')})},0))"
     steps = [('.lib-doors a[href^="elements"]', 'down', '要素'), ('.lib-list a >> nth=1', 'down', '見出し h2–h6'), ('.lib-tabs a >> nth=3', 'next', ''), ('.lib-tabs a >> nth=1', 'prev', ''),
              ('.lib-tabs a >> nth=3', 'next', ''), ('.lib-group h2 a >> nth=0', 'down', '操作'), ('.lib-crumb a >> nth=1', 'up', '操作'), ('.lib-tabs a >> nth=0', 'up', '部品')]
     bad = []
@@ -441,11 +441,16 @@ def moves(_):
             print(f'{ENGINE}：ページをまたぐ動き {"あり" if can else "なし（ふつうに切り替わる）"}')
             for sel, rel, title in steps:
                 page.locator(sel).click()
-                page.wait_for_timeout(900)
+                page.wait_for_timeout(300)
+                try:
+                    page.wait_for_function("document.readyState==='complete'&&!document.documentElement.dataset.nav&&!document.querySelector('[data-vt]')", timeout=5000)
+                except Exception:
+                    pass  # 下の「印が残っている」で落とす
+                page.wait_for_timeout(300)
                 got = json.loads(page.evaluate("sessionStorage.moved||'null'") or 'null')
                 want = [False, '', ''] if reduced else [True, rel, title]
                 if can and got != want:
-                    bad.append(('', f'動き{"（減らす設定）" if reduced else ""} {sel} ▸ {want} のはずが {got}'))
+                    bad.append(('', f'動き{"（減らす設定）" if reduced else ""} {sel} ▸ {want} のはずが {got}（{page.evaluate("sessionStorage.why")}）'))
                 left = page.evaluate("[document.documentElement.dataset.nav||'',document.querySelectorAll('[data-vt]').length]")
                 if left != ['', 0]:
                     bad.append(('', f'動きのあと、印が残っている {sel} {left}'))
@@ -494,10 +499,11 @@ def main():
     bad = [('', m) for m in static()]
     if '--static' not in sys.argv:
         jobs = [(looks, s, d, PAGES[k::2]) for s in SIZES for d in (False, True) for k in (0, 1)]
-        jobs += [(baseline, None), (simulated, None), (moves, None), (works, SIZES[0]), (works, SIZES[2]), *((templates, s) for s in SIZES)]
+        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), *((templates, s) for s in SIZES)]
         with ProcessPoolExecutor(min(4, os.cpu_count() or 2)) as pool:
             for r in [pool.submit(*j) for j in jobs]:
                 bad += r.result()
+        bad += moves(None)  # 混んでいると、ブラウザが動きを飛ばすことがあるので、ほかが終わってから1つだけで
     seen = list(dict.fromkeys(bad))
     for e, m in seen:
         print(f'✕ {e or "ページ全体"}：{m}')
