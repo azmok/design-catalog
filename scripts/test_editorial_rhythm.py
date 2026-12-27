@@ -100,6 +100,11 @@ def exercise(browser, app, width, height, dark, touch, old=None):
         page.wait_for_timeout(250)
         y=ev("firstBaseline(document.querySelector('.prose section>p'))")
         assert y is not None
+        # 行がどこで折れても測れる（「英単語＋空白」の後ろで折れると測れなかった。2026-12-27）
+        lost=ev("""()=>{const p=document.querySelector('.prose section>p'),out=[];
+            for(let w=260;w<=580;w+=4){p.style.width=w+'px';if(firstBaseline(p)===null)out.push(w)}
+            p.style.width='';return out}""")
+        assert not lost,('基準線を測れない幅',lost)
         field('origin',(y-3)%7)
         click('baseline')
         click('base')

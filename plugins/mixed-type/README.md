@@ -1,4 +1,4 @@
-# Mixed Type — あずまのデフォルトの文字設定（v2.0.0）
+# Mixed Type — あずまのデフォルトの文字設定（v2.1.0）
 
 作成：クラやん（claude-code）2026-12-26・ai-brains #007（あずま 2026-12-26 承認）
 
@@ -6,9 +6,9 @@
 
 | プリセット | 欧文 | 和文 | 記事エディターでの名前 |
 |---|---|---|---|
-| `azuma-default`（既定） | Roboto Mono | Zen Kaku Gothic New | Roboto＋Zen（`roboto-zen`） |
+| `azuma-default`（既定） | Roboto Mono | Zen Kaku Gothic New | Zen（`roboto-zen`） |
 
-2026-12-27（ai-brains #008）に、前の既定 JetBrains Mono＋Zen と「Atlas」をこの1つにまとめた。`jetbrains-zen` で保存した記事は、開くと `roboto-zen` になる（`legacyFaces`）。題（900）の欧文は、Roboto Mono に 800 以上が無いので 700。
+2026-12-27（ai-brains #008）に、前の既定 JetBrains Mono＋Zen と「Atlas」をこの1つにまとめた。`jetbrains-zen` で保存した記事は、開くと `roboto-zen` になる（`legacyFaces`）。同じ日に、書体プリセットを Zen と Noto の2つに統一したので（あずま）、`journal` と前の `zen`（欧文 Noto Sans JP）で保存した記事も `roboto-zen` で開く。題（900）の欧文は、Roboto Mono に 800 以上が無いので 700。
 
 ## 値を使う
 

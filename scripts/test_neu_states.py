@@ -148,7 +148,7 @@ def run(browser, w, h, dark):
     page.keyboard.press('ArrowUp')
     page.keyboard.press('Enter')
     try:
-        frame_face('journal')
+        frame_face('roboto-zen')
     except PlaywrightTimeout:
         fails.append(f'{tag} ▸ 書体の一覧がキーボードで選べない')
     face.click()
