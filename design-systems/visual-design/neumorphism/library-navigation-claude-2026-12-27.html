@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja" data-palette="riso-federal" data-toc="line" data-field="well" data-down="morph"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Library の移動と操作（検討用）</title>
+<meta name="claude:search" content="Design Library の移動・入力・絞り込み・画面遷移の見せ方を、切り替えながら比べる検討用の見本。上に凹凸のタブと平らな目次、右または下に見た目の調整がある。ニューモーフィズムとスイスデザイン。">
+<!-- 検討用の見本。クラやん（claude-chat）2026-12-27・design-catalog/018。Design Library の本体ではない。
+     中身の名前・説明・件数は spec/human/library/index.html から写した（2026-12-27 時点）。色と影は plugins/neu-kit。
+     動きの見本なので、端末の「動きの軽減」にかかわらず、押したときだけ動く（spec/ai/motion-demo-spec.md）。自動では動かない -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../plugins/neu-kit/parts.css">
+<style>
+:root{--t:420ms;--fs:15px;--ease:cubic-bezier(.3,.7,.2,1)}
+html{scroll-padding-top:150px}
+body{overflow-x:clip}
+button{-webkit-tap-highlight-color:transparent}
+/* 上の2段：段のタブ（凹凸）と、このページの目次（平ら） */
+.top{position:sticky;top:8px;z-index:20;margin:8px;padding:10px 12px 0;border-radius:20px;background:var(--neu-bg);box-shadow:var(--neu-up);view-transition-name:top}
+.levels{display:flex;gap:7px}
+.levels .neu-btn{text-decoration:none;padding-inline:clamp(6px,2.4vw,18px);white-space:nowrap}
+.levels .neu-btn:last-child{margin-left:auto;padding-inline:7px}
+/* 選択中はへこんだまま。Neu Kit は、重ねる・押すと出っ張りに戻る不具合があるので、ここで先に直した形を見せる */
+.neu-app .neu-btn[aria-current],.neu-app .neu-btn[aria-pressed=true],.neu-app .neu-btn[aria-expanded=true]{background:var(--neu-on);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
+.neu-app .neu-btn:active:active:active{box-shadow:var(--neu-in)}
+.toc{position:relative;display:flex;gap:4px;margin-top:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.toc::-webkit-scrollbar{display:none}
+.toc a{position:relative;z-index:1;flex:none;display:grid;align-items:center;min-height:44px;padding:0 12px;color:var(--neu-mute);font-size:13px;text-decoration:none;white-space:nowrap;transition:color .25s}
+.toc a[aria-current]{color:var(--neu-acc);font-weight:700}
+.toc i{position:absolute;left:0;top:0;height:100%;width:0;pointer-events:none;transition:transform .32s var(--ease),width .32s var(--ease)}
+.toc i::before{content:"";position:absolute;background:var(--neu-acc)}
+[data-toc=line] .toc i::before{left:12px;right:12px;bottom:3px;height:3px;border-radius:2px}
+[data-toc=pill] .toc i::before{inset:7px 0;border-radius:99px}
+[data-toc=pill] .toc a[aria-current]{color:var(--neu-bg)}
+/* 紙面 */
+.page{view-transition-name:page;min-width:0;padding:20px clamp(16px,4vw,40px) 40vh;background:var(--neu-paper);color:var(--neu-text);border-radius:4px;box-shadow:var(--sh-2);font-size:var(--fs);line-height:1.8}
+.page[data-depth="1"]{border-top:4px solid var(--neu-acc)}
+.crumb{display:flex;flex-wrap:wrap;gap:0 6px;font-size:13px;line-height:21px;min-height:24px}
+.crumb a,.page li a,.door,.more{color:inherit;text-underline-offset:4px}
+.page h1{width:fit-content;margin:6px 0 4px;font-size:calc(var(--fs)*2.27);line-height:1.24;font-weight:700;letter-spacing:-.03em}
+.page h2{margin:44px 0 6px;padding-top:10px;border-top:2px solid;font-size:calc(var(--fs)*1.34);line-height:1.4;letter-spacing:-.02em}
+.page p{margin:0 0 10px;max-width:38em}
+.page ul{list-style:none;margin:0;padding:0}
+.page li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.page li small{grid-column:1/-1;font-size:13px;line-height:21px}
+.page li em{font-style:normal;font-size:13px}
+.page li a{font-weight:700}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:14px}
+.door{display:grid;align-content:space-between;min-height:104px;padding:14px;background:color-mix(in srgb,var(--neu-text) 7%,var(--neu-paper));box-shadow:var(--sh-1);text-decoration:none}
+.door b{width:fit-content;font-size:calc(var(--fs)*1.34);line-height:1.4;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.door small{font-size:13px;line-height:21px}
+.more{display:inline-grid;align-items:center;min-height:44px;font-weight:700}
+.spot{display:grid;place-items:center;min-height:190px;padding:16px;border:1px dashed;font-size:13px;opacity:.75}
+/* 探す：入力はへこみ（色・下の線なし）、選ぶ物は出っ張り */
+.find{margin:14px 0;padding:16px;border-radius:22px;background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up);display:grid;gap:14px}
+.field{position:relative;display:block}
+.field svg{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--neu-mute);stroke-width:1.8;stroke-linecap:round}
+.field input{width:100%;min-height:48px;padding:10px 14px 10px 44px;border:0;border-radius:10px;background:color-mix(in srgb,var(--neu-lo) 24%,var(--neu-bg));color:var(--neu-ink);font:500 16px/24px var(--neu-font);box-shadow:inset 3px 3px 7px var(--neu-lo),inset -2px -2px 5px var(--neu-hi)}
+.field input::placeholder{color:var(--neu-mute);opacity:1}
+.neu-app .field input:focus{outline:2px solid var(--neu-acc);outline-offset:0}
+[data-field=both] .field input{box-shadow:inset 3px 3px 7px var(--neu-lo),inset -2px -2px 5px var(--neu-hi),inset 0 -2px 0 var(--neu-mute)}
+[data-field=line] .field input{background:none;border-radius:3px 3px 0 0;box-shadow:var(--neu-line)}
+fieldset{margin:0;padding:0;border:0;min-width:0}legend{padding:0;margin-bottom:6px;font-size:12px;line-height:18px;color:var(--neu-mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts .neu-btn small{font-size:11px;font-weight:400}
+.hit{font-size:13px;line-height:21px;margin:0}
+.neu-panel fieldset+fieldset{margin-top:14px}
+.neu-panel h2{margin:0 0 10px;font-size:14px}
+.sw{width:16px;height:16px;border-radius:3px;background:linear-gradient(90deg,var(--a) 50%,var(--b) 0)}
+.neu-work>.neu-panel{top:138px;max-height:calc(100dvh - 150px);view-transition-name:panel}
+@media(max-width:820px){.neu-work>.neu-panel{top:auto;max-height:56dvh}.page h2{margin-top:36px}}
+/* 移動の動き。前面の道具は動かさず、紙面だけを動かす */
+::view-transition-group(*){animation-duration:var(--t);animation-timing-function:var(--ease)}
+::view-transition-group(top){z-index:5}::view-transition-group(panel){z-index:6}::view-transition-group(title){z-index:3}
+::view-transition-old(root),::view-transition-new(root),::view-transition-old(top),::view-transition-new(top){animation-duration:calc(var(--t)*.6)}
+::view-transition-old(page),::view-transition-new(page){animation:none var(--t) var(--ease) both;height:auto;width:100%}
+::view-transition-old(title),::view-transition-new(title){height:100%;width:auto}
+[data-nav=side-next]::view-transition-old(page){animation-name:outL}[data-nav=side-next]::view-transition-new(page){animation-name:inR}
+[data-nav=side-prev]::view-transition-old(page){animation-name:outR}[data-nav=side-prev]::view-transition-new(page){animation-name:inL}
+[data-nav=down]::view-transition-old(page){animation-name:zoomOutBig}[data-nav=down]::view-transition-new(page){animation-name:zoomInSmall}
+[data-nav=up]::view-transition-old(page){animation-name:shrinkAway}[data-nav=up]::view-transition-new(page){animation-name:settle}
+[data-nav]::view-transition-image-pair(page){isolation:isolate;transform-origin:var(--ox,50%) var(--oy,30%)}
+[data-nav=down]::view-transition-old(page),[data-nav=down]::view-transition-new(page),[data-nav=up]::view-transition-old(page),[data-nav=up]::view-transition-new(page){transform-origin:var(--ox,50%) var(--oy,200px)}
+@keyframes outL{to{transform:translateX(-100%);opacity:.3}}@keyframes inR{from{transform:translateX(100%)}}
+@keyframes outR{to{transform:translateX(100%);opacity:.3}}@keyframes inL{from{transform:translateX(-100%)}}
+@keyframes zoomOutBig{to{transform:scale(1.35);opacity:0}}@keyframes zoomInSmall{from{transform:scale(.72);opacity:0}}
+@keyframes shrinkAway{to{transform:scale(.72);opacity:0}}@keyframes settle{from{transform:scale(1.35);opacity:0}}
+@media(forced-colors:active){.neu-btn[aria-current],.toc a[aria-current]{outline:2px solid Highlight;outline-offset:-2px}}
+</style>
+</head>
+<body class="neu-app">
+<header class="top"><nav class="levels" aria-label="段"></nav><nav class="toc" aria-label="このページの目次"></nav></header>
+<div class="neu-work"><main class="page" id="page"></main>
+<aside class="neu-panel" id="tools" aria-label="見た目の調整"><h2>見た目の調整</h2><div id="ctl"></div></aside></div>
+<script src="../../../plugins/neu-kit/neu-kit.js"></script>
+<script>
+const DATA={"levels":[{"id":"foundations","t":"基礎","lead":"文字・余白・影・色の決まり"},{"id":"elements","t":"要素","lead":"HTML のタグと、そのままの入力"},{"id":"components","t":"部品","lead":"くり返し使う、操作と紙面のまとまり"},{"id":"compositions","t":"構成と型","lead":"部品を組み合わせた場面と、ページの型"}],"groups":[{"id":"elements/text","t":"文字と構造","up":"elements"},{"id":"elements/lists","t":"リスト","up":"elements"},{"id":"elements/quote-code","t":"引用とコード","up":"elements"},{"id":"elements/tables","t":"表","up":"elements"},{"id":"elements/media","t":"図・動画・開閉","up":"elements"},{"id":"elements/forms","t":"フォーム","up":"elements"},{"id":"components/actions","t":"操作","up":"components"},{"id":"components/input","t":"入力と選択","up":"components"},{"id":"components/containers","t":"入れ物","up":"components"},{"id":"components/overlay","t":"重ねる・知らせる","up":"components"},{"id":"components/navigation","t":"移動と開閉","up":"components"},{"id":"components/content","t":"紙面の部品","up":"components"}],"items":[{"id":"element-h1","lv":"elements","g":"elements/text","t":"ページの題","d":"1ページに1つ。何のページかを一言で言う","s":"element.h1 h1 1ページに1つ。何のページかを一言で言う","impl":"implemented"},{"id":"element-headings","lv":"elements","g":"elements/text","t":"見出し h2–h6","d":"節の始まりと、中身の深さを示す","s":"element.headings h2–h6 節の始まりと、中身の深さを示す","impl":"implemented"},{"id":"element-paragraph","lv":"elements","g":"elements/text","t":"段落","d":"本文と、最初の要約（.lead）","s":"element.paragraph p 本文と、最初の要約（.lead）","impl":"implemented"},{"id":"element-emphasis","lv":"elements","g":"elements/text","t":"強調と印","d":"文の中で、重み・変更・補足を区別する","s":"element.emphasis strong, em, b, i, mark, small, s, del, ins, u 文の中で、重み・変更・補足を区別する","impl":"implemented"},{"id":"element-inline-text","lv":"elements","g":"elements/text","t":"文中の小さい要素","d":"用語・略語・日時・添え字・ふりがなを正しく書く","s":"element.inline-text q, cite, dfn, abbr, time, data, sub, sup, ruby, bdi, bdo 用語・略語・日時・添え字・ふりがなを正しく書く","impl":"implemented"},{"id":"element-link","lv":"elements","g":"elements/text","t":"リンク","d":"別のページや節へ移る","s":"element.link a[href] 別のページや節へ移る","impl":"implemented"},{"id":"element-sectioning","lv":"elements","g":"elements/text","t":"ページの骨組み","d":"読み上げや目次が使う、区画の意味","s":"element.sectioning header, nav, main, article, section, aside, footer 読み上げや目次が使う、区画の意味","impl":"implemented"},{"id":"element-hr","lv":"elements","g":"elements/text","t":"話題の区切り","d":"見出しを立てるほどでない話題の変わり目","s":"element.hr hr 見出しを立てるほどでない話題の変わり目","impl":"implemented"},{"id":"element-ul","lv":"elements","g":"elements/lists","t":"箇条書き","d":"順番に意味が無い並び","s":"element.ul ul > li 順番に意味が無い並び","impl":"implemented"},{"id":"element-ol","lv":"elements","g":"elements/lists","t":"番号つきの手順","d":"順番に意味がある並び","s":"element.ol ol > li 順番に意味がある並び","impl":"implemented"},{"id":"element-dl","lv":"elements","g":"elements/lists","t":"名前と中身の組","d":"用語と説明、項目名と値","s":"element.dl dl > dt + dd 用語と説明、項目名と値","impl":"implemented"},{"id":"element-quote","lv":"elements","g":"elements/quote-code","t":"引用","d":"ほかの人の言葉を、出典と一緒に置く","s":"element.quote blockquote, q, cite ほかの人の言葉を、出典と一緒に置く","impl":"implemented"},{"id":"element-code-inline","lv":"elements","g":"elements/quote-code","t":"文中のコード","d":"コード・キー・出力・変数","s":"element.code-inline code, kbd, samp, var コード・キー・出力・変数","impl":"implemented"},{"id":"element-code-block","lv":"elements","g":"elements/quote-code","t":"コードのかたまり","d":"写して使うコード・整形済みの文字","s":"element.code-block pre > code 写して使うコード・整形済みの文字","impl":"implemented"},{"id":"element-table","lv":"elements","g":"elements/tables","t":"表","d":"同じ項目で比べる","s":"element.table table, caption, colgroup, thead, tbody, tfoot, th[scope], td 同じ項目で比べる","impl":"implemented"},{"id":"element-figure","lv":"elements","g":"elements/media","t":"図と説明","d":"図・写真・グラフに、短い説明を付ける","s":"element.figure figure > figcaption 図・写真・グラフに、短い説明を付ける","impl":"implemented"},{"id":"element-img","lv":"elements","g":"elements/media","t":"画像","d":"写真や絵を1枚置く","s":"element.img img[alt] 写真や絵を1枚置く","impl":"implemented"},{"id":"element-av","lv":"elements","g":"elements/media","t":"動画と音声","d":"再生の道具つきで置く","s":"element.av video[controls], audio[controls] 再生の道具つきで置く","impl":"implemented"},{"id":"element-details","lv":"elements","g":"elements/media","t":"折りたたみ","d":"要る人だけが開く補足","s":"element.details details > summary 要る人だけが開く補足","impl":"implemented"},{"id":"element-dialog","lv":"elements","g":"elements/media","t":"ダイアログ","d":"続ける前に、答えが要るとき","s":"element.dialog dialog 続ける前に、答えが要るとき","impl":"implemented"},{"id":"element-text-field","lv":"elements","g":"elements/forms","t":"1行の入力","d":"名前・メール・検索語・パスワード","s":"element.text-field label + input 名前・メール・検索語・パスワード","impl":"implemented"},{"id":"element-number","lv":"elements","g":"elements/forms","t":"数の入力","d":"数を打つか、± で1つずつ変える","s":"element.number input[type=number] 数を打つか、± で1つずつ変える","impl":"implemented"},{"id":"element-textarea","lv":"elements","g":"elements/forms","t":"長い文の入力","d":"2行以上の文","s":"element.textarea textarea 2行以上の文","impl":"implemented"},{"id":"element-select","lv":"elements","g":"elements/forms","t":"一覧から選ぶ","d":"4つ以上から1つ選ぶ","s":"element.select select > option, optgroup 4つ以上から1つ選ぶ","impl":"implemented"},{"id":"element-checkbox","lv":"elements","g":"elements/forms","t":"チェック","d":"それぞれを、選ぶ・選ばない","s":"element.checkbox input[type=checkbox] それぞれを、選ぶ・選ばない","impl":"implemented"},{"id":"element-radio","lv":"elements","g":"elements/forms","t":"1つだけ選ぶ","d":"2〜4個を見比べて1つ選ぶ","s":"element.radio input[type=radio] 2〜4個を見比べて1つ選ぶ","impl":"implemented"},{"id":"element-range","lv":"elements","g":"elements/forms","t":"範囲のつまみ","d":"だいたいの量を、動かして決める","s":"element.range input[type=range] だいたいの量を、動かして決める","impl":"implemented"},{"id":"element-other-inputs","lv":"elements","g":"elements/forms","t":"日付・色・ファイル","d":"OS の道具を開いて入れる","s":"element.other-inputs input[type=date], input[type=color], input[type=file] OS の道具を開いて入れる","impl":"implemented"},{"id":"element-button","lv":"elements","g":"elements/forms","t":"ボタン","d":"その場で何かを実行する","s":"element.button button その場で何かを実行する","impl":"implemented"},{"id":"element-fieldset","lv":"elements","g":"elements/forms","t":"入力のまとまり","d":"関係する入力を、1つの問いにまとめる","s":"element.fieldset fieldset > legend 関係する入力を、1つの問いにまとめる","impl":"implemented"},{"id":"element-progress","lv":"elements","g":"elements/forms","t":"進み具合","d":"終わりのある作業が、どこまで進んだか","s":"element.progress progress 終わりのある作業が、どこまで進んだか","impl":"implemented"},{"id":"element-meter","lv":"elements","g":"elements/forms","t":"量の目盛り","d":"決まった範囲の中の、今の量","s":"element.meter meter 決まった範囲の中の、今の量","impl":"implemented"},{"id":"element-output","lv":"elements","g":"elements/forms","t":"計算の結果","d":"操作の結果の値を、その場に出す","s":"element.output output 操作の結果の値を、その場に出す","impl":"implemented"},{"id":"component-button","lv":"components","g":"components/actions","t":"ボタン","d":"1回だけの操作。押すと、その場で何かが起きる","s":"component.button button.neu-btn 1回だけの操作。押すと、その場で何かが起きる","impl":"implemented"},{"id":"component-toggle","lv":"components","g":"components/actions","t":"切り替えボタン","d":"オンとオフを、押すたびに入れ替える","s":"component.toggle button.neu-btn[aria-pressed] オンとオフを、押すたびに入れ替える","impl":"implemented"},{"id":"component-icon","lv":"components","g":"components/actions","t":"操作の絵","d":"同じ操作に、どの画面でも同じ絵","s":"component.icon [data-icon] 同じ操作に、どの画面でも同じ絵","impl":"implemented"},{"id":"component-panel-toggle","lv":"components","g":"components/actions","t":"パネルの開閉","d":"設定のパネルを出し入れする","s":"component.panel-toggle button[data-neu-panel][aria-expanded] 設定のパネルを出し入れする","impl":"implemented"},{"id":"component-input","lv":"components","g":"components/input","t":"1行の入力","d":"名前や数を打つ","s":"component.input input.neu-input 名前や数を打つ","impl":"implemented"},{"id":"component-select","lv":"components","g":"components/input","t":"選択欄","d":"一覧から1つ選ぶ","s":"component.select select.neu-select 一覧から1つ選ぶ","impl":"implemented"},{"id":"component-range","lv":"components","g":"components/input","t":"つまみ","d":"だいたいの量を、動かして決める","s":"component.range input[type=range].neu-range だいたいの量を、動かして決める","impl":"partial"},{"id":"component-textarea","lv":"components","g":"components/input","t":"長い文の入力","d":"2行以上の文を打つ","s":"component.textarea textarea 2行以上の文を打つ","impl":"planned"},{"id":"component-checkbox","lv":"components","g":"components/input","t":"チェック","d":"それぞれを、選ぶ・選ばない","s":"component.checkbox input[type=checkbox] それぞれを、選ぶ・選ばない","impl":"planned"},{"id":"component-radio","lv":"components","g":"components/input","t":"1つだけ選ぶ","d":"2〜4個を見比べて1つ選ぶ","s":"component.radio input[type=radio] 2〜4個を見比べて1つ選ぶ","impl":"planned"},{"id":"component-switch","lv":"components","g":"components/input","t":"スイッチ","d":"設定を、その場でオン・オフ","s":"component.switch input[type=checkbox][role=switch] 設定を、その場でオン・オフ","impl":"planned"},{"id":"component-bar","lv":"components","g":"components/containers","t":"上のバー","d":"画面の名前と、いつも使う操作","s":"component.bar header.neu-bar 画面の名前と、いつも使う操作","impl":"implemented"},{"id":"component-panel","lv":"components","g":"components/containers","t":"道具のパネル","d":"設定や道具をまとめて置く、浮いた面","s":"component.panel aside.neu-panel 設定や道具をまとめて置く、浮いた面","impl":"implemented"},{"id":"component-sheet","lv":"components","g":"components/containers","t":"紙面","d":"中身を載せる、大きな紙","s":"component.sheet .neu-sheet 中身を載せる、大きな紙","impl":"implemented"},{"id":"component-card","lv":"components","g":"components/containers","t":"カード","d":"中身を小さなまとまりで見せる","s":"component.card .neu-card 中身を小さなまとまりで見せる","impl":"implemented"},{"id":"component-dialog","lv":"components","g":"components/overlay","t":"ダイアログ","d":"続ける前に、答えが要るとき","s":"component.dialog dialog.neu-dialog 続ける前に、答えが要るとき","impl":"implemented"},{"id":"component-tooltip","lv":"components","g":"components/overlay","t":"吹き出し","d":"絵の名前を、近くに出す","s":"component.tooltip [popover] 絵の名前を、近くに出す","impl":"planned"},{"id":"component-toast","lv":"components","g":"components/overlay","t":"短い知らせ","d":"終わったことを、少しの間だけ知らせる","s":"component.toast [role=status] 終わったことを、少しの間だけ知らせる","impl":"planned"},{"id":"component-progress","lv":"components","g":"components/overlay","t":"進み具合","d":"終わりのある作業の、今の位置","s":"component.progress progress 終わりのある作業の、今の位置","impl":"planned"},{"id":"component-toc","lv":"components","g":"components/navigation","t":"目次","d":"長いページの中の、節への入口","s":"component.toc nav.toc 長いページの中の、節への入口","impl":"partial"},{"id":"component-tabs","lv":"components","g":"components/navigation","t":"タブ","d":"同じ場所の中身を、入れ替えて見る","s":"component.tabs [role=tablist] > [role=tab].neu-btn 同じ場所の中身を、入れ替えて見る","impl":"partial"},{"id":"component-accordion","lv":"components","g":"components/navigation","t":"折りたたみ","d":"道具の面の中で、設定の組を開閉する","s":"component.accordion details 道具の面の中で、設定の組を開閉する","impl":"planned"},{"id":"component-menu","lv":"components","g":"components/navigation","t":"メニュー","d":"操作の一覧を、押して開く","s":"component.menu [popover] button 操作の一覧を、押して開く","impl":"planned"},{"id":"component-hero","lv":"components","g":"components/content","t":"題の帯","d":"ページの題・副題を、主色の面に置く","s":"component.hero header.hero ページの題・副題を、主色の面に置く","impl":"implemented"},{"id":"component-table","lv":"components","g":"components/content","t":"幅に合う表","d":"狭い画面でも、横に送るか折り返して読める表","s":"component.table .tbl > table 狭い画面でも、横に送るか折り返して読める表","impl":"implemented"},{"id":"component-sidenote","lv":"components","g":"components/content","t":"わき注","d":"本文の横に置く、小さい補足","s":"component.sidenote aside.note 本文の横に置く、小さい補足","impl":"implemented"},{"id":"composition-search-filter","lv":"compositions","g":"","t":"検索と絞り込み","d":"並んだ項目から、探している物を見つける","s":"composition.search-filter search 並んだ項目から、探している物を見つける","impl":"implemented"},{"id":"template-neu-swiss-app","lv":"compositions","g":"","t":"アプリの出発点","d":"新しいアプリは、これを写して始める","s":"template.neu-swiss-app — 新しいアプリは、これを写して始める","impl":"implemented"},{"id":"template-swiss-page","lv":"compositions","g":"","t":"比較表のページ","d":"スイスの土台だけで組んだ、読み物と表","s":"template.swiss-page — スイスの土台だけで組んだ、読み物と表","impl":"implemented"},{"id":"template-swiss-layouts","lv":"compositions","g":"","t":"ページの組み方6種","d":"記事・大余白・モジュール・巨大文字・左右分割・索引カード","s":"template.swiss-layouts — 記事・大余白・モジュール・巨大文字・左右分割・索引カード","impl":"implemented"},{"id":"template-development-plan","lv":"compositions","g":"","t":"開発計画","d":"1つの計画の工程・担当・残り","s":"template.development-plan — 1つの計画の工程・担当・残り","impl":"implemented"},{"id":"template-project-map","lv":"compositions","g":"","t":"プロジェクトマップ","d":"いくつもの案件の進み具合","s":"template.project-map — いくつもの案件の進み具合","impl":"implemented"},{"id":"template-intelligent-report","lv":"compositions","g":"","t":"報告","d":"作業の結果を、結論から見せる","s":"template.intelligent-report — 作業の結果を、結論から見せる","impl":"partial"},{"id":"template-type-grid-lab","lv":"compositions","g":"","t":"文字とグリッドの実験","d":"行の長さと段を、動かして比べる","s":"template.type-grid-lab — 行の長さと段を、動かして比べる","impl":"implemented"},{"id":"foundation-typography","lv":"foundations","g":"","t":"文字","d":"書体・大きさ・行の高さを、19の役割から選ぶ","s":"foundation.typography — 書体・大きさ・行の高さを、19の役割から選ぶ","impl":"implemented"},{"id":"foundation-color","lv":"foundations","g":"","t":"色","d":"スイスの6配色から、内容で選ぶ","s":"foundation.color — スイスの6配色から、内容で選ぶ","impl":"implemented"},{"id":"foundation-layout","lv":"foundations","g":"","t":"余白とグリッド","d":"12段（スマホ4段）。縦は行の高さの倍数","s":"foundation.layout — 12段（スマホ4段）。縦は行の高さの倍数","impl":"implemented"},{"id":"foundation-elevation","lv":"foundations","g":"","t":"影","d":"紙・図・主役の3段。押せる物の影とは別","s":"foundation.elevation — 紙・図・主役の3段。押せる物の影とは別","impl":"implemented"},{"id":"foundation-icons","lv":"foundations","g":"","t":"絵","d":"操作の絵 24個","s":"foundation.icons — 操作の絵 24個","impl":"implemented"},{"id":"foundation-shape","lv":"foundations","g":"","t":"形","d":"道具は角が丸い。紙は角がほぼ立つ","s":"foundation.shape — 道具は角が丸い。紙は角がほぼ立つ","impl":"partial"},{"id":"foundation-interaction","lv":"foundations","g":"","t":"操作の原則","d":"押せる物・今の状態が、触る前に分かる","s":"foundation.interaction — 押せる物・今の状態が、触る前に分かる","impl":"implemented"},{"id":"foundation-motion","lv":"foundations","g":"","t":"動き","d":"押した時の影だけ 0.15 秒。軽減の設定では止める","s":"foundation.motion — 押した時の影だけ 0.15 秒。軽減の設定では止める","impl":"partial"},{"id":"foundation-responsive","lv":"foundations","g":"","t":"画面の幅","d":"700・820・1100px で組み方が変わる","s":"foundation.responsive — 700・820・1100px で組み方が変わる","impl":"implemented"}],"palettes":[["riso-federal","Riso Federal","#2F4472","#F15060"],["teal-fluoro","Teal Fluoro","#004F54","#FF48B0"],["emerald-coral","Emerald Coral","#0B4D3C","#FF6F5E"],["bordeaux-cornflower","Bordeaux Cornflower","#5A1F3D","#62A8E5"],["mono-bleu","Mono Bleu","#24288A","#5A5FD6"],["editorial","Editorial","#111111","#FF5B04"],["","中立","#2F3746","#4650C4"]]};
+(function(){'use strict';
+const root=document.documentElement,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMPL={implemented:'● あり',partial:'△ 一部',planned:'○ まだ'};
+const {levels,groups,items}=DATA,LV=Object.fromEntries(levels.map(l=>[l.id,l]));
+/* ページの木：入口 → 段 → 種類 */
+const P={index:{t:'Design Library',up:null}};
+levels.forEach((l,i)=>P[l.id]={t:l.t,up:'index',n:i,lead:l.lead});
+groups.forEach((g,i)=>P[g.id]={t:g.t,up:g.up,n:i});
+const path=k=>{const a=[];for(;k;k=P[k].up)a.unshift(k);return a};
+const li=(x,open)=>`<li><span>${open?`<a href="#${x.g||x.lv}" data-go="${x.g||x.lv}" data-at="${x.id}">${esc(x.t)}</a>`:`<b>${esc(x.t)}</b>`}</span><em>${IMPL[x.impl]}</em><small>${esc(x.d)}</small></li>`;
+let cur='index',Q={q:'',lv:'',impl:''};
+function render(k){
+  const p=P[k],a=path(k),page=$('#page');let h='',secs=[];
+  page.dataset.depth=a.length-1;
+  h+=`<nav class="crumb" aria-label="いまの場所">${a.slice(0,-1).map(x=>`<a href="#${x}" data-go="${x}">${x==='index'?'入口':esc(P[x].t)}</a><span aria-hidden="true">›</span>`).join('')}</nav><h1 tabindex="-1">${esc(p.t)}</h1>`;
+  const sec=(id,t,body)=>{secs.push([id,t]);h+=`<section id="s-${id}"><h2>${esc(t)}</h2>${body}</section>`};
+  if(k==='index'){
+    h+='<p>実物を見て、そのまま使う</p>';
+    sec('doors','段を選ぶ',`<div class="doors">${levels.map(l=>`<a class="door" href="#${l.id}" data-go="${l.id}"><b>${l.t}</b><small>${l.lead}</small></a>`).join('')}</div>`);
+    sec('find','探す','<div class="find" id="find"></div><p class="hit" role="status"></p><ul id="hits"></ul>');
+    sec('state','いまの状態',`<ul>${levels.map(l=>{const n=items.filter(x=>x.lv===l.id);return `<li><b>${l.t}</b><em>${Object.keys(IMPL).map(i=>IMPL[i]+' '+n.filter(x=>x.impl===i).length).join('　')}</em></li>`}).join('')}</ul>`);
+  }else if(LV[k]){
+    h+=`<p>${p.lead}</p>`;const gs=groups.filter(g=>g.up===k);
+    if(gs.length)gs.forEach(g=>sec(g.id.replace('/','-'),g.t,`<a class="more" href="#${g.id}" data-go="${g.id}">${esc(g.t)}を開く</a><ul>${items.filter(x=>x.g===g.id).map(x=>li(x,1)).join('')}</ul>`));
+    else items.filter(x=>x.lv===k).forEach(x=>sec(x.id,x.t,`<p>${esc(x.d)}</p><div class="spot">実物の見本が入る所</div>`));
+  }else items.filter(x=>x.g===k).forEach(x=>sec(x.id,x.t,`<p>${esc(x.d)}</p><p>${IMPL[x.impl]}</p><div class="spot">実物の見本が入る所</div>`));
+  page.innerHTML=h;
+  const top=a[1]||'index';
+  $('.levels').innerHTML=[['index','入口'],...levels.map(l=>[l.id,l.t])].map(([id,t])=>`<a class="neu-btn" href="#${id}" data-go="${id}"${id===top?` aria-current="${id===k?'page':'true'}"`:''}>${t}</a>`).join('')+setBtn;
+  wireSet();
+  $('.toc').innerHTML='<i></i>'+secs.map(([id,t])=>`<a href="#s-${id}" data-sec="s-${id}">${esc(t)}</a>`).join('');
+  $('.toc').scrollLeft=0;if(k==='index')find();
+}
+/* 設定のボタン（紙面の右、狭い画面では下から出す） */
+const setBtn='<button type="button" class="neu-btn" id="set" data-icon="settings" aria-label="見た目の調整" aria-controls="tools"></button>';
+let open=matchMedia('(min-width:821px)').matches;
+function wireSet(){const b=$('#set');NeuKit.mount($('.levels'));const f=()=>{$('#tools').hidden=!open;b.setAttribute('aria-expanded',open);$('.neu-work').toggleAttribute('data-panel-closed',!open)};f();b.onclick=()=>{open=!open;f();spy()}}
+/* 探す */
+function tabs(name,label,opts,val){return `<fieldset data-f="${name}"><legend>${label}</legend><div class="opts">${opts.map(([v,t,x])=>`<button type="button" class="neu-btn" data-v="${v}" aria-pressed="${v===val}">${x||''}${t}</button>`).join('')}</div></fieldset>`}
+function find(){
+  $('#find').innerHTML='<label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="名前・タグで探す" placeholder="名前・タグで探す"></label>'
+   +tabs('lv','段',[['','すべて'],...levels.map(l=>[l.id,l.t])],Q.lv)+tabs('impl','実装',[['','すべて'],['implemented','あり'],['partial','一部'],['planned','まだ']],Q.impl);
+  const inp=$('.field input');inp.value=Q.q;inp.oninput=()=>{Q.q=inp.value;list()};
+  $$('#find .neu-btn').forEach(b=>b.onclick=()=>{const f=b.closest('fieldset');Q[f.dataset.f]=b.dataset.v;$$('.neu-btn',f).forEach(x=>x.setAttribute('aria-pressed',x===b));list()});list()}
+function list(){const q=Q.q.trim().toLowerCase(),r=items.filter(x=>(!Q.lv||x.lv===Q.lv)&&(!Q.impl||x.impl===Q.impl)&&(!q||(x.t+x.s+x.d).toLowerCase().includes(q)));
+  $('.hit').textContent=r.length?`${r.length} 件`:'見つからない。言葉を短くするか「すべて」に戻す';$('#hits').innerHTML=r.map(x=>li(x,1)).join('');spy()}
+/* 目次：見出しが来たら印が移る */
+let last;
+function spy(){const as=$$('.toc a');if(!as.length)return;const line=$('.top').getBoundingClientRect().bottom+innerHeight*.18;
+  let on=as.filter(a=>$('#'+CSS.escape(a.dataset.sec)).getBoundingClientRect().top<=line).pop()||as[0];
+  if(innerHeight+scrollY>=root.scrollHeight-4&&scrollY>8)on=as.at(-1);
+  as.forEach(a=>a===on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  const i=$('.toc i');i.style.width=on.offsetWidth+'px';i.style.transform=`translateX(${on.offsetLeft}px)`;
+  if(on!==last){last=on;const n=$('.toc');n.scrollTo({left:on.offsetLeft-(n.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
+/* 移動：木の上の関係から、動きを決める */
+function relation(a,b){const A=path(a),B=path(b);if(B.includes(a))return'down';if(A.includes(b))return'up';
+  let i=0;while(A[i]===B[i])i++;return P[B[i]].n>P[A[i]].n?'side-next':'side-prev'}
+const pos={};
+function go(to,el,at,back){if(to===cur){if(at)jump(at);else scrollTo({top:0,behavior:'smooth'});return}
+  const nav=relation(cur,to),from=cur,morph=root.dataset.down==='morph';pos[from]=scrollY;
+  if(!back)try{history.pushState({k:to},'')}catch{}
+  const src=el&&el.closest('#page')?($('b',el)||el):null;
+  if(src){const r=src.getBoundingClientRect(),p=$('#page').getBoundingClientRect();root.style.setProperty('--ox',r.left+r.width/2-p.left+'px');root.style.setProperty('--oy',r.top-p.top+'px')}else{root.style.removeProperty('--ox');root.style.setProperty('--oy',Math.max(0,scrollY)+160+'px')}
+  if(morph&&nav==='down'&&src&&!at)src.style.viewTransitionName='title';
+  if(morph&&nav==='up')$('#page h1').style.viewTransitionName='title';
+  const swap=()=>{$$('[style*=view-transition-name]').forEach(e=>e.style.viewTransitionName='');cur=to;last=null;render(to);
+    scrollTo({top:nav==='up'?pos[to]||0:0,behavior:'instant'});if(at)jump(at,'instant');
+    if(morph&&nav==='down'&&src&&!at)$('#page h1').style.viewTransitionName='title';
+    if(morph&&nav==='up'){const l=$$('#page [data-go]').find(e=>e.dataset.go===from&&!e.dataset.at);if(l)($('b',l)||l).style.viewTransitionName='title'}
+    spy()};
+  const done=()=>{$$('[style*=view-transition-name]').forEach(e=>e.style.viewTransitionName='');delete root.dataset.nav;$('#page h1').focus({preventScroll:true})};
+  root.dataset.nav=nav;
+  if(document.startViewTransition){const v=document.startViewTransition(swap);v.ready.catch(()=>{});v.finished.then(done,done)}else{swap();done()}}
+function jump(id,b){$('#s-'+CSS.escape(id))?.scrollIntoView({behavior:b||'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+  if(a.dataset.sec){e.preventDefault();$('#'+CSS.escape(a.dataset.sec)).scrollIntoView({behavior:'smooth'})}
+  else if(a.dataset.go){e.preventDefault();go(a.dataset.go,a,a.dataset.at)}});
+addEventListener('popstate',e=>go(e.state?.k||'index',null,null,true));
+/* 見た目の調整 */
+const sw=(a,b)=>`<span class="sw" style="--a:${a};--b:${b}"></span>`;
+const C=[['palette','配色',DATA.palettes.map(([v,t,a,b])=>[v,t,sw(a,b)])],['theme','明るさ',[['','端末'],['light','明るい'],['dark','暗い']]],
+ ['toc','目次の「いまここ」',[['line','下線'],['pill','楕円']]],['field','入力欄',[['well','へこみ'],['both','へこみ＋下線'],['line','今のまま']]],
+ ['down','子へ入る動き',[['morph','題が広がる'],['zoom','奥へ寄る']]],['speed','動きの速さ',[['900','ゆっくり'],['420','ふつう'],['240','速い']]],['size','文字の大きさ',[['14','小'],['15','中'],['17','大']]]];
+const S={palette:'riso-federal',theme:'',toc:'line',field:'well',down:'morph',speed:'420',size:'15'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('library-nav-sample')||'{}'))}catch{}
+function apply(){for(const k of['palette','toc','field','down'])S[k]?root.dataset[k]=S[k]:delete root.dataset[k];
+  if(S.theme)root.dataset.theme=S.theme;
+  root.style.setProperty('--t',S.speed+'ms');root.style.setProperty('--fs',S.size+'px');spy()}
+$('#ctl').innerHTML=C.map(([k,l,o])=>tabs(k,l,o,S[k])).join('');
+$('#ctl').onclick=e=>{const b=e.target.closest('.neu-btn');if(!b)return;const f=b.closest('fieldset');S[f.dataset.f]=b.dataset.v;if(!S.theme&&f.dataset.f==='theme')delete root.dataset.theme;$$('.neu-btn',f).forEach(x=>x.setAttribute('aria-pressed',x===b));apply();try{localStorage.setItem('library-nav-sample',JSON.stringify(S))}catch{}};
+render('index');apply();document.fonts?.ready.then(spy);
+})();
+</script>
+</body></html>
