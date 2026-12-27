@@ -134,7 +134,7 @@
         ],
         [
           "全体のマップ（ai-brains） ↗",
-          "https://github.com/azmok/ai-brains/blob/main/project-map.html"
+          "https://github.com/azmok/ai-brains/blob/main/layered-atlas.html"
         ]
       ],
       "count": "{n}案件。案件名で工程、工程名で内容と確認点を表示。",
@@ -180,7 +180,7 @@
           ]
         }
       ],
-      "end": "design-catalog の案件だけ。ほかのリポジトリを含む全体は ai-brains のルートの project-map.html（中身は同じ正本から作る）。更新時点の記録。計画書より新しいPRやレビューは補足として掲載。新しい案件は目的・工程・担当・完了条件を先に整理し、未決定の提案は区別する。参照先の閲覧にはGitHubの権限が必要な場合がある。"
+      "end": "design-catalog の案件だけ。ほかのリポジトリを含む全体は ai-brains のルートの layered-atlas.html（中身は同じ正本から作る）。更新時点の記録。計画書より新しいPRやレビューは補足として掲載。新しい案件は目的・工程・担当・完了条件を先に整理し、未決定の提案は区別する。参照先の閲覧にはGitHubの権限が必要な場合がある。"
     },
     "projects": [
       {

@@ -3,13 +3,12 @@
 正本（あずまの決定 2026-12-13）：
 - 案件の中身は、そのリポジトリの進み具合のデータの "map"。design-catalog は spec/ai/progress.json、ai-brains はルートの progress.json。
 - 件数や工程は、元のデータ（progress.json の phases・data/info/・apps/*/plan.json）から数える。文の中の {名前} に入る。
-- このリポジトリのルートの project-map.html は design-catalog の案件だけ。全体は ai-brains のルートの project-map.html（ai-brains の tools/project-map/build.mjs が、この道具を --with 付きで流す）。
+- このリポジトリのルートの project-map.html は design-catalog の案件だけ。全体は ai-brains のルートの layered-atlas.html（2026-12-28 から。自動で作り直される）。
 
 使い方：
     python scripts/build_project_map.py            # design-catalog の project-map.html を作る
     python scripts/build_project_map.py --check    # 作り直しが要るか（CI の build-check も流す）
-    python scripts/build_project_map.py --with <ai-brains>/progress.json --out <ai-brains>/project-map.html
-    python scripts/build_project_map.py --inputs-hash   # 元のデータの指紋（ai-brains の終わり際のガードが比べる）
+    python scripts/build_project_map.py --inputs-hash   # 元のデータの指紋
 """
 from collections import Counter
 from html import escape as esc
