@@ -36,10 +36,12 @@ jobs:
         env:
           BROWSER: ${{ matrix.browser }}
       - name: グリッドのタブと位置の吸着
+        if: ${{ !cancelled() }}
         run: python scripts/test_editorial_grid.py
         env:
           BROWSER: ${{ matrix.browser }}
       - name: ボタンの状態と影の向き（ニューモーフィズム）
+        if: ${{ !cancelled() }}
         run: python scripts/test_neu_states.py
         env:
           BROWSER: ${{ matrix.browser }}

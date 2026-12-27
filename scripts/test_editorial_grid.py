@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import traceback
 import zipfile
 from pathlib import Path
 
@@ -240,7 +241,11 @@ def snapping(a):
     same(bases, a.m('.prose :is(h2,h3,h4),' + P1))
     # 対象を見出しだけに
     a.click('rh-text-p')
-    assert all(on(x['db']) for x in a.m('.prose h2') if x['base'] is not None) and any(not on(x['db']) for x in a.m() if x['base'] is not None)
+    heads = [x for x in a.m('.prose h2') if x['base'] is not None]
+    assert heads and all(on(x['db']) for x in heads), [x for x in heads if not on(x['db'])][:3]
+    # 本文は対象から外れ、上端の吸着に戻る（基準線がたまたま線に乗る書体・画面でも判定できるよう、上端で見る）
+    body = a.m()
+    assert all(on(x['dt']) for x in body), [x for x in body if not on(x['dt'])][:3]
     a.click('rh-text-p')
     # 要素ごと：狭い範囲が優先。オフにした段落は作者の余白のまま、図は変わらない
     one = ev("s=>uniq(document.querySelector(s))", P1)
@@ -257,11 +262,11 @@ def snapping(a):
     assert all(on(x['db']) for x in rest)
     ev("ArticleEditor.undo()")
     ev("ArticleEditor.undo()")
-    a.page.wait_for_timeout(200)
+    a.rest()
     assert on(a.m()[0]['db'])
     ev("ArticleEditor.redo()")
     ev("ArticleEditor.redo()")
-    a.page.wait_for_timeout(200)
+    a.rest()
     assert ev("s=>document.querySelector(s).style.marginTop", P1) == ''
     # 複数選択の設定より、1件の設定が勝つ
     a.pick('.prose p')
@@ -305,11 +310,11 @@ def manual(a):
     a.click('bldown')
     assert abs(a.m()[0]['base'] - y - 4) < .1
     ev("ArticleEditor.undo()")
-    a.page.wait_for_timeout(200)
+    a.rest()
     a.click('blup')
     assert abs(a.m()[0]['base'] - y + 3) < .1
     ev("ArticleEditor.undo()")
-    a.page.wait_for_timeout(200)
+    a.rest()
     a.pick(P1)
     a.click('blnear')
     x = [v for v in a.m() if v['base'] is not None]
@@ -435,24 +440,35 @@ def migration(browser, app):
 
 
 if __name__ == '__main__':
+    failed = []
     apps = sys.argv[1:] or ['article-editor', 'editorial-studio']
     with sync_playwright() as pw:
         opt = dict(executable_path=os.environ['CHROME']) if ENGINE == 'chromium' and os.environ.get('CHROME') else {}
         browser = getattr(pw, ENGINE).launch(**opt)
         for app in apps:
             for w, h, scale, dark, touch in [(1180, 820, 1, False, False), (820, 1180, 2, True, True), (390, 844, 3, False, True), (320, 640, 2, False, True)]:
-                a = App(browser, app, w, h, scale=scale, dark=dark, touch=touch)
-                frame = a.f.frame_element().bounding_box() if a.f != a.page.main_frame else dict(x=0, y=0, width=w, height=h)
-                a.skip = (100 if w > 500 else 200) if app == 'editorial-studio' else 0   # 外の見出しの下から読む
-                a.ev_clip = lambda b=frame, h=h, k=a.skip: dict(x=b['x'], y=b['y'] + k, width=8, height=min(b['height'], h - b['y']) - k)
-                controls(a)
-                if not dark:
-                    painted(a, scale)
-                snapping(a)
-                if w in (1180, 390):
-                    manual(a)
-                    fractions(a)
-                    exported(a)
-                a.done()
-            migration(browser, app)
+                try:
+                    a = App(browser, app, w, h, scale=scale, dark=dark, touch=touch)
+                    frame = a.f.frame_element().bounding_box() if a.f != a.page.main_frame else dict(x=0, y=0, width=w, height=h)
+                    a.skip = (100 if w > 500 else 200) if app == 'editorial-studio' else 0   # 外の見出しの下から読む
+                    a.ev_clip = lambda b=frame, h=h, k=a.skip: dict(x=b['x'], y=b['y'] + k, width=8, height=min(b['height'], h - b['y']) - k)
+                    controls(a)
+                    if not dark:
+                        painted(a, scale)
+                    snapping(a)
+                    if w in (1180, 390):
+                        manual(a)
+                        fractions(a)
+                        exported(a)
+                    a.done()
+                except Exception:   # 残りの画面も最後まで確かめてから落とす
+                    failed.append(f'{app} {w}x{h}')
+                    traceback.print_exc()
+            try:
+                migration(browser, app)
+            except Exception:
+                failed.append(f'{app} migration')
+                traceback.print_exc()
         browser.close()
+    if failed:
+        sys.exit('FAIL ' + '、'.join(failed))
