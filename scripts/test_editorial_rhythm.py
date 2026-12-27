@@ -141,8 +141,22 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     assert state()['div']==4 and f.locator('#rh-error').text_content()
     field('origin',-1.25)
     assert css('grid-origin') == 6.625
-    field('px',28)
+    # 行の高さの px は倍率に直して持つ：本文を変えると px もついてくる
+    field('px',36)
+    assert css('B')==36 and state()['px'] is None and state()['ratio']==2
+    field('size',20)
+    assert css('B')==40 and f.locator('#rh-px').input_value()=='40'
+    # 自動：文字の大きさに合わせて決まり、1B は整数。もう一度押すと今の倍率で止まる
+    click('auto')
+    assert state()['ratio'] is None and f.locator('#rh-auto').get_attribute('aria-pressed')=='true'
+    small=css('B')/20
+    field('size',40)
+    assert css('grid-step')%1==0 and 1.3<css('B')/40<small
+    held=css('B')
+    click('auto')
+    assert css('B')==held and state()['ratio']==held/40
     field('size',16)
+    field('px',28)
     assert css('B')==28
     field('n-gap',2.4)
     click('snap-gap')
