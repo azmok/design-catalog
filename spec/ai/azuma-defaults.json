@@ -1,6 +1,6 @@
 {
   "title": "あずまの既定（Azuma Defaults）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "updated": "2026-12-27",
   "author": "クラやん（claude-chat）",
   "purpose": "新しいアプリ・HTML を作る AI が、最初に読むリファレンス。ここに書いた値を、何も言われなくても使う。あずまがその場で別の指示をしたら、そちらが勝つ。",
@@ -18,7 +18,7 @@
       "id": "type",
       "label": "書体",
       "value": "欧文 Roboto Mono ＋ 和文 Zen Kaku Gothic New",
-      "rules": ["コードの和文も Zen。欧文のコード専用書体は未決定なので、端末の等幅のまま", "大きさ・行の高さ・太さ・字間は、役割ごとの値（19種類）から選ぶ", "JetBrains Mono は、はっきり頼まれたときだけ"],
+      "rules": ["コードの和文も Zen。コードの欧文は相談中（あずまは Iosevka を希望）。決まるまでは端末の等幅のまま", "大きさ・行の高さ・太さ・字間は、役割ごとの値（19種類）から選ぶ", "JetBrains Mono は、はっきり頼まれたときだけ"],
       "source": "plugins/mixed-type/tokens.json"
     },
     {
