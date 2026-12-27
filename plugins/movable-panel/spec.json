@@ -1,0 +1,18 @@
+{
+  "id": "movable-panel",
+  "version": "1.0.0",
+  "updated": "2026-12-27",
+  "author": "クラやん（claude-chat）",
+  "purpose": "設定・プロパティなどのパネルを、動かせて大きさも変えられるようにする（UI12）。単体では起動しない",
+  "plugins": {
+    "movable-panel-css": "movable-panel.css",
+    "movable-panel": "movable-panel.js"
+  },
+  "requires": [
+    "neu-kit"
+  ],
+  "used_by": [
+    "templates/neu-swiss-app/index.html",
+    "design-systems/visual-design/neumorphism/library-navigation-claude-2026-12-27.html"
+  ]
+}

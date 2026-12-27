@@ -1,0 +1,21 @@
+/* 動かせるパネル（クラやん claude-chat 2026-12-27）。UI の原則 UI12。並べ方と、つかむ所だけ。色と影は plugins/neu-kit の --neu-* を読む */
+.neu-panel.mp,.neu-work>.neu-panel.mp{display:flex;flex-direction:column;padding:0;overflow:visible}
+.mp-head{flex:none;display:flex;align-items:center;gap:7px;padding:10px 12px 8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mp-grip{flex:none;padding:7px 9px;cursor:inherit;touch-action:none}
+.mp-grip::before{content:"";width:18px;height:14px;background:radial-gradient(circle,currentColor 1.4px,transparent 1.9px) 0 0/6px 5px}
+.mp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px}
+.mp-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 16px 18px}
+/* 四隅：大きさを変える。印は下の2つだけに見せる（上は見出しの帯と重なるため） */
+.mp-c{position:absolute;z-index:1;width:28px;height:28px;touch-action:none}
+.mp-c[data-c=nw]{left:-10px;top:-10px;cursor:nwse-resize}.mp-c[data-c=ne]{right:-10px;top:-10px;cursor:nesw-resize}
+.mp-c[data-c=sw]{left:-6px;bottom:-6px;cursor:nesw-resize}.mp-c[data-c=se]{right:-6px;bottom:-6px;cursor:nwse-resize}
+.mp-c[data-c^=s]::after{content:"";position:absolute;bottom:12px;width:9px;height:9px;border:solid var(--neu-mute);border-width:0 0 2px}
+.mp-c[data-c=se]::after{right:12px;border-right-width:2px;border-bottom-right-radius:6px}.mp-c[data-c=sw]::after{left:12px;border-left-width:2px;border-bottom-left-radius:6px}
+/* 動かしたあと：画面に浮く。中身の列は、空いた幅まで広がる */
+.neu-panel.mp-on,.neu-work>.neu-panel.mp-on{position:fixed;z-index:30;inset:auto;max-height:none;margin:0}
+.neu-work:has(>.mp-on){grid-template-columns:minmax(0,1fr)}
+.neu-work:not([data-panel-closed]):has(>.neu-panel.mp-on){padding-bottom:32px}
+.mp-drag,.mp-drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.mp-fly{transition:left .25s ease-out,top .25s ease-out,width .25s ease-out,height .25s ease-out}
+@media(pointer:coarse){.mp-c{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.mp-fly{transition:none}}
