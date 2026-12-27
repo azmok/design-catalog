@@ -43,7 +43,7 @@
     ],
     "a11y": "絵だけのときは aria-label が必須（無いと neu-kit.js が絵を入れない）。押せる範囲は、マウス 36px・指 44px",
     "interaction": "Enter と Space。離すと元に戻る",
-    "gap": "処理中（loading）の見た目が無い。マウスでは、押している間もへこまない（:hover の影の指定が :active より強い。指では正しくへこむ）",
+    "gap": "処理中（loading）の見た目が無い",
     "related": [
       "component.toggle",
       "element.button",
@@ -74,7 +74,7 @@
     "source": {
       "file": "plugins/neu-kit/parts.css",
       "match": [
-        ".neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true]){"
+        ".neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){"
       ]
     },
     "imports": [
@@ -111,8 +111,7 @@
         "file": "templates/neu-swiss-app/index.html",
         "match": "aria-pressed=\"false\""
       }
-    ],
-    "gap": "オンのボタンにマウスを重ねると、重ねている間だけ出っ張って見える（:hover の影の指定が aria-pressed より強い）。色と下の線は残る"
+    ]
   },
   {
     "id": "component.icon",

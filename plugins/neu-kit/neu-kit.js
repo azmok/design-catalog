@@ -3,7 +3,9 @@
    使い方：<button class="neu-btn" data-icon="close" aria-label="閉じる"></button>
    aria-label は必ず書く（無いと絵を入れない）。マウス用の title は aria-label から付ける。
    2. パネル：<button class="neu-btn" data-icon="settings" data-neu-panel="パネルの id" aria-label="設定"></button>
-   広い画面では最初から開き、狭い画面では閉じておいて、下から出す（Editorial Studio と同じ）。Esc で閉じる。 */
+   広い画面では最初から開き、狭い画面では閉じておいて、下から出す（Editorial Studio と同じ）。Esc で閉じる。
+   3. 1つだけ選ぶ：<fieldset class="neu-opts"> の中の button[value]。押すと1つだけ aria-pressed="true" になり、fieldset に change が飛ぶ。
+      今の値は fieldset.dataset.value、変えるのは NeuKit.pick(fieldset, 値)。 */
 (function(root){'use strict';
 const P={
  close:'<path d="M6 6l12 12M18 6L6 18"/>',
@@ -42,8 +44,11 @@ function panel(b){const p=document.getElementById(b.dataset.neuPanel),work=p&&p.
   b.setAttribute('aria-controls',p.id);set(wide.matches);wide.addEventListener('change',e=>set(e.matches));
   b.addEventListener('click',()=>set(p.hidden));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden&&!wide.matches&&!document.querySelector('dialog[open]')){set(false);b.focus()}})}
-const boot=()=>{mount();document.querySelectorAll('[data-neu-panel]').forEach(panel)};
-root.NeuKit={names:Object.keys(P),svg,mount};
+/* 1つだけ選ぶ組 */
+function pick(set,v,tell){for(const b of set.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===String(v)));set.dataset.value=v;if(tell)set.dispatchEvent(new Event('change',{bubbles:true}))}
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest?.('.neu-opts button[value]');if(b)pick(b.closest('.neu-opts'),b.value,true)});
+const boot=()=>{mount();for(const s of document.querySelectorAll('.neu-opts'))s.dataset.value??=s.querySelector('[aria-pressed=true]')?.value??'';document.querySelectorAll('[data-neu-panel]').forEach(panel)};
+root.NeuKit={names:Object.keys(P),svg,mount,pick};
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()}
 if(typeof module==='object'&&module.exports)module.exports=root.NeuKit;
 })(typeof window!=='undefined'?window:globalThis);

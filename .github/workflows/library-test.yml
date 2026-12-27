@@ -10,6 +10,7 @@ on:
       - 'plugins/neu-kit/**'
       - 'plugins/search-filter/**'
       - 'plugins/movable-panel/**'
+      - 'plugins/focus-view/**'
       - 'templates/**'
       - 'scripts/build_library.py'
       - 'scripts/test_library.py'

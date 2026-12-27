@@ -17,7 +17,7 @@ form.f .num-step button:not(:disabled)[data-sim=hover]{background:var(--button,v
 form.f .num-step button[data-sim=focus]{outline:2px solid var(--button,var(--gr));outline-offset:2px}
 form.f .num-step input[data-sim=focus]{position:relative;z-index:1}
 /* plugins/neu-kit/parts.css */
-.neu-btn[data-sim=hover]:not(:disabled){box-shadow:var(--neu-up-h)}
+.neu-btn:where([data-sim=hover]:not(:disabled)){box-shadow:var(--neu-up-h)}
 .neu-btn[data-sim=active]{background:var(--neu-bg);box-shadow:var(--neu-in)}
-.neu-input[data-sim=focus]{box-shadow:var(--neu-line-f);outline:0}
+.neu-app .neu-input[data-sim=focus]{outline:2px solid var(--neu-acc);outline-offset:0}
 .neu-app [data-sim=focus]:not(.neu-input){outline:2px solid var(--neu-acc);outline-offset:3px}

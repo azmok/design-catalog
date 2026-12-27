@@ -3,3 +3,4 @@
 .sf>label{display:grid;min-width:0}
 .sf>.sf-query{flex:1 1 200px}
 .sf>output{flex:1 0 100%}
+.sf>.neu-opts{flex:1 1 100%}

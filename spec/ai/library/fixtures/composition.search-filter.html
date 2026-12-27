@@ -1,8 +1,8 @@
 <div data-search-filter>
   <search class="neu-panel sf" aria-label="型を探す">
-    <label class="sf-query"><span class="neu-label">言葉</span><input class="neu-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-sf-query></label>
+    <label class="sf-query neu-field" data-icon="search"><span class="neu-label">言葉</span><input class="neu-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-sf-query></label>
     <button type="button" class="neu-btn" data-icon="close" aria-label="言葉を消す" data-sf-clear></button>
-    <label><span class="neu-label">大きさ</span><select class="neu-select" data-sf-filter="size"><option value="">すべて</option><option value="component">部品</option><option value="section">区画</option><option value="page">ページ</option></select></label>
+    <fieldset class="neu-opts" data-sf-filter="size"><legend class="neu-label">大きさ</legend><button type="button" class="neu-btn" value="" aria-pressed="true">すべて</button><button type="button" class="neu-btn" value="component" aria-pressed="false">部品</button><button type="button" class="neu-btn" value="section" aria-pressed="false">区画</button><button type="button" class="neu-btn" value="page" aria-pressed="false">ページ</button></fieldset>
     <button type="button" class="neu-btn" data-icon="reset" data-sf-reset>戻す</button>
     <output class="neu-label" data-sf-count></output>
   </search>

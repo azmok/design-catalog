@@ -1,21 +1,23 @@
 /* 動かせるパネル（クラやん claude-chat 2026-12-27）。UI の原則 UI12。並べ方と、つかむ所だけ。色と影は plugins/neu-kit の --neu-* を読む */
 .neu-panel.mp,.neu-work>.neu-panel.mp{display:flex;flex-direction:column;padding:0;overflow:visible}
-.mp-head{flex:none;display:flex;align-items:center;gap:7px;padding:10px 12px 8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-.mp-grip{flex:none;padding:7px 9px;cursor:inherit;touch-action:none}
-.mp-grip::before{content:"";width:18px;height:14px;background:radial-gradient(circle,currentColor 1.4px,transparent 1.9px) 0 0/6px 5px}
+.mp-head{border-radius:18px;flex:none;display:flex;align-items:center;gap:7px;padding:12px 18px 8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .mp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px}
 .mp-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 16px 18px}
-/* 四隅：大きさを変える。印は下の2つだけに見せる（上は見出しの帯と重なるため） */
-.mp-c{position:absolute;z-index:1;width:28px;height:28px;touch-action:none}
-.mp-c[data-c=nw]{left:-10px;top:-10px;cursor:nwse-resize}.mp-c[data-c=ne]{right:-10px;top:-10px;cursor:nesw-resize}
-.mp-c[data-c=sw]{left:-6px;bottom:-6px;cursor:nesw-resize}.mp-c[data-c=se]{right:-6px;bottom:-6px;cursor:nwse-resize}
-.mp-c[data-c^=s]::after{content:"";position:absolute;bottom:12px;width:9px;height:9px;border:solid var(--neu-mute);border-width:0 0 2px}
-.mp-c[data-c=se]::after{right:12px;border-right-width:2px;border-bottom-right-radius:6px}.mp-c[data-c=sw]::after{left:12px;border-left-width:2px;border-bottom-left-radius:6px}
+/* 四隅：大きさを変える。つまみの印は4つとも見せる */
+.mp-c{position:absolute;z-index:1;width:30px;height:30px;touch-action:none}
+.mp-c::after{content:"";position:absolute;width:13px;height:13px;border:0 solid var(--neu-mute)}
+.mp-c[data-c^=n]{top:-9px}.mp-c[data-c^=s]{bottom:-9px}.mp-c[data-c$=w]{left:-9px}.mp-c[data-c$=e]{right:-9px}
+.mp-c[data-c^=n]::after{top:13px;border-top-width:2.5px}.mp-c[data-c^=s]::after{bottom:13px;border-bottom-width:2.5px}
+.mp-c[data-c$=w]::after{left:13px;border-left-width:2.5px}.mp-c[data-c$=e]::after{right:13px;border-right-width:2.5px}
+.mp-c[data-c=nw]{cursor:nwse-resize}.mp-c[data-c=nw]::after{border-top-left-radius:16px}
+.mp-c[data-c=ne]{cursor:nesw-resize}.mp-c[data-c=ne]::after{border-top-right-radius:16px}
+.mp-c[data-c=sw]{cursor:nesw-resize}.mp-c[data-c=sw]::after{border-bottom-left-radius:16px}
+.mp-c[data-c=se]{cursor:nwse-resize}.mp-c[data-c=se]::after{border-bottom-right-radius:16px}
 /* 動かしたあと：画面に浮く。中身の列は、空いた幅まで広がる */
 .neu-panel.mp-on,.neu-work>.neu-panel.mp-on{position:fixed;z-index:30;inset:auto;max-height:none;margin:0}
 .neu-work:has(>.mp-on){grid-template-columns:minmax(0,1fr)}
 .neu-work:not([data-panel-closed]):has(>.neu-panel.mp-on){padding-bottom:32px}
 .mp-drag,.mp-drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 .mp-fly{transition:left .25s ease-out,top .25s ease-out,width .25s ease-out,height .25s ease-out}
-@media(pointer:coarse){.mp-c{width:36px;height:36px}}
+@media(pointer:coarse){.mp-c{width:38px;height:38px}.mp-c[data-c^=n]{top:-16px}.mp-c[data-c^=s]{bottom:-16px}.mp-c[data-c$=w]{left:-16px}.mp-c[data-c$=e]{right:-16px}.mp-c[data-c^=n]::after{top:20px}.mp-c[data-c^=s]::after{bottom:20px}.mp-c[data-c$=w]::after{left:20px}.mp-c[data-c$=e]::after{right:20px}}
 @media(prefers-reduced-motion:reduce){.mp-fly{transition:none}}

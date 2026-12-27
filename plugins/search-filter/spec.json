@@ -1,9 +1,9 @@
 {
   "id": "search-filter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated": "2026-12-27",
   "author": "クラやん（claude-code）",
-  "purpose": "並んだ項目を、言葉と選択欄で絞る。Neu Kit の部品を組み合わせた構成。単体では起動しない",
+  "purpose": "並んだ項目を、言葉とタブで絞る。Neu Kit の部品を組み合わせた構成。単体では起動しない",
   "plugins": { "search-filter-css": "search-filter.css", "search-filter": "search-filter.js" },
   "requires": ["neu-kit"],
   "library": "composition.search-filter",

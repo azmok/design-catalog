@@ -1,7 +1,7 @@
 {
   "id": "movable-panel",
-  "version": "1.0.0",
-  "updated": "2026-12-27",
+  "version": "1.1.0",
+  "updated": "2026-12-28",
   "author": "クラやん（claude-chat）",
   "purpose": "設定・プロパティなどのパネルを、動かせて大きさも変えられるようにする（UI12）。単体では起動しない",
   "plugins": {

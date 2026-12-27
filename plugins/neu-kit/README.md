@@ -8,7 +8,7 @@
 | `palettes.css` | スイスの6配色から作った `--neu-*`。`<html data-palette="riso-federal">` で選ぶ | 生成物。正本は `../color-kit/swiss/style.json` の `chosen` |
 | `palette.py` | 配色 → ニューモーフィズムの色の式。6配色が合わないときも、ここで同じ形の CSS を出す | 正本 |
 | `shadow.css` | 紙面の影の3段（`--sh-1`〜`--sh-3`） | 正本 |
-| `parts.css` | アプリの骨組み（`neu-app`・`neu-bar`・`neu-work`・`neu-panel`）と部品（`neu-btn`・`neu-select`・`neu-input`・`neu-sheet`・`neu-card`・`neu-dialog`） | 正本 |
+| `parts.css` | アプリの骨組み（`neu-app`・`neu-bar`・`neu-work`・`neu-panel`）と部品（`neu-btn`・`neu-opts`・`neu-input`・`neu-field`・`neu-select`・`neu-sheet`・`neu-card`・`neu-dialog`） | 正本 |
 | `neu-kit.js` | 操作の絵（`data-icon`）と、設定パネルの開閉（`data-neu-panel`） | 正本 |
 
 ## 使う
@@ -21,7 +21,9 @@
 <button class="neu-btn" data-icon="close" aria-label="閉じる"></button>
 ```
 
-- オンは `aria-pressed`・`aria-selected`・`aria-expanded` で示す。見た目用のクラスを作らない。
+- オンは `aria-pressed`・`aria-selected`・`aria-expanded`・`aria-current` で示す。見た目用のクラスを作らない。
+- 選ぶ物は、7つまで `<fieldset class="neu-opts">` のタブ。8つ以上は検索つきの一覧（部品はまだ無い）。`.neu-select` は前からある画面のために残してある。
+- 入力（`.neu-input`）はへこみ。絵を付けるときは `<label class="neu-field" data-icon="search">` で包む。
 - 絵の名前は `NeuKit.names`。足りない絵は `neu-kit.js` に足し、画面ごとに描かない。
 - 文字に使うのは `--neu-acc`（地との明暗差 4.5 以上）。`--neu-pop` は元の強い色で、図形と面だけに使う。
 - 白い光と影の組（`--neu-up-s`）は押せる物だけ。紙・カード・図には `--sh-*` を使う。

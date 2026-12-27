@@ -1,0 +1,18 @@
+{
+  "id": "focus-view",
+  "version": "1.0.0",
+  "updated": "2026-12-28",
+  "author": "クラやん（claude-chat）",
+  "purpose": "ダブルクリック・2回タップで道具の面を隠し、中身だけにする。単体では起動しない",
+  "plugins": {
+    "focus-view-css": "focus-view.css",
+    "focus-view": "focus-view.js"
+  },
+  "requires": [
+    "neu-kit"
+  ],
+  "used_by": [
+    "spec/human/library/index.html",
+    "design-systems/visual-design/neumorphism/library-navigation-claude-2026-12-27.html"
+  ]
+}

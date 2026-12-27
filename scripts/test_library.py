@@ -90,9 +90,12 @@ SHADOW = r'''()=>{const dir=s=>{if(!s||s==='none')return 'flat';const p=s.replac
    if(!p.length)return 'flat';const n=p.filter(x=>/inset/.test(x)).length;return n===p.length?'in':n?'mix':'up'};
  const bad=[],push=(e,m)=>bad.push([e.closest('[data-entry]')?.dataset.entry||'',m]);
  for(const e of document.querySelectorAll('.neu-app .neu-btn,.neu-app .neu-select')){const c=getComputedStyle(e);if(!e.offsetWidth)continue;
-  const on=['aria-pressed','aria-selected'].some(a=>e.getAttribute(a)==='true')||e.dataset.sim==='active',want=e.disabled?'flat':on?'in':'up',got=dir(c.boxShadow);
+  const on=['aria-pressed','aria-selected','aria-expanded'].some(a=>e.getAttribute(a)==='true')||!!e.getAttribute('aria-current')||e.dataset.sim==='active',want=e.disabled?'flat':on?'in':'up',got=dir(c.boxShadow);
   if(got!==want)push(e,`${(e.textContent||e.getAttribute('aria-label')).trim().slice(0,12)}：影は ${want} のはずが ${got}`);
   if(on&&e.dataset.sim!=='active'&&!/gradient/.test(c.backgroundImage))push(e,'オンの下線が無い')}
+ for(const e of document.querySelectorAll('.neu-input')){const c=getComputedStyle(e);if(!e.offsetWidth)continue;if(dir(c.boxShadow)!=='in')push(e,'入力欄がへこんでいない');if(/gradient/.test(c.backgroundImage))push(e,'入力欄に、オンの線が付いている')}
+ for(const e of document.querySelectorAll('.lib-find select,.lib-panel select'))push(e,'端末の選択欄を使っている');
+ for(const e of document.querySelectorAll('.neu-opts')){if(e.querySelectorAll('[aria-pressed=true]').length!==1)push(e,'選んだ物が1つでない')}
  for(const e of document.querySelectorAll('.stage .neu-card,.stage .neu-sheet'))if(dir(getComputedStyle(e).boxShadow)==='in')push(e,'紙がへこんでいる');
  return bad}'''
 LAYOUT = r'''()=>{const bad=[],push=(e,m)=>bad.push([e.closest('[data-entry]')?.dataset.entry||'',m]),r=e=>e.getBoundingClientRect();
@@ -203,13 +206,13 @@ def baseline(_):
 
 def simulated(_):
     """再現した状態（hover・フォーカス）が、本物の操作と同じ見た目か。
-    押している間（:active）は比べない：正本では、マウスのとき :hover が勝ってへこまない（component.button の gap）。再現は指での見た目"""
+    押している間（:active）は、実際に押したまま比べる"""
     from playwright.sync_api import sync_playwright
     look = "e=>{const c=getComputedStyle(e);return [c.boxShadow,c.backgroundColor,c.backgroundImage,c.color,c.borderColor,c.outlineStyle,c.outlineWidth,c.outlineColor,c.textDecorationThickness].join('|')}"
     bad = []
     with sync_playwright() as pw:
         b = engine(pw)
-        for page, entry, base, kinds in (('components/actions.html', 'component.button', '.neu-btn', ('hover', 'focus')), ('components/input.html', 'component.input', '.neu-input', ('focus',)),
+        for page, entry, base, kinds in (('components/actions.html', 'component.button', '.neu-btn', ('hover', 'active', 'focus')), ('components/input.html', 'component.input', '.neu-input', ('focus',)),
                                          ('components/input.html', 'component.select', '.neu-select', ('focus',)), ('elements/forms.html', 'element.button', '.b', ('hover', 'focus')),
                                          ('elements/text.html', 'element.link', 'a', ('hover', 'focus')), ('elements/forms.html', 'element.text-field', 'input', ('focus',))):
             t = Tab(b, SIZES[2], page=page)
@@ -226,7 +229,11 @@ def simulated(_):
                     real.focus()
                 else:
                     real.hover()
+                    if k == 'active':
+                        t.p.mouse.down()
                 got = real.evaluate(look)
+                if k == 'active':
+                    t.p.mouse.up()
                 t.ok(entry, f'再現した {k} が本物と違う：{want} ≠ {got}', want == got)
             bad += t.close()
         b.close()
@@ -249,12 +256,45 @@ def works(size):
         x.focus()
         t.p.keyboard.press('Space')
         t.ok('component.toggle', 'Space でオフにならない', x.get_attribute('aria-pressed') == 'false')
+        opener, panel = t.p.locator('#view-open'), t.p.locator('#view')
+        press(opener)
+        t.ok('', '調整のパネルが開かない', panel.is_visible() and opener.get_attribute('aria-expanded') == 'true')
         y = t.p.locator('#theme')
         press(y)
         t.ok('', '明るさの切り替えが効かない', t.p.evaluate("document.documentElement.dataset.theme") == 'dark' and y.get_attribute('aria-pressed') == 'true')
         y.focus()
         t.p.keyboard.press('Enter')
         t.ok('', '明るさが戻らない', t.p.evaluate("document.documentElement.dataset.theme") == 'light')
+        press(panel.locator('[data-view=palette] [value=mono-bleu]'))
+        press(panel.locator('[data-view=size] [value=large]'))
+        band = "getComputedStyle(document.documentElement).getPropertyValue('--band').trim().toUpperCase()"
+        got = t.p.evaluate(f'[document.documentElement.dataset.palette,{band},document.documentElement.dataset.size]')
+        t.ok('', f'配色・文字の大きさが変わらない {got}', got == ['mono-bleu', next(c['primary'] for c in json.loads(SRC(lib.SD + 'tokens.json'))['color']['palettes'] if c['id'] == 'mono-bleu').upper(), 'large'])
+        t.ok('', f'文字を大きくすると横にはみ出す', t.p.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+        press(panel.locator('[data-view=palette] [value=""]'))
+        t.ok('', '段ごとの色に戻らない', t.p.evaluate('document.documentElement.dataset.palette') == lib.LEVELS['component'][2])
+        opener.focus()
+        press(panel.locator('[data-icon=close]'))
+        t.ok('', '調整のパネルが閉じない', not panel.is_visible())
+        # ダブルクリック（指は2回タップ）で道具が消え、••• で戻る。押す物の上では消えない
+        spot = t.p.locator('.lib-hero hgroup p')
+        if touch:
+            spot.tap()
+            spot.tap()
+        else:
+            spot.dblclick()
+        t.p.wait_for_timeout(300)
+        t.ok('', '2回押しても道具が隠れない', not t.p.locator('.lib-bar').is_visible() and t.p.locator('.focus-back').is_visible())
+        press(t.p.locator('.focus-back button'))
+        t.p.wait_for_timeout(300)
+        t.ok('', '道具が戻らない', t.p.locator('.lib-bar').is_visible() and not t.p.locator('.focus-back').is_visible())
+        t.at('component.toggle', '.neu-btn').first.dblclick()
+        t.ok('', 'ボタンの上なのに道具が隠れる', t.p.locator('.lib-bar').is_visible())
+        # 目次：節へ飛ぶと、下線がその項目へ移る
+        a = t.p.locator('.lib-toc a').nth(1)
+        press(a)
+        t.p.wait_for_timeout(500)
+        t.ok('', '目次の印が移らない', a.get_attribute('aria-current') == 'location' and t.p.evaluate("Math.abs(document.querySelector('.lib-toc i').getBoundingClientRect().left-document.querySelector('.lib-toc [aria-current]').getBoundingClientRect().left)<2"))
         bad += t.close()
 
         for page, entry, opener in (('components/overlay.html', 'component.dialog', '.neu-btn'), ('elements/media.html', 'element.dialog', '.b')):
@@ -345,15 +385,16 @@ def works(size):
             t.ok(E, f'言葉で絞れない {some}', 0 < some < total and count.text_content() == f'{some} / {total} 件')
             q.fill('　' + word[0] + ' ' + word[1:] + ' ')
             t.ok(E, '空白で区切った言葉を全部含む、にならない', 0 < shown() <= total)
-            f.select_option(value)
+            pick, now = (lambda v: press(f.locator(f'[value="{v}"]'))), (lambda: f.get_attribute('data-value'))
+            pick(value)
             t.ok(E, '言葉と欄の両方で絞れない', shown() <= some)
             q.fill('存在しない言葉')
             t.ok(E, '合う物が無い時の案内が出ない', shown() == 0 and empty.is_visible() and count.text_content() == f'0 / {total} 件')
             press(clear)
-            t.ok(E, '消したあと、欄の絞り込みが残らない', 0 < shown() < total and f.input_value() == value)
+            t.ok(E, '消したあと、欄の絞り込みが残らない', 0 < shown() < total and now() == value)
             t.ok(E, '消したあと、入力に焦点が戻らない', q.evaluate('e=>document.activeElement===e'))
             press(reset)
-            t.ok(E, '戻しても全部に戻らない', shown() == total and f.input_value() == '' and reset.is_disabled())
+            t.ok(E, '戻しても全部に戻らない', shown() == total and now() == '' and reset.is_disabled())
             q.fill('x')
             q.press('Escape')
             t.ok(E, 'Esc で言葉が消えない', q.input_value() == '' and shown() == total)
@@ -366,6 +407,50 @@ def works(size):
         press(t.at('component.toc', 'a').nth(1))
         t.ok('component.toc', '節に移らない', t.p.url.endswith('#component-tabs'))
         bad += t.close()
+        b.close()
+    return bad
+
+
+def moves(_):
+    """ページの間の動き：子へ・親へ・横へを、木のとおりに見分けるか。題がつながるか。動きを減らす設定で止まるか"""
+    import threading
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+    from playwright.sync_api import sync_playwright
+
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))  # file:// ではページをまたぐ動きが出ない
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}/{lib.HUMAN}/'
+    log = "addEventListener('pagereveal',e=>setTimeout(()=>{sessionStorage.moved=JSON.stringify([!!e.viewTransition&&!!document.documentElement.dataset.nav,document.documentElement.dataset.nav||'',document.querySelector('[data-vt]')?.textContent.replace('.','')||''])},0))"
+    steps = [('.lib-doors a[href^="elements"]', 'down', '要素'), ('.lib-list a >> nth=1', 'down', '見出し h2–h6'), ('.lib-tabs a >> nth=3', 'next', ''), ('.lib-tabs a >> nth=1', 'prev', ''),
+             ('.lib-tabs a >> nth=3', 'next', ''), ('.lib-group h2 a >> nth=0', 'down', '操作'), ('.lib-crumb a >> nth=1', 'up', '操作'), ('.lib-tabs a >> nth=0', 'up', '部品')]
+    bad = []
+    with sync_playwright() as pw:
+        b = engine(pw)
+        for reduced in (False, True):
+            ctx = b.new_context(viewport=dict(width=390, height=844), reduced_motion='reduce' if reduced else 'no-preference')
+            page, errors = ctx.new_page(), []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.add_init_script(log)
+            page.goto(url + 'index.html')
+            can = page.evaluate("'onpagereveal' in window&&'onpageswap' in window")
+            print(f'{ENGINE}：ページをまたぐ動き {"あり" if can else "なし（ふつうに切り替わる）"}')
+            for sel, rel, title in steps:
+                page.locator(sel).click()
+                page.wait_for_timeout(900)
+                got = json.loads(page.evaluate("sessionStorage.moved||'null'") or 'null')
+                want = [False, '', ''] if reduced else [True, rel, title]
+                if can and got != want:
+                    bad.append(('', f'動き{"（減らす設定）" if reduced else ""} {sel} ▸ {want} のはずが {got}'))
+                left = page.evaluate("[document.documentElement.dataset.nav||'',document.querySelectorAll('[data-vt]').length]")
+                if left != ['', 0]:
+                    bad.append(('', f'動きのあと、印が残っている {sel} {left}'))
+            bad += [('', f'動き ▸ JS のエラー：{e[:200]}') for e in errors]
+            ctx.close()
         b.close()
     return bad
 
@@ -409,7 +494,7 @@ def main():
     bad = [('', m) for m in static()]
     if '--static' not in sys.argv:
         jobs = [(looks, s, d, PAGES[k::2]) for s in SIZES for d in (False, True) for k in (0, 1)]
-        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), *((templates, s) for s in SIZES)]
+        jobs += [(baseline, None), (simulated, None), (moves, None), (works, SIZES[0]), (works, SIZES[2]), *((templates, s) for s in SIZES)]
         with ProcessPoolExecutor(min(4, os.cpu_count() or 2)) as pool:
             for r in [pool.submit(*j) for j in jobs]:
                 bad += r.result()
