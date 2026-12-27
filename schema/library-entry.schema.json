@@ -33,7 +33,7 @@
     "compare": { "type": "boolean", "description": "CSS なしのブラウザの見た目と並べる" },
     "wide": { "type": "boolean" },
     "static": { "type": "boolean", "description": "動きが無い（見た目だけ）" },
-    "scripted": { "type": "boolean", "description": "見本の HTML に、動きの属性（onclick など）が入っている" },
+    "scripted": { "type": "boolean", "description": "見本の HTML に、動きの属性（onclick など）か、動きの要るブラウザの道具（動画の再生ボタンなど）が入っている" },
     "min_height": { "type": "integer", "minimum": 0 },
     "variants": { "$ref": "#/$defs/words" },
     "states": { "$ref": "#/$defs/words" },

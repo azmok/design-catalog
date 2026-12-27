@@ -96,7 +96,8 @@
     "patterns": [
       "info-content-025"
     ],
-    "compare": true
+    "compare": true,
+    "scripted": true
   },
   {
     "id": "element.details",
