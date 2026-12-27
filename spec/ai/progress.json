@@ -97,10 +97,10 @@
     {
       "id": "design-library",
       "name": "Design Library Phase 00〜03",
-      "status": "doing",
+      "status": "done",
       "owner": "クラやん",
       "date": "2026-12-27",
-      "detail": "要素・部品・構成・型の台帳と、実物のページ。部品9つ・構成の追加・型・依存の図は Phase 04 から（未着手）。",
+      "detail": "要素・部品・構成・型の台帳と、実物のページ。Chromium と WebKit で確認。本物の iPad は未確認。部品9つ・構成の追加・型・依存の図は Phase 04 から（未着手）。",
       "ref": "spec/ai/library/README.md"
     }
   ],

@@ -22,7 +22,7 @@
 <header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="../elements/index.html">要素</a><a href="index.html" aria-current="true">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
 <div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>操作<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
 <main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#component-button">ボタン</a></li><li><a href="#component-toggle">切り替えボタン</a></li><li><a href="#component-icon">操作の絵</a></li><li><a href="#component-panel-toggle">パネルの開閉</a></li></ol></nav></aside>
-<div class="lib"><section class="entry" id="component-button" data-entry="component.button"><div class="prose"><h2>ボタン</h2><p>1回だけの操作。押すと、その場で何かが起きる</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>button.neu-btn</code></li></ul></div>
+<div class="lib"><section class="entry" id="component-button" data-entry="component.button"><div class="prose"><h2>ボタン</h2><p>1回だけの操作。押すと、その場で何かが起きる</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>button.neu-btn</code></li></ul></div>
 <div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
 <div class="neu-row">
   <button type="button" class="neu-btn" data-icon="copy" aria-label="コピー"></button>
@@ -59,7 +59,7 @@ plugins/neu-kit/palettes.css
 plugins/neu-kit/shadow.css
 plugins/neu-kit/parts.css
 plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
-<section class="entry" id="component-toggle" data-entry="component.toggle"><div class="prose"><h2>切り替えボタン</h2><p>オンとオフを、押すたびに入れ替える</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>button.neu-btn[aria-pressed]</code></li></ul></div>
+<section class="entry" id="component-toggle" data-entry="component.toggle"><div class="prose"><h2>切り替えボタン</h2><p>オンとオフを、押すたびに入れ替える</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>button.neu-btn[aria-pressed]</code></li></ul></div>
 <div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
 <div class="neu-row">
   <button type="button" class="neu-btn" data-icon="check" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">目盛り</button>
@@ -83,7 +83,7 @@ plugins/neu-kit/palettes.css
 plugins/neu-kit/shadow.css
 plugins/neu-kit/parts.css
 plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
-<section class="entry" id="component-icon" data-entry="component.icon"><div class="prose"><h2>操作の絵</h2><p>同じ操作に、どの画面でも同じ絵</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>[data-icon]</code></li></ul></div>
+<section class="entry" id="component-icon" data-entry="component.icon"><div class="prose"><h2>操作の絵</h2><p>同じ操作に、どの画面でも同じ絵</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>[data-icon]</code></li></ul></div>
 <div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
 <div class="neu-row">
   <button type="button" class="neu-btn" data-icon="close" aria-label="閉じる"></button>
