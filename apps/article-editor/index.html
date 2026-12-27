@@ -1493,7 +1493,7 @@ function measuredCSS(){
   for(const el of snapped.keys()){
     const root=el.closest('body>header.hero,body>main.art,body>section.related,body>footer.foot');if(!root)continue;
     const head='body > '+root.localName+'.'+root.classList[0],sel=el===root?head:uniq(el).replace(/^body > [^>]+?(?= >|$)/,head);
-    o.push('  '+sel+'{margin-top:'+r4(parseFloat(el.style.marginTop))+'px!important}');
+    o.push('  '+sel+'{margin-top:'+Math.round(parseFloat(el.style.marginTop)*1e6)/1e6+'px!important}');   // Safari は 1/64px 単位で切り捨てる。4桁に丸めると1段（0.0156px）ずれる
   }
   return o.length?['/* 位置の吸着：幅 '+w+'px で実測した上の余白。同じ幅の段だけに適用する。',' * 折り返しが変わる別の幅では、線にぴったりは揃わない（余白は 1B 未満の差） */','@media '+media+'{',...o,'}'].join('\n'):'';
 }
