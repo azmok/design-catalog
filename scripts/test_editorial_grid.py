@@ -377,14 +377,15 @@ def exported(a):
             a.click(i)
     # 試験は通信なしで Zen の字形が届かない。届く前の仮の字間と比べないよう、端末の書体だけで測れる組で比べる
     ev("document.querySelector('#ly-face [data-face=original]').click()")
-    a.page.wait_for_timeout(300)
+    a.rest()
+    a.rest()
     margins = "()=>[...document.querySelectorAll('#article section>*')].map(e=>e.tagName+' '+getComputedStyle(e).marginTop)"
     gaps = "()=>{const v=[...document.querySelectorAll('#article section>*')],t=v.findIndex(e=>e.matches('.tbl,figure')),y=v.slice(0,t).map(e=>e.getBoundingClientRect().top);return y.map(z=>z-y[0])}"
-    live, live_gap = ev(margins), ev(gaps)
-    assert len(live) > 20
     w = ev('document.documentElement.clientWidth')
     ev("()=>{window.archive=null;document.getElementById('xcur').click();document.getElementById('xdl').click()}")
     a.f.wait_for_function('!!window.archive')
+    live, live_gap = ev(margins), ev(gaps)      # 書き出しは直前に測り直すので、そのときの画面と比べる
+    assert len(live) > 20
     with zipfile.ZipFile(io.BytesIO(base64.b64decode(ev("window.archive.split(',')[1]")))) as z:
         files = {n: z.read(n).decode() for n in z.namelist()}
     css, doc = files['swiss-blog-current.css'], files['index.html']
@@ -407,7 +408,8 @@ def exported(a):
     assert len(r_gap) > 1 and all(abs(x - y) <= 1 for x, y in zip(live_gap, r_gap)), (live_gap, r_gap)
     r.close()
     ev("document.querySelector('#ly-face [data-face=roboto-zen]').click()")
-    a.page.wait_for_timeout(300)
+    a.rest()
+    a.rest()
     # 比較と、比較前に戻す
     a.click('rh-compare')
     assert ev("document.querySelectorAll('#rh-panels .rh-preview').length") == 2
@@ -415,10 +417,12 @@ def exported(a):
     # ページごとの表示でも、隠れたページの分まで書き出す
     n = css[css.index('位置の吸着'):].count('!important}')
     ev("()=>{const b=document.getElementById('tg-view')||document.querySelector('#rail [data-tool=browse]');setTool('browse');b.click()}")
-    a.page.wait_for_timeout(300)
+    a.rest()
+    a.rest()
     assert ev("document.documentElement.classList.contains('paged')")
     ev("pgGo(1)")
-    a.page.wait_for_timeout(300)
+    a.rest()
+    a.rest()
     ev("document.getElementById('xcur').click()")
     code = a.text('code')
     assert abs(code[code.index('位置の吸着'):].count('!important}') - n) <= n * .5
@@ -434,7 +438,8 @@ def migration(browser, app):
     assert a.pressed('rh-section') and not a.pressed('rh-text') and a.ev("document.documentElement.dataset.face") == 'roboto-zen'
     a.click('rh-text')
     a.ev("()=>{setTab('lib');document.querySelector('#favs [data-a=use][data-id=noto-base]').click()}")
-    a.page.wait_for_timeout(300)
+    a.rest()
+    a.rest()
     assert not a.pressed('rh-text') and a.ev("document.documentElement.dataset.face") == 'original'
     # 保存 → 変更 → 適用 で、揃えも戻る
     a.tab('grid')
@@ -442,7 +447,8 @@ def migration(browser, app):
     a.ev("()=>{document.getElementById('fname').value='揃え';document.getElementById('fsave').click()}")
     a.click('rh-text')
     a.ev("()=>[...document.querySelectorAll('#favs li')].find(l=>l.textContent.includes('揃え')).querySelector('[data-a=use]').click()")
-    a.page.wait_for_timeout(300)
+    a.rest()
+    a.rest()
     assert a.pressed('rh-text')
     a.done()
     off = App(browser, app, saved=dict(pg=dict(B=12.5, off=3.25, snap=False), lay=dict(gridSync=False)))
@@ -462,7 +468,7 @@ if __name__ == '__main__':
                 try:
                     a = App(browser, app, w, h, scale=scale, dark=dark, touch=touch)
                     frame = a.f.frame_element().bounding_box() if a.f != a.page.main_frame else dict(x=0, y=0, width=w, height=h)
-                    a.skip = (100 if w > 500 else 200) if app == 'editorial-studio' else 0   # 外の見出しの下から読む
+                    a.skip = (100 if w > 500 else 200) if app == 'editorial-studio' else 7   # 外の見出しの下から読む。単体でも、WebKit のスマホ幅で画面のいちばん上の 1px に別の線が重なるので1マス下から
                     a.ev_clip = lambda b=frame, h=h, k=a.skip: dict(x=b['x'], y=b['y'] + k, width=8, height=min(b['height'], h - b['y']) - k)
                     controls(a)
                     if not dark:
