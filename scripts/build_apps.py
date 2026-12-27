@@ -8,6 +8,7 @@
                                         2. apps/editorial-studio/index.html を組み立てる
                                         3. Swiss Default の土台（design-systems/visual-design/swiss-design/default/）を
                                            Article Editor から書き出す（scripts/swiss_default.py）
+                                        4. Design Library（spec/human/library/）を台帳から作る（scripts/build_library.py）
   python scripts/build_apps.py --check  書き換えずに比べる。違いがあれば 1 で終わる
 
 印の中と apps/editorial-studio/index.html は手で直さない（流すと消える）。
@@ -38,6 +39,8 @@ PLUGIN_FILES = {
     'color-swiss-sets': 'plugins/color-kit/swiss/sets/sets.js',
     'color-swiss-embed': 'plugins/color-kit/swiss/embed.js',
     'motif-kit': 'plugins/motif-kit/motif-kit.js',
+    'search-filter-css': 'plugins/search-filter/search-filter.css',
+    'search-filter': 'plugins/search-filter/search-filter.js',
     # JSON の正本は、名前を付けて window.KitData に入れる
     'data-swiss-chosen': 'plugins/color-kit/swiss/style.json',
     'data-azuma-defaults': 'spec/ai/azuma-defaults.json',
@@ -193,6 +196,8 @@ def main():
         out['apps/editorial-studio/index.html'] = ed
     out['design-systems/visual-design/neumorphism/button-states-claude-2026-12-23.html'] = neu(read(f'{ED}/src/neu-sample.html'), 'neu-sample.html')
     out.update(exports(out))
+    from build_library import build as library
+    out.update(library(out))
     bad = []
     for rel, s in out.items():
         cur = open(P(rel), encoding='utf-8').read() if os.path.exists(P(rel)) else None

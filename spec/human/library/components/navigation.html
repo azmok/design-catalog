@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="emerald-coral"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移動と開閉 — Design Library</title>
+<meta name="swiss:palette" content="emerald-coral 地が温かい生成りで、出っ張りとへこみの影が見やすい">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#0B4D3C;--or:#FF6F5E}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="../elements/index.html">要素</a><a href="index.html" aria-current="true">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>移動と開閉<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#component-toc">目次</a></li><li><a href="#component-tabs">タブ</a></li><li><a href="#component-accordion">折りたたみ</a></li><li><a href="#component-menu">メニュー</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="component-toc" data-entry="component.toc"><div class="prose"><h2>目次</h2><p>長いページの中の、節への入口</p><ul class="lib-status"><li>実装 <b>△ 一部</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>nav.toc</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>実物</b></p><div class="stage prose">
+<nav class="toc" aria-label="見本の目次">
+  <h2>目次</h2>
+  <ol><li><a class="on" aria-current="location" href="#component-toc">いま読んでいる節</a></li><li><a href="#component-tabs">次の節</a></li></ol>
+</nav>
+</div></div></div>
+<div class="prose"><dl><dt>操作</dt><dd>PC では横に貼り付く（.rail）。狭い画面では本文の上</dd><dt>守ること</dt><dd>今の節は aria-current=&quot;location&quot; でも示す</dd><dt>足りない所</dt><dd>読んでいる節の追従（.on の付け替え）は土台の JS に無い。scripts/article_html.py のページが自分で持つ</dd><dt>関係</dt><dd><a href="../elements/text.html#element-link">リンク（要素）</a>、<a href="../elements/text.html#element-sectioning">ページの骨組み（要素）</a>、<a href="../compositions/index.html#template-swiss-page">比較表のページ（型）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/layout.v0.json">貼り付く横の列</a> <code>info-layout-002</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../scripts/article_html.py"><code>scripts/article_html.py</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="目次の HTML"><code>&lt;nav class=&quot;toc&quot; aria-label=&quot;見本の目次&quot;&gt;
+  &lt;h2&gt;目次&lt;/h2&gt;
+  &lt;ol&gt;&lt;li&gt;&lt;a class=&quot;on&quot; aria-current=&quot;location&quot; href=&quot;#component-toc&quot;&gt;いま読んでいる節&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#component-tabs&quot;&gt;次の節&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;
+&lt;/nav&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="component-tabs" data-entry="component.tabs"><div class="prose"><h2>タブ</h2><p>同じ場所の中身を、入れ替えて見る</p><ul class="lib-status"><li>実装 <b>△ 一部</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>[role=tablist] &gt; [role=tab].neu-btn</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>見た目だけ。押しても切り替わらない</b></p><div class="stage ui neu-app" inert>
+<div class="neu-row" role="tablist" aria-label="見本のタブ">
+  <button type="button" class="neu-btn" role="tab" aria-selected="true">文字</button>
+  <button type="button" class="neu-btn" role="tab" aria-selected="false" tabindex="-1">余白</button>
+</div>
+</div></div></div>
+<div class="prose"><dl><dt>状態</dt><dd>選択中・選んでいない</dd><dt>守ること</dt><dd>role と aria-selected は使う側が付ける</dd><dt>足りない所</dt><dd>選択中の見た目だけがある。切り替えと ←→ の動きは部品に無い（Phase 04）</dd><dt>関係</dt><dd><a href="actions.html#component-toggle">切り替えボタン（部品）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/ui.v0.json">タブ</a> <code>info-ui-005</code></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="タブの HTML"><code>&lt;div class=&quot;neu-row&quot; role=&quot;tablist&quot; aria-label=&quot;見本のタブ&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;neu-btn&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;&gt;文字&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;neu-btn&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;余白&lt;/button&gt;
+&lt;/div&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
+<section class="entry" id="component-accordion" data-entry="component.accordion"><div class="prose"><h2>折りたたみ</h2><p>道具の面の中で、設定の組を開閉する</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>details</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。紙面の中なら、要素の折りたたみが使える</dd><dt>関係</dt><dd><a href="../elements/media.html#element-details">折りたたみ（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">折りたたみ</a> <code>info-content-031</code></dd></dl></div></section>
+<section class="entry" id="component-menu" data-entry="component.menu"><div class="prose"><h2>メニュー</h2><p>操作の一覧を、押して開く</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>[popover] button</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う</dd><dt>関係</dt><dd><a href="input.html#component-select">選択欄（部品）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/ia.v0.json">開くメニュー</a> <code>info-ia-002</code></dd></dl></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

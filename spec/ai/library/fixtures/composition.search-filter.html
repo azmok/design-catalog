@@ -1,0 +1,15 @@
+<div data-search-filter>
+  <search class="neu-panel sf" aria-label="型を探す">
+    <label class="sf-query"><span class="neu-label">言葉</span><input class="neu-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-sf-query></label>
+    <button type="button" class="neu-btn" data-icon="close" aria-label="言葉を消す" data-sf-clear></button>
+    <label><span class="neu-label">大きさ</span><select class="neu-select" data-sf-filter="size"><option value="">すべて</option><option value="component">部品</option><option value="section">区画</option><option value="page">ページ</option></select></label>
+    <button type="button" class="neu-btn" data-icon="reset" data-sf-reset>戻す</button>
+    <output class="neu-label" data-sf-count></output>
+  </search>
+  <div class="neu-sheet">
+    <ul data-sf-list>
+{{items}}
+    </ul>
+    <p data-sf-empty hidden>合う物が無い。言葉を短くするか、「戻す」を押す。</p>
+  </div>
+</div>

@@ -4,6 +4,8 @@
 
 **[俺の既定（書体・UI・影・配色・アイコン）](spec/human/azuma-defaults.html)** — 直すのは [azuma-defaults.json](spec/ai/azuma-defaults.json)
 
+**[Design Library（要素・部品・構成の実物）](spec/human/library/index.html)** — AI は [読み方](spec/ai/library/README.md) から
+
 ## 進捗を見る
 
 - **[Project Map — 全案件の工程](../ai-brains/project-map.html)** · [MD](../ai-brains/project-map.md)
@@ -45,6 +47,7 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 
 | テーマ | 見本 |
 | --- | --- |
+| 要素と部品の実物 | [Design Library](spec/human/library/index.html) · [要素](spec/human/library/elements/index.html) · [部品](spec/human/library/components/index.html) · [検索と絞り込み](spec/human/library/compositions/index.html) |
 | 既定の一覧・出発点 | [俺の既定](spec/human/azuma-defaults.html) · [新しいアプリの出発点](templates/neu-swiss-app/index.html) |
 | タイポグラフィ | [Type / Grid Lab](templates/type-grid-lab/index.html) |
 | 配色 | [Swiss Palette Engine](plugins/color-kit/swiss/index.html) · [面積検証](spec/human/color-distribution.html) |

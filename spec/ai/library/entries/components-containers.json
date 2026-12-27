@@ -1,0 +1,160 @@
+[
+  {
+    "id": "component.bar",
+    "level": "component",
+    "category": "containers",
+    "name": "上のバー",
+    "purpose": "画面の名前と、いつも使う操作",
+    "semantic": "header.neu-bar",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-bar{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.bar.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "a11y": "バーの中の h1 が画面の名前",
+    "interaction": "上に貼り付いて残る。狭いと折り返す（横に送らない）",
+    "gap": "右へ寄せる .neu-gap は .neu-row の中だけで効く。バーでは h1 が押し広げる",
+    "related": [
+      "component.panel",
+      "component.button"
+    ],
+    "used_by": [
+      {
+        "file": "templates/neu-swiss-app/index.html",
+        "match": "class=\"neu-bar\""
+      }
+    ]
+  },
+  {
+    "id": "component.panel",
+    "level": "component",
+    "category": "containers",
+    "name": "道具のパネル",
+    "purpose": "設定や道具をまとめて置く、浮いた面",
+    "semantic": "aside.neu-panel",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-panel{",
+        ".neu-row{",
+        ".neu-label{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.panel.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "a11y": "aside に名前（aria-label）を付ける",
+    "related": [
+      "component.panel-toggle",
+      "component.bar",
+      "foundation.elevation"
+    ],
+    "used_by": [
+      {
+        "file": "templates/neu-swiss-app/index.html",
+        "match": "class=\"neu-panel set\""
+      }
+    ]
+  },
+  {
+    "id": "component.sheet",
+    "level": "component",
+    "category": "containers",
+    "name": "紙面",
+    "purpose": "中身を載せる、大きな紙",
+    "semantic": ".neu-sheet",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-sheet{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.sheet.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "a11y": "押せない面。ボタンの代わりにしない",
+    "gap": "内側の余白は持たない。使う側が決める",
+    "related": [
+      "component.card",
+      "foundation.elevation"
+    ],
+    "used_by": [
+      {
+        "file": "templates/neu-swiss-app/index.html",
+        "match": "class=\"neu-sheet sheet\""
+      }
+    ]
+  },
+  {
+    "id": "component.card",
+    "level": "component",
+    "category": "containers",
+    "name": "カード",
+    "purpose": "中身を小さなまとまりで見せる",
+    "semantic": ".neu-card",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-card{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.card.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "a11y": "カードは押せない。移動させたいときは、中の題をリンクにする",
+    "gap": "内側の余白は持たない。使う側が決める",
+    "related": [
+      "component.sheet",
+      "element.link"
+    ],
+    "patterns": [
+      "info-ui-006"
+    ],
+    "used_by": [
+      {
+        "file": "templates/neu-swiss-app/index.html",
+        "match": "class=\"neu-card\""
+      }
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="bordeaux-cornflower"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表 — Design Library</title>
+<meta name="swiss:palette" content="bordeaux-cornflower 文字の面が多いので、濃い帯と、文字を邪魔しない水色の点">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#5A1F3D;--or:#62A8E5}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="index.html" aria-current="true">要素</a><a href="../components/index.html">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>表<span>.</span></h1><p>要素の見本。あずまの既定と、ブラウザそのままを並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#element-table">表</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="element-table" data-entry="element.table"><div class="prose"><h2>表</h2><p>同じ項目で比べる</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>table, caption, colgroup, thead, tbody, tfoot, th[scope], td</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<table>
+  <caption>紙の大きさ</caption>
+  <colgroup><col><col><col></colgroup>
+  <thead><tr><th scope="col">名前</th><th scope="col" class="n">幅</th><th scope="col" class="n">高さ</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">A4</th><td class="n">210</td><td class="n">297</td></tr>
+    <tr><th scope="row">A5</th><td class="n">148</td><td class="n">210</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="3">単位は mm</td></tr></tfoot>
+</table>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="表：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;表&lt;/title&gt;&lt;body&gt;&lt;table&gt;
+  &lt;caption&gt;紙の大きさ&lt;/caption&gt;
+  &lt;colgroup&gt;&lt;col&gt;&lt;col&gt;&lt;col&gt;&lt;/colgroup&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;名前&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;n&quot;&gt;幅&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;n&quot;&gt;高さ&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;A4&lt;/th&gt;&lt;td class=&quot;n&quot;&gt;210&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;297&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;A5&lt;/th&gt;&lt;td class=&quot;n&quot;&gt;148&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;210&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;&lt;tr&gt;&lt;td colspan=&quot;3&quot;&gt;単位は mm&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>列の見出しは scope=&quot;col&quot;、行の見出しは scope=&quot;row&quot;。題は caption</dd><dt>関係</dt><dd><a href="../components/content.html#component-table">幅に合う表（部品）</a>、<a href="lists.html#element-dl">名前と中身の組（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">表</a> <code>info-content-016</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="表の HTML"><code>&lt;table&gt;
+  &lt;caption&gt;紙の大きさ&lt;/caption&gt;
+  &lt;colgroup&gt;&lt;col&gt;&lt;col&gt;&lt;col&gt;&lt;/colgroup&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;名前&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;n&quot;&gt;幅&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;n&quot;&gt;高さ&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;A4&lt;/th&gt;&lt;td class=&quot;n&quot;&gt;210&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;297&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;A5&lt;/th&gt;&lt;td class=&quot;n&quot;&gt;148&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;210&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;&lt;tr&gt;&lt;td colspan=&quot;3&quot;&gt;単位は mm&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 bordeaux-cornflower：文字の面が多いので、濃い帯と、文字を邪魔しない水色の点 ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

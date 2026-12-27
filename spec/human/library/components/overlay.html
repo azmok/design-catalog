@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="emerald-coral"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重ねる・知らせる — Design Library</title>
+<meta name="swiss:palette" content="emerald-coral 地が温かい生成りで、出っ張りとへこみの影が見やすい">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#0B4D3C;--or:#FF6F5E}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="../elements/index.html">要素</a><a href="index.html" aria-current="true">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>重ねる・知らせる<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#component-dialog">ダイアログ</a></li><li><a href="#component-tooltip">吹き出し</a></li><li><a href="#component-toast">短い知らせ</a></li><li><a href="#component-progress">進み具合</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="component-dialog" data-entry="component.dialog"><div class="prose"><h2>ダイアログ</h2><p>続ける前に、答えが要るとき</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>dialog.neu-dialog</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<button type="button" class="neu-btn" onclick="this.nextElementSibling.showModal()">開く</button>
+<dialog class="neu-dialog" aria-labelledby="co-dlg-h">
+  <form method="dialog">
+    <div class="neu-row"><b id="co-dlg-h">書き出しますか</b><button class="neu-btn neu-gap" data-icon="close" aria-label="閉じる" value="cancel"></button></div>
+    <p>今の設定で、HTML を1つ作る。</p>
+    <div class="neu-row"><button class="neu-btn primary" data-icon="download" value="save">書き出す</button></div>
+  </form>
+</dialog>
+</div></div></div>
+<div class="prose"><dl><dt>状態</dt><dd>閉・開</dd><dt>操作</dt><dd>Esc で閉じる。開いている間は、後ろを触れない（showModal）</dd><dt>守ること</dt><dd>題を aria-labelledby でつなぐ。閉じると、開いたボタンへ焦点が戻る</dd><dt>関係</dt><dd><a href="../elements/media.html#element-dialog">ダイアログ（要素）</a>、<a href="actions.html#component-button">ボタン（部品）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">確認</a> <code>info-ui-001</code></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../apps/typography-studio/index.html"><code>apps/typography-studio/index.html</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="ダイアログの HTML"><code>&lt;button type=&quot;button&quot; class=&quot;neu-btn&quot; onclick=&quot;this.nextElementSibling.showModal()&quot;&gt;開く&lt;/button&gt;
+&lt;dialog class=&quot;neu-dialog&quot; aria-labelledby=&quot;co-dlg-h&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;div class=&quot;neu-row&quot;&gt;&lt;b id=&quot;co-dlg-h&quot;&gt;書き出しますか&lt;/b&gt;&lt;button class=&quot;neu-btn neu-gap&quot; data-icon=&quot;close&quot; aria-label=&quot;閉じる&quot; value=&quot;cancel&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;p&gt;今の設定で、HTML を1つ作る。&lt;/p&gt;
+    &lt;div class=&quot;neu-row&quot;&gt;&lt;button class=&quot;neu-btn primary&quot; data-icon=&quot;download&quot; value=&quot;save&quot;&gt;書き出す&lt;/button&gt;&lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
+<section class="entry" id="component-tooltip" data-entry="component.tooltip"><div class="prose"><h2>吹き出し</h2><p>絵の名前を、近くに出す</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>[popover]</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。今は aria-label と title だけ。指では title が出ない</dd><dt>関係</dt><dd><a href="../elements/text.html#element-inline-text">文中の小さい要素（要素）</a></dd></dl></div></section>
+<section class="entry" id="component-toast" data-entry="component.toast"><div class="prose"><h2>短い知らせ</h2><p>終わったことを、少しの間だけ知らせる</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>[role=status]</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-output">計算の結果（要素）</a></dd></dl></div></section>
+<section class="entry" id="component-progress" data-entry="component.progress"><div class="prose"><h2>進み具合</h2><p>終わりのある作業の、今の位置</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>progress</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-progress">進み具合（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">進み具合</a> <code>info-content-015</code></dd></dl></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

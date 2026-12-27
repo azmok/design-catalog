@@ -1,0 +1,97 @@
+[
+  {
+    "id": "element.quote",
+    "level": "element",
+    "category": "quote-code",
+    "name": "引用",
+    "purpose": "ほかの人の言葉を、出典と一緒に置く",
+    "semantic": "blockquote, q, cite",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "blockquote{margin",
+        "blockquote footer{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.quote.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "related": [
+      "element.inline-text"
+    ],
+    "patterns": [
+      "info-content-004"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.code-inline",
+    "level": "element",
+    "category": "quote-code",
+    "name": "文中のコード",
+    "purpose": "コード・キー・出力・変数",
+    "semantic": "code, kbd, samp, var",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "code{background",
+        "kbd{display",
+        "samp{",
+        "var{font-family"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.code-inline.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "gap": "コードの欧文書体は、決まった Iosevka ではなく端末の等幅のまま（反映は #008 の別作業）",
+    "related": [
+      "element.code-block"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.code-block",
+    "level": "element",
+    "category": "quote-code",
+    "name": "コードのかたまり",
+    "purpose": "写して使うコード・整形済みの文字",
+    "semantic": "pre > code",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "pre:not(.ui *){margin",
+        "pre code{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.code-block.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "横に送れるように tabindex=\"0\" と名前を付ける",
+    "gap": "コードの欧文書体は、決まった Iosevka ではなく端末の等幅のまま（反映は #008 の別作業）",
+    "related": [
+      "element.code-inline"
+    ],
+    "patterns": [
+      "info-content-027"
+    ],
+    "compare": true
+  }
+]

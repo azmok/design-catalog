@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="bordeaux-cornflower"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>図・動画・開閉 — Design Library</title>
+<meta name="swiss:palette" content="bordeaux-cornflower 文字の面が多いので、濃い帯と、文字を邪魔しない水色の点">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#5A1F3D;--or:#62A8E5}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="index.html" aria-current="true">要素</a><a href="../components/index.html">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>図・動画・開閉<span>.</span></h1><p>要素の見本。あずまの既定と、ブラウザそのままを並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#element-figure">図と説明</a></li><li><a href="#element-img">画像</a></li><li><a href="#element-av">動画と音声</a></li><li><a href="#element-details">折りたたみ</a></li><li><a href="#element-dialog">ダイアログ</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="element-figure" data-entry="element.figure"><div class="prose"><h2>図と説明</h2><p>図・写真・グラフに、短い説明を付ける</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>figure &gt; figcaption</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<figure>
+  <svg viewBox="0 0 320 160" role="img" aria-label="帯と円の図形"><rect width="320" height="160" fill="#e8ecec"/><circle cx="236" cy="80" r="52" fill="var(--or,#777)"/><rect x="24" y="36" width="120" height="12" fill="var(--band,#333)"/><rect x="24" y="64" width="84" height="4" fill="var(--band,#333)"/><rect x="24" y="78" width="100" height="4" fill="var(--band,#333)"/></svg>
+  <figcaption><b>図1</b> 図の説明は、図の下に小さく</figcaption>
+</figure>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="図と説明：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;図と説明&lt;/title&gt;&lt;body&gt;&lt;figure&gt;
+  &lt;svg viewBox=&quot;0 0 320 160&quot; role=&quot;img&quot; aria-label=&quot;帯と円の図形&quot;&gt;&lt;rect width=&quot;320&quot; height=&quot;160&quot; fill=&quot;#e8ecec&quot;/&gt;&lt;circle cx=&quot;236&quot; cy=&quot;80&quot; r=&quot;52&quot; fill=&quot;var(--or,#777)&quot;/&gt;&lt;rect x=&quot;24&quot; y=&quot;36&quot; width=&quot;120&quot; height=&quot;12&quot; fill=&quot;var(--band,#333)&quot;/&gt;&lt;rect x=&quot;24&quot; y=&quot;64&quot; width=&quot;84&quot; height=&quot;4&quot; fill=&quot;var(--band,#333)&quot;/&gt;&lt;rect x=&quot;24&quot; y=&quot;78&quot; width=&quot;100&quot; height=&quot;4&quot; fill=&quot;var(--band,#333)&quot;/&gt;&lt;/svg&gt;
+  &lt;figcaption&gt;&lt;b&gt;図1&lt;/b&gt; 図の説明は、図の下に小さく&lt;/figcaption&gt;
+&lt;/figure&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>svg には role=&quot;img&quot; と名前。飾りなら aria-hidden=&quot;true&quot;</dd><dt>関係</dt><dd><a href="media.html#element-img">画像（要素）</a>、<a href="../foundations/index.html#foundation-elevation">影（基礎）</a>、<a href="media.html#element-av">動画と音声（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">図</a> <code>info-content-021</code>、<a href="../../../../data/info/seed.v0.json">画像</a> <code>info-content-023</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="図と説明の HTML"><code>&lt;figure&gt;
+  &lt;svg viewBox=&quot;0 0 320 160&quot; role=&quot;img&quot; aria-label=&quot;帯と円の図形&quot;&gt;&lt;rect width=&quot;320&quot; height=&quot;160&quot; fill=&quot;#e8ecec&quot;/&gt;&lt;circle cx=&quot;236&quot; cy=&quot;80&quot; r=&quot;52&quot; fill=&quot;var(--or,#777)&quot;/&gt;&lt;rect x=&quot;24&quot; y=&quot;36&quot; width=&quot;120&quot; height=&quot;12&quot; fill=&quot;var(--band,#333)&quot;/&gt;&lt;rect x=&quot;24&quot; y=&quot;64&quot; width=&quot;84&quot; height=&quot;4&quot; fill=&quot;var(--band,#333)&quot;/&gt;&lt;rect x=&quot;24&quot; y=&quot;78&quot; width=&quot;100&quot; height=&quot;4&quot; fill=&quot;var(--band,#333)&quot;/&gt;&lt;/svg&gt;
+  &lt;figcaption&gt;&lt;b&gt;図1&lt;/b&gt; 図の説明は、図の下に小さく&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="element-img" data-entry="element.img"><div class="prose"><h2>画像</h2><p>写真や絵を1枚置く</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>img[alt]</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<figure><img src="../assets/placeholder.svg" width="320" height="180" alt="見本用の仮の絵"></figure>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="画像：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;画像&lt;/title&gt;&lt;body&gt;&lt;figure&gt;&lt;img src=&quot;../assets/placeholder.svg&quot; width=&quot;320&quot; height=&quot;180&quot; alt=&quot;見本用の仮の絵&quot;&gt;&lt;/figure&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>操作</dt><dd>width と height を必ず書く（読み込み中に下がずれない）</dd><dt>守ること</dt><dd>alt に、絵が伝える中身を書く。飾りは alt=&quot;&quot;</dd><dt>関係</dt><dd><a href="media.html#element-figure">図と説明（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">画像</a> <code>info-content-023</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="画像の HTML"><code>&lt;figure&gt;&lt;img src=&quot;../assets/placeholder.svg&quot; width=&quot;320&quot; height=&quot;180&quot; alt=&quot;見本用の仮の絵&quot;&gt;&lt;/figure&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="element-av" data-entry="element.av"><div class="prose"><h2>動画と音声</h2><p>再生の道具つきで置く</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>video[controls], audio[controls]</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<figure><video controls preload="none" poster="../assets/placeholder.svg" aria-label="見本の動画（中身なし）"></video></figure>
+<figure><audio controls aria-label="見本の音声（中身なし）"></audio></figure>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" data-min="60" title="動画と音声：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;動画と音声&lt;/title&gt;&lt;body&gt;&lt;figure&gt;&lt;video controls preload=&quot;none&quot; poster=&quot;../assets/placeholder.svg&quot; aria-label=&quot;見本の動画（中身なし）&quot;&gt;&lt;/video&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;audio controls aria-label=&quot;見本の音声（中身なし）&quot;&gt;&lt;/audio&gt;&lt;/figure&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>自動で再生しない。動画には字幕（track）を付ける</dd><dt>足りない所</dt><dd>見本には動画・音声の中身を入れていない。道具の見た目はブラウザごとに違う</dd><dt>関係</dt><dd><a href="media.html#element-figure">図と説明（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">動画</a> <code>info-content-025</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="動画と音声の HTML"><code>&lt;figure&gt;&lt;video controls preload=&quot;none&quot; poster=&quot;../assets/placeholder.svg&quot; aria-label=&quot;見本の動画（中身なし）&quot;&gt;&lt;/video&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;audio controls aria-label=&quot;見本の音声（中身なし）&quot;&gt;&lt;/audio&gt;&lt;/figure&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="element-details" data-entry="element.details"><div class="prose"><h2>折りたたみ</h2><p>要る人だけが開く補足</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>details &gt; summary</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<details open><summary>開いている</summary><p>開閉できる補足。</p></details>
+<details><summary>閉じている</summary><p>押すと出てくる中身。</p></details>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="折りたたみ：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;折りたたみ&lt;/title&gt;&lt;body&gt;&lt;details open&gt;&lt;summary&gt;開いている&lt;/summary&gt;&lt;p&gt;開閉できる補足。&lt;/p&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;閉じている&lt;/summary&gt;&lt;p&gt;押すと出てくる中身。&lt;/p&gt;&lt;/details&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>状態</dt><dd>閉・開・キーボード・入力中</dd><dt>操作</dt><dd>クリック・Enter・Space で開閉</dd><dt>守ること</dt><dd>開閉はブラウザが読み上げる。大事な結論を中に隠さない</dd><dt>関係</dt><dd><a href="../components/navigation.html#component-accordion">折りたたみ（部品）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">折りたたみ</a> <code>info-content-031</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="折りたたみの HTML"><code>&lt;details open&gt;&lt;summary&gt;開いている&lt;/summary&gt;&lt;p&gt;開閉できる補足。&lt;/p&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;閉じている&lt;/summary&gt;&lt;p&gt;押すと出てくる中身。&lt;/p&gt;&lt;/details&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="element-dialog" data-entry="element.dialog"><div class="prose"><h2>ダイアログ</h2><p>続ける前に、答えが要るとき</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>dialog</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<button class="b" type="button" onclick="this.nextElementSibling.showModal()">開く</button>
+<dialog aria-labelledby="el-dlg-h">
+  <h2 id="el-dlg-h">保存しますか</h2>
+  <p>閉じると、書きかけは消える。</p>
+  <form method="dialog" class="btns"><button class="b pri" value="save">保存</button><button class="b" value="cancel">やめる</button></form>
+</dialog>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" data-min="260" title="ダイアログ：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;ダイアログ&lt;/title&gt;&lt;body&gt;&lt;button class=&quot;b&quot; type=&quot;button&quot; onclick=&quot;this.nextElementSibling.showModal()&quot;&gt;開く&lt;/button&gt;
+&lt;dialog aria-labelledby=&quot;el-dlg-h&quot;&gt;
+  &lt;h2 id=&quot;el-dlg-h&quot;&gt;保存しますか&lt;/h2&gt;
+  &lt;p&gt;閉じると、書きかけは消える。&lt;/p&gt;
+  &lt;form method=&quot;dialog&quot; class=&quot;btns&quot;&gt;&lt;button class=&quot;b pri&quot; value=&quot;save&quot;&gt;保存&lt;/button&gt;&lt;button class=&quot;b&quot; value=&quot;cancel&quot;&gt;やめる&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>状態</dt><dd>閉・開</dd><dt>操作</dt><dd>Esc で閉じる。開いている間は、後ろを触れない（showModal）</dd><dt>守ること</dt><dd>題を aria-labelledby でつなぐ。閉じると、開いたボタンへ焦点が戻る</dd><dt>関係</dt><dd><a href="../components/overlay.html#component-dialog">ダイアログ（部品）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">確認</a> <code>info-ui-001</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.css"><code>design-systems/visual-design/swiss-design/default/swiss-elements.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="ダイアログの HTML"><code>&lt;button class=&quot;b&quot; type=&quot;button&quot; onclick=&quot;this.nextElementSibling.showModal()&quot;&gt;開く&lt;/button&gt;
+&lt;dialog aria-labelledby=&quot;el-dlg-h&quot;&gt;
+  &lt;h2 id=&quot;el-dlg-h&quot;&gt;保存しますか&lt;/h2&gt;
+  &lt;p&gt;閉じると、書きかけは消える。&lt;/p&gt;
+  &lt;form method=&quot;dialog&quot; class=&quot;btns&quot;&gt;&lt;button class=&quot;b pri&quot; value=&quot;save&quot;&gt;保存&lt;/button&gt;&lt;button class=&quot;b&quot; value=&quot;cancel&quot;&gt;やめる&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js
+design-systems/visual-design/swiss-design/default/swiss-elements.css
+design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre></details></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 bordeaux-cornflower：文字の面が多いので、濃い帯と、文字を邪魔しない水色の点 ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

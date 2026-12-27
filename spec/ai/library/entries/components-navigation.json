@@ -1,0 +1,126 @@
+[
+  {
+    "id": "component.toc",
+    "level": "component",
+    "category": "navigation",
+    "name": "目次",
+    "purpose": "長いページの中の、節への入口",
+    "semantic": "nav.toc",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".toc a{",
+        ".toc a.on{",
+        ".rail{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.toc.html"
+    },
+    "surface": "swiss",
+    "implementation": "partial",
+    "a11y": "今の節は aria-current=\"location\" でも示す",
+    "interaction": "PC では横に貼り付く（.rail）。狭い画面では本文の上",
+    "gap": "読んでいる節の追従（.on の付け替え）は土台の JS に無い。scripts/article_html.py のページが自分で持つ",
+    "related": [
+      "element.link",
+      "element.sectioning"
+    ],
+    "patterns": [
+      "info-layout-002"
+    ],
+    "used_by": [
+      {
+        "file": "scripts/article_html.py",
+        "match": "class=\"toc\""
+      }
+    ]
+  },
+  {
+    "id": "component.tabs",
+    "level": "component",
+    "category": "navigation",
+    "name": "タブ",
+    "purpose": "同じ場所の中身を、入れ替えて見る",
+    "semantic": "[role=tablist] > [role=tab].neu-btn",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        ".neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true]){"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/neu-kit.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.tabs.html"
+    },
+    "surface": "neu",
+    "implementation": "partial",
+    "static": true,
+    "states": [
+      "selected",
+      "unselected"
+    ],
+    "a11y": "role と aria-selected は使う側が付ける",
+    "gap": "選択中の見た目だけがある。切り替えと ←→ の動きは部品に無い（Phase 04）",
+    "related": [
+      "component.toggle"
+    ],
+    "patterns": [
+      "info-ui-005"
+    ]
+  },
+  {
+    "id": "component.accordion",
+    "level": "component",
+    "category": "navigation",
+    "name": "折りたたみ",
+    "purpose": "道具の面の中で、設定の組を開閉する",
+    "semantic": "details",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "element.details"
+    ],
+    "gap": "Neu Kit に無い。紙面の中なら、要素の折りたたみが使える",
+    "patterns": [
+      "info-content-031"
+    ]
+  },
+  {
+    "id": "component.menu",
+    "level": "component",
+    "category": "navigation",
+    "name": "メニュー",
+    "purpose": "操作の一覧を、押して開く",
+    "semantic": "[popover] button",
+    "source": {
+      "file": null,
+      "match": []
+    },
+    "imports": [],
+    "surface": "neu",
+    "implementation": "planned",
+    "related": [
+      "component.select"
+    ],
+    "gap": "Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う",
+    "patterns": [
+      "info-ia-002"
+    ]
+  }
+]

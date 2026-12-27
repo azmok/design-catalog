@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="bordeaux-cornflower"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>要素 — Design Library</title>
+<meta name="swiss:palette" content="bordeaux-cornflower 文字の面が多いので、濃い帯と、文字を邪魔しない水色の点">
+<meta name="swiss:layout" content="P06 一覧から選ぶページなので索引">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#5A1F3D;--or:#62A8E5}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="index.html" aria-current="page">要素</a><a href="../components/index.html">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>要素<span>.</span></h1><p>HTML のタグと、そのままの入力</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="text.html">文字と構造</a></li><li><a href="lists.html">リスト</a></li><li><a href="quote-code.html">引用とコード</a></li><li><a href="tables.html">表</a></li><li><a href="media.html">図・動画・開閉</a></li><li><a href="forms.html">フォーム</a></li></ol></nav></aside>
+<div class="lib prose"><div class="lib-group"><h2><a href="text.html">文字と構造</a></h2><ul class="lib-list">
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.h1 h1 1ページに1つ。何のページかを一言で言う"><span><a href="text.html#element-h1">ページの題</a></span><span>1ページに1つ。何のページかを一言で言う</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.headings h2–h6 節の始まりと、中身の深さを示す"><span><a href="text.html#element-headings">見出し h2–h6</a></span><span>節の始まりと、中身の深さを示す</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.paragraph p 本文と、最初の要約（.lead）"><span><a href="text.html#element-paragraph">段落</a></span><span>本文と、最初の要約（.lead）</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.emphasis strong, em, b, i, mark, small, s, del, ins, u 文の中で、重み・変更・補足を区別する"><span><a href="text.html#element-emphasis">強調と印</a></span><span>文の中で、重み・変更・補足を区別する</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.inline-text q, cite, dfn, abbr, time, data, sub, sup, ruby, bdi, bdo 用語・略語・日時・添え字・ふりがなを正しく書く"><span><a href="text.html#element-inline-text">文中の小さい要素</a></span><span>用語・略語・日時・添え字・ふりがなを正しく書く</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.link a[href] 別のページや節へ移る"><span><a href="text.html#element-link">リンク</a></span><span>別のページや節へ移る</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.sectioning header, nav, main, article, section, aside, footer 読み上げや目次が使う、区画の意味"><span><a href="text.html#element-sectioning">ページの骨組み</a></span><span>読み上げや目次が使う、区画の意味</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.hr hr 見出しを立てるほどでない話題の変わり目"><span><a href="text.html#element-hr">話題の区切り</a></span><span>見出しを立てるほどでない話題の変わり目</span><span>● あり</span></li>
+</ul></div><div class="lib-group"><h2><a href="lists.html">リスト</a></h2><ul class="lib-list">
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.ul ul &gt; li 順番に意味が無い並び"><span><a href="lists.html#element-ul">箇条書き</a></span><span>順番に意味が無い並び</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.ol ol &gt; li 順番に意味がある並び"><span><a href="lists.html#element-ol">番号つきの手順</a></span><span>順番に意味がある並び</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.dl dl &gt; dt + dd 用語と説明、項目名と値"><span><a href="lists.html#element-dl">名前と中身の組</a></span><span>用語と説明、項目名と値</span><span>● あり</span></li>
+</ul></div><div class="lib-group"><h2><a href="quote-code.html">引用とコード</a></h2><ul class="lib-list">
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.quote blockquote, q, cite ほかの人の言葉を、出典と一緒に置く"><span><a href="quote-code.html#element-quote">引用</a></span><span>ほかの人の言葉を、出典と一緒に置く</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.code-inline code, kbd, samp, var コード・キー・出力・変数"><span><a href="quote-code.html#element-code-inline">文中のコード</a></span><span>コード・キー・出力・変数</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.code-block pre &gt; code 写して使うコード・整形済みの文字"><span><a href="quote-code.html#element-code-block">コードのかたまり</a></span><span>写して使うコード・整形済みの文字</span><span>● あり</span></li>
+</ul></div><div class="lib-group"><h2><a href="tables.html">表</a></h2><ul class="lib-list">
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.table table, caption, colgroup, thead, tbody, tfoot, th[scope], td 同じ項目で比べる"><span><a href="tables.html#element-table">表</a></span><span>同じ項目で比べる</span><span>● あり</span></li>
+</ul></div><div class="lib-group"><h2><a href="media.html">図・動画・開閉</a></h2><ul class="lib-list">
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.figure figure &gt; figcaption 図・写真・グラフに、短い説明を付ける"><span><a href="media.html#element-figure">図と説明</a></span><span>図・写真・グラフに、短い説明を付ける</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.img img[alt] 写真や絵を1枚置く"><span><a href="media.html#element-img">画像</a></span><span>写真や絵を1枚置く</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.av video[controls], audio[controls] 再生の道具つきで置く"><span><a href="media.html#element-av">動画と音声</a></span><span>再生の道具つきで置く</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.details details &gt; summary 要る人だけが開く補足"><span><a href="media.html#element-details">折りたたみ</a></span><span>要る人だけが開く補足</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.dialog dialog 続ける前に、答えが要るとき"><span><a href="media.html#element-dialog">ダイアログ</a></span><span>続ける前に、答えが要るとき</span><span>● あり</span></li>
+</ul></div><div class="lib-group"><h2><a href="forms.html">フォーム</a></h2><ul class="lib-list">
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.text-field label + input 名前・メール・検索語・パスワード"><span><a href="forms.html#element-text-field">1行の入力</a></span><span>名前・メール・検索語・パスワード</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.number input[type=number] 数を打つか、± で1つずつ変える"><span><a href="forms.html#element-number">数の入力</a></span><span>数を打つか、± で1つずつ変える</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.textarea textarea 2行以上の文"><span><a href="forms.html#element-textarea">長い文の入力</a></span><span>2行以上の文</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.select select &gt; option, optgroup 4つ以上から1つ選ぶ"><span><a href="forms.html#element-select">一覧から選ぶ</a></span><span>4つ以上から1つ選ぶ</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.checkbox input[type=checkbox] それぞれを、選ぶ・選ばない"><span><a href="forms.html#element-checkbox">チェック</a></span><span>それぞれを、選ぶ・選ばない</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.radio input[type=radio] 2〜4個を見比べて1つ選ぶ"><span><a href="forms.html#element-radio">1つだけ選ぶ</a></span><span>2〜4個を見比べて1つ選ぶ</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.range input[type=range] だいたいの量を、動かして決める"><span><a href="forms.html#element-range">範囲のつまみ</a></span><span>だいたいの量を、動かして決める</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.other-inputs input[type=date], input[type=color], input[type=file] OS の道具を開いて入れる"><span><a href="forms.html#element-other-inputs">日付・色・ファイル</a></span><span>OS の道具を開いて入れる</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.button button その場で何かを実行する"><span><a href="forms.html#element-button">ボタン</a></span><span>その場で何かを実行する</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.fieldset fieldset &gt; legend 関係する入力を、1つの問いにまとめる"><span><a href="forms.html#element-fieldset">入力のまとまり</a></span><span>関係する入力を、1つの問いにまとめる</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.progress progress 終わりのある作業が、どこまで進んだか"><span><a href="forms.html#element-progress">進み具合</a></span><span>終わりのある作業が、どこまで進んだか</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.meter meter 決まった範囲の中の、今の量"><span><a href="forms.html#element-meter">量の目盛り</a></span><span>決まった範囲の中の、今の量</span><span>● あり</span></li>
+<li data-sf-item data-level="element" data-impl="implemented" data-sf-text="element.output output 操作の結果の値を、その場に出す"><span><a href="forms.html#element-output">計算の結果</a></span><span>操作の結果の値を、その場に出す</span><span>● あり</span></li>
+</ul></div></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 bordeaux-cornflower：文字の面が多いので、濃い帯と、文字を邪魔しない水色の点 ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

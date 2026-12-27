@@ -1,0 +1,496 @@
+[
+  {
+    "id": "element.text-field",
+    "level": "element",
+    "category": "forms",
+    "name": "1行の入力",
+    "purpose": "名前・メール・検索語・パスワード",
+    "semantic": "label + input",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],.ui *)",
+        "input:user-invalid"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.text-field.html",
+      "states": "fixtures/element.text-field.states.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "variants": [
+      "text",
+      "email",
+      "search",
+      "password"
+    ],
+    "states": [
+      "normal",
+      "focus",
+      "invalid",
+      "disabled"
+    ],
+    "a11y": "label を必ずつなぐ。例（placeholder）を名前の代わりにしない",
+    "gap": "無効（disabled）の見た目が正本に無く、ふつうと見分けにくい",
+    "related": [
+      "component.input",
+      "element.textarea"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.number",
+    "level": "element",
+    "category": "forms",
+    "name": "数の入力",
+    "purpose": "数を打つか、± で1つずつ変える",
+    "semantic": "input[type=number]",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "form.f .num-step{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.number.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "variants": [
+      "± つき（.num-step）",
+      "± なし"
+    ],
+    "states": [
+      "normal",
+      "focus",
+      "disabled"
+    ],
+    "a11y": "± のボタンには、何を増減するかの名前を付ける",
+    "interaction": "端の値で、その向きのボタンが無効になる。↑↓ でも変わる",
+    "gap": "± が動くのは swiss-elements.js を読んだときだけ。ブラウザそのままの側では動かない",
+    "related": [
+      "element.range"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.textarea",
+    "level": "element",
+    "category": "forms",
+    "name": "長い文の入力",
+    "purpose": "2行以上の文",
+    "semantic": "textarea",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "textarea:not(.ui *){"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.textarea.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "states": [
+      "normal",
+      "focus",
+      "invalid",
+      "disabled"
+    ],
+    "a11y": "label を必ずつなぐ",
+    "related": [
+      "element.text-field",
+      "component.textarea"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.select",
+    "level": "element",
+    "category": "forms",
+    "name": "一覧から選ぶ",
+    "purpose": "4つ以上から1つ選ぶ",
+    "semantic": "select > option, optgroup",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "select:not(.ui *){appearance"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.select.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "states": [
+      "normal",
+      "focus",
+      "disabled"
+    ],
+    "a11y": "label を必ずつなぐ",
+    "interaction": "一覧の見た目は OS のもの",
+    "related": [
+      "component.select",
+      "element.radio"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.checkbox",
+    "level": "element",
+    "category": "forms",
+    "name": "チェック",
+    "purpose": "それぞれを、選ぶ・選ばない",
+    "semantic": "input[type=checkbox]",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "form.f input[type=checkbox]:checked{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.checkbox.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "states": [
+      "unchecked",
+      "checked",
+      "focus",
+      "disabled"
+    ],
+    "a11y": "label で文字ごと押せるようにする。印は色と形の2つで示す",
+    "interaction": "Space で切り替え",
+    "gap": "「一部だけ選択」と無効の見た目が正本に無い",
+    "related": [
+      "component.checkbox",
+      "element.radio"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.radio",
+    "level": "element",
+    "category": "forms",
+    "name": "1つだけ選ぶ",
+    "purpose": "2〜4個を見比べて1つ選ぶ",
+    "semantic": "input[type=radio]",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "form.f input[type=radio]:checked{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.radio.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "states": [
+      "unchecked",
+      "checked",
+      "focus",
+      "disabled"
+    ],
+    "a11y": "同じ組は name をそろえ、問いは legend に書く",
+    "interaction": "組の中は ↑↓ で動く。Tab は組ごとに1回",
+    "related": [
+      "component.radio",
+      "element.select"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.range",
+    "level": "element",
+    "category": "forms",
+    "name": "範囲のつまみ",
+    "purpose": "だいたいの量を、動かして決める",
+    "semantic": "input[type=range]",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "form.f input[type=range]::-webkit-slider-thumb{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.range.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "states": [
+      "normal",
+      "focus"
+    ],
+    "a11y": "今の値を、数字でも見せる（output）",
+    "interaction": "←→ で1つずつ動く",
+    "gap": "塗りの長さが動くのは swiss-elements.js を読んだときだけ。無効の見た目は正本に無い",
+    "related": [
+      "component.range",
+      "element.output"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.other-inputs",
+    "level": "element",
+    "category": "forms",
+    "name": "日付・色・ファイル",
+    "purpose": "OS の道具を開いて入れる",
+    "semantic": "input[type=date], input[type=color], input[type=file]",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "input[type=color]{",
+        "input[type=file]{",
+        "input[type=date],input[type=time]{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.other-inputs.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "states": [
+      "normal",
+      "focus"
+    ],
+    "gap": "開いた先の画面は OS とブラウザのもの。そろえられない",
+    "related": [
+      "element.text-field"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.button",
+    "level": "element",
+    "category": "forms",
+    "name": "ボタン",
+    "purpose": "その場で何かを実行する",
+    "semantic": "button",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "button.b{",
+        "button.b.pri{",
+        "button.b:disabled{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.button.html",
+      "states": "fixtures/element.button.states.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "variants": [
+      "主（.pri）",
+      "副"
+    ],
+    "states": [
+      "normal",
+      "hover",
+      "focus",
+      "disabled"
+    ],
+    "a11y": "type=\"button\" を書く（書かないと送信になる）",
+    "interaction": "Enter と Space で押せる",
+    "gap": "見た目は class=\"b\" を付けたときだけ。押している間（:active）の見た目が正本に無い",
+    "use": "記事の中のフォームだけ。アプリや資料の操作には component.button を使う",
+    "related": [
+      "component.button",
+      "element.link"
+    ],
+    "patterns": [
+      "info-ui-004"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.fieldset",
+    "level": "element",
+    "category": "forms",
+    "name": "入力のまとまり",
+    "purpose": "関係する入力を、1つの問いにまとめる",
+    "semantic": "fieldset > legend",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "fieldset{grid-column",
+        "legend{font"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.fieldset.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "legend が、中の入力の名前の前に読み上げられる",
+    "related": [
+      "element.checkbox",
+      "element.radio"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.progress",
+    "level": "element",
+    "category": "forms",
+    "name": "進み具合",
+    "purpose": "終わりのある作業が、どこまで進んだか",
+    "semantic": "progress",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "progress.p{appearance"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.progress.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "数字も文字で書く",
+    "gap": "見た目は class=\"p\" を付けたときだけ。終わりの分からない進み具合（value なし）は正本に無い",
+    "related": [
+      "element.meter",
+      "component.progress"
+    ],
+    "patterns": [
+      "info-content-015"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.meter",
+    "level": "element",
+    "category": "forms",
+    "name": "量の目盛り",
+    "purpose": "決まった範囲の中の、今の量",
+    "semantic": "meter",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "meter{background",
+        "meter::-webkit-meter-bar{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.meter.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "a11y": "良い・悪いは色だけでなく文字でも書く",
+    "related": [
+      "element.progress"
+    ],
+    "patterns": [
+      "info-content-019"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.output",
+    "level": "element",
+    "category": "forms",
+    "name": "計算の結果",
+    "purpose": "操作の結果の値を、その場に出す",
+    "semantic": "output",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "match": [
+        "output{font"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.css",
+      "design-systems/visual-design/swiss-design/default/swiss-elements.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.output.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "scripted": true,
+    "a11y": "値が変わると、読み上げに伝わる（role=status と同じ）",
+    "related": [
+      "element.range",
+      "composition.search-filter"
+    ],
+    "compare": true
+  }
+]

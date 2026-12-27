@@ -7,7 +7,7 @@
     "todo": "未着手",
     "undecided": "やるか未定"
   },
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "phases": [
     {
       "id": "p0",
@@ -93,6 +93,15 @@
       "date": "2026-12-25",
       "detail": "共通5項目と、操作後の結果・回復を正式採用。設計指針と図解を公開。読者テストは情報フェーズ2で扱う。",
       "ref": "spec/ai/design-strategy.md"
+    },
+    {
+      "id": "design-library",
+      "name": "Design Library Phase 00〜03",
+      "status": "done",
+      "owner": "クラやん",
+      "date": "2026-12-27",
+      "detail": "要素・部品・構成・型の台帳と、実物のページ。Chromium と WebKit で確認。本物の iPad は未確認。部品9つ・構成の追加・型・依存の図は Phase 04 から（未着手）。",
+      "ref": "spec/ai/library/README.md"
     }
   ],
   "map": {

@@ -1,0 +1,432 @@
+"""Design Library の検査（クラやん claude-code 2026-12-27・ai-brains #018）。
+
+  python scripts/test_library.py --static       リンク・節・id・件数だけ（ブラウザ無し。標準の Python で動く）
+  python scripts/test_library.py [--out 結果.json]   ブラウザで全部。BROWSER=webkit で WebKit、CHROME=<道すじ> で手元の Chrome
+  python scripts/test_library.py --merge 結果.json…  結果を spec/ai/library/verification.json に入れる（そのあと build_apps.py）
+
+「確認済み」にするのは、見本（fixtures）が実際に開いて動いた物と、実物のページが開いた型だけ。
+見ていない物は未確認のまま。画面の幅・明るさ・配色ごとの見た目の良し悪しは、機械では見ていない。
+"""
+import json, os, re, sys, tempfile
+from concurrent.futures import ProcessPoolExecutor
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_library as lib
+
+ROOT, ENGINE = lib.ROOT, os.environ.get('BROWSER', 'chromium')
+HUMAN = ROOT / lib.HUMAN
+SRC = lib.Source()
+ENTRIES = lib.load(SRC)
+PAGES = sorted(p.relative_to(HUMAN).as_posix() for p in HUMAN.rglob('*.html'))
+SIZES = [(390, 844), (820, 1180), (1280, 900)]
+
+
+# ---------- ブラウザ無し
+class Doc(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.ids, self.refs, self.tags = [], [], []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append((tag, a))
+        if a.get('id'):
+            self.ids.append(a['id'])
+        self.refs += [a[k] for k in ('href', 'src', 'poster') if a.get(k)]
+
+
+def static():
+    bad, docs = [], {p: Doc((HUMAN / p).read_text(encoding='utf-8')) for p in PAGES}
+    ids = lambda path: set(Doc(path.read_text(encoding='utf-8')).ids)
+    for p, d in docs.items():
+        text = (HUMAN / p).read_text(encoding='utf-8')
+        bad += [f'{p}: id が重複 {i}' for i in sorted({i for i in d.ids if d.ids.count(i) > 1})]
+        if 'base64,' in text:
+            bad.append(f'{p}: Base64 が入っている')
+        for ref in d.refs:
+            if re.match(r'[a-z]+:|//', ref):
+                if not ref.startswith('https://fonts.g'):
+                    bad.append(f'{p}: 外のアドレス {ref}')
+                continue
+            path, _, frag = ref.partition('#')
+            target = (HUMAN / p).parent.joinpath(path).resolve() if path else HUMAN / p
+            if not target.is_file():
+                bad.append(f'{p}: {ref} が無い')
+            elif frag and target.suffix == '.html' and frag not in ids(target):
+                bad.append(f'{p}: {ref} の節が無い')
+    # 台帳の全部が、決まったページに1回ずつ出る
+    where = {}
+    for p, d in docs.items():
+        for tag, a in d.tags:
+            if 'data-entry' in a:
+                where.setdefault(a['data-entry'], []).append(p)
+    for e in ENTRIES:
+        if where.get(e['id']) != [lib.page_of(e)]:
+            bad.append(f"{e['id']}: 出ているページが {where.get(e['id'])}")
+    bad += [f'{i}: 台帳に無いのに出ている' for i in sorted(set(where) - {e['id'] for e in ENTRIES})]
+    # 入口の一覧・件数の表・AI の目次が台帳と合う
+    front = (HUMAN / 'index.html').read_text(encoding='utf-8')
+    if front.count('data-sf-item') != len(ENTRIES) or 'data-search-filter' not in front:
+        bad.append('入口の一覧の件数が台帳と違う')
+    for lv in lib.LEVELS:
+        cells = [int(re.match(r'\d+', c)[0]) for c in re.findall(r'<td class="n">([^<]*)', re.search(rf'<tr data-level="{lv}">(.*?)</tr>', front, re.S)[1])]
+        want = [sum(e['level'] == lv and e['implementation'] == k for e in ENTRIES) for k in ('implemented', 'partial', 'planned')]
+        if cells[:3] != want:
+            bad.append(f'件数の表：{lv} が {cells[:3]}、台帳は {want}')
+    index = json.loads(SRC(f'{lib.AI}/index.json'))['entries']
+    if sum(map(len, index.values())) != len(ENTRIES):
+        bad.append('index.json の件数が台帳と違う')
+    if len(SRC(f'{lib.AI}/index.json').encode()) > 10240:
+        bad.append('index.json が 10KB を超えた')
+    return bad
+
+
+# ---------- ブラウザ
+SHADOW = r'''()=>{const dir=s=>{if(!s||s==='none')return 'flat';const p=s.replace(/\([^)]*\)/g,'').split(',').filter(x=>/[1-9]/.test(x));
+   if(!p.length)return 'flat';const n=p.filter(x=>/inset/.test(x)).length;return n===p.length?'in':n?'mix':'up'};
+ const bad=[],push=(e,m)=>bad.push([e.closest('[data-entry]')?.dataset.entry||'',m]);
+ for(const e of document.querySelectorAll('.neu-app .neu-btn,.neu-app .neu-select')){const c=getComputedStyle(e);if(!e.offsetWidth)continue;
+  const on=['aria-pressed','aria-selected'].some(a=>e.getAttribute(a)==='true')||e.dataset.sim==='active',want=e.disabled?'flat':on?'in':'up',got=dir(c.boxShadow);
+  if(got!==want)push(e,`${(e.textContent||e.getAttribute('aria-label')).trim().slice(0,12)}：影は ${want} のはずが ${got}`);
+  if(on&&e.dataset.sim!=='active'&&!/gradient/.test(c.backgroundImage))push(e,'オンの下線が無い')}
+ for(const e of document.querySelectorAll('.stage .neu-card,.stage .neu-sheet'))if(dir(getComputedStyle(e).boxShadow)==='in')push(e,'紙がへこんでいる');
+ return bad}'''
+LAYOUT = r'''()=>{const bad=[],push=(e,m)=>bad.push([e.closest('[data-entry]')?.dataset.entry||'',m]),r=e=>e.getBoundingClientRect();
+ const over=document.documentElement.scrollWidth-innerWidth;if(over>0)bad.push(['',`横に ${over}px はみ出す`]);
+ const main=document.querySelector('main'),room=innerWidth>1100?.6:.85;
+ for(const e of document.querySelectorAll('.lib'))if(r(e).width<r(main).width*room)push(e,`本文の列が細すぎる ${Math.round(r(e).width)}px`);
+ for(const e of document.querySelectorAll('.stage')){if(r(e).height<20||!e.children.length)push(e,'見本が空');
+   if(e.scrollWidth>e.clientWidth+1)push(e,`見本が ${e.scrollWidth-e.clientWidth}px はみ出す`)}
+ for(const e of document.querySelectorAll('.stage input,.stage select,.stage textarea,.lib-find input,.lib-find select'))if(!e.labels?.length&&!e.getAttribute('aria-label'))push(e,'入力に名前が無い');
+ for(const e of document.querySelectorAll('button'))if(!(e.textContent.trim()||e.getAttribute('aria-label')))push(e,'ボタンに名前が無い');
+ for(const e of document.querySelectorAll('.neu-btn[data-icon]'))if(!e.querySelector('svg'))push(e,'絵が入っていない');
+ for(const e of document.querySelectorAll('img'))if(!e.complete||!e.naturalWidth)push(e,'画像が出ていない');
+ for(const e of document.querySelectorAll('iframe.native')){const d=e.contentDocument;if(!d?.body?.childElementCount)push(e,'ブラウザそのままの見本が空');else if(d.querySelector('link,style'))push(e,'ブラウザそのままの見本に CSS が入っている')}
+ for(const e of document.querySelectorAll('[data-simulated]'))if(!e.inert||!/再現/.test(e.previousElementSibling.textContent))push(e,'再現の見本に断りが無いか、押せてしまう');
+ if(matchMedia('(pointer:coarse)').matches)for(const e of document.querySelectorAll('.neu-btn'))if(e.offsetWidth&&r(e).height<43.5)push(e,`指で押す高さが ${r(e).height}px`);
+ return bad}'''
+TYPE = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'fontFeatureSettings', 'textIndent', 'textDecorationLine', 'textTransform']
+
+
+def engine(p):
+    kind, kw = getattr(p, ENGINE), {}
+    if os.environ.get('CHROME') and ENGINE == 'chromium':
+        kw['executable_path'] = os.environ['CHROME']
+    return kind.launch(**kw)
+
+
+class Tab:
+    """1つのページを開いて、落ちた検査を (見本の id, 何が) で貯める"""
+    def __init__(self, browser, size, dark=False, url=None, page='index.html'):
+        self.ctx = browser.new_context(viewport=dict(width=size[0], height=size[1]), color_scheme='dark' if dark else 'light', has_touch=size[0] < 1000, reduced_motion='reduce')
+        self.ctx.set_default_timeout(8000)
+        self.p, self.tag, self.bad, self.errors = self.ctx.new_page(), f'{page} {size[0]}{" 暗" if dark else ""}', [], []
+        self.p.on('pageerror', lambda e: self.errors.append(str(e)))
+        self.p.on('console', lambda m: self.errors.append(m.text) if m.type == 'error' and 'fonts.g' not in m.text + str(m.location) else None)
+        self.p.goto(url or (HUMAN / page).as_uri(), wait_until='domcontentloaded')
+        self.p.evaluate("async()=>{for(const f of document.querySelectorAll('iframe'))f.loading='eager';await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,4000))]);await new Promise(r=>setTimeout(r,250))}")
+
+    def ok(self, entry, what, cond):
+        if not cond:
+            self.bad.append((entry, f'{self.tag} ▸ {what}'))
+
+    def run(self, js):
+        self.bad += [(e, f'{self.tag} ▸ {m}') for e, m in self.p.evaluate(js)]
+
+    def at(self, entry, css=''):
+        return self.p.locator(f'[data-entry="{entry}"] .stage:not([data-simulated]) {css}')
+
+    def close(self):
+        self.bad += [('', f'{self.tag} ▸ JS のエラー：{e[:200]}') for e in self.errors]
+        self.ctx.close()
+        return self.bad
+
+
+def looks(size, dark, pages):
+    """全ページ：横はみ出し・列の幅・名前・影の向き・（PC の明るい画面では）別の配色"""
+    from playwright.sync_api import sync_playwright
+    bad = []
+    with sync_playwright() as pw:
+        b = engine(pw)
+        for page in pages:
+            t = Tab(b, size, dark, page=page)
+            t.run(LAYOUT)
+            t.run(SHADOW)
+            t.ok('', '明るさが端末の設定と違う', t.p.evaluate("matchMedia('(prefers-color-scheme:dark)').matches===(document.getElementById('theme').getAttribute('aria-pressed')==='true')"))
+            if size[0] == 1280 and not dark and page.startswith('components/'):
+                acc = "getComputedStyle(document.querySelector('.neu-app')).getPropertyValue('--neu-acc').trim()"
+                seen = set()
+                for c in json.loads(SRC(lib.SD + 'tokens.json'))['color']['palettes']:
+                    t.p.evaluate('i=>{document.documentElement.dataset.palette=i}', c['id'])
+                    seen.add(t.p.evaluate(acc))
+                    t.p.wait_for_timeout(200)
+                    t.run(SHADOW)
+                t.ok('', f'配色を替えても色が変わらない {seen}', len(seen) >= 5)
+            bad += t.close()
+        b.close()
+    return bad
+
+
+def baseline(_):
+    """記事エディターの既定（article_html.page の土台）と、要素の見本の文字組みが同じか"""
+    from playwright.sync_api import sync_playwright
+    import article_html
+    bad = []
+    es = [e for e in ENTRIES if e['level'] == 'element' and e['category'] != 'forms' and lib.SD + 'swiss-elements.css' not in e['imports'] and 'hero' not in lib.fixture(SRC, e)]
+    body = ''.join(f'<div class="prose" data-base="{e["id"]}">{lib.fixture(SRC, e)}</div>' for e in es)
+    read = f'''([root,props])=>[...root.querySelectorAll('*')].filter(x=>!x.closest('svg')).map(x=>[x.tagName,...props.map(k=>getComputedStyle(x)[k])].join('|'))'''
+    with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
+        b = engine(pw)
+        f = Path(tmp) / 'base.html'
+        f.write_text(article_html.page('基準', '比べるため', body), encoding='utf-8')
+        for size in SIZES:
+            base = Tab(b, size, url=f.as_uri(), page='基準')
+            base.errors.clear()  # 見本の画像の道が違うだけ
+            tabs = {}
+            for e in es:
+                t = tabs.setdefault(e['category'], None) or Tab(b, size, page=lib.page_of(e))
+                tabs[e['category']] = t
+                here = t.p.evaluate(f'''([id,props])=>({read})([document.querySelector(`[data-entry="${{id}}"] .stage`),props])''', [e['id'], TYPE])
+                there = base.p.evaluate(f'''([id,props])=>({read})([document.querySelector(`[data-base="${{id}}"]`),props])''', [e['id'], TYPE])
+                diff = [f'{x} ≠ {y}' for x, y in zip(here, there) if x != y]
+                t.ok(e['id'], f'文字組みが記事エディターと違う：{diff[:2]}', here and len(here) == len(there) and not diff)
+            for t in tabs.values():
+                bad += t.close()
+            base.close()
+        b.close()
+    return bad
+
+
+def simulated(_):
+    """再現した状態（hover・フォーカス）が、本物の操作と同じ見た目か。
+    押している間（:active）は比べない：正本では、マウスのとき :hover が勝ってへこまない（component.button の gap）。再現は指での見た目"""
+    from playwright.sync_api import sync_playwright
+    look = "e=>{const c=getComputedStyle(e);return [c.boxShadow,c.backgroundColor,c.backgroundImage,c.color,c.borderColor,c.outlineStyle,c.outlineWidth,c.outlineColor,c.textDecorationThickness].join('|')}"
+    bad = []
+    with sync_playwright() as pw:
+        b = engine(pw)
+        for page, entry, base, kinds in (('components/actions.html', 'component.button', '.neu-btn', ('hover', 'focus')), ('components/input.html', 'component.input', '.neu-input', ('focus',)),
+                                         ('components/input.html', 'component.select', '.neu-select', ('focus',)), ('elements/forms.html', 'element.button', '.b', ('hover', 'focus')),
+                                         ('elements/text.html', 'element.link', 'a', ('hover', 'focus')), ('elements/forms.html', 'element.text-field', 'input', ('focus',))):
+            t = Tab(b, SIZES[2], page=page)
+            t.p.add_style_tag(content='*{transition:none!important}')
+            box = t.p.locator(f'[data-entry="{entry}"] [data-simulated]')
+            t.p.evaluate("()=>document.querySelectorAll('[data-simulated]').forEach(e=>e.inert=false)")
+            real = box.locator(base).first
+            for k in kinds:
+                want = box.locator(f'{base}[data-sim={k}]').evaluate(look)
+                if k == 'focus':
+                    t.p.mouse.move(0, 0)
+                    # キーボードで来た形にする：Tab を押してから当てる（:focus-visible は、最後の操作がキーなら付く）
+                    t.p.keyboard.press('Shift')
+                    real.focus()
+                else:
+                    real.hover()
+                got = real.evaluate(look)
+                t.ok(entry, f'再現した {k} が本物と違う：{want} ≠ {got}', want == got)
+            bad += t.close()
+        b.close()
+    return bad
+
+
+def works(size):
+    """触って動くか：キーボードと指"""
+    from playwright.sync_api import sync_playwright
+    bad = []
+    with sync_playwright() as pw:
+        b = engine(pw)
+        touch = size[0] < 1000
+
+        t = Tab(b, size, page='components/actions.html')
+        press = lambda loc: loc.tap() if touch else loc.click()
+        x = t.at('component.toggle', '.neu-btn').first
+        press(x)
+        t.ok('component.toggle', '押してもオンにならない', x.get_attribute('aria-pressed') == 'true')
+        x.focus()
+        t.p.keyboard.press('Space')
+        t.ok('component.toggle', 'Space でオフにならない', x.get_attribute('aria-pressed') == 'false')
+        y = t.p.locator('#theme')
+        press(y)
+        t.ok('', '明るさの切り替えが効かない', t.p.evaluate("document.documentElement.dataset.theme") == 'dark' and y.get_attribute('aria-pressed') == 'true')
+        y.focus()
+        t.p.keyboard.press('Enter')
+        t.ok('', '明るさが戻らない', t.p.evaluate("document.documentElement.dataset.theme") == 'light')
+        bad += t.close()
+
+        for page, entry, opener in (('components/overlay.html', 'component.dialog', '.neu-btn'), ('elements/media.html', 'element.dialog', '.b')):
+            t = Tab(b, size, page=page)
+            o, d = t.at(entry, opener).first, t.at(entry, 'dialog')
+            o.focus()
+            t.p.keyboard.press('Enter')
+            t.ok(entry, '開かない', d.evaluate('e=>e.open'))
+            t.ok(entry, '焦点が中に入らない', d.evaluate('e=>e.contains(document.activeElement)'))
+            t.ok(entry, '画面からはみ出す', d.evaluate('e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}'))
+            t.ok(entry, '題がつながっていない', d.evaluate('e=>!!document.getElementById(e.getAttribute("aria-labelledby"))?.textContent.trim()'))
+            t.p.keyboard.press('Escape')
+            t.p.wait_for_timeout(100)
+            t.ok(entry, 'Esc で閉じない', not d.evaluate('e=>e.open'))
+            t.ok(entry, '焦点が開いたボタンに戻らない', o.evaluate('e=>document.activeElement===e'))
+            press(o)
+            press(d.locator('button').last)
+            t.ok(entry, '中のボタンで閉じない', not d.evaluate('e=>e.open'))
+            if entry == 'element.dialog':
+                s = t.at('element.details', 'details').last
+                press(s.locator('summary'))
+                t.ok('element.details', '押しても開かない', s.evaluate('e=>e.open'))
+                s.locator('summary').focus()
+                t.p.keyboard.press('Enter')
+                t.ok('element.details', 'Enter で閉じない', not s.evaluate('e=>e.open'))
+            bad += t.close()
+
+        t = Tab(b, size, page='elements/forms.html')
+        n = t.at('element.number', '.num-step input')
+        less, more = t.at('element.number', '[data-step="-1"]'), t.at('element.number', '[data-step="1"]')
+        t.ok('element.number', '最小なのに減らせる', less.is_disabled())
+        press(more)
+        t.ok('element.number', '+ で増えない', n.input_value() == '2' and less.is_enabled())
+        n.fill('9')
+        t.ok('element.number', '最大なのに増やせる', more.is_disabled())
+        n.fill('')
+        press(more)
+        t.ok('element.number', '空で + を押すと最小に入らない', n.input_value() == '1')
+        c = t.at('element.checkbox', 'input')
+        c.nth(1).focus()
+        t.p.keyboard.press('Space')
+        t.ok('element.checkbox', 'Space で選べない', c.nth(1).is_checked())
+        press(t.at('element.checkbox', 'label').nth(1))
+        t.ok('element.checkbox', '文字を押しても変わらない', not c.nth(1).is_checked())
+        t.ok('element.checkbox', '無効なのに選べる', c.nth(2).is_disabled())
+        r = t.at('element.radio', 'input')
+        r.first.focus()
+        t.p.keyboard.press('ArrowDown')
+        t.ok('element.radio', '矢印で移らない', r.nth(1).is_checked() and not r.first.is_checked())
+        g = t.at('element.range', 'input')
+        g.focus()
+        t.p.keyboard.press('ArrowRight')
+        t.ok('element.range', '矢印で動かない', g.input_value() == '17')
+        t.ok('element.range', '塗りの長さが合わない', abs(float(g.evaluate("e=>parseFloat(e.style.getPropertyValue('--fill-pct'))")) - 50) < .1)
+        s = t.at('element.select', 'select').first
+        s.select_option(index=1)
+        t.ok('element.select', '選べない', s.evaluate('e=>e.selectedIndex') == 1)
+        o = t.at('element.output', 'input[type=range]')
+        o.focus()
+        before = t.at('element.output', 'output').text_content()
+        t.p.keyboard.press('ArrowRight')
+        t.ok('element.output', '結果の数字が変わらない', t.at('element.output', 'output').text_content() != before)
+        t.ok('element.button', '無効のボタンが押せる', t.at('element.button', 'button').last.is_disabled())
+        bad += t.close()
+
+        t = Tab(b, size, page='components/input.html')
+        g = t.at('component.range', 'input')
+        g.focus()
+        t.p.keyboard.press('ArrowRight')
+        t.ok('component.range', '矢印で動かない', g.input_value() == '5')
+        s = t.at('component.select', 'select').first
+        s.select_option(index=1)
+        t.ok('component.select', '選べない', s.evaluate('e=>e.selectedIndex') == 1)
+        i = t.at('component.input', 'input').first
+        i.fill('書ける')
+        t.ok('component.input', '書けない', i.input_value() == '書ける')
+        bad += t.close()
+
+        # 検索と絞り込み：見本と、入口で実際に使っている物の両方
+        for page, scope, word, field, value in (('compositions/index.html', '[data-entry="composition.search-filter"]', 'カード', 'size', 'section'), ('index.html', 'main', 'ボタン', 'level', 'component')):
+            t, E = Tab(b, size, page=page), 'composition.search-filter'
+            q, f, clear, reset, count, empty = (t.p.locator(f'{scope} [data-sf-{k}]') for k in ('query', f'filter={field}', 'clear', 'reset', 'count', 'empty'))
+            shown = lambda: t.p.locator(f'{scope} [data-sf-item]:not([hidden])').count()
+            total = shown()
+            t.ok(E, '最初の件数が違う', count.text_content() == f'{total} / {total} 件' and clear.is_disabled() and reset.is_disabled() and not empty.is_visible())
+            q.fill(word)
+            some = shown()
+            t.ok(E, f'言葉で絞れない {some}', 0 < some < total and count.text_content() == f'{some} / {total} 件')
+            q.fill('　' + word[0] + ' ' + word[1:] + ' ')
+            t.ok(E, '空白で区切った言葉を全部含む、にならない', 0 < shown() <= total)
+            f.select_option(value)
+            t.ok(E, '言葉と欄の両方で絞れない', shown() <= some)
+            q.fill('存在しない言葉')
+            t.ok(E, '合う物が無い時の案内が出ない', shown() == 0 and empty.is_visible() and count.text_content() == f'0 / {total} 件')
+            press(clear)
+            t.ok(E, '消したあと、欄の絞り込みが残らない', 0 < shown() < total and f.input_value() == value)
+            t.ok(E, '消したあと、入力に焦点が戻らない', q.evaluate('e=>document.activeElement===e'))
+            press(reset)
+            t.ok(E, '戻しても全部に戻らない', shown() == total and f.input_value() == '' and reset.is_disabled())
+            q.fill('x')
+            q.press('Escape')
+            t.ok(E, 'Esc で言葉が消えない', q.input_value() == '' and shown() == total)
+            q.press('Enter')
+            t.ok(E, '空で Enter を押すと何か起きる', shown() == total and t.p.url.split('#')[0].endswith(page))
+            bad += t.close()
+
+        # 部品の目次・要素のリンク：実際に移る
+        t = Tab(b, size, page='components/navigation.html')
+        press(t.at('component.toc', 'a').nth(1))
+        t.ok('component.toc', '節に移らない', t.p.url.endswith('#component-tabs'))
+        bad += t.close()
+        b.close()
+    return bad
+
+
+def templates(size):
+    """型：実物のページが開き、エラーと横はみ出しが無い"""
+    from playwright.sync_api import sync_playwright
+    bad = []
+    with sync_playwright() as pw:
+        b = engine(pw)
+        for e in ENTRIES:
+            if e['level'] == 'template':
+                t = Tab(b, size, url=(ROOT / e['link']).as_uri(), page=e['link'])
+                over = t.p.evaluate('document.documentElement.scrollWidth-innerWidth')
+                t.ok(e['id'], f'横に {over}px はみ出す', over <= 0)
+                t.bad += [(e['id'], f'{t.tag} ▸ JS のエラー：{x[:200]}') for x in t.errors]
+                t.errors.clear()
+                bad += t.close()
+        b.close()
+    return bad
+
+
+def merge(files):
+    """エンジンごとの結果を verification.json に足す。見本や正本の中身が変わっていたら、前のエンジンの結果は捨てる"""
+    path = ROOT / lib.AI / 'verification.json'
+    log = json.loads(path.read_text(encoding='utf-8'))['entries'] if path.exists() else {}
+    for f in files:
+        run = json.loads(Path(f).read_text(encoding='utf-8'))
+        for i, r in run['entries'].items():
+            old = log.get(i, {})
+            engines = old.get('engines', {}) if old.get('inputs') == r['inputs'] else {}
+            engines = {**engines, run['engine']: {'result': r['result'], 'at': run['at'], 'run': run['run']}}
+            log[i] = {'result': 'passed' if all(v['result'] == 'passed' for v in engines.values()) else 'failed', 'inputs': r['inputs'], 'engines': dict(sorted(engines.items()))}
+    known = {e['id'] for e in ENTRIES}
+    head = '生成物：python scripts/test_library.py --merge が書く。手で直さない。inputs は、見本と読むファイルの中身から作った印。今の中身と合わなければ「要再確認」'
+    path.write_text('{\n "about": ' + json.dumps(head, ensure_ascii=False) + ',\n "entries": {\n' + ',\n'.join(f'  {json.dumps(i)}: {json.dumps(log[i], ensure_ascii=False)}' for i in sorted(known & log.keys())) + '\n }\n}\n', encoding='utf-8')
+    print(f'{path.relative_to(ROOT)}：{len(known & log.keys())} 件。次に python scripts/build_apps.py')
+
+
+def main():
+    bad = [('', m) for m in static()]
+    if '--static' not in sys.argv:
+        jobs = [(looks, s, d, PAGES[k::2]) for s in SIZES for d in (False, True) for k in (0, 1)]
+        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), *((templates, s) for s in SIZES)]
+        with ProcessPoolExecutor(min(4, os.cpu_count() or 2)) as pool:
+            for r in [pool.submit(*j) for j in jobs]:
+                bad += r.result()
+    seen = list(dict.fromkeys(bad))
+    for e, m in seen:
+        print(f'✕ {e or "ページ全体"}：{m}')
+    if '--out' in sys.argv:
+        failed, whole = {e for e, _ in seen}, any(not e for e, _ in seen)
+        entries = {e['id']: {'result': 'failed' if whole or e['id'] in failed else 'passed', 'inputs': lib.digest(e, SRC)} for e in ENTRIES if e.get('fixtures') or e['level'] == 'template'}
+        at = datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
+        Path(sys.argv[sys.argv.index('--out') + 1]).write_text(json.dumps({'engine': ENGINE, 'at': at, 'run': os.environ.get('RUN_URL', '手元'), 'entries': entries}, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'{"静的な検査" if "--static" in sys.argv else ENGINE}：{len(PAGES)} ページ・{len(ENTRIES)} 件、' + (f'{len(seen)} 件が不合格' if seen else '全部合格'))
+    sys.exit(bool(seen))
+
+
+if __name__ == '__main__':
+    if '--merge' in sys.argv:
+        merge(sys.argv[sys.argv.index('--merge') + 1:])
+    else:
+        main()

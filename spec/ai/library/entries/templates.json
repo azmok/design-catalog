@@ -1,0 +1,154 @@
+[
+  {
+    "id": "template.neu-swiss-app",
+    "level": "template",
+    "category": "page",
+    "name": "アプリの出発点",
+    "purpose": "新しいアプリは、これを写して始める",
+    "semantic": "—",
+    "source": {
+      "file": "templates/neu-swiss-app/index.html",
+      "match": [
+        "<html"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "templates/neu-swiss-app/index.html",
+    "related": [
+      "component.bar",
+      "component.panel",
+      "component.sheet"
+    ]
+  },
+  {
+    "id": "template.swiss-page",
+    "level": "template",
+    "category": "page",
+    "name": "比較表のページ",
+    "purpose": "スイスの土台だけで組んだ、読み物と表",
+    "semantic": "—",
+    "source": {
+      "file": "templates/swiss-default/example-compare.html",
+      "match": [
+        "<html"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "templates/swiss-default/example-compare.html",
+    "related": [
+      "component.hero",
+      "component.toc",
+      "component.table"
+    ]
+  },
+  {
+    "id": "template.swiss-layouts",
+    "level": "template",
+    "category": "page",
+    "name": "ページの組み方6種",
+    "purpose": "記事・大余白・モジュール・巨大文字・左右分割・索引カード",
+    "semantic": "—",
+    "source": {
+      "file": "templates/swiss-layouts/index.html",
+      "match": [
+        "<html"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "templates/swiss-layouts/index.html",
+    "related": [
+      "foundation.layout"
+    ]
+  },
+  {
+    "id": "template.development-plan",
+    "level": "template",
+    "category": "page",
+    "name": "開発計画",
+    "purpose": "1つの計画の工程・担当・残り",
+    "semantic": "—",
+    "source": {
+      "file": "templates/development-plan/index.html",
+      "match": [
+        "<html"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "templates/development-plan/index.html",
+    "patterns": [
+      "info-content-014"
+    ],
+    "gap": "前の見た目のまま（あずまの既定より前に作った）"
+  },
+  {
+    "id": "template.project-map",
+    "level": "template",
+    "category": "page",
+    "name": "プロジェクトマップ",
+    "purpose": "いくつもの案件の進み具合",
+    "semantic": "—",
+    "source": {
+      "file": "templates/project-map/index.html",
+      "match": [
+        "<html"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "templates/project-map/index.html",
+    "patterns": [
+      "info-content-036"
+    ],
+    "gap": "前の見た目のまま（あずまの既定より前に作った）"
+  },
+  {
+    "id": "template.intelligent-report",
+    "level": "template",
+    "category": "page",
+    "name": "報告",
+    "purpose": "作業の結果を、結論から見せる",
+    "semantic": "—",
+    "source": {
+      "file": "templates/intelligent-report/index.html",
+      "match": [
+        "<html"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "partial",
+    "link": "templates/intelligent-report/index.html",
+    "gap": "前の見た目のまま。報告の生成器の移行は ai-brains の別作業"
+  },
+  {
+    "id": "template.type-grid-lab",
+    "level": "template",
+    "category": "page",
+    "name": "文字とグリッドの実験",
+    "purpose": "行の長さと段を、動かして比べる",
+    "semantic": "—",
+    "source": {
+      "file": "templates/type-grid-lab/index.html",
+      "match": [
+        "<html"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "templates/type-grid-lab/index.html",
+    "related": [
+      "foundation.typography",
+      "foundation.layout"
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+/* 検索と絞り込みの並べ方だけ。色・影・部品の形は plugins/neu-kit のまま */
+.sf{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
+.sf>label{display:grid;min-width:0}
+.sf>.sf-query{flex:1 1 200px}
+.sf>output{flex:1 0 100%}

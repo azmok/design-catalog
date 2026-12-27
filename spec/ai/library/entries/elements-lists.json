@@ -1,0 +1,101 @@
+[
+  {
+    "id": "element.ul",
+    "level": "element",
+    "category": "lists",
+    "name": "箇条書き",
+    "purpose": "順番に意味が無い並び",
+    "semantic": "ul > li",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".prose ul>li::marker"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.ul.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "variants": [
+      "入れ子"
+    ],
+    "related": [
+      "element.ol",
+      "element.dl"
+    ],
+    "patterns": [
+      "info-content-007"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.ol",
+    "level": "element",
+    "category": "lists",
+    "name": "番号つきの手順",
+    "purpose": "順番に意味がある並び",
+    "semantic": "ol > li",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".prose ol"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.ol.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "variants": [
+      "入れ子",
+      "start で途中から"
+    ],
+    "related": [
+      "element.ul"
+    ],
+    "patterns": [
+      "info-content-012"
+    ],
+    "compare": true
+  },
+  {
+    "id": "element.dl",
+    "level": "element",
+    "category": "lists",
+    "name": "名前と中身の組",
+    "purpose": "用語と説明、項目名と値",
+    "semantic": "dl > dt + dd",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        ".prose dl,.spec dl.def{"
+      ]
+    },
+    "imports": [
+      "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "design-systems/visual-design/swiss-design/default/swiss-default.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/element.dl.html"
+    },
+    "surface": "swiss",
+    "implementation": "implemented",
+    "gap": "名前の幅が 8em で固定。長い名前は折り返す",
+    "related": [
+      "element.table"
+    ],
+    "patterns": [
+      "info-content-009"
+    ],
+    "compare": true
+  }
+]

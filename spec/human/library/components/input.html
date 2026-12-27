@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="emerald-coral"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>入力と選択 — Design Library</title>
+<meta name="swiss:palette" content="emerald-coral 地が温かい生成りで、出っ張りとへこみの影が見やすい">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#0B4D3C;--or:#FF6F5E}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="../elements/index.html">要素</a><a href="index.html" aria-current="true">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>入力と選択<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#component-input">1行の入力</a></li><li><a href="#component-select">選択欄</a></li><li><a href="#component-range">つまみ</a></li><li><a href="#component-textarea">長い文の入力</a></li><li><a href="#component-checkbox">チェック</a></li><li><a href="#component-radio">1つだけ選ぶ</a></li><li><a href="#component-switch">スイッチ</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="component-input" data-entry="component.input"><div class="prose"><h2>1行の入力</h2><p>名前や数を打つ</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>input.neu-input</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<label><span class="neu-label">題名</span><br><input class="neu-input" type="text" value="スイスの紙面"></label>
+</div></div></div>
+<div class="compare wide"><div><p class="stage-name"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p><div class="stage ui neu-app" inert data-simulated>
+<div class="neu-row">
+  <label><span class="neu-label">ふつう</span><br><input class="neu-input" size="8" value="文字"></label>
+  <label><span class="neu-label">入力中</span><br><input class="neu-input" size="8" value="文字" data-sim="focus"></label>
+</div>
+</div></div></div>
+<div class="prose"><dl><dt>状態</dt><dd>ふつう・キーボード・入力中</dd><dt>守ること</dt><dd>label を必ずつなぐ。入力中は、下線が色つきで太くなる</dd><dt>足りない所</dt><dd>誤りと無効の見た目が Neu Kit に無い</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-text-field">1行の入力（要素）</a>、<a href="input.html#component-textarea">長い文の入力（部品）</a>、<a href="../compositions/index.html#composition-search-filter">検索と絞り込み（構成）</a></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../apps/typography-studio/index.html"><code>apps/typography-studio/index.html</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="1行の入力の HTML"><code>&lt;label&gt;&lt;span class=&quot;neu-label&quot;&gt;題名&lt;/span&gt;&lt;br&gt;&lt;input class=&quot;neu-input&quot; type=&quot;text&quot; value=&quot;スイスの紙面&quot;&gt;&lt;/label&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
+<section class="entry" id="component-select" data-entry="component.select"><div class="prose"><h2>選択欄</h2><p>一覧から1つ選ぶ</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>select.neu-select</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<label><span class="neu-label">配色</span><br><select class="neu-select"><option>Riso Federal</option><option>Teal Fluoro</option><option>Mono Bleu</option></select></label>
+</div></div></div>
+<div class="compare wide"><div><p class="stage-name"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p><div class="stage ui neu-app" inert data-simulated>
+<div class="neu-row">
+  <select class="neu-select" aria-label="ふつう"><option>ふつう</option></select>
+  <select class="neu-select" aria-label="キーボード" data-sim="focus"><option>キーボード</option></select>
+  <select class="neu-select" aria-label="無効" disabled><option>無効</option></select>
+</div>
+</div></div></div>
+<div class="prose"><dl><dt>状態</dt><dd>ふつう・キーボード・入力中・無効</dd><dt>操作</dt><dd>↑↓ で変わる。一覧の見た目は OS のもの</dd><dt>守ること</dt><dd>label を必ずつなぐ。矢印が「一覧が開く」の印</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-select">一覧から選ぶ（要素）</a>、<a href="../compositions/index.html#composition-search-filter">検索と絞り込み（構成）</a>、<a href="navigation.html#component-menu">メニュー（部品）</a></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../templates/neu-swiss-app/index.html"><code>templates/neu-swiss-app/index.html</code></a>、<a href="../../../../apps/typography-studio/index.html"><code>apps/typography-studio/index.html</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="選択欄の HTML"><code>&lt;label&gt;&lt;span class=&quot;neu-label&quot;&gt;配色&lt;/span&gt;&lt;br&gt;&lt;select class=&quot;neu-select&quot;&gt;&lt;option&gt;Riso Federal&lt;/option&gt;&lt;option&gt;Teal Fluoro&lt;/option&gt;&lt;option&gt;Mono Bleu&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
+<section class="entry" id="component-range" data-entry="component.range"><div class="prose"><h2>つまみ</h2><p>だいたいの量を、動かして決める</p><ul class="lib-status"><li>実装 <b>△ 一部</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>input[type=range].neu-range</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>触って試せる</b></p><div class="stage ui neu-app">
+<label><span class="neu-label">字間</span><br><input class="neu-range" type="range" min="0" max="10" value="4"></label>
+</div></div></div>
+<div class="prose"><dl><dt>状態</dt><dd>ふつう・キーボード・入力中</dd><dt>操作</dt><dd>←→ で動く</dd><dt>守ること</dt><dd>今の値を、数字でも見せる</dd><dt>足りない所</dt><dd>色を付けただけで、溝とつまみの形はブラウザのもの</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-range">範囲のつまみ（要素）</a></dd><dt>正本</dt><dd><a href="../../../../plugins/neu-kit/parts.css"><code>plugins/neu-kit/parts.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="つまみの HTML"><code>&lt;label&gt;&lt;span class=&quot;neu-label&quot;&gt;字間&lt;/span&gt;&lt;br&gt;&lt;input class=&quot;neu-range&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;10&quot; value=&quot;4&quot;&gt;&lt;/label&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>plugins/neu-kit/neu.css
+plugins/neu-kit/palettes.css
+plugins/neu-kit/shadow.css
+plugins/neu-kit/parts.css
+plugins/neu-kit/neu-kit.js</code></pre></details></div></section>
+<section class="entry" id="component-textarea" data-entry="component.textarea"><div class="prose"><h2>長い文の入力</h2><p>2行以上の文を打つ</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>textarea</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-textarea">長い文の入力（要素）</a>、<a href="input.html#component-input">1行の入力（部品）</a></dd></dl></div></section>
+<section class="entry" id="component-checkbox" data-entry="component.checkbox"><div class="prose"><h2>チェック</h2><p>それぞれを、選ぶ・選ばない</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>input[type=checkbox]</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-checkbox">チェック（要素）</a></dd></dl></div></section>
+<section class="entry" id="component-radio" data-entry="component.radio"><div class="prose"><h2>1つだけ選ぶ</h2><p>2〜4個を見比べて1つ選ぶ</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>input[type=radio]</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。Phase 04 で作る。それまでは、下の「関係」の要素を使う</dd><dt>関係</dt><dd><a href="../elements/forms.html#element-radio">1つだけ選ぶ（要素）</a></dd></dl></div></section>
+<section class="entry" id="component-switch" data-entry="component.switch"><div class="prose"><h2>スイッチ</h2><p>設定を、その場でオン・オフ</p><ul class="lib-status"><li>実装 <b>○ まだ</b></li><li><code>input[type=checkbox][role=switch]</code></li></ul></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>Neu Kit に無い。Phase 04 で作る。それまでは切り替えボタンを使う</dd><dt>関係</dt><dd><a href="actions.html#component-toggle">切り替えボタン（部品）</a>、<a href="../elements/forms.html#element-checkbox">チェック（要素）</a></dd></dl></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

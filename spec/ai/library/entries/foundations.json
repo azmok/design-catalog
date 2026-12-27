@@ -1,0 +1,197 @@
+[
+  {
+    "id": "foundation.typography",
+    "level": "foundation",
+    "category": "base",
+    "name": "文字",
+    "purpose": "書体・大きさ・行の高さを、19の役割から選ぶ",
+    "semantic": "—",
+    "source": {
+      "file": "plugins/mixed-type/tokens.json",
+      "match": [
+        "\"azuma-default\"",
+        "\"roles\""
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "apps/typography-studio/index.html",
+    "gap": "コードの欧文 Iosevka は、まだ反映していない（#008）",
+    "related": [
+      "element.headings",
+      "element.paragraph"
+    ]
+  },
+  {
+    "id": "foundation.color",
+    "level": "foundation",
+    "category": "base",
+    "name": "色",
+    "purpose": "スイスの6配色から、内容で選ぶ",
+    "semantic": "—",
+    "source": {
+      "file": "plugins/color-kit/swiss/style.json",
+      "match": [
+        "\"chosen\""
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "plugins/color-kit/swiss/index.html",
+    "related": [
+      "foundation.interaction"
+    ]
+  },
+  {
+    "id": "foundation.layout",
+    "level": "foundation",
+    "category": "base",
+    "name": "余白とグリッド",
+    "purpose": "12段（スマホ4段）。縦は行の高さの倍数",
+    "semantic": "—",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/tokens.json",
+      "match": [
+        "\"rhythm\"",
+        "\"grid\""
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "templates/swiss-layouts/index.html",
+    "related": [
+      "template.swiss-layouts"
+    ]
+  },
+  {
+    "id": "foundation.elevation",
+    "level": "foundation",
+    "category": "base",
+    "name": "影",
+    "purpose": "紙・図・主役の3段。押せる物の影とは別",
+    "semantic": "—",
+    "source": {
+      "file": "plugins/neu-kit/shadow.css",
+      "match": [
+        "--sh-1",
+        "--sh-3"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "spec/human/azuma-defaults.html",
+    "related": [
+      "component.card",
+      "component.sheet"
+    ]
+  },
+  {
+    "id": "foundation.icons",
+    "level": "foundation",
+    "category": "base",
+    "name": "絵",
+    "purpose": "操作の絵 24個",
+    "semantic": "—",
+    "source": {
+      "file": "plugins/neu-kit/neu-kit.js",
+      "match": [
+        "const P={"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "related": [
+      "component.icon"
+    ]
+  },
+  {
+    "id": "foundation.shape",
+    "level": "foundation",
+    "category": "base",
+    "name": "形",
+    "purpose": "道具は角が丸い。紙は角がほぼ立つ",
+    "semantic": "—",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        "--neu-r:12px"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "partial",
+    "gap": "丸みの段が変数になっているのはボタンだけ。パネルや紙は値が直に書いてある",
+    "related": [
+      "component.panel"
+    ]
+  },
+  {
+    "id": "foundation.interaction",
+    "level": "foundation",
+    "category": "base",
+    "name": "操作の原則",
+    "purpose": "押せる物・今の状態が、触る前に分かる",
+    "semantic": "—",
+    "source": {
+      "file": "spec/ai/ui-principles.md",
+      "match": [
+        "UI01"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "spec/human/ui-principles.html",
+    "related": [
+      "component.button",
+      "component.toggle"
+    ]
+  },
+  {
+    "id": "foundation.motion",
+    "level": "foundation",
+    "category": "base",
+    "name": "動き",
+    "purpose": "押した時の影だけ 0.15 秒。軽減の設定では止める",
+    "semantic": "—",
+    "source": {
+      "file": "plugins/neu-kit/parts.css",
+      "match": [
+        "transition:box-shadow .15s",
+        "prefers-reduced-motion"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "partial",
+    "link": "spec/human/motion/modular-wave.html",
+    "gap": "時間と加減速が変数になっていない"
+  },
+  {
+    "id": "foundation.responsive",
+    "level": "foundation",
+    "category": "base",
+    "name": "画面の幅",
+    "purpose": "700・820・1100px で組み方が変わる",
+    "semantic": "—",
+    "source": {
+      "file": "design-systems/visual-design/swiss-design/default/swiss-default.css",
+      "match": [
+        "@media(max-width:700px)",
+        "@media(max-width:1100px)"
+      ]
+    },
+    "imports": [],
+    "surface": "none",
+    "implementation": "implemented",
+    "link": "spec/human/swiss-default.html",
+    "related": [
+      "foundation.layout"
+    ]
+  }
+]

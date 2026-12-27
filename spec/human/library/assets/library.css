@@ -1,0 +1,65 @@
+/* Design Library のページの並べ方だけ（クラやん claude-code 2026-12-27・#018）。
+   文字・色・余白の値は swiss-default.css、操作の部品は plugins/neu-kit。ここに値を写さない。見本の見た目を変える指定も書かない */
+html{scroll-padding-top:96px}
+.lib-bar{flex-wrap:nowrap;gap:0 14px;padding-block:7px;margin-bottom:8px}
+.lib-bar nav{display:flex;gap:0 clamp(10px,3vw,24px);margin-right:auto;min-width:0}
+.lib-bar a{display:grid;align-items:center;min-height:44px;color:var(--neu-ink);text-decoration:none;font-size:13px;white-space:nowrap}
+.lib-bar a:hover{text-decoration:underline;text-underline-offset:5px}
+.lib-bar a[aria-current]{color:var(--neu-acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--neu-acc)}
+.lib-hero{padding-block:var(--B) calc(var(--B)*1.5)}
+/* 本文の列。文字の行長は土台のまま、見本は列いっぱいに広げる */
+.lib{grid-column:4/-1;min-width:0}.lib-wide{grid-column:1/-1}
+@media(max-width:1100px){.lib{grid-column:1/-1}}
+.lib.prose{max-width:none;margin:0}.lib .prose{max-width:none;margin:0;--mw:100%!important;--mx:0px!important;--fw:100%!important;--fx:0px!important;--cpl:0px!important;--cpr:0px!important}
+.art.lib-art{padding-block:calc(var(--B)*2)}
+.entry{padding-top:var(--B);margin-bottom:calc(var(--B)*3);box-shadow:inset 0 2px 0 var(--ink)}
+.entry>.prose>h2{margin:0 0 var(--b)}
+.entry>.prose>h2+p{margin-bottom:var(--b)}
+.lib-status{display:flex;flex-wrap:wrap;gap:0 var(--G);margin:0 0 var(--B);padding:0!important;list-style:none;font-size:var(--fz13);line-height:21px;color:var(--mute)}
+.lib-status li::marker{content:""!important}
+.lib-status b{color:var(--ink)}
+.compare{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--B) var(--G);margin-bottom:var(--B)}
+@media(min-width:1101px){.compare:not(.wide){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage-name{margin:0 0 7px;font-size:var(--fz13);line-height:21px;color:var(--mute)}
+.stage-name b{color:var(--ink)}
+.stage{padding:var(--B);background:var(--bg);box-shadow:var(--sh-1);overflow-wrap:anywhere}
+.stage:has(>.hero){padding:0}
+.stage>:first-child{margin-top:0}.stage>:last-child{margin-bottom:0}
+.stage.neu-app{min-height:0;background:var(--neu-bg);color:var(--neu-ink);border-radius:4px;display:grid;gap:16px;justify-items:start}
+.stage.neu-app>:is(.neu-panel,.neu-bar,.neu-sheet,[data-search-filter]){justify-self:stretch}
+.stage .neu-bar{position:static}
+.stage .neu-row>.neu-card{flex:0 1 auto}
+.stage .neu-panel+.neu-card{padding:14px 18px}
+@media(max-width:700px){.stage{padding:16px}}
+.native{display:block;width:100%;height:220px;border:0;background:Canvas;box-shadow:var(--sh-1)}
+/* 台帳の一覧 */
+.lib-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--b) var(--G);margin-bottom:var(--B)}
+.lib-doors>div{box-shadow:inset 0 2px 0 var(--ink);padding-top:var(--b)}
+.lib-doors a{font-weight:700;font-size:var(--fz30);line-height:calc(var(--b)*3)}
+.lib-doors p{margin:0;font-size:var(--fz13);line-height:21px;color:var(--mute)}
+@media(max-width:700px){.lib-doors a{font-size:var(--fz20);line-height:calc(var(--b)*2)}}
+.lib-sheet{padding:var(--b) var(--B) var(--B);background:var(--bg);color:var(--ink);margin-top:var(--b)}
+@media(max-width:700px){.lib-sheet{padding-inline:14px}}
+.lib-find{background:none;color:var(--ink);min-height:0}
+.lib-group h3{margin:var(--B) 0 7px}
+.lib-list{list-style:none;margin:0!important;padding:0!important;max-width:none!important}
+.lib-list li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:0 var(--G);padding-block:7px;box-shadow:inset 0 -1px 0 var(--hair);font-size:var(--fz14);line-height:21px}
+.lib-list li::marker{content:""!important}
+.lib-list li>span:last-child{white-space:nowrap;color:var(--mute);font-size:var(--fz13)}
+@media(max-width:700px){.lib-list li{grid-template-columns:minmax(0,1fr) auto}.lib-list li>span:nth-child(2){grid-row:2;grid-column:1/-1;color:var(--mute);font-size:var(--fz13)}}
+.sample-list{list-style:none;margin:0;padding:6px 18px}
+.sample-list li{padding-block:8px;box-shadow:inset 0 -1px 0 var(--hair)}
+.sample-list+p{margin:0;padding:14px 18px}
+.lib-foot{font-size:var(--fz13);line-height:21px;color:var(--mute);margin-block:var(--B) calc(var(--B)*2)}
+.lib-foot a{color:inherit;text-underline-offset:4px}
+/* 基礎：値は全部、正本の変数から描く */
+.swatches,.shadows,.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--B) var(--G);margin:0 0 var(--B)!important;padding:0!important;list-style:none}
+.swatches li::marker,.shadows li::marker,.icons li::marker{content:""!important}
+.swatches span{display:grid;grid-template-columns:3fr 2fr 1fr;height:calc(var(--B)*2);margin-bottom:7px;box-shadow:var(--sh-1)}
+.shadows li{padding:var(--b);min-height:calc(var(--B)*3);background:var(--bg)}
+.icons{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:var(--b)}
+.icons li{display:grid;justify-items:center;gap:4px;font-size:var(--fz12);color:var(--mute)}
+.icons svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.type-row{display:grid;gap:0;padding-block:var(--b);box-shadow:inset 0 -1px 0 var(--hair);overflow:hidden}
+.type-row small{overflow-wrap:anywhere}
+@media print{.lib-bar,.native{display:none}}

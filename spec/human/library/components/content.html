@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="emerald-coral"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙面の部品 — Design Library</title>
+<meta name="swiss:palette" content="emerald-coral 地が温かい生成りで、出っ張りとへこみの影が見やすい">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#0B4D3C;--or:#FF6F5E}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="../elements/index.html">要素</a><a href="index.html" aria-current="true">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>紙面の部品<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#component-hero">題の帯</a></li><li><a href="#component-table">幅に合う表</a></li><li><a href="#component-sidenote">わき注</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="component-hero" data-entry="component.hero"><div class="prose"><h2>題の帯</h2><p>ページの題・副題を、主色の面に置く</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>header.hero</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>実物</b></p><div class="stage prose">
+<header class="hero">
+  <div class="wrap g12">
+    <hgroup><h1>配色の比較<span>.</span></h1><p>6つの配色から、内容に合うものを選ぶ。</p></hgroup>
+  </div>
+</header>
+</div></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>帯と文字の明暗差は 4.5 以上。題の点は色だけの飾り</dd><dt>関係</dt><dd><a href="../elements/text.html#element-h1">ページの題（要素）</a>、<a href="../foundations/index.html#foundation-color">色（基礎）</a>、<a href="../compositions/index.html#template-swiss-page">比較表のページ（型）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/section.v0.json">ヒーロー</a> <code>info-section-002</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../scripts/article_html.py"><code>scripts/article_html.py</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="題の帯の HTML"><code>&lt;header class=&quot;hero&quot;&gt;
+  &lt;div class=&quot;wrap g12&quot;&gt;
+    &lt;hgroup&gt;&lt;h1&gt;配色の比較&lt;span&gt;.&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;6つの配色から、内容に合うものを選ぶ。&lt;/p&gt;&lt;/hgroup&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="component-table" data-entry="component.table"><div class="prose"><h2>幅に合う表</h2><p>狭い画面でも、横に送るか折り返して読める表</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>.tbl &gt; table</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>実物</b></p><div class="stage prose">
+<div class="tbl" tabindex="0" role="group" aria-label="配色の比較">
+  <table>
+    <thead><tr><th scope="col">配色</th><th scope="col">帯</th><th scope="col">点</th><th scope="col" class="n">明暗差</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Riso Federal</th><td>紺</td><td>朱</td><td class="n">9.6</td></tr>
+      <tr><th scope="row">Teal Fluoro</th><td>深緑</td><td>桃</td><td class="n">9.4</td></tr>
+    </tbody>
+  </table>
+</div>
+</div></div></div>
+<div class="prose"><dl><dt>操作</dt><dd>入りきらないときだけ、表の中で横に送る。ページは動かない</dd><dt>守ること</dt><dd>横に送れるように tabindex=&quot;0&quot; と名前を付ける</dd><dt>関係</dt><dd><a href="../elements/tables.html#element-table">表（要素）</a>、<a href="../compositions/index.html#template-swiss-page">比較表のページ（型）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">表</a> <code>info-content-016</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd><dt>使っている所</dt><dd><a href="../../../../templates/swiss-default/example-compare.html"><code>templates/swiss-default/example-compare.html</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="幅に合う表の HTML"><code>&lt;div class=&quot;tbl&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-label=&quot;配色の比較&quot;&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;配色&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;帯&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;点&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;n&quot;&gt;明暗差&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Riso Federal&lt;/th&gt;&lt;td&gt;紺&lt;/td&gt;&lt;td&gt;朱&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;9.6&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Teal Fluoro&lt;/th&gt;&lt;td&gt;深緑&lt;/td&gt;&lt;td&gt;桃&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;9.4&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js
+plugins/table-fit/table-fit.js</code></pre></details></div></section>
+<section class="entry" id="component-sidenote" data-entry="component.sidenote"><div class="prose"><h2>わき注</h2><p>本文の横に置く、小さい補足</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>aside.note</code></li></ul></div>
+<div class="compare wide"><div><p class="stage-name"><b>実物</b></p><div class="stage prose">
+<aside class="note"><b>1</b> 注は小さく、本文の横に。狭い画面では、本文の下に入る。</aside>
+<p>注の付いた本文。補足を文の途中にはさまないので、最後まで続けて読める。</p>
+</div></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>本文より先に読まれる。無くても通じる中身だけを置く</dd><dt>関係</dt><dd><a href="../elements/text.html#element-sectioning">ページの骨組み（要素）</a>、<a href="../elements/text.html#element-emphasis">強調と印（要素）</a></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="わき注の HTML"><code>&lt;aside class=&quot;note&quot;&gt;&lt;b&gt;1&lt;/b&gt; 注は小さく、本文の横に。狭い画面では、本文の下に入る。&lt;/aside&gt;
+&lt;p&gt;注の付いた本文。補足を文の途中にはさまないので、最後まで続けて読める。&lt;/p&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

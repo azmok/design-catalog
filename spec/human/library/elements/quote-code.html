@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="bordeaux-cornflower"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>引用とコード — Design Library</title>
+<meta name="swiss:palette" content="bordeaux-cornflower 文字の面が多いので、濃い帯と、文字を邪魔しない水色の点">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#5A1F3D;--or:#62A8E5}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="index.html" aria-current="true">要素</a><a href="../components/index.html">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>引用とコード<span>.</span></h1><p>要素の見本。あずまの既定と、ブラウザそのままを並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#element-quote">引用</a></li><li><a href="#element-code-inline">文中のコード</a></li><li><a href="#element-code-block">コードのかたまり</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="element-quote" data-entry="element.quote"><div class="prose"><h2>引用</h2><p>ほかの人の言葉を、出典と一緒に置く</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>blockquote, q, cite</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<blockquote>
+  <p>短い引用は、一段大きく。</p>
+  <footer><cite>出典の名前</cite></footer>
+</blockquote>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="引用：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;引用&lt;/title&gt;&lt;body&gt;&lt;blockquote&gt;
+  &lt;p&gt;短い引用は、一段大きく。&lt;/p&gt;
+  &lt;footer&gt;&lt;cite&gt;出典の名前&lt;/cite&gt;&lt;/footer&gt;
+&lt;/blockquote&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>関係</dt><dd><a href="text.html#element-inline-text">文中の小さい要素（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">引用</a> <code>info-content-004</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="引用の HTML"><code>&lt;blockquote&gt;
+  &lt;p&gt;短い引用は、一段大きく。&lt;/p&gt;
+  &lt;footer&gt;&lt;cite&gt;出典の名前&lt;/cite&gt;&lt;/footer&gt;
+&lt;/blockquote&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="element-code-inline" data-entry="element.code-inline"><div class="prose"><h2>文中のコード</h2><p>コード・キー・出力・変数</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>code, kbd, samp, var</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<p><code>grid-template-columns</code> を指定する。</p>
+<p><kbd>Esc</kbd> を押すと <samp>閉じました</samp> と出る。</p>
+<p><var>x</var> + <var>y</var></p>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="文中のコード：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;文中のコード&lt;/title&gt;&lt;body&gt;&lt;p&gt;&lt;code&gt;grid-template-columns&lt;/code&gt; を指定する。&lt;/p&gt;
+&lt;p&gt;&lt;kbd&gt;Esc&lt;/kbd&gt; を押すと &lt;samp&gt;閉じました&lt;/samp&gt; と出る。&lt;/p&gt;
+&lt;p&gt;&lt;var&gt;x&lt;/var&gt; + &lt;var&gt;y&lt;/var&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>コードの欧文書体は、決まった Iosevka ではなく端末の等幅のまま（反映は #008 の別作業）</dd><dt>関係</dt><dd><a href="quote-code.html#element-code-block">コードのかたまり（要素）</a></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="文中のコードの HTML"><code>&lt;p&gt;&lt;code&gt;grid-template-columns&lt;/code&gt; を指定する。&lt;/p&gt;
+&lt;p&gt;&lt;kbd&gt;Esc&lt;/kbd&gt; を押すと &lt;samp&gt;閉じました&lt;/samp&gt; と出る。&lt;/p&gt;
+&lt;p&gt;&lt;var&gt;x&lt;/var&gt; + &lt;var&gt;y&lt;/var&gt;&lt;/p&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="element-code-block" data-entry="element.code-block"><div class="prose"><h2>コードのかたまり</h2><p>写して使うコード・整形済みの文字</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>pre &gt; code</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<pre tabindex="0" aria-label="CSS の例"><code><span class="c">/* 12段のグリッド */</span>
+<span class="k">.g12</span>{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+}</code></pre>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="コードのかたまり：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;コードのかたまり&lt;/title&gt;&lt;body&gt;&lt;pre tabindex=&quot;0&quot; aria-label=&quot;CSS の例&quot;&gt;&lt;code&gt;&lt;span class=&quot;c&quot;&gt;/* 12段のグリッド */&lt;/span&gt;
+&lt;span class=&quot;k&quot;&gt;.g12&lt;/span&gt;{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+}&lt;/code&gt;&lt;/pre&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>守ること</dt><dd>横に送れるように tabindex=&quot;0&quot; と名前を付ける</dd><dt>足りない所</dt><dd>コードの欧文書体は、決まった Iosevka ではなく端末の等幅のまま（反映は #008 の別作業）</dd><dt>関係</dt><dd><a href="quote-code.html#element-code-inline">文中のコード（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">コード・設定</a> <code>info-content-027</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="コードのかたまりの HTML"><code>&lt;pre tabindex=&quot;0&quot; aria-label=&quot;CSS の例&quot;&gt;&lt;code&gt;&lt;span class=&quot;c&quot;&gt;/* 12段のグリッド */&lt;/span&gt;
+&lt;span class=&quot;k&quot;&gt;.g12&lt;/span&gt;{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+}&lt;/code&gt;&lt;/pre&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 bordeaux-cornflower：文字の面が多いので、濃い帯と、文字を邪魔しない水色の点 ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>

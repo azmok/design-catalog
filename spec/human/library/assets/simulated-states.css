@@ -1,0 +1,23 @@
+/* 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない。hover・active・focus・誤りを、指の画面でも見られるようにした物。正本の規則の写しではなく、毎回作り直す */
+/* design-systems/visual-design/swiss-design/default/swiss-default.css */
+[data-sim=focus]{outline:2px solid var(--or);outline-offset:2px}
+.crumb a[data-sim=hover]{opacity:1;text-decoration:underline}
+.toc a[data-sim=hover]{color:var(--ink)}
+.chip[data-sim=hover]{background:var(--ink);color:var(--bg)}
+.prose a[data-sim=hover],.spec a[data-sim=hover]{text-decoration-thickness:4px}
+/* design-systems/visual-design/swiss-design/default/swiss-elements.css */
+input:not(.ui *)[data-sim=focus],select:not(.ui *)[data-sim=focus],textarea:not(.ui *)[data-sim=focus]{outline:2px solid var(--or);outline-offset:0}
+input[data-sim=invalid],textarea[data-sim=invalid]{border-color:var(--or)}
+button.b[data-sim=hover]{background:var(--gr);border-color:var(--gr);color:#fff}
+button.b:not(:disabled)[data-sim=hover]{background:var(--button,var(--gr));border-color:var(--button,var(--gr));color:var(--on-button,var(--bg))}
+form.f input[data-sim=invalid],form.f textarea[data-sim=invalid]{border-color:var(--or)}
+form.f input[data-sim=focus],form.f select[data-sim=focus],form.f textarea[data-sim=focus]{outline-color:var(--button,var(--gr))}
+.btns button.b:not(.pri):not(:disabled)[data-sim=hover],.btns button.b:not(.pri):not(:disabled)[data-sim=focus]{background:var(--button,var(--gr));border-color:var(--button,var(--gr));color:var(--on-button,var(--bg))}
+form.f .num-step button:not(:disabled)[data-sim=hover]{background:var(--button,var(--gr));color:var(--on-button,var(--bg))}
+form.f .num-step button[data-sim=focus]{outline:2px solid var(--button,var(--gr));outline-offset:2px}
+form.f .num-step input[data-sim=focus]{position:relative;z-index:1}
+/* plugins/neu-kit/parts.css */
+.neu-btn[data-sim=hover]:not(:disabled){box-shadow:var(--neu-up-h)}
+.neu-btn[data-sim=active]{background:var(--neu-bg);box-shadow:var(--neu-in)}
+.neu-input[data-sim=focus]{box-shadow:var(--neu-line-f);outline:0}
+.neu-app [data-sim=focus]:not(.neu-input){outline:2px solid var(--neu-acc);outline-offset:3px}

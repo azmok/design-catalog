@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema/library-entry.schema.json",
+  "title": "Design Library の見本1件（v1）",
+  "description": "実装の参照台帳。設計の知識（いつ・なぜ）は catalog-entry.schema.json の側にあり、patterns の ID でつなぐ。CSS・JS・値をここに写さない",
+  "type": "object",
+  "required": ["id", "level", "category", "name", "purpose", "semantic", "source", "imports", "surface", "implementation"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^(foundation|element|component|composition|template)\\.[a-z0-9]+(-[a-z0-9]+)*$", "description": "変えない。ページの中の場所は . を - に替えた物" },
+    "level": { "enum": ["foundation", "element", "component", "composition", "template"] },
+    "category": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1, "maxLength": 60, "description": "いつ使うか。1文" },
+    "semantic": { "type": "string", "minLength": 1, "description": "HTML の要素と、付けるクラス" },
+    "source": {
+      "type": "object",
+      "required": ["file", "match"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": ["string", "null"], "description": "正本のファイル。まだ無い物は null" },
+        "match": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "正本に必ずある文字（選択子・関数）。消えたら検査で止まる" }
+      }
+    },
+    "imports": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "description": "使う前に読むファイル。この順" },
+    "fixtures": {
+      "type": "object",
+      "required": ["default"],
+      "additionalProperties": false,
+      "properties": { "default": { "$ref": "#/$defs/fixture" }, "states": { "$ref": "#/$defs/fixture" }, "context": { "$ref": "#/$defs/fixture" } }
+    },
+    "surface": { "enum": ["swiss", "neu", "none"], "description": "見本を置く面。swiss＝紙面、neu＝道具" },
+    "compare": { "type": "boolean", "description": "CSS なしのブラウザの見た目と並べる" },
+    "wide": { "type": "boolean" },
+    "static": { "type": "boolean", "description": "動きが無い（見た目だけ）" },
+    "scripted": { "type": "boolean", "description": "見本の HTML に、動きの属性（onclick など）か、動きの要るブラウザの道具（動画の再生ボタンなど）が入っている" },
+    "min_height": { "type": "integer", "minimum": 0 },
+    "variants": { "$ref": "#/$defs/words" },
+    "states": { "$ref": "#/$defs/words" },
+    "use": { "type": "string" },
+    "a11y": { "type": "string" },
+    "interaction": { "type": "string" },
+    "gap": { "type": "string", "description": "足りない所。partial・planned では必須（build_library.py が見る）" },
+    "related": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "description": "片側だけ書けばよい。逆向きは作るときに出る" },
+    "patterns": { "type": "array", "items": { "type": "string", "pattern": "^(info|visual|flow|motion)-[a-z]+-[0-9]{3}$" }, "uniqueItems": true },
+    "link": { "type": "string", "description": "実物のページ（基礎・型）" },
+    "used_by": {
+      "type": "array",
+      "description": "確かめた使用例だけ。無いことは「使われていない」の意味ではない（不明）",
+      "items": { "type": "object", "required": ["file", "match"], "additionalProperties": false, "properties": { "file": { "type": "string" }, "match": { "type": "string" } } }
+    },
+    "implementation": { "enum": ["implemented", "partial", "planned", "deprecated"] }
+  },
+  "$defs": {
+    "fixture": { "type": "string", "pattern": "^fixtures/[a-z0-9.-]+\\.html$" },
+    "words": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+  }
+}

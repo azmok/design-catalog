@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
+<html lang="ja" data-palette="bordeaux-cornflower"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>リスト — Design Library</title>
+<meta name="swiss:palette" content="bordeaux-cornflower 文字の面が多いので、濃い帯と、文字を邪魔しない水色の点">
+<meta name="swiss:layout" content="P01 見本を上から順に読むページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/neu.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/palettes.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/shadow.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/parts.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/simulated-states.css">
+<style>:root{--band:#5A1F3D;--or:#62A8E5}</style>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../assets/library.js"></script>
+</head>
+<body>
+<header class="ui neu-app neu-bar lib-bar"><nav aria-label="ライブラリ"><a href="../index.html">入口</a><a href="../foundations/index.html">基礎</a><a href="index.html" aria-current="true">要素</a><a href="../components/index.html">部品</a><a href="../compositions/index.html">構成と型</a></nav><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></header>
+<div class="hero lib-hero"><div class="wrap g12"><hgroup><h1>リスト<span>.</span></h1><p>要素の見本。あずまの既定と、ブラウザそのままを並べる</p></hgroup></div></div>
+<main class="wrap g12 art lib-art"><aside class="rail"><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#element-ul">箇条書き</a></li><li><a href="#element-ol">番号つきの手順</a></li><li><a href="#element-dl">名前と中身の組</a></li></ol></nav></aside>
+<div class="lib"><section class="entry" id="element-ul" data-entry="element.ul"><div class="prose"><h2>箇条書き</h2><p>順番に意味が無い並び</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>ul &gt; li</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<ul>
+  <li>順番に意味が無い項目</li>
+  <li>入れ子にできる
+    <ul><li>2段目の項目</li><li>2段目の項目</li></ul>
+  </li>
+</ul>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="箇条書き：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;箇条書き&lt;/title&gt;&lt;body&gt;&lt;ul&gt;
+  &lt;li&gt;順番に意味が無い項目&lt;/li&gt;
+  &lt;li&gt;入れ子にできる
+    &lt;ul&gt;&lt;li&gt;2段目の項目&lt;/li&gt;&lt;li&gt;2段目の項目&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>種類</dt><dd>入れ子</dd><dt>関係</dt><dd><a href="lists.html#element-ol">番号つきの手順（要素）</a>、<a href="lists.html#element-dl">名前と中身の組（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">箇条書き</a> <code>info-content-007</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="箇条書きの HTML"><code>&lt;ul&gt;
+  &lt;li&gt;順番に意味が無い項目&lt;/li&gt;
+  &lt;li&gt;入れ子にできる
+    &lt;ul&gt;&lt;li&gt;2段目の項目&lt;/li&gt;&lt;li&gt;2段目の項目&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="element-ol" data-entry="element.ol"><div class="prose"><h2>番号つきの手順</h2><p>順番に意味がある並び</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>ol &gt; li</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<ol>
+  <li>最初の手順</li>
+  <li>次の手順
+    <ol type="a"><li>細かい手順</li></ol>
+  </li>
+</ol>
+<ol start="3"><li>3 から始まる手順</li></ol>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="番号つきの手順：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;番号つきの手順&lt;/title&gt;&lt;body&gt;&lt;ol&gt;
+  &lt;li&gt;最初の手順&lt;/li&gt;
+  &lt;li&gt;次の手順
+    &lt;ol type=&quot;a&quot;&gt;&lt;li&gt;細かい手順&lt;/li&gt;&lt;/ol&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;ol start=&quot;3&quot;&gt;&lt;li&gt;3 から始まる手順&lt;/li&gt;&lt;/ol&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>種類</dt><dd>入れ子・start で途中から</dd><dt>関係</dt><dd><a href="lists.html#element-ul">箇条書き（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">手順</a> <code>info-content-012</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="番号つきの手順の HTML"><code>&lt;ol&gt;
+  &lt;li&gt;最初の手順&lt;/li&gt;
+  &lt;li&gt;次の手順
+    &lt;ol type=&quot;a&quot;&gt;&lt;li&gt;細かい手順&lt;/li&gt;&lt;/ol&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;ol start=&quot;3&quot;&gt;&lt;li&gt;3 から始まる手順&lt;/li&gt;&lt;/ol&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section>
+<section class="entry" id="element-dl" data-entry="element.dl"><div class="prose"><h2>名前と中身の組</h2><p>用語と説明、項目名と値</p><ul class="lib-status"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>dl &gt; dt + dd</code></li></ul></div>
+<div class="compare"><div><p class="stage-name"><b>あずまの既定</b></p><div class="stage prose">
+<dl>
+  <dt>段</dt><dd>縦の帯。12段で組む</dd>
+  <dt>行帯</dt><dd>横の帯。行の高さの倍数</dd>
+</dl>
+</div></div><div><p class="stage-name"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="名前と中身の組：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;名前と中身の組&lt;/title&gt;&lt;body&gt;&lt;dl&gt;
+  &lt;dt&gt;段&lt;/dt&gt;&lt;dd&gt;縦の帯。12段で組む&lt;/dd&gt;
+  &lt;dt&gt;行帯&lt;/dt&gt;&lt;dd&gt;横の帯。行の高さの倍数&lt;/dd&gt;
+&lt;/dl&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+<div class="prose"><dl><dt>足りない所</dt><dd>名前の幅が 8em で固定。長い名前は折り返す</dd><dt>関係</dt><dd><a href="tables.html#element-table">表（要素）</a>、<a href="lists.html#element-ul">箇条書き（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json">キーと値</a> <code>info-content-009</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
+<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="名前と中身の組の HTML"><code>&lt;dl&gt;
+  &lt;dt&gt;段&lt;/dt&gt;&lt;dd&gt;縦の帯。12段で組む&lt;/dd&gt;
+  &lt;dt&gt;行帯&lt;/dt&gt;&lt;dd&gt;横の帯。行の高さの倍数&lt;/dd&gt;
+&lt;/dl&gt;</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>design-systems/visual-design/swiss-design/default/swiss-default.css
+design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre></details></div></section></div>
+</main>
+<footer class="wrap lib-foot">クラやん（claude-code）・2026-12-27 ／ 配色 bordeaux-cornflower：文字の面が多いので、濃い帯と、文字を邪魔しない水色の点 ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
+</body></html>
