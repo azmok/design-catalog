@@ -102,6 +102,38 @@ def wrap(pieces):
             f'{body}\n}});\n')
 
 
+# 書体と影は、記事エディターの値を使わず、あずまの既定（spec/ai/azuma-defaults.json）にそろえる（あずま 2026-12-27）
+FONT = '"Roboto Mono","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif'
+MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,"Zen Kaku Gothic New",monospace'  # 欧文のコード書体は未決定なので今のまま。和文だけ Zen
+FONT_HREF = 'https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap'
+
+
+def azuma_css():
+    with open('plugins/neu-kit/shadow.css', encoding='utf-8') as f:
+        shadow = f.read().strip()
+    return f"""{shadow}
+:root{{--jp:{FONT};--lat:var(--jp);--mono:{MONO};font-synthesis-weight:none}}
+/* 影：図・写真＝2段目、表・コード＝1段目。文字だけの段落・見出し・罫には付けない */
+.prose :is(figure>:is(img,picture,video),figure>a>img){{box-shadow:var(--sh-2)}}
+.prose figure:has(>svg){{background:var(--bg);box-shadow:var(--sh-2)}}
+.prose pre:not(.ui *){{box-shadow:inset 3px 0 0 var(--ink),var(--sh-1)}}
+.prose .tbl{{background:light-dark(#fff,color-mix(in srgb,var(--bg) 90%,#fff));box-shadow:var(--sh-1)}}
+.prose .tbl caption{{padding-inline:var(--b)}}.prose .tbl tr>:first-child{{padding-left:var(--b)}}.prose .tbl tr>:last-child{{padding-right:var(--b)}}
+.hero .poster svg{{filter:drop-shadow(0 12px 18px rgb(0 0 0/.28))}}
+@media print{{.prose :is(figure,pre,.tbl,img){{box-shadow:none}}}}"""
+
+
+def palettes():
+    """選んだ6配色（plugins/color-kit/swiss/style.json の chosen）を、土台の --band（墨の色）と --or（強い色）に割り当てる"""
+    with open('plugins/color-kit/swiss/style.json', encoding='utf-8') as f:
+        chosen = json.load(f)['chosen']
+    out = []
+    for c in chosen:
+        two = len(c['accents']) > 1  # 強い色が2つなら、2つ目を帯に使う（深緑の帯にオレンジの点）
+        out.append({'id': c['id'], 'name': c['title'], 'primary': c['accents'][1] if two else c['ink'], 'accent': c['accents'][0], 'paper': c['paper'], 'ink': c['ink']})
+    return out
+
+
 def decls(block):
     return dict(re.findall(r'(--[\w-]+):([^;}]+)', block))
 
@@ -144,7 +176,7 @@ def tokens(s, css, colors, D, gr, fonts_href):
         'intent': intent,
         'color': {
             'how_to_choose': '色は固定しない。内容に合わせて主色（--band）とアクセント（--or）を選び、:root で上書きする。--gr（リンク）は --band から自動で作る',
-            'rules': ['アクセント（--or）は1画面に1点（最重要の1つ）', '強調はサイズ・太さ・位置で。影・グラデーション・飾りの枠を使わない'],
+            'rules': ['アクセント（--or）は1画面に1点（最重要の1つ）', '強調はサイズ・太さ・位置で。グラデーション・飾りの枠を使わない', '影は既定で入れる：図・写真は --sh-2、表・コード・カードは --sh-1、主役は --sh-3。文字と罫には付けない'],
             'roles': {
                 'paper': role('--bg', '地'),
                 'ink': role('--ink', '文字'),
@@ -157,13 +189,11 @@ def tokens(s, css, colors, D, gr, fonts_href):
             },
             'optional_overrides': optional,
             'optional_note': '帯の上の文字（--on-band）・題の点（--hero-accent）・冒頭の図の円（--secondary）。無ければ右の値',
-            'palettes': [
-                {'id': 'article-editor', 'name': 'Deep Sea Green + Blaze Orange', 'primary': D['primary'],
-                 'accent': D['accent'], 'source': EDITOR + ' の DEF'},
-            ],
+            'palettes_note': '必ずこの6つから、内容に合うものを選ぶ。合わないときだけ配色エンジン（plugins/color-kit/swiss）で作る',
+            'palettes': palettes(),
         },
         'type': {
-            'fonts': {'jp': root['--jp'], 'lat': root['--lat'], 'mono': root['--mono'], 'link': fonts_href},
+            'fonts': {'jp': FONT, 'lat': FONT, 'mono': MONO, 'link': fonts_href},
             'scale_rem': scale,
             'scale_note': 'rem は本文（--fs）の何倍。--fs は swiss-default.js が画面幅から計算する',
             'profile': D['lay']['type'],
@@ -191,14 +221,16 @@ def exports(apps):
     pal, gr = palette_css(s, D)
     parts = css_parts(s)
     colors = parts[-1][1]
-    parts += [('配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る', pal)]
+    parts += [('配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る', pal),
+              ('あずまの既定：書体と影（Article Editor の値より優先）', azuma_css())]
     css = f'/* {NOTE}。フォントは head.html の link（または同じ link をページに置く） */\n' + '\n'.join(
         f'/* ===== {t} ===== */\n{c.strip()}' for t, c in parts) + '\n'
     if '</style' in css.lower():
         raise SystemExit('swiss-default.css に </style が入っているので head.html に埋め込めない')
     js, P = js_source(s, def_src)
     fonts = one(r'(<link rel="preconnect" href="https://fonts.googleapis.com">.*?display=swap"[^>]*>)', s, 'フォントの link')
-    href = one(r'href="(https://fonts.googleapis.com/css2[^"]+)"', fonts, 'フォントの href')
+    fonts = fonts.replace(one(r'href="(https://fonts.googleapis.com/css2[^"]+)"', fonts, 'フォントの href'), FONT_HREF)
+    href = FONT_HREF
     head = (f'<!-- Swiss Default（{NOTE}）。<head> に丸ごと貼る。使い方：README.md -->\n'
             f'{fonts}\n<style id="swiss-default">\n{css}</style>\n<script id="swiss-default-js">\n{js}</script>\n')
     poster = one(r'(<figure class="poster".*?</figure>)', s, '冒頭の図（figure.poster）')
@@ -291,13 +323,15 @@ def readme(files, D):
 </main>
 ```
 
-3. 配色は固定しない。内容に合わせて主色とアクセントを選び、`:root` で上書きする。リンクの色（`--gr`）は `--band` から自動で作る。
+3. 配色は6つから、内容に合わせて毎回選び、`:root` で上書きする。リンクの色（`--gr`）は `--band` から自動で作る。
 
 ```html
-<style>:root{{--band:#1d3557;--or:#e63946}}</style>
+<style>:root{{--band:#2F4472;--or:#F15060}}</style>
 ```
 
-配色ライブラリ（`tokens.json` の `color.palettes`）：Article Editor の深緑 `{D['primary']}`＋オレンジ `{D['accent']}`。
+配色は `tokens.json` の `color.palettes` の6つから選ぶ（`primary` → `--band`、`accent` → `--or`）。合わないときだけ配色エンジンで作る。
+
+書体は Roboto Mono＋Zen Kaku Gothic New、影は `--sh-1`〜`--sh-3`（正本は [`plugins/neu-kit/shadow.css`](../../../../plugins/neu-kit/shadow.css)）。この2つは Article Editor ではなく、あずまの既定（[`spec/ai/azuma-defaults.json`](../../../../spec/ai/azuma-defaults.json)）に合わせている。
 
 読み物・設計書は `python3 scripts/article_html.py` がこの土台で1ページにする（`spec/ai/SPEC.md` 第8節）。
 

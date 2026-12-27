@@ -3,7 +3,7 @@
 <title>Swiss Default</title>
 <!-- Swiss Default（生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない）。<head> に丸ごと貼る。使い方：README.md -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style id="swiss-default">
 /* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。フォントは head.html の link（または同じ link をページに置く） */
 /* ===== base：変数・文字の段階・グリッドの土台 ===== */
@@ -98,7 +98,7 @@ html{font-size:var(--fs,16px)}
 .prose figure picture{width:100%}
 .prose figure :is(video,canvas,iframe){height:auto;aspect-ratio:var(--ar,16/9)}
 /* ===== prose：本文の要素（見出し・表・注・コード…） ===== */
-/* ---------- prose: every element on the 14px half-line ---------- */
+/* ---------- prose: responsive full and half lines ---------- */
 .prose>*:first-child{margin-top:0}
 .prose p{margin:0 0 var(--B);hanging-punctuation:allow-end}.prose .lead{margin:0 0 var(--B);hanging-punctuation:allow-end}
 .prose section{position:relative}
@@ -193,13 +193,27 @@ details:not(.grp)>p:last-child{margin-bottom:var(--b)}
 .hero,.foot{color:var(--on-band,#fff)}.hero .crumb a,.hero .hmeta dd,.hero hgroup p,.foot .mark,.foot a,.foot small{color:var(--on-band,#fff)}.hero .crumb a{opacity:1}.hero h1 span{color:var(--hero-accent,var(--or))}.hero .poster svg [fill="#fff"]{fill:var(--on-band,#fff)}.hero .poster svg [stroke="#fff"]{stroke:var(--on-band,#fff)}.hero .poster svg circle{fill:var(--secondary,var(--or))}.hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}
 /* ===== 配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る ===== */
 :root{--band:#075056;--or:#FF5B04;--gr:light-dark(var(--band), color-mix(in srgb, var(--band) 45%, #ffffff))}
+/* ===== あずまの既定：書体と影（Article Editor の値より優先） ===== */
+/* 影の3段（クラやん 2026-12-27。あずま：スイスにも影をどんどん入れる）。紙・図・カードなど「物として置いてある面」に使う。
+   影だけで、白い光は付けない。白い光と影の組（--neu-up-s）は「押せる」の印だから（UI02）。
+   --sh-1＝カード・表・コード　--sh-2＝図・写真・ポスター・紙面　--sh-3＝1画面に1つの主役・浮いた窓 */
+:root{--sh-a:light-dark(rgb(20 24 34/.10),rgb(0 0 0/.42));--sh-b:light-dark(rgb(20 24 34/.24),rgb(0 0 0/.66));--sh-1:0 1px 2px var(--sh-a),0 5px 14px -2px var(--sh-a);--sh-2:0 1px 3px var(--sh-a),0 14px 32px -8px var(--sh-b);--sh-3:0 2px 6px var(--sh-a),0 28px 56px -12px var(--sh-b)}
+:root{--jp:"Roboto Mono","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--lat:var(--jp);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Zen Kaku Gothic New",monospace;font-synthesis-weight:none}
+/* 影：図・写真＝2段目、表・コード＝1段目。文字だけの段落・見出し・罫には付けない */
+.prose :is(figure>:is(img,picture,video),figure>a>img){box-shadow:var(--sh-2)}
+.prose figure:has(>svg){background:var(--bg);box-shadow:var(--sh-2)}
+.prose pre:not(.ui *){box-shadow:inset 3px 0 0 var(--ink),var(--sh-1)}
+.prose .tbl{background:light-dark(#fff,color-mix(in srgb,var(--bg) 90%,#fff));box-shadow:var(--sh-1)}
+.prose .tbl caption{padding-inline:var(--b)}.prose .tbl tr>:first-child{padding-left:var(--b)}.prose .tbl tr>:last-child{padding-right:var(--b)}
+.hero .poster svg{filter:drop-shadow(0 12px 18px rgb(0 0 0/.28))}
+@media print{.prose :is(figure,pre,.tbl,img){box-shadow:none}}
 </style>
 <script id="swiss-default-js">
 /* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。 */
 (function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){
 /* ===== 1. 既定値と縦の吸着（Article Editor の DEF・snapSections） ===== */
 {
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:4,g:1,a:35,snap:true},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
 const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
 const r2=v=>Math.round(v*1000)/1000;
 if(article){
@@ -210,12 +224,14 @@ article.style.setProperty('--fhm',S.lay.h);
 }
 window.swissTypeState=()=>S.lay;
 window.swissTypeGrid=v=>{if(S.lay.gridSync)S.pg.B=v.q};
+const snapped=new Map(),disabledGrid=()=>false;
 function snapSections(){
   const els=[...document.querySelectorAll('body>header,body>main,body>section,body>footer,.prose h2,.prose h3'+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':''))];
   /* 吸着をやり直すあいだ画面が動かないように（クラやん 2026-12-08）：画面の上から3割の所の要素の位置を覚えて戻す。ブラウザのスクロール固定（overflow-anchor）はこの間だけ止める */
   const de=document.documentElement,at=document.elementFromPoint(innerWidth/2,innerHeight*.3),an=at?{el:at,y:at.getBoundingClientRect().top}:null;de.style.overflowAnchor='none';
-  for(const e of els)e.style.marginTop='';
-  if(S.pg.snap){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;e.style.marginTop=r2(m+B-rem)+'px'}}}
+  for(const e of snapped.keys())e.style.marginTop=snapped.get(e);
+  snapped.clear();
+  if(S.pg.snap&&!disabledGrid()){const B=S.pg.B,off=S.pg.off;for(const e of els){const top=e.getBoundingClientRect().top+scrollY,rem=((top-off)%B+B)%B;if(rem>.5&&B-rem>.5){const m=parseFloat(getComputedStyle(e).marginTop)||0;snapped.set(e,e.style.marginTop);e.style.marginTop=(m+B-rem)+'px'}}}
   if(an&&an.el.isConnected){const d=an.el.getBoundingClientRect().top-an.y;if(Math.abs(d)>.5)scrollBy(0,d)}requestAnimationFrame(()=>{de.style.overflowAnchor=''});
   
 }
@@ -598,8 +614,8 @@ addEventListener('resize',later);addEventListener('orientationchange',later);doc
 <tbody>
 <tr><th scope="row">グリッド</th><td>12段（スマホ 4段）。段の使い方はレイアウトの型から選ぶ（記事の型は目次 3｜本文 6｜注 3）</td></tr>
 <tr><th scope="row">縦の単位</th><td>半行 <code>--b</code> の倍数。画面幅で変わる（PC 14px、スマホ 12px など）。14px に固定しない</td></tr>
-<tr><th scope="row">文字</th><td>Noto Sans JP ＋ Inter Tight。段階は 13 / 16 / 20 / 30 / 見出し大。新しいサイズを足さない</td></tr>
-<tr><th scope="row">組み</th><td>左揃え・右なりゆき。強調はサイズ・太さ・位置。影・グラデーション・角丸・飾りの枠なし</td></tr>
+<tr><th scope="row">文字</th><td>Zen Kaku Gothic New ＋ Roboto Mono。段階は 13 / 16 / 20 / 30 / 見出し大。新しいサイズを足さない</td></tr>
+<tr><th scope="row">組み</th><td>左揃え・右なりゆき。強調はサイズ・太さ・位置。図・表・カードには影を入れる。グラデーション・飾りの枠なし</td></tr>
 <tr><th scope="row">色の役割</th><td>地・文字・補助・罫・面・主色・リンク・アクセント。アクセントは1画面に1点</td></tr>
 </tbody></table></div>
 </section>

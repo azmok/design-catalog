@@ -6,6 +6,8 @@
 
 [Design Strategy](design-strategy.md) の目的と5＋1を両領域に適用する。[採用版の要約](../human/gpt-design-principles.html) と [書き出し・進捗表示の例](../human/design-strategy.html) を参照。
 
+新しいアプリ・HTML の書体・部品・影・レイアウト・配色・アイコンは、[あずまの既定](azuma-defaults.json) に従う。
+
 ## 0. 正本の優先順位
 
 1. `schema/catalog-entry.schema.json` — 項目の書式とタグの値・意味の正本

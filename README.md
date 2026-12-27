@@ -2,6 +2,8 @@
 
 情報デザインと視覚デザインを研究し、設計原則・実例・再利用できるツールとして整理するカタログ。
 
+**[俺の既定（書体・UI・影・配色・アイコン）](spec/human/azuma-defaults.html)** — 直すのは [azuma-defaults.json](spec/ai/azuma-defaults.json)
+
 ## 進捗を見る
 
 - **[Project Map — 全案件の工程](../ai-brains/project-map.html)** · [MD](../ai-brains/project-map.md)
@@ -43,6 +45,7 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 
 | テーマ | 見本 |
 | --- | --- |
+| 既定の一覧・出発点 | [俺の既定](spec/human/azuma-defaults.html) · [新しいアプリの出発点](templates/neu-swiss-app/index.html) |
 | タイポグラフィ | [Type / Grid Lab](templates/type-grid-lab/index.html) |
 | 配色 | [Swiss Palette Engine](plugins/color-kit/swiss/index.html) · [面積検証](spec/human/color-distribution.html) |
 | 図形・レイアウト | [Form Kit](plugins/form-kit/index.html) · [Swiss Forms](plugins/form-kit/swiss/index.html) · [Swiss Layouts](templates/swiss-layouts/index.html) |

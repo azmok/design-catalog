@@ -18,6 +18,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 
 PLUGIN_FILES = {
+    'neu': 'plugins/neu-kit/neu.css',
+    'neu-palettes': 'plugins/neu-kit/palettes.css',
+    'neu-shadow': 'plugins/neu-kit/shadow.css',
+    'neu-parts': 'plugins/neu-kit/parts.css',
+    'neu-kit': 'plugins/neu-kit/neu-kit.js',
     'zen-text': 'plugins/zen-text/zen-text.js',
     'mixed-type': 'plugins/mixed-type/mixed-type.js',
     'table-fit': 'plugins/table-fit/table-fit.js',
@@ -34,6 +39,8 @@ PLUGIN_FILES = {
     'color-swiss-embed': 'plugins/color-kit/swiss/embed.js',
     'motif-kit': 'plugins/motif-kit/motif-kit.js',
     # JSON の正本は、名前を付けて window.KitData に入れる
+    'data-swiss-chosen': 'plugins/color-kit/swiss/style.json',
+    'data-azuma-defaults': 'spec/ai/azuma-defaults.json',
     'data-swiss-model': 'plugins/color-kit/swiss/model.json',
     'data-type-tokens': 'plugins/mixed-type/tokens.json',
     'data-noe-indigo': 'projects/noe-shiftica-redesign/specs/palettes/indigo-yellow-duo.sgcs-presets.json',
@@ -41,13 +48,19 @@ PLUGIN_FILES = {
 }
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
-    'apps/article-editor/index.html': ['mixed-type', 'zen-text', 'table-fit'],
-    'apps/color-studio/index.html': ['texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
-    'apps/typography-studio/index.html': ['typography-kit'],
+    'apps/article-editor/index.html': ['neu', 'mixed-type', 'zen-text', 'table-fit'],
+    'apps/color-studio/index.html': ['neu', 'texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
+    'apps/typography-studio/index.html': ['neu', 'neu-shadow', 'neu-parts', 'neu-kit', 'typography-kit'],
+    'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'data-swiss-chosen'],
+    'spec/human/azuma-defaults.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'data-azuma-defaults', 'data-swiss-chosen'],
     'apps/website-studio/index.html': ['color-core', 'color-engine', 'data-swiss-model', 'data-type-tokens', 'data-noe-indigo', 'data-noe-duo', 'motif-kit'],
 }
 
+GENERATED = {}  # この実行で作った部品（まだ書いていないものも埋め込めるように）
+
 def read(rel):
+    if rel in GENERATED:
+        return GENERATED[rel]
     with open(P(rel), encoding='utf-8') as f:
         return f.read()
 
@@ -55,16 +68,22 @@ def plugin_code(name):
     code = read(PLUGIN_FILES[name])
     if PLUGIN_FILES[name].endswith('.json'):
         code = f'(window.KitData=window.KitData||{{}})[{json.dumps(name[5:])}]=' + json.dumps(json.loads(code), ensure_ascii=False, separators=(',', ':')) + ';'
+    if tag_of(name) == 'style' and '</style' in code.lower():
+        sys.exit(f'{name} に </style が入っているので埋め込めない')
     if '</script' in code.lower():
         sys.exit(f'{name} に </script が入っているので埋め込めない')
     return code
 
+def tag_of(name):
+    """CSS の部品は <style>、それ以外は <script> の印に入れる"""
+    return 'style' if PLUGIN_FILES[name].endswith('.css') else 'script'
+
 def marker_re(name):
-    n = re.escape(name)
-    return re.compile(r'<script data-plugin="' + n + r'">/\*<plugin:' + n + r'>\*/.*?/\*</plugin:' + n + r'>\*/</script>', re.S)
+    n, t = re.escape(name), tag_of(name)
+    return re.compile(r'<' + t + r' data-plugin="' + n + r'">/\*<plugin:' + n + r'>\*/.*?/\*</plugin:' + n + r'>\*/</' + t + '>', re.S)
 
 def fill(s, rel, names):
-    found = set(re.findall(r'<script data-plugin="([^"]+)">', s))
+    found = set(re.findall(r'<(?:script|style) data-plugin="([^"]+)">', s))
     extra = found - set(names)
     if extra:
         sys.exit(f'{rel}: 知らないプラグインの印がある：{sorted(extra)}')
@@ -72,18 +91,19 @@ def fill(s, rel, names):
         rx = marker_re(name)
         if len(rx.findall(s)) != 1:
             sys.exit(f'{rel}: プラグイン {name} の印がちょうど1つではない')
-        block = f'<script data-plugin="{name}">/*<plugin:{name}>*/\n{plugin_code(name)}\n/*</plugin:{name}>*/</script>'
+        t = tag_of(name)
+        block = f'<{t} data-plugin="{name}">/*<plugin:{name}>*/\n{plugin_code(name)}\n/*</plugin:{name}>*/</{t}>'
         s = rx.sub(lambda m: block, s, count=1)
     return s
 
 # Editorial Studio：Color Studio＋記事エディター（iframe の srcdoc）＋つなぎ。設計：spec/ai/modular-apps.md の 2〜4
 ED = 'apps/editorial-studio'
-EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed', 'typeface': 'jetbrains-zen', 'splitView': True}
+EDITOR_CONFIG = {'embedded': True, 'outerTop': 58, 'heroPhotoPanel': False, 'startPanels': 'closed', 'typeface': 'roboto-zen', 'splitView': True}
 
 def neu(css, what):
-    """ニューモーフィズムの色・影の正本（neu.css）を、つなぎの CSS の印へ入れる"""
+    """ニューモーフィズムの色・影の正本（neu.css）を、見本の CSS の印へ入れる"""
     once(css, '/*@neu*/', what)
-    return css.replace('/*@neu*/', read(f'{ED}/src/neu.css').rstrip('\n'))
+    return css.replace('/*@neu*/', read('plugins/neu-kit/neu.css').rstrip('\n'))
 
 def noe_posts_json():
     """data/noe-posts.json の記事に、data/noe-hero/<slug>.jpg を data URL（hero.data）で足して、埋め込める JSON にする"""
@@ -111,7 +131,7 @@ def article_doc(editor):
     cfg = '<script>window.ARTICLE_EDITOR_CONFIG=' + json.dumps(EDITOR_CONFIG, separators=(',', ':')) + '</script>'
     i = once(editor, '<head>', '記事エディター') + len('<head>')
     doc = editor[:i] + '\n' + cfg + editor[i:]
-    tail = ('<style id="editor-link-css">' + neu(read(f'{ED}/src/editor-link.css'), 'editor-link.css') + '</style>\n'
+    tail = ('<style id="editor-link-css">' + read(f'{ED}/src/editor-link.css') + '</style>\n'
             '<script id="editor-link">' + script_ok(read(f'{ED}/src/editor-link.js'), 'editor-link.js') + '</script>\n')
     j = once(doc, '</body>', '記事エディター')
     return doc[:j] + tail + doc[j:]
@@ -135,7 +155,7 @@ def build_editorial(apps):
             html_part = html_part.replace('{{article-editor}}', doc)
         studio = studio.replace(f'<div data-slot="{name}"></div>', f'<div data-slot="{name}">{html_part}</div>', 1)
     # 2. 見た目：host-link.css の塊を、Color Studio の CSS の印 /*<host-css:N>*/ の所へ（規則の順番を元のままに）
-    chunks = dict(re.findall(r'/\*<host-css:(\d+)>\*/\n?(.*?)\n?/\*</host-css:\1>\*/', neu(read(f'{ED}/src/host-link.css'), 'host-link.css'), re.S))
+    chunks = dict(re.findall(r'/\*<host-css:(\d+)>\*/\n?(.*?)\n?/\*</host-css:\1>\*/', read(f'{ED}/src/host-link.css'), re.S))
     marks = re.findall(r'/\*<host-css:(\d+)>\*/', studio)
     if sorted(marks) != sorted(chunks) or len(set(marks)) != len(marks):
         sys.exit(f'CSS の印が合わない：Color Studio {sorted(marks)} / host-link.css {sorted(chunks)}')
@@ -155,10 +175,17 @@ def build_editorial(apps):
     return studio[:k] + note + studio[k:]
 
 def main():
+    os.chdir(ROOT)
     from html_pages import pages
     from swiss_default import exports
     check = '--check' in sys.argv[1:]
     out = pages()
+    # 選んだ6配色 → ニューモーフィズムの色。ほかの部品に埋めるので最初に書く
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, P('plugins/neu-kit'))
+    import palette
+    rel = PLUGIN_FILES['neu-palettes']
+    GENERATED[rel] = out[rel] = palette.css(json.loads(read('plugins/color-kit/swiss/style.json')))
     for rel, names in APPS.items():
         out[rel] = fill(read(rel), rel, names)
     ed = build_editorial(out)
@@ -168,7 +195,7 @@ def main():
     out.update(exports(out))
     bad = []
     for rel, s in out.items():
-        cur = read(rel) if os.path.exists(P(rel)) else None
+        cur = open(P(rel), encoding='utf-8').read() if os.path.exists(P(rel)) else None
         if cur == s:
             print('同じ', rel)
             continue

@@ -75,6 +75,20 @@
       fallbacks: DEFAULT_LATIN_MONO_FALLBACK
     },
     {
+      family: 'Roboto Mono',
+      script: 'latin',
+      category: 'monospace',
+      source: 'google-fonts',
+      url: 'https://fonts.google.com/specimen/Roboto+Mono',
+      license: 'SIL Open Font License 1.1',
+      availability: 'google-fonts',
+      selectable: true,
+      variable: true,
+      variableAxes: { wght: [100, 700] },
+      weights: [100, 200, 300, 400, 500, 600, 700],
+      fallbacks: DEFAULT_LATIN_MONO_FALLBACK
+    },
+    {
       family: 'Geist Mono',
       script: 'latin',
       category: 'monospace',
@@ -360,7 +374,63 @@
     };
   }
 
+  // あずまの既定。値は plugins/mixed-type/tokens.json の tablet（title・heading-2・body・caption・meta-label）と同じ
+  const DEFAULT_PRESET_ID = 'azuma-default';
+
   const PRESETS_RAW = [
+    {
+      id: 'azuma-default',
+      label: 'Default — Roboto Mono × Zen Kaku',
+      labelJa: '俺のデフォルト — Roboto Mono × Zen Kaku',
+      category: 'default',
+      immutable: true,
+      description: 'Shared default (mixed-type 2.0.0), role values taken from Editorial Studio.',
+      descriptionJa: '共通の既定（mixed-type 2.0.0）。役割ごとの値は Editorial Studio と同じ。',
+      latinPair: 'Roboto Mono',
+      jaPair: 'Zen Kaku Gothic New',
+      roles: {
+        title: {
+          latin: { family: 'Roboto Mono', weight: 700 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 900 },
+          sizePx: 54,
+          lineHeight: 1.2963,
+          trackingEm: -0.035,
+          openType: { palt: false, kern: true, tnum: false }
+        },
+        heading: {
+          latin: { family: 'Roboto Mono', weight: 700 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 700 },
+          sizePx: 30,
+          lineHeight: 1.4,
+          trackingEm: -0.02,
+          openType: { palt: false, kern: true, tnum: false }
+        },
+        body: {
+          latin: { family: 'Roboto Mono', weight: 400 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 400 },
+          sizePx: 16,
+          lineHeight: 1.75,
+          trackingEm: 0.01,
+          openType: { palt: false, kern: true, tnum: false }
+        },
+        caption: {
+          latin: { family: 'Roboto Mono', weight: 400 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 400 },
+          sizePx: 13,
+          lineHeight: 1.6154,
+          trackingEm: 0.012,
+          openType: { palt: false, kern: true, tnum: false }
+        },
+        meta: {
+          latin: { family: 'Roboto Mono', weight: 500 },
+          ja: { family: 'Zen Kaku Gothic New', weight: 500 },
+          sizePx: 13,
+          lineHeight: 1.6154,
+          trackingEm: 0.012,
+          openType: { palt: false, kern: true, tnum: true }
+        }
+      }
+    },
     {
       id: 'original',
       label: 'Original — Editorial Studio',
@@ -1209,6 +1279,7 @@
     version: KIT_VERSION,
     roles: ROLES,
     modes: MODES,
+    defaultPresetId: DEFAULT_PRESET_ID,
     limits: LIMITS,
     getOriginalSnapshot,
     listFonts,

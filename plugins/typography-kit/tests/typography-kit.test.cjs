@@ -29,10 +29,27 @@ test('original snapshot matches immutable baseline and is cloned on read', () =>
   assert.equal(s2.roles.body.sizePx, 16);
 });
 
-test('all 9 presets pass validate() and use only real supported weights', () => {
+test('the default preset matches mixed-type tokens (tablet)', () => {
+  const tok = JSON.parse(fs.readFileSync(path.join(__dirname, '../../mixed-type/tokens.json'), 'utf8'));
+  const p = TK.listPresets().find(x => x.id === TK.defaultPresetId);
+  const face = Object.values(tok.presets).find(x => x.default);
+  for (const [role, from] of Object.entries({ title: 'title', heading: 'heading-2', body: 'body', caption: 'caption', meta: 'meta-label' })) {
+    const a = p.roles[role], b = tok.roles[from];
+    assert.equal(a.latin.family, tok.latin[face.latin].family);
+    assert.equal(a.ja.family, tok.japanese.family);
+    assert.equal(a.ja.weight, b.weight);
+    assert.equal(a.latin.weight, tok.latin[face.latin].weights[b.weight]);
+    assert.equal(a.sizePx, Math.round(b.tablet.size));
+    assert.equal(Math.round(a.sizePx * a.lineHeight), b.tablet.line);
+    assert.equal(a.trackingEm, b.tablet.spacing);
+  }
+});
+
+test('all 10 presets pass validate() and use only real supported weights', () => {
   const presets = TK.listPresets();
-  assert.equal(presets.length, 9);
+  assert.equal(presets.length, 10);
   const expectedIds = [
+    'azuma-default',
     'original',
     'zen-kaku-current-latin',
     'technical-intelligence',

@@ -90,11 +90,11 @@ def main():
             page.goto(url, wait_until="domcontentloaded", timeout=30000)
             wait_settled(page)
 
-            # 1. Verify starts on Original
+            # 1. Verify starts on the shared default (azuma-default)
             state = page.evaluate("() => window.TypographyStudio.getState()")
-            assert state["typography"]["presetId"] == "original", f"Expected original start, got {state['typography']['presetId']}"
+            assert state["typography"]["presetId"] == "azuma-default", f"Expected azuma-default start, got {state['typography']['presetId']}"
             assert page.locator("#font-status-box").get_attribute("data-status") == "loaded", page.locator("#font-status-detail").inner_text()
-            report["checks"].append("starts-on-original: OK")
+            report["checks"].append("starts-on-default: OK")
 
             # Capture baseline locked preview box metrics (color, padding, margins)
             base_box = page.evaluate("""() => {
@@ -115,9 +115,9 @@ def main():
                 };
             }""")
 
-            # 2. Test all 9 presets, font settlement, platform fonts, and locked spacing/color
+            # 2. Test all 10 presets, font settlement, platform fonts, and locked spacing/color
             preset_ids = page.evaluate("() => window.TypographyKit.listPresets().map(p => p.id)")
-            assert len(preset_ids) == 9
+            assert len(preset_ids) == 10
             shot_presets = {
                 "original",
                 "zen-kaku-current-latin",
@@ -264,7 +264,7 @@ def main():
             assert after_import["typography"]["presetId"] == "swiss-minimal"
             assert "color" in page.locator("#preserved-ns-hint").inner_text()
 
-            # 7. Reset to Original preserves sibling namespace + UI theme/lang
+            # 7. Reset to default preserves sibling namespace + UI theme/lang
             init_lang = page.evaluate("() => document.documentElement.lang")
             toggled_lang = "ja" if init_lang == "en" else "en"
             page.locator("#btn-theme").click()
@@ -274,7 +274,7 @@ def main():
             page.locator("#btn-reset-original").click()
             wait_settled(page)
             after_reset = page.evaluate("() => window.TypographyStudio.getState()")
-            assert after_reset["typography"]["presetId"] == "original"
+            assert after_reset["typography"]["presetId"] == "azuma-default"
             assert after_reset["color"] == {"seed": "#075056", "keep": True}
             assert page.evaluate("() => document.documentElement.dataset.theme") == "dark"
             assert page.evaluate("() => document.documentElement.lang") == toggled_lang

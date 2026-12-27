@@ -37,7 +37,7 @@ function syncPanelButtons(){
 }
 // 記事側の書体プリセットと同期し、履歴・保存を共有する。
 // 選ぶ一覧は端末の標準の見た目を使わず、ほかのボタンと同じ見た目で出す（あずま 2026-12-24）。見出しの角や影に切られないよう body の直下に置く
-const FACES=[['jetbrains-zen','JetBrains＋Zen','既定・Zen Kaku Gothic New'],['roboto-zen','Atlas','Roboto Mono＋Zen'],['journal','Journal','JetBrains Mono'],['original','Noto','Noto Sans JP'],['zen','Zen','Zen Kaku Gothic New']];
+const FACES=[['roboto-zen','Roboto＋Zen','既定・Zen Kaku Gothic New'],['journal','Journal','JetBrains Mono'],['original','Noto','Noto Sans JP'],['zen','Zen','Zen Kaku Gothic New']];
 const faceButton=$('article-face-toggle'),faceMenu=document.createElement('div');
 faceMenu.id='face-menu';faceMenu.className='neu-menu';faceMenu.hidden=true;faceMenu.setAttribute('role','listbox');faceMenu.setAttribute('aria-label','記事の書体');
 faceMenu.innerHTML=FACES.map(([k,n,d])=>'<button type="button" role="option" tabindex="-1" data-face="'+k+'"><b>'+n+'</b><small>'+d+'</small></button>').join('');
@@ -49,7 +49,7 @@ function syncFace(f){
  faceButton.textContent=face[1];faceButton.title='記事の書体';faceButton.setAttribute('aria-label','記事の書体：'+face[1]);
  for(const o of faceOptions)o.setAttribute('aria-selected',String(o.dataset.face===f));
 }
-syncFace('jetbrains-zen');
+syncFace('roboto-zen');
 function closeFaceMenu(refocus){
  if(faceMenu.hidden)return;
  faceMenu.hidden=true;faceButton.setAttribute('aria-expanded','false');faceMenuOff?.abort();faceMenuOff=null;if(refocus)faceButton.focus();
@@ -86,15 +86,9 @@ addEventListener('message',e=>{
 });
 
 // テーマは1つのボタン：出っ張り＝ライト、へこみ＝ダーク。名前と絵（月）は変えない（あずま 2026-12-23）。
-// Color Studio の正本はスイッチ（role=switch・aria-checked）のままなので、ここで aria-pressed に置き換える
+// ボタンの状態（aria-pressed）は Color Studio が付ける
 const themeButton=$('theme');
-function syncTheme(){
- const c=themeButton.getAttribute('aria-checked');
- if(c!==null){themeButton.setAttribute('aria-pressed',c);themeButton.removeAttribute('aria-checked')}
- if(themeButton.title!=='ダークモード')themeButton.title='ダークモード';
-}
-themeButton.removeAttribute('role');syncTheme();
-new MutationObserver(()=>{syncTheme();syncFsTools()}).observe(themeButton,{attributes:true,attributeFilter:['aria-checked','title']});
+new MutationObserver(()=>syncFsTools()).observe(themeButton,{attributes:true,attributeFilter:['aria-pressed']});
 
 // 全画面の右上（••• の左）に、ダークモードと「ページごとに表示」。Noe の個別記事と同じ置き方（あずま 2026-12-20）。
 // 形と決まりは上の見出し・縦長の道具バーのボタンと同じ（へこみ＝オン）。記事へは sgcs-view-set

@@ -1,6 +1,6 @@
 <!-- Swiss Default 軽い版（生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない）。<head> に丸ごと貼る。表があれば table-fit.html と figures.html、図・コードだけなら figures.html も貼る -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style id="swiss-default">
 /* 生成物：scripts/build_apps.py（scripts/swiss_default.py）が apps/article-editor/index.html から書き出す。手で直さない。フォントは head.html の link（または同じ link をページに置く） */
 /* ===== base：変数・文字の段階・グリッドの土台 ===== */
@@ -190,6 +190,20 @@ details:not(.grp)>p:last-child{margin-bottom:var(--b)}
 .hero,.foot{color:var(--on-band,#fff)}.hero .crumb a,.hero .hmeta dd,.hero hgroup p,.foot .mark,.foot a,.foot small{color:var(--on-band,#fff)}.hero .crumb a{opacity:1}.hero h1 span{color:var(--hero-accent,var(--or))}.hero .poster svg [fill="#fff"]{fill:var(--on-band,#fff)}.hero .poster svg [stroke="#fff"]{stroke:var(--on-band,#fff)}.hero .poster svg circle{fill:var(--secondary,var(--or))}.hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}
 /* ===== 配色：:root の --band・--or を上書きすると替わる。--gr は --band から作る ===== */
 :root{--band:#075056;--or:#FF5B04;--gr:light-dark(var(--band), color-mix(in srgb, var(--band) 45%, #ffffff))}
+/* ===== あずまの既定：書体と影（Article Editor の値より優先） ===== */
+/* 影の3段（クラやん 2026-12-27。あずま：スイスにも影をどんどん入れる）。紙・図・カードなど「物として置いてある面」に使う。
+   影だけで、白い光は付けない。白い光と影の組（--neu-up-s）は「押せる」の印だから（UI02）。
+   --sh-1＝カード・表・コード　--sh-2＝図・写真・ポスター・紙面　--sh-3＝1画面に1つの主役・浮いた窓 */
+:root{--sh-a:light-dark(rgb(20 24 34/.10),rgb(0 0 0/.42));--sh-b:light-dark(rgb(20 24 34/.24),rgb(0 0 0/.66));--sh-1:0 1px 2px var(--sh-a),0 5px 14px -2px var(--sh-a);--sh-2:0 1px 3px var(--sh-a),0 14px 32px -8px var(--sh-b);--sh-3:0 2px 6px var(--sh-a),0 28px 56px -12px var(--sh-b)}
+:root{--jp:"Roboto Mono","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--lat:var(--jp);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Zen Kaku Gothic New",monospace;font-synthesis-weight:none}
+/* 影：図・写真＝2段目、表・コード＝1段目。文字だけの段落・見出し・罫には付けない */
+.prose :is(figure>:is(img,picture,video),figure>a>img){box-shadow:var(--sh-2)}
+.prose figure:has(>svg){background:var(--bg);box-shadow:var(--sh-2)}
+.prose pre:not(.ui *){box-shadow:inset 3px 0 0 var(--ink),var(--sh-1)}
+.prose .tbl{background:light-dark(#fff,color-mix(in srgb,var(--bg) 90%,#fff));box-shadow:var(--sh-1)}
+.prose .tbl caption{padding-inline:var(--b)}.prose .tbl tr>:first-child{padding-left:var(--b)}.prose .tbl tr>:last-child{padding-right:var(--b)}
+.hero .poster svg{filter:drop-shadow(0 12px 18px rgb(0 0 0/.28))}
+@media print{.prose :is(figure,pre,.tbl,img){box-shadow:none}}
 </style>
 <script id="swiss-default-type">
 (function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})(function(){

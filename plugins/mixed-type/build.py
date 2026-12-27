@@ -80,7 +80,7 @@ def main():
         core = f.read()
     with open(os.path.join(HERE, "mixed-type.js"), "w", encoding="utf-8", newline="") as f:
         f.write("/* 生成物：plugins/mixed-type/build.py。手で直さない。正本は tokens.json と mixed-type.core.js。\n"
-                "   欧文は JetBrains Mono・Roboto Mono（どちらも SIL OFL 1.1）の送り幅だけを足したもの\n   " + "\n   ".join(src) + " */\n")
+                "   欧文は Roboto Mono（SIL OFL 1.1）の送り幅だけを足したもの\n   " + "\n   ".join(src) + " */\n")
         f.write(core.replace("/*@tokens*/null", json.dumps(tok, ensure_ascii=False, separators=(",", ":")))
                 .replace("/*@fonts*/null", json.dumps(fonts, separators=(",", ":"))))
 

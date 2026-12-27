@@ -1,6 +1,7 @@
 # Swiss Default — AI 用カード
 
 > 2026-12-13 16:10 クラやん（Claude Code・クラウド）。人間向け HTML を作る AI は、まずこの1枚を読む。人間用：[`spec/human/swiss-default.html`](../human/swiss-default.html)。プラン：[`swiss-default-plan.md`](swiss-default-plan.md)。
+> **あずまの既定（書体・影・配色・UI）は [`azuma-defaults.json`](azuma-defaults.json) が先。** この紙はページの組み方。2026-12-27 に、書体を Roboto Mono＋Zen に、影を「既定で入れる」に変えた（あずま）。
 > 対象：仕様書・見本・資料・アプリの説明ページ。独自ブランドの本番サイト（Noe Shiftica など）は対象外。
 > **報告は別扱い**：ai-brains の `tools/report` の形式（1列・タブ・左右スワイプ・ダーク／ライト）のまま、レイアウトは固定。変えるのは配色だけ（Ph3）。（2026-12-13 16:24 あずまの指摘で直した：報告はレイアウト固定・配色だけ変える／報告以外はレイアウトを型から選ぶ）
 
@@ -9,8 +10,10 @@
 - **土台をそのまま使う**：[`design-systems/visual-design/swiss-design/default/`](../../design-systems/visual-design/swiss-design/default/README.md) の CSS・JS（Article Editor から書き出した生成物）。値を写して書き直さない。
 - **グリッド**：12段（スマホ 4段）。外枠は `.wrap.g12`。段の使い方（組み方）は ② のレイアウトの型から選ぶ（記事の型なら「目次 3｜本文 6｜注 3」、本文は `.prose`）。
 - **縦の単位は `--b`**（半行）。`swiss-default.js` が画面幅から計算する（PC で 14px、スマホで 12px など）。14px に固定して書かない。余白は `var(--b)`・`var(--B)` の倍数。
-- **文字**：Noto Sans JP（本文）＋ Inter Tight（欧文の見出し・数字）。段階は 13 / 16 / 20 / 30 / 見出し大。`font-size` は `var(--fz13)` などの変数、行送りは土台の計算。新しいサイズを足さない。
-- **組み**：左揃え・右なりゆき。本文の中央揃え・両端揃えなし。強調はサイズ・太さ・位置で。影・グラデーション・角丸・飾りの枠なし。罫は `box-shadow: inset` の細線。
+- **文字**：和文 Zen Kaku Gothic New ＋ 欧文 Roboto Mono（見出し・本文・数字とも）。段階は 13 / 16 / 20 / 30 / 見出し大。`font-size` は `var(--fz13)` などの変数、行送りは土台の計算。新しいサイズを足さない。
+- **組み**：左揃え・右なりゆき。本文の中央揃え・両端揃えなし。強調はサイズ・太さ・位置で。グラデーション・飾りの枠なし。罫は `box-shadow: inset` の細線。
+- **影は既定で入れる**：図・写真・紙面は `--sh-2`、表・コード・カードは `--sh-1`、1画面に1つの主役は `--sh-3`。文字・見出し・罫には付けない。土台の CSS が図・表・コードには自動で付ける。
+- **ページの中に操作があるとき**：ボタンや切り替えは [Neu Kit](../../plugins/neu-kit/README.md) の部品を使う。
 - **色の役割**：地 `--bg`・文字 `--ink`・補助 `--mute`・罫 `--hair`・面 `--soft`・主色 `--band`・リンク `--gr`（`--band` から自動）・アクセント `--or`。**アクセントは1画面に1点**（いちばん大事な1つ）。
 
 ## ② 変えてよい所
@@ -18,7 +21,7 @@
 | つまみ | 範囲 |
 |---|---|
 | レイアウトの型 | [`templates/swiss-layouts/`](../../templates/swiss-layouts/README.md) の型（記事・大余白・モジュール・巨大文字・左右分割・索引カード）から内容で選ぶ。迷ったら前回と違う型（あずま：毎回同じだと飽きる）。`<meta name="swiss:layout" content="P0x 理由">` に残す |
-| 配色 | ⑥ の手順で毎回選ぶ（固定の既定色は無い） |
+| 配色 | スイスの6配色から、内容に合わせて毎回選ぶ（⑥） |
 | 冒頭の図 | 内容から作る（データの図・構造の図・巨大な文字）。内容と関係ない図形は使わない。無くてもよい |
 | 密度 | 行長 35em / 40em（`.art{--m:40}`） |
 | 用途の型 | 計画／マップ・比較表など（`html-routes.json`）。レイアウトの型と組み合わせる |
@@ -63,10 +66,10 @@
 
 ## ⑥ 配色の選び方
 
-1. 内容の持つ色を探す（製品・題材・季節・データの意味）。無ければ配色ライブラリ（[`tokens.json`](../../design-systems/visual-design/swiss-design/default/tokens.json) の `color.palettes`）から選ぶ。
+1. 内容の持つ色を考え（製品・題材・季節・データの意味）、6配色（[`tokens.json`](../../design-systems/visual-design/swiss-design/default/tokens.json) の `color.palettes`）からいちばん合うものを選ぶ。どれも合わないときだけ、配色エンジン（[`plugins/color-kit/swiss`](../../plugins/color-kit/README.md)）で作る。
 2. 主色（`--band`：題の帯・リンクのもと）を1つ、アクセント（`--or`：1点だけ）を1つ選ぶ。白地で主色の明暗差は 4.5:1 以上。
-3. `:root` で上書きする：`<style>:root{--band:#1d3557;--or:#e63946}</style>`（`--gr` は自動）。
-4. 選んだ色と理由を残す：`<meta name="swiss:palette" content="band=#1d3557 or=#e63946 理由">`。
+3. `:root` で上書きする：`<style>:root{--band:#2F4472;--or:#F15060}</style>`（`--gr` は自動）。
+4. 選んだ色と理由を残す：`<meta name="swiss:palette" content="riso-federal 理由">`。
 
 ## ⑦ 確かめる
 

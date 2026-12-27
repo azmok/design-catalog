@@ -223,5 +223,5 @@ if __name__ == '__main__':
                 exercise(browser,app,1280,900,False,False,dict(lay=dict(gridSync=sync),pg=dict(B=12.5,off=3.25,snap=False)))
                 print('PASS',app,'legacy',sync,flush=True)
         browser.close()
-    # 混植（JetBrains Mono＋Zen・Roboto Mono＋Zen）。CI は両方のブラウザでこのファイルを流すので、ここから呼ぶ
+    # 混植（Roboto Mono＋Zen）。CI は両方のブラウザでこのファイルを流すので、ここから呼ぶ
     subprocess.run([sys.executable, str(ROOT / 'scripts/test_mixed_type.py')], check=True)
