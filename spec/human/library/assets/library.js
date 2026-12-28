@@ -10,10 +10,12 @@ mq.addEventListener('change',sync);
 /* 「ブラウザそのまま」の見本：明るさと高さを合わせる。中を読めない環境では、決めた高さのまま中で送る */
 function fit(f){try{const d=f.contentDocument;if(!d||!d.body||!d.body.childElementCount)return;
   d.documentElement.style.colorScheme=dark()?'dark':'light';
-  f.style.height=Math.max(+f.dataset.min||0,Math.ceil(d.documentElement.getBoundingClientRect().height)+2)+'px'}catch{}}
+  const h=Math.max(+f.dataset.min||0,Math.ceil(d.documentElement.getBoundingClientRect().height)+2)+'px';
+  /* 高さが変わると、下の見出しが行の格子からずれる。並べ直してもらう */
+  if(f.style.height!==h){f.style.height=h;window.swissTypeRefresh?.()}}catch{}}
 for(const f of frames()){f.addEventListener('load',()=>fit(f));fit(f)}
 addEventListener('resize',()=>frames().forEach(fit));
-/* 見た目の調整 */
+/* 調整パネル */
 const view=document.getElementById('view'),opener=document.getElementById('view-open');
 opener?.addEventListener('click',()=>{view.hidden=!view.hidden;opener.setAttribute('aria-expanded',String(!view.hidden))});
 view?.addEventListener('keydown',e=>{if(e.key==='Escape'){opener.click();opener.focus()}});

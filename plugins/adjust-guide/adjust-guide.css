@@ -1,0 +1,44 @@
+/* 調整パネルの動かし方の案内（もとはクラやん claude-chat 2026-12-28、色と書体を Neu Kit の変数にそろえたのは claude-code 同日・ai-brains #018）。
+   絵の組み立ては Noe Shiftica のページ送りの案内と同じカード・同じ指。指は SVG、動きは CSS だけ。1回 7 秒の繰り返し：上の帯をつかんで動かす → 角を引いて大きくする → 元へ。
+   色は --neu-*（配色と、明るい・暗いで変わる）。!important は、端末の「動きを減らす」で全部を止める土台（swiss-default.css）より優先するため。止めるのは画面の設定（data-motion=off）だけ */
+.ag{width:min(354px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:20px;border:0;border-radius:24px;overflow:auto;box-sizing:border-box;text-align:center;color:var(--neu-ink);font-family:var(--neu-font);
+  --ag-face:linear-gradient(145deg,color-mix(in srgb,var(--neu-bg) 72%,var(--neu-hi)),var(--neu-bg) 55%,color-mix(in srgb,var(--neu-bg) 94%,var(--neu-lo)));background:var(--ag-face);box-shadow:var(--neu-up);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.ag[open]{animation:ag-in .45s cubic-bezier(.22,1,.36,1)!important}
+.ag::backdrop{background:rgba(6,6,9,.42)}
+.ag-art{position:relative;height:186px;pointer-events:none}
+.ag-art :is(i,b,span){display:block;box-sizing:border-box}
+/* 画面と、その上に浮く小さなパネル */
+.ag-page{position:absolute;left:50%;top:8px;width:236px;height:166px;margin-left:-118px;padding:18px 16px;border-radius:12px;background:var(--ag-face);box-shadow:var(--neu-up-s)}
+.ag-page>i{height:6px;margin:0 0 11px;border-radius:3px;background:var(--neu-well);box-shadow:inset 1px 1px 2px var(--neu-lo),inset -1px -1px 1px var(--neu-hi)}
+.ag-page>i:nth-child(1){width:46%;height:14px}.ag-page>i:nth-child(3){width:84%}.ag-page>i:nth-child(5){width:66%}
+.ag-panel{position:absolute;left:18px;top:18px;width:92px;height:68px;padding:9px 11px;border-radius:11px;background:var(--neu-acc);--ag-on:light-dark(#fff,color-mix(in srgb,var(--neu-bg) 60%,#000));box-shadow:0 2px 4px rgb(0 0 0/.2),0 12px 18px -5px rgb(0 0 0/.42);animation:ag-move 7s cubic-bezier(.45,0,.2,1) infinite,ag-size 7s cubic-bezier(.45,0,.2,1) infinite!important}
+.ag-panel>i{height:5px;margin:0 0 9px;border-radius:3px;background:color-mix(in srgb,var(--ag-on) 45%,transparent)}.ag-panel>i:first-child{width:44%;background:var(--ag-on)}.ag-panel>i:nth-child(3){width:70%}
+.ag-panel>b{position:absolute;width:7px;height:7px;border:0 solid var(--ag-on)}
+.ag-panel>b:nth-of-type(1){left:3px;top:3px;border-width:1.5px 0 0 1.5px;border-top-left-radius:7px}.ag-panel>b:nth-of-type(2){right:3px;top:3px;border-width:1.5px 1.5px 0 0;border-top-right-radius:7px}
+.ag-panel>b:nth-of-type(3){left:3px;bottom:3px;border-width:0 0 1.5px 1.5px;border-bottom-left-radius:7px}.ag-panel>b:nth-of-type(4){right:3px;bottom:3px;border-width:0 1.5px 1.5px 0;border-bottom-right-radius:7px}
+/* 指：腹（SVG の 17,6）が、つかむ所に来る。ag-f1＝上の帯、ag-f2＝右下の角 */
+.ag-f{position:absolute;width:0;height:0;opacity:0}
+.ag-f1{left:72px;top:29px;animation:ag-f1 7s cubic-bezier(.45,0,.2,1) infinite!important}
+.ag-f2{left:107px;top:83px;animation:ag-f2 7s cubic-bezier(.45,0,.2,1) infinite!important}
+.ag-f>i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:#fff5;box-shadow:0 0 0 1.5px #fffb}
+.ag-f svg{position:absolute;left:-13.8125px;top:-4.875px;width:39px;transform-origin:13.8125px 4.875px;rotate:-23deg}
+/* 言葉：いま動いている方が濃くなる */
+.ag h2{margin:0;font:700 20px/28px var(--neu-font);color:inherit}
+.ag ul{display:grid;justify-content:center;gap:2px;margin:6px 0 0;padding:0;list-style:none;text-align:left;font-size:14px;line-height:28px}
+.ag li{display:flex;align-items:center;gap:9px;margin:0;color:inherit}
+.ag li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--neu-acc);opacity:.2;animation:ag-on 7s linear infinite!important}
+.ag li+li::before{animation-name:ag-on2}
+.ag-ok{width:100%;margin:16px 0 0}
+/* もう一度見るボタン。パネルの中身の最後に付く。指で使う端末だけ */
+.ag-again{display:none;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--neu-acc);font:500 14px/21px var(--neu-font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(pointer:coarse){.ag-again{display:block}}
+@keyframes ag-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes ag-move{0%,12%{transform:translate(106px,62px)}34%,88%{transform:none}100%{transform:translate(106px,62px)}}
+@keyframes ag-size{0%,54%{width:92px;height:68px}74%,86%{width:158px;height:112px}96%,100%{width:92px;height:68px}}
+@keyframes ag-f1{0%{opacity:0;transform:translate(106px,62px)}7%,12%{opacity:1;transform:translate(106px,62px)}34%,37%{opacity:1;transform:none}42%,100%{opacity:0;transform:none}}
+@keyframes ag-f2{0%,44%{opacity:0;transform:none}49%,54%{opacity:1;transform:none}74%,78%{opacity:1;transform:translate(66px,44px)}84%,100%{opacity:0;transform:translate(66px,44px)}}
+@keyframes ag-on{0%,4%{opacity:.2}8%,38%{opacity:1}43%,100%{opacity:.2}}
+@keyframes ag-on2{0%,45%{opacity:.2}50%,80%{opacity:1}85%,100%{opacity:.2}}
+@media(forced-colors:active){.ag{border:1px solid}.ag-panel,.ag-page{border:1px solid}}
+/* 画面の設定で動きを切ったときは、止まった絵と言葉だけで見せる */
+:root[data-motion=off] :is(.ag,.ag *,.ag li::before){animation:none!important;opacity:1}:root[data-motion=off] .ag-f1{opacity:0}

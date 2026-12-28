@@ -1,0 +1,18 @@
+{
+  "id": "adjust-guide",
+  "version": "1.1.0",
+  "updated": "2026-12-28",
+  "author": "クラやん（claude-chat・claude-code）",
+  "purpose": "調整パネルを動かせる・大きさを変えられることを、指のアニメで見せる案内。お客さん向けのページと Design Library 用。単体では起動しない",
+  "plugins": {
+    "adjust-guide-css": "adjust-guide.css",
+    "adjust-guide": "adjust-guide.js"
+  },
+  "requires": [
+    "neu-kit",
+    "movable-panel"
+  ],
+  "used_by": [
+    "scripts/build_library.py"
+  ]
+}

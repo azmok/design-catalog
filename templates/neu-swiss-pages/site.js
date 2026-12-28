@@ -1,4 +1,4 @@
-/* 見た目の調整のパネル */
+/* 調整パネル */
 (function(){'use strict';
 const panel=document.getElementById('view'),b=document.getElementById('set');
 b.addEventListener('click',()=>{panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden))});

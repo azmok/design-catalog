@@ -76,5 +76,6 @@
 ## ⑦ 確かめる
 
 - スマホ 390px・PC 1280px、ライト・ダークで開き、はみ出しと JS のエラーが無いこと。
-- 検証項目：[`VALIDATION.md`](../../skills/information-visual-design/chatgpt/information-visual-design/references/VALIDATION.md)。機械の確認（swiss-check）は Ph4 から。
+- 検証項目：[`VALIDATION.md`](../../skills/information-visual-design/chatgpt/information-visual-design/references/VALIDATION.md)。
+- 機械の確認：`uv run --no-project --with playwright python scripts/swiss_check.py --target <HTML> --profile article --strict`。PASS 以外は「合格」と書かない（[swiss-check](swiss-check.md)）。
 - 書いた AI と日時をページの末尾か冒頭に小さく残す。

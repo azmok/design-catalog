@@ -102,6 +102,24 @@
       "date": "2026-12-27",
       "detail": "要素・部品・構成・型の台帳と、実物のページ。Chromium と WebKit で確認。本物の iPad は未確認。部品9つ・構成の追加・型・依存の図は Phase 04 から（未着手）。",
       "ref": "spec/ai/library/README.md"
+    },
+    {
+      "id": "design-library-soft",
+      "name": "Design Library の見た目（ニューモーフィズムの採用版）",
+      "status": "done",
+      "owner": "クラやん",
+      "date": "2026-12-28",
+      "detail": "採用した見本の題・目次の柱・部品の影を、生成器と Neu Kit の別名（soft）で実物に移した。検索・絞り込み・パネル・動き・配色は前のまま。本物の iPad は未確認。",
+      "ref": "plugins/neu-kit/README.md"
+    },
+    {
+      "id": "swiss-check",
+      "name": "文字と段組みの自動検査（swiss-check）",
+      "status": "done",
+      "owner": "クラやん",
+      "date": "2026-12-28",
+      "detail": "新しい HTML を、いまの Article Editor と同じブラウザで比べる。Design Library・アプリの出発点・報告の道具は合格。Article Editor の見本フッターの明暗差だけ、あずまの判断待ち。",
+      "ref": "spec/ai/swiss-check.md"
     }
   ],
   "map": {

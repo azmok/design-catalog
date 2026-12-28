@@ -9,6 +9,7 @@
 | `palette.py` | 配色 → ニューモーフィズムの色の式。6配色が合わないときも、ここで同じ形の CSS を出す | 正本 |
 | `shadow.css` | 紙面の影の3段（`--sh-1`〜`--sh-3`） | 正本 |
 | `parts.css` | アプリの骨組み（`neu-app`・`neu-bar`・`neu-work`・`neu-panel`）と部品（`neu-btn`・`neu-opts`・`neu-input`・`neu-field`・`neu-select`・`neu-sheet`・`neu-card`・`neu-dialog`） | 正本 |
+| `soft.css`・`soft.js` | 柔らかい版（`<html data-neu="soft">` のときだけ）。丸い出っ張り、へこんだ溝の中を動くつまみ、アクセントで塗ったオン。`parts.css` のあとに読む。**いまは Design Library だけ**（DC#018。ほかのアプリの既定は変えていない） | 正本 |
 | `neu-kit.js` | 操作の絵（`data-icon`）と、設定パネルの開閉（`data-neu-panel`） | 正本 |
 
 ## 使う

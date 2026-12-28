@@ -27,6 +27,7 @@
 - データ・`spec/ai/taxonomy.json`・`spec/ai/progress.json` を変えたら `python scripts/build_overview.py` で全体像（`spec/human/overview.html`）を作り直す
 - 案件の進み具合は `spec/ai/progress.json`（`phases`・`map`）・`data/info/`・`apps/*/plan.json` を直す。見る場所は ai-brains のルートの `layered-atlas.html` だけで、マージのあと自動で作り直される（あずま 2026-12-28）
 - あずまに見せる見本（配色・部品・デザインの比較などの HTML）は、このリポジトリの適切な場所に保存し、`README.md` の「あずま用サンプル（見本）」の表に、ファイルへのリンク（と公開したなら Claude で開くリンク）付きで1行足す（あずま 2026-12-12）
+- 記事・資料・アプリの HTML を新しく作る・作り直すときは、[swiss-check](spec/ai/swiss-check.md) を流して PASS を確かめる。ブラウザが無ければ「未確認」と書く。新しい HTML は `spec/ai/swiss-check-scope.json` に用途を1行足す
 - `apps/`・`plugins/` を変えたら `python scripts/build_apps.py` を流し、`python scripts/build_apps.py --check` が 0 で終わるのを確かめる（PR では `build-check` が同じものを流す）
 - ボタン・切り替え・入力など、操作する部品を作る・直すときは、先に [UI の原則](spec/ai/ui-principles.md) を読む。スタイルごとの対応表（例：[ニューモーフィズム](design-systems/visual-design/neumorphism/spec.md)）を埋めてから実装する（あずま 2026-12-24）
 
@@ -39,7 +40,7 @@
 - `data/` — カタログの項目（柱ごとのフォルダ）
 - `scripts/` — 検証スクリプト。`scripts/build_apps.py` はアプリの組み立ての道具（プラグインを埋める・Editorial Studio を作る。`--check` で組み立て忘れを止める）
 - `apps/` — 単体で動くアプリ（モジュール）：`article-editor`（記事エディターの正本）・`color-studio`（配色）・`editorial-studio`（統合版。`index.html` は生成物で手で直さない）。設計は `spec/ai/modular-apps.md`
-- `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`・`mixed-type`（共通の文字設定 `tokens.json` の正本）・`neu-kit`（ニューモーフィズムの色・影・部品・操作の絵の正本）・`movable-panel`（動かせて大きさも変えられるパネル。UI12）・`focus-view`（ダブルクリックで道具を隠す）・`page-nav`（段のタブ・目次・パンくず・関係の分かるページの動き。UI13）・`search-filter`（検索と絞り込み）・`picker`（選ぶ。7つまでタブ、8つ以上は検索つきの一覧）。アプリの `<script data-plugin="…">`（CSS は `<style data-plugin="…">`）の印へ `build_apps.py` が埋める
+- `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`・`mixed-type`（共通の文字設定 `tokens.json` の正本）・`neu-kit`（ニューモーフィズムの色・影・部品・操作の絵の正本）・`movable-panel`（動かせて大きさも変えられるパネル。UI12）・`adjust-guide`（パネルの動かし方を指の絵で見せる案内。お客さん向けのページと Design Library）・`focus-view`（ダブルクリックで道具を隠す）・`page-nav`（段のタブ・目次・パンくず・関係の分かるページの動き。UI13）・`search-filter`（検索と絞り込み）・`picker`（選ぶ。7つまでタブ、8つ以上は検索つきの一覧）。アプリの `<script data-plugin="…">`（CSS は `<style data-plugin="…">`）の印へ `build_apps.py` が埋める
 - `templates/` — ページの型：`neu-swiss-app`（新しいアプリの出発点）・`neu-swiss-pages`（何ページもある HTML の出発点）・`intelligent-report`・`type-grid-lab`
 - `prompts/` — チャットのクラやんが書いた、Claude Code 向けの作業の指示
 

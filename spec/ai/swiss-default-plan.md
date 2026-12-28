@@ -51,7 +51,7 @@
 | Ph2 | **AI 用カード1枚**：`spec/ai/swiss-default.md`（固定・変えてよい所・情報の手順・5原則・使い方）。ai-brains `common/rules.md` と `common/reporting.md` の HTML の項は「カードを読む・土台を使う・check を通す」に置き換え、矛盾をなくす | 読む資料がカード1枚＋必要な型の README になる |
 | Ph3 | **報告の配色**：ai-brains `tools/report` のレイアウトと機能はそのまま、配色だけを内容に合わせて／ランダムに変えられるようにする（指示：`prompts/swiss-default-phase-3.md`） | 配色の指定ありと無しで同じ報告を作り、レイアウトが同じで色だけ違う。ダーク／ライトの両方で読める |
 | Ph3b | **レイアウトの型**（報告以外）：`templates/swiss-layouts/` v0.1 で6つ（2026-12-13 クラやん）。足すときも同じ見本帳に | 見本帳が 390/820/1280px ではみ出しなし |
-| Ph4 | **swiss-check**：土台の印・文字の段階・行送り `--b` の倍数・本文の揃え・影やグラデーションなし・明暗差・はみ出し（390/1280）・アクセント1点を確かめる。報告の道具・article_html・design-catalog の CI・PC のフックに入れる | わざと崩した見本で赤、正しい見本で緑 |
+| Ph4 | **swiss-check**（2026-12-28 実装。[読み方](swiss-check.md)）：Article Editor を同じブラウザで開いて測り、文字・補正・段組み・余白・はみ出し・明暗差を比べる。design-catalog の CI と、ai-brains の `design-check` から流す。影・グラデーションの有無と、アクセントの数は、あとの決定（ニューモーフィズムの既定）で変わったので見ない | 1か所だけ壊した見本がその規則で落ち、正しい見本が通る（`scripts/test_swiss_check.py`） |
 | Ph5 | **全 AI に配る**：ai-brains の指示を3行に。クラやんの swiss-design スキルもこの土台を見るように直す（`propose_skills` の改善案で）。Gやん・おジェ用の ZIP とカスタム指示も更新 | 受け入れテスト：同じお題を3 AI に出し、画面写真を並べて固定する所がそろう |
 | Ph6 | **今あるページを移す**：最初は Design Strategy（配色を内容から選び直し、冒頭の図を内容から作り、注の段を使い、見本A/Bを図にする）。次に spec/human の残りとアプリの説明ページ | swiss-check が緑 |
 

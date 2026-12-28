@@ -7,6 +7,7 @@
 //   node scripts/ai-learning.mjs record --class <slug> [--scope <範囲>] [--env chat|cloud|local] --what "..." --cause "..." --fix "..."
 //   node scripts/ai-learning.mjs now [--date | --long]  … 今の日本時間（log の見出しなど。推測で書かない。ai-brains の tools/now.mjs と同じ）
 //   node scripts/ai-learning.mjs report <報告.oui> [--open など]  … あずまへの報告を HTML にする（ai-brains の tools/report）
+//   node scripts/ai-learning.mjs design-check --target <HTML> --profile article|directory|app|report  … 文字と段組みが、いまの Article Editor の既定どおりか（ai-brains の tools/design-check.mjs）
 import { execFileSync, spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -200,6 +201,14 @@ function report(args) {
   process.exit(r.status ?? 1)
 }
 
+// ---------------------------------------------------------------- design-check
+function designCheck(args) {
+  const tool = path.join(dataDir(), 'tools', 'design-check.mjs')
+  if (!existsSync(tool)) fail(`ai-brains に検査の入口が無い（${tool}）。sync で最新にする。`)
+  const r = spawnSync(process.execPath, [tool, ...args], { stdio: 'inherit' })
+  process.exit(r.status ?? 2)
+}
+
 // ---------------------------------------------------------------- push
 // AI が直接 main に反映してよい場所（あずま承認 2026-11-26。memory/ も同日に追加）
 const isFree = (file) => /^projects\/[^/]+\/(handoff|memory)\//.test(file) || /^mistakes\//.test(file)
@@ -390,4 +399,5 @@ else if (command === 'classes' && !rest.length) classes()
 else if (command === 'record') record(rest)
 else if (command === 'now') now(rest)
 else if (command === 'report' && rest.length) report(rest)
-else fail('使い方: sync | push | classes | now [--date | --long] | record --class <slug> [--scope <範囲>] [--env chat|cloud|local] --what "..." --cause "..." --fix "..." | report <報告.oui> [--open]')
+else if (command === 'design-check' && rest.length) designCheck(rest)
+else fail('使い方: sync | push | classes | now [--date | --long] | record --class <slug> [--scope <範囲>] [--env chat|cloud|local] --what "..." --cause "..." --fix "..." | report <報告.oui> [--open] | design-check --target <HTML> --profile <用途>')

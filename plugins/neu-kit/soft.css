@@ -1,0 +1,53 @@
+/* Neu Kit の柔らかい版（クラやん claude-code 2026-12-28・ai-brains #018。あずま承認の見本 DC#018 を移した物。影の値のもとはクラやん claude-chat の案）。
+   <html data-neu="soft"> のときだけ効く。いまは Design Library だけ。ほかのアプリの既定は parts.css のまま。parts.css のあとに読む。
+   色は全部 --neu-*（配色と明るさで変わる）から作る。ここに色の値を書かない。
+   状態の見せ方：
+   ・押せる＝丸い出っ張り　・押している間＝へこむ　・オン（単体・いまのページ）＝へこみ＋アクセントの塗り＋反対色の文字
+   ・選ぶ組（.neu-opts）＝へこんだ溝の中を、浮いたつまみが動く。選んだ文字は太字＋アクセント（つまみの位置は soft.js）
+   ・入力＝へこんだ溝。塗りも、つまみも無い　・無効＝平ら */
+:root[data-neu=soft]{--neu-r:999px;--neu-on-ink:light-dark(#fff,color-mix(in srgb,var(--neu-bg) 60%,#000));
+  --s-lo:color-mix(in srgb,var(--neu-lo) 78%,transparent);--s-lo2:color-mix(in srgb,var(--neu-lo) 46%,transparent);--s-hi:color-mix(in srgb,var(--neu-hi) 70%,transparent);
+  --s-face:linear-gradient(145deg,color-mix(in srgb,var(--neu-bg) 72%,var(--neu-hi)),var(--neu-bg) 55%,color-mix(in srgb,var(--neu-bg) 94%,var(--neu-lo)));
+  --neu-up-s:6px 7px 17px var(--s-lo),-5px -5px 15px var(--s-hi),inset 1px 1px 1px var(--s-hi);
+  --neu-up-h:7px 9px 22px var(--s-lo),-6px -6px 17px var(--s-hi),inset 1px 1px 1px var(--s-hi);
+  --neu-in:inset 5px 5px 11px var(--s-lo),inset -4px -4px 9px var(--s-hi);
+  --neu-well-in:inset 5px 5px 11px var(--s-lo),inset -4px -4px 9px var(--s-hi);
+  --neu-up:inset 1px 1px 2px var(--s-hi),0 2px 4px rgb(16 20 32/.08),0 12px 28px rgb(16 20 32/.12),0 30px 64px -20px rgb(16 20 32/.36);
+  --neu-key-in:inset 4px 4px 9px rgb(0 0 0/.34),inset -2px -2px 5px rgb(255 255 255/.2);
+  --neu-move:.28s cubic-bezier(.2,.8,.25,1)}
+[data-neu=soft] :is(.neu-btn,.neu-select){min-height:44px;padding:11px 18px;background:var(--s-face);transition:box-shadow .25s,background-color .25s,color .18s,scale .13s}
+[data-neu=soft] .neu-btn[aria-label]:has(>svg:only-child){width:44px;padding:11px}
+[data-neu=soft] .neu-select{padding-right:32px;background:var(--neu-arrow) right 14px center/10px 6px no-repeat,var(--s-face)}
+[data-neu=soft] .neu-btn:active{background:var(--neu-bg);box-shadow:var(--neu-in);scale:.98;transition-duration:.1s}
+[data-neu=soft] .neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){background:var(--neu-acc);color:var(--neu-on-ink);box-shadow:var(--neu-key-in)}
+[data-neu=soft] .neu-btn:disabled{background:none;box-shadow:none}
+[data-neu=soft] .neu-input{min-height:44px;padding:12px 18px;border-radius:999px}
+[data-neu=soft] textarea.neu-input{border-radius:22px}
+[data-neu=soft] .neu-field>.neu-input{padding-left:46px}[data-neu=soft] .neu-field>svg{left:16px;bottom:12px}
+[data-neu=soft] .neu-input:disabled{background:none;box-shadow:none}
+[data-neu=soft] :is(.neu-panel,.neu-bar,.neu-dialog){border-radius:24px;background:var(--s-face)}
+[data-neu=soft] .neu-row{gap:14px}
+/* 選ぶ組：名前（legend）は溝の外の上。::before＝溝、::after＝つまみ */
+[data-neu=soft] .neu-opts{position:relative;isolation:isolate;width:fit-content;max-width:100%;gap:4px;padding:5px}
+[data-neu=soft] .neu-opts:has(>legend){padding-top:29px}
+[data-neu=soft] .neu-opts>legend{position:absolute;left:0;top:0;margin:0;white-space:nowrap}
+[data-neu=soft] .neu-opts::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:27px;background:var(--neu-well);box-shadow:var(--neu-well-in)}
+[data-neu=soft] .neu-opts:has(>legend)::before{top:24px}
+[data-neu=soft] .neu-opts>.neu-btn{position:relative;z-index:1;flex:1 1 auto;padding-inline:16px;background:none;color:var(--neu-mute);box-shadow:none}
+[data-neu=soft] .neu-opts>.neu-btn:is(:hover,:active):not(:disabled){color:var(--neu-ink)}
+[data-neu=soft] .neu-opts>.neu-btn[aria-pressed=true]{background:none;color:var(--neu-acc);box-shadow:none}
+[data-neu=soft] .neu-opts:not([data-thumb])>.neu-btn[aria-pressed=true]{background:var(--s-face);box-shadow:var(--neu-up-s)}
+[data-neu=soft] .neu-opts[data-thumb]::after{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--tw);height:var(--th);border-radius:999px;background:var(--s-face);box-shadow:var(--neu-up-s);transform:translate(var(--tx),var(--ty));pointer-events:none}
+[data-neu=soft] .neu-opts[data-thumb=on]::after{transition:transform var(--neu-move),width var(--neu-move),height var(--neu-move)!important}
+@media(max-width:700px){[data-neu=soft] .neu-opts>.neu-btn{padding-inline:12px}}
+/* 動かせるパネル */
+[data-neu=soft] .mp-head{border-radius:24px;gap:9px;padding:14px 18px 9px}
+[data-neu=soft] .mp-name[aria-pressed=true]{color:var(--neu-on-ink);background:var(--neu-acc);box-shadow:var(--neu-key-in);border-radius:999px}
+[data-neu=soft] .mp-c::after{border-color:var(--neu-acc)}
+/* 動き：画面の設定（data-motion）だけに従う。端末の設定を守るのは、お客さん向け（device）だけ */
+[data-neu=soft] .mp-fly{transition:left var(--neu-move),top var(--neu-move),width var(--neu-move),height var(--neu-move)!important}
+[data-neu=soft][data-motion=slow]{--neu-move:.6s cubic-bezier(.2,.8,.25,1)}
+[data-neu=soft][data-motion=off]{--neu-move:0s}
+[data-neu=soft][data-motion=off] .neu-btn{transition:none}
+@media(prefers-reduced-motion:reduce){[data-neu=soft][data-motion=device]{--neu-move:0s}[data-neu=soft][data-motion=device] .neu-btn{transition:none}}
+@media(forced-colors:active){[data-neu=soft] :is(.neu-btn,.neu-input){border:1px solid ButtonBorder}[data-neu=soft] .neu-btn:is([aria-pressed=true],[aria-current]:not([aria-current=false])){background:Highlight;color:HighlightText}}
