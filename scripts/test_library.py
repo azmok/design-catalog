@@ -137,7 +137,7 @@ class Tab:
         self.p, self.tag, self.bad, self.errors = self.ctx.new_page(), f'{page} {size[0]}{" 暗" if dark else ""}', [], []
         self.p.on('pageerror', lambda e: self.errors.append(str(e)))
         self.p.on('console', lambda m: self.errors.append(m.text) if m.type == 'error' and 'fonts.g' not in m.text + str(m.location) else None)
-        self.p.goto(url or (HUMAN / page).as_uri(), wait_until='domcontentloaded')
+        self.p.goto(url or (HUMAN / page).as_uri(), wait_until='domcontentloaded', timeout=30000)  # 開く時間は合否に数えない（混んだ CI で8秒を超えた）
         # 欧文・漢字の大きさをそろえた書体（swiss-mixed.js）が入り終わるまで待つ。途中で比べると、書体の並びが違って見える
         try:
             self.p.wait_for_function("()=>document.documentElement.dataset.face===undefined||document.documentElement.dataset.faceReady!==undefined", timeout=20000)
@@ -463,15 +463,23 @@ def moves(_):
                 page.evaluate("v=>LibraryView.set('motion',v)", pick)
             can = page.evaluate("'onpagereveal' in window&&'onpageswap' in window")
             print(f'{ENGINE}：ページをまたぐ動き {"あり" if can else "なし（ふつうに切り替わる）"}')
-            for sel, rel, title in steps:
-                page.locator(sel).click()
+            def go(act):
+                act()
                 page.wait_for_timeout(300)
                 try:
                     page.wait_for_function("document.readyState==='complete'&&!document.documentElement.dataset.nav&&!document.querySelector('[data-vt]')", timeout=5000)
                 except Exception:
                     pass  # 下の「印が残っている」で落とす
                 page.wait_for_timeout(300)
-                got = json.loads(page.evaluate("sessionStorage.moved||'null'") or 'null')
+                return json.loads(page.evaluate("sessionStorage.moved||'null'") or 'null')
+
+            for sel, rel, title in steps:
+                got = go(page.locator(sel).click)
+                # 読み込みが遅いと、ブラウザがページをまたぐ動きを省き、予備の動き（向きは同じ）に替わる。1回だけやり直し、また省かれたら不合格
+                if can and pick != 'device' and got == [False, rel, '']:
+                    print(f'{ENGINE}：{sel} でブラウザが動きを省いた。もう1回')
+                    go(page.go_back)
+                    got = go(page.locator(sel).click)
                 want = [False, '', ''] if pick == 'device' else [True, rel, title]
                 if can and got != want:
                     bad.append(('', f'動き{"（減らす設定）" if reduced else ""} {sel} ▸ {want} のはずが {got}（{page.evaluate("sessionStorage.why")}）'))
