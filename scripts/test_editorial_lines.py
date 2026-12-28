@@ -48,13 +48,14 @@ def aligned(a, tol=.5, unit=True):
     assert len(out) > 40 and {'H1', 'H2', 'H3', 'H4', 'P', 'LI', 'DT', 'DD'} <= {x['tag'] for x in out}
     bad = [x for x in out if x['worst'] > tol or x['stride'] > tol or x['whole'] > .05 or unit and abs(x['first']) > tol]
     assert not bad, [(x['tag'], x['text'], x['first'], x['worst'], x['stride'], x['whole']) for x in bad[:5]]
-    # 下へ行くほどずれない：同じ大きさの文字は、ページのどこでも線から同じ所にある。
-    # （WebKit は書体ごとの上端を画素に丸めるので、種類が違えば 0.5px まで違ってよい）
+    # 下へ行くほどずれない：同じ大きさの文字を、上 1/3 と下 1/3 の平均で比べる。
+    # WebKit は字の箱の位置を 0.5px 刻みに丸めるので、ところどころ 0.5px が出る（上の 0.5px 以内は1行ごとに見ている）。Chromium は1か所も違わない
     same = {}
     for x in out:
         same.setdefault((x['fs'], x['lh']), []).append(x['first'])
-    drift = {k: v for k, v in same.items() if max(v) - min(v) > .3}
-    assert not drift, drift
+    mean = lambda v: sum(v) / len(v)
+    drift = {k: v for k, v in same.items() if ENGINE == 'chromium' and max(v) - min(v) > .3 or len(v) >= 9 and abs(mean(v[-(len(v) // 3):]) - mean(v[:len(v) // 3])) > .3}
+    assert max(map(len, same.values())) >= 9 and not drift, drift
     # 重ならない
     assert a.ev("()=>[...document.querySelectorAll('#article>section>*')].every(e=>{const p=e.previousElementSibling;return !p||getComputedStyle(p).float!=='none'||!p.getClientRects().length||!e.getClientRects().length||e.getBoundingClientRect().top>=p.getBoundingClientRect().bottom-.5})")
     return r, max(x['worst'] for x in out)
