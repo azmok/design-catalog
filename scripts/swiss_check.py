@@ -204,15 +204,28 @@ def reference(browser, base, width, theme):
 
 
 # ---------- 比べる
-def provenance(rep, got, page, target, profile):
+def body_of(page, url):
+    """読み込まれた CSS・JS の中身。ブラウザはときどき中身を手放すので、そのときは同じ配り元から取り直す。それでも読めなければ None"""
+    with contextlib.suppress(Exception):
+        return page.assets[url].body()
+    with contextlib.suppress(Exception):
+        r = page.context.request.get(url)
+        return r.body() if r.ok else None
+    return None
+
+
+def provenance(rep, got, page, target, profile, cell=''):
     """土台の中身が、いまの書き出しと同じか。名前や印ではなく中身で見る"""
     if target == ROOT / EDITOR:
         return
     texts = [t.strip() for t in got['css'] + got['js']]
     for url, r in page.assets.items():
         if re.search(r'\.(css|js)$', urlsplit(url).path):
-            with contextlib.suppress(Exception):
-                texts.append(r.text().strip())
+            b = body_of(page, url) if r.ok else b''
+            if b is None:
+                rep.unsure('provenance', f'{urlsplit(url).path} の中身を読めなかった', cell)
+                return
+            texts.append(b.decode('utf-8', 'replace').strip())
     have = lambda f: any((ROOT / f).read_text('utf-8').strip() in t for t in texts)
     need = [SD + 'swiss-default.css', SD + 'swiss-mixed.js', SD + 'swiss-default.js'] if profile in EDITORIAL else [NK + 'neu.css', NK + 'parts.css']
     for f in need:
@@ -352,11 +365,12 @@ def check_one(browser, refs, target, profile, excs, bad_excs, widths, themes, en
                     for i, x in enumerate(mine):
                         if got['total'] and got['hits'][i] > got['total'] * .4 and got['total'] > 8:
                             rep.add('exception', False, x['id'], '文字の 4 割まで', f"{got['hits'][i]}/{got['total']}", cell=cell)
-                    provenance(rep, got, page, target, profile)
+                    provenance(rep, got, page, target, profile, cell)
                     rep.add('run.error', not page.errors, 'JS', 'なし', page.errors[:3], cell=cell)
                     for u, r in page.assets.items():
-                        with contextlib.suppress(Exception):
-                            assets[unquote(urlsplit(u).path)] = sha(r.body())[:16]
+                        b = body_of(page, u) if r.ok else None
+                        if b is not None:
+                            assets[unquote(urlsplit(u).path)] = sha(b)[:16]
                     if edges and theme == themes[0] and width == widths[-1]:
                         for w in EDGES:
                             page.set_viewport_size({'width': w, 'height': 900})
