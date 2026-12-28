@@ -1,0 +1,16 @@
+{
+  "about": "swiss-check の例外。あずまが決めた物だけを、理由と決めた場所つきで書く。広すぎる指定（* や .prose など）・期限切れ・決めた文が見つからない物は、検査が不合格にする。読み方：spec/ai/swiss-check.md",
+  "exceptions": [
+    {
+      "id": "code-latin-iosevka-pending",
+      "artifacts": "*",
+      "profiles": ["article", "report", "directory", "app"],
+      "selector": "code,pre,kbd,samp,var",
+      "rules": ["type.family", "type.spacing", "type.advance", "type.compensation", "type.size", "type.line"],
+      "reason": "コード表示の欧文は Iosevka に決まったが、mixed-type と Article Editor への反映がまだ。それまでは端末の等幅のままなので、Article Editor の Roboto Mono とは合わない",
+      "decision": { "file": "spec/ai/azuma-defaults.json", "match": "コードは欧文 Iosevka・和文 Zen（あずま 2026-12-27 20:43）" },
+      "approved_by": "あずま",
+      "author": "claude-code"
+    }
+  ]
+}

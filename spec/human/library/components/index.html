@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない -->
-<html lang="ja" data-palette="emerald-coral"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja" data-palette="emerald-coral" data-neu="soft"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>部品 — Design Library</title>
 <meta name="swiss:palette" content="emerald-coral 地が温かい生成りで、出っ張りとへこみの影が見やすい">
 <meta name="swiss:layout" content="P06 一覧から選ぶページなので索引">
@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="../../../../plugins/movable-panel/movable-panel.css">
 <link rel="stylesheet" href="../../../../plugins/focus-view/focus-view.css">
 <link rel="stylesheet" href="../../../../plugins/page-nav/page-nav.css">
+<link rel="stylesheet" href="../../../../plugins/adjust-guide/adjust-guide.css">
+<link rel="stylesheet" href="../../../../plugins/neu-kit/soft.css">
 <link rel="stylesheet" href="../assets/library.css">
 <link rel="stylesheet" href="../assets/library-palettes.css">
 <link rel="stylesheet" href="../assets/simulated-states.css">
@@ -22,26 +24,30 @@
 <script>window.PAGE_NAV={"root":"../","pages":["index.html","foundations/index.html","elements/index.html","elements/text.html","elements/lists.html","elements/quote-code.html","elements/tables.html","elements/media.html","elements/forms.html","components/index.html","components/actions.html","components/input.html","components/containers.html","components/overlay.html","components/navigation.html","components/content.html","compositions/index.html"]}</script>
 <script src="../assets/library-view.js"></script>
 <script src="../../../../plugins/page-nav/page-moves.js"></script>
+<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-mixed.js"></script>
 <script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
 <script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer src="../../../../plugins/neu-kit/soft.js"></script>
 <script defer src="../../../../plugins/movable-panel/movable-panel.js"></script>
+<script defer src="../../../../plugins/adjust-guide/adjust-guide.js"></script>
 <script defer src="../../../../plugins/focus-view/focus-view.js"></script>
 <script defer src="../../../../plugins/page-nav/page-nav.js"></script>
 <script defer src="../assets/library.js"></script>
 </head>
 <body>
-<header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段"><a href="../index.html" class="neu-btn">入口</a><a href="../foundations/index.html" class="neu-btn">基礎</a><a href="../elements/index.html" class="neu-btn">要素</a><a href="index.html" class="neu-btn" aria-current="page">部品</a><a href="../compositions/index.html" class="neu-btn">構成と型</a></nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
+<header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段"><a href="../index.html" class="neu-btn">入口</a><a href="../foundations/index.html" class="neu-btn">基礎</a><a href="../elements/index.html" class="neu-btn">要素</a><a href="index.html" class="neu-btn" aria-current="page">部品</a><a href="../compositions/index.html" class="neu-btn">構成と型</a></nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div>
 <nav class="pn-toc" aria-label="このページの目次"><i aria-hidden="true"></i><a href="#group-actions">操作</a><a href="#group-input">入力と選択</a><a href="#group-containers">入れ物</a><a href="#group-overlay">重ねる・知らせる</a><a href="#group-navigation">移動と開閉</a><a href="#group-content">紙面の部品</a></nav></header>
-<aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="見た目の調整" data-movable="library-view" data-focus-hide hidden><fieldset class="neu-opts" data-view="palette"><legend class="neu-label">配色</legend><button type="button" class="neu-btn" value="" aria-pressed="true">段ごと</button><button type="button" class="neu-btn" value="riso-federal" aria-pressed="false"><i class="lib-sw" style="--a:#2F4472;--b:#F15060"></i>Riso Federal</button><button type="button" class="neu-btn" value="teal-fluoro" aria-pressed="false"><i class="lib-sw" style="--a:#004F54;--b:#FF48B0"></i>Teal Fluoro</button><button type="button" class="neu-btn" value="emerald-coral" aria-pressed="false"><i class="lib-sw" style="--a:#0B4D3C;--b:#FF6F5E"></i>Emerald Coral</button><button type="button" class="neu-btn" value="bordeaux-cornflower" aria-pressed="false"><i class="lib-sw" style="--a:#5A1F3D;--b:#62A8E5"></i>Bordeaux Cornflower</button><button type="button" class="neu-btn" value="mono-bleu" aria-pressed="false"><i class="lib-sw" style="--a:#24288A;--b:#5A5FD6"></i>Mono Bleu</button><button type="button" class="neu-btn" value="editorial" aria-pressed="false"><i class="lib-sw" style="--a:#075056;--b:#FF5B04"></i>Article Editor の既定</button></fieldset><fieldset class="neu-opts" data-view="size"><legend class="neu-label">文字の大きさ</legend><button type="button" class="neu-btn" value="small" aria-pressed="false">小</button><button type="button" class="neu-btn" value="" aria-pressed="true">中</button><button type="button" class="neu-btn" value="large" aria-pressed="false">大</button></fieldset><fieldset class="neu-opts" data-view="motion"><legend class="neu-label">ページの動き</legend><button type="button" class="neu-btn" value="slow" aria-pressed="false">ゆっくり</button><button type="button" class="neu-btn" value="on" aria-pressed="false">ふつう</button><button type="button" class="neu-btn" value="off" aria-pressed="false">なし</button></fieldset>
+<aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="調整パネル" data-movable="library-view" data-guide data-focus-hide hidden><fieldset class="neu-opts" data-view="palette"><legend class="neu-label">配色</legend><button type="button" class="neu-btn" value="" aria-pressed="true">段ごと</button><button type="button" class="neu-btn" value="riso-federal" aria-pressed="false"><i class="lib-sw" style="--a:#2F4472;--b:#F15060"></i>Riso Federal</button><button type="button" class="neu-btn" value="teal-fluoro" aria-pressed="false"><i class="lib-sw" style="--a:#004F54;--b:#FF48B0"></i>Teal Fluoro</button><button type="button" class="neu-btn" value="emerald-coral" aria-pressed="false"><i class="lib-sw" style="--a:#0B4D3C;--b:#FF6F5E"></i>Emerald Coral</button><button type="button" class="neu-btn" value="bordeaux-cornflower" aria-pressed="false"><i class="lib-sw" style="--a:#5A1F3D;--b:#62A8E5"></i>Bordeaux Cornflower</button><button type="button" class="neu-btn" value="mono-bleu" aria-pressed="false"><i class="lib-sw" style="--a:#24288A;--b:#5A5FD6"></i>Mono Bleu</button><button type="button" class="neu-btn" value="editorial" aria-pressed="false"><i class="lib-sw" style="--a:#075056;--b:#FF5B04"></i>Article Editor の既定</button></fieldset><fieldset class="neu-opts" data-view="size"><legend class="neu-label">文字の大きさ</legend><button type="button" class="neu-btn" value="small" aria-pressed="false">小</button><button type="button" class="neu-btn" value="" aria-pressed="true">中</button><button type="button" class="neu-btn" value="large" aria-pressed="false">大</button></fieldset><fieldset class="neu-opts" data-view="motion"><legend class="neu-label">ページの動き</legend><button type="button" class="neu-btn" value="slow" aria-pressed="false">ゆっくり</button><button type="button" class="neu-btn" value="on" aria-pressed="false">ふつう</button><button type="button" class="neu-btn" value="off" aria-pressed="false">なし</button></fieldset>
 <div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div></aside>
-<div class="hero lib-hero"><div class="wrap g12"><nav class="pn-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span></nav><hgroup><h1 data-page-title>部品<span>.</span></h1><p>くり返し使う、操作と紙面のまとまり</p></hgroup></div></div>
 <main class="wrap g12 art lib-art">
-<div class="lib prose"><div class="lib-group" id="group-actions"><h2><a href="actions.html">操作</a></h2><ul class="lib-list">
+<aside class="rail lib-rail"><nav class="pn-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span></nav><nav class="toc" aria-label="部品の分類"><ol><li><a href="actions.html">操作</a></li><li><a href="input.html">入力と選択</a></li><li><a href="containers.html">入れ物</a></li><li><a href="overlay.html">重ねる・知らせる</a></li><li><a href="navigation.html">移動と開閉</a></li><li><a href="content.html">紙面の部品</a></li></ol></nav><p class="lib-tally" data-swiss-role="caption">見本 27<br>● あり 15　△ 一部 3　○ まだ 9</p></aside>
+<div class="lib-main"><div class="hero lib-hero"><hgroup><h1 data-page-title>部品<span>.</span></h1><p>くり返し使う、操作と紙面のまとまり</p></hgroup></div>
+<div class="lib prose"><div class="lib-group" id="group-actions"><h2><a href="actions.html">操作</a></h2><ul class="lib-list" data-swiss-role="table-cell">
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.button button.neu-btn 1回だけの操作。押すと、その場で何かが起きる"><span><a href="actions.html#component-button">ボタン</a></span><span>1回だけの操作。押すと、その場で何かが起きる</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.toggle button.neu-btn[aria-pressed] オンとオフを、押すたびに入れ替える"><span><a href="actions.html#component-toggle">切り替えボタン</a></span><span>オンとオフを、押すたびに入れ替える</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.icon [data-icon] 同じ操作に、どの画面でも同じ絵"><span><a href="actions.html#component-icon">操作の絵</a></span><span>同じ操作に、どの画面でも同じ絵</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.panel-toggle button[data-neu-panel][aria-expanded] 設定のパネルを出し入れする"><span><a href="actions.html#component-panel-toggle">パネルの開閉</a></span><span>設定のパネルを出し入れする</span><span>● あり</span></li>
-</ul></div><div class="lib-group" id="group-input"><h2><a href="input.html">入力と選択</a></h2><ul class="lib-list">
+</ul></div><div class="lib-group" id="group-input"><h2><a href="input.html">入力と選択</a></h2><ul class="lib-list" data-swiss-role="table-cell">
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.input input.neu-input 名前や数を打つ"><span><a href="input.html#component-input">1行の入力</a></span><span>名前や数を打つ</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.picker select[data-picker] いくつかの中から1つ選ぶ。7つまではタブ、8つ以上は検索つきの一覧に、自動でなる"><span><a href="input.html#component-picker">選ぶ（タブ・検索つきの一覧）</a></span><span>いくつかの中から1つ選ぶ。7つまではタブ、8つ以上は検索つきの一覧に、自動でなる</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.select select.neu-select 一覧から1つ選ぶ"><span><a href="input.html#component-select">選択欄</a></span><span>一覧から1つ選ぶ</span><span>● あり</span></li>
@@ -50,26 +56,26 @@
 <li data-sf-item data-level="component" data-impl="planned" data-sf-text="component.checkbox input[type=checkbox] それぞれを、選ぶ・選ばない"><span><a href="input.html#component-checkbox">チェック</a></span><span>それぞれを、選ぶ・選ばない</span><span>○ まだ</span></li>
 <li data-sf-item data-level="component" data-impl="planned" data-sf-text="component.radio input[type=radio] 2〜4個を見比べて1つ選ぶ"><span><a href="input.html#component-radio">1つだけ選ぶ</a></span><span>2〜4個を見比べて1つ選ぶ</span><span>○ まだ</span></li>
 <li data-sf-item data-level="component" data-impl="planned" data-sf-text="component.switch input[type=checkbox][role=switch] 設定を、その場でオン・オフ"><span><a href="input.html#component-switch">スイッチ</a></span><span>設定を、その場でオン・オフ</span><span>○ まだ</span></li>
-</ul></div><div class="lib-group" id="group-containers"><h2><a href="containers.html">入れ物</a></h2><ul class="lib-list">
+</ul></div><div class="lib-group" id="group-containers"><h2><a href="containers.html">入れ物</a></h2><ul class="lib-list" data-swiss-role="table-cell">
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.bar header.neu-bar 画面の名前と、いつも使う操作"><span><a href="containers.html#component-bar">上のバー</a></span><span>画面の名前と、いつも使う操作</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.panel aside.neu-panel 設定や道具をまとめて置く、浮いた面"><span><a href="containers.html#component-panel">道具のパネル</a></span><span>設定や道具をまとめて置く、浮いた面</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.sheet .neu-sheet 中身を載せる、大きな紙"><span><a href="containers.html#component-sheet">紙面</a></span><span>中身を載せる、大きな紙</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.card .neu-card 中身を小さなまとまりで見せる"><span><a href="containers.html#component-card">カード</a></span><span>中身を小さなまとまりで見せる</span><span>● あり</span></li>
-</ul></div><div class="lib-group" id="group-overlay"><h2><a href="overlay.html">重ねる・知らせる</a></h2><ul class="lib-list">
+</ul></div><div class="lib-group" id="group-overlay"><h2><a href="overlay.html">重ねる・知らせる</a></h2><ul class="lib-list" data-swiss-role="table-cell">
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.dialog dialog.neu-dialog 続ける前に、答えが要るとき"><span><a href="overlay.html#component-dialog">ダイアログ</a></span><span>続ける前に、答えが要るとき</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="planned" data-sf-text="component.tooltip [popover] 絵の名前を、近くに出す"><span><a href="overlay.html#component-tooltip">吹き出し</a></span><span>絵の名前を、近くに出す</span><span>○ まだ</span></li>
 <li data-sf-item data-level="component" data-impl="planned" data-sf-text="component.toast [role=status] 終わったことを、少しの間だけ知らせる"><span><a href="overlay.html#component-toast">短い知らせ</a></span><span>終わったことを、少しの間だけ知らせる</span><span>○ まだ</span></li>
 <li data-sf-item data-level="component" data-impl="planned" data-sf-text="component.progress progress 終わりのある作業の、今の位置"><span><a href="overlay.html#component-progress">進み具合</a></span><span>終わりのある作業の、今の位置</span><span>○ まだ</span></li>
-</ul></div><div class="lib-group" id="group-navigation"><h2><a href="navigation.html">移動と開閉</a></h2><ul class="lib-list">
+</ul></div><div class="lib-group" id="group-navigation"><h2><a href="navigation.html">移動と開閉</a></h2><ul class="lib-list" data-swiss-role="table-cell">
 <li data-sf-item data-level="component" data-impl="partial" data-sf-text="component.toc nav.toc 長いページの中の、節への入口"><span><a href="navigation.html#component-toc">目次</a></span><span>長いページの中の、節への入口</span><span>△ 一部</span></li>
 <li data-sf-item data-level="component" data-impl="partial" data-sf-text="component.tabs [role=tablist] &gt; [role=tab].neu-btn 同じ場所の中身を、入れ替えて見る"><span><a href="navigation.html#component-tabs">タブ</a></span><span>同じ場所の中身を、入れ替えて見る</span><span>△ 一部</span></li>
 <li data-sf-item data-level="component" data-impl="planned" data-sf-text="component.accordion details 道具の面の中で、設定の組を開閉する"><span><a href="navigation.html#component-accordion">折りたたみ</a></span><span>道具の面の中で、設定の組を開閉する</span><span>○ まだ</span></li>
 <li data-sf-item data-level="component" data-impl="planned" data-sf-text="component.menu [popover] button 操作の一覧を、押して開く"><span><a href="navigation.html#component-menu">メニュー</a></span><span>操作の一覧を、押して開く</span><span>○ まだ</span></li>
-</ul></div><div class="lib-group" id="group-content"><h2><a href="content.html">紙面の部品</a></h2><ul class="lib-list">
+</ul></div><div class="lib-group" id="group-content"><h2><a href="content.html">紙面の部品</a></h2><ul class="lib-list" data-swiss-role="table-cell">
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.hero header.hero ページの題・副題を、主色の面に置く"><span><a href="content.html#component-hero">題の帯</a></span><span>ページの題・副題を、主色の面に置く</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.table .tbl &gt; table 狭い画面でも、横に送るか折り返して読める表"><span><a href="content.html#component-table">幅に合う表</a></span><span>狭い画面でも、横に送るか折り返して読める表</span><span>● あり</span></li>
 <li data-sf-item data-level="component" data-impl="implemented" data-sf-text="component.sidenote aside.note 本文の横に置く、小さい補足"><span><a href="content.html#component-sidenote">わき注</a></span><span>本文の横に置く、小さい補足</span><span>● あり</span></li>
-</ul></div></div>
+</ul></div></div></div>
+<footer class="lib-foot" id="lib-end" data-swiss-role="caption">クラやん（claude-code）・2026-12-28 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
 </main>
-<footer class="wrap lib-foot" id="lib-end">クラやん（claude-code）・2026-12-27 ／ 配色 emerald-coral：地が温かい生成りで、出っ張りとへこみの影が見やすい ／ <a href="../../../ai/library/README.md"><code>AI 用の読み方</code></a></footer>
 </body></html>

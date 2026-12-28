@@ -12,6 +12,7 @@ on:
       - 'plugins/movable-panel/**'
       - 'plugins/focus-view/**'
       - 'plugins/page-nav/**'
+      - 'plugins/adjust-guide/**'
       - 'templates/**'
       - 'scripts/build_library.py'
       - 'scripts/test_library.py'

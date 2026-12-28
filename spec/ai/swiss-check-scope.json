@@ -1,0 +1,19 @@
+{
+  "about": "swiss-check がどの HTML を、どの用途（profile）で見るか。上から見て、最初に当たった行を使う。読み方：spec/ai/swiss-check.md",
+  "check": [
+    { "match": "spec/human/library/elements/index.html", "profile": "directory", "why": "Design Library の分類の一覧" },
+    { "match": "spec/human/library/components/index.html", "profile": "directory", "why": "Design Library の分類の一覧" },
+    { "match": "spec/human/library/*", "profile": "article", "why": "Design Library（DC#018 のテーマ移植から）" },
+    { "match": "templates/neu-swiss-app/index.html", "profile": "app", "why": "新しいアプリの出発点" },
+    { "match": "templates/neu-swiss-pages/*", "profile": "app", "why": "何ページもある HTML の出発点" }
+  ],
+  "pending": [
+    { "match": "apps/article-editor/index.html", "why": "基準そのもの。書体と段組みは合うが、暗いときの見本フッターの1文が明暗差 4.28:1（4.5 に足りない）。見た目を変えてよいかは、あずまが決める" }
+  ],
+  "outside": [
+    { "match": "apps/*", "why": "専用の見た目を持つ道具。Article Editor の紙面ではない" },
+    { "match": "projects/*", "why": "お客さん・別案件の見た目（Noe Shiftica）" },
+    { "match": "design-systems/*", "why": "デザインの見本・比較。わざと別の見た目にしている" },
+    { "match": "plugins/*", "why": "部品の試験用ページ" }
+  ]
+}
