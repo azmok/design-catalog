@@ -97,7 +97,7 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     field('origin', 3)
     assert css('B') == 28 and css('b') == 14 and css('grid-step') == 7
     if width==1280:
-        click('section')
+        click('section');click('text')   # 既定の揃えを切って、わざと 3px ずらす
         ev("document.querySelector('.prose section>p').scrollIntoView()")
         page.wait_for_timeout(250)
         y=ev("firstBaseline(document.querySelector('.prose section>p'))")
@@ -115,7 +115,7 @@ def exercise(browser, app, width, height, dark, touch, old=None):
         assert '+3px' in f.locator('#rh-report').text_content()
         shot('3px')
         click('hide')
-        click('section')
+        click('section');click('text')
         ev('deselect();scrollTo(0,0)')
         field('origin',3)
     field('n-gap', 2)
