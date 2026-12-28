@@ -22,3 +22,6 @@ form.f .num-step input[data-sim=focus]{position:relative;z-index:1}
 .neu-app .neu-input[data-sim=focus]{outline:2px solid var(--neu-acc);outline-offset:0}
 .neu-app [data-sim=focus]:not(.neu-input){outline:2px solid var(--neu-acc);outline-offset:3px}
 @media(forced-colors:active){.neu-app .neu-input[data-sim=focus]{outline:3px solid Highlight;outline-offset:1px}}
+/* plugins/neu-kit/soft.css */
+[data-neu=soft] .neu-btn[data-sim=active]{background:var(--neu-bg);box-shadow:var(--neu-in);scale:.98;transition-duration:.1s}
+[data-neu=soft] .neu-opts>.neu-btn:is([data-sim=hover],[data-sim=active]):not(:disabled){color:var(--neu-ink)}

@@ -8,7 +8,8 @@
    ・置き場所と木が違うときは parents:{'x.html':'a/index.html'} で親を書く。木が分からないページへは、動かさずに切り替える
    ・次のページの題には data-page-title を付ける
    使い方（1ページのアプリ）：PageMoves.run('down'|'up'|'next'|'prev', 中身を替える関数, {from:押した要素, to:()=>題の要素})
-   動きを止める：<html data-motion="off">。端末が「動きを減らす」のときも止まる。使う人が画面の設定で動きを選んだとき（data-motion="on"・"slow"）は、端末の設定より優先して動く。
+   動きを止める：<html data-motion="off">。端末の「動きを減らす」設定に関係なく、最初から動く（あずま 2026-12-28 19:25。あずま用のアプリ・HTML の既定）。
+   お客さん向けのサイトでは <html data-motion="device"> を付ける。端末が「動きを減らす」のときは止まる。
    ページをまたぐ View Transitions が使えない所（古いブラウザ、アプリの中の表示など）では、着いたページだけで同じ向きの動きを見せる（予備の動き）。 */
 (function(){'use strict';
 const root=document.documentElement,C=window.PAGE_NAV||{},PAGES=C.pages||[],base=new URL(C.root||'./',location.href).href;
@@ -23,7 +24,7 @@ function parent(p){const w=C.parents?.[p];if(w)return PAGES.includes(w)?w:null;l
 const path=p=>{const a=[];for(;p&&!a.includes(p);p=parent(p))a.unshift(p);return a};
 function relation(a,b){if(a===b||!PAGES.includes(a)||!PAGES.includes(b))return'';const A=path(a),B=path(b);if(A[0]!==B[0])return'';if(B.includes(a))return'down';if(A.includes(b))return'up';
   let i=0;while(A[i]===B[i])i++;return PAGES.indexOf(B[i])>PAGES.indexOf(A[i])?'next':'prev'}
-const still=()=>root.dataset.motion==='off'||(!root.dataset.motion&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+const still=()=>root.dataset.motion==='off'||(root.dataset.motion==='device'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 /* カードのように丸ごと押せるリンクでは、中の題の言葉だけをつなぐ */
 const word=a=>a&&(a.querySelector('[data-nav-title],h1,h2,h3,h4,b,strong')||a);
 const seen=e=>{const r=e?.getBoundingClientRect();return!!r&&r.width>0&&r.bottom>0&&r.top<innerHeight};

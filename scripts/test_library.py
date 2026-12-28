@@ -86,16 +86,23 @@ def static():
 
 
 # ---------- ブラウザ
-SHADOW = r'''()=>{const dir=s=>{if(!s||s==='none')return 'flat';const p=s.replace(/\([^)]*\)/g,'').split(',').filter(x=>/[1-9]/.test(x));
+SHADOW = r'''()=>{const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),px=v=>{cv.clearRect(0,0,1,1);cv.fillStyle='#000';cv.fillStyle=v.trim();cv.fillRect(0,0,1,1);return [...cv.getImageData(0,0,1,1).data]},rgb=v=>px(v).join(),
+ lum=v=>px(v).slice(0,3).map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0),ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05)};const dir=s=>{if(!s||s==='none')return 'flat';/* 縁の光（内側 2px までの細い線）は、向きに数えない */const p=s.replace(/\([^)]*\)/g,'').split(',').filter(x=>/[1-9]/.test(x)).filter(x=>!(/inset/.test(x)&&(x.match(/-?[\d.]+px/g)||[]).every(v=>Math.abs(parseFloat(v))<=2)));
    if(!p.length)return 'flat';const n=p.filter(x=>/inset/.test(x)).length;return n===p.length?'in':n?'mix':'up'};
  const bad=[],push=(e,m)=>bad.push([e.closest('[data-entry]')?.dataset.entry||'',m]);
  for(const e of document.querySelectorAll('.neu-app .neu-btn,.neu-app .neu-select')){const c=getComputedStyle(e);if(!e.offsetWidth)continue;
-  const on=['aria-pressed','aria-selected','aria-expanded'].some(a=>e.getAttribute(a)==='true')||!!e.getAttribute('aria-current')||e.dataset.sim==='active',want=e.disabled?'flat':on?'in':'up',got=dir(c.boxShadow);
+  const on=['aria-pressed','aria-selected','aria-expanded'].some(a=>e.getAttribute(a)==='true')||!!e.getAttribute('aria-current')||e.dataset.sim==='active',group=!!e.closest('.neu-opts'),want=e.disabled||group?'flat':on?'in':'up',got=dir(c.boxShadow);
   if(got!==want)push(e,`${(e.textContent||e.getAttribute('aria-label')).trim().slice(0,12)}：影は ${want} のはずが ${got}`);
-  if(on&&e.dataset.sim!=='active'&&!/gradient/.test(c.backgroundImage))push(e,'オンの下線が無い')}
+  /* オン：単体と、いまのページは、アクセントの塗り。文字との明暗差は 4.5 以上。組の中は、つまみ（下）で見る */
+  if(on&&!group&&e.dataset.sim!=='active'){if(rgb(c.backgroundColor)!==rgb(c.getPropertyValue('--neu-acc')))push(e,`オンの塗りがアクセントでない ${c.backgroundColor}`);if(ratio(c.color,c.backgroundColor)<4.5)push(e,`オンの文字が読みにくい ${ratio(c.color,c.backgroundColor).toFixed(2)}`)}}
  for(const e of document.querySelectorAll('.neu-input')){const c=getComputedStyle(e);if(!e.offsetWidth)continue;if(dir(c.boxShadow)!=='in')push(e,'入力欄がへこんでいない');if(/gradient/.test(c.backgroundImage))push(e,'入力欄に、オンの線が付いている')}
  for(const e of document.querySelectorAll('.lib-find select,.lib-panel select'))push(e,'端末の選択欄を使っている');
- for(const e of document.querySelectorAll('.neu-opts')){if(e.querySelectorAll('[aria-pressed=true]').length!==1)push(e,'選んだ物が1つでない')}
+ for(const e of document.querySelectorAll('.neu-opts')){const on=e.querySelectorAll('[aria-pressed=true]');if(on.length!==1){push(e,'選んだ物が1つでない');continue}if(!e.offsetWidth)continue;
+  /* へこんだ溝の中を、浮いたつまみが、選んだ物の所にある */
+  const well=getComputedStyle(e,'::before'),th=getComputedStyle(e,'::after'),b=on[0],q=getComputedStyle(b),r=b.getBoundingClientRect(),o=e.getBoundingClientRect(),m=new DOMMatrix(th.transform);
+  if(dir(well.boxShadow)!=='in')push(e,'選ぶ組の溝がへこんでいない');if(dir(th.boxShadow)!=='up')push(e,'つまみが浮いていない');
+  if(Math.abs(m.e-(r.left-o.left))>1||Math.abs(m.f-(r.top-o.top))>1||Math.abs(parseFloat(th.width)-r.width)>1||Math.abs(parseFloat(th.height)-r.height)>1)push(e,`つまみが、選んだ物の所に無い ${[m.e,m.f,th.width,th.height]} ≠ ${[r.left-o.left,r.top-o.top,r.width,r.height]}`);
+  if(+q.fontWeight<700||rgb(q.color)!==rgb(q.getPropertyValue('--neu-acc')))push(e,'選んだ物の文字が、太いアクセントの色でない')}
  for(const e of document.querySelectorAll('.stage .neu-card,.stage .neu-sheet'))if(dir(getComputedStyle(e).boxShadow)==='in')push(e,'紙がへこんでいる');
  return bad}'''
 LAYOUT = r'''()=>{const bad=[],push=(e,m)=>bad.push([e.closest('[data-entry]')?.dataset.entry||'',m]),r=e=>e.getBoundingClientRect();
@@ -110,7 +117,7 @@ LAYOUT = r'''()=>{const bad=[],push=(e,m)=>bad.push([e.closest('[data-entry]')?.
  for(const e of document.querySelectorAll('img'))if(!e.complete||!e.naturalWidth)push(e,'画像が出ていない');
  for(const e of document.querySelectorAll('iframe.native')){const d=e.contentDocument;if(!d?.body?.childElementCount)push(e,'ブラウザそのままの見本が空');else if(d.querySelector('link,style'))push(e,'ブラウザそのままの見本に CSS が入っている')}
  for(const e of document.querySelectorAll('[data-simulated]'))if(!e.inert||!/再現/.test(e.previousElementSibling.textContent))push(e,'再現の見本に断りが無いか、押せてしまう');
- if(matchMedia('(pointer:coarse)').matches)for(const e of document.querySelectorAll('.neu-btn'))if(e.offsetWidth&&r(e).height<43.5)push(e,`指で押す高さが ${r(e).height}px`);
+ if(matchMedia('(pointer:coarse)').matches)for(const e of document.querySelectorAll('.neu-btn'))if(e.offsetWidth&&e.offsetHeight<44)push(e,`指で押す高さが ${e.offsetHeight}px`);
  return bad}'''
 TYPE = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'fontFeatureSettings', 'textIndent', 'textDecorationLine', 'textTransform']
 
@@ -131,6 +138,11 @@ class Tab:
         self.p.on('pageerror', lambda e: self.errors.append(str(e)))
         self.p.on('console', lambda m: self.errors.append(m.text) if m.type == 'error' and 'fonts.g' not in m.text + str(m.location) else None)
         self.p.goto(url or (HUMAN / page).as_uri(), wait_until='domcontentloaded')
+        # 欧文・漢字の大きさをそろえた書体（swiss-mixed.js）が入り終わるまで待つ。途中で比べると、書体の並びが違って見える
+        try:
+            self.p.wait_for_function("()=>document.documentElement.dataset.face===undefined||document.documentElement.dataset.faceReady!==undefined", timeout=20000)
+        except Exception:
+            self.bad.append(('', f'{self.tag} ▸ 書体の読み込みが終わらない'))
         self.p.evaluate("async()=>{for(const f of document.querySelectorAll('iframe'))f.loading='eager';await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,4000))]);for(let i=0;i<80&&[...document.querySelectorAll('iframe.native')].some(f=>!f.contentDocument?.body?.childElementCount);i++)await new Promise(r=>setTimeout(r,100));await new Promise(r=>setTimeout(r,250))}")
 
     def ok(self, entry, what, cond):
@@ -251,6 +263,7 @@ def works(size):
         touch = size[0] < 1000
 
         t = Tab(b, size, page='components/actions.html')
+        t.p.evaluate("localStorage.setItem('adjust-guide','1')")  # 案内は guide で見る
         press = lambda loc: loc.tap() if touch else loc.click()
         x = t.at('component.toggle', '.neu-btn').first
         press(x)
@@ -440,7 +453,7 @@ def moves(_):
     bad = []
     with sync_playwright() as pw:
         b = engine(pw)
-        for reduced, pick in ((False, ''), (True, ''), (True, 'on')):  # 端末が「減らす」でも、ふつうを選べば動く
+        for reduced, pick in ((False, ''), (True, ''), (True, 'device')):  # 端末が「減らす」でも動く。お客さん向け（device）だけ止まる
             ctx = b.new_context(viewport=dict(width=390, height=844), reduced_motion='reduce' if reduced else 'no-preference')
             page, errors = ctx.new_page(), []
             page.on('pageerror', lambda e: errors.append(str(e)))
@@ -459,7 +472,7 @@ def moves(_):
                     pass  # 下の「印が残っている」で落とす
                 page.wait_for_timeout(300)
                 got = json.loads(page.evaluate("sessionStorage.moved||'null'") or 'null')
-                want = [False, '', ''] if reduced and not pick else [True, rel, title]
+                want = [False, '', ''] if pick == 'device' else [True, rel, title]
                 if can and got != want:
                     bad.append(('', f'動き{"（減らす設定）" if reduced else ""} {sel} ▸ {want} のはずが {got}（{page.evaluate("sessionStorage.why")}）'))
                 left = page.evaluate("[document.documentElement.dataset.nav||'',document.querySelectorAll('[data-vt]').length]")
@@ -467,6 +480,42 @@ def moves(_):
                     bad.append(('', f'動きのあと、印が残っている {sel} {left}'))
             bad += [('', f'動き ▸ JS のエラー：{e[:200]}') for e in errors]
             ctx.close()
+        b.close()
+    return bad
+
+
+def guide(_):
+    """調整パネルの案内：指の端末で初めて開いたとき1回だけ。「動かし方」でもう一度。マウスでは出ない"""
+    from playwright.sync_api import sync_playwright
+    bad = []
+    with sync_playwright() as pw:
+        b = engine(pw)
+        for size in SIZES[0], SIZES[2]:
+            t = Tab(b, size, page='index.html')
+            touch, box = size[0] < 1000, t.p.locator('dialog.ag')
+            press = lambda loc: loc.tap() if touch else loc.click()
+            coarse = t.p.evaluate("matchMedia('(pointer:coarse)').matches")
+            press(t.p.locator('#view-open'))
+            t.p.wait_for_timeout(600)  # 出ないことを確かめるので、少し待つ
+            t.ok('', f'案内が{"出ない" if coarse else "マウスなのに出る"}', box.count() == int(coarse))
+            if coarse and box.count():
+                t.ok('', '案内の焦点が中に無い', box.evaluate('e=>e.open&&e.contains(document.activeElement)'))
+                t.ok('', '案内が画面からはみ出す', box.evaluate('e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}'))
+                t.ok('', '案内の動きが止まっている', box.evaluate("e=>e.getAnimations({subtree:true}).some(a=>a.playState==='running')"))
+                press(box.locator('.ag-ok'))
+                box.wait_for(state='detached')
+                press(t.p.locator('#view [data-icon=close]'))
+                press(t.p.locator('#view-open'))
+                t.p.wait_for_timeout(600)
+                t.ok('', '案内が2回目も出る', box.count() == 0)
+                press(t.p.locator('#view .ag-again'))
+                box.wait_for(state='visible')
+                t.p.keyboard.press('Escape')
+                box.wait_for(state='detached')
+                t.ok('', '案内を閉じると、調整パネルも閉じる', t.p.locator('#view').is_visible())
+            elif not coarse:
+                t.ok('', '「動かし方」がマウスでも出ている', not t.p.locator('#view .ag-again').is_visible())
+            bad += t.close()
         b.close()
     return bad
 
@@ -510,7 +559,7 @@ def main():
     bad = [('', m) for m in static()]
     if '--static' not in sys.argv:
         jobs = [(looks, s, d, PAGES[k::2]) for s in SIZES for d in (False, True) for k in (0, 1)]
-        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), *((templates, s) for s in SIZES)]
+        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), (guide, None), *((templates, s) for s in SIZES)]
         with ProcessPoolExecutor(min(4, os.cpu_count() or 2)) as pool:
             for r in [pool.submit(*j) for j in jobs]:
                 bad += r.result()
