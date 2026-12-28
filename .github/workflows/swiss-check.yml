@@ -1,0 +1,47 @@
+# Editorial Conformance（swiss-check）：足した・変えた HTML の文字と段組みが、いまの Article Editor の既定どおりかを、本物のブラウザで測る。
+# クラやん claude-code 2026-12-28・ai-brains #018。規則と使い方：spec/ai/swiss-check.md、見る物の一覧：spec/ai/swiss-check-scope.json
+# paths で絞らず、いつも動かす。見る物が無い PR では、ブラウザを入れずに数秒で終わる（必須のチェックにしても、待ちっぱなしにならない）。
+name: swiss-check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  swiss-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      BROWSER: ${{ matrix.browser }}
+      PW: uv run --no-project --python 3.12 --with playwright==1.62.0
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: 見る物を選ぶ（用途の決まっていない新しい HTML があれば止まる）
+        id: plan
+        run: |
+          python3 -B scripts/swiss_check.py --changed "origin/$GITHUB_BASE_REF" --list --strict | tee plan.txt
+          if grep -q '^見る物 0' plan.txt; then echo "run=no" >> "$GITHUB_OUTPUT"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
+          if git diff --name-only "origin/$GITHUB_BASE_REF...HEAD" | grep -qE '^(scripts/(test_)?swiss_|scripts/article_html|spec/ai/swiss-check|apps/article-editor|plugins/(mixed-type|zen-text|neu-kit)|\.github/workflows/swiss-check)'; then echo "self=yes" >> "$GITHUB_OUTPUT"; fi
+        shell: bash -eo pipefail {0}
+      - name: ブラウザを入れる
+        if: steps.plan.outputs.run == 'yes' || steps.plan.outputs.self == 'yes'
+        run: $PW python -m playwright install --with-deps "$BROWSER"
+      - name: 検査器の試験（わざと1か所だけ壊した紙面で落ちるか）
+        if: steps.plan.outputs.self == 'yes'
+        run: $PW python -B scripts/test_swiss_check.py
+      - name: 測る
+        if: steps.plan.outputs.run == 'yes'
+        run: $PW python -B scripts/swiss_check.py --changed "origin/$GITHUB_BASE_REF" --strict --out "swiss-check-$BROWSER.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.plan.outputs.run == 'yes'
+        with:
+          name: swiss-check-${{ matrix.browser }}
+          path: swiss-check-${{ matrix.browser }}.json

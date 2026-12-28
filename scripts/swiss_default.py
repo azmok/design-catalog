@@ -9,6 +9,7 @@ design-systems/visual-design/swiss-design/default/ に書き出す中身を作�
   head.html          フォントの link＋CSS＋JS を1つにまとめた、<head> に貼れる形
   swiss-elements.css フォーム・ボタン・進み具合・ダイアログの見た目（要る時だけ足す。#018）
   swiss-elements.js  範囲のつまみの塗りと、数の ± ボタン（同上）
+  swiss-mixed.js     混植の字間と大きさの補正（欧文 Roboto Mono・仮名・漢字の拡大率）。Article Editor の画面と同じ文字の幅にする
   tokens.json        AI が読む用（色の役割・文字の段階・行送りの単位・グリッド・フォント）
   hero-poster.html   記事の型の冒頭の図の見本（scripts/article_html.py が使う。移行用）
   README.md          使い方・大きさ・仕分け
@@ -152,6 +153,39 @@ def palettes():
     return out
 
 
+# 混植（クラやん claude-code 2026-12-28・ai-brains #018）：Article Editor の画面は、欧文・仮名の専用フォントと、太さごとの字間の補正で組んでいる。
+# 前の書き出しは素のフォントと素の字間だけだったので、同じ px でも仮名の幅が最大 1 割ずれた。値と規則は写さず、エディターから毎回抜く。
+# 読み終わるまで（data-face-ready が付くまで）は swiss-default.css の素の書体のまま。補正だけが先に当たって詰まることは無い
+MIX_LOADER = r"""const root=document.documentElement,FACE_ID='roboto-zen',pre=':root[data-face='+FACE_ID+'][data-face-ready] ';
+/* 書き出しだけの決まり：コードの欧文は Iosevka に決まったが未反映（azuma-defaults.json の type）。それまで端末の等幅のままなので、補正もしない。
+   操作の部品（.neu-app）は Neu Kit の書体で組むので、紙面の字間を持ち込まない */
+const CODE=':is(code,pre,kbd,samp,var)',OWN=pre+MIX_SCOPE+'{--mono:__MONO__}\n'+pre+MIX_SCOPE+' :is('+CODE+','+CODE+' *){--ae-c:0!important}\n'+pre+MIX_SCOPE+' :is(.neu-app,.neu-app *){--ae-c:0!important;--ae-ls:0px}';
+const VARS=':root{'+[400,500,700,900].map(w=>'--mix-'+w+':'+MIX.comp(w)).join(';')+'}';
+document.head.append(Object.assign(document.createElement('style'),{id:'ae-face-'+FACE_ID,textContent:VARS+'\n'+MIX.latinCSS(FACE_ID)+'\n'+mixRules(pre,FACE_ID)+'\n'+OWN}));
+root.dataset.face=FACE_ID;
+/* 大きさをそろえた漢字が読めなければ素の Zen Kaku、それも読めなければ土台の書体のまま（data-face-size で分かる） */
+const plain=()=>gfTimeout(document.fonts.load('400 24px "'+ZEN.family+'"','情報を、明快に。'),20000).then(f=>{if(!f.length)throw Error('Zen を読み込めない')});
+const done=size=>{root.dataset.faceSize=size;root.dataset.faceReady='';dispatchEvent(new Event('resize'))};
+window.SwissMixed={ready:faceZen().then(()=>done('ok'),()=>plain().then(()=>done('fallback'),()=>{root.dataset.faceSize='failed'}))};"""
+
+
+def mixed_js(s):
+    line = lambda name: one(r'\n(const ' + name + r'=[^\n]+)', s, f'const {name}')
+    fn = lambda head: one(r'\n(' + head + r'[^\n]*)', s, head)
+    zen = one(r'\n(async function faceZen\(\)\{\n.*?\n\})', s, 'faceZen')
+    ls = one(r"\n(const MIX_WEIGHT=\[\n.*?\]\];)", s, 'MIX_WEIGHT')
+    plugins = []
+    for name in ('mixed-type', 'zen-text'):
+        with open(f'plugins/{name}/{name}.js', encoding='utf-8') as f:
+            plugins.append(f.read().strip())
+    code = '\n'.join(["const FACE={zenCSS:''};", *map(line, ('FACES', 'ZEN_SIZE', 'MIX', 'MIX_SCOPE', 'MIX_LS')), ls, line('mixPre'), fn(r'function mixRules\('),
+                      line('gfURL'), fn(r'function gfTimeout\('), fn(r'async function gfFetch\('), zen, MIX_LOADER.replace('__MONO__', MONO)])
+    out = f'/* {NOTE}。混植の字間と大きさの補正。swiss-default.css と一緒に、<head> で読む */\n' + '\n'.join(plugins) + "\n(function(){'use strict';if(window.SwissMixed)return;\n" + code + '\n})();\n'
+    if '</script' in out.lower():
+        raise SystemExit('swiss-mixed.js に </script が入っているので HTML に埋め込めない')
+    return out
+
+
 def decls(block):
     return dict(re.findall(r'(--[\w-]+):([^;}]+)', block))
 
@@ -179,6 +213,7 @@ def tokens(s, css, colors, D, gr, fonts_href):
         'files': {
             'swiss-default.css': '土台の CSS',
             'swiss-default.js': '画面幅からの文字の計算・図の幅・表・縦の吸着（本文ができてから走る）',
+            'swiss-mixed.js': '混植の字間と大きさの補正。文字の幅を Article Editor と同じにする（これが無いページは scripts/swiss_check.py で合格しない）',
             'swiss-elements.css': 'フォーム・ボタン・進み具合・ダイアログの見た目。使うページだけ swiss-default.css の後に足す',
             'swiss-elements.js': '範囲のつまみの塗りと、数の ± ボタン。swiss-elements.css と一緒に足す',
             'head.html': 'フォントの link＋CSS＋JS。<head> に丸ごと貼る',
@@ -280,8 +315,9 @@ def exports(apps):
     fonts = one(r'(<link rel="preconnect" href="https://fonts.googleapis.com">.*?display=swap"[^>]*>)', s, 'フォントの link')
     fonts = fonts.replace(one(r'href="(https://fonts.googleapis.com/css2[^"]+)"', fonts, 'フォントの href'), FONT_HREF)
     href = FONT_HREF
+    mixed = mixed_js(s)
     head = (f'<!-- Swiss Default（{NOTE}）。<head> に丸ごと貼る。使い方：README.md -->\n'
-            f'{fonts}\n<style id="swiss-default">\n{css}</style>\n<script id="swiss-default-js">\n{js}</script>\n')
+            f'{fonts}\n<style id="swiss-default">\n{css}</style>\n<script id="swiss-default-mixed">\n{mixed}</script>\n<script id="swiss-default-js">\n{js}</script>\n')
     poster = one(r'(<figure class="poster".*?</figure>)', s, '冒頭の図（figure.poster）')
     # 貼る用の軽い版（Ph2）：フォント＋CSS＋文字の計算だけ。表があるページは table-fit.html と figures.html、図・コードだけなら figures.html を足す
     T, F, X = '4. 画面幅からの文字と行送り（swiss-type）', '2. 図の幅（figures）', '3. 表（plugins/table-fit）'
@@ -294,6 +330,7 @@ def exports(apps):
     files = {
         f'{OUT}/swiss-default.css': css,
         f'{OUT}/swiss-default.js': js,
+        f'{OUT}/swiss-mixed.js': mixed,
         f'{OUT}/swiss-elements.css': elements_css(s),
         f'{OUT}/swiss-elements.js': f'/* {NOTE}。swiss-elements.css と一緒に読む */\n' + wrap([('フォームの動き', ELEMENTS_JS)]),
         f'{OUT}/head.html': head,
@@ -350,12 +387,13 @@ def readme(files, D):
 
 | ファイル | 中身 | 大きさ |
 |---|---|---|
-| [`head.html`](head.html) | フォントの link＋CSS＋JS。`<head>` に丸ごと貼る | {kb(size['head.html'])}（{head_chars:,} 字） |
-| [`head-lite.html`](head-lite.html) | 貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ。チャットの AI はこれを貼る | {kb(size['head-lite.html'])}（{chars('head-lite.html'):,} 字） |
+| [`head.html`](head.html) | フォントの link＋CSS＋混植の補正＋JS。`<head>` に丸ごと貼る。文字の幅まで Article Editor と同じ | {kb(size['head.html'])}（{head_chars:,} 字） |
+| [`head-lite.html`](head-lite.html) | 貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ。チャットの AI はこれを貼る。混植の補正（`swiss-mixed.js`）が無いので、文字の幅は未検証（UNVERIFIED）と書いて渡す | {kb(size['head-lite.html'])}（{chars('head-lite.html'):,} 字） |
 | [`table-fit.html`](table-fit.html) | 表の折り返し。表のあるページだけ `head-lite.html` の後に足す（`figures.html` も一緒に） | {kb(size['table-fit.html'])}（{chars('table-fit.html'):,} 字） |
 | [`figures.html`](figures.html) | 図・表・コードの幅の計算。`figure`・表・`pre` のあるページだけ足す | {kb(size['figures.html'])}（{chars('figures.html'):,} 字） |
 | [`swiss-default.css`](swiss-default.css) | 土台の CSS | {kb(size['swiss-default.css'])} |
 | [`swiss-default.js`](swiss-default.js) | 画面幅からの文字の計算・図の幅・表・縦の吸着。本文ができてから走る | {kb(size['swiss-default.js'])} |
+| [`swiss-mixed.js`](swiss-mixed.js) | 混植の字間と大きさの補正（欧文と仮名のフォント入り）。文字の幅を Article Editor と同じにする | {kb(size['swiss-mixed.js'])} |
 | [`swiss-elements.css`](swiss-elements.css) | フォーム・ボタン・進み具合・ダイアログの見た目。使うページだけ `swiss-default.css` の後に足す | {kb(size['swiss-elements.css'])} |
 | [`swiss-elements.js`](swiss-elements.js) | 範囲のつまみの塗りと、数の ± ボタン | {kb(size['swiss-elements.js'])} |
 | [`tokens.json`](tokens.json) | AI が読む用：色の役割・文字の段階・行送りの単位・グリッド・フォント・配色ライブラリ | {kb(size['tokens.json'])} |
@@ -385,6 +423,8 @@ def readme(files, D):
 ```
 
 配色は `tokens.json` の `color.palettes` の6つから選ぶ（`primary` → `--band`、`accent` → `--or`）。合わないときだけ配色エンジンで作る。
+
+文字の幅：`swiss-mixed.js` を読むページでは、字間は `--ae-ls`（本来の字間）と `--ae-c`（太さごとの補正）で決まる。ページの CSS で太さを変えた要素には `--ae-c:var(--mix-700)` のように太さに合う補正を、字間を変えたい要素には `letter-spacing` でなく `--ae-ls` を書く。合っているかは [`scripts/swiss_check.py`](../../../../scripts/swiss_check.py) が見る。
 
 書体は Roboto Mono＋Zen Kaku Gothic New、影は `--sh-1`〜`--sh-3`（正本は [`plugins/neu-kit/shadow.css`](../../../../plugins/neu-kit/shadow.css)）。この2つは Article Editor ではなく、あずまの既定（[`spec/ai/azuma-defaults.json`](../../../../spec/ai/azuma-defaults.json)）に合わせている。
 
