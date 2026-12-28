@@ -27,6 +27,7 @@ uv run --no-project --with playwright python scripts/swiss_check.py --changed or
 ## 何と比べるか
 
 - 数字をどこにも写していない。流すたびに、本物の `apps/article-editor/index.html` を、同じブラウザ・同じ幅・同じ明るさで開き、役割（題・本文・見出し…）ごとに測った値を正とする。
+- 見出しとリードの行の高さは、グリッドの「揃える行」を「1行目だけ」にして測る（2026-12-29）。既定の「全部の行」は、線に乗せるため行の高さを 1B の整数倍に丸めるが、これは編集中の画面と、その記事の書き出しだけの調整で、Swiss Default の設計の値（題 98px など）は変えていない。
 - 役割の場所の正本は `plugins/mixed-type/tokens.json` の `roles`。Article Editor を直せば、基準も自動で変わる。
 - 見る組：幅 390・820・1280 × 明るい・暗い。はみ出しだけは、段組みが切り替わる 320・700・701・1100・1101 でも見る。CI では Chromium と WebKit の両方。
 
