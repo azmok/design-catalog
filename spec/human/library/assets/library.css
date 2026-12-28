@@ -27,7 +27,9 @@ body>.lib-hero hgroup{grid-column:1/8}
 .la-recess{width:33%;height:37%;right:13%;bottom:12%;border-radius:18px;background:var(--neu-well);box-shadow:var(--neu-in)}
 .la-plate{width:38%;height:62%;left:56%;top:-42%;border-radius:1px;background:var(--bg);box-shadow:var(--sh-3)}
 .la-accent{width:27%;height:25%;left:64%;top:4%;border-radius:3px;background:var(--neu-acc);box-shadow:12px 18px 25px rgb(0 0 0/.26)}
-@media(max-width:700px){body>.lib-hero .g12{padding-block:var(--B) calc(var(--B)*2)}body>.lib-hero hgroup,.lib-artwork{grid-column:1/-1}.lib-artwork{min-height:calc(var(--B)*8)}}
+@media(max-width:700px){body>.lib-hero .g12{padding-block:var(--B) calc(var(--B)*2)}body>.lib-hero hgroup,.lib-artwork{grid-column:1/-1}.lib-artwork{min-height:calc(var(--B)*7)}}
+/* 字が読み込まれる前だけ題が2行に折れると、下が押し出され、戻る動きの行き先が画面の外へ出る */
+@media(min-width:380px) and (max-width:700px){body>.lib-hero h1{white-space:nowrap}}
 /* 中のページ：左 3 段に道と同じ段のページ、右 9 段に題と中身 */
 .lib-main{grid-column:4/-1;min-width:0}
 .lib-main>.lib-hero{padding-bottom:calc(var(--B)*2);margin-bottom:var(--B);box-shadow:inset 0 -1px 0 var(--hair)}
