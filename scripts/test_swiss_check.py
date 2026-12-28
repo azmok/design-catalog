@@ -94,6 +94,28 @@ def browser(tmp):
     ok('アプリの正しい物は合格', a['result'] == 'PASS', f"{failed(a)} {a['unverified']}")
     ok('アプリのボタンの字を変えると落ちる', failed(b) == {'type.size'}, failed(b))
 
+    # ブラウザが CSS の中身を手放した：取り直して合格。取り直せなければ UNVERIFIED（不合格にも合格にもしない）
+    class Gone:
+        ok = True
+
+        def body(self):
+            raise RuntimeError('No resource with given identifier found')
+
+    class Again:
+        def __init__(self, ok):
+            self.context = self.request = self
+            self.fine, self.assets = ok, {f'http://localhost/{f}': Gone() for f in (c.SD + 'swiss-default.css', c.SD + 'swiss-mixed.js', c.SD + 'swiss-default.js')}
+
+        def get(self, url):
+            if not self.fine:
+                raise RuntimeError('x')
+            return type('R', (), {'ok': True, 'body': lambda _: (c.ROOT / url.split('localhost/')[1]).read_bytes()})()
+
+    for fine, want in ((True, 'PASS'), (False, 'UNVERIFIED')):
+        rep = c.Report()
+        c.provenance(rep, {'css': [], 'js': []}, Again(fine), Path('x.html'), 'article')
+        ok(f'中身を読み損ねたとき（取り直し{"できる" if fine else "できない"}）は {want}', rep.result() == want, rep.result())
+
     # 通信が無い：合格にしない
     c.OFFLINE = True
     x = c.run([paths['ok']], 'article', ENGINE, (390,), ('light',), edges=False)

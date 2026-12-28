@@ -42,7 +42,7 @@
 <main class="wrap g12 art lib-art">
 <aside class="rail lib-rail"><nav class="pn-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span><a href="index.html">部品</a><span aria-hidden="true">›</span></nav><nav class="toc" aria-label="部品の分類"><ol><li><a href="actions.html" class="on" aria-current="page">操作</a></li><li><a href="input.html">入力と選択</a></li><li><a href="containers.html">入れ物</a></li><li><a href="overlay.html">重ねる・知らせる</a></li><li><a href="navigation.html">移動と開閉</a></li><li><a href="content.html">紙面の部品</a></li></ol></nav><p class="lib-tally" data-swiss-role="caption">見本 27<br>● あり 15　△ 一部 3　○ まだ 9</p></aside>
 <div class="lib-main"><div class="hero lib-hero"><hgroup><h1 data-page-title>操作<span>.</span></h1><p>部品の見本。まだ無い物も、そう書いて並べる</p></hgroup></div>
-<div class="lib"><section class="entry" id="component-button" data-entry="component.button"><div class="prose"><h2>ボタン</h2><p>1回だけの操作。押すと、その場で何かが起きる</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>button.neu-btn</code></li></ul></div>
+<div class="lib"><section class="entry" id="component-button" data-entry="component.button"><div class="prose"><h2>ボタン</h2><p>1回だけの操作。押すと、その場で何かが起きる</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>button.neu-btn</code></li></ul></div>
 <div class="compare"><div><p class="stage-name" data-swiss-role="caption"><b>触って試せる</b></p><div class="stage ui neu-app" data-page-nav-skip>
 <div class="neu-row">
   <button type="button" class="neu-btn" data-icon="copy" aria-label="コピー"></button>
@@ -79,7 +79,7 @@ plugins/neu-kit/palettes.css
 plugins/neu-kit/shadow.css
 plugins/neu-kit/parts.css
 plugins/neu-kit/neu-kit.js</code></pre><p>この画面の丸い見た目は、柔らかい版（いまは Design Library だけ）。使うときは <code>data-neu="soft"</code> を付けて、soft.css と soft.js も読む。付けなければ Neu Kit の既定になる</p></details></div></section>
-<section class="entry" id="component-toggle" data-entry="component.toggle"><div class="prose"><h2>切り替えボタン</h2><p>オンとオフを、押すたびに入れ替える</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>button.neu-btn[aria-pressed]</code></li></ul></div>
+<section class="entry" id="component-toggle" data-entry="component.toggle"><div class="prose"><h2>切り替えボタン</h2><p>オンとオフを、押すたびに入れ替える</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>button.neu-btn[aria-pressed]</code></li></ul></div>
 <div class="compare"><div><p class="stage-name" data-swiss-role="caption"><b>触って試せる</b></p><div class="stage ui neu-app" data-page-nav-skip>
 <div class="neu-row">
   <button type="button" class="neu-btn" data-icon="check" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">目盛り</button>
@@ -103,7 +103,7 @@ plugins/neu-kit/palettes.css
 plugins/neu-kit/shadow.css
 plugins/neu-kit/parts.css
 plugins/neu-kit/neu-kit.js</code></pre><p>この画面の丸い見た目は、柔らかい版（いまは Design Library だけ）。使うときは <code>data-neu="soft"</code> を付けて、soft.css と soft.js も読む。付けなければ Neu Kit の既定になる</p></details></div></section>
-<section class="entry" id="component-icon" data-entry="component.icon"><div class="prose"><h2>操作の絵</h2><p>同じ操作に、どの画面でも同じ絵</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>[data-icon]</code></li></ul></div>
+<section class="entry" id="component-icon" data-entry="component.icon"><div class="prose"><h2>操作の絵</h2><p>同じ操作に、どの画面でも同じ絵</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li><li><code>[data-icon]</code></li></ul></div>
 <div class="compare"><div><p class="stage-name" data-swiss-role="caption"><b>触って試せる</b></p><div class="stage ui neu-app" data-page-nav-skip>
 <div class="neu-row">
   <button type="button" class="neu-btn" data-icon="close" aria-label="閉じる"></button>
