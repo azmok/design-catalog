@@ -461,7 +461,12 @@ def lines(browser, app, w, h, scale):
     height = "document.documentElement.scrollHeight"
     tall = ev(height)
     for y in [0, 700, 5000, tall, 300]:
-        ev("y=>scrollTo({top:y,behavior:'instant'})", y)
+        # 飛んでから板が画面を覆うまでを、時間でなくコマ数で見る（WebKit の検査機は1コマに 0.3 秒ほどかかる）。3秒で打ち切る
+        took = ev("""y=>new Promise(done=>{const p=document.getElementById('rh-paint'),t0=performance.now();let sc=-1,n=0;
+          addEventListener('scroll',()=>{sc=Math.round(performance.now()-t0)},{once:true});scrollTo({top:y,behavior:'instant'});
+          const look=()=>{n++;const r=p.getBoundingClientRect(),t=Math.round(performance.now()-t0);
+            if((r.top<=.5&&r.bottom>=innerHeight-.5&&(sc>=0||scrollY===0))||t>3000)done({scroll:sc,cover:t,frames:n});else requestAnimationFrame(look)};requestAnimationFrame(look)})""", y)
+        assert took['frames'] <= 3 and took['cover'] <= 3000, (y, took)
         a.page.wait_for_timeout(300)
         got = ev("""()=>{const p=document.getElementById('rh-paint'),t=()=>[p.getBoundingClientRect().top,document.querySelector('.prose h2').getBoundingClientRect().top],a=t(),s=scrollY;
           scrollBy({top:s>200?-44:44,behavior:'instant'});const b=t(),r=p.getBoundingClientRect();return {line:b[0]-a[0],text:b[1]-a[1],cover:r.top<=.5&&r.bottom>=innerHeight-.5}}""")
