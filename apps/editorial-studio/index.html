@@ -1581,7 +1581,7 @@ const r2=v=&gt;Math.round(v*1000)/1000;
 const isHex=h=&gt;/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=&gt;t&amp;&amp;(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
 let PGI=0;
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,v:2,B:14,off:0,L:12,g:4,a:35,snap:true,bl:true,blP:true,blH:true,unit:'line',band:true,mod:'page',ov:{}},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:12,g:4,a:35,snap:true,bl:true,blP:true,blH:true,unit:'line',band:true,v:2,mod:'page',ov:{}},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
 /* 記事の種類にかかわらず Roboto Mono＋Zen を既定にする（あずま 2026-12-27・#008）。なくした書体（jetbrains-zen・journal・zen）で保存した分は、開くときに faceNow で読み替える。Noto は維持。 */
 DEF.lay.face=AE_CFG.typeface==='original'?'original':'roboto-zen';
 const faceNow=f=&gt;window.MixedType.tokens.legacyFaces[f]||f;
