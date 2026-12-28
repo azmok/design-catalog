@@ -51,7 +51,7 @@ def css_parts(s):
 
 
 # DEF のうち、編集の画面だけで使う項目（#017）。読むページには出さない
-EDIT_ONLY = ",bl:false,blP:true,blH:true,mod:'page',ov:{}"
+EDIT_ONLY = ",bl:true,blP:true,blH:true,unit:'line',band:true,v:2,mod:'page',ov:{}"
 
 
 def defaults(s):

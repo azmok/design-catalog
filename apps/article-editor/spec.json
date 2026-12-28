@@ -42,7 +42,7 @@
       "tablet_phone": "目次と本文を 1〜12段に置き、--m の幅で中央寄せ"
     },
     "section_snap": "header・main・section・footer と本文の h2・h3 の頭を現在のグリッド線に吸着（スクリプト）",
-    "baseline_snap": "本文・見出しの1行目の基準線を横罫線に吸着。既定オフ。要素ごとに 継承・オン・オフ（#017）"
+    "baseline_snap": "本文・見出しの1行目の基準線を、本文の1行ごとの線に吸着。既定オン。章の見出し h2 は箱の上端を段の帯（3行＋1行）の上端へ。要素ごとに 継承・オン・オフ（#017）"
   },
   "type_scale": {
     "fonts": {
@@ -197,11 +197,14 @@
     "page_grid_default": {
       "B": 14,
       "offset": 0,
-      "module_lines": 4,
-      "module_gap": 1,
+      "module_unit": "1B（横罫線の間隔。4B = 本文の1行）",
+      "module_lines": 12,
+      "module_gap": 4,
       "module_origin": "page",
       "block_top_snap": true,
-      "baseline_snap": false,
+      "baseline_snap": true,
+      "snap_unit": "line",
+      "h2_to_module_row": true,
       "baseline_targets": ["body", "headings"],
       "overrides": {}
     },

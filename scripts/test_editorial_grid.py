@@ -21,7 +21,8 @@ ENGINE = os.environ.get('BROWSER', 'chromium')
 SHOTS = os.environ.get('GRID_SHOTS')
 KEY = 'swiss-blog-ui-v1'
 # 報告された設定：B 7px・原点 0・L 1・g 8・濃さ 5%。本文 16px × 1.75＝28px（4B）
-REPORTED = dict(pg=dict(B=7, off=0, L=1, g=8, a=5, snap=True, cols=False, base=False, rows=False),
+# v=2・unit='step'・band=False＝1B ごとに揃える前からの動き。1行ごとの揃え（既定）は lines() で見る
+REPORTED = dict(pg=dict(v=2, unit='step', band=False, bl=False, B=7, off=0, L=1, g=8, a=5, snap=True, cols=False, base=False, rows=False),
                 lay=dict(rhythm=dict(version=2, mode='auto', div=4, origin=0, size=16, ratio=1.75, px=None, fixed=None, held=None, links={})))
 HOST = """window.claude={use:async n=>n==='downloads'?{save:({data})=>{const r=new FileReader();r.onload=()=>window.archive=r.result;r.readAsDataURL(data)}}:null};"""
 P1 = '.prose section>p'
@@ -430,8 +431,88 @@ def exported(a):
     assert shown and all(on(v['db']) for v in shown)
 
 
+def lines(browser, app, w, h, scale):
+    """1行ごとの揃え・章の見出しと段の帯・スクロールで線が遅れない（あずま 2026-12-28）"""
+    # 前の版の画面の状態（v なし・帯 63px）で開くと、1行ごとの揃えに上がる
+    old = {k: v for k, v in REPORTED['pg'].items() if k not in ('v', 'unit', 'band', 'bl')}
+    a = App(browser, app, w, h, saved=dict(REPORTED, pg=old), scale=scale, touch=True)
+    ev = a.ev
+    a.tab('grid')
+    assert a.pressed('rh-text') and a.pressed('rh-band') and ev("document.querySelector('#gd-unit [data-v=line]').getAttribute('aria-pressed')") == 'true'
+    assert '3行＋1行' in a.text('gd-mod') and a.f.locator('#gd-lines').is_hidden()
+    far = lambda y, u: abs((y + u / 2) % u - u / 2)
+    body = lambda: [x for x in a.m('.prose h3,' + P1) if x['base'] is not None]
+
+    def aligned(L=28, per=112):
+        h2, b = a.m('.prose h2'), body()
+        assert len(h2) >= 4 and all(far(x['top'], per) <= .5 for x in h2), [x['top'] % per for x in h2]
+        assert len(b) > 10 and all(far(x['base'], L) <= .5 for x in b), [x for x in b if far(x['base'], L) > .5][:3]
+        # 上へ動かしても、前の要素に重ならない
+        assert ev("()=>[...document.querySelectorAll('#article>section>*')].every(e=>{const p=e.previousElementSibling;return !p||getComputedStyle(p).float!=='none'||!p.getClientRects().length||!e.getClientRects().length||e.getBoundingClientRect().top>=p.getBoundingClientRect().bottom-.5})")
+    aligned()
+    # 1行目だけでなく、段落の全部の行が線に乗る（文の中のコードも含む）
+    rows = ev("s=>[...document.querySelectorAll(s)].flatMap(e=>measuredLines(e).map(l=>l.y+scrollY))", P1)
+    assert len(rows) > 30 and all(far(y, 28) <= .8 for y in rows), [y % 28 for y in rows if far(y, 28) > .8][:5]
+    before = a.m('.prose h2,' + P1)
+    ev("for(let i=0;i<8;i++)snapSections()")
+    same(before, a.m('.prose h2,' + P1))
+    # スクロールした瞬間（描き直す前）に、線の板が文字と同じだけ動く。遠くへ飛んでも板が画面を覆う
+    a.guides('base', 'rows', 'line')
+    height = "document.documentElement.scrollHeight"
+    tall = ev(height)
+    for y in [0, 700, 5000, tall, 300]:
+        ev("y=>scrollTo({top:y,behavior:'instant'})", y)
+        a.page.wait_for_timeout(300)
+        got = ev("""()=>{const p=document.getElementById('rh-paint'),t=()=>[p.getBoundingClientRect().top,document.querySelector('.prose h2').getBoundingClientRect().top],a=t(),s=scrollY;
+          scrollBy({top:s>200?-44:44,behavior:'instant'});const b=t(),r=p.getBoundingClientRect();return {line:b[0]-a[0],text:b[1]-a[1],cover:r.top<=.5&&r.bottom>=innerHeight-.5}}""")
+        assert abs(got['line'] - got['text']) < .01 and abs(got['text']) == 44 and got['cover'], (y, got)
+        assert ev(height) == tall, (tall, ev(height))   # 板がページを伸ばさない
+    a.click('rh-hide')
+    assert ev(height) == tall
+    # 帯が行の整数倍でなければ休み、理由とボタンを出す
+    a.field('pgL', 1)
+    a.rest()
+    assert '休んでいる' in a.text('gd-band-i') and a.f.locator('#gd-lines').is_visible()
+    a.click('gd-lines')
+    aligned()
+    # 分割を変えても帯は同じ高さ
+    a.field('rh-div', '2')
+    a.rest()
+    assert '84px' in a.text('gd-mod') and '28px' in a.text('gd-mod'), a.text('gd-mod')
+    aligned()
+    a.field('rh-div', '4')
+    a.rest()
+    # 節から数える帯・オフ・1B に戻す・取り消し
+    ev("document.querySelector('#gd-from [data-v=section]').click()")
+    a.rest()
+    top = ev("document.querySelector('main.art').getBoundingClientRect().top+scrollY")
+    assert all(far(x['top'] - top, 112) <= .5 for x in a.m('.prose h2'))
+    ev("document.querySelector('#gd-from [data-v=page]').click()")
+    a.rest()
+    a.click('rh-band')
+    assert all(far(x['base'], 28) <= .5 for x in a.m('.prose h2') if x['base'] is not None)
+    ev("ArticleEditor.undo()")
+    a.rest()
+    assert a.pressed('rh-band')
+    aligned()
+    # 要素ごとの例外が勝つ
+    one = ev("()=>uniq(document.querySelector('.prose h2'))")
+    a.pick(one)
+    assert '段の帯' in a.text('al-top-i') and '対象外' in a.text('blinfo')
+    a.own('base', 'on')
+    assert far(a.m('.prose h2')[0]['base'], 28) <= .5
+    a.own('base', '')
+    ev("deselect()")
+    aligned()
+    # 開き直しても同じ
+    now = a.m('.prose h2,' + P1)
+    a.load()
+    same(now, a.m('.prose h2,' + P1))
+    a.done()
+
+
 def migration(browser, app):
-    """#016 までの保存：上端の吸着は続き、基準線の吸着は勝手に入らない。お気に入りも読める"""
+    """お気に入りは保存した揃えに戻る。吸着を切った保存・固定の間隔は、そのまま"""
     old = dict(REPORTED, pg={**REPORTED['pg'], 'a': 35})
     a = App(browser, app, saved=old)
     a.tab('grid')
@@ -440,10 +521,9 @@ def migration(browser, app):
     a.ev("()=>{setTab('lib');document.querySelector('#favs [data-a=use][data-id=noto-base]').click()}")
     a.rest()
     a.rest()
-    assert not a.pressed('rh-text') and a.ev("document.documentElement.dataset.face") == 'original'
+    assert a.pressed('rh-text') and a.pressed('rh-band') and a.ev("document.documentElement.dataset.face") == 'original'
     # 保存 → 変更 → 適用 で、揃えも戻る
     a.tab('grid')
-    a.click('rh-text')
     a.ev("()=>{document.getElementById('fname').value='揃え';document.getElementById('fsave').click()}")
     a.click('rh-text')
     a.ev("()=>[...document.querySelectorAll('#favs li')].find(l=>l.textContent.includes('揃え')).querySelector('[data-a=use]').click()")
@@ -464,6 +544,12 @@ if __name__ == '__main__':
         opt = dict(executable_path=os.environ['CHROME']) if ENGINE == 'chromium' and os.environ.get('CHROME') else {}
         browser = getattr(pw, ENGINE).launch(**opt)
         for app in apps:
+            for w, h, scale in [(820, 1048, 2), (390, 844, 3), (1280, 900, 1)]:
+                try:
+                    lines(browser, app, w, h, scale)
+                except Exception:
+                    failed.append(f'{app} lines {w}')
+                    traceback.print_exc()
             for w, h, scale, dark, touch in [(1180, 820, 1, False, False), (820, 1180, 2, True, True), (390, 844, 3, False, True), (320, 640, 2, False, True)]:
                 try:
                     a = App(browser, app, w, h, scale=scale, dark=dark, touch=touch)
