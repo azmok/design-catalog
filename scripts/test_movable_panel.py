@@ -117,6 +117,38 @@ def fallback(browser):
     page.context.close()
 
 
+def guide(browser):
+    """調整パネルの案内（plugins/adjust-guide）：指の端末で初めて開いたとき1回だけ。マウスの端末では出ない"""
+    url = URL.replace('templates/neu-swiss-app/index.html', 'plugins/adjust-guide/sample.html')
+    for touch, w, h in ((True, 390, 700), (True, 320, 520), (False, 1280, 800)):
+        page = browser.new_context(viewport=dict(width=w, height=h), has_touch=touch, is_mobile=touch).new_page()
+        page.on('pageerror', lambda e: fails.append(f'案内 JS エラー {e}'))
+        page.goto(url)
+        card = page.locator('dialog.ag')
+        ok(f'{w} 案内：開く前に出る', card.count() == 0)
+        page.locator('#open').click()
+        page.wait_for_timeout(700)
+        ok(f'{w} 案内：指の端末だけに出るはず', card.count() == int(touch))
+        if not touch:
+            page.locator('#play').click()
+            page.wait_for_timeout(600)
+        b = card.bounding_box()
+        ok(f'{w} 案内：画面からはみ出す {b}', b['x'] >= 0 and b['x'] + b['width'] <= w and b['y'] >= 0 and b['y'] + b['height'] <= h)
+        page.locator('.ag-ok').click()
+        ok(f'{w} 案内：閉じない', card.count() == 0)
+        page.reload()
+        page.locator('#open').click()
+        page.wait_for_timeout(500)
+        ok(f'{w} 案内：2回目も出る', card.count() == 0)
+        if touch:
+            page.locator('.ag-again').click()
+            ok(f'{w} 案内：見直せない', card.count() == 1)
+            page.keyboard.press('Escape')
+            page.wait_for_timeout(100)
+            ok(f'{w} 案内：Esc で閉じない', card.count() == 0)
+        page.context.close()
+
+
 def picker(browser):
     """選ぶ（plugins/picker）：10個は検索つきの一覧、3個はタブ。決めるまで値は変わらない"""
     for w, h in ((390, 800), (1280, 860)):
@@ -173,6 +205,7 @@ with sync_playwright() as pw:
         pages(b, *size)
     fallback(b)
     picker(b)
+    guide(b)
     b.close()
 print('\n'.join(fails) if fails else '動かせるパネル・ページの出発点・予備の動き・選ぶ：OK')
 sys.exit(bool(fails))

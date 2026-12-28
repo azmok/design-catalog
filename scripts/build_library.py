@@ -270,9 +270,9 @@ class Page:
 <script src="{self.to(PN + 'page-moves.js')}"></script>
 {''.join(f'<script defer src="{self.to(f)}"></script>' + chr(10) for f in scripts)}</head>
 <body>
-<header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段">{nav}</nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="見た目の調整" aria-controls="view" aria-expanded="false"></button></div>
+<header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段">{nav}</nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div>
 <nav class="pn-toc" aria-label="このページの目次">{secs}</nav></header>
-<aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="見た目の調整" data-movable="library-view" data-focus-hide hidden>{panel}
+<aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="調整パネル" data-movable="library-view" data-focus-hide hidden>{panel}
 <div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div></aside>
 <div class="hero lib-hero"><div class="wrap g12">{crumb}<hgroup><h1 data-page-title>{esc(title)}<span>.</span></h1><p>{esc(lead)}</p></hgroup></div></div>
 <main class="wrap g12 art lib-art">

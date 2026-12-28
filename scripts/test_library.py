@@ -440,7 +440,7 @@ def moves(_):
     bad = []
     with sync_playwright() as pw:
         b = engine(pw)
-        for reduced, pick in ((False, ''), (True, ''), (True, 'on')):  # 端末が「減らす」でも、ふつうを選べば動く
+        for reduced, pick in ((False, ''), (True, ''), (True, 'device')):  # 端末が「減らす」でも動く。お客さん向け（device）だけ止まる
             ctx = b.new_context(viewport=dict(width=390, height=844), reduced_motion='reduce' if reduced else 'no-preference')
             page, errors = ctx.new_page(), []
             page.on('pageerror', lambda e: errors.append(str(e)))
@@ -459,7 +459,7 @@ def moves(_):
                     pass  # 下の「印が残っている」で落とす
                 page.wait_for_timeout(300)
                 got = json.loads(page.evaluate("sessionStorage.moved||'null'") or 'null')
-                want = [False, '', ''] if reduced and not pick else [True, rel, title]
+                want = [False, '', ''] if pick == 'device' else [True, rel, title]
                 if can and got != want:
                     bad.append(('', f'動き{"（減らす設定）" if reduced else ""} {sel} ▸ {want} のはずが {got}（{page.evaluate("sessionStorage.why")}）'))
                 left = page.evaluate("[document.documentElement.dataset.nav||'',document.querySelectorAll('[data-vt]').length]")
