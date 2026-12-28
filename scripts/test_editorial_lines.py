@@ -48,13 +48,16 @@ def aligned(a, tol=.5, unit=True):
     assert len(out) > 40 and {'H1', 'H2', 'H3', 'H4', 'P', 'LI', 'DT', 'DD'} <= {x['tag'] for x in out}
     bad = [x for x in out if x['worst'] > tol or x['stride'] > tol or x['whole'] > .05 or unit and abs(x['first']) > tol]
     assert not bad, [(x['tag'], x['text'], x['first'], x['worst'], x['stride'], x['whole']) for x in bad[:5]]
-    # 下へ行くほどずれない：上から 1/3 ずつの最大のずれ
-    k = len(out) // 3
-    parts = [max(x['worst'] for x in out[i * k:(i + 1) * k or None]) for i in range(3)]
-    assert max(parts) - min(parts) <= .3, parts
+    # 下へ行くほどずれない：同じ大きさの文字は、ページのどこでも線から同じ所にある。
+    # （WebKit は書体ごとの上端を画素に丸めるので、種類が違えば 0.5px まで違ってよい）
+    same = {}
+    for x in out:
+        same.setdefault((x['fs'], x['lh']), []).append(x['first'])
+    drift = {k: v for k, v in same.items() if max(v) - min(v) > .3}
+    assert not drift, drift
     # 重ならない
     assert a.ev("()=>[...document.querySelectorAll('#article>section>*')].every(e=>{const p=e.previousElementSibling;return !p||getComputedStyle(p).float!=='none'||!p.getClientRects().length||!e.getClientRects().length||e.getBoundingClientRect().top>=p.getBoundingClientRect().bottom-.5})")
-    return r, max(parts)
+    return r, max(x['worst'] for x in out)
 
 
 def guides(a, scale):
@@ -200,6 +203,11 @@ def edges(browser, app):
             assert got['rest'] <= .5 and abs(got['up'] - got['ink']) <= max(.6, got['fs'] * .03), (level, edge, got)
             ups[edge] = got['up'] / got['fs']
         assert 0 == ups['base'] < ups['x'] < ups['cap'] <= ups['ideo'] + .06 < 1.05, ups
+    # 字の横の空き：measureText が答えないブラウザ用に、描いて読む方でも同じ値になる
+    side = ev("()=>['H','国','「'].map(c=>{const cs=getComputedStyle(document.querySelector('.prose section>p')),g=glyph(cs,c),k=parseFloat(cs.fontSize)/400,pen=document.createElement('canvas').getContext('2d');pen.font=cs.fontStyle+' '+cs.fontWeight+' 400px '+cs.fontFamily;const v=inkSides(pen.font,c,pen.measureText(c).width);return [g.left,g.right,v[0]*k,v[1]*k]})")
+    assert all(abs(p - r) < .2 and abs(q - s) < .2 for p, q, r, s in side) and side[0][0] > 0 and side[2][0] > side[0][0], side
+    # Safari のまね：はみ出した分しか答えない measureText でも、行頭・行末の揃えが効く
+    ev("()=>{const P=CanvasRenderingContext2D.prototype,m=P.measureText;P.measureText=function(t){const r=m.call(this,t);return {width:r.width,actualBoundingBoxAscent:r.actualBoundingBoxAscent,actualBoundingBoxDescent:r.actualBoundingBoxDescent,actualBoundingBoxLeft:Math.max(0,r.actualBoundingBoxLeft),actualBoundingBoxRight:Math.max(r.width,r.actualBoundingBoxRight)}}}")
     # 光学：段落ごとに一定の量。折り返しも行の揃えも保つ
     ev("t=>{const p=document.querySelectorAll('.prose section>p');p[1].textContent='「'+t.repeat(12);p[2].textContent='H'+t.repeat(12);p[3].textContent=t.repeat(12);p[3].style.textAlign='right';snapSections()}", sample)
     a.rest()

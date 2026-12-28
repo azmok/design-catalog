@@ -1805,7 +1805,17 @@ const fontOf=cs=&gt;cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFa
 function glyph(cs,ch){
   const font=fontOf(cs),k=parseFloat(cs.fontSize)/400;pen.font=cs.fontStyle+' '+cs.fontWeight+' 400px '+cs.fontFamily;
   if(document.fonts?.check&amp;&amp;!document.fonts.check(font,ch)&amp;&amp;!asked.has(font+ch)){asked.add(font+ch);document.fonts.load(font,ch).then(f=&gt;{if(f.length){edgeMemo.clear();snapLater()}},()=&gt;{})}
-  const m=pen.measureText(ch);return {width:m.width*k,up:m.actualBoundingBoxAscent*k,left:-m.actualBoundingBoxLeft*k,right:(m.width-m.actualBoundingBoxRight)*k};
+  const m=pen.measureText(ch),x=[-m.actualBoundingBoxLeft,m.width-m.actualBoundingBoxRight],[left,right]=Math.abs(x[0])+Math.abs(x[1])&gt;.5?x:inkSides(pen.font,ch,m.width);
+  return {width:m.width*k,up:m.actualBoundingBoxAscent*k,left:left*k,right:right*k};
+}
+/* Safari の measureText は、字の横の空きを 0 と答える（はみ出した分しか返さない）。そのときは 400px の字を描いて、端の画素を読む */
+const brush=document.createElement('canvas');
+function inkSides(font,ch,width){
+  const key='sides'+font+ch;if(edgeMemo.has(key))return edgeMemo.get(key);
+  const w=brush.width=Math.ceil(width)+200,h=brush.height=800,c=brush.getContext('2d',{willReadFrequently:true});c.font=font;c.fillText(ch,100,560);
+  const d=c.getImageData(0,0,w,h).data,on=x=&gt;{for(let y=0;y&lt;h;y++)if(d[(y*w+x)*4+3]&gt;127)return true;return false};
+  let a=0,b=w-1;while(a&lt;w&amp;&amp;!on(a))a++;while(b&gt;a&amp;&amp;!on(b))b--;
+  const v=a&lt;w?[a-100,width-(b+1-100)]:[0,0];edgeMemo.set(key,v);return v;
 }
 function firstText(el,re){const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode())if(re.test(n.data)&amp;&amp;!n.parentElement.closest('rt,rp,sup,sub'))return n;return null}
 function edgeUp(el,kind,css=CSS_EDGE){
