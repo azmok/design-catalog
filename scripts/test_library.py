@@ -446,7 +446,7 @@ def moves(_):
     url = f'http://127.0.0.1:{server.server_port}/{lib.HUMAN}/'
     # 印（data-nav）が付いた瞬間を記録する。あとから見ると、重いページでは動きが先に終わっている
     log = """addEventListener('pagereveal',e=>{const h=document.documentElement,put=v=>{sessionStorage.moved=JSON.stringify(v)};put([false,'','']);
-      sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('page-nav')});
+      sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('page-nav'),state:document.readyState,high:innerHeight,links:[...document.querySelectorAll('.lib-doors a')].map(a=>Math.round(a.getBoundingClientRect().top)),h1:document.querySelector('h1')?.offsetHeight});
       new MutationObserver((_,o)=>{if(h.dataset.nav){put([!!e.viewTransition,h.dataset.nav,document.querySelector('[data-vt]')?.textContent.replace('.','')||'']);o.disconnect()}}).observe(h,{attributes:true,attributeFilter:['data-nav']})})"""
     steps = [('.lib-doors a[href^="elements"]', 'down', '要素'), ('.lib-list a >> nth=1', 'down', '見出し h2–h6'), ('.pn-tabs a >> nth=3', 'next', ''), ('.pn-tabs a >> nth=1', 'prev', ''),
              ('.pn-tabs a >> nth=3', 'next', ''), ('.lib-group h2 a >> nth=0', 'down', '操作'), ('.pn-crumb a >> nth=1', 'up', '操作'), ('.pn-tabs a >> nth=0', 'up', '部品')]
