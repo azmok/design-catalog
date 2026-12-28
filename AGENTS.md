@@ -10,6 +10,10 @@
 
 [あずまの既定](spec/ai/azuma-defaults.json) を読み、書体・部品・影・レイアウト・配色・アイコンを、何も言われなくてもそのとおりにする。1画面のアプリは [出発点](templates/neu-swiss-app/index.html)、何ページもある HTML は [ページの出発点](templates/neu-swiss-pages/README.md) を写して始める。好みを直すのはこの JSON だけ（あずま 2026-12-27）。部品は [Design Library の読み方](spec/ai/library/README.md) の順に探し、ある物を使う。
 
+## Studio と見本の編集（2026-12-29）
+
+設計時から Swiss の段組み・行送り・揃え位置を決める。基準は最新版 Editorial Studio。Design Catalog の Studio と Design Library は [共通の編集機能](plugins/editorial-controls/README.md) を既定で組み込む。その他のアプリ・HTML は組版を共通にし、編集機能の適用範囲が曖昧なら必ず実装前にあずまに聞く。テンプレートをコピーしただけで有効化を決めない。
+
 ## 文章・デザインを作る前に
 
 [共通設計指針 5＋1](spec/ai/design-strategy.md) の「役割と参照先」と該当箇所を読み、読者・判断・情報の順序・視覚表現を確認する。操作があれば結果と回復経路も確認する。[人間向け要約](spec/human/gpt-design-principles.html) は説明用。進捗は共通工程で一度だけ数える。
