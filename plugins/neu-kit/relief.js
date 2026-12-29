@@ -26,9 +26,9 @@ function link(key,id,size){
   for(const [k,v] of Object.entries({x:'-15%',y:'-20%',width:'130%',height:'140%','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
   const move=(x,y,b,out)=>`<feOffset in="SourceAlpha" dx="${n(x)}" dy="${n(y)}"/><feGaussianBlur stdDeviation="${n(b)}" result="${out}"/>`,inside=(o,c,a,out)=>`<feComposite in="SourceAlpha" in2="${o}" operator="out" result="m"/><feFlood class="rl-${c}" flood-opacity="${a}"/><feComposite in2="m" operator="in" result="${out}"/>`;
   f.innerHTML=move(.58,.65,.25,'o1')+inside('o1','deep',.97,'wall')+move(1.65,1.85,.75,'o2')+inside('o2','deep',.17,'fall')
-    +move(.8,.9,.18,'o3')+'<feFlood class="rl-lip"/><feComposite in2="o3" operator="in" result="rim"/><feMerge><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/><feMergeNode in="fall"/><feMergeNode in="wall"/></feMerge>';
+    +move(.8,.9,.18,'o3')+'<feFlood class="rl-lip"/><feComposite in2="o3" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="rim"/><feFlood class="rl-fill" result="k"/><feComposite in="SourceGraphic" in2="k" operator="in" result="fill"/><feMerge><feMergeNode in="rim"/><feMergeNode in="fill"/><feMergeNode in="fall"/><feMergeNode in="wall"/></feMerge>';
   made.set(key,f);return id}
-function dress(el){const id=filter(el.matches('a')?'link':el.classList.contains('neu-sunk')?'sunk':'press',Math.round(parseFloat(getComputedStyle(el).fontSize)),el.dataset.ink??''),v=`url("#${id}")`;if(el.style.filter!==v)el.style.filter=v}
+function dress(el){const a=el.matches('a'),id=filter(a?'link':el.classList.contains('neu-sunk')?'sunk':'press',Math.round(parseFloat(getComputedStyle(el).fontSize)),el.dataset.ink??''),v=`url("#${id}")`+(a?' var(--rl-light,)':'');if(el.style.filter!==v)el.style.filter=v}
 const all=(root=document)=>root.querySelectorAll('.neu-press,.neu-sunk,a.neu-link').forEach(dress);
 window.NeuRelief={dress,refresh:all};
 const boot=()=>{all();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,80)})};

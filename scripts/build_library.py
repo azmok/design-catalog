@@ -260,8 +260,14 @@ class Page:
         up = [] if me == 'index.html' else TABS[:1] + [t for t in TABS if t[0] == here and here != me]
         crumb = '<nav class="pn-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{HUMAN}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
         swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
-        panel = (opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
-                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view') + opts('link', 'リンクの彫り', [('pale', '淡い'), ('', 'ふつう'), ('dark', '濃い')], 'data-view'))
+        tune = ('<div class="lib-tune" role="group" aria-label="リンクの彫り">'
+                f'<p data-page-nav-skip>続きは{self.a(HUMAN + "/components/navigation.html#component-link", "彫ったリンク")}にある</p>'
+                + opts('link', 'リンクの彫り', [('pale', '淡い'), ('', 'ふつう'), ('dark', '濃い')], 'data-view')
+                + '<label class="lib-knob"><span class="neu-label">塗りの色</span><input type="color" name="fill" value="#888888"></label>'
+                + ''.join(f'<label class="lib-knob"><span class="neu-label">{n}</span><input class="neu-range" type="range" name="{k}" min="0" max="{m}" step="{st}" value="{v}"><b data-out="{k}"></b></label>' for k, n, m, st, v in (('alpha', '不透明度', 100, 1, 100), ('blur', '光の広がり', 24, .5, 0)))
+                + '<div class="neu-row"><button type="button" class="neu-btn" data-icon="reset" aria-label="リンクの塗りを既定に戻す"></button><button type="button" class="neu-btn" data-icon="copy" aria-label="いまの値を写す"></button><output class="neu-label" data-said></output></div></div>')
+        panel = (tune + opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
+                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view'))
         # 表紙：題と、盆と板の絵。中のページ：左に道と同じ段のページ、右に題と中身（DC#018 の A・B）
         heading = f'<hgroup><h1 data-page-title><b class="neu-press">{esc(title)}</b><span>.</span></h1><p>{esc(lead)}</p></hgroup>'
         if me == 'index.html':

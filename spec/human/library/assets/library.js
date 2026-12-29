@@ -20,5 +20,16 @@ const view=document.getElementById('view'),opener=document.getElementById('view-
 opener?.addEventListener('click',()=>{view.hidden=!view.hidden;opener.setAttribute('aria-expanded',String(!view.hidden))});
 view?.addEventListener('keydown',e=>{if(e.key==='Escape'){opener.click();opener.focus()}});
 for(const set of document.querySelectorAll('[data-view]')){const k=set.dataset.view;NeuKit.pick(set,LibraryView.get(k)||'');set.addEventListener('change',()=>{LibraryView.set(k,set.dataset.value);dispatchEvent(new Event('resize'))})}
+/* 彫ったリンクの調整：塗りの色・不透明度・光の広がり。値を写して、既定にする値として渡せる */
+const tune=document.querySelector('.lib-tune');
+if(tune){const el=n=>tune.querySelector(`[name="${n}"]`),fill=el('fill'),names=['alpha','blur'],unit={alpha:'%',blur:'px'},rest={alpha:100,blur:0};
+  /* 色を選んでいないときは、いまの底の色を見せる */
+  const now=()=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(tune.querySelector('a')).color;c.fillRect(0,0,1,1);return '#'+[...c.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')};
+  const show=()=>{fill.value=LibraryView.get('fill')||now();for(const n of names){const v=LibraryView.get(n);el(n).value=v===''?rest[n]:v;tune.querySelector(`[data-out=${n}]`).textContent=el(n).value+unit[n]}};
+  tune.addEventListener('input',e=>{const n=e.target.name;if(!n)return;LibraryView.set(n,n!=='fill'&&+e.target.value===rest[n]?'':e.target.value);show()});
+  tune.querySelector('[data-icon=reset]').addEventListener('click',()=>{for(const n of ['fill',...names])LibraryView.set(n,'');requestAnimationFrame(show)});
+  tune.querySelector('[data-icon=copy]').addEventListener('click',async e=>{const b=e.currentTarget,o=tune.querySelector('output[data-said]'),t=`リンクの彫り：塗り ${LibraryView.get('fill')||'既定'}・不透明度 ${el('alpha').value}%・光の広がり ${el('blur').value}px`;
+    try{await navigator.clipboard.writeText(t);o.textContent='写した'}catch{o.textContent=t}setTimeout(()=>o.textContent='',4000)});
+  document.getElementById('view-open')?.addEventListener('click',show);theme?.addEventListener('click',()=>setTimeout(show,200));view.addEventListener('change',()=>setTimeout(show,200));show()}
 sync();
 })();
