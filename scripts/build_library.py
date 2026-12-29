@@ -240,7 +240,7 @@ class Page:
         return posixpath.relpath(path, self.dir) + (f'#{frag}' if frag else '')
 
     def a(self, rel, label, **attrs):
-        attrs.setdefault('class', 'neu-link')  # 文中のリンクは凹凸の文字（plugins/neu-kit/relief.css）
+        attrs.setdefault('class', 'neu-link')  # 文中のリンクは彫った字（plugins/neu-kit/relief.css）
         extra = ''.join(f' {k.replace("_", "-")}="{esc(v)}"' for k, v in attrs.items())
         return f'<a href="{esc(self.to(rel))}"{extra}>{label}</a>'
 
@@ -261,7 +261,7 @@ class Page:
         crumb = '<nav class="pn-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{HUMAN}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
         swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
         panel = (opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
-                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view') + opts('link', 'リンク', [('', '面を沈める'), ('cut', '字を彫る')], 'data-view'))
+                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view') + opts('link', 'リンクの彫り', [('pale', '淡い'), ('', 'ふつう'), ('dark', '濃い')], 'data-view'))
         # 表紙：題と、盆と板の絵。中のページ：左に道と同じ段のページ、右に題と中身（DC#018 の A・B）
         heading = f'<hgroup><h1 data-page-title><b class="neu-press">{esc(title)}</b><span>.</span></h1><p>{esc(lead)}</p></hgroup>'
         if me == 'index.html':

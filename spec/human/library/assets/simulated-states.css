@@ -26,5 +26,5 @@ form.f .num-step input[data-sim=focus]{position:relative;z-index:1}
 [data-neu=soft] .neu-btn[data-sim=active]{background:var(--neu-bg);box-shadow:var(--neu-in);scale:.98;transition-duration:.1s}
 [data-neu=soft] .neu-opts>.neu-btn:is([data-sim=hover],[data-sim=active]):not(:disabled){color:var(--neu-ink)}
 /* plugins/neu-kit/relief.css */
-a.neu-link.neu-link[data-sim=hover]{box-shadow:var(--rl-plate-in-h)}
-a.neu-link.neu-link:is([data-sim=active],[aria-current]:not([aria-current=false])){background:color-mix(in srgb,var(--neu-lo) 48%,transparent);box-shadow:var(--rl-plate-in-h)}
+a.neu-link.neu-link[href][data-sim=hover]{color:var(--rl-floor-h)}
+a.neu-link.neu-link[href]:is([data-sim=active],[aria-current]:not([aria-current=false])){color:var(--rl-floor-h)}

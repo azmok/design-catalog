@@ -5,34 +5,35 @@
    ・インク .neu-ink     ＝ふつうの見出し（字の色はそのまま、縁に光だけ。型押しの浅い版）
    ・浮き   .neu-raised  ＝押せる大きい文字
    ・へこみ .neu-sunk    ＝いまいる所・選んだ後の大きい文字。形は relief.js
-   ・リンク a.neu-link   ＝文中のリンク。色も下線も使わず、字の下の面を沈める（あずま 2026-12-29 22:22）。字だけを彫る版は data-link="cut" を自分か親に付ける
+   ・リンク a.neu-link   ＝文中のリンク。色も下線も使わず、字そのものを面に沈める（あずま 2026-12-29 22:57）
    ・紙の目 --rl-grain   ＝地の background-image に入れる */
 :root{
   --rl-wall:light-dark(color-mix(in srgb,var(--neu-ink) 30%,#2a2826),#000);
   --rl-hi:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 66%,#fff));--rl-keep:.05; /* 字の色を残す割合。暗い画面では影が見えにくいので濃くする */
   --rl-drop:light-dark(color-mix(in srgb,var(--neu-lo) 74%,var(--neu-ink)),#000);
-  --rl-plate:color-mix(in srgb,var(--neu-lo) 26%,transparent);
-  --rl-plate-in:inset 1px 1px 1.5px var(--rl-in1),inset 3px 3px 5px var(--rl-in2),inset -1px -1px 1.5px var(--rl-lip),inset -2.5px -2.5px 4px var(--rl-hi2),.5px .5px .5px var(--rl-lip);
-  --rl-plate-in-h:inset 1.5px 1.5px 2px var(--rl-in1),inset 4px 5px 8px var(--rl-in1),inset -1px -1px 1.5px var(--rl-lip),inset -2.5px -2.5px 4px var(--rl-hi2),.5px .5px .5px var(--rl-lip);
-  --rl-in1:light-dark(color-mix(in srgb,var(--neu-lo) 78%,#4a4650),#07080b);--rl-in2:color-mix(in srgb,var(--rl-in1) 48%,transparent);--rl-lip:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 94%,#fff));--rl-hi2:color-mix(in srgb,var(--rl-lip) 72%,transparent);
-  --rl-cut:.7px .8px 0 var(--rl-hi),-.5px -.6px .4px light-dark(rgb(0 0 0/.72),#000);
+  --rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 86%,#000),color-mix(in srgb,var(--neu-bg) 48%,#fff)); /* 彫ったリンクの底 */
+  --rl-floor-h:light-dark(color-mix(in srgb,var(--neu-lo) 34%,#000),color-mix(in srgb,var(--neu-bg) 12%,#fff));
+  --rl-lip:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 62%,#fff));
   --rl-ink:.8px .9px 0 light-dark(#fff,color-mix(in srgb,var(--neu-hi) 80%,transparent)),-.4px -.5px .4px light-dark(rgb(0 0 0/.5),#000);
   --rl-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .9' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 .5 0 0 0'/%3E%3CfeDiffuseLighting surfaceScale='.5' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer result='l'%3E%3CfeFuncA type='identity'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix in='l' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.55 0 0 0 .4763' result='d'/%3E%3CfeColorMatrix in='l' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .8 0 0 0 -.6928'/%3E%3CfeMerge%3E%3CfeMergeNode in='d'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)'/%3E%3C/svg%3E")}
 /* 暗い画面 */
 :root[data-theme=dark]{--rl-keep:.1}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-keep:.1}}
-/* 文中のリンク。色も下線も使わず、字の下の面を沈める。.prose a などの下線の指定に勝つよう、クラスを2回書く */
-a.neu-link.neu-link{color:inherit;font-weight:500;text-decoration:none;padding:1px 9px 2px;margin-inline:2px;border-radius:9px;background:var(--rl-plate);box-shadow:var(--rl-plate-in);word-break:keep-all;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:box-shadow .15s,background-color .15s}
+/* 文中のリンク。色も下線も使わず、字そのものを面に沈める。壁・底・縁は relief.js のフィルターが描く。JS が無いときは、濃い字と縁の光だけの簡単な版。.prose a などの指定に勝つよう、クラスを2回書く */
+a.neu-link.neu-link{color:var(--rl-floor-h);font-weight:900;text-decoration:none;text-shadow:.05em .055em 0 var(--rl-lip);border-radius:3px;transition:color .15s}
+a.neu-link.neu-link[style*="#rl-link"]{color:var(--rl-floor);text-shadow:none}
 a.neu-link.neu-link :is(code,small){color:inherit;font-weight:inherit;background:none;padding:0}
-@media(hover:hover){a.neu-link.neu-link:hover{box-shadow:var(--rl-plate-in-h)}}
-a.neu-link.neu-link:is(:active,[aria-current]:not([aria-current=false])){background:color-mix(in srgb,var(--neu-lo) 48%,transparent);box-shadow:var(--rl-plate-in-h)}
-/* 字だけを彫る版（data-link="cut" を自分か親に付ける）。面は沈めない */
-a.neu-link.neu-link:is([data-link=cut],[data-link=cut] :not([data-link=plate])){padding:0;margin:0;background:none;box-shadow:none;border-radius:3px;font-weight:700;color:color-mix(in srgb,currentColor 78%,var(--neu-bg));text-shadow:var(--rl-cut)}
+@media(hover:hover){a.neu-link.neu-link[href]:hover{color:var(--rl-floor-h)}}
+a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){color:var(--rl-floor-h)}
+/* 底の濃さ。data-link を <html> に付ける：pale＝淡い、書かない＝ふつう、dark＝濃い（底だけで地との明暗差 4.5 以上）。端末が「コントラストを上げる」のときも濃い */
+:root[data-link=pale]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 90%,var(--neu-bg)),color-mix(in srgb,var(--neu-bg) 64%,#fff))}
+:root[data-link=dark]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 56%,#000),color-mix(in srgb,var(--neu-bg) 38%,#fff))}
+@media(prefers-contrast:more){:root:root{--rl-floor:var(--rl-floor-h)}}
 /* 大きい文字 */
 .neu-ink{text-shadow:var(--rl-ink)}
 .neu-raised{color:var(--neu-bg);text-shadow:-1px -1px 1px var(--neu-hi),-3px -3px 6px var(--neu-hi),1px 1px 1px var(--rl-drop),2px 3px 4px color-mix(in srgb,var(--rl-drop) 62%,transparent),6px 7px 14px color-mix(in srgb,var(--rl-drop) 46%,transparent)}
 .neu-relief{margin:0;font:900 clamp(38px,9vw,64px)/1.35 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
-.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
+.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-deep{flood-color:light-dark(#1d1b19,#000)}.rl-lip{flood-color:var(--rl-lip)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
 /* 影が描かれない環境と印刷では、ふつうの字と下線に戻す */
-@media(forced-colors:active){a.neu-link.neu-link{text-decoration:underline;text-shadow:none!important;box-shadow:none!important;background:none!important}.neu-raised{color:CanvasText}:is(.neu-press,.neu-sunk){filter:none!important}}
-@media print{a.neu-link.neu-link{text-decoration:underline;text-shadow:none!important;box-shadow:none!important;background:none!important}.neu-raised{color:inherit;text-shadow:none}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media(forced-colors:active){a.neu-link.neu-link{color:LinkText;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:CanvasText}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media print{a.neu-link.neu-link{color:inherit;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:inherit;text-shadow:none}:is(.neu-press,.neu-sunk){filter:none!important}}
 @media(prefers-reduced-motion:reduce){a.neu-link.neu-link{transition:none}}
