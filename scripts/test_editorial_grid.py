@@ -193,9 +193,10 @@ def painted(a, scale):
         sy = a.ev('scrollY') + a.skip
         major = [k for k in range(1, len(px)) if px[k] < 175 and px[k - 1] >= 175]
         assert len(major) > 8, len(major)
-        for k in major:   # 線の上端は 7px の倍数
-            d = (k / scale + sy) % 7
-            assert min(d, 7 - d) <= 1 / scale + .6, (scale, y, k, d)
+        for k in major:   # 線の中心は 7px の倍数（画素の境目に丸める分と、ページの端数の分だけ許す）
+            n = next((i for i in range(k, len(px)) if px[i] >= 175), len(px)) - k
+            d = ((k + n / 2) / scale + sy) % 7
+            assert min(d, 7 - d) <= 1 / scale + .05, (scale, y, k, n, d)
         # 帯（面）は 63px ごとに 7px。帯の上端も横罫線の上
         band = [k for k, v in enumerate(px) if 215 < v < 250]
         assert band
@@ -416,7 +417,11 @@ def exported(a):
     assert ev("document.querySelectorAll('#rh-panels .rh-preview').length") == 2
     a.click('rh-close')
     # ページごとの表示でも、隠れたページの分まで書き出す
-    n = css[css.index('位置の吸着'):].count('!important}')
+    # 数は同じ書体で比べる（上の書き出しは Noto の組で測ったので、動く要素の数が違う）
+    ev("document.getElementById('xcur').click()")
+    a.rest()
+    code = a.text('code')
+    n = code[code.index('位置の吸着'):].count('!important}')
     ev("()=>{const b=document.getElementById('tg-view')||document.querySelector('#rail [data-tool=browse]');setTool('browse');b.click()}")
     a.rest()
     a.rest()
@@ -426,7 +431,7 @@ def exported(a):
     a.rest()
     ev("document.getElementById('xcur').click()")
     code = a.text('code')
-    assert abs(code[code.index('位置の吸着'):].count('!important}') - n) <= n * .5
+    assert abs(code[code.index('位置の吸着'):].count('!important}') - n) <= 1, (n, code[code.index('位置の吸着'):][:1500])
     shown = [v for v in a.m() if v['base'] is not None]
     assert shown and all(on(v['db']) for v in shown)
 

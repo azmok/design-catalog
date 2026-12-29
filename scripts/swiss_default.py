@@ -52,7 +52,9 @@ def css_parts(s):
 
 
 # DEF のうち、編集の画面だけで使う項目（#017）。読むページには出さない
-EDIT_ONLY = ",bl:true,blP:true,blH:true,unit:'line',band:true,v:2,mod:'page',ov:{}"
+EDIT_ONLY = ",bl:true,blP:true,blH:true,unit:'line',band:true,to:'text',fit:'all',os:false,oe:false,lv:{h1:true,h2:true,h3:true,h4:true,h5:true,h6:true},eg:{p:'base',h1:'base',h2:'base',h3:'base',h4:'base',h5:'base',h6:'base'},v:3,mod:'page',ov:{}"
+# 横罫線の表示と濃さも編集の画面だけの話。読むページには、隠した値で出す
+SHOWN = ('base:true,rows:false', 'base:false,rows:false'), ('a:15,', 'a:35,')
 
 
 def defaults(s):
@@ -85,6 +87,10 @@ const snapLater=()=>{clearTimeout(snapLater.k);snapLater.k=setTimeout(snapSectio
 
 
 def js_source(s, def_src):
+    def_src = def_src.replace(EDIT_ONLY, '')
+    for a, b in SHOWN:
+        assert a in def_src, a
+        def_src = def_src.replace(a, b)
     init = """{
 const DEF=%s;
 const S=DEF,root=document.documentElement,article=document.querySelector('.prose');
@@ -101,7 +107,7 @@ const snapped=new Map(),disabledGrid=()=>false;
 %s
 window.swissTypeRefresh=snapLater;
 addEventListener('load',snapLater);
-}""" % (def_src.replace(EDIT_ONLY, ''), one(r'\n(const r2=[^\n]+;)', s, 'const r2'), SNAP)
+}""" % (def_src, one(r'\n(const r2=[^\n]+;)', s, 'const r2'), SNAP)
     pieces = [
         ('1. 既定値と縦の吸着（Article Editor の DEF・snapSections）', init),
         ('2. 図の幅（figures）', inner('script', r'>(?=\s*/\* ---------- figures:)', s, 'figures の script')),

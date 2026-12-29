@@ -5,7 +5,7 @@ const script = document.currentScript;
 if (!script || document.querySelector('dc-editorial')) return;
 const studioURL = new URL('../../apps/editorial-studio/index.html', script.src);
 const host = document.createElement('dc-editorial');
-document.body.append(host);
+host.setAttribute('data-focus-hide','');document.body.append(host);
 const ui = host.attachShadow({mode:'open'});
 ui.innerHTML = `<style>
 :host{all:initial;position:fixed;z-index:2147483600;bottom:max(16px,env(safe-area-inset-bottom));left:12px;color:#252531;font:14px/1.5 "Zen Kaku Gothic New",sans-serif}
@@ -35,7 +35,7 @@ const $ = id => ui.getElementById(id), dialog = ui.querySelector('dialog'), fram
 ui.querySelector('a').href = studioURL.href;
 const roles = ['p','h1','h2','h3','h4','h5','h6'];
 for (const tag of roles) $('role').add(new Option(tag==='p'?'本文':tag.toUpperCase(),tag));
-const defaults = () => ({lines:true,alpha:20,leading:28,div:4,snap:true,modes:{},styles:{}});
+const defaults = () => ({lines:true,alpha:20,autoLeading:true,leading:28,div:4,snap:true,modes:{},styles:{}});
 const key = 'dc.editorial.v1:'+location.pathname;
 let state = defaults(), selected, picking=false, raf=0;
 try { const saved=JSON.parse(localStorage.getItem(key)); if(saved?.styles && saved.modes) state={...state,...saved} } catch {}
@@ -103,28 +103,34 @@ function attach(d,id){
   $('panel').hidden=false;renderFields();
  },true);
  const observer=new MutationObserver(records=>{
+  // Only content replacement changes typography. Ignore counters, probes and live previews.
+  const affected=n=>n.nodeType===1 && (n.matches('h1,h2,h3,h4,h5,h6,p,iframe')||n.querySelector('h1,h2,h3,h4,h5,h6,p,iframe'));
+  if(!records.some(r=>r.target.closest?.('h1,h2,h3,h4,h5,h6,p')||[...r.addedNodes,...r.removedNodes].some(affected)))return;
   if(records.some(r=>r.type==="characterData"||r.target!==style&&!r.target.closest?.('dc-editorial')&&
     [...r.addedNodes,...r.removedNodes].some(n=>!n.hasAttribute?.('data-dc-probe')&&!n.hasAttribute?.('data-dc-guide'))))schedule();
  });
- observer.observe(d.body,{childList:true,subtree:true,characterData:true});
+ observer.observe(d.body,{childList:true,subtree:true});
  info.observer=observer;
- const resize=new ResizeObserver(schedule);resize.observe(d.body);info.resize=resize;
+ let lastWidth=d.documentElement.clientWidth;
+ const resize=new ResizeObserver(()=>{const w=d.documentElement.clientWidth;if(w!==lastWidth){lastWidth=w;schedule()}});
+ resize.observe(d.documentElement);info.resize=resize;
  d.fonts?.ready.then(schedule);
- d.addEventListener('load',schedule,true);
+ d.addEventListener('load',e=>{if(e.target.matches?.('iframe,img,link[rel=stylesheet]'))schedule()},true);
 }
 function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
 function draw(){
  raf=0;
  for(const [d,info] of docs){
   if(d!==document&&(!d.defaultView?.frameElement?.isConnected||d.defaultView.frameElement.contentDocument!==d)){info.observer.disconnect();info.resize.disconnect();docs.delete(d);continue}
-  for(const f of d.querySelectorAll('iframe[srcdoc]')){
+  for(const f of d.querySelectorAll('iframe[srcdoc]:not([data-grid-ignore])')){
    try{attach(f.contentDocument,info.id+'/'+path(f))}catch{}
   }
   layout(d,info);
  }
 }
 function layout(d,{style,lines,id}){
- const step=state.leading/state.div;
+ const nativeSheet=!!d.querySelector('link[href$="/swiss-default.css"]') || d!==document;
+ const stepFor=L=>L/state.div;
  const rules=[];
  for(const [selector,values] of Object.entries(state.styles[id]||{})){
   try{
@@ -135,6 +141,11 @@ function layout(d,{style,lines,id}){
   }catch{}
  }
  style.textContent=rules.join('\n');
+ const sample=d.querySelector('main .prose p:not([data-swiss-role]),main .sheet p,main p:not([data-swiss-role])');
+ const bodyLine=sample && parseFloat(css(d,sample).lineHeight);
+ const L=state.autoLeading && bodyLine>=12 && bodyLine<=96 ? bodyLine : state.leading;
+ const step=stepFor(L);
+ if(d===document && state.autoLeading && ui.activeElement!==$('leading'))$('leading').value=L;
  lines.hidden=false;
  lines.style.cssText='position:absolute;inset:0 0 auto;pointer-events:none;z-index:2147483000;height:0;opacity:'+(state.lines?state.alpha/100:0);
  const guides=new Map([[d.body,lines]]);
@@ -154,27 +165,27 @@ function layout(d,{style,lines,id}){
  }
  const items=[];
  for(const el of d.querySelectorAll('h1,h2,h3,h4,h5,h6,p')){
+  if(!el.closest('main,article,[data-grid-content]') && !state.modes[el.localName])continue;
   const mode=state.modes[el.localName];
   if(!(mode?mode==='on':state.snap)||el.closest('nav,button,dialog,aside,form,[contenteditable],[data-grid-ignore]')||!el.offsetHeight)continue;
   const cs=css(d,el);
   if(cs.display!=='block'||!['static','relative'].includes(cs.position)||cs.writingMode!=='horizontal-tb')continue;
-  const q=path(el),unit=el.localName==='p'?state.leading:step;
+  const q=path(el),unit=el.localName==='p'&&!el.hasAttribute('data-swiss-role')?L:step;
   const natural=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.3;
   const requested=state.styles[id]?.[q]?.['line-height']?natural:el.localName==='p'?unit:natural;
   const height=Math.max(Math.ceil(parseFloat(cs.fontSize)/unit),Math.round(requested/unit),1)*unit;
   items.push({el,q,unit,pad:parseFloat(cs.paddingTop)||0});
-  rules.push(q+'{line-height:'+height+'px!important}');
+  if(!state.autoLeading || (!nativeSheet && el.closest('main .prose,main.sheet,[data-grid-content]')))rules.push(q+'{line-height:'+height+'px!important}');
  }
  style.textContent=rules.join('\n');
  for(const {el,q,unit,pad} of items){
   const probe=d.createElement('span');probe.dataset.dcProbe='';
   probe.style.cssText='all:initial!important;display:inline-block!important;width:0!important;height:0!important;vertical-align:baseline!important';
   el.prepend(probe);
-  const y=probe.getBoundingClientRect().top-guide(el).getBoundingClientRect().top;probe.remove();
+  let y;try{y=probe.getBoundingClientRect().top-guide(el).getBoundingClientRect().top}finally{probe.remove()}
   const delta=(((-y)%unit)+unit)%unit;
   if(delta>.5&&unit-delta>.5)style.sheet?.insertRule(q+'{padding-top:'+(pad+delta)+'px!important}',style.sheet.cssRules.length);
  }
- const L=state.leading;
  for(const [root,layer] of guides){
  layer.style.height=(root===d.body?Math.max(0,d.documentElement.scrollHeight-(layer.getBoundingClientRect().top+d.defaultView.scrollY)):root.scrollHeight)+'px';
  layer.style.background='linear-gradient(#37308e 1px,transparent 1px) 0 0/100% '+L+'px,linear-gradient(#37308e55 1px,transparent 1px) 0 0/100% '+step+'px';
@@ -184,7 +195,7 @@ function layout(d,{style,lines,id}){
 for(const id of ['leading','alpha','div','snap','lines']){
  const input=$(id);
  input.onchange=()=>{if(!input.value||!input.checkValidity()){sync();return}
- change(()=>state[id]=input.type==='checkbox'?input.checked:Number(input.value))};
+ change(()=>{if(id==='leading')state.autoLeading=false;state[id]=input.type==='checkbox'?input.checked:Number(input.value)})};
 }
 $('mode').onchange=()=>change(()=>state.modes[$('role').value]=$('mode').value);
 $('role').onchange=sync;

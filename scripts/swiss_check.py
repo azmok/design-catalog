@@ -186,6 +186,10 @@ def reference(browser, base, width, theme):
     roles = {k: v['selector'] for k, v in json.loads((ROOT / TOKENS).read_text('utf-8'))['roles'].items()}
     ctx, page = opened(browser, base + quote(EDITOR), width, theme, 45000)
     try:
+        # 「全部の行」は、線に乗せるために見出しの行の高さを丸める（編集中の調整）。比べるのは丸める前の設計の値なので「1行目だけ」で測る
+        page.evaluate("()=>document.querySelector('#gd-fit [data-v=first]').click()")
+        page.wait_for_function("()=>document.querySelector('#gd-fit [data-v=first]').getAttribute('aria-pressed')==='true'")
+        page.wait_for_timeout(350)
         ref = page.evaluate('r=>SwissProbe.reference(r)', roles)
         ref['state'], ref['selectors'] = page.evaluate('()=>SwissProbe.state()'), roles
     finally:
@@ -207,7 +211,9 @@ def reference(browser, base, width, theme):
 def body_of(page, url):
     """読み込まれた CSS・JS の中身。ブラウザはときどき中身を手放すので、そのときは同じ配り元から取り直す。それでも読めなければ None"""
     with contextlib.suppress(Exception):
-        return page.assets[url].body()
+        data = page.assets[url].body()
+        if data:
+            return data
     with contextlib.suppress(Exception):
         r = page.context.request.get(url)
         return r.body() if r.ok else None
@@ -225,7 +231,7 @@ def provenance(rep, got, page, target, profile, cell=''):
             if b is None:
                 rep.unsure('provenance', f'{urlsplit(url).path} の中身を読めなかった', cell)
                 return
-            texts.append(b.decode('utf-8', 'replace').strip())
+            texts.append(b.decode('utf-8-sig', 'replace').replace('\r\n', '\n').strip())
     have = lambda f: any((ROOT / f).read_text('utf-8').strip() in t for t in texts)
     need = [SD + 'swiss-default.css', SD + 'swiss-mixed.js', SD + 'swiss-default.js'] if profile in EDITORIAL else [NK + 'neu.css', NK + 'parts.css']
     for f in need:

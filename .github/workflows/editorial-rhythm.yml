@@ -9,6 +9,7 @@ on:
       - 'templates/neu-swiss-app/**'
       - 'scripts/test_editorial_rhythm.py'
       - 'scripts/test_editorial_grid.py'
+      - 'scripts/test_editorial_lines.py'
       - 'scripts/test_rhythm.mjs'
       - 'scripts/test_neu_states.py'
       - 'plugins/neu-kit/**'
@@ -25,7 +26,7 @@ jobs:
       matrix:
         browser: [chromium, webkit]
         # 並べて走らせる：文字組みと格子・グリッドのタブと位置の吸着・ボタンの状態と影の向き
-        suite: [test_editorial_rhythm, test_editorial_grid, test_neu_states]
+        suite: [test_editorial_rhythm, test_editorial_grid, test_editorial_lines, test_neu_states]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

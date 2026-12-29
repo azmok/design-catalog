@@ -107,7 +107,7 @@ def fallback(browser):
     page.goto(URL.replace('neu-swiss-app', 'neu-swiss-pages'))
     for sel, want in (('.doors a >> nth=0', ['down', 'down 題']), ('.doors a >> nth=1', ['down', 'down 題']), ('.pn-crumb a >> nth=1', ['up', 'up 題']), ('.pn-tabs a >> nth=2', ['next'])):
         page.locator(sel).click()
-        page.wait_for_timeout(1000)
+        page.wait_for_function("() => window.LOG?.length && !document.documentElement.dataset.nav && !document.querySelector('.pn-ghost')", timeout=5000)
         got = page.evaluate('[...new Set(LOG)].sort()')
         ok(f'予備 {sel} は {want} のはずが {got}', got == want)
         ok(f'予備 {sel} 印が残る', page.evaluate("!document.documentElement.dataset.nav&&!document.querySelector('.pn-ghost')"))

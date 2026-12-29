@@ -120,7 +120,10 @@ def main():
                 bad = sorted({(r['k'], j['fs'], r['fs'], j['lh'], r['lh']) for r, j in zip(rows, jr) if abs(r['fs'] - j['fs']) > .01 or r['lh'] != j['lh']})
                 ok(f'{w} {m} 大きさと行の高さが Noto と同じ', not bad, bad[:6])
                 ok(f'{w} {m} 欧文の別名が先頭', all(r['fam'].startswith('AE Latin') for r in rows), {r['fam'] for r in rows})
+                # 役割の値は設計の大きさ。「全部の行」の揃えは見出しとリードの行の高さを横罫線の倍数へ丸めるので、「1行目だけ」にして丸める前を読む
+                f.evaluate("()=>document.querySelector('#gd-fit [data-v=first]').click()")
                 got = f.evaluate(ROLES, {k: v['selector'] for k, v in TOKENS['roles'].items()})
+                f.evaluate("()=>document.querySelector('#gd-fit [data-v=all]').click()")
                 bad = {k: (got[k], v[SIZE_NAME[w]]) for k, v in TOKENS['roles'].items() if not got[k] or {**{x: v[x] for x in ('weight', 'style')}, **v[SIZE_NAME[w]]} != got[k]}
                 ok(f'{w} {m} 役割の値が tokens.json と同じ', len(got) > 15 and not bad, bad)
                 if m == 'roboto-zen':

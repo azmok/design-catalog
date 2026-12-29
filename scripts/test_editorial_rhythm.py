@@ -140,7 +140,8 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     field('custom',0)
     assert state()['div']==4 and f.locator('#rh-error').text_content()
     field('origin',-1.25)
-    assert css('grid-origin') == 6.625
+    # 入れた値のまま。1B で割った余りにすると、1行ごとの線と段の帯の位相が消える
+    assert css('grid-origin') == -1.25
     # 行の高さの px は倍率に直して持つ：本文を変えると px もついてくる
     field('px',36)
     assert css('B')==36 and state()['px'] is None and state()['ratio']==2
