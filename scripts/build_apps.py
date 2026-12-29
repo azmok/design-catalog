@@ -158,7 +158,7 @@ def srcdoc(doc):
 
 def build_editorial(apps):
     """apps/editorial-studio/index.html を組み立てる"""
-    studio = apps['apps/color-studio/index.html']
+    studio = strip_editor(apps['apps/color-studio/index.html'])
     doc = srcdoc(article_doc(apps['apps/article-editor/index.html']))
     # 1. 画面の部品を Color Studio の差し込み口へ
     parts = dict(re.findall(r'<template data-for="([\w-]+)">(.*?)</template>', read(f'{ED}/src/host-link.html'), re.S))
@@ -190,6 +190,25 @@ def build_editorial(apps):
     k = len('<!doctype html>')
     return studio[:k] + note + studio[k:]
 
+def editor_tools(out):
+    """Attach the shared inspector after composition. Keep the flagship free of recursion."""
+    targets = {'templates/neu-swiss-app/index.html'}
+    import glob
+    targets.update(glob.glob('apps/*-studio/index.html'))
+    targets.update(p for p in out if p.startswith('spec/human/library/') and p.endswith('.html'))
+    for path in sorted(targets):
+        path = path.replace(os.sep, '/')
+        if path == 'apps/editorial-studio/index.html':
+            continue
+        doc = out[path] if path in out else read(path)
+        doc = strip_editor(doc)
+        url = os.path.relpath('plugins/editorial-controls/editor.js', os.path.dirname(path)).replace(os.sep, '/')
+        end = doc.lower().rindex('</body>')
+        out[path] = doc[:end] + f'<script data-dc-editor src="{url}"></script>' + doc[end:]
+
+def strip_editor(doc):
+    return re.sub(r'<script data-dc-editor src="[^"]+"></script>', '', doc)
+
 def main():
     os.chdir(ROOT)
     from html_pages import pages
@@ -211,6 +230,7 @@ def main():
     out.update(exports(out))
     from build_library import build as library
     out.update(library(out))
+    editor_tools(out)
     bad = []
     for rel, s in out.items():
         cur = open(P(rel), encoding='utf-8').read() if os.path.exists(P(rel)) else None

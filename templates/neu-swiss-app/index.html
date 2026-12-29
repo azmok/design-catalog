@@ -376,5 +376,5 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',sync);sync()
 $('palette').insertAdjacentHTML('beforeend',KitData['swiss-chosen'].chosen.map(c=>`<button type="button" class="neu-btn" value="${c.id}">${c.title.replace(/（.*/,'')}</button>`).join(''));
 NeuKit.pick($('palette'),root.dataset.palette);$('palette').onchange=()=>{root.dataset.palette=$('palette').dataset.value};
 </script>
-</body>
+<script data-dc-editor src="../../plugins/editorial-controls/editor.js"></script></body>
 </html>

@@ -1,7 +1,7 @@
 {
   "title": "あずまの既定（Azuma Defaults）",
-  "version": "1.5.0",
-  "updated": "2026-12-28",
+  "version": "1.6.0",
+  "updated": "2026-12-29",
   "author": "クラやん（claude-chat・claude-code）",
   "purpose": "新しいアプリ・HTML を作る AI が、最初に読むリファレンス。ここに書いた値を、何も言われなくても使う。あずまがその場で別の指示をしたら、そちらが勝つ。",
   "how_to_edit": "好みが変わったら、このファイルの該当する項目だけを直し、python scripts/build_apps.py を流す（人が見る一覧 spec/human/azuma-defaults.html が作り直される）。細かい数値はここに写さず、source のファイルを直す。",
@@ -41,7 +41,7 @@
       "id": "layout",
       "label": "レイアウト",
       "value": "Editorial Studio の規定（アプリ）／スイスのグリッド（ページ）",
-      "rules": ["アプリ：上に浮いた見出し、左に中身、右に設定。狭い画面では設定を下から出す", "ページ：12段グリッド。型は毎回同じにしない", "余白は行の高さの倍数"],
+      "rules": ["アプリ：上に浮いた見出し、左に中身、右に設定。狭い画面では設定を下から出す", "ページ：12段グリッド。型は毎回同じにしない", "余白は行送りの分割単位で設計", "設計時から Swiss グリッドを使用。本文の行送りを4分割し、全見出しと本文を揃える", "Design Catalog の Studio・Design Library は共通 GUI と最新版 Editorial Studio を標準装備。その他のアプリと HTML の編集範囲が曖昧な場合は着手前にあずまに確認"],
       "source": "plugins/neu-kit/parts.css",
       "also": ["templates/swiss-layouts/README.md"]
     },

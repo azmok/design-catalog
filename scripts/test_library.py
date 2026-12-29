@@ -293,6 +293,8 @@ def works(size):
         t.ok('', '調整のパネルが閉じない', not panel.is_visible())
         # ダブルクリック（指は2回タップ）で道具が消え、••• で戻る。押す物の上では消えない
         spot = t.p.locator('.lib-hero hgroup p')
+        spot.scroll_into_view_if_needed()
+        t.p.evaluate('async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}')
         if touch:
             for _ in range(4):  # 混んだ機械では、2回目が 330ms に間に合わないことがある。間を空けて打ち直す
                 spot.tap()
@@ -537,6 +539,18 @@ def templates(size):
         for e in ENTRIES:
             if e['level'] == 'template':
                 t = Tab(b, size, url=(ROOT / e['link']).as_uri(), page=e['link'])
+                if e['id'] == 'template.neu-swiss-app':
+                    t.p.locator('dc-editorial #toggle').click(timeout=5000)
+                    t.p.locator('dc-editorial #pick').click(timeout=5000)
+                    target = t.p.locator('main h2').first
+                    target.click(timeout=5000)
+                    field = t.p.locator('dc-editorial [id="font-size"]')
+                    before = target.evaluate('e=>getComputedStyle(e).fontSize')
+                    field.fill('23')
+                    field.blur()
+                    t.p.wait_for_function("getComputedStyle(document.querySelector('main h2')).fontSize==='23px'", timeout=5000)
+                    t.p.locator('dc-editorial #undo').click()
+                    t.p.wait_for_function("v=>getComputedStyle(document.querySelector('main h2')).fontSize===v", arg=before, timeout=5000)
                 over = t.p.evaluate('document.documentElement.scrollWidth-innerWidth')
                 t.ok(e['id'], f'横に {over}px はみ出す', over <= 0)
                 t.bad += [(e['id'], f'{t.tag} ▸ JS のエラー：{x[:200]}') for x in t.errors]
