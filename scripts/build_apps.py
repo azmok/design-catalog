@@ -26,6 +26,8 @@ PLUGIN_FILES = {
     'neu-soft': 'plugins/neu-kit/soft.css',
     'neu-soft-js': 'plugins/neu-kit/soft.js',
     'neu-kit': 'plugins/neu-kit/neu-kit.js',
+    'neu-relief': 'plugins/neu-kit/relief.css',
+    'neu-relief-js': 'plugins/neu-kit/relief.js',
     'zen-text': 'plugins/zen-text/zen-text.js',
     'mixed-type': 'plugins/mixed-type/mixed-type.js',
     'table-fit': 'plugins/table-fit/table-fit.js',

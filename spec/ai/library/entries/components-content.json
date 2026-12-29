@@ -105,5 +105,47 @@
       "element.sectioning",
       "element.emphasis"
     ]
+  },
+  {
+    "id": "component.relief-text",
+    "level": "component",
+    "category": "content",
+    "name": "凹凸の文字",
+    "static": true,
+    "purpose": "題や大きい字を、影と光だけで立体にする",
+    "semantic": ".neu-press・.neu-raised・.neu-sunk",
+    "source": {
+      "file": "plugins/neu-kit/relief.css",
+      "match": [
+        ".neu-raised{",
+        ".rl-wall{",
+        ".neu-ink{"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/relief.css",
+      "plugins/neu-kit/relief.js"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.relief-text.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "variants": [
+      "型押し .neu-press＝題・大きい見出し",
+      "浮き .neu-raised＝押せる大きい字",
+      "へこみ .neu-sunk＝いまいる所・選んだ後",
+      "インク .neu-ink＝ふつうの見出し。縁の光だけ"
+    ],
+    "use": "36px 以上の太い字。それより小さい字は .neu-ink か、色のある字にする",
+    "a11y": "字の色が地に近いので、大事なことをこれだけで伝えない。data-ink=\"0〜1\" で濃くできる。強制カラーと印刷ではふつうの字に戻る",
+    "related": [
+      "component.link",
+      "foundation.elevation"
+    ]
   }
 ]

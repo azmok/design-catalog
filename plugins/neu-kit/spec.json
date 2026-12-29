@@ -1,10 +1,10 @@
 {
   "id": "neu-kit",
-  "version": "1.0.0",
-  "updated": "2026-12-27",
+  "version": "1.1.0",
+  "updated": "2026-12-29",
   "author": "クラやん（claude-chat）",
   "purpose": "ニューモーフィズムの色・影・部品・操作の絵。単体では起動しないプラグイン",
-  "plugins": { "neu": "neu.css", "neu-palettes": "palettes.css", "neu-shadow": "shadow.css", "neu-parts": "parts.css", "neu-kit": "neu-kit.js" },
+  "plugins": { "neu": "neu.css", "neu-palettes": "palettes.css", "neu-shadow": "shadow.css", "neu-parts": "parts.css", "neu-kit": "neu-kit.js", "neu-relief": "relief.css", "neu-relief-js": "relief.js" },
   "rules": ["spec/ai/ui-principles.md", "design-systems/visual-design/neumorphism/spec.md"],
   "starter": "templates/neu-swiss-app/index.html",
   "used_by": ["apps/color-studio", "apps/article-editor", "apps/editorial-studio", "apps/typography-studio", "templates/neu-swiss-app", "spec/human/azuma-defaults.html"]
