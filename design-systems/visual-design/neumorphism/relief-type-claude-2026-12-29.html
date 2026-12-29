@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凹凸の文字 4つの作り方</title>
+<meta name="claude:search" content="紙の型押し、半分沈んで半分浮く折れた文字、浮き出し、へこみの4種類を HTML と CSS で再現した見本。見出しと16pxの本文リンクの両方で試せる。文字・光の向き・深さ・インクの濃さをその場で変えられ、コードを写せる。エンボス、デボス、ニューモーフィズムのデモ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Bodoni+Moda:opsz,wght@6..96,500&family=Roboto+Mono:wght@400;500;700&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* 明るい面でしか成り立たない見本なので、明暗の切り替えは持たない（影と光の両方が見える地の明るさが要る） */
+:root{color-scheme:light;--ink:#2b2d33;--mute:#565a64;--acc:#7a1022;--sans:"Roboto Mono","Zen Kaku Gothic New",ui-monospace,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#efeeec;color:var(--ink);font:16px/28px var(--sans);letter-spacing:-.01em;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+/* 光：--sx/--sy は「影が落ちる向き」（光の反対側）の単位ベクトル。--d は深さの倍率。影は全部これの掛け算 */
+.band{--sx:.7;--sy:.7;--d:1;--g:#e7eaf0;--hi:255 255 255;--lo:120 128 150;background:var(--g);padding-block:0 84px;overflow:clip}
+.stage{position:relative;min-height:min(72vh,620px);display:grid;place-items:center;padding:56px 16px}
+.info{position:relative;z-index:1;display:grid;gap:28px 56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.info{grid-template-columns:5fr 7fr}}
+h2{font:700 28px/42px var(--sans);letter-spacing:-.03em}
+h3{font:700 16px/28px var(--sans)}
+.how{display:grid;gap:14px;align-content:start}
+.how p{color:var(--mute)}.how b{color:var(--ink)}
+.use{display:grid;gap:28px;align-content:start}
+.read{font-size:16px;line-height:30px;max-width:38em}
+.read+.read{margin-top:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 0;position:relative;z-index:1}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 42px;align-items:end;justify-content:space-between}
+h1{font:700 28px/35px var(--sans);letter-spacing:-.04em}
+nav{display:flex;flex-wrap:wrap;gap:0 21px}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;line-height:44px;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[role=slider]:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+</style>
+<header><div class="wrap">
+  <h1>凹凸の文字 4つの作り方</h1>
+  <nav aria-label="4つの型"><a href="#press">型押し</a><a href="#fold">折れ</a><a href="#raise">浮き</a><a href="#sink">へこみ</a></nav>
+</div></header>
+
+<style>
+/* 1 型押し ---------------------------------------------------------------- */
+#press{--g:#efeeec;--sx:-.7;--sy:.7;
+  /* 紙：ノイズを高さとみなして斜めから光を当てた面。1枚を敷き詰める */
+  background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .9' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 .5 0 0 0'/%3E%3CfeDiffuseLighting surfaceScale='.36' diffuseConstant='1.155' lighting-color='%23f2f1ef'%3E%3CfeDistantLight azimuth='315' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23p)'/%3E%3C/svg%3E") 0 0/360px}
+.mark{position:relative;font:500 clamp(118px,39vw,290px)/.74 "Bodoni Moda","Shippori Mincho B1",serif;letter-spacing:-.055em;color:#000;padding:.06em .1em .14em}
+.mark span{display:block;white-space:pre}
+.mark i{font-style:normal;display:inline-block}
+.mark span:nth-child(2){margin-left:.32em}
+.t-press{font:800 clamp(36px,8.4vw,68px)/1.3 "Shippori Mincho B1",serif;letter-spacing:.01em;color:#000}
+/* 16px のリンク：字は濃いインクのまま。凹みは「字の縁の光」と「彫った溝の下線」で見せる */
+.a-press{color:var(--acc);font-weight:700;text-decoration:none;
+  text-shadow:calc(var(--sx)*1px) calc(var(--sy)*1px) 0 #fff;
+  padding-bottom:4px;
+  background:linear-gradient(rgb(60 50 50/.62),rgb(60 50 50/.62)) 0 calc(100% - 1.5px)/100% 1.5px no-repeat,linear-gradient(#fff,#fff) 0 100%/100% 1.5px no-repeat;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .18s}
+.a-press:hover{background-size:100% 3px,100% 1.5px}
+</style>
+<section class="band" id="press">
+  <div class="stage"><div class="mark" id="mark" role="img"></div></div>
+  <div class="wrap info">
+    <div class="how">
+      <h2>型押し</h2>
+      <p><b>元の画像</b>　たぶん Photoshop。ロゴの塗りを0%にして、内側の影と縁の光だけ残し、紙の写真に重ねる。</p>
+      <p><b>この見本</b>　文字は本物のテキスト。SVG フィルターが字の形をずらして「影の壁」と「光の壁」を作り、塗りは消す。紙の目も画像ではなく計算。</p>
+      <div class="ctl" data-for="press"></div>
+    </div>
+    <div class="use">
+      <p class="t-press" data-press>静かに、紙へ押す</p>
+      <div>
+        <p class="read">見出しは色を付けず、影だけで読ませる。本文の中では<a class="a-press" href="#fold">折れた文字の作り方</a>のように、字はインクで濃く残し、下に彫った溝を引く。</p>
+        <p class="read">Links in running text keep their ink, and the <a class="a-press" href="#raise">engraved underline</a> tells you where to press.</p>
+      </div>
+      <details><summary>コード</summary><div class="code" data-code="press"></div></details>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 2 折れ ------------------------------------------------------------------ */
+#fold{--g:#d9dde2;--sx:-.62;--sy:.78}
+[data-fold]{position:relative;color:transparent;isolation:isolate}
+[data-fold]::selection{background:rgb(122 16 34/.18)}
+[data-fold]>canvas{position:absolute;z-index:-1;pointer-events:none;max-width:none}
+[data-fold].plain{color:#aab2bb;text-shadow:-2px 3px 5px rgb(60 72 88/.5)}
+.big{font:700 clamp(112px,36vw,400px)/1 "Archivo Narrow","Zen Kaku Gothic New",sans-serif;letter-spacing:.035em;white-space:pre;text-align:center}
+.t-fold{font:900 clamp(36px,8.8vw,62px)/1.35 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em}
+/* 16px のリンク：字ではなく、下の「紙の札」を折る。上は沈み、下は浮く */
+.a-fold{color:var(--acc);font-weight:700;text-decoration:none;padding:3px 7px 4px;margin-inline:2px;border-radius:1px;
+  background:linear-gradient(#b9c1ca,#d3d8de 34%,#e3e7eb 62%,#eef1f4);
+  box-shadow:inset 0 2px 2px -1px rgb(52 64 80/.75),inset calc(var(--sx)*-1px) 1px 1px rgb(52 64 80/.18),inset 0 -1px 0 #fff,
+    calc(var(--sx)*3px) calc(var(--sy)*5px) 4px -2px rgb(52 64 80/.55),calc(var(--sx)*7px) calc(var(--sy)*9px) 9px -4px rgb(52 64 80/.4);
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:box-shadow .16s,background-color .16s}
+.a-fold:hover{text-decoration:underline;text-underline-offset:4px}
+.a-fold:active{box-shadow:inset 0 2px 3px rgb(52 64 80/.6),inset 0 -1px 0 #fff}
+</style>
+<section class="band" id="fold">
+  <div class="stage"><p class="big" data-fold id="big">SHIFT</p></div>
+  <div class="wrap info">
+    <div class="how">
+      <h2>折れ</h2>
+      <p><b>元の画像</b>　字の面が斜めに傾き、上は紙より下、下は紙より上。3D ソフトで組むか、Photoshop で壁と影を1枚ずつ描く作り。CSS だけでは壁の角と落ち影が合わない。</p>
+      <p><b>この見本</b>　字の形から高さの地図を作り、光を何十本も飛ばして影を計算している（WebGL）。だから字を変えても、壁も影も合う。</p>
+      <div class="ctl" data-for="fold"></div>
+    </div>
+    <div class="use">
+      <p class="t-fold" data-fold>半分沈み、半分浮く</p>
+      <div>
+        <p class="read">16px の字をそのまま折ると潰れて読めない。だから<a class="a-fold" href="#raise">浮いた文字へ進む</a>のように、字の下の札を折る。上の縁が沈み、下の縁が紙から離れる。</p>
+        <p class="read">The same trick works for <a class="a-fold" href="#sink">short English links</a> inside a sentence.</p>
+      </div>
+      <details><summary>コード</summary><div class="code" data-code="fold"></div></details>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 3 浮き ------------------------------------------------------------------ */
+#raise{--g:#e6e9ef;--lo:142 148 178}
+/* 影は近い・中・遠いの3段。1段だと絵に見え、3段で物に見える。面のわずかな傾斜と縁の光が仕上げ */
+.up{border:0;color:#686c86;background:linear-gradient(calc(atan2(var(--sy),var(--sx)) + 90deg),#eceff4,#e2e5ec);
+  box-shadow:
+    inset calc(var(--sx)*1px) calc(var(--sy)*1px) 1px rgb(var(--hi)/.9),
+    inset calc(var(--sx)*-1px) calc(var(--sy)*-1px) 1px rgb(var(--lo)/.16),
+    calc(var(--sx)*var(--d)*2px) calc(var(--sy)*var(--d)*2px) calc(var(--d)*3px) rgb(var(--lo)/.38),
+    calc(var(--sx)*var(--d)*7px) calc(var(--sy)*var(--d)*7px) calc(var(--d)*11px) rgb(var(--lo)/.36),
+    calc(var(--sx)*var(--d)*16px) calc(var(--sy)*var(--d)*16px) calc(var(--d)*30px) rgb(var(--lo)/.24),
+    calc(var(--sx)*var(--d)*-3px) calc(var(--sy)*var(--d)*-3px) calc(var(--d)*5px) rgb(var(--hi)/.95),
+    calc(var(--sx)*var(--d)*-9px) calc(var(--sy)*var(--d)*-9px) calc(var(--d)*18px) rgb(var(--hi)/.85);
+  transition:box-shadow .16s,background-color .16s}
+button.up{cursor:pointer}
+button.up:active,.up:has(button:active){box-shadow:inset calc(var(--sx)*3px) calc(var(--sy)*3px) 6px rgb(var(--lo)/.6),inset calc(var(--sx)*-3px) calc(var(--sy)*-3px) 6px rgb(var(--hi)/.9)}
+.bars{display:grid;gap:clamp(30px,6vw,46px);width:min(560px,100%)}
+.bar{display:flex;gap:clamp(16px,4vw,30px)}
+.bar .up{height:clamp(62px,14vw,78px);border-radius:39px;display:flex;align-items:center;flex:1}
+.bar.sq .up{border-radius:14px}
+.bar input{all:unset;box-sizing:border-box;flex:1;height:100%;padding-inline:28px;font:400 19px/1 var(--sans);color:#4a4e66;border-radius:inherit}
+.bar input::placeholder{color:#686c86;opacity:1}
+.bar input:focus-visible{outline:2px solid var(--acc);outline-offset:-4px}
+.bar .up.ico,.bar .in-ico{flex:none;width:clamp(62px,14vw,78px);justify-content:center;padding:0}
+.bar .in-ico{height:100%;border:0;background:none;color:#686c86;cursor:pointer;display:grid;place-items:center;border-radius:inherit}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* 文字を浮かせる：字の色＝地の色。影だけで形が出る */
+.t-raise{font:900 clamp(40px,10vw,72px)/1.3 "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;
+  color:color-mix(in srgb,var(--ink) calc(var(--inkp,0)*1%),var(--g));
+  text-shadow:
+    calc(var(--sx)*var(--d)*-1px) calc(var(--sy)*var(--d)*-1px) 1px #fff,
+    calc(var(--sx)*var(--d)*-4px) calc(var(--sy)*var(--d)*-4px) 7px #fff,
+    calc(var(--sx)*var(--d)*1px) calc(var(--sy)*var(--d)*1px) 1px rgb(var(--lo)/.75),
+    calc(var(--sx)*var(--d)*3px) calc(var(--sy)*var(--d)*3px) 4px rgb(var(--lo)/.6),
+    calc(var(--sx)*var(--d)*8px) calc(var(--sy)*var(--d)*8px) 14px rgb(var(--lo)/.5)}
+.a-raise{color:var(--acc);font-weight:700;text-decoration:none;padding:2px 10px 3px;margin-inline:3px;border-radius:14px;background:linear-gradient(#f0f2f6,#e3e6ed);
+  box-shadow:inset 0 0 0 .5px rgb(var(--lo)/.35),
+    calc(var(--sx)*1px) calc(var(--sy)*1px) 2px rgb(var(--lo)/.7),calc(var(--sx)*3px) calc(var(--sy)*3px) 6px rgb(var(--lo)/.5),
+    calc(var(--sx)*-2px) calc(var(--sy)*-2px) 4px #fff;
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:box-shadow .16s}
+.a-raise:hover{text-decoration:underline;text-underline-offset:4px}
+.a-raise:active{box-shadow:inset calc(var(--sx)*2px) calc(var(--sy)*2px) 4px rgb(var(--lo)/.75),inset calc(var(--sx)*-1px) calc(var(--sy)*-1px) 3px #fff}
+</style>
+<section class="band" id="raise">
+  <div class="stage"><div class="bars" id="bars"></div></div>
+  <div class="wrap info">
+    <div class="how">
+      <h2>浮き</h2>
+      <p><b>元の画像</b>　Illustrator か Figma の素材だけど、これは CSS だけでそのまま作れる。</p>
+      <p><b>この見本</b>　<code>box-shadow</code> を7枚。暗い影を近い・中・遠いの3段、光を2段、縁の線を2本。よくある2枚の作りより、ここで差が出る。</p>
+      <div class="ctl" data-for="raise"></div>
+    </div>
+    <div class="use">
+      <p class="t-raise" data-text="raise">面が、浮き上がる</p>
+      <div>
+        <p class="read">本文では小さな札にして浮かせる。<a class="a-raise" href="#sink">へこんだ文字を見る</a>は、押している間だけ沈む。4つの中で「押せる」がいちばん伝わる。</p>
+        <p class="read">Raised chips such as <a class="a-raise" href="#press">letterpress</a> read as buttons at a glance.</p>
+      </div>
+      <details><summary>コード</summary><div class="code" data-code="raise"></div></details>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 4 へこみ ---------------------------------------------------------------- */
+#sink{--g:#ecedf1;--lo:134 132 146}
+.dn{background:color-mix(in srgb,rgb(var(--lo)) 3%,var(--g));box-shadow:
+    inset calc(var(--sx)*var(--d)*1.5px) calc(var(--sy)*var(--d)*1.5px) calc(var(--d)*2px) rgb(var(--lo)/.5),
+    inset calc(var(--sx)*var(--d)*5px) calc(var(--sy)*var(--d)*5px) calc(var(--d)*9px) rgb(var(--lo)/.42),
+    inset calc(var(--sx)*var(--d)*-2px) calc(var(--sy)*var(--d)*-2px) calc(var(--d)*3px) rgb(var(--hi)/.95),
+    inset calc(var(--sx)*var(--d)*-6px) calc(var(--sy)*var(--d)*-6px) calc(var(--d)*10px) rgb(var(--hi)/.75),
+    calc(var(--sx)*1px) calc(var(--sy)*1px) 1px rgb(var(--hi)/.9)}
+.form{display:grid;gap:clamp(24px,5vw,34px);width:min(520px,100%)}
+.form .dn,.form .go{height:78px;border-radius:39px}
+.form input{display:block;width:100%;border:0;padding:0 38px;font:500 19px/1 var(--sans);color:#4c4e55;-webkit-appearance:none;appearance:none}
+.form input::placeholder{color:#686a72;opacity:1}
+#sink .up{background:linear-gradient(135deg,#f0f1f4,#e8e9ed);color:#666870}
+#sink .go{color:var(--acc);font:700 20px/1 var(--sans);display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.keys{display:flex;justify-content:space-evenly}
+.keys .up,.find .up{width:74px;height:74px;border-radius:13px;display:grid;place-items:center;padding:0;flex:none}
+.find{display:flex;gap:24px;align-items:center}
+.t-sink{font:900 clamp(40px,10vw,72px)/1.3 "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;color:#000}
+.a-sink{color:var(--acc);font-weight:700;text-decoration:underline 1.5px;text-underline-offset:4px;padding:3px 10px 5px;margin-inline:2px;border-radius:14px;background:rgb(var(--lo)/.1);
+  box-shadow:inset calc(var(--sx)*1px) calc(var(--sy)*1px) 2px rgb(var(--lo)/.75),inset calc(var(--sx)*3px) calc(var(--sy)*3px) 5px rgb(var(--lo)/.35),inset calc(var(--sx)*-1.5px) calc(var(--sy)*-1.5px) 2px #fff,calc(var(--sx)*1px) calc(var(--sy)*1px) 0 #fff;
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.a-sink:hover{background:rgb(var(--lo)/.22)}
+</style>
+<section class="band" id="sink">
+  <div class="stage"><form class="form" id="form">
+    <input class="dn" id="f-name" aria-label="名前" placeholder="名前" autocomplete="off">
+    <input class="dn" id="f-place" aria-label="町の名前" placeholder="町の名前" autocomplete="off">
+    <button class="up go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>決定</span></button>
+    <div class="keys" id="keys"></div>
+    <div class="find"><input class="dn" id="f-find" aria-label="探す言葉" placeholder="探す言葉" autocomplete="off"><button class="up" type="button" aria-label="探す"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></div>
+  </form></div>
+  <div class="wrap info">
+    <div class="how">
+      <h2>へこみ</h2>
+      <p><b>元の画像</b>　これも Figma か Illustrator。CSS なら <code>inset</code> の影で同じ物ができる。</p>
+      <p><b>この見本</b>　浮きの影を内側に向けて4枚、外の縁に光を1本。文字のほうは <code>inset</code> が使えないので、型押しと同じ SVG フィルターを、ぼかしを大きくして使う。</p>
+      <div class="ctl" data-for="sink"></div>
+    </div>
+    <div class="use">
+      <p class="t-sink" data-sink data-text="sink">面が、沈み込む</p>
+      <div>
+        <p class="read">へこみは「押したあと」に見える形。だから<a class="a-sink" href="#sink">いま開いている所</a>や読み終えたリンクに向く。これから押すリンクに使うなら、下線を必ず残す。</p>
+        <p class="read">Use the <a class="a-sink" href="#press">sunken style</a> for the current page or a visited link.</p>
+      </div>
+      <details><summary>コード</summary><div class="code" data-code="sink"></div></details>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 操作：光の向き・深さ・インク・文字 */
+.ctl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px 24px;align-items:center;margin-top:14px;max-width:420px;--lo:120 124 140}
+.dial{width:76px;height:76px;border-radius:50%;position:relative;cursor:grab;touch-action:none;background:var(--g);box-shadow:3px 3px 7px rgb(var(--lo)/.6),-3px -3px 7px #fff,inset 0 0 0 .5px rgb(var(--lo)/.3)}
+.dial:active{cursor:grabbing}
+.dial svg{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;color:var(--acc);transform:translate(calc(var(--sx)*-24px),calc(var(--sy)*-24px))}
+.sl{display:grid;gap:4px}
+.sl label{display:grid;grid-template-columns:4.6em minmax(0,1fr);align-items:center;font-size:14px;line-height:21px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:rgb(var(--lo)/.12);box-shadow:inset 1px 1px 3px rgb(var(--lo)/.8),inset -1px -1px 2px #fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:#f3f4f6;box-shadow:1px 2px 5px rgb(var(--lo)),-1px -1px 3px #fff}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:rgb(var(--lo)/.12);box-shadow:inset 1px 1px 3px rgb(var(--lo)/.8)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#f3f4f6;box-shadow:1px 2px 5px rgb(var(--lo))}
+.ctl .word{grid-column:1/-1;width:100%;height:48px;border:0;border-radius:12px;padding:0 16px;font:500 16px/1 var(--sans);color:var(--ink);background:rgb(var(--lo)/.12);box-shadow:inset 3px 3px 6px rgb(var(--lo)/.5),inset -2px -2px 5px #fff}
+code{font-family:"Roboto Mono",ui-monospace,monospace;font-size:.92em}
+summary{cursor:pointer;font-weight:700;line-height:44px;width:max-content}
+.code{position:relative}
+.code pre{margin:0;max-height:420px;overflow:auto;background:#fff;color:#22252b;border-radius:6px;padding:20px 20px 24px;font:13px/21px "Roboto Mono",ui-monospace,monospace;box-shadow:0 2px 4px rgb(40 48 66/.12),0 12px 28px -8px rgb(40 48 66/.3)}
+.copy{height:44px;border:0;border-radius:10px;padding:0 16px;margin-bottom:14px;display:flex;align-items:center;gap:8px;background:var(--g);color:var(--ink);font:700 14px/1 var(--sans);cursor:pointer;box-shadow:2px 2px 6px rgb(120 124 140/.6),-2px -2px 6px #fff}
+.copy:active{box-shadow:inset 2px 2px 5px rgb(120 124 140/.6),inset -2px -2px 5px #fff}
+.copy svg{width:20px;height:20px}
+</style>
+
+<footer class="wrap" style="padding-block:28px;font-size:14px;color:var(--mute)">見本：クラやん（claude-chat）・2026-12-29</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="filters"></defs></svg>
+
+<!-- 型押し・へこみ：文字に使う SVG フィルターを、字の大きさ・光・深さから作る -->
+<script id="press-js">
+function relief(el, {sx = -.7, sy = .7, depth = 1, soft = 0, ink = 0, dark = '#35322e'} = {}) {
+  const s = parseFloat(getComputedStyle(el).fontSize);
+  const small = s < 100;                                        // 細い線では、光の壁を狭くして影を濃くする
+  const e = Math.min(2.6, Math.max(.55, s * (small ? .013 : .0085))) * depth;   // 壁の幅（px）
+  const id = el.dataset.reliefId ||= 'relief-' + (relief.n = (relief.n || 0) + 1);
+  const off = (src, k, blur, out) => `<feOffset in="${src}" dx="${sx * e * k}" dy="${sy * e * k}"/><feGaussianBlur stdDeviation="${blur}" result="${out}"/>`;
+  const cut = (a, b, color, o, out) => `<feComposite in="${a}" in2="${b}" operator="out" result="m${out}"/><feFlood flood-color="${color}" flood-opacity="${o}"/><feComposite in2="m${out}" operator="in" result="${out}"/>`;
+  const f = document.getElementById(id) || document.getElementById('filters').appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'filter'));
+  f.id = id;
+  for (const [k, v] of Object.entries({x: '-15%', y: '-25%', width: '130%', height: '150%', 'color-interpolation-filters': 'sRGB'})) f.setAttribute(k, v);
+  const w = 1 + soft;                                           // へこみは壁をなだらかに
+  f.innerHTML =
+    // 紙の繊維で縁をわずかに荒らす（へこみのときは荒らさない）
+    (soft ? '<feOffset in="SourceAlpha" result="a"/>' : `<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceAlpha" in2="n" scale="${Math.min(1.5, s * .012)}" xChannelSelector="R" yChannelSelector="G" result="a"/>`) +
+    off('a', 1.1 * w, e * .32 * w, 'o1') + cut('a', 'o1', dark, soft ? .5 : small ? .86 : .56, 'wall') +        // 影の壁：くっきり
+    off('a', 2.6 * w, e * 1.5 * w, 'o2') + cut('a', 'o2', dark, soft ? .42 : small ? .2 : .2, 'fall') +        // 底に落ちる影：やわらかい
+    off('a', (small ? -1 : -2.6) * w, e * .7 * w, 'o3') + cut('a', 'o3', '#fff', small && !soft ? .5 : 1, 'lit') +                     // 光の壁：内側
+    off('a', 1.3, e * .45, 'o4') + cut('o4', 'a', '#fff', 1, 'rim') +                             // 縁の光：外側
+    off('a', -1.1, e * .8, 'o5') + cut('o5', 'a', dark, .13, 'lip') +                             // 押されて沈む手前
+    `<feFlood flood-color="${dark}" flood-opacity="${(small ? .08 : .018) + soft * .025}"/><feComposite in2="a" operator="in" result="floor"/>
+     <feFlood flood-color="${dark}" flood-opacity="${ink}"/><feComposite in2="a" operator="in" result="inked"/>
+     <feMerge>${['lip', 'rim', 'floor', 'inked', 'lit', 'fall', 'wall'].map(n => `<feMergeNode in="${n}"/>`).join('')}</feMerge>`;
+  el.style.filter = `url(#${id})`;
+}
+</script>
+
+<!-- 折れ：文字 → 高さの地図 → 光の計算（WebGL2）。WebGL2 が無ければ .plain の影つき文字に落ちる -->
+<script id="fold-js">
+const Fold = (() => {
+  const VS = `#version 300 es
+in vec2 q;void main(){gl_Position=vec4(q,0,1);}`;
+  const FS = `#version 300 es
+precision highp float;
+uniform sampler2D T;uniform vec2 R;uniform float S,D,U,K;uniform vec3 L;uniform int N;out vec4 o;
+// 高さ。T.r＝字の縁からの距離（内側が正）、T.g＝字の上端0〜下端1
+float H(vec2 p){vec2 t=texture(T,p/R).rg;if(t.r<=0.)return 0.;
+  float z=mix(-D,U,t.g);return z<0.?max(z,-t.r*K):z;}
+float hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+// 点から光へ向かって進み、途中の高さに当たれば影
+float march(vec3 p,vec3 d,float j){float top=U+.5;float t=S*.002+.6;
+  for(int i=0;i<44;i++){vec3 q=p+d*(t+j*t*.13);if(q.z>top)return 1.;if(H(q.xy)>q.z+.02)return 0.;t=t*1.13+.35;if(t>S*2.4)return 1.;}return 1.;}
+void main(){
+  vec3 A=vec3(0);
+  for(int s=0;s<2;s++){
+    float n=float(N*2+s);
+    vec2 r=fract(vec2(.7548776662,.5698402910)*(n+1.)+hash(gl_FragCoord.xy));
+    vec2 j=fract(vec2(.8191725134,.6710436067)*(n+1.))-.5;         // 画素の中もずらす＝縁がなめらか
+    vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)+j;
+    float h=H(p),e=.8;
+    vec3 nn=normalize(vec3(H(p-vec2(e,0))-H(p+vec2(e,0)),H(p-vec2(0,e))-H(p+vec2(0,e)),2.*e));
+    vec3 P=vec3(p,h+.05);
+    float a=6.2831853*r.x,m=sqrt(r.y);
+    vec3 l=normalize(L+vec3(cos(a),sin(a),0)*m*.17);                // 広さのある光源＝影の縁がぼける
+    float sun=max(dot(nn,l),0.)*march(P,l,r.y);
+    vec3 up=vec3(cos(a)*m,sin(a)*m,sqrt(1.-r.y));                   // 空からの光＝隅が暗くなる
+    vec3 sd=normalize(up+(nn-vec3(0,0,1))*.9);
+    float sky=sd.z<.02?0.:march(P,sd,r.x);
+    A+=vec3(1.,.985,.96)*sun*.86+mix(vec3(.30,.345,.375),vec3(.97,1.,1.03),sky)*.62;
+  }
+  o=vec4(A,2.);}`;
+  const FS2 = `#version 300 es
+precision highp float;uniform sampler2D A;uniform vec3 B,E;out vec4 o;
+vec3 G(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(.0031308,c));}
+void main(){vec4 a=texelFetch(A,ivec2(gl_FragCoord.xy),0);vec3 c=B*a.rgb/a.a/E;
+  c=mix(c,1.-exp(-(c-.8)*5.)*.2,step(.8,c));                        // 明るい所をなだらかに抑える
+  c=G(c);vec3 g=G(B),d=c-g,k=max(d/(1.-g),-d/g);                    // 地の色との差だけを、半透明の影と光にする＝下の紙や字を隠さない
+  float al=clamp(max(k.r,max(k.g,k.b)),0.,1.);al=al<.006?0.:al;o=vec4(al>0.?clamp(d+g*al,0.,1.):vec3(0),al);}`;
+  let G;
+  function boot() {
+    if (G !== undefined) return G;
+    const c = document.createElement('canvas'), gl = c.getContext('webgl2', {antialias: false, preserveDrawingBuffer: true});
+    if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return G = null;
+    const mk = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.bindAttribLocation(p, 0, 'q'); gl.linkProgram(p); return {p, u: n => gl.getUniformLocation(p, n)}; };
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    return G = {c, gl, a: mk(FS), b: mk(FS2), acc: gl.createTexture(), fb: gl.createFramebuffer()};
+  }
+  // 縁までの距離（Felzenszwalb の方法。画素の濃さから縁の位置を小数で求める）
+  function edt(g, w, h) {
+    const n = Math.max(w, h), f = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+    const run = (o, st, len) => { v[0] = 0; z[0] = -1e20; z[1] = 1e20; f[0] = g[o]; for (let q = 1, k = 0, s; q < len; q++) { f[q] = g[o + q * st]; do { const r = v[k]; s = (f[q] - f[r] + q * q - r * r) / (q - r) / 2; } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = 1e20; } for (let q = 0, k = 0; q < len; q++) { while (z[k + 1] < q) k++; const r = v[k]; g[o + q * st] = f[r] + (q - r) * (q - r); } };
+    for (let x = 0; x < w; x++) run(x, w, h);
+    for (let y = 0; y < h; y++) run(y * w, 1, w);
+  }
+  function smooth(a, w, h) {
+    for (const st of [1, w, 1, w]) { const b = new Float32Array(a.length); for (let k = 0; k < a.length; k++) { let v = 0; for (let i = -2; i <= 2; i++) v += a[Math.min(a.length - 1, Math.max(0, k + i * st))]; b[k] = v / 5; } a = b; }
+    return a;
+  }
+  function map(el, dpr, pad) {
+    const box = el.getBoundingClientRect(), cs = getComputedStyle(el), w = Math.round((box.width + pad * 2) * dpr), h = Math.round((box.height + pad * 2) * dpr);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently: true});
+    x.scale(dpr, dpr); x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const lines = [], range = document.createRange(), node = [...el.childNodes].find(n => n.nodeType === 3), text = node ? node.data : '';
+    let i = 0;
+    for (const ch of text) {                                       // ブラウザが組んだ位置をそのまま使う（折り返し・字間もそのまま）
+      range.setStart(node, i); range.setEnd(node, i += ch.length); const r = range.getClientRects()[0]; if (!r || !ch.trim()) continue;
+      const m = x.measureText(ch), by = r.top - box.top + pad + (r.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+      x.fillText(ch, r.left - box.left + pad, by);
+      let l = lines.find(l => Math.abs(l.by - by) < 4); if (!l) lines.push(l = {by, t: 1e9, b: -1e9});
+      if (!'、。，．,.'.includes(ch)) { l.t = Math.min(l.t, by - m.actualBoundingBoxAscent); l.b = Math.max(l.b, by + m.actualBoundingBoxDescent); }
+    }
+    const px = x.getImageData(0, 0, w, h).data, N = w * h, out = new Float64Array(N), inn = new Float64Array(N), T = new Float32Array(N * 2);
+    for (let k = 0; k < N; k++) { const a = px[k * 4 + 3] / 255, d = .5 - a; out[k] = a === 1 ? 0 : a === 0 ? 1e10 : Math.max(0, d) ** 2; inn[k] = a === 1 ? 1e10 : a === 0 ? 0 : Math.max(0, -d) ** 2; }
+    edt(out, w, h); edt(inn, w, h);
+    const sd = new Float32Array(N); for (let k = 0; k < N; k++) sd[k] = Math.sqrt(inn[k]) - Math.sqrt(out[k]);
+    const sm = smooth(sd, w, h);                                   // 曲線の壁に出る細い筋を消す。縁そのものは元のまま
+    for (let y = 0; y < h; y++) {
+      const cy = y / dpr, l = lines.reduce((a, b) => Math.abs((a.t + a.b) / 2 - cy) < Math.abs((b.t + b.b) / 2 - cy) ? a : b, lines[0] || {t: 0, b: 1}), t = Math.min(1, Math.max(0, (cy - l.t) / (l.b - l.t)));
+      for (let q = 0; q < w; q++) { const k = y * w + q; const a = Math.min(1, Math.max(0, sd[k] / 3)); T[k * 2] = sd[k] * (1 - a) + sm[k] * a; T[k * 2 + 1] = t; }
+    }
+    return {w, h, T, cap: lines.length ? (lines[0].b - lines[0].t) * dpr : 1};
+  }
+  const lin = v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+  const queue = []; let busy = false;
+  function pump() {
+    const job = queue[0]; if (!job) { busy = false; return; } busy = true;
+    const {gl, a, b, acc, fb, c} = G, {m, el, o, cv} = job;
+    if (job.i === 0) {
+      c.width = m.w; c.height = m.h; gl.viewport(0, 0, m.w, m.h);
+      const tex = (t, i, f, d) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, i, m.w, m.h, 0, f, d ? gl.FLOAT : gl.HALF_FLOAT, d); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, d ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_MAG_FILTER, d ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); };
+      m.tex ||= gl.createTexture(); tex(m.tex, gl.RG16F, gl.RG, m.T); tex(acc, gl.RGBA16F, gl.RGBA, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, acc, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+    const el_ = 47 * Math.PI / 180, lz = Math.sin(el_), lx = -o.sx * Math.cos(el_), ly = -o.sy * Math.cos(el_);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(a.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.tex);
+    gl.uniform2f(a.u('R'), m.w, m.h); gl.uniform1f(a.u('S'), m.cap); gl.uniform1f(a.u('D'), m.cap * .18 * o.depth); gl.uniform1f(a.u('U'), m.cap * .15 * o.depth); gl.uniform1f(a.u('K'), 3.4); gl.uniform3f(a.u('L'), lx, ly, lz);
+    const passes = job.i === 0 ? 2 : 1;
+    for (let k = 0; k < passes; k++) { gl.uniform1i(a.u('N'), job.i++); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    if (job.i <= 2 || job.i % 8 === 0 || job.i >= job.max) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.BLEND); gl.useProgram(b.p); gl.bindTexture(gl.TEXTURE_2D, acc);
+      const rgb = getComputedStyle(el.closest('[data-ground]') || el).getPropertyValue('--g').trim().match(/\w\w/g).map(h => lin(parseInt(h, 16) / 255));
+      gl.uniform3f(b.u('B'), ...rgb); gl.uniform3f(b.u('E'), lz * .86 + .97 * .62, lz * .86 * .985 + .62, lz * .86 * .96 + 1.03 * .62); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (cv.width !== m.w || cv.height !== m.h) { cv.width = m.w; cv.height = m.h; }
+      const x = cv.getContext('2d'); x.clearRect(0, 0, m.w, m.h); x.drawImage(c, 0, 0);
+      cv.style.cssText = `left:${-m.pad}px;top:${-m.pad}px;width:${m.w / m.dpr}px;height:${m.h / m.dpr}px`;
+    }
+    if (job.i >= job.max) { queue.shift(); el.dataset.done = 1; }
+    requestAnimationFrame(pump);
+  }
+  // render(要素, {sx, sy＝影の向き, depth, remap＝文字や幅が変わった})
+  function render(el, o = {}, remap = true) {
+    try { if (!boot()) { el.classList.add('plain'); return; } } catch (e) { G = null; el.classList.add('plain'); return; }
+    o = {sx: -.62, sy: .78, depth: 1, ...o};
+    let m = el._fold;
+    if (remap || !m) {
+      const fs = parseFloat(getComputedStyle(el).fontSize), pad = Math.round(fs * .4), area = (el.clientWidth + pad * 2) * (el.clientHeight + pad * 2),
+        dpr = Math.min(2, Math.max(1.5, devicePixelRatio || 1), Math.sqrt(2.2e6 / area));   // 大きすぎる板は粗くして、端末を待たせない
+      if (m?.tex) G.gl.deleteTexture(m.tex);
+      m = el._fold = {...map(el, dpr, pad), pad, dpr};
+    }
+    let cv = el.querySelector('canvas'); if (!cv) { cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); el.append(cv); }
+    const k = queue.findIndex(j => j.el === el); if (k >= 0) queue.splice(k, 1);
+    delete el.dataset.done; const job = {el, m, o, cv, i: 0, max: render.max || 64};
+    if (k === 0 || !busy) queue.unshift(job); else queue.push(job);
+    queue.forEach(j => j.i = 0);                                    // 計算用の板は1枚を使い回すので、途中の分は最初から
+    if (!busy) { busy = true; requestAnimationFrame(pump); }
+  }
+  return render;
+})();
+</script>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ico = {
+  find: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', back: '<path d="M20 12H4M10 6l-6 6 6 6"/>', mark: '<path d="M7 4h10v16l-5-4-5 4z"/>',
+  set: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',
+  sun: '<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 012-2h10"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const svg = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ico[n]}</svg>`;
+
+$('#bars').innerHTML = [['', 0], ['sq', 0], ['', 1], ['sq', 1]].map(([c, inside], i) => inside
+  ? `<div class="bar ${c}"><div class="up"><input id="s${i}" aria-label="検索" placeholder="Search..." autocomplete="off"><button class="in-ico" aria-label="検索する">${svg('find')}</button></div></div>`
+  : `<div class="bar ${c}"><div class="up"><input id="s${i}" aria-label="検索" placeholder="Search..." autocomplete="off"></div><button class="up ico" aria-label="検索する">${svg('find')}</button></div>`).join('');
+$('#keys').innerHTML = [['back', '戻る'], ['mark', '印を付ける'], ['set', '設定']].map(([n, l]) => `<button type="button" class="up" aria-label="${l}">${svg(n)}</button>`).join('');
+$('#form').addEventListener('submit', e => e.preventDefault());
+
+// 型ごとの状態。角度は光の来る向き（上が0、時計回り）
+const st = {
+  press: {a: 45, d: 1, ink: 0, w: 'noe shif tica'}, fold: {a: 38, d: 1, w: 'SHIFT'},
+  raise: {a: 315, d: 1, ink: 0, w: '面が、浮き上がる'}, sink: {a: 315, d: 1, ink: 0, w: '面が、沈み込む'}
+};
+const label = {press: 'ロゴの文字（空白で改行）', fold: '大きい文字', raise: '見出しの文字', sink: '見出しの文字'};
+
+function drawMark() {
+  const m = $('#mark'); m.setAttribute('aria-label', st.press.w); m.textContent = '';
+  for (const word of st.press.w.trim().split(/\s+/)) {
+    const line = document.createElement('span');
+    for (const ch of word) { const i = document.createElement('i'); i.textContent = ch; line.append(i); }   // 1字ずつ押す＝重なった所にも縁が残る
+    m.append(line);
+  }
+}
+function fitBig() {
+  const b = $('#big'); b.style.fontSize = ''; const max = b.parentElement.clientWidth - 40, r = document.createRange(); r.selectNodeContents(b.firstChild || b);
+  const w = r.getBoundingClientRect().width; if (w > max) b.style.fontSize = parseFloat(getComputedStyle(b).fontSize) * max / w + 'px';
+}
+function setText(el, t) { const n = [...el.childNodes].find(n => n.nodeType === 3); n ? n.data = t : el.prepend(t); }
+
+function draw(k, remap) {
+  const s = st[k], r = s.a * Math.PI / 180, sx = -Math.sin(r), sy = Math.cos(r), sec = $('#' + k);
+  sec.style.setProperty('--sx', sx.toFixed(3)); sec.style.setProperty('--sy', sy.toFixed(3)); sec.style.setProperty('--d', s.d); sec.style.setProperty('--inkp', s.ink || 0);
+  if (k === 'press') { if (remap) drawMark(); for (const el of $$('#mark i,[data-press]')) relief(el, {sx, sy, depth: s.d, ink: s.ink / 100}); }
+  if (k === 'fold') { if (remap) { setText($('#big'), s.w || ' '); fitBig(); } for (const el of $$('[data-fold]')) Fold(el, {sx, sy, depth: s.d}, remap); }
+  if (k === 'raise' && remap) $('[data-text=raise]').textContent = s.w || ' ';
+  if (k === 'sink') { const el = $('[data-sink]'); if (remap) el.textContent = s.w || ' '; relief(el, {sx, sy, depth: s.d, soft: .9, ink: s.ink / 100, dark: '#4a4858'}); }
+  const dial = sec.querySelector('.dial'); dial.setAttribute('aria-valuenow', Math.round(s.a));
+  self.claude?.hot?.snapshot?.(() => ({st}));
+}
+
+for (const box of $$('.ctl')) {
+  const k = box.dataset.for, s = st[k];
+  box.innerHTML = `<div class="dial" role="slider" tabindex="0" aria-label="光の来る向き" aria-valuemin="0" aria-valuemax="359" title="光の向き">${svg('sun')}</div>
+    <div class="sl"><label>深さ<input type="range" id="${k}-d" min=".4" max="1.8" step=".05" value="${s.d}"></label>${'ink' in s ? `<label>インク<input type="range" id="${k}-ink" min="0" max="90" step="1" value="${s.ink}"></label>` : ''}</div>
+    <input class="word" id="${k}-w" maxlength="24" aria-label="${label[k]}" title="${label[k]}" value="${s.w}" autocomplete="off">`;
+  const dial = box.querySelector('.dial');
+  const turn = e => { const b = dial.getBoundingClientRect(); s.a = (Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI + 360) % 360; draw(k); };
+  dial.addEventListener('pointerdown', e => { dial.setPointerCapture(e.pointerId); turn(e); });
+  dial.addEventListener('pointermove', e => dial.hasPointerCapture(e.pointerId) && turn(e));
+  dial.addEventListener('keydown', e => { const v = {ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10}[e.key]; if (v) { e.preventDefault(); s.a = (s.a + v + 360) % 360; draw(k); } });
+  box.addEventListener('input', e => { const f = e.target.id.split('-')[1]; if (f === 'w') s.w = e.target.value; else s[f] = +e.target.value; draw(k, f === 'w'); });
+}
+
+// 写すコード
+const css = (...sels) => $$('style').flatMap(t => [...t.sheet.cssRules]).filter(r => sels.includes(r.selectorText)).map(r => r.cssText.replace(/([{;]) /g, '$1\n  ').replace(/\n  }/, '\n}')).join('\n\n');
+const vars = k => `/* 影の落ちる向き（光の反対側）と深さ。ここだけ変えれば全部の影がそろう */\n:root {\n  --sx: ${k === 'press' ? '-.7' : k === 'fold' ? '-.62' : '.7'};\n  --sy: ${k === 'fold' ? '.78' : '.7'};\n  --d: 1;\n  --g: ${getComputedStyle($('#' + k)).getPropertyValue('--g').trim()};\n  --hi: 255 255 255;\n  --lo: ${getComputedStyle($('#' + k)).getPropertyValue('--lo').trim()};\n  --acc: #7a1022;\n}\n\n`;
+const code = {
+  press: () => `<h2 class="t-press">静かに、紙へ押す</h2>\n<a class="a-press" href="#">本文のリンク</a>\n<svg width="0" height="0"><defs id="filters"></defs></svg>\n\n<style>\n${vars('press')}${css('.t-press', '.a-press', '.a-press:hover')}\n</style>\n\n<script>${$('#press-js').textContent}\ndocument.fonts.ready.then(() => document.querySelectorAll('.t-press').forEach(el => relief(el)));\n<\/script>`,
+  fold: () => `<h2 class="t-fold" data-fold>半分沈み、半分浮く</h2>\n<a class="a-fold" href="#">本文のリンク</a>\n\n<style>\n${vars('fold')}body { background: var(--g); }\n${css('[data-fold]', '[data-fold] > canvas', '[data-fold].plain', '.t-fold', '.a-fold', '.a-fold:hover', '.a-fold:active')}\n</style>\n\n<script>${$('#fold-js').textContent}\ndocument.fonts.ready.then(() => document.querySelectorAll('[data-fold]').forEach(el => Fold(el)));\n<\/script>`,
+  raise: () => vars('raise') + css('.up', '.t-raise', '.a-raise', '.a-raise:hover', '.a-raise:active'),
+  sink: () => vars('sink') + css('.dn', '.t-sink', '.a-sink', '.a-sink:hover') + '\n\n/* 見出し（.t-sink）は型押しの relief() を使う */\n/* relief(el, {sx: .7, sy: .7, soft: .9, dark: \'#4a4858\'}) */'
+};
+for (const d of $$('details')) d.addEventListener('toggle', () => {
+  const box = d.querySelector('.code'); if (!d.open || box.firstChild) return;
+  const src = code[box.dataset.code](); box.innerHTML = `<button class="copy" type="button">${svg('copy')}<span>コピー</span></button><pre tabindex="0"></pre>`; box.querySelector('pre').textContent = src;
+  const b = box.querySelector('.copy'); b.addEventListener('click', async () => { let t = 'コピーした'; try { await navigator.clipboard.writeText(src); } catch { t = '下を選んで写す'; getSelection().selectAllChildren(box.querySelector('pre')); } b.lastChild.textContent = t; setTimeout(() => b.lastChild.textContent = 'コピー', 1800); });
+});
+
+const all = remap => { for (const k in st) draw(k, remap); };
+const start = async d => {
+  for (const k in d?.st || {}) { Object.assign(st[k], d.st[k]); for (const f of ['d', 'ink', 'w']) { const i = document.getElementById(`${k}-${f}`); if (i) i.value = st[k][f]; } }
+  all(true);
+  try { await Promise.all(['500 99px "Bodoni Moda"', '700 99px "Archivo Narrow"'].map(f => document.fonts.load(f, 'SHIFTnoe')).concat(document.fonts.load('900 60px "Zen Kaku Gothic New"', '半分沈み、浮く'), document.fonts.load('800 60px "Shippori Mincho B1"', '静かに、紙へ押す'))); await document.fonts.ready; } catch {}
+  all(true);
+  let w = innerWidth, t; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => all(true), 200); });
+};
+self.claude?.hot?.ready ? self.claude.hot.ready(start) : start(self.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

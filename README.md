@@ -56,6 +56,7 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 | サイトの造形 | [Journal 7案（Website Studio）](apps/website-studio/index.html) · [Claude](https://claude.ai/artifact/SQVXGjaxYZZJSYZ6sdkdVX) |
 | ポスター | [Poster Atlas](spec/human/poster-studio/poster-atlas.html) |
 | 動き | [Motion Atlas](spec/human/motion/modular-wave.html#all) · [Recursive Zoom](plugins/zoom-kit/index.html) |
+| 凹凸の文字 | [型押し・折れ・浮き・へこみ（見出しと 16px のリンク）](design-systems/visual-design/neumorphism/relief-type-claude-2026-12-29.html)（[Claude で開く](https://claude.ai/artifact/NhwEryYHVacauQn6ZAF3uK)） |
 | UI・情報設計 | [ボタン状態](design-systems/visual-design/neumorphism/button-states-claude-2026-12-23.html) · [HTML設計マップ](spec/human/html-map.html) |
 
 **[全サンプル・日付別履歴・詳細資料](README-reference.md)** — 既存の見本・検証・Claudeリンクを収録。
