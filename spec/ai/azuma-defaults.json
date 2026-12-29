@@ -1,13 +1,13 @@
 {
   "title": "あずまの既定（Azuma Defaults）",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "updated": "2026-12-29",
   "author": "クラやん（claude-chat・claude-code）",
   "purpose": "新しいアプリ・HTML を作る AI が、最初に読むリファレンス。ここに書いた値を、何も言われなくても使う。あずまがその場で別の指示をしたら、そちらが勝つ。",
   "how_to_edit": "好みが変わったら、このファイルの該当する項目だけを直し、python scripts/build_apps.py を流す（人が見る一覧 spec/human/azuma-defaults.html が作り直される）。細かい数値はここに写さず、source のファイルを直す。",
   "scope": {
     "applies": ["新しいアプリ", "新しい HTML（仕様書・見本・資料・報告・説明ページ。あずま 2026-12-27）"],
-    "excludes": ["Noe Shiftica の本番サイト（projects/noe-shiftica-redesign の決定に従う）", "既存アプリの、あずまが個別に決めた見た目"]
+    "excludes": ["報告 HTML の、紙面の影・凹凸の文字・地の色・ダブルクリックで中身だけにする（報告は、書体と組み方、押せる物のニューモーフィズムだけ寄せて、本文は平らなまま。あずま 2026-12-29）", "Noe Shiftica の本番サイト（projects/noe-shiftica-redesign の決定に従う）", "既存アプリの、あずまが個別に決めた見た目"]
   },
   "start": {
     "app": "templates/neu-swiss-app/index.html",
