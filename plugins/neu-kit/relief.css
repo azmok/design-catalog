@@ -29,16 +29,16 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){c
 :root[data-link=dark]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 56%,#000),color-mix(in srgb,var(--neu-bg) 38%,#fff))}
 /* 塗りの色・不透明度・光の広がり（あずま 2026-12-29 23:07）。<html style="--rl-fill:#c6213e;--rl-fill-a:.8;--rl-blur:6px" data-link-light>。
    壁の影と縁の光は、塗りを薄くしても残る。光の色は塗りと同じ。塗りを選んでいなければ縁の光の色。data-link-light が無ければ光は描かない（軽い） */
-:root{--rl-fill:#c0ffb8;--rl-fill-a:.46;--rl-blur:0px} /* ライトの既定：あずまのプリセット（2026-12-29 23:44） */
-:root[data-theme=dark]{--rl-fill:initial;--rl-fill-a:1;--rl-lip-a:.8}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-fill:initial;--rl-fill-a:1;--rl-lip-a:.8}} /* ダークの既定：あずまが決めるまでは、底のグレーのまま */
-:root:is([data-link=pale],[data-link=dark]){--rl-fill:initial;--rl-fill-a:1}
+:root{--rl-fill:#c0ffb8;--rl-fill-a:.46;--rl-blur:0px;--rl-shade:0%} /* ライトの既定：あずまのプリセット（2026-12-29 23:44） */
+:root[data-theme=dark]{--rl-fill-a:.2;--rl-lip-a:.8;--rl-shade:100%}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-fill-a:.2;--rl-lip-a:.8;--rl-shade:100%}} /* ダークの既定。暗い地に黒い影だと、塗りの欠片だけが見えて字が崩れる。影も塗りの色にする＝--rl-shade 100%（あずま 2026-12-29 23:56）。不透明度は仮 */
+:root:root:is([data-link=pale],[data-link=dark]){--rl-fill:initial;--rl-fill-a:1;--rl-shade:0%}
 :root[data-link-light]{--rl-lip:light-dark(color-mix(in srgb,var(--rl-fill,#fff) 14%,#fff),color-mix(in srgb,var(--rl-fill,#fff) 60%,var(--neu-hi)));--rl-light:drop-shadow(0 0 calc(var(--rl-blur)*.35) var(--rl-fill,var(--rl-lip))) drop-shadow(0 0 var(--rl-blur) var(--rl-fill,var(--rl-lip)))}
-@media(prefers-contrast:more){:root:root:root{--rl-floor:var(--rl-floor-h);--rl-fill:initial;--rl-fill-a:1}}
+@media(prefers-contrast:more){:root:root:root{--rl-floor:var(--rl-floor-h);--rl-fill:initial;--rl-fill-a:1;--rl-shade:0%}}
 /* 大きい文字 */
 .neu-ink{text-shadow:var(--rl-ink)}
 .neu-raised{color:var(--neu-bg);text-shadow:-1px -1px 1px var(--neu-hi),-3px -3px 6px var(--neu-hi),1px 1px 1px var(--rl-drop),2px 3px 4px color-mix(in srgb,var(--rl-drop) 62%,transparent),6px 7px 14px color-mix(in srgb,var(--rl-drop) 46%,transparent)}
 .neu-relief{margin:0;font:900 clamp(38px,9vw,64px)/1.35 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
-.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-deep{flood-color:light-dark(#1d1b19,#000)}.rl-lip{flood-color:var(--rl-lip);flood-opacity:var(--rl-lip-a)}.rl-fill{flood-color:#fff;flood-opacity:var(--rl-fill-a)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
+.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-deep{flood-color:color-mix(in srgb,var(--rl-fill,var(--rl-floor)) var(--rl-shade),light-dark(#1d1b19,#000))}.rl-lip{flood-color:var(--rl-lip);flood-opacity:var(--rl-lip-a)}.rl-fill{flood-color:#fff;flood-opacity:var(--rl-fill-a)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
 /* 影が描かれない環境と印刷では、ふつうの字と下線に戻す */
 @media(forced-colors:active){a.neu-link.neu-link{color:LinkText;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:CanvasText}:is(.neu-press,.neu-sunk){filter:none!important}}
 @media print{a.neu-link.neu-link{color:inherit;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:inherit;text-shadow:none}:is(.neu-press,.neu-sunk){filter:none!important}}
