@@ -20,19 +20,23 @@
 :root[data-theme=dark]{--rl-keep:.1}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-keep:.1}}
 /* 文中のリンク。色も下線も使わず、字そのものを面に沈める。壁・底・縁は relief.js のフィルターが描く。JS が無いときは、濃い字と縁の光だけの簡単な版。.prose a などの指定に勝つよう、クラスを2回書く */
 a.neu-link.neu-link{color:var(--rl-floor-h);font-weight:900;text-decoration:none;text-shadow:.05em .055em 0 var(--rl-lip);border-radius:3px;transition:color .15s}
-a.neu-link.neu-link[style*="#rl-link"]{color:var(--rl-floor);text-shadow:none}
+a.neu-link.neu-link[style*="#rl-link"]{color:var(--rl-fill,var(--rl-floor));text-shadow:none}
 a.neu-link.neu-link :is(code,small){color:inherit;font-weight:inherit;background:none;padding:0}
-@media(hover:hover){a.neu-link.neu-link[href]:hover{color:var(--rl-floor-h)}}
-a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){color:var(--rl-floor-h)}
+@media(hover:hover){a.neu-link.neu-link[href]:hover{color:color-mix(in srgb,var(--rl-fill,var(--rl-floor-h)) 76%,var(--rl-floor-h))}}
+a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){color:color-mix(in srgb,var(--rl-fill,var(--rl-floor-h)) 76%,var(--rl-floor-h))}
 /* 底の濃さ。data-link を <html> に付ける：pale＝淡い、書かない＝ふつう、dark＝濃い（底だけで地との明暗差 4.5 以上）。端末が「コントラストを上げる」のときも濃い */
 :root[data-link=pale]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 90%,var(--neu-bg)),color-mix(in srgb,var(--neu-bg) 64%,#fff))}
 :root[data-link=dark]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 56%,#000),color-mix(in srgb,var(--neu-bg) 38%,#fff))}
+/* 塗りの色・不透明度・光の広がり（あずま 2026-12-29 23:07）。<html style="--rl-fill:#c6213e;--rl-fill-a:.8;--rl-blur:6px" data-link-light>。
+   壁の影と縁の光は、塗りを薄くしても残る。光の色は塗りと同じ。塗りを選んでいなければ縁の光の色。data-link-light が無ければ光は描かない（軽い） */
+:root{--rl-fill-a:1;--rl-blur:0px}
+:root[data-link-light]{--rl-lip:light-dark(color-mix(in srgb,var(--rl-fill,#fff) 14%,#fff),color-mix(in srgb,var(--rl-fill,#fff) 48%,#fff));--rl-light:drop-shadow(0 0 calc(var(--rl-blur)*.35) var(--rl-fill,var(--rl-lip))) drop-shadow(0 0 var(--rl-blur) var(--rl-fill,var(--rl-lip)))}
 @media(prefers-contrast:more){:root:root{--rl-floor:var(--rl-floor-h)}}
 /* 大きい文字 */
 .neu-ink{text-shadow:var(--rl-ink)}
 .neu-raised{color:var(--neu-bg);text-shadow:-1px -1px 1px var(--neu-hi),-3px -3px 6px var(--neu-hi),1px 1px 1px var(--rl-drop),2px 3px 4px color-mix(in srgb,var(--rl-drop) 62%,transparent),6px 7px 14px color-mix(in srgb,var(--rl-drop) 46%,transparent)}
 .neu-relief{margin:0;font:900 clamp(38px,9vw,64px)/1.35 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
-.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-deep{flood-color:light-dark(#1d1b19,#000)}.rl-lip{flood-color:var(--rl-lip)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
+.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-deep{flood-color:light-dark(#1d1b19,#000)}.rl-lip{flood-color:var(--rl-lip)}.rl-fill{flood-color:#fff;flood-opacity:var(--rl-fill-a)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
 /* 影が描かれない環境と印刷では、ふつうの字と下線に戻す */
 @media(forced-colors:active){a.neu-link.neu-link{color:LinkText;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:CanvasText}:is(.neu-press,.neu-sunk){filter:none!important}}
 @media print{a.neu-link.neu-link{color:inherit;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:inherit;text-shadow:none}:is(.neu-press,.neu-sunk){filter:none!important}}
