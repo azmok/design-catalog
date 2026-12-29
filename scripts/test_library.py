@@ -539,6 +539,41 @@ def guide(_):
     return bad
 
 
+def kinds(_):
+    """調整パネルは1つ：タブで種類を替えられ、左下に別のボタンが無く、罫線のオフがほかのページでも続く"""
+    from playwright.sync_api import sync_playwright
+    bad = []
+    with sync_playwright() as pw:
+        b = engine(pw)
+        t = Tab(b, SIZES[2], page='index.html')
+        t.ok('', '左下に組版のボタンが出ている', not t.p.evaluate("!!document.querySelector('dc-editorial').shadowRoot.getElementById('toggle')"))
+        t.p.locator('#view-open').click()
+        t.p.locator('#vt-look').focus()
+        t.p.keyboard.press('ArrowRight')
+        t.ok('', '矢印キーで次のタブへ移らない', t.p.locator('#vp-link').is_visible() and not t.p.locator('#vp-look').is_visible())
+        t.p.locator('#vt-grid').click()
+        t.p.locator('[data-ed=lines] [value=false]').click()
+        t.p.wait_for_function("getComputedStyle(document.querySelector('[data-dc-guide]')).opacity==='0'")  # 線は次の描画で消える
+        for page in ('elements/index.html', 'components/actions.html', 'index.html'):
+            t.p.goto((HUMAN / page).as_uri())
+            t.p.wait_for_function("document.querySelector('[data-dc-guide]')?.style.position")
+            got = t.p.evaluate("[getComputedStyle(document.querySelector('[data-dc-guide]')).opacity,localStorage['dc.editorial.grid.v1:library']]")
+            t.ok('', f'{page} へ移ると罫線がオンに戻る {got}', got[0] == '0')
+        t.p.locator('#view-open').click()
+        t.ok('', '最後に見ていたタブを覚えていない', t.p.locator('#vp-grid').is_visible())
+        t.p.locator('#vt-parts').click()
+        t.p.locator('[data-ed=pick]').click()
+        head = t.p.locator('main h2').first
+        head.click()
+        size = t.p.locator('[data-ed="font-size"]')
+        size.fill('23')
+        size.blur()
+        t.p.wait_for_function("getComputedStyle(document.querySelector('main h2')).fontSize==='23px'")
+        bad += t.close()
+        b.close()
+    return bad
+
+
 def templates(size):
     """型：実物のページが開き、エラーと横はみ出しが無い"""
     from playwright.sync_api import sync_playwright
@@ -590,7 +625,7 @@ def main():
     bad = [('', m) for m in static()]
     if '--static' not in sys.argv:
         jobs = [(looks, s, d, PAGES[k::2]) for s in SIZES for d in (False, True) for k in (0, 1)]
-        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), (guide, None), *((templates, s) for s in SIZES)]
+        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), (guide, None), (kinds, None), *((templates, s) for s in SIZES)]
         with ProcessPoolExecutor(min(4, os.cpu_count() or 2)) as pool:
             for r in [pool.submit(*j) for j in jobs]:
                 bad += r.result()
