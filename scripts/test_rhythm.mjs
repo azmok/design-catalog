@@ -20,7 +20,8 @@ R.mode(calc(),r,'off');r.ratio=1.75;r.size=18;
 assert.equal(calc().step,8);
 R.mode(calc(),r,'auto');r.origin=-.25;
 assert.equal(calc().step,7.875);
-assert.equal(calc().origin,7.625);
+// 原点は入れた値のまま（1B で割った余りにすると、1行ごとの線と段の帯の位相が消える）
+assert.equal(calc().origin,-.25);
 assert.equal(R.offset(7.625+50000*7.875,calc()),0);
 for(const value of [0,-1,NaN,Infinity,3.5,500])assert.equal(R.divide(calc(),r,value),false);
 assert.equal(r.div,4);

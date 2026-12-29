@@ -706,6 +706,7 @@ footer.foot{background:light-dark(#fff,#050505);color:light-dark(#5b6466,#ffffff
 /* page-wide grid overlay */
 #pg{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:70}
 #pg>div{position:absolute;pointer-events:none}
+#pg-lines{position:absolute;left:0;top:0;max-width:none;display:block;overflow:hidden;pointer-events:none}
 #hl{position:relative;z-index:85}
 .hov,.hit{position:fixed;pointer-events:none;z-index:85;border:1.5px solid var(--ui);border-radius:2px}
 .hov{border-style:dashed}
@@ -1033,18 +1034,31 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
         <p id="rh-report" class="msg" role="status"></p>
       </details>
       <details class="grp" open><summary>位置を揃える / Snap</summary>
+        <div id="gd-old" hidden><p class="msg">前の版で保存した設定のまま。新しい既定は、記事の題・リード・入れ子の段落まで全部の行を揃え、横罫線を見せる。</p><button class="sb pri" id="gd-new">新しい既定にする</button></div>
         <div class="al-row"><b id="gd-top-l">ブロック上端を揃える</b><button class="sb" id="rh-section" aria-labelledby="gd-top-l rh-section"></button></div>
         <div class="al-row"><b>揃える単位</b><div class="sg" id="gd-unit" role="group" aria-label="揃える単位"><button data-v="line">1行</button><button data-v="step">1B</button></div></div>
         <p class="msg" id="gd-unit-i"></p>
         <div class="al-row"><b id="gd-band-l">章の見出しを段の帯に合わせる</b><button class="sb" id="rh-band" aria-labelledby="gd-band-l rh-band"></button></div>
+        <div class="al-row"><span class="lbl">合わせる所</span><div class="sg" id="gd-to" role="group" aria-label="章の見出しの合わせる所"><button data-v="text">文字の線</button><button data-v="box">箱の上端</button></div></div>
         <p class="msg" id="gd-band-i"></p>
         <p class="msg">節・見出しなどの箱の上端を横罫線に合わせる。文字の基準線ではない。図は個別にオンにしたときだけ。</p>
         <div class="al-row"><b id="gd-text-l">文字の基準線を揃える</b><button class="sb" id="rh-text" aria-labelledby="gd-text-l rh-text"></button></div>
         <div class="al-row"><span class="lbl">対象</span><div class="sg" role="group" aria-label="文字の基準線を揃える対象"><button id="rh-text-p">本文</button><button id="rh-text-h">見出し</button></div></div>
-        <p class="msg">1行目の文字の基準線を横罫線に合わせる。行の高さは変えない。</p>
+        <div class="al-row"><span class="lbl">段</span><div class="sg gd-lv" id="gd-lv" role="group" aria-label="基準線を揃える見出しの段"></div></div>
+        <div class="al-row"><span class="lbl">行</span><div class="sg" id="gd-fit" role="group" aria-label="揃える行"><button data-v="all">全部の行</button><button data-v="first">1行目だけ</button></div></div>
+        <p class="msg" id="gd-fit-i"></p>
+        <p class="msg" id="gd-lines-i" role="status"></p>
         <p class="msg" id="gd-snap" role="status"></p>
         <div class="rh-line" id="gd-own" hidden><span class="msg" id="gd-own-n"></span><button class="sb" id="gd-own-clear">個別設定をすべて外す</button></div>
         <p class="msg">要素ごとの設定は、選択ツールで選んで「プロパティ → 揃え」。</p>
+      </details>
+      <details class="grp"><summary>文字の縁 / Edges</summary>
+        <div class="al-row"><span class="lbl">段</span><div class="sg gd-lv" id="gd-eg-lv" role="group" aria-label="縁を決める段"></div></div>
+        <div class="al-row"><span class="lbl">縦</span><div class="sg gd-lv" id="gd-eg" role="group" aria-label="横罫線に合わせる縁"></div></div>
+        <p class="msg" id="gd-eg-i"></p>
+        <div class="al-row"><b>行頭を光学的に揃える</b><button class="sb" id="gd-os" aria-label="行頭を光学的に揃える"></button></div>
+        <div class="al-row"><b>行末を光学的に揃える</b><button class="sb" id="gd-oe" aria-label="行末を光学的に揃える"></button></div>
+        <p class="msg" id="gd-op-i"></p>
       </details>
       <details class="grp" open><summary>横罫線の間隔 / Baseline grid</summary>
         <div class="rh-line"><label>間隔 <select id="rh-mode"><option value="auto">自動 Auto</option><option value="fixed">固定 Fixed</option><option value="off">停止 Off</option></select></label>
@@ -1263,6 +1277,7 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
 <style>
 .al-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px}
 .al-row b{font-size:12px}
+.al-row>.lbl{flex:none}.gd-lv{flex-wrap:wrap;justify-content:flex-end}
 .al-row+.msg{margin-top:0}
 .gd-num{width:130px}
 .gdot{position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--ui);display:none}
@@ -1315,7 +1330,7 @@ const r2=v=>Math.round(v*1000)/1000;
 const isHex=h=>/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=>t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
 let PGI=0;
-const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:false,rows:false,B:14,off:0,L:12,g:4,a:35,snap:true,bl:true,blP:true,blH:true,unit:'line',band:true,v:2,mod:'page',ov:{}},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
+const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,base:true,rows:false,B:14,off:0,L:12,g:4,a:15,snap:true,bl:true,blP:true,blH:true,unit:'line',band:true,to:'text',fit:'all',os:false,oe:false,lv:{h1:true,h2:true,h3:true,h4:true,h5:true,h6:true},eg:{p:'base',h1:'base',h2:'base',h3:'base',h4:'base',h5:'base',h6:'base'},v:3,mod:'page',ov:{}},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
 /* 記事の種類にかかわらず Roboto Mono＋Zen を既定にする（あずま 2026-12-27・#008）。なくした書体（jetbrains-zen・journal・zen）で保存した分は、開くときに faceNow で読み替える。Noto は維持。 */
 DEF.lay.face=AE_CFG.typeface==='original'?'original':'roboto-zen';
 const faceNow=f=>window.MixedType.tokens.legacyFaces[f]||f;
@@ -1359,7 +1374,7 @@ function rhythmModel(){
   }
   /* 注・図の説明・表など 21px・28px の行の倍率。既定では 1。自動は本文の行と、手の倍率は文字の大きさと同じ割合で動く */
   const k=r.ratio==null&&r.px==null?L/v.L:fs/v.fs;
-  return {...v,fs,L,q,k,step,origin:mod(r.origin,step),links,values};
+  return {...v,fs,L,q,k,step,origin:r.origin,links,values};
  }
  function freeze(m,r){r.links=JSON.parse(JSON.stringify(m.links))}
  function mode(m,r,next){
@@ -1399,6 +1414,25 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 const guideOn=k=>k in visibleLayers?visibleLayers[k]:!!S.pg[k];
 /* 濃さ a%：線はそのまま a%。面（列・段の帯）は広いので 30% に薄めるが、8% までは薄めない（薄い設定で見えなくなるため） */
 const fillAlpha=a=>Math.max(Math.min(a,8),a*.3);
+/* 横罫線と段の帯：ページの上端から数えた絶対の位置に、1枚の SVG の図形として置く。文字と同じページの面にあるので、スクロールと拡大はブラウザがまとめて動かす。
+   タイル（くり返しの背景）は使わない。間隔が小数のとき、タイルの大きさが丸められて下へ行くほどずれるため。1本ずつ画素の境目に丸めるので、ずれは1画素の半分まで・たまらない */
+function gridLines(H){
+  const P=S.pg,m=metrics,W=document.documentElement.clientWidth,d=devicePixelRatio||1,px=v=>Math.round(v*d)/d,n=v=>+v.toFixed(4);
+  if(!m||!P.base&&!P.rows)return '';
+  const box=(y,h)=>'M0 '+n(y)+'h'+W+'v'+n(h)+'h-'+W+'z',path=(p,a)=>p&&'<path d="'+p+'" fill-opacity="'+a/100+'"/>';
+  let rows='',thin='';
+  if(P.rows){
+    const band=P.L*m.step,per=band+P.g*m.step;
+    const fill=(from,top,bottom)=>{for(let k=Math.floor((top-from)/per),y;(y=from+k*per)<bottom;k++){const a=px(Math.max(y,top)),b=px(Math.min(y+band,bottom));if(b>a)rows+=box(a,b-a)}};
+    if(P.mod==='page')fill(m.origin,0,H);
+    else for(const e of document.querySelectorAll('body>header,body>main,body>section,body>footer')){const r=e.getBoundingClientRect();if(r.height>=1)fill(r.top+scrollY,r.top+scrollY,r.bottom+scrollY)}
+  }
+  if(P.base){
+    const line=t=>Math.max(1,Math.round(t*d))/d;
+    for(let i=Math.ceil(-m.origin/m.step),y;(y=m.origin+i*m.step)<=H;i++){const t=line(S.lay.gridSync&&i%S.lay.rhythm.div===0?2:1),a=Math.max(0,px(y-t/2));if(a+t<=H)thin+=box(a,t)}
+  }
+  return '<svg id="pg-lines" width="'+W+'" height="'+H+'" fill="var(--gc)">'+path(rows,fillAlpha(P.a))+path(thin,P.a)+'</svg>';
+}
 function pgRender(){
   queuePaint();
   const P=S.pg,pg=$('pg'),de=document.documentElement,rp=$('rh-paint');
@@ -1406,13 +1440,14 @@ function pgRender(){
   pg.style.height='0px';const H=de.scrollHeight;pg.style.height=H+'px';
   const gb=$('gridbtn');if(gb)gb.setAttribute('aria-pressed',P.base);
   syncLayers();
-  if(disabledGrid()||!P.cols){pg.textContent='';return}
+  if(disabledGrid()){pg.textContent='';return}
+  const lines=gridLines(H);
+  if(!P.cols){pg.innerHTML=lines;return}
   const tint=`color-mix(in srgb,var(--gc) ${fillAlpha(P.a)}%,transparent)`;
   const rs=getComputedStyle(de),n=+rs.getPropertyValue('--cols')||12,G=parseFloat(rs.getPropertyValue('--G'))||24;
   const w=document.querySelector('.wrap'),wr=w.getBoundingClientRect(),wc=getComputedStyle(w),pl=parseFloat(wc.paddingLeft)||0,pr=parseFloat(wc.paddingRight)||0;
   const wl=wr.left+scrollX+pl,ww=wr.width-pl-pr,cw=(ww-(n-1)*G)/n;
-  /* columns: one box per column, placed in exact px. The rows are painted with the baseline grid (paintRhythm) so both share one origin. */
-  let o='';for(let i=0;i<n;i++)o+=`<div style="left:${wl+i*(cw+G)}px;top:0;width:${cw}px;height:${H}px;background:${tint}"></div>`;
+  let o=lines;for(let i=0;i<n;i++)o+=`<div style="left:${wl+i*(cw+G)}px;top:0;width:${cw}px;height:${H}px;background:${tint}"></div>`;
   pg.innerHTML=o;
 }
 
@@ -1420,12 +1455,25 @@ function pgRender(){
    上端（top）・1行目の文字の基準線（base）・段の帯の上端（band、章の見出し h2）の3つ。上の余白を変えて線へ送る。
    線の単位（S.pg.unit）は、本文の1行（line）か横罫線の1B（step）。1行のときの基準線は近い方の線へ。ほかは下の線へ送る（重ならない）。
    毎回すべて外してから上から順に測り直すので、何度やっても増えない。余白の相殺があっても、動かしたい位置から必要な余白を逆算する。 */
-const BLOCKS='body>header,body>main,body>section,body>footer,.prose h2,.prose h3',BODY='.prose>p,.prose section>p,.prose .lead',HEADS='.prose :is(h2,h3,h4,h5,h6)';
+const BLOCKS='body>header,body>main,body>section,body>footer,.prose h2,.prose h3';
+/* 文字の線に揃える対象。記事の題（.prose の外）・リード・入れ子の段落・リストも入れる。表・図・フォームの中は別の行の高さで組むので外す。
+   前の版の保存（v が 2 まで）の本文は、見た目を変えないため前の範囲のまま。題は段の設定 lv.h1 で外れている */
+const TEXT=[{body:'.prose>p,.prose section>p,.prose .lead',heads:'.hero h1,.prose :is(h1,h2,h3,h4,h5,h6)'},
+  {body:'.hero hgroup p,.prose :is(p,li,dt,dd),.prose .lead',heads:'.hero h1,.prose :is(h1,h2,h3,h4,h5,h6)'}];
+const OUTSIDE='table,figure,form,nav,button,label';
+const scope=()=>TEXT[S.pg.v<3?0:1];
+const inScope=(el,k)=>el.matches(scope()[k])&&(S.pg.v<3||!el.parentElement.closest(OUTSIDE));
+const LEVELS=['h1','h2','h3','h4','h5','h6'],EDGES={base:'基準線',cap:'大文字の上',x:'x の高さ',ideo:'和字の上'};
+const levelOf=el=>/^H[1-6]$/.test(el.tagName)?el.tagName.toLowerCase():'p';
 const topBlocks=()=>BLOCKS+(S.lay.gridSync&&S.lay.type!=='legacy'?',.prose section>p':'');
 const NOTEXT='img,picture,figure,video,audio,svg,canvas,iframe,table,hr';
 const snapped=new Map();let snapInfo=new Map(),snapCSS='';
 const putMargin=(el,v,p='')=>v?el.style.setProperty('margin-top',v,p):el.style.removeProperty('margin-top');
-function unsnap(){for(const [e,m] of snapped)putMargin(e,...m);snapped.clear()}
+/* 行の高さと、行頭・行末の光学的な揃えで付けた値（要素 → [項目, 前の値, 前の優先度]…）。余白と同じく、毎回外してから測り直す */
+const dressed=new Map();
+const putProp=(el,p,v,i='')=>v?el.style.setProperty(p,v,i):el.style.removeProperty(p);
+function dress(el,p,v){const a=dressed.get(el)||[];if(!a.some(x=>x[0]===p))a.push([p,el.style.getPropertyValue(p),el.style.getPropertyPriority(p)]);dressed.set(el,a);el.style.setProperty(p,v,'important')}
+function unsnap(){for(const [e,m] of snapped)putMargin(e,...m);snapped.clear();for(const [e,a] of dressed)for(const x of a)putProp(e,...x);dressed.clear()}
 const cleanOv=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).map(([k,v])=>[k,Object.fromEntries(['top','base'].filter(n=>['on','off'].includes(v?.[n])).map(n=>[n,v[n]]))]).filter(([,v])=>Object.keys(v).length));
 /* 揃える線の間隔。1行ごとに揃えられるのは、横罫線が本文の行から決まる「自動」のときだけ */
 const snapB=()=>S.pg.unit==='line'&&S.lay.gridSync&&metrics?metrics.L:S.pg.B;
@@ -1433,7 +1481,13 @@ const snapB=()=>S.pg.unit==='line'&&S.lay.gridSync&&metrics?metrics.L:S.pg.B;
 const wholeLines=(L,g,div)=>L>0&&L%div===0&&g%div===0;
 const bandPer=()=>S.pg.band&&S.pg.snap&&S.lay.gridSync&&metrics&&wholeLines(S.pg.L,S.pg.g,S.lay.rhythm.div)?(S.pg.L+S.pg.g)*S.pg.B:0;
 /* 版（v）の無い保存に無い項目は、前と同じ動き（1B ごとの上端だけ）で読む。お気に入りの見た目を変えないため */
-const OLD_PG={bl:false,blP:true,blH:true,mod:'page',unit:'step',band:false};
+const OLD_PG={bl:false,blP:true,blH:true,mod:'page',unit:'step',band:false,to:'box',fit:'first',os:false,oe:false};
+const OLD_LV={h1:false,h2:true,h3:true,h4:true,h5:true,h6:true};   /* 前の版は記事の題を対象にしていなかった */
+const PG_ONE={mod:['page','section'],unit:['line','step'],to:['text','box'],fit:['all','first']};
+const readLv=(o,old)=>Object.fromEntries(LEVELS.map(k=>[k,typeof o?.[k]==='boolean'?o[k]:(old?OLD_LV:DEF.pg.lv)[k]]));
+const readEg=o=>Object.fromEntries(['p',...LEVELS].map(k=>[k,Object.hasOwn(EDGES,o?.[k])?o[k]:'base']));
+/* 「新しい既定にする」：全部の行を揃え、横罫線を見せる。行の高さ・余白・個別の設定・濃さは変えない */
+function pgDefaults(){const d=S.lay.rhythm.div;for(const k of ['base','snap','bl','blP','blH','unit','band','to','fit','lv','eg','os','oe','v'])S.pg[k]=clone(DEF.pg[k]);if(S.lay.rhythm.mode==='auto'&&!wholeLines(S.pg.L,S.pg.g,d))Object.assign(S.pg,{L:3*d,g:d})}
 /* 前回の画面の状態だけは、1行ごとの揃えに上げる（あずま 2026-12-28）。吸着を切っていた・間隔を固定していた人はそのまま */
 function upgradePg(p){
   if(!p||p.v||!S.pg.snap||S.lay.rhythm.mode!=='auto')return;
@@ -1444,8 +1498,10 @@ function upgradePg(p){
 function readPg(p){
   if(!p||typeof p!=='object')return;
   for(const k of Object.keys(DEF.pg))if(k==='ov')S.pg.ov=cleanOv(p.ov);
-    else if(k==='v')S.pg.v=DEF.pg.v;
-    else if(typeof p[k]===typeof DEF.pg[k]&&(k!=='mod'||['page','section'].includes(p[k]))&&(k!=='unit'||['line','step'].includes(p[k])))S.pg[k]=p[k];
+    else if(k==='v')S.pg.v=p.v>=3?3:2;
+    else if(k==='lv')S.pg.lv=readLv(p.lv,!(p.v>=3));
+    else if(k==='eg')S.pg.eg=readEg(p.eg);
+    else if(typeof p[k]===typeof DEF.pg[k]&&(!PG_ONE[k]||PG_ONE[k].includes(p[k])))S.pg[k]=p[k];
     else if(k in OLD_PG)S.pg[k]=OLD_PG[k];
 }
 /* 要素ごとの設定。範囲（一致する件数）が狭いものが優先。上の余白を手で決めた要素は、全体の「上端」では動かさない */
@@ -1454,13 +1510,15 @@ function snapPlan(){
   const hits=Object.entries(S.pg.ov).map(([sel,o])=>[matches(sel)||[],o]).sort((a,b)=>b[0].length-a[0].length);
   for(const [els,o] of hits)for(const e of els)own.set(e,{...own.get(e),...o});
   for(const [sel,d] of Object.entries(rules))if('margin-top' in d||'margin' in d)for(const e of matches(sel)||[])manual.add(e);
-  return {own,manual,per:bandPer()};
+  const lead=new Set();for(const [sel,d] of Object.entries(rules))if('line-height' in d||'font' in d)for(const e of matches(sel)||[])lead.add(e);
+  return {own,manual,lead,per:bandPer()};
 }
 function snapWish(el,plan){
   const o=plan.own.get(el)||{},P=S.pg,manual=plan.manual.has(el);
-  if(plan.per&&!manual&&!o.top&&!o.base&&el.matches('.prose h2'))return {own:o,manual,base:false,top:true,band:true};
+  const lv=levelOf(el),text=P.bl&&(P.blP&&inScope(el,'body')||P.blH&&P.lv[lv]&&inScope(el,'heads'));
+  if(plan.per&&!manual&&!o.top&&!o.base&&el.matches('.prose h2'))return P.to==='text'&&text?{own:o,manual,base:true,top:false,band:true}:{own:o,manual,base:false,top:true,band:true};
   return {own:o,manual,
-    base:o.base?o.base==='on':P.bl&&(P.blP&&el.matches(BODY)||P.blH&&el.matches(HEADS)),
+    base:o.base?o.base==='on':text,
     top:o.top?o.top==='on':P.snap&&!manual&&el.matches(topBlocks())};
 }
 const canBase=el=>!el.matches(NOTEXT)&&!el.querySelector('p,li,dd,h1,h2,h3,h4,h5,h6,figure,table');
@@ -1472,20 +1530,96 @@ function placeTop(el,target){
   const v=gap>=free?gap:gap-free;
   return Math.abs(at(v)-target)<=.25?v:null;
 }
+/* 文字の縁：基準線から上へ何 px か。大文字と x の高さは、CSS の text-box-edge が使えればブラウザの字の寸法で、使えなければ字形（H・x）を測る。
+   和字の上は CSS に対応が少ないので、いつも「国」の字形で測る。字がまだ届いていなければ取りに行き、届いてから測り直す */
+const pen=document.createElement('canvas').getContext('2d'),edgeMemo=new Map(),asked=new Set();
+const CSS_EDGE=CSS.supports('text-box-trim','trim-both')&&CSS.supports('text-box-edge','cap alphabetic');
+const fontOf=cs=>cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+/* 字形は 400px で測って縮める。小さいまま測ると、字の端が画素に丸められて 1px ほど狂う */
+function glyph(cs,ch){
+  const font=fontOf(cs),k=parseFloat(cs.fontSize)/400;pen.font=cs.fontStyle+' '+cs.fontWeight+' 400px '+cs.fontFamily;
+  if(document.fonts?.check&&!document.fonts.check(font,ch)&&!asked.has(font+ch)){asked.add(font+ch);document.fonts.load(font,ch).then(f=>{if(f.length){edgeMemo.clear();snapLater()}},()=>{})}
+  const m=pen.measureText(ch),x=[-m.actualBoundingBoxLeft,m.width-m.actualBoundingBoxRight],[left,right]=Math.abs(x[0])+Math.abs(x[1])>.5?x:inkSides(pen.font,ch,m.width);
+  return {width:m.width*k,up:m.actualBoundingBoxAscent*k,left:left*k,right:right*k};
+}
+/* Safari の measureText は、字の横の空きを 0 と答える（はみ出した分しか返さない）。そのときは 400px の字を描いて、端の画素を読む */
+const brush=document.createElement('canvas');
+function inkSides(font,ch,width){
+  const key='sides'+font+ch;if(edgeMemo.has(key))return edgeMemo.get(key);
+  const w=brush.width=Math.ceil(width)+200,h=brush.height=800,c=brush.getContext('2d',{willReadFrequently:true});c.font=font;c.fillText(ch,100,560);
+  const d=c.getImageData(0,0,w,h).data,on=x=>{for(let y=0;y<h;y++)if(d[(y*w+x)*4+3]>127)return true;return false};
+  let a=0,b=w-1;while(a<w&&!on(a))a++;while(b>a&&!on(b))b--;
+  const v=a<w?[a-100,width-(b+1-100)]:[0,0];edgeMemo.set(key,v);return v;
+}
+function firstText(el,re){const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode())if(re.test(n.data)&&!n.parentElement.closest('rt,rp,sup,sub'))return n;return null}
+function edgeUp(el,kind,css=CSS_EDGE){
+  if(!kind||kind==='base')return 0;
+  const n=kind==='ideo'?null:firstText(el,/[A-Za-z0-9]/),cs=getComputedStyle(n&&!n.parentElement.closest('code,kbd,samp,var')?n.parentElement:el),font=fontOf(cs),key=kind+css+font;
+  if(edgeMemo.has(key))return edgeMemo.get(key);
+  let v=0;
+  if(css&&kind!=='ideo'){
+    const p=document.createElement('div');p.style.cssText='position:absolute;line-height:normal;white-space:nowrap;text-box-trim:trim-both;text-box-edge:'+(kind==='cap'?'cap':'ex')+' alphabetic';p.style.font=font;p.textContent='Hx';
+    mirror.replaceChildren(p);v=p.getBoundingClientRect().height;mirror.replaceChildren();
+  }
+  if(!v)v=glyph(cs,{cap:'H',x:'x',ideo:'国'}[kind]).up;
+  edgeMemo.set(key,v);return v;
+}
+const edgeOf=el=>S.pg.eg[levelOf(el)]||'base';
+/* 1行目の、揃える縁の位置（ページの px） */
+function anchorY(el){const y=firstBaseline(el);return y==null?null:y-edgeUp(el,edgeOf(el))}
+/* 見出し・リードの行の高さを、文字の大きさに近い 1B の整数倍へ。本文の行（1行）と、手で決めた行の高さは変えない */
+function wholeLeading(el,plan){
+  const cs=getComputedStyle(el),lh=parseFloat(cs.lineHeight),fs=parseFloat(cs.fontSize),B=S.pg.B,n=lh/B;
+  if(!lh||Math.abs(n-Math.round(n))*B<=.02||Math.abs(lh-metrics.L)<=.02||plan.lead.has(el))return;
+  dress(el,'line-height',Math.round(Math.max(1,Math.round(n),Math.ceil(fs/B-.02))*B*1e4)/1e4+'px');
+}
+/* 行頭・行末の光学的な揃え：書体の字の横の空き（H・国）の分だけ、段落ごと外へ出す。行ごとには動かさない。
+   行頭の始め括弧だけは、1行目を字下げの逆で出す（文字の半分まで）。終わりの約物は CSS のぶら下げに任せる */
+const JA=/[\u3000-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/,OPEN='「『（【〈《〔［｛“‘(';
+function optical(el){
+  const P=S.pg;if(!P.os&&!P.oe||!/^(P|H[1-6])$/.test(el.tagName))return;
+  const cs=getComputedStyle(el),al=cs.textAlign,left=al==='left'||al==='start'||al==='justify',right=al==='right'||al==='end';
+  if(cs.direction!=='ltr'||cs.position!=='static'&&cs.position!=='relative'||cs.left!=='auto'&&parseFloat(cs.left))return;
+  const node=firstText(el,/\S/);if(!node)return;
+  const text=el.textContent.trim(),face=getComputedStyle(node.parentElement),em=parseFloat(cs.fontSize),side=(ch,end)=>{const g=glyph(face,JA.test(ch)?'国':'H');return Math.min(em/2,Math.max(0,end?g.right:g.left))};
+  let x=0;
+  if(P.os&&left){
+    const i=node.data.search(/\S/),ch=node.data[i],base=side(ch,false);x=-base;
+    if(OPEN.includes(ch)&&!parseFloat(cs.textIndent)){
+      /* 詰め組み（palt）や行頭の詰めで空きが減っている分は、画面の字の幅との差で引く */
+      const g=glyph(face,ch),r=document.createRange();r.setStart(node,i);r.setEnd(node,i+1);
+      const shown=r.getBoundingClientRect().width-(parseFloat(cs.letterSpacing)||0),gap=Math.min(em/2,g.left-Math.max(0,g.width-shown)-base);
+      if(gap>.3)dress(el,'text-indent',-r2(gap)+'px');
+    }
+  }
+  if(P.oe&&right)x=side(text[text.length-1],true);
+  if(P.oe&&CSS.supports('hanging-punctuation','allow-end'))dress(el,'hanging-punctuation','allow-end');
+  if(Math.abs(x)>.05){if(cs.position==='static')dress(el,'position','relative');dress(el,'left',r2(x)+'px')}
+}
+/* 章の見出しの文字を、帯の中の行の線に乗せる。帯を選び、文字の上がその帯からはみ出さない最初の行の線を返す。必要より下の帯へは送らない */
+function bandLine(y,el,plan,from){
+  const L=snapB(),off=S.pg.off,rise=parseFloat(getComputedStyle(el).fontSize)*.88-edgeUp(el,edgeOf(el));
+  const at=k=>off+Math.ceil((from+k*plan.per+rise-off)/L-.02)*L;
+  let k=Math.floor((y-from)/plan.per)-2;while(at(k)<y-.5)k++;
+  return {down:at(k)-y,up:y-at(k-1)};
+}
 /* fix＝{els,dir}：手動の吸着。求めた余白を [要素, px] で返す（呼ぶ側がルールにする） */
 function alignPass(fix){
   unsnap();snapInfo=new Map();const out=[];
   if(disabledGrid())return out;
   const plan=snapPlan(),B=snapB(),off=S.pg.off,near=(r,u=B)=>r<=.5||u-r<=.5,down=(y,u=B,o=off)=>{const r=rhythm.mod(y-o,u);return near(r,u)?0:u-r};
-  const set=new Set([...document.querySelectorAll(topBlocks()+','+BODY+','+HEADS),...plan.own.keys(),...(fix?fix.els:[])]);
+  const set=new Set([...document.querySelectorAll(topBlocks()+','+scope().body+','+scope().heads),...plan.own.keys(),...(fix?fix.els:[])]);
   const list=[...set].filter(e=>e.isConnected&&!inUI(e)).sort((a,b)=>a===b?0:a.compareDocumentPosition(b)&4?-1:1);
+  /* 折り返しと行の高さが変わるものを先に全部済ませてから、上から順に位置を測る */
+  edgeMemo.clear();
+  if(metrics&&(S.pg.fit==='all'||S.pg.os||S.pg.oe)){for(const el of list){const w=snapWish(el,plan);if(!w.base||!el.getClientRects().length||!canBase(el))continue;if(S.pg.fit==='all')wholeLeading(el,plan);optical(el)}}
   for(const el of list){
     const w=snapWish(el,plan),hand=!!fix&&fix.els.includes(el);if(!w.top&&!w.base&&!hand)continue;
     const box=el.getBoundingClientRect();if(!box.height)continue;   /* ページごとの表示で隠れている */
     const cs=getComputedStyle(el),top=box.top+scrollY,before=[el.style.getPropertyValue('margin-top'),el.style.getPropertyPriority('margin-top')];
     const fixed=/^(inline$|contents|table-)/.test(cs.display)||/^(absolute|fixed|sticky)$/.test(cs.position);
     if(hand&&!w.base&&w.own.top!=='on'&&!fixed&&canBase(el)){
-      const y=firstBaseline(el);
+      const y=anchorY(el);
       if(y!=null){
         const s=w.top?down(top):0,r=rhythm.mod(y+s-off,B),d=near(r)?0:fix.dir<0?-r:fix.dir>0||r>B/2?B-r:-r;
         let v=d?placeTop(el,top+s+d):null;
@@ -1495,34 +1629,56 @@ function alignPass(fix){
       }
     }
     if(!w.top&&!w.base)continue;
-    const info={kind:w.base?'base':w.band?'band':'top',delta:0,rest:0,why:''};snapInfo.set(el,info);
+    const info={kind:w.base?'base':w.band?'band':'top',band:!!w.band,delta:0,rest:0,why:''};snapInfo.set(el,info);
     let y=top;
-    if(w.base){y=canBase(el)?firstBaseline(el):null;if(y==null){info.why=canBase(el)?'基準線を測れない':'文字の段落ではない';continue}}
-    const u=w.band?plan.per:B,from=w.band&&S.pg.mod==='section'?el.closest('body>*').getBoundingClientRect().top+scrollY:off;
-    let d=down(y,u,from);
+    if(w.base){y=canBase(el)?anchorY(el):null;if(y==null){info.why=canBase(el)?'基準線を測れない':'文字の段落ではない';continue}}
+    const inBand=w.band&&w.base,u=w.band&&!inBand?plan.per:B,from=w.band&&S.pg.mod==='section'?el.closest('body>*').getBoundingClientRect().top+scrollY:off;
+    let d=down(y,u,inBand?off:from),up=u-d;
+    if(inBand){const b=bandLine(y,el,plan,from);d=b.down<=.5?0:b.down;up=b.up}
     /* 1行ごとの基準線は、近い方が上ならそちらへ。前の要素との間が半分より詰まるときは下へ */
-    if(d>u/2&&w.base&&S.pg.unit==='line'&&!fixed){
-      let pv=el.previousElementSibling;while(pv&&getComputedStyle(pv).float!=='none')pv=pv.previousElementSibling;   /* 横の注は数えない */
+    if((inBand?d>plan.per/2:d>u/2)&&w.base&&S.pg.unit==='line'&&!fixed){
+      let pv=el.previousElementSibling;if(inBand)for(let p=el;!pv&&(p=p.parentElement)&&p.id!=='article';)pv=p.previousElementSibling;   /* 節の先頭の見出しは、前の節との間を見る */
+      while(pv&&getComputedStyle(pv).float!=='none')pv=pv.previousElementSibling;   /* 横の注は数えない */
       const gap=pv?top-pv.getBoundingClientRect().bottom-scrollY:0;
-      if(u-d<=gap/2&&placeTop(el,top+d-u)!=null)d-=u;else putMargin(el,...before);
+      if(up<=gap/2&&placeTop(el,top-up)!=null)d=-up;else putMargin(el,...before);
     }
     if(d){
       if(fixed)info.why='この置き方（行の中・固定）では動かせない';
       else if(placeTop(el,top+d)==null){putMargin(el,...before);info.why='余白だけでは動かせない'}
       else{snapped.set(el,before);info.delta=d}
     }
-    info.rest=rhythm.offset(y+el.getBoundingClientRect().top+scrollY-top,{origin:from,step:u});
+    info.rest=rhythm.offset(y+el.getBoundingClientRect().top+scrollY-top,{origin:inBand?off:from,step:u});
   }
+  if(S.pg.fit==='all')checkLines(B);
   for(const [el,,before] of out)putMargin(el,...before);
   return out;
+}
+/* 全部の行を、置いたあとの位置で測り直す。1行目がずれていたら（後から動いた横の注など）最大2回だけ置き直す。残ったものは件数と理由を出す */
+function checkLines(B){
+  if(!metrics)return;
+  for(let pass=0;pass<3;pass++){
+    let moved=false;
+    for(const [el,i] of snapInfo){
+      if(i.kind!=='base'||i.why&&!i.n)continue;
+      const up=edgeUp(el,edgeOf(el)),ys=measuredLines(el).map(l=>l.y+scrollY-up);if(!ys.length){i.why='基準線を測れない';continue}
+      const first=rhythm.offset(ys[0],{origin:S.pg.off,step:B});
+      if(Math.abs(first)>.5&&pass<2&&!i.why){const before=[el.style.getPropertyValue('margin-top'),el.style.getPropertyPriority('margin-top')];
+        if(placeTop(el,el.getBoundingClientRect().top+scrollY+(first>0?B-first:-first))!=null){if(!snapped.has(el))snapped.set(el,before);moved=true}else putMargin(el,...before)}
+      const rest=ys.map(y=>rhythm.offset(y,metrics));
+      i.n=ys.length;i.off=rest.filter(r=>Math.abs(r)>.5).length;i.max=Math.max(...rest.map(Math.abs));i.rest=first;
+      if(i.off&&!i.why){const lh=parseFloat(getComputedStyle(el).lineHeight)/metrics.step;i.short=Math.abs(lh-Math.round(lh))>.01?'行の高さが 1B の整数倍ではない':'途中の行の高さが違う'}
+    }
+    if(!moved)return;
+  }
 }
 /* 書き出し用：いまの幅で実測した吸着を、要素ごとの上余白にする。計算し直しはしないので、同じ幅の段（スマホ・タブレット・PC）だけに効かせる */
 function measuredCSS(){
   const w=document.documentElement.clientWidth,media=w<=700?'(max-width:700px)':w<=1100?'(min-width:701px) and (max-width:1100px)':'(min-width:1101px)',o=[];
-  for(const el of snapped.keys()){
+  for(const el of new Set([...snapped.keys(),...dressed.keys()])){
     const root=el.closest('body>header.hero,body>main.art,body>section.related,body>footer.foot');if(!root)continue;
     const head='body > '+root.localName+'.'+root.classList[0],sel=el===root?head:uniq(el).replace(/^body > [^>]+?(?= >|$)/,head);
-    o.push('  '+sel+'{margin-top:'+Math.round(parseFloat(el.style.marginTop)*1e6)/1e6+'px!important}');   // Safari は 1/64px 単位で切り捨てる。4桁に丸めると1段（0.0156px）ずれる
+    const more=(dressed.get(el)||[]).map(([p])=>p+':'+el.style.getPropertyValue(p)+'!important');
+    o.push('  '+sel+'{'+[...(snapped.has(el)?['margin-top:'+Math.round(parseFloat(el.style.marginTop)*1e6)/1e6+'px!important']:[]),...more].join(';')+'}');   // Safari は 1/64px 単位で切り捨てる。4桁に丸めると1段（0.0156px）ずれる
   }
   return o.length?['/* 位置の吸着：幅 '+w+'px で実測した上の余白。同じ幅の段だけに適用する。',' * 折り返しが変わる別の幅では、線にぴったりは揃わない（余白は 1B 未満の差） */','@media '+media+'{',...o,'}'].join('\n'):'';
 }
@@ -1553,7 +1709,9 @@ function snapReport(){
   const line=(kind,name)=>{const x=[...snapInfo.values()].filter(i=>i.kind===kind);if(!x.length)return '';
     const moved=x.filter(i=>i.delta),no=x.filter(i=>i.why),rest=Math.max(0,...x.filter(i=>!i.why).map(i=>Math.abs(i.rest)));
     return name+'：'+x.length+'件中 '+moved.length+'件を動かした'+(moved.length?'（最大 '+plus(moved.reduce((a,i)=>Math.abs(i.delta)>Math.abs(a)?i.delta:a,0))+'）':'')+'・残りのずれ '+fmt(Math.round(rest*100)/100)+'px 以内'+(no.length?'・揃えられない '+no.length+'件（'+[...new Set(no.map(i=>i.why))].join('、')+'）':'')};
-  $('gd-snap').textContent=disabledGrid()?'間隔が「停止」の間は吸着も休む。設定は残る。':[line('band','章の見出し'),line('top','上端'),line('base','基準線')].filter(Boolean).join(' ／ ')||'吸着している要素はない';
+  const rows=[...snapInfo.values()].filter(i=>i.n),all=rows.reduce((a,i)=>a+i.n,0),bad=rows.reduce((a,i)=>a+i.off,0),lost=[...snapInfo.values()].filter(i=>i.kind==='base'&&!i.n).length;
+  $('gd-lines-i').textContent=disabledGrid()||S.pg.fit!=='all'||!all?'':all+'行中 '+(all-bad)+'行が線の上（最大のずれ '+fmt(Math.round(Math.max(...rows.map(i=>i.max))*100)/100)+'px）'+(bad?'・揃っていない '+bad+'行（'+[...new Set(rows.filter(i=>i.off).map(i=>i.why||i.short))].join('、')+'）':'')+(lost?'・測れない '+lost+'件':'');
+  $('gd-snap').textContent=disabledGrid()?'間隔が「停止」の間は吸着も休む。設定は残る。':[line('band','章の見出し'),line('top','上端'),line('base','文字の基準線')].filter(Boolean).join(' ／ ')||'吸着している要素はない';
   const n=Object.keys(S.pg.ov).length;$('gd-own').hidden=!n;$('gd-own-n').textContent='個別設定 '+n+'件';
 }
 
@@ -1613,13 +1771,25 @@ document.addEventListener('wheel',e=>{let i=numInput(e.target);if(!i){const f=e.
 document.addEventListener('dblclick',e=>{const l=e.target.closest('.fl[data-prop]');if(l&&l.closest('#pform')){setProp(l.dataset.prop,'');commit('戻す: '+l.dataset.prop)}});
 
 /* ---------- page grid controls ---------- */
+let edgeFor='p';
 function buildPG(){
   const o={pgL:['L',1,96,1,'段の帯の高さ'],pgG:['g',0,32,1,'段の帯の間'],pgA:['a',5,100,5,'グリッドの濃さ']};
   for(const [id,[k,a,b,st,lb]] of Object.entries(o))reg(id,{label:lb,min:a,max:b,step:st,get:()=>S.pg[k],set:v=>{S.pg[k]=Math.round(v);pgRender();syncRhythm();if(k!=='a'&&S.pg.band)snapLater();saveUI()}});
   const flip=(id,k,name)=>{$(id).onclick=()=>{S.pg[k]=!S.pg[k];syncRhythm();snapSections();saveUI();commit(name,false);toast(name+' '+(S.pg[k]?'オン':'オフ'))}};
   flip('rh-section','snap','ブロック上端を揃える');flip('rh-band','band','章の見出しを段の帯に合わせる');flip('rh-text','bl','文字の基準線を揃える');flip('rh-text-p','blP','基準線の対象：本文');flip('rh-text-h','blH','基準線の対象：見出し');
-  $('gd-from').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pg.mod=b.dataset.v;syncRhythm();queuePaint();snapLater();saveUI();commit('段の帯の始まり',false)};
+  $('gd-from').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pg.mod=b.dataset.v;syncRhythm();pgRender();snapLater();saveUI();commit('段の帯の始まり',false)};
   $('gd-unit').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pg.unit=b.dataset.v;syncRhythm();snapSections();saveUI();commit('揃える単位',false)};
+  const pick=(id,run)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;run(b.dataset.v);syncRhythm();snapSections();saveUI()}};
+  $('gd-lv').innerHTML=LEVELS.map(k=>`<button data-v="${k}">${k.toUpperCase()}</button>`).join('');
+  $('gd-eg-lv').innerHTML='<button data-v="p">本文</button>'+$('gd-lv').innerHTML;
+  $('gd-eg').innerHTML=Object.entries(EDGES).map(([k,t])=>`<button data-v="${k}">${t}</button>`).join('');
+  pick('gd-lv',k=>{S.pg.lv={...S.pg.lv,[k]:!S.pg.lv[k]};commit('基準線の対象：'+k.toUpperCase(),false)});
+  pick('gd-fit',v=>{S.pg.fit=v;commit('揃える行',false)});
+  pick('gd-to',v=>{S.pg.to=v;commit('章の見出しの合わせる所',false)});
+  $('gd-eg-lv').onclick=e=>{const b=e.target.closest('button');if(b){edgeFor=b.dataset.v;syncRhythm()}};
+  pick('gd-eg',v=>{S.pg.eg={...S.pg.eg,[edgeFor]:v};commit('文字の縁：'+EDGES[v],false)});
+  flip('gd-os','os','行頭を光学的に揃える');flip('gd-oe','oe','行末を光学的に揃える');
+  $('gd-new').onclick=()=>{pgDefaults();syncNums();syncRhythm();snapSections();saveUI();commit('揃えを新しい既定に',false);toast('新しい既定にした')};
   $('gd-lines').onclick=()=>{const d=S.lay.rhythm.div;Object.assign(S.pg,{L:3*d,g:d});syncNums();syncRhythm();snapSections();saveUI();commit('段の帯を3行＋1行に',false)};
   $('gd-own-clear').onclick=()=>{S.pg.ov={};snapSections();saveUI();commit('個別の揃えをすべて外す',false)};
   $('tg-grid').onclick=()=>{if(!dock.hidden&&dtab==='grid')closeDock();else openTab('grid')};
@@ -1777,11 +1947,20 @@ function syncRhythm(){
  for(const b of $('gd-unit').children){b.disabled=!auto;b.setAttribute('aria-pressed',String(b.dataset.v===(auto?S.pg.unit:'step')))}
  $('gd-unit-i').textContent=auto?'1行＝'+fmt(m.L)+'px、1B＝'+fmt(m.step)+'px。':'1行ごとに揃えられるのは、横罫線の間隔が「自動」のとき。';
  $('rh-band').disabled=!auto;$('rh-band').setAttribute('aria-pressed',String(auto&&S.pg.band));$('rh-band').textContent=off?'休止中':S.pg.band&&auto?'オン':'オフ';
- $('gd-band-i').textContent=!S.pg.band||!auto?'':!S.pg.snap?'「ブロック上端を揃える」がオフなので休んでいる。':whole?'章の見出し（h2）の箱の上端を、次の帯の上端へ送る。':'帯が本文の行の整数倍ではないので休んでいる。下の「3行＋1行にする」で直せる。';
+ $('gd-band-i').textContent=!S.pg.band||!auto?'':!S.pg.snap?'「ブロック上端を揃える」がオフなので休んでいる。':whole?S.pg.to==='text'?'章の見出し（h2）の文字を、近い帯の中の行の線に乗せる。':'章の見出し（h2）の箱の上端を、次の帯の上端へ送る。':'帯が本文の行の整数倍ではないので休んでいる。下の「3行＋1行にする」で直せる。';
  $('gd-from-i').textContent=S.pg.mod==='page'?'帯の上端は、いつも横罫線に重なる。':'節の頭から数え直すので、横罫線とずれることがある。';
  $('gd-alpha').textContent='線 '+fmt(S.pg.a)+'%・面（列と帯）'+fmt(fillAlpha(S.pg.a))+'%。表示だけの設定で、文字も余白も動かない。';
  for(const b of document.querySelectorAll('#esnap button,#rh-layers button'))b.disabled=off;
  for(const [id,k] of [['rh-section','snap'],['rh-text','bl'],['rh-text-p','blP'],['rh-text-h','blH']])$(id).setAttribute('aria-pressed',String(S.pg[k]&&!off));
+ for(const b of $('gd-lv').children){b.disabled=off||!S.pg.bl||!S.pg.blH;b.setAttribute('aria-pressed',String(S.pg.lv[b.dataset.v]))}
+ for(const [id,k] of [['gd-fit','fit'],['gd-to','to']])for(const b of $(id).children){b.disabled=off;b.setAttribute('aria-pressed',String(S.pg[k]===b.dataset.v))}
+ $('gd-fit-i').textContent=S.pg.fit==='all'?'見出しとリードの行の高さを、近い 1B の整数倍にして、2行目からも線に乗せる。本文の行の高さは変えない。':'1行目だけを線に乗せる。行の高さは変えない。';
+ $('gd-old').hidden=S.pg.v>=3;
+ for(const b of $('gd-eg-lv').children)b.setAttribute('aria-pressed',String(b.dataset.v===edgeFor));
+ for(const b of $('gd-eg').children){b.disabled=off;b.setAttribute('aria-pressed',String(S.pg.eg[edgeFor]===b.dataset.v))}
+ for(const [id,k] of [['gd-os','os'],['gd-oe','oe']]){$(id).disabled=off;$(id).textContent=S.pg[k]?'オン':'オフ';$(id).setAttribute('aria-pressed',String(S.pg[k]))}
+ $('gd-eg-i').textContent='横罫線に合わせる縁は、段ごとに1つ。字を伸ばして2つに合わせることはしない。「文字の基準線」を表示すると、その行の中に縁も出る。'+(CSS_EDGE?'':'このブラウザは text-box-edge に未対応なので、字形から測る。');
+ $('gd-op-i').textContent='字の横の空きの分だけ、段落をまとめて外へ出す。行ごとには動かさない。行末は右揃えの段落だけ。'+(CSS.supports('hanging-punctuation','allow-end')?'':'句読点のぶら下げは、このブラウザは未対応。');
  for(const [id,k] of [['rh-section','snap'],['rh-text','bl']])$(id).textContent=off?'休止中':S.pg[k]?'オン':'オフ';
  for(const k of rhythm.keys){
   const e=m.links[k],v=m.values[k],n=v/m.step,b=$('rh-link-'+k),snap=$('rh-snap-'+k);
@@ -2202,14 +2381,15 @@ function blInfo(){
   const state=(k,text)=>{
     const n=wish.filter(w=>w[k]&&(k==='base'||!w.base)).length,x=snapInfo.get(all[0]);
     let t=all.length>1?`効いているのは ${all.length}件中 ${n}件`:n?'いま：オン':'いま：オフ';
-    if(all.length===1){t+=wish[0].own[k]?'（個別の設定）':'（全体の設定）';if(x&&(x.kind==='band'?'top':x.kind)===k)t+=x.why?'・揃えられない：'+x.why:'・'+(x.delta?plus(x.delta)+' 動かした':'動かさなくても線の上')+'・残り '+(plus(x.rest)||'0px')}
+    if(all.length===1){t+=wish[0].own[k]?'（個別の設定）':'（全体の設定）';if(x&&(x.kind==='band'?'top':x.kind)===k)t+=(k==='base'&&edgeOf(all[0])!=='base'?'・'+EDGES[edgeOf(all[0])]+'で揃える':'')+x.why?'・揃えられない：'+x.why:'・'+(x.delta?plus(x.delta)+' 動かした':'動かさなくても線の上')+'・残り '+(plus(x.rest)||'0px')}
     if(k==='top'&&!n&&wish.some(w=>w.base))t+='。基準線の揃えが優先';
     else if(k==='top'&&!n&&S.pg.snap&&wish.some(w=>w.manual&&!w.own.top))t+='。手で決めた上の余白が優先';
-    if(k==='top'&&wish.some(w=>w.band))t+='。段の帯の上端に合わせている';
+    if(k==='base'&&wish.some(w=>w.band&&w.base))t+='。段の帯の中の行の線に合わせている';
+    if(k==='top'&&wish.some(w=>w.band&&!w.base))t+='。段の帯の上端に合わせている';
     $('al-'+k+'-i').textContent=t};
   state('top');state('base');
-  if(wish.every(w=>w.band)){$('blinfo').textContent='箱の上端を段の帯に合わせているので、文字の基準線は対象外。';return}
-  const text=all.filter(canBase),part=text.slice(0,40),m=part.map(e=>{const y=firstBaseline(e);return y==null?null:rhythm.mod(y-S.pg.off,B)}),ok=m.filter(r=>r!=null),bad=ok.filter(r=>r>.5&&B-r>.5);
+  if(wish.every(w=>w.band&&!w.base)){$('blinfo').textContent='箱の上端を段の帯に合わせているので、文字の基準線は対象外。';return}
+  const text=all.filter(canBase),part=text.slice(0,40),m=part.map(e=>{const y=anchorY(e);return y==null?null:rhythm.mod(y-S.pg.off,B)}),ok=m.filter(r=>r!=null),bad=ok.filter(r=>r>.5&&B-r>.5);
   if(!text.length){$('blinfo').textContent='画像・図・表は、文字の基準線の対象外。';return}
   if(!ok.length){$('blinfo').textContent='基準線を計測できない要素（ルビ・部品入りなど）。';return}
   if(!bad.length){$('blinfo').innerHTML='<span class="ok">✓</span> 1行目の基準線は横罫線の上にある'+(all.length>1?`（測れた ${ok.length}件）`:'');return}
@@ -2513,7 +2693,7 @@ function initUI(){
 
 /* ---------- history ---------- */
 let HS=[],hi=-1,restoring=false;
-const snapAll=()=>({...aeSave(true),primary:S.primary,accent:S.accent,gridColor:S.gridColor,rules:clone(rules),lay:clone(S.lay),pg:{v:S.pg.v,snap:S.pg.snap,unit:S.pg.unit,band:S.pg.band,bl:S.pg.bl,blP:S.pg.blP,blH:S.pg.blH,mod:S.pg.mod,ov:S.pg.ov,B:S.pg.B,off:S.pg.off,L:S.pg.L,g:S.pg.g,a:S.pg.a}});
+const snapAll=()=>({...aeSave(true),primary:S.primary,accent:S.accent,gridColor:S.gridColor,rules:clone(rules),lay:clone(S.lay),pg:{v:S.pg.v,snap:S.pg.snap,unit:S.pg.unit,band:S.pg.band,bl:S.pg.bl,blP:S.pg.blP,blH:S.pg.blH,to:S.pg.to,fit:S.pg.fit,os:S.pg.os,oe:S.pg.oe,lv:S.pg.lv,eg:S.pg.eg,mod:S.pg.mod,ov:S.pg.ov,B:S.pg.B,off:S.pg.off,L:S.pg.L,g:S.pg.g,a:S.pg.a}});
 function commit(lb,merge=true){
   if(restoring)return;const s=snapAll(),now=Date.now(),top=HS[hi];
   if(top&&JSON.stringify(top.s)===JSON.stringify(s))return;
@@ -2712,11 +2892,11 @@ function measuredLines(el){
  const base=clone.getBoundingClientRect(),range=document.createRange(),markers=[];
  function rects(node){range.selectNodeContents(node);return [...range.getClientRects()].filter(x=>x.width>.01)}
  try{
-  if(Math.abs(base.height-rect.height)>.6)return [];
+  if(Math.abs(base.height-rect.height)>.6)return directLines(el);
   for(const [real,t] of pairs){
    if(!t.data.trim())continue;
    const lines=rects(t),actual=rects(real);
-   if(lines.length!==actual.length||lines.some((l,i)=>Math.abs(l.width-actual[i].width)>.6||Math.abs(l.top-base.top-actual[i].top+rect.top)>.6))return [];
+   if(lines.length!==actual.length||lines.some((l,i)=>Math.abs(l.width-actual[i].width)>.6||Math.abs(l.top-base.top-actual[i].top+rect.top)>.6))return directLines(el);
    const parent=getComputedStyle(t.parentElement);
    if(parent.verticalAlign!=='baseline'||t.parentElement.closest('ruby,rt,sup,sub'))continue;
    const starts=[];
@@ -2738,13 +2918,13 @@ function measuredLines(el){
     markers.push({span,part,line});
    }
   }
-  if(Math.abs(clone.getBoundingClientRect().height-rect.height)>.6)return [];
+  if(Math.abs(clone.getBoundingClientRect().height-rect.height)>.6)return directLines(el);
   const ys=[];
   for(const {span,part,line} of markers){
    const pos=rects(part)[0];
    // 行末の空白は、元の行では幅に入らず、印を挟むと入る（「英単語 ／和文」で折れる行）。その分だけ広いのは許す
    const wider=pos?pos.width-line.width:0;
-   if(!pos||Math.abs(pos.top-line.top)>.6||wider<-.6||wider>.6+(/\s$/.test(part.data)?fs:0))return [];
+   if(!pos||Math.abs(pos.top-line.top)>.6||wider<-.6||wider>.6+(/\s$/.test(part.data)?fs:0))return directLines(el);
    const y=span.getBoundingClientRect().top-base.top+rect.top;
    if(!ys.some(p=>Math.abs(p-y)<.5))ys.push(y);
   }
@@ -2755,12 +2935,35 @@ function measuredLines(el){
   return ys.map((y,i)=>({y,fs,lh,left:rect.left,width:rect.width,uniform,top:uniform?top+i*lh:i?(ys[i-1]+y)/2:top,bottom:uniform?top+(i+1)*lh:i+1<ys.length?(ys[i+1]+y)/2:bottom}));
  }finally{mirror.replaceChildren()}
 }
+/* 複製の折り返しが元と違うとき（Chromium で、同じ書式・同じ幅でも起きる）は、元の文字の箱から直接測る。
+   箱の上端から基準線までは書体で決まるので、同じ書体の1文字を裏に置いて測る */
+function directLines(el){
+ const cs=getComputedStyle(el),lh=parseFloat(cs.lineHeight),fs=parseFloat(cs.fontSize),rect=el.getBoundingClientRect(),walk=document.createTreeWalker(el,4),range=document.createRange(),memo=new Map(),ys=[],tops=[];
+ let node;
+ while(node=walk.nextNode()){
+  const p=node.parentElement,c=getComputedStyle(p);
+  if(!node.data.trim()||c.verticalAlign!=='baseline'||p.closest('ruby,rt,sup,sub,code,kbd,samp,var')||c.position==='absolute'||c.float!=='none')continue;
+  const font=fontOf(c);
+  if(!memo.has(font)){
+   const box=document.createElement('div'),mark=document.createElement('span'),x=document.createTextNode('x');box.style.cssText='position:absolute;line-height:normal';box.style.font=font;
+   mark.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';box.append(x,mark);mirror.replaceChildren(box);range.selectNodeContents(x);
+   const r=range.getClientRects()[0];memo.set(font,r?{up:mark.getBoundingClientRect().bottom-r.top,h:r.height}:null);mirror.replaceChildren();
+  }
+  const f=memo.get(font);range.selectNodeContents(node);
+  for(const r of range.getClientRects())if(f&&r.width>.01&&Math.abs(r.height-f.h)<.6&&!ys.some(y=>Math.abs(y-r.top-f.up)<.5))ys.push(r.top+f.up)&&tops.push(r.top-(lh-f.h)/2);
+ }
+ ys.sort((a,b)=>a-b);tops.sort((a,b)=>a-b);
+ /* 行の間隔がそろい、箱に収まっているときだけ信じる。表のように引き伸ばされた箱（dl の段）は、下に空きがあってよい */
+ const fit=ys.length&&ys.every((y,i)=>!i||Math.abs(y-ys[i-1]-lh)<.5)&&tops[0]>=rect.top-.6&&tops[ys.length-1]+lh<=rect.bottom+.6;
+ return fit?ys.map((y,i)=>({y,fs,lh,left:rect.left,width:rect.width,uniform:!el.querySelector('img,ruby,sup,sub'),top:tops[i],bottom:tops[i]+lh})):[];
+}
 let paintFrame=0;
 function queuePaint(){
  if(paintFrame)return;
  paintFrame=requestAnimationFrame(()=>{paintFrame=0;paintRhythm()});
 }
-/* 描く板はページ側に置き（position:absolute）、画面の上下に余りを付けて描く。
+/* 行の箱・文字の基準線・文字枠（調べる用）。横罫線と帯は gridLines がページに固定で置く。
+   描く板はページ側に置き（position:absolute）、画面の上下に余りを付けて描く。
    スクロールと拡大では、文字と同じようにブラウザが板ごと動かすので、線が文字から遅れない。
    描き直すのは、余りが半分を切ったときと、スクロールが止まったときだけ。 */
 let slab={top:0,h:0,pad:0},paintIdle=0;
@@ -2772,7 +2975,7 @@ function paintNear(){
 }
 function paintRhythm(){
  const m=metrics,report=$('rh-report');
- const on=m&&!disabledGrid()&&(S.pg.base||S.pg.rows||Object.values(visibleLayers).some(Boolean));
+ const on=m&&!disabledGrid()&&Object.values(visibleLayers).some(Boolean);
  ink.hidden=!on;
  if(!on){slab.h=0;paint.style.height='0px';if(report.textContent)report.textContent='';return}
  const w=document.documentElement.clientWidth,view=innerHeight;
@@ -2782,24 +2985,7 @@ function paintRhythm(){
  slab={top:top0,h:tall,pad:view};paint.style.top=top0+'px';paint.style.height=tall+'px';
  if(ink.width!==Math.round(w*d)||ink.height!==Math.round(tall*d)){ink.width=Math.round(w*d);ink.height=Math.round(tall*d)}
  /* 画面の座標 y で描くと、板の上の正しい位置（ページの座標 − 板の上端）に出る。画面に見えている範囲は 0〜view、板は t〜h */
- const t=top0-scrollY,h=t+tall,c=ink.getContext('2d');c.setTransform(d,0,0,d,0,-t*d);c.clearRect(0,t,w,tall);
- if(S.pg.rows){
-  const band=S.pg.L*m.step,per=band+S.pg.g*m.step;
-  c.fillStyle=S.gridColor;c.globalAlpha=fillAlpha(S.pg.a)/100;
-  const fill=(from,top,bottom)=>{for(let y=from+Math.floor((top-from)/per)*per;y<bottom;y+=per){const a=Math.max(y,top),b=Math.min(y+band,bottom);if(b>a)c.fillRect(0,a,w,b-a)}};
-  if(S.pg.mod==='page')fill(m.origin-scrollY,t,h);
-  else for(const e of document.querySelectorAll('body>header,body>main,body>section,body>footer')){const r=e.getBoundingClientRect();if(r.height>=1&&inViewport(r,t,h))fill(r.top,Math.max(t,r.top),Math.min(h,r.bottom))}
-  c.globalAlpha=1;
- }
- if(S.pg.base){
-  const start=Math.ceil((top0-m.origin)/m.step);
-  for(let i=start;i<=start+tall/m.step+1;i++){
-   const major=S.lay.gridSync&&i%S.lay.rhythm.div===0;
-   c.fillStyle=S.gridColor;c.globalAlpha=S.pg.a/100;
-   c.fillRect(0,m.origin+i*m.step-scrollY,w,major?2:1);
-  }
-  c.globalAlpha=1;
- }
+ const t=top0-scrollY,h=t+tall,c=ink.getContext('2d');c.setTransform(ink.width/w,0,0,ink.height/tall,0,-t*ink.height/tall);c.clearRect(0,t,w,tall);
  const use=visibleLayers,notes=[];
  let ref=null,missing=0,estimated=false;
  if(use.line||use.baseline){
@@ -2815,8 +3001,11 @@ function paintRhythm(){
      if(!l.uniform)estimated=true;
     }
     if(use.baseline){
-     c.fillStyle=layers.baseline[1];c.fillRect(l.left,l.y,l.width,1.4);
-     const delta=rhythm.offset(l.y+scrollY,m);
+     c.fillStyle=layers.baseline[1];c.fillRect(l.left,l.y-.7,l.width,1.4);
+     /* 揃えている縁（選んだ要素は3つとも）を、その行の中だけに細く出す */
+     const mine=edgeOf(el);
+     for(const k of Object.keys(EDGES))if(k!=='base'&&(k===mine||el===selEl)){c.globalAlpha=k===mine?.95:.45;c.fillRect(l.left,l.y-edgeUp(el,k)-.35,l.width,.7);c.globalAlpha=1}
+     const delta=rhythm.offset(l.y+scrollY-edgeUp(el,mine),m);
      if((!ref&&l.y>0&&l.y<view)||(el===selEl&&!ref?.selected))ref={delta,lh:l.lh,selected:el===selEl};
      if(l.width>100&&(l.left>=76||l.left+l.width+70<w)){
       c.font='11px monospace';c.fillStyle='#201b14';const x=l.left>=76?l.left-74:l.left+l.width-4;c.fillRect(x,l.y-13,71,13);
@@ -2879,6 +3068,7 @@ function articleCopy(doc,comparison=false){
     still.style.width=getComputedStyle(source[i]).width;item.replaceWith(still);
    }
    if(snapped.has(source[i]))putMargin(item,...snapped.get(source[i]));
+   for(const x of dressed.get(source[i])||[])putProp(item,...x);
    item.classList.remove('pg-hide');
    for(const a of [...item.attributes])if(/^on/i.test(a.name)||a.name==='autofocus')item.removeAttribute(a.name);
   });

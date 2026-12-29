@@ -186,6 +186,10 @@ def reference(browser, base, width, theme):
     roles = {k: v['selector'] for k, v in json.loads((ROOT / TOKENS).read_text('utf-8'))['roles'].items()}
     ctx, page = opened(browser, base + quote(EDITOR), width, theme, 45000)
     try:
+        # 「全部の行」は、線に乗せるために見出しの行の高さを丸める（編集中の調整）。比べるのは丸める前の設計の値なので「1行目だけ」で測る
+        page.evaluate("()=>document.querySelector('#gd-fit [data-v=first]').click()")
+        page.wait_for_function("()=>document.querySelector('#gd-fit [data-v=first]').getAttribute('aria-pressed')==='true'")
+        page.wait_for_timeout(350)
         ref = page.evaluate('r=>SwissProbe.reference(r)', roles)
         ref['state'], ref['selectors'] = page.evaluate('()=>SwissProbe.state()'), roles
     finally:
