@@ -4,3 +4,5 @@
 .sf>.sf-query{flex:1 1 200px}
 .sf>output{flex:1 0 100%}
 .sf>.neu-opts{flex:1 1 100%}
+/* 検索の箱のすぐ下に置く一覧：くっつけず、地の上に平らに並べる。カードにしない（あずま 2026-12-30） */
+[data-search-filter]>.sf.neu-panel+.neu-sheet{margin-top:20px;border-radius:0;background:none;box-shadow:none}

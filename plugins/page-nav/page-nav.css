@@ -12,8 +12,9 @@ html{scroll-padding-top:128px}
 .pn-toc a{flex:none;display:grid;align-items:center;min-height:44px;padding:0 12px;color:var(--neu-mute);font-size:13px;text-decoration:none;white-space:nowrap}
 .pn-toc a:hover{color:var(--neu-ink)}
 .pn-toc a[aria-current]{color:var(--neu-acc);font-weight:700}
-.pn-toc i{position:absolute;left:0;bottom:3px;width:0;height:3px;pointer-events:none;transition:transform .3s ease-out,width .3s ease-out}
-.pn-toc i::before{content:"";position:absolute;inset:0 12px;border-radius:2px;background:var(--neu-acc)}
+.pn-toc i{position:absolute;left:0;bottom:3px;width:0;height:.5px;pointer-events:none;transition:transform .3s ease-out,width .3s ease-out}
+.pn-toc i::before{content:"";position:absolute;inset:0 12px;background:var(--neu-acc)} /* 今の節の線は細く 0.5px（あずま 2026-12-30）。細かく描けない画面では消えるので 1px */
+@media(max-resolution:1.4dppx){.pn-toc i{height:1px}}
 .pn-toc a:focus-visible{outline-offset:-3px!important}
 /* いまの場所 */
 .pn-crumb{display:flex;flex-wrap:wrap;gap:0 8px;font-size:14px;line-height:28px}
