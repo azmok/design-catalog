@@ -5,7 +5,7 @@ const root=document.documentElement,theme=document.getElementById('theme');
 const mq=matchMedia('(prefers-color-scheme:dark)'),dark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
 const frames=()=>[...document.querySelectorAll('iframe.native')];
 function sync(){theme?.setAttribute('aria-pressed',String(dark()));for(const f of frames())fit(f)}
-theme?.addEventListener('click',()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('library-theme',root.dataset.theme)}catch{}sync()});
+theme?.addEventListener('click',()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('library-theme',root.dataset.theme)}catch{}LibraryView.show();sync()});
 mq.addEventListener('change',sync);
 /* 「ブラウザそのまま」の見本：明るさと高さを合わせる。中を読めない環境では、決めた高さのまま中で送る */
 function fit(f){try{const d=f.contentDocument;if(!d||!d.body||!d.body.childElementCount)return;
@@ -25,11 +25,13 @@ const tune=document.querySelector('.lib-tune');
 if(tune){const el=n=>tune.querySelector(`[name="${n}"]`),fill=el('fill'),names=['alpha','blur'],unit={alpha:'%',blur:'px'},rest={alpha:100,blur:0};
   /* 色を選んでいないときは、いまの底の色を見せる */
   const now=()=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(tune.querySelector('a')).color;c.fillRect(0,0,1,1);return '#'+[...c.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')};
-  const show=()=>{fill.value=LibraryView.get('fill')||now();for(const n of names){const v=LibraryView.get(n);el(n).value=v===''?rest[n]:v;tune.querySelector(`[data-out=${n}]`).textContent=el(n).value+unit[n]}};
+  const show=()=>{fill.value=LibraryView.get('fill')||now();for(const n of names){const v=LibraryView.get(n);el(n).value=v===''?rest[n]:v;tune.querySelector(`[data-out=${n}]`).textContent=el(n).value+unit[n]}tune.querySelector('[data-mode]').textContent=LibraryView.mode()==='dark'?'ダークの値':'ライトの値'};
   tune.addEventListener('input',e=>{const n=e.target.name;if(!n)return;LibraryView.set(n,n!=='fill'&&+e.target.value===rest[n]?'':e.target.value);show()});
-  tune.querySelector('[data-icon=reset]').addEventListener('click',()=>{for(const n of ['fill',...names])LibraryView.set(n,'');requestAnimationFrame(show)});
-  tune.querySelector('[data-icon=copy]').addEventListener('click',async e=>{const b=e.currentTarget,o=tune.querySelector('output[data-said]'),t=`リンクの彫り：塗り ${LibraryView.get('fill')||'既定'}・不透明度 ${el('alpha').value}%・光の広がり ${el('blur').value}px`;
-    try{await navigator.clipboard.writeText(t);o.textContent='写した'}catch{o.textContent=t}setTimeout(()=>o.textContent='',4000)});
-  document.getElementById('view-open')?.addEventListener('click',show);theme?.addEventListener('click',()=>setTimeout(show,200));view.addEventListener('change',()=>setTimeout(show,200));show()}
+  tune.querySelector('[data-icon=reset]').addEventListener('click',()=>{for(const n of ['fill',...names])LibraryView.set(n,'');setTimeout(show,200)});
+  /* いまの設定を JSON で写す。写せない環境では、選んだ状態で見せる */
+  const box=tune.querySelector('textarea'),said=tune.querySelector('[data-said]');
+  tune.querySelector('[data-icon=copy]').addEventListener('click',async()=>{const t=JSON.stringify(LibraryView.preset(),null,1);box.value=t;box.hidden=false;let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false;box.focus();box.select()}
+    said.textContent=ok?'JSON を写した':'下を写す';setTimeout(()=>said.textContent='',4000)});
+  document.getElementById('view-open')?.addEventListener('click',show);theme?.addEventListener('click',()=>setTimeout(show,200));mq.addEventListener('change',()=>setTimeout(show,200));view.addEventListener('change',()=>setTimeout(show,200));show()}
 sync();
 })();
