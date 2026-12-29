@@ -82,7 +82,7 @@
   ["toast","終わったことを、少しの間だけ知らせる","planned","unverified"],
   ["progress","終わりのある作業の、今の位置","planned","unverified"]],
  "components-navigation.json":[
-  ["link","文中のリンク。色も下線も使わず、字の下の面を沈める","yes","passed"],
+  ["link","文中のリンク。色も下線も使わず、字そのものを面に沈める","yes","passed"],
   ["toc","長いページの中の、節への入口","partial","passed"],
   ["tabs","同じ場所の中身を、入れ替えて見る","partial","passed"],
   ["accordion","道具の面の中で、設定の組を開閉する","planned","unverified"],

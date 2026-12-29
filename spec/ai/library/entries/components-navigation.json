@@ -3,15 +3,15 @@
     "id": "component.link",
     "level": "component",
     "category": "navigation",
-    "name": "沈んだリンク",
-    "purpose": "文中のリンク。色も下線も使わず、字の下の面を沈める",
+    "name": "彫ったリンク",
+    "purpose": "文中のリンク。色も下線も使わず、字そのものを面に沈める",
     "semantic": "a.neu-link[href]",
     "source": {
       "file": "plugins/neu-kit/relief.css",
       "match": [
         "a.neu-link.neu-link{",
-        "--rl-plate-in:",
-        "--rl-cut:"
+        "--rl-floor:",
+        "--rl-lip:"
       ]
     },
     "imports": [
@@ -19,7 +19,8 @@
       "plugins/neu-kit/palettes.css",
       "plugins/neu-kit/shadow.css",
       "plugins/neu-kit/parts.css",
-      "plugins/neu-kit/relief.css"
+      "plugins/neu-kit/relief.css",
+      "plugins/neu-kit/relief.js"
     ],
     "fixtures": {
       "default": "fixtures/component.link.html",
@@ -27,10 +28,6 @@
     },
     "surface": "neu",
     "implementation": "implemented",
-    "variants": [
-      "面を沈める（既定）",
-      "字だけを彫る（data-link=\"cut\" をリンクか親に付ける）"
-    ],
     "states": [
       "normal",
       "hover",
@@ -38,8 +35,8 @@
       "focus"
     ],
     "use": "ニューモーフィズムの画面と資料の文中。記事の紙面は、これまでどおり下線の element.link",
-    "a11y": "字の色は本文と同じ。沈んだ面の輪郭で見分ける。強制カラーと印刷では下線に戻る",
-    "interaction": "押している間といまいるページ（aria-current）は、もっと深く沈む",
+    "a11y": "色ではなく、太さ・彫りの深さ・縁の光で見分ける。底の明暗差は低く、壁の影で読ませる。4.5 以上が要る所では <html data-link=\"dark\">。強制カラーと印刷では下線に戻る",
+    "interaction": "押している間といまいるページ（aria-current）は、底が暗くなって深く見える",
     "related": [
       "element.link",
       "component.relief-text"
