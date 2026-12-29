@@ -1,0 +1,39 @@
+/* Neu Kit — 凹凸の文字とリンク（クラやん claude-chat 2026-12-29。あずまが見本「凹凸の文字 4つの作り方」から選んだ3つ。折れは使わない）。
+   色は全部 --neu-* から作る（配色と明るさで変わる）。光は左上、影は右下（neu.css と同じ）。neu.css・palettes.css のあとに読む。
+   使い分け：
+   ・型押し .neu-press   ＝題・大きい見出し（紙に押した面。押せない）。形は relief.js の SVG フィルター
+   ・インク .neu-ink     ＝ふつうの見出し（字の色はそのまま、縁に光だけ。型押しの浅い版）
+   ・浮き   .neu-raised  ＝押せる大きい文字
+   ・へこみ .neu-sunk    ＝いまいる所・選んだ後の大きい文字。形は relief.js
+   ・リンク a.neu-link   ＝文中のリンク。下線なし。字を凸（既定）か凹にして、うすい光をまとわせる。凹は data-link="sink" を自分か親に付ける
+   ・紙の目 --rl-grain   ＝地の background-image に入れる */
+:root{
+  --rl-wall:light-dark(color-mix(in srgb,var(--neu-ink) 72%,#000),#000);
+  --rl-hi:var(--neu-hi);--rl-keep:.2; /* 字の色を残す割合。暗い画面では影が見えにくいので濃くする */
+  --rl-drop:light-dark(color-mix(in srgb,var(--neu-lo) 74%,var(--neu-ink)),#000);
+  --rl-dark:light-dark(color-mix(in srgb,var(--neu-acc) 60%,#000),color-mix(in srgb,var(--neu-acc) 42%,#000));
+  --rl-edge:light-dark(#fff,color-mix(in srgb,var(--neu-acc) 45%,#fff));
+  --rl-glow:color-mix(in srgb,var(--neu-acc) 38%,transparent);
+  --rl-link-up:-.6px -.6px 0 var(--rl-edge),.6px .7px 0 var(--rl-dark),1.6px 1.8px 1.6px var(--rl-drop),0 0 .6em var(--rl-glow);
+  --rl-link-up-h:-.6px -.6px 0 var(--rl-edge),.7px .9px 0 var(--rl-dark),2.4px 2.8px 2.4px var(--rl-drop),0 0 .5em var(--neu-acc);
+  --rl-link-in:.7px .8px .5px var(--neu-acc),1.5px 1.6px 0 light-dark(#fff,transparent),0 0 .6em var(--rl-glow);
+  --rl-link-in-h:.7px .8px .5px var(--neu-acc),1.5px 1.6px 0 light-dark(#fff,transparent),0 0 .5em var(--neu-acc);
+  --rl-ink:.8px .9px 0 light-dark(#fff,color-mix(in srgb,var(--neu-hi) 80%,transparent)),-.4px -.5px .4px light-dark(rgb(0 0 0/.5),#000);
+  --rl-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .9' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 .5 0 0 0'/%3E%3CfeDiffuseLighting surfaceScale='.5' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer result='l'%3E%3CfeFuncA type='identity'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix in='l' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.55 0 0 0 .4763' result='d'/%3E%3CfeColorMatrix in='l' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .8 0 0 0 -.6928'/%3E%3CfeMerge%3E%3CfeMergeNode in='d'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)'/%3E%3C/svg%3E")}
+/* 暗い画面 */
+:root[data-theme=dark]{--rl-keep:.5}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-keep:.5}}
+/* 文中のリンク。.prose a などの下線の指定に勝つよう、クラスを2回書く */
+a.neu-link.neu-link{color:var(--neu-acc);font-weight:700;text-decoration:none;text-shadow:var(--rl-link-up);border-radius:3px;transition:text-shadow .15s}
+a.neu-link.neu-link :is(code,small){color:inherit;font-weight:inherit;background:none;padding:0}
+/* へこみ：字の面は暗い色、その上に少しずらしたアクセント色の影を重ねる＝字の内側の左上に影が残る */
+a.neu-link.neu-link:is([data-link=sink],[data-link=sink] :not([data-link=raise]),[aria-current]:not([aria-current=false]),:active){-webkit-text-fill-color:transparent;background:var(--rl-dark);-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:var(--rl-link-in)}
+@media(hover:hover){a.neu-link.neu-link:not([data-link=sink],[data-link=sink] :not([data-link=raise]),:active):hover{text-shadow:var(--rl-link-up-h)}a.neu-link.neu-link:is([data-link=sink],[data-link=sink] :not([data-link=raise])):hover{text-shadow:var(--rl-link-in-h)}}
+/* 大きい文字 */
+.neu-ink{text-shadow:var(--rl-ink)}
+.neu-raised{color:var(--neu-bg);text-shadow:-1px -1px 1px var(--neu-hi),-3px -3px 6px var(--neu-hi),1px 1px 1px var(--rl-drop),2px 3px 4px color-mix(in srgb,var(--rl-drop) 62%,transparent),6px 7px 14px color-mix(in srgb,var(--rl-drop) 46%,transparent)}
+.neu-relief{margin:0;font:900 clamp(38px,9vw,64px)/1.35 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
+/* 影が描かれない環境と印刷では、ふつうの字と下線に戻す */
+@media(forced-colors:active){a.neu-link.neu-link{text-decoration:underline;text-shadow:none!important;-webkit-text-fill-color:currentColor!important;background:none!important}.neu-raised{color:CanvasText}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media print{a.neu-link.neu-link{text-decoration:underline;text-shadow:none!important;-webkit-text-fill-color:currentColor!important;background:none!important}.neu-raised{color:inherit;text-shadow:none}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media(prefers-reduced-motion:reduce){a.neu-link.neu-link{transition:none}}

@@ -8,10 +8,11 @@
 :root[data-neu=soft]{--neu-r:999px;--neu-on-ink:light-dark(#fff,color-mix(in srgb,var(--neu-bg) 60%,#000));
   --s-lo:color-mix(in srgb,var(--neu-lo) 78%,transparent);--s-lo2:color-mix(in srgb,var(--neu-lo) 46%,transparent);--s-hi:color-mix(in srgb,var(--neu-hi) 70%,transparent);
   --s-face:linear-gradient(145deg,color-mix(in srgb,var(--neu-bg) 72%,var(--neu-hi)),var(--neu-bg) 55%,color-mix(in srgb,var(--neu-bg) 94%,var(--neu-lo)));
-  --neu-up-s:6px 7px 17px var(--s-lo),-5px -5px 15px var(--s-hi),inset 1px 1px 1px var(--s-hi);
-  --neu-up-h:7px 9px 22px var(--s-lo),-6px -6px 17px var(--s-hi),inset 1px 1px 1px var(--s-hi);
-  --neu-in:inset 5px 5px 11px var(--s-lo),inset -4px -4px 9px var(--s-hi);
-  --neu-well-in:inset 5px 5px 11px var(--s-lo),inset -4px -4px 9px var(--s-hi);
+  /* 影は近い・中・遠いの3段、光は2段、縁の線は2本（クラやん claude-chat 2026-12-29。見本「凹凸の文字」の浮き） */
+  --neu-up-s:1.5px 1.5px 2.5px var(--s-lo),5px 6px 10px var(--s-lo2),11px 13px 24px var(--s-lo2),-2px -2px 4px var(--neu-hi),-6px -6px 14px var(--s-hi),inset 1px 1px 1px var(--neu-hi),inset -1px -1px 1px var(--s-lo2);
+  --neu-up-h:2px 2px 3px var(--s-lo),7px 8px 14px var(--s-lo2),15px 18px 32px var(--s-lo2),-2px -2px 4px var(--neu-hi),-8px -8px 18px var(--s-hi),inset 1px 1px 1px var(--neu-hi),inset -1px -1px 1px var(--s-lo2);
+  --neu-in:inset 1.5px 1.5px 2px var(--s-lo),inset 5px 5px 10px var(--s-lo),inset -1.5px -1.5px 2px var(--neu-hi),inset -5px -5px 10px var(--s-hi);
+  --neu-well-in:inset 1.5px 1.5px 2px var(--s-lo),inset 5px 5px 10px var(--s-lo),inset -1.5px -1.5px 2px var(--neu-hi),inset -5px -5px 10px var(--s-hi);
   --neu-up:inset 1px 1px 2px var(--s-hi),0 2px 4px rgb(16 20 32/.08),0 12px 28px rgb(16 20 32/.12),0 30px 64px -20px rgb(16 20 32/.36);
   --neu-key-in:inset 4px 4px 9px rgb(0 0 0/.34),inset -2px -2px 5px rgb(255 255 255/.2);
   --neu-move:.28s cubic-bezier(.2,.8,.25,1)}

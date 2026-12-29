@@ -1,5 +1,51 @@
 [
   {
+    "id": "component.link",
+    "level": "component",
+    "category": "navigation",
+    "name": "凹凸のリンク",
+    "purpose": "文中のリンク。下線を引かず、字を凸か凹にする",
+    "semantic": "a.neu-link[href]",
+    "source": {
+      "file": "plugins/neu-kit/relief.css",
+      "match": [
+        "a.neu-link.neu-link{",
+        "--rl-link-up:",
+        "--rl-link-in:"
+      ]
+    },
+    "imports": [
+      "plugins/neu-kit/neu.css",
+      "plugins/neu-kit/palettes.css",
+      "plugins/neu-kit/shadow.css",
+      "plugins/neu-kit/parts.css",
+      "plugins/neu-kit/relief.css"
+    ],
+    "fixtures": {
+      "default": "fixtures/component.link.html",
+      "states": "fixtures/component.link.states.html"
+    },
+    "surface": "neu",
+    "implementation": "implemented",
+    "variants": [
+      "凸（既定）",
+      "凹（data-link=\"sink\" をリンクか親に付ける）"
+    ],
+    "states": [
+      "normal",
+      "hover",
+      "active",
+      "focus"
+    ],
+    "use": "ニューモーフィズムの画面と資料の文中。記事の紙面は、これまでどおり下線の element.link",
+    "a11y": "色・太さ・凹凸・うすい光の4つで見分ける。強制カラーと印刷では下線に戻る",
+    "interaction": "押している間はへこむ。いまいるページ（aria-current）もへこみ",
+    "related": [
+      "element.link",
+      "component.relief-text"
+    ]
+  },
+  {
     "id": "component.toc",
     "level": "component",
     "category": "navigation",
