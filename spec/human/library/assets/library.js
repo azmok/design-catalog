@@ -22,11 +22,13 @@ view?.addEventListener('keydown',e=>{if(e.key==='Escape'){opener.click();opener.
 for(const set of document.querySelectorAll('[data-view]')){const k=set.dataset.view;NeuKit.pick(set,LibraryView.get(k)||'');set.addEventListener('change',()=>{LibraryView.set(k,set.dataset.value);dispatchEvent(new Event('resize'))})}
 /* 彫ったリンクの調整：塗りの色・不透明度・光の広がり。値を写して、既定にする値として渡せる */
 const tune=document.querySelector('.lib-tune');
-if(tune){const el=n=>tune.querySelector(`[name="${n}"]`),fill=el('fill'),names=['alpha','blur'],unit={alpha:'%',blur:'px'},rest={alpha:100,blur:0};
+if(tune){const el=n=>tune.querySelector(`[name="${n}"]`),fill=el('fill'),names=['alpha','edge','blur'],unit={alpha:'%',edge:'%',blur:'px'};
+  /* 触っていない値は、Neu Kit の既定を読んで見せる */
+  const base=n=>n==='blur'?0:Math.round(parseFloat(getComputedStyle(root).getPropertyValue(n==='alpha'?'--rl-fill-a':'--rl-lip-a'))*100);
   /* 色を選んでいないときは、いまの底の色を見せる */
   const now=()=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(tune.querySelector('a')).color;c.fillRect(0,0,1,1);return '#'+[...c.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')};
-  const show=()=>{fill.value=LibraryView.get('fill')||now();for(const n of names){const v=LibraryView.get(n);el(n).value=v===''?rest[n]:v;tune.querySelector(`[data-out=${n}]`).textContent=el(n).value+unit[n]}tune.querySelector('[data-mode]').textContent=LibraryView.mode()==='dark'?'ダークの値':'ライトの値'};
-  tune.addEventListener('input',e=>{const n=e.target.name;if(!n)return;LibraryView.set(n,n!=='fill'&&+e.target.value===rest[n]?'':e.target.value);show()});
+  const show=()=>{fill.value=LibraryView.get('fill')||now();for(const n of names){const v=LibraryView.get(n);el(n).value=v===''?base(n):v;tune.querySelector(`[data-out=${n}]`).textContent=el(n).value+unit[n]}tune.querySelector('[data-mode]').textContent=LibraryView.mode()==='dark'?'ダークの値':'ライトの値'};
+  tune.addEventListener('input',e=>{const n=e.target.name;if(!n)return;LibraryView.set(n,n==='blur'&&!+e.target.value?'':e.target.value);show()});
   tune.querySelector('[data-icon=reset]').addEventListener('click',()=>{for(const n of ['fill',...names])LibraryView.set(n,'');setTimeout(show,200)});
   /* いまの設定を JSON で写す。写せない環境では、選んだ状態で見せる */
   const box=tune.querySelector('textarea'),said=tune.querySelector('[data-said]');
