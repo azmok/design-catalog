@@ -20,15 +20,17 @@ function filter(kind,size,ink){
     +off(-1.1,e*.8,'o5')+cut('o5','a','wall',.14,'lip')                /* 押されて沈む手前 */
     +`<feFlood class="rl-ink"${ink===''?'':` style="flood-opacity:${ink}"`}/><feComposite in2="a" operator="in" result="ink"/><feMerge>${['lip','rim','ink','lit','fall','wall'].map(n=>`<feMergeNode in="${n}"/>`).join('')}</feMerge>`;
   made.set(key,f);return id}
-/* 文中のリンク：細い字なので、字の形は1画素も太らせず、内側に壁と影、外側の右下に縁の光だけを足す。大きさは字に比例 */
+/* 文中のリンク：細い字なので、字の形は太らせず、内側に壁と影、外側に色の枠と、右下の縁の光を足す。影と光の大きさは字に比例。枠の太さは relief.css の --rl-line-w */
 function link(key,id,size){
   const u=Math.min(2.2,size/16),n=v=>(v*u).toFixed(2),f=defs.appendChild(document.createElementNS(NS,'filter'));f.id=id;
   for(const [k,v] of Object.entries({x:'-15%',y:'-20%',width:'130%',height:'140%','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
-  const move=(x,y,b,out)=>`<feOffset in="SourceAlpha" dx="${n(x)}" dy="${n(y)}"/><feGaussianBlur stdDeviation="${n(b)}" result="${out}"/>`,inside=(o,c,a,out)=>`<feComposite in="SourceAlpha" in2="${o}" operator="out" result="m"/><feFlood class="rl-${c}" flood-opacity="${a}"/><feComposite in2="m" operator="in" result="${out}"/>`;
-  f.innerHTML=move(.58,.65,.25,'o1')+inside('o1','deep',.97,'wall')+move(1.65,1.85,.75,'o2')+inside('o2','deep',.17,'fall')
-    +move(.8,.9,.18,'o3')+'<feFlood class="rl-lip"/><feComposite in2="o3" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="rim"/><feFlood class="rl-fill" result="k"/><feComposite in="SourceGraphic" in2="k" operator="in" result="fill"/><feMerge><feMergeNode in="rim"/><feMergeNode in="fill"/><feMergeNode in="fall"/><feMergeNode in="wall"/></feMerge>';
+  const pick=(ch,out)=>`<feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${ch} 0 0"/><feComposite in2="SourceAlpha" operator="in" result="${out}"/>`;  /* 字の色の印：赤＝中身、青＝枠 */
+  const move=(x,y,b,out)=>`<feOffset in="a" dx="${n(x)}" dy="${n(y)}"/><feGaussianBlur stdDeviation="${n(b)}" result="${out}"/>`,tint=(c,shape,out,a='')=>`<feFlood class="rl-${c}"${a&&` flood-opacity="${a}"`}/><feComposite in2="${shape}" operator="in" result="${out}"/>`,inside=(o,c,a,out)=>`<feComposite in="a" in2="${o}" operator="out" result="m"/>`+tint(c,'m',out,a);
+  f.innerHTML=pick('1 0 0','a')+pick('0 0 1','s')+move(.58,.65,.25,'o1')+inside('o1','deep',.97,'wall')+move(1.65,1.85,.75,'o2')+inside('o2','deep',.17,'fall')
+    +move(.8,.9,.18,'o3')+'<feComposite in="o3" in2="a" operator="out" result="m"/>'+tint('lip','m','rim')+tint('line','s','line')+tint('floor','a','floor')
+    +`<feMerge>${['rim','line','floor','fall','wall'].map(k=>`<feMergeNode in="${k}"/>`).join('')}</feMerge>`;
   made.set(key,f);return id}
-function dress(el){const a=el.matches('a'),id=filter(a?'link':el.classList.contains('neu-sunk')?'sunk':'press',Math.round(parseFloat(getComputedStyle(el).fontSize)),el.dataset.ink??''),v=`url("#${id}")`+(a?' var(--rl-light,)':'');if(el.style.filter!==v)el.style.filter=v}
+function dress(el){const a=el.matches('a'),id=filter(a?'link':el.classList.contains('neu-sunk')?'sunk':'press',Math.round(parseFloat(getComputedStyle(el).fontSize)),el.dataset.ink??''),v=`url("#${id}")`+(a?' var(--rl-light,) var(--rl-press,)':'');if(el.style.filter!==v)el.style.filter=v}
 const all=(root=document)=>root.querySelectorAll('.neu-press,.neu-sunk,a.neu-link').forEach(dress);
 window.NeuRelief={dress,refresh:all};
 const boot=()=>{all();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,80)})};
