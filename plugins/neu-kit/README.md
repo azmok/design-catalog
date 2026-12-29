@@ -26,7 +26,7 @@
 - オンは `aria-pressed`・`aria-selected`・`aria-expanded`・`aria-current` で示す。見た目用のクラスを作らない。
 - 選ぶ物は、7つまで `<fieldset class="neu-opts">` のタブ。8つ以上は検索つきの一覧。どちらも `<select data-picker>` と書けば [picker](../picker/README.md) が自動で変える。`.neu-select` は前からある画面のために残してある。
 - 入力（`.neu-input`）はへこみ。絵を付けるときは `<label class="neu-field" data-icon="search">` で包む。
-- 文中のリンクは `<a class="neu-link" href="…">`。色も下線も使わず、字そのものを面に沈める（あずま 2026-12-29）。`relief.js` も読む（無いときは、縁の光だけの簡単な版になる）。あとから足したリンクには `NeuRelief.refresh()`。底の濃さは `<html data-link="pale">`（淡い）・`"dark"`（濃い。明暗差 4.5 以上が要るとき）。塗りの色・不透明度・光の広がりは、`<html style="--rl-fill:#c6213e;--rl-fill-a:.8;--rl-blur:6px" data-link-light>`。壁の影は塗りを薄くしても残る。
+- 文中のリンクは `<a class="neu-link" href="…">`。色も下線も使わず、字そのものを面に沈める（あずま 2026-12-29）。`relief.js` も読む（無いときは、縁の光だけの簡単な版になる）。あとから足したリンクには `NeuRelief.refresh()`。底の濃さは `<html data-link="pale">`（淡い）・`"dark"`（濃い。明暗差 4.5 以上が要るとき）。塗りの色・不透明度・光の広がりは、`<html style="--rl-fill:#c6213e;--rl-fill-a:.8;--rl-blur:6px" data-link-light>`。壁の影は塗りを薄くしても残る。縁の光の強さは `--rl-lip-a`。ライトの既定は、あずまのプリセット（#c0ffb8・46%）。
 - 題は `<b class="neu-press">`。大事なことを、色の薄い凹凸の字だけで伝えない（`data-ink="0〜1"` で濃くできる）。
 - 絵の名前は `NeuKit.names`。足りない絵は `neu-kit.js` に足し、画面ごとに描かない。
 - 文字に使うのは `--neu-acc`（地との明暗差 4.5 以上）。`--neu-pop` は元の強い色で、図形と面だけに使う。
