@@ -61,7 +61,7 @@ function play(rel,s,e2){root.dataset.nav=rel;const css=getComputedStyle(root),ms
   const r=seen(e2)&&e2.getBoundingClientRect();
   const x=rel==='down'&&s.x?s.x:r?r.left+r.width/2:innerWidth/2,y=rel==='down'&&s.y?s.y:r?r.top+r.height/2:innerHeight*.4;
   const from={down:'scale(.72)',up:'scale(1.35)',next:'translateX(38%)',prev:'translateX(-38%)'}[rel],runs=[];
-  for(const e of document.body.children){const c=getComputedStyle(e);if(e.matches('.pn-bar,script,style')||c.position==='fixed'||c.display==='none')continue;const q=e.getBoundingClientRect();e.style.transformOrigin=(x-q.left)+'px '+(y-q.top)+'px';
+  for(const e of document.body.children){const c=getComputedStyle(e);if(e.matches('.pn-bar,script,style,[data-dc-guide]')||c.position==='fixed'||c.display==='none')continue;const q=e.getBoundingClientRect();e.style.transformOrigin=(x-q.left)+'px '+(y-q.top)+'px';
     runs.push(e.animate([{transform:from,opacity:0},{transform:'none',opacity:1}],o).finished.catch(()=>{}).then(()=>{e.style.transformOrigin=''}))}
   if(r&&s.box){const [bl,bt,,bh,bf,bc]=s.box,c=getComputedStyle(e2),k=bf/parseFloat(c.fontSize),g=document.createElement('div');g.textContent=e2.textContent;g.setAttribute('aria-hidden','true');g.className='pn-ghost';
     g.style.cssText=`position:fixed;z-index:15;left:${r.left}px;top:${r.top}px;width:${r.width+2}px;margin:0;pointer-events:none;transform-origin:0 0;font:${c.font};letter-spacing:${c.letterSpacing};color:${c.color}`;document.body.append(g);e2.style.visibility='hidden';

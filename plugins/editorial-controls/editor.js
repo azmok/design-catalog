@@ -7,6 +7,20 @@ const studioURL = new URL('../../apps/editorial-studio/index.html', script.src);
 const host = document.createElement('dc-editorial');
 host.setAttribute('data-focus-hide','');document.body.append(host);
 const ui = host.attachShadow({mode:'open'});
+// Docked: a page panel with [data-editorial="scope"] holds [data-editorial-slot=grid|parts]. No floating button, Neu Kit parts, grid settings shared by every page of the scope.
+const dock = document.querySelector('[data-editorial]'), scope = dock?.dataset.editorial;
+const opts = (id,name,list) => `<fieldset class="neu-opts" data-ed="${id}"><legend class="neu-label">${name}</legend>${list.map(([v,t])=>`<button type="button" class="neu-btn" value="${v}" aria-pressed="false">${t}</button>`).join('')}</fieldset>`;
+const onoff = [['true','オン'],['false','オフ']];
+const btn = (id,icon,text) => `<button type="button" class="neu-btn" data-ed="${id}" data-icon="${icon}">${text}</button>`;
+if (dock) {
+ const css=document.createElement('style');css.textContent='.ed-knob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.ed-knob>*{width:100%}.ed-knob [type=color]{height:44px;padding:6px;cursor:pointer;-webkit-appearance:none;appearance:none}.ed-knob [type=color]::-webkit-color-swatch-wrapper{padding:0}.ed-knob [type=color]::-webkit-color-swatch{border:0;border-radius:999px}[data-ed=status]{display:block;margin-bottom:12px;overflow-wrap:anywhere}[data-editorial-slot]>.neu-opts{width:auto}[data-editorial-slot]>.neu-row{margin-bottom:16px}';document.head.append(css);
+ dock.querySelector('[data-editorial-slot=grid]').innerHTML = opts('lines','横の罫線',onoff)
+  + '<label class="ed-knob"><span class="neu-label">濃さ</span><input class="neu-range" data-ed="alpha" type="range" min="0" max="100"></label><label class="ed-knob"><span class="neu-label">本文の行送り px</span><input class="neu-input" data-ed="leading" type="number" min="12" max="96" step=".5"></label>'
+  + opts('div','1行の分割',[2,4,8].map(n=>[n,n])) + opts('snap','文字を罫線に揃える',onoff)
+  + opts('role','揃え方を変える文字',['p','h1','h2','h3','h4','h5','h6'].map(t=>[t,t==='p'?'本文':t.toUpperCase()])) + opts('mode','その文字だけ',[['','上と同じ'],['on','揃える'],['off','揃えない']]);
+ dock.querySelector('[data-editorial-slot=parts]').innerHTML = '<output class="neu-label" data-ed="status" aria-live="polite">「部品を選ぶ」を押してから、画面の部品を押す</output>'
+  + `<div class="neu-row">${btn('pick','edit','部品を選ぶ')}${btn('undo','undo','戻す')}</div><div data-ed="fields" hidden></div><div class="neu-row">${btn('reset','reset','初期値')}${btn('save','download','書き出す')}${script.dataset.studio==='none'?'':btn('open','expand','Editorial Studio')}</div>`;
+}
 ui.innerHTML = `<style>
 :host{all:initial;position:fixed;z-index:2147483600;bottom:max(16px,env(safe-area-inset-bottom));left:12px;color:#252531;font:14px/1.5 "Zen Kaku Gothic New",sans-serif}
 *{box-sizing:border-box}button,input,select{font:inherit;color:inherit;min-height:36px;max-width:100%;border:0;border-radius:9px;padding:5px 9px;background:#f3f4f7;box-shadow:2px 3px 8px #1113;cursor:pointer}
@@ -15,7 +29,7 @@ section{position:absolute;bottom:48px;width:min(312px,calc(100vw - 24px));max-he
 label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}input,select{width:52%;box-shadow:inset 1px 2px 5px #1112}input[type=checkbox]{width:22px;accent-color:#37308e}
 output{display:block;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #ccc}dialog{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:#eee}iframe{width:100%;height:calc(100% - 56px);border:none}dialog nav{padding:0 12px;margin:0;height:56px}a{color:#37308e}
 </style>
-<button id="toggle" aria-expanded="false" aria-controls="panel">組版</button>
+${dock?'':`<button id="toggle" aria-expanded="false" aria-controls="panel">組版</button>
 <section id="panel" hidden aria-label="組版とグリッド">
 <nav><strong>グリッド</strong><button id="close">閉じる</button></nav>
 <label>横罫線<input id="lines" type="checkbox"></label>
@@ -29,16 +43,31 @@ output{display:block;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #cc
 <output id="status" aria-live="polite">画面上の部品を選んで調整</output>
 <div id="fields" hidden></div>
 <nav><button id="reset">初期値</button><button id="save">設定を書き出す</button></nav>
-<button id="open">Editorial Studio を開く</button></section>
+<button id="open">Editorial Studio を開く</button></section>`}
 <dialog><nav><button id="back">戻る</button><button id="apply">記事の書式を反映</button><a target="_blank" rel="noopener">別窓</a></nav><iframe title="Editorial Studio"></iframe></dialog>`;
-const $ = id => ui.getElementById(id), dialog = ui.querySelector('dialog'), frame = ui.querySelector('iframe');
+const $ = id => dock?.querySelector(`[data-ed="${id}"]`) || ui.getElementById(id), dialog = ui.querySelector('dialog'), frame = ui.querySelector('iframe');
 ui.querySelector('a').href = studioURL.href;
 const roles = ['p','h1','h2','h3','h4','h5','h6'];
-for (const tag of roles) $('role').add(new Option(tag==='p'?'本文':tag.toUpperCase(),tag));
+if (!dock) for (const tag of roles) $('role').add(new Option(tag==='p'?'本文':tag.toUpperCase(),tag));
 const defaults = () => ({lines:true,alpha:20,autoLeading:true,leading:28,div:4,snap:true,modes:{},styles:{}});
-const key = 'dc.editorial.v1:'+location.pathname;
+// One reading and one writing path for native controls and Neu Kit option groups.
+const put=(el,v)=>{if(el.localName==='fieldset'){for(const b of el.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===String(v)));el.dataset.value=v}else if(el.type==='checkbox')el.checked=v;else el.value=v};
+const get=el=>{const v=el.localName==='fieldset'?el.dataset.value:el.value;return el.type==='checkbox'?el.checked:v==='true'||v==='false'?v==='true':Number(v)};
+const key = 'dc.editorial.v1:'+location.pathname, sharedKey = scope && 'dc.editorial.grid.v1:'+scope;
+const SHARED=['lines','alpha','autoLeading','leading','div','snap','modes'], grid=()=>Object.fromEntries(SHARED.map(k=>[k,state[k]]));
 let state = defaults(), selected, picking=false, raf=0;
 try { const saved=JSON.parse(localStorage.getItem(key)); if(saved?.styles && saved.modes) state={...state,...saved} } catch {}
+// Grid settings used to be saved per page, so turning lines off came back on the next page.
+function loadShared(){
+ if(!sharedKey)return;
+ try{
+  const saved=JSON.parse(localStorage.getItem(sharedKey));
+  if(saved){for(const k of SHARED)if(k in saved)state[k]=saved[k];return}
+  const top=new URL(window.PAGE_NAV?.root||'./',location.href).pathname;
+  for(const k of Object.keys(localStorage))if(k.startsWith('dc.editorial.v1:'+top)&&JSON.parse(localStorage.getItem(k))?.lines===false)state.lines=false;
+ }catch{}
+}
+loadShared();
 const history=[], docs=new Map();
 const props={'font-size':['文字 px',8,160],'font-weight':['太さ',100,900],'letter-spacing':['字間 px',-5,15],
  'line-height':['行送り px',10,240],'padding-inline':['左右余白 px',0,160],'padding-block':['上下余白 px',0,160],
@@ -64,23 +93,25 @@ function renderFields(){
  const cs=css(selected.ownerDocument,selected);
  for(const [name,[,min]] of Object.entries(props)){
   const input=$(name);
-  if(min!=null) input.value=parseFloat(cs.getPropertyValue(name))||0;
+  if(min!=null) input.value=+(parseFloat(cs.getPropertyValue(name))||0).toFixed(2);
   else input.value='#'+(cs.getPropertyValue(name).match(/\d+/g)||[]).slice(0,3).map(n=>Number(n).toString(16).padStart(2,'0')).join('');
  }
 }
 function change(fn){
  history.push(JSON.stringify(state));if(history.length>40)history.shift();
- fn();sync();schedule();
+ fn();sync(true);schedule(); // only a person's change writes the shared grid; opening a page never does
 }
-function sync(){
- for(const id of ['lines','alpha','leading','div','snap']) $(id)[typeof state[id]==='boolean'?'checked':'value']=state[id];
- $('mode').value=state.modes[$('role').value]||'';
+const role=()=>dock?$('role').dataset.value:$('role').value;
+if(dock)put($('role'),'p');
+function sync(write){
+ for(const id of ['lines','alpha','leading','div','snap']) put($(id),state[id]);
+ put($('mode'),state.modes[role()]||'');
  $('undo').disabled=!history.length;
- try{localStorage.setItem(key,JSON.stringify(state))}catch{$('status').textContent='この画面だけに反映。保存には書き出しを使用'}
+ try{localStorage.setItem(key,JSON.stringify(state));if(sharedKey&&write)localStorage.setItem(sharedKey,JSON.stringify(grid()))}catch{$('status').textContent='この画面だけに反映。保存には書き出しを使用'}
 }
 for(const [name,[title,min,max]] of Object.entries(props)){
  const label=document.createElement('label'),input=document.createElement('input');
- label.textContent=title;input.id=name;input.type=min==null?'color':'number';
+ if(dock){label.className='ed-knob';const t=document.createElement('span');t.className='neu-label';t.textContent=title;label.append(t);input.className='neu-input';input.dataset.ed=name}else{label.textContent=title;input.id=name}input.type=min==null?'color':'number';
  if(min!=null)Object.assign(input,{min,max,step:'any'});
  label.append(input);$('fields').append(label);
  input.onchange=()=>{
@@ -89,18 +120,22 @@ for(const [name,[title,min,max]] of Object.entries(props)){
   change(()=>{((state.styles[id]??={})[q]??={})[name]=input.value+(min==null||name==='font-weight'?'':'px')});
  };
 }
-function pick(on){picking=on;$('pick').setAttribute('aria-pressed',String(on));$('pick').textContent=on?'選択を中止':'部品を選ぶ'}
+function pick(on){picking=on;$('pick').setAttribute('aria-pressed',String(on));if(dock)document.documentElement.style.cursor=on?'crosshair':'';else $('pick').textContent=on?'選択を中止':'部品を選ぶ'}
+// The page panel opens and closes with its own button.
+const opener=dock?.id&&document.querySelector('[aria-controls="'+CSS.escape(dock.id)+'"]');
+function reveal(open){if(!dock){$('panel').hidden=!open;return}if(dock.hidden===open)opener?.click();if(open)window.NeuTabs?.open(dock.querySelector('[data-editorial-slot=parts]').id)}
 function attach(d,id){
  if(!d?.body||docs.has(d)||!d.defaultView)return;
  const style=d.createElement('style'),lines=d.createElement('div');
- lines.setAttribute('aria-hidden','true');lines.dataset.dcGuide='';
+ lines.setAttribute('aria-hidden','true');lines.dataset.dcGuide='';lines.style.cssText='height:0;opacity:0;transition:none!important'; // never flash before the first layout
  d.head.append(style);d.body.append(lines);
  const info={id,style,lines};docs.set(d,info);
  d.addEventListener('click',e=>{
+  if(picking&&dock&&(dock.contains(e.target)||opener?.contains(e.target))){if(e.isTrusted&&opener?.contains(e.target))pick(false);return}
   if(!picking||e.target.localName==='html'||e.composedPath().includes(host)||e.target===d.body||!d.body.contains(e.target))return;
   e.preventDefault();e.stopImmediatePropagation();selected=e.target;pick(false);
   $('status').textContent=selected.localName+' · '+selected.textContent.trim().slice(0,25);
-  $('panel').hidden=false;renderFields();
+  reveal(true);renderFields();
  },true);
  const observer=new MutationObserver(records=>{
   // Only content replacement changes typography. Ignore counters, probes and live previews.
@@ -145,9 +180,9 @@ function layout(d,{style,lines,id}){
  const bodyLine=sample && parseFloat(css(d,sample).lineHeight);
  const L=state.autoLeading && bodyLine>=12 && bodyLine<=96 ? bodyLine : state.leading;
  const step=stepFor(L);
- if(d===document && state.autoLeading && ui.activeElement!==$('leading'))$('leading').value=L;
+ if(d===document && state.autoLeading && (dock?document:ui).activeElement!==$('leading'))$('leading').value=L;
  lines.hidden=false;
- lines.style.cssText='position:absolute;inset:0 0 auto;pointer-events:none;z-index:2147483000;height:0;opacity:'+(state.lines?state.alpha/100:0);
+ lines.style.cssText='transition:none!important;position:absolute;inset:0 0 auto;pointer-events:none;z-index:'+(dock?19:2147483000)+';height:0;opacity:'+(state.lines?state.alpha/100:0);
  const guides=new Map([[d.body,lines]]);
  for(const old of d.querySelectorAll('[data-dc-scroll-guide]'))old.remove();
  function guide(el){
@@ -194,17 +229,16 @@ function layout(d,{style,lines,id}){
 
 for(const id of ['leading','alpha','div','snap','lines']){
  const input=$(id);
- input.onchange=()=>{if(!input.value||!input.checkValidity()){sync();return}
- change(()=>{if(id==='leading')state.autoLeading=false;state[id]=input.type==='checkbox'?input.checked:Number(input.value)})};
+ input.onchange=()=>{if(input.localName!=='fieldset'&&(!input.value||!input.checkValidity())){sync();return}
+ change(()=>{if(id==='leading')state.autoLeading=false;state[id]=get(input)})};
 }
-$('mode').onchange=()=>change(()=>state.modes[$('role').value]=$('mode').value);
-$('role').onchange=sync;
-function panel(open){$('panel').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open));if(!open)pick(false)}
-$('toggle').onclick=()=>panel($('panel').hidden);
-$('close').onclick=()=>panel(false);
-$('pick').onclick=()=>{pick(!picking);if(picking)$('panel').hidden=true};
-$('toggle').addEventListener('click',()=>pick(false));
-$('undo').onclick=()=>{if(history.length){state=JSON.parse(history.pop());sync();schedule();requestAnimationFrame(renderFields)}};
+$('alpha').oninput=()=>{if(state.lines)for(const {lines} of docs.values())lines.style.opacity=$('alpha').value/100};
+$('mode').onchange=()=>change(()=>state.modes[role()]=dock?$('mode').dataset.value:$('mode').value);
+$('role').onchange=()=>sync();
+function panel(open){if(dock){if(!open)pick(false);return}$('panel').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open));if(!open)pick(false)}
+if(!dock){$('toggle').onclick=()=>panel($('panel').hidden);$('close').onclick=()=>panel(false);$('toggle').addEventListener('click',()=>pick(false))}
+$('pick').onclick=()=>{pick(!picking);if(picking)reveal(false)};
+$('undo').onclick=()=>{if(history.length){state=JSON.parse(history.pop());sync(true);schedule();requestAnimationFrame(renderFields)}};
 $('reset').onclick=()=>{change(()=>state=defaults());requestAnimationFrame(renderFields)};
 $('save').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
@@ -227,7 +261,7 @@ function transfer(){
   return true;
  }catch{return false}
 }
-$('open').onclick=()=>{
+if($('open'))$('open').onclick=()=>{
  samples=(selected?.isConnected?[selected]:[...document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6,p)')].filter(e=>e.offsetHeight)).map(el=>({el,tag:roles.includes(el.localName)?el.localName:'p'}));
  dialog.showModal();$('apply').disabled=true;
  if(frame.hasAttribute('src')&&transfer())return;
@@ -249,4 +283,7 @@ $('apply').onclick=()=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open){panel(false);pick(false)}});
 attach(document,'page');sync();schedule();
 window.addEventListener('resize',schedule);
+// Pages kept by the browser, or open in another tab, follow the shared grid.
+const follow=()=>{loadShared();sync();schedule()};
+if(sharedKey){window.addEventListener('pageshow',e=>{if(e.persisted)follow()});window.addEventListener('storage',e=>{if(e.key===sharedKey)follow()})}
 })();
