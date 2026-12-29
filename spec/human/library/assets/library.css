@@ -2,7 +2,8 @@
    文字・色・余白の値は swiss-default.css、操作の部品は plugins/neu-kit（柔らかい版は soft.css）。ここに値を写さない。見本の見た目を変える指定も書かない。
    太さや字間を変えた所には、太さに合う補正（--ae-c:var(--mix-700) など）を一緒に書く。scripts/swiss_check.py が見る。
    2026-12-28：あずま承認の見本（DC#018）の見た目を移した。地と面の色は、配色の --neu-* から作る */
-:root{--bg:light-dark(color-mix(in srgb,var(--neu-bg) 40%,#fff),color-mix(in srgb,var(--neu-bg) 45%,#0b0c0f));--lib-face:light-dark(color-mix(in srgb,var(--neu-bg) 86%,#fff),var(--neu-bg))}
+:root{--bg:light-dark(color-mix(in srgb,var(--neu-bg) 84%,#fff),color-mix(in srgb,var(--neu-bg) 90%,#000));--lib-face:light-dark(color-mix(in srgb,var(--neu-bg) 70%,#fff),var(--neu-bg))}
+/* 地は部品と同じ明るさに近づける。白すぎると光が、黒すぎると影が見えず、凹凸が平らに見える（2026-12-29） */
 /* 凹凸（plugins/neu-kit/relief.css）：地に紙の目、題は型押し、見出しは縁に光（クラやん claude-chat 2026-12-29） */
 body{background-image:var(--rl-grain)}
 .lib-hero h1 b{font-weight:inherit}
@@ -68,6 +69,7 @@ body>.lib-hero hgroup{grid-column:1/8}
 .stage .neu-bar{position:static}
 .stage .neu-row>.neu-card{flex:0 1 auto}
 .stage :is(.neu-panel+.neu-card,.neu-card:has(.neu-link)){padding:14px 18px}
+.stage .neu-card:has(.neu-link){font-size:16px;line-height:28px}
 @media(max-width:700px){.stage:not(.neu-app){padding:var(--b)}}
 .native{display:block;width:100%;height:220px;border:0;background:Canvas;box-shadow:var(--sh-1)}
 /* 台帳の一覧 */
@@ -79,13 +81,15 @@ body>.lib-hero hgroup{grid-column:1/8}
 .lib-doors svg{grid-row:1/3;grid-column:2;width:24px;height:24px;fill:none;stroke:var(--neu-acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:translate .18s}
 @media(hover:hover){.lib-doors a:hover{box-shadow:var(--neu-up-h)}.lib-doors a:hover svg{translate:3px -3px}}
 .lib-doors a:active{box-shadow:var(--neu-in);scale:.99}
-@media(max-width:700px){.lib-doors{grid-template-columns:minmax(0,1fr);gap:21px}}
+@media(max-width:700px){.lib-doors{gap:18px 16px}.lib-doors .lib-door{padding:14px 16px;border-radius:20px;align-items:start}.lib-doors span{grid-column:1/-1}.lib-doors svg{grid-row:1;width:20px;height:28px}}
 /* 状態と検索：5 段と 7 段 */
 .lib-lower>*{min-width:0}
 @media(min-width:1101px){.lib-lower{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--G)}.lib-state{grid-column:1/6;position:sticky;top:128px;align-self:start}.lib-find{grid-column:6/-1;padding-left:var(--G)!important;box-shadow:inset 1px 0 0 var(--hair)}}
 .lib-find .sf{min-height:0;background:none}
 .lib-find .sf>.neu-opts{flex:0 1 auto}
 .lib-sheet{margin-top:var(--B)}
+/* 件数の表も、まわりと同じ素材の面にする */
+.lib-state :is(.tbl,table,th,td,caption){background-color:var(--lib-face)}
 /* 件数の表は5列だけ。表の道具が決める幅（1列144px〜）だと右が切れるので、箱の幅で等分する */
 .lib-state table{width:100%!important}.lib-state col{width:auto!important;min-width:0!important}
 @media(min-width:1101px){.lib-rail .pn-crumb>span:last-child{display:none}}

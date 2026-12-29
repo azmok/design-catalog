@@ -26,6 +26,5 @@ form.f .num-step input[data-sim=focus]{position:relative;z-index:1}
 [data-neu=soft] .neu-btn[data-sim=active]{background:var(--neu-bg);box-shadow:var(--neu-in);scale:.98;transition-duration:.1s}
 [data-neu=soft] .neu-opts>.neu-btn:is([data-sim=hover],[data-sim=active]):not(:disabled){color:var(--neu-ink)}
 /* plugins/neu-kit/relief.css */
-a.neu-link.neu-link:is([data-link=sink],[data-link=sink] :not([data-link=raise]),[aria-current]:not([aria-current=false]),[data-sim=active]){-webkit-text-fill-color:transparent;background:var(--rl-dark);-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:var(--rl-link-in)}
-a.neu-link.neu-link:not([data-link=sink],[data-link=sink] :not([data-link=raise]),[data-sim=active])[data-sim=hover]{text-shadow:var(--rl-link-up-h)}
-a.neu-link.neu-link:is([data-link=sink],[data-link=sink] :not([data-link=raise]))[data-sim=hover]{text-shadow:var(--rl-link-in-h)}
+a.neu-link.neu-link[data-sim=hover]{box-shadow:var(--rl-plate-in-h)}
+a.neu-link.neu-link:is([data-sim=active],[aria-current]:not([aria-current=false])){background:color-mix(in srgb,var(--neu-lo) 48%,transparent);box-shadow:var(--rl-plate-in-h)}

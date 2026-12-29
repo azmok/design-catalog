@@ -10,7 +10,7 @@
 | `shadow.css` | 紙面の影の3段（`--sh-1`〜`--sh-3`） | 正本 |
 | `parts.css` | アプリの骨組み（`neu-app`・`neu-bar`・`neu-work`・`neu-panel`）と部品（`neu-btn`・`neu-opts`・`neu-input`・`neu-field`・`neu-select`・`neu-sheet`・`neu-card`・`neu-dialog`） | 正本 |
 | `soft.css`・`soft.js` | 柔らかい版（`<html data-neu="soft">` のときだけ）。丸い出っ張り、へこんだ溝の中を動くつまみ、アクセントで塗ったオン。`parts.css` のあとに読む。**いまは Design Library だけ**（DC#018。ほかのアプリの既定は変えていない） | 正本 |
-| `relief.css`・`relief.js` | 凹凸の文字とリンク：型押し `.neu-press`・浮き `.neu-raised`・へこみ `.neu-sunk`・見出し用のインク `.neu-ink`・文中のリンク `a.neu-link`・紙の目 `--rl-grain`（クラやん claude-chat 2026-12-29）。JS は型押しとへこみの文字を使うときだけ | 正本 |
+| `relief.css`・`relief.js` | 凹凸の文字とリンク：型押し `.neu-press`・浮き `.neu-raised`・へこみ `.neu-sunk`・見出し用のインク `.neu-ink`・沈んだリンク `a.neu-link`・紙の目 `--rl-grain`（クラやん claude-chat 2026-12-29）。JS は型押しとへこみの文字を使うときだけ | 正本 |
 | `neu-kit.js` | 操作の絵（`data-icon`）と、設定パネルの開閉（`data-neu-panel`） | 正本 |
 
 ## 使う
@@ -26,7 +26,7 @@
 - オンは `aria-pressed`・`aria-selected`・`aria-expanded`・`aria-current` で示す。見た目用のクラスを作らない。
 - 選ぶ物は、7つまで `<fieldset class="neu-opts">` のタブ。8つ以上は検索つきの一覧。どちらも `<select data-picker>` と書けば [picker](../picker/README.md) が自動で変える。`.neu-select` は前からある画面のために残してある。
 - 入力（`.neu-input`）はへこみ。絵を付けるときは `<label class="neu-field" data-icon="search">` で包む。
-- 文中のリンクは `<a class="neu-link" href="…">`。下線なしで、字が凸（既定）。`data-link="sink"` をリンクか親（`<html>` でもよい）に付けると凹。どちらを既定にするかは、あずまが選ぶ途中。
+- 文中のリンクは `<a class="neu-link" href="…">`。色も下線も使わず、字の下の面を沈める（あずま 2026-12-29）。字だけを彫る版は `data-link="cut"` をリンクか親（`<html>` でもよい）に付ける。
 - 題は `<b class="neu-press">`。大事なことを、色の薄い凹凸の字だけで伝えない（`data-ink="0〜1"` で濃くできる）。
 - 絵の名前は `NeuKit.names`。足りない絵は `neu-kit.js` に足し、画面ごとに描かない。
 - 文字に使うのは `--neu-acc`（地との明暗差 4.5 以上）。`--neu-pop` は元の強い色で、図形と面だけに使う。
