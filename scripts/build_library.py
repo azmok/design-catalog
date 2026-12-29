@@ -264,7 +264,7 @@ class Page:
                 f'<p data-page-nav-skip>続きは{self.a(HUMAN + "/components/navigation.html#component-link", "彫ったリンク")}にある</p>'
                 + opts('link', 'リンクの彫り', [('pale', '淡い'), ('', 'ふつう'), ('dark', '濃い')], 'data-view')
                 + '<p class="neu-label lib-mode" data-mode aria-live="polite"></p><label class="lib-knob"><span class="neu-label">塗りの色</span><input type="color" name="fill" value="#888888"></label>'
-                + ''.join(f'<label class="lib-knob"><span class="neu-label">{n}</span><input class="neu-range" type="range" name="{k}" min="0" max="{m}" step="{st}" value="{v}"><b data-out="{k}"></b></label>' for k, n, m, st, v in (('alpha', '不透明度', 100, 1, 100), ('edge', '縁の光', 100, 1, 100), ('blur', '光の広がり', 24, .5, 0)))
+                + ''.join(f'<label class="lib-knob"><span class="neu-label">{n}</span><input class="neu-range" type="range" name="{k}" min="0" max="{m}" step="{st}" value="{v}"><b data-out="{k}"></b></label>' for k, n, m, st, v in (('alpha', '不透明度', 100, 1, 100), ('shade', '影：黒→色', 100, 1, 0), ('edge', '縁の光', 100, 1, 100), ('blur', '光の広がり', 24, .5, 0)))
                 + '<div class="neu-row"><button type="button" class="neu-btn" data-icon="reset" aria-label="この明るさの塗りを既定に戻す"></button><button type="button" class="neu-btn" data-icon="copy" title="いまの設定を JSON で写す">JSON</button><output class="neu-label" data-said></output></div>'
                 + '<textarea class="neu-input" readonly hidden rows="8" spellcheck="false" aria-label="いまの設定の JSON"></textarea></div>')
         panel = (tune + opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
