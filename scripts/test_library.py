@@ -446,8 +446,8 @@ def moves(_):
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))  # 公開したときと同じ http で見る
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}/{lib.HUMAN}/'
-    # 印（data-nav）が付いた瞬間を記録する。あとから見ると、重いページでは動きが先に終わっている
-    log = """addEventListener('pagereveal',e=>{const h=document.documentElement,put=v=>{sessionStorage.moved=JSON.stringify(v)};put([false,'','']);
+    # 印（data-nav）が付いた瞬間を記録する。あとから見ると、重いページでは動きが先に終わっている。中の iframe にも同じ合図が来るので、いちばん外だけを見る
+    log = """if(self===top)addEventListener('pagereveal',e=>{const h=document.documentElement,put=v=>{sessionStorage.moved=JSON.stringify(v)};put([false,'','']);
       sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('page-nav'),state:document.readyState,high:innerHeight,links:[...document.querySelectorAll('.lib-doors a')].map(a=>Math.round(a.getBoundingClientRect().top)),h1:document.querySelector('h1')?.offsetHeight});
       new MutationObserver((_,o)=>{if(h.dataset.nav){put([!!e.viewTransition,h.dataset.nav,document.querySelector('[data-vt]')?.textContent.replace('.','')||'']);o.disconnect()}}).observe(h,{attributes:true,attributeFilter:['data-nav']})})"""
     steps = [('.lib-doors a[href^="elements"]', 'down', '要素'), ('.lib-list a >> nth=1', 'down', '見出し h2–h6'), ('.pn-tabs a >> nth=3', 'next', ''), ('.pn-tabs a >> nth=1', 'prev', ''),
@@ -488,6 +488,15 @@ def moves(_):
                 left = page.evaluate("[document.documentElement.dataset.nav||'',document.querySelectorAll('[data-vt]').length]")
                 if left != ['', 0]:
                     bad.append(('', f'動きのあと、印が残っている {sel} {left}'))
+            # 履歴で戻る・進む。リンクを押したときとは、行き先の分かり方が違う（2026-12-29 まで、戻ると動きが消えていた）
+            page.goto(url + 'index.html')
+            go(page.locator('.lib-doors a[href^="elements"]').click)
+            go(page.locator('.lib-list a >> nth=1').click)
+            for way, rel, title in (('go_back', 'up', '見出し h2–h6'), ('go_back', 'up', '要素'), ('go_forward', 'down', '要素'), ('go_forward', 'down', '見出し h2–h6')):
+                got = go(getattr(page, way))
+                want = [False, '', ''] if pick == 'device' else [True, rel, title]
+                if can and got != want:
+                    bad.append(('', f'履歴{"（減らす設定）" if reduced else ""} {way} ▸ {want} のはずが {got}（{page.evaluate("sessionStorage.why")}）'))
             bad += [('', f'動き ▸ JS のエラー：{e[:200]}') for e in errors]
             ctx.close()
         b.close()

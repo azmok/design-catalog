@@ -261,7 +261,7 @@ class Page:
         crumb = '<nav class="pn-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{HUMAN}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
         swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
         panel = (opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
-                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view') + opts('link', 'リンク', [('', '凸'), ('sink', '凹')], 'data-view'))
+                 + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view') + opts('link', 'リンク', [('', '面を沈める'), ('cut', '字を彫る')], 'data-view'))
         # 表紙：題と、盆と板の絵。中のページ：左に道と同じ段のページ、右に題と中身（DC#018 の A・B）
         heading = f'<hgroup><h1 data-page-title><b class="neu-press">{esc(title)}</b><span>.</span></h1><p>{esc(lead)}</p></hgroup>'
         if me == 'index.html':
@@ -274,7 +274,7 @@ class Page:
         return f"""<!doctype html>
 <!-- {NOTE} -->
 <html lang="ja" data-palette="{palette[0]}" data-neu="soft"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} — Design Library</title>
+<title>{esc(title)}{'' if title == 'Design Library' else ' — Design Library'}</title>
 <meta name="swiss:palette" content="{palette[0]} {esc(palette[1])}">
 <meta name="swiss:layout" content="{esc(layout)}">
 {fonts}
@@ -334,7 +334,7 @@ def native(e, html):
     # 自前の固定の HTML だけを入れる。動きの要る見本は、閉じ込めても意味が無い（同じ場所＋スクリプト可）ので sandbox を付けない
     box = '' if e.get('scripted') else ' sandbox="allow-same-origin allow-popups"'
     return (f'<div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p>'
-            f'<iframe class="native" loading="lazy"{box} data-min="{e.get("min_height", 60)}" title="{esc(e["name"])}：ブラウザそのまま" srcdoc="{esc(doc)}"></iframe></div>')
+            f'<iframe class="native" data-grid-ignore loading="lazy"{box} data-min="{e.get("min_height", 60)}" title="{esc(e["name"])}：ブラウザそのまま" srcdoc="{esc(doc)}"></iframe></div>')
 
 
 def entry_html(p, e, by_id, verdict):

@@ -74,7 +74,7 @@ uv run --with jsonschema python scripts/validate.py
 
 | 日付 | 見本 | 中身 | ファイル | Claude で開く |
 |---|---|---|---|---|
-| 2026-12-29 | 凹凸の文字とリンクの部品 | 下の見本から3つ（型押し・浮き・へこみ）を Neu Kit に部品化し、Design Library の題・見出し・リンク・ボタン・入力に適用。リンクの凸と凹は、調整パネルで切り替えて比べる | [文字](spec/human/library/components/content.html#component-relief-text) · [リンク](spec/human/library/components/navigation.html#component-link)（正本 [`relief.css`](plugins/neu-kit/relief.css)） | [Design Library](https://claude.ai/artifact/NXNq5viVaSF658cuGVmVMo) |
+| 2026-12-29 | 凹凸の文字とリンクの部品 | 下の見本から3つ（型押し・浮き・へこみ）を Neu Kit に部品化し、Design Library の題・見出し・リンク・ボタン・入力に適用。リンクは色も下線も使わず、面を沈める | [文字](spec/human/library/components/content.html#component-relief-text) · [リンク](spec/human/library/components/navigation.html#component-link)（正本 [`relief.css`](plugins/neu-kit/relief.css)） | [Design Library](https://claude.ai/artifact/NXNq5viVaSF658cuGVmVMo) |
 | 2026-12-29 | 凹凸の文字 4つの作り方 | あずまの参照画像4枚から、紙の型押し（SVG フィルター）・折れ（WebGL で光を計算）・浮き・へこみ（CSS の影）を再現。見出しと 16px のリンク、光の向き・深さ・インク・文字の変更、写せるコード | [見本](design-systems/visual-design/neumorphism/relief-type-claude-2026-12-29.html) | [開く](https://claude.ai/artifact/NhwEryYHVacauQn6ZAF3uK) |
 | 2026-12-25 | 情報と視覚の5＋1 | 共通原則、2領域の分担、比較例と文献 | [採用版](spec/human/gpt-design-principles.html) · [調査時点](spec/human/progress/2026-12-24-gpt-design-principles.html) | — |
 | 2026-12-24 | UI の原則 | どの見た目でも守る操作の決まり10個、部品の種類、ニューモーフィズムの弱点と補い方、確かめ方5つ。同じ3つの意味を3つのスタイルで見せる比較図つき | [解説](spec/human/ui-principles.html)（AI 用 [`ui-principles.md`](spec/ai/ui-principles.md)・[ニューモーフィズム](design-systems/visual-design/neumorphism/spec.md)） | — |

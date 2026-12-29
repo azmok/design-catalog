@@ -28,7 +28,7 @@ const still=()=>root.dataset.motion==='off'||(root.dataset.motion==='device'&&ma
 /* カードのように丸ごと押せるリンクでは、中の題の言葉だけをつなぐ */
 const word=a=>a&&(a.querySelector('[data-nav-title],h1,h2,h3,h4,b,strong')||a);
 const seen=e=>{const r=e?.getBoundingClientRect();return!!r&&r.width>0&&r.bottom>0&&r.top<innerHeight};
-const link=p=>[...document.querySelectorAll('a[href]')].filter(a=>key(a.href)===p&&!a.closest('.pn-bar,[data-page-nav-skip]')).sort((a,b)=>!!a.hash-!!b.hash).find(seen);
+const link=(p,h='')=>[...document.querySelectorAll('a[href]')].filter(a=>key(a.href)===p&&!a.closest('.pn-bar,[data-page-nav-skip]')).sort((a,b)=>h?(b.hash===h)-(a.hash===h):!!a.hash-!!b.hash).find(seen);
 const title=()=>document.querySelector('[data-page-title]')||document.querySelector('h1');
 /* 途中の節へ飛ぶときは、その節の見出しにつなぐ */
 const heading=e=>e&&(e.matches('h1,h2,h3,h4')?e:e.querySelector('h1,h2,h3,h4'));
@@ -37,18 +37,21 @@ const spot=()=>{try{return document.getElementById(decodeURIComponent(location.h
 /* 開いているパネルは、1枚ずつ別の名前で残す（同じ名前が2つあると、動きが丸ごと止まる） */
 const panels=()=>document.querySelectorAll('.neu-panel[data-movable]:not([hidden])').forEach((p,i)=>{p.style.viewTransitionName='pn-panel-'+((p.dataset.movable||p.id).replace(/[^\w-]/g,'')||i)+(p.id&&p.dataset.movable?'-'+p.id.replace(/[^\w-]/g,''):'')});
 const name=e=>{if(e){e.style.viewTransitionName='title';e.dataset.vt=''}},clear=()=>{for(const e of document.querySelectorAll('[data-vt]')){e.style.viewTransitionName='';delete e.dataset.vt}};
+/* 外へ出るときに、つなぐ言葉。題が見えていなければ、いまいる節の見出し */
+const out=()=>{const t=title(),h=heading(spot());return seen(t)||!seen(h)?t:h};
 /* 今のページを離れるとき：どこから・何を押して・どこへ */
-let hit=null;
+let hit=null,swapped=false,revealed=false;
 const spotOf=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return{x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),box:[r.left,r.top,r.width,r.height,parseFloat(c.fontSize),c.color]}};
-function leave(to,a){const from=key(location.href),rel=from&&to?relation(from,to):'',e=rel==='down'?word(a||link(to)):rel==='up'?title():null,on=seen(e)&&!e.closest('.pn-bar');
-  write({from,to,morph:on,...(on?spotOf(e):{x:0,y:0,box:null})});return on?e:null}
-document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const to=key(a.href);if(to){hit={to,a:a.closest('.pn-bar')?null:a};leave(to,hit.a)}});
-addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;const to=key(e.activation?.entry?.url)||hit?.to;v.ready.catch(()=>{});v.finished.catch(()=>{}).then(clear);
+function leave(to,a){const from=key(location.href),rel=from&&to?relation(from,to):'',e=rel==='down'?word(a||link(to)):rel==='up'?out():null,on=seen(e)&&!e.closest('.pn-bar');
+  write({from,to,hash:on&&rel==='up'&&e!==title()?location.hash:'',morph:on,...(on?spotOf(e):{x:0,y:0,box:null})});return on?e:null}
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const to=key(a.href);if(to&&to!==key(location.href)){hit={to,a:a.closest('.pn-bar')?null:a};leave(to,hit.a)}});
+addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;swapped=true;const to=key(e.activation?.entry?.url)||hit?.to;v.ready.catch(()=>{});v.finished.catch(()=>{}).then(clear);
   if(still()){v.skipTransition();return}
   clear();panels();name(leave(to,hit?.to===to?hit.a:null))});
-/* 押さずに離れるとき（戻るなど）も、どこから来たかを残す */
-addEventListener('pagehide',()=>{const from=key(location.href);if(from&&!hit)write({from,to:null})});
-addEventListener('pageshow',e=>{if(e.persisted){hit=null;clear();if(!('onpagereveal'in window))enter()}});
+/* 押さずに離れるとき（履歴で戻る・進む）も、どこから来たかを残す。pageswap が行き先まで書いたあとは、上書きしない（上書きすると、戻るときの動きが消える。2026-12-29） */
+addEventListener('pagehide',()=>{revealed=false;const from=key(location.href),e=out();if(!from||hit||swapped)return;const on=seen(e);write({from,to:null,hash:on&&e!==title()?location.hash:'',morph:on,...(on?spotOf(e):{x:0,y:0,box:null})})});
+/* 取っておいた画面に戻ったとき。pagereveal が来ないブラウザでは、予備の動きで見せる */
+addEventListener('pageshow',e=>{if(!e.persisted)return;hit=null;swapped=false;clear();if('onpagereveal'in window)requestAnimationFrame(()=>{if(!revealed)enter()});else enter()});
 /* 動いている間に押された物を、取りこぼさない。動きの絵が画面に被さって下に届かないので、動きを終わらせてから押し直す */
 let moving=null;const stopped=new WeakSet();
 document.addEventListener('click',e=>{if(!moving||e.target!==root)return;const v=moving,{clientX:x,clientY:y}=e;stopped.add(v);v.skipTransition();v.finished.catch(()=>{}).then(()=>document.elementFromPoint(x,y)?.closest('a,button,summary,label,input,select,[role=button],[role=tab],[role=option]')).then(t=>{
@@ -65,16 +68,16 @@ function play(rel,s,e2){root.dataset.nav=rel;const css=getComputedStyle(root),ms
     runs.push(g.animate([{transform:`translate(${bl-r.left}px,${bt-r.top}px) scale(${k})`,color:bc},{transform:'none',color:c.color}],o).finished.catch(()=>{}).then(()=>{g.remove();e2.style.visibility=''}))}
   return Promise.all(runs).then(()=>{delete root.dataset.nav})}
 function enter(){const s=read(),here=key(location.href);if(still()||!here||!s.from||(s.to&&s.to!==here)||Date.now()-s.t>8000||!document.body?.animate)return;const rel=relation(s.from,here);if(!rel)return;
-  write({});if(rel==='down'&&location.hash)spot()?.scrollIntoView();play(rel,s,!s.morph?null:rel==='down'?(location.hash&&heading(spot()))||title():rel==='up'?word(link(s.from)):null)}
+  write({});if(rel!=='up'&&!s.to)s.morph=false;if(rel==='down'&&location.hash)spot()?.scrollIntoView();play(rel,s.morph||s.to?s:{},!s.morph?null:rel==='down'?(location.hash&&heading(spot()))||title():rel==='up'?word(link(s.from,s.hash)):null)}
 if(!('onpagereveal'in window)){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enter);else enter()}
 /* 次のページが最初に描かれる前 */
-addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v){enter();return}const here=key(location.href),s=read(),done=()=>{if(moving!==v)return;moving=null;clear();delete root.dataset.nav;if(broke&&!stopped.has(v))enter()};let broke=false;moving=v;
+addEventListener('pagereveal',e=>{revealed=true;const v=e.viewTransition;if(!v){enter();return}const here=key(location.href),s=read(),done=()=>{if(moving!==v)return;moving=null;clear();delete root.dataset.nav;if(broke&&!stopped.has(v))enter()};let broke=false;moving=v;
   v.ready.catch(()=>{broke=true});v.finished.catch(()=>{}).then(done);
   if(still()||!here||s.to!==here||!s.from){stopped.add(v);v.skipTransition();return}
   const rel=relation(s.from,here);if(!rel){stopped.add(v);v.skipTransition();return}
   root.dataset.nav=rel;panels();
   let e2=null;if(s.morph&&rel==='down')e2=(location.hash&&heading(spot()))||title();
-  if(s.morph&&rel==='up')e2=word(link(s.from));
+  if(s.morph&&rel==='up')e2=word(link(s.from,s.hash));
   name(e2);
   const r=rel==='down'?s:e2&&(q=>({x:q.left+q.width/2,y:q.top+q.height/2}))(e2.getBoundingClientRect());
   if(r?.x){root.style.setProperty('--pn-x',r.x+'px');root.style.setProperty('--pn-y',r.y+'px')}});
