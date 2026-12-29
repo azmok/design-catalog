@@ -3,15 +3,15 @@
     "id": "component.link",
     "level": "component",
     "category": "navigation",
-    "name": "凹凸のリンク",
-    "purpose": "文中のリンク。下線を引かず、字を凸か凹にする",
+    "name": "沈んだリンク",
+    "purpose": "文中のリンク。色も下線も使わず、字の下の面を沈める",
     "semantic": "a.neu-link[href]",
     "source": {
       "file": "plugins/neu-kit/relief.css",
       "match": [
         "a.neu-link.neu-link{",
-        "--rl-link-up:",
-        "--rl-link-in:"
+        "--rl-plate-in:",
+        "--rl-cut:"
       ]
     },
     "imports": [
@@ -28,8 +28,8 @@
     "surface": "neu",
     "implementation": "implemented",
     "variants": [
-      "凸（既定）",
-      "凹（data-link=\"sink\" をリンクか親に付ける）"
+      "面を沈める（既定）",
+      "字だけを彫る（data-link=\"cut\" をリンクか親に付ける）"
     ],
     "states": [
       "normal",
@@ -38,8 +38,8 @@
       "focus"
     ],
     "use": "ニューモーフィズムの画面と資料の文中。記事の紙面は、これまでどおり下線の element.link",
-    "a11y": "色・太さ・凹凸・うすい光の4つで見分ける。強制カラーと印刷では下線に戻る",
-    "interaction": "押している間はへこむ。いまいるページ（aria-current）もへこみ",
+    "a11y": "字の色は本文と同じ。沈んだ面の輪郭で見分ける。強制カラーと印刷では下線に戻る",
+    "interaction": "押している間といまいるページ（aria-current）は、もっと深く沈む",
     "related": [
       "element.link",
       "component.relief-text"
