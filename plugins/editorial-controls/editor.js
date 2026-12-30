@@ -3,7 +3,7 @@
 'use strict';
 const script = document.currentScript;
 if (!script || document.querySelector('dc-editorial')) return;
-const studioURL = new URL('../../apps/editorial-studio/index.html', script.src);
+const studioURL = new URL('../../apps/editorial-studio/index.html', script.src || location.href); // inlined into a single-file report: no src
 const host = document.createElement('dc-editorial');
 host.setAttribute('data-focus-hide','');document.body.append(host);
 const ui = host.attachShadow({mode:'open'});
