@@ -26,15 +26,24 @@ html{scroll-padding-top:128px}
 .pn-bar{view-transition-name:pn-bar}.neu-panel[data-movable]{view-transition-class:pn-panel}
 ::view-transition{background:var(--pn-ground,var(--bg,var(--neu-bg)))}
 ::view-transition-group(*){animation-duration:var(--pn-time);animation-timing-function:var(--pn-ease)}
-::view-transition-group(title){z-index:3}::view-transition-group(pn-bar){z-index:5}::view-transition-group(*.pn-panel){z-index:6}
+::view-transition-group(title){z-index:3}::view-transition-group(pn-bar){z-index:5}
+/* 上の段は、動かさず最初から次の姿で出す。画面を描くのが間に合わないとき、段が消えて後から出るのを防ぐ（あずまの動画 2026-12-30 18:58） */
+::view-transition-group(pn-bar),::view-transition-new(pn-bar){animation:none}::view-transition-old(pn-bar){display:none}::view-transition-group(*.pn-panel){z-index:6}
 ::view-transition-old(title),::view-transition-new(title){height:100%;width:auto;animation-duration:calc(var(--pn-time)*.6)}
+/* 題：場所と大きさの差（--pn-title）だけを transform で動かす。幅と高さを動かす既定の動きは、読み込み直後に止まって、最後に飛ぶ */
+:root[data-nav-title]::view-transition-group(title){animation:none}
+:root[data-nav-title]::view-transition-image-pair(title){transform:var(--pn-title);transform-origin:0 0;animation:pn-title var(--pn-time) var(--pn-ease) both}
+:root[data-nav-title]::view-transition-old(title),:root[data-nav-title]::view-transition-new(title){mix-blend-mode:normal;animation:pn-show calc(var(--pn-time)*.6) both}:root[data-nav-title]::view-transition-old(title){animation-name:pn-hide}
+@keyframes pn-title{from{transform:var(--pn-title)}to{transform:none}}@keyframes pn-show{from{opacity:0}}@keyframes pn-hide{to{opacity:0}}
 ::view-transition-old(root),::view-transition-new(root){animation:none var(--pn-time) var(--pn-ease) both;mix-blend-mode:normal;transform-origin:var(--pn-x,50vw) var(--pn-y,40vh)}
+/* 新しい画面は、動きが始まるまで見せない（始まる前の1コマに、出来上がりが見えるのを防ぐ） */
+:root[data-nav]::view-transition-new(root){opacity:0}
 :root[data-nav=down]::view-transition-old(root){animation-name:pn-near}:root[data-nav=down]::view-transition-new(root){animation-name:pn-grow}
 :root[data-nav=up]::view-transition-old(root){animation-name:pn-shrink}:root[data-nav=up]::view-transition-new(root){animation-name:pn-settle}
 :root[data-nav=next]::view-transition-old(root){animation-name:pn-out-l}:root[data-nav=next]::view-transition-new(root){animation-name:pn-in-r}
 :root[data-nav=prev]::view-transition-old(root){animation-name:pn-out-r}:root[data-nav=prev]::view-transition-new(root){animation-name:pn-in-l}
-@keyframes pn-near{to{transform:scale(1.35);opacity:0}}@keyframes pn-grow{from{transform:scale(.72);opacity:0}}
-@keyframes pn-shrink{to{transform:scale(.72);opacity:0}}@keyframes pn-settle{from{transform:scale(1.35);opacity:0}}
-@keyframes pn-out-l{to{transform:translateX(-100%)}}@keyframes pn-in-r{from{transform:translateX(100%)}}
-@keyframes pn-out-r{to{transform:translateX(100%)}}@keyframes pn-in-l{from{transform:translateX(-100%)}}
+@keyframes pn-near{to{transform:scale(1.35);opacity:0}}@keyframes pn-grow{from{transform:scale(.72);opacity:0}to{transform:none;opacity:1}}
+@keyframes pn-shrink{to{transform:scale(.72);opacity:0}}@keyframes pn-settle{from{transform:scale(1.35);opacity:0}to{transform:none;opacity:1}}
+@keyframes pn-out-l{to{transform:translateX(-100%)}}@keyframes pn-in-r{from{transform:translateX(100%);opacity:1}to{transform:none;opacity:1}}
+@keyframes pn-out-r{to{transform:translateX(100%)}}@keyframes pn-in-l{from{transform:translateX(-100%);opacity:1}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pn-toc i{transition:none}}

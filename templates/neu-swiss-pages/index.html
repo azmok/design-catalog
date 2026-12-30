@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- 何ページもある HTML の出発点（クラやん claude-chat 2026-12-28）。フォルダごと写して、名前と中身を替える。決まり：spec/ai/azuma-defaults.json -->
-<html lang="ja" data-palette="mono-bleu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja" data-palette="mono-bleu" data-neu="soft"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>入口</title>
 <meta name="swiss:palette" content="mono-bleu 出発点なので、静かな1色">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +15,21 @@
 <link rel="stylesheet" href="../../plugins/state-json/state-json.css">
 <link rel="stylesheet" href="../../plugins/page-nav/page-nav.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="../../plugins/neu-kit/soft.css">
+<link rel="stylesheet" href="../../plugins/neu-kit/relief.css">
 <link rel="expect" href="#end" blocking="render">
 <script>window.PAGE_NAV={"root": "./", "pages": ["index.html", "work/index.html", "work/one.html", "work/two.html", "notes/index.html"]}</script>
 <script src="../../plugins/page-nav/page-moves.js"></script>
 <script src="site-view.js"></script>
-<script defer src="../../plugins/neu-kit/neu-kit.js"></script>
-<script defer src="../../plugins/movable-panel/movable-panel.js"></script>
-<script defer src="../../plugins/neu-kit/tabs.js"></script>
-<script defer src="../../plugins/state-json/state-json.js"></script>
-<script defer src="../../plugins/focus-view/focus-view.js"></script>
-<script defer src="../../plugins/page-nav/page-nav.js"></script>
-<script defer src="site.js"></script>
+<script defer blocking="render" src="../../plugins/neu-kit/neu-kit.js"></script>
+<script defer blocking="render" src="../../plugins/neu-kit/soft.js"></script>
+<script defer blocking="render" src="../../plugins/neu-kit/relief.js"></script>
+<script defer blocking="render" src="../../plugins/movable-panel/movable-panel.js"></script>
+<script defer blocking="render" src="../../plugins/neu-kit/tabs.js"></script>
+<script defer blocking="render" src="../../plugins/state-json/state-json.js"></script>
+<script defer blocking="render" src="../../plugins/focus-view/focus-view.js"></script>
+<script defer blocking="render" src="../../plugins/page-nav/page-nav.js"></script>
+<script defer blocking="render" src="site.js"></script>
 </head>
 <body class="neu-app">
 <header class="neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="段"><a class="neu-btn" href="index.html" aria-current="page">入口</a><a class="neu-btn" href="work/index.html">作品</a><a class="neu-btn" href="notes/index.html">記録</a></nav><button type="button" class="neu-btn" id="set" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div>

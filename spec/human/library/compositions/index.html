@@ -28,19 +28,19 @@
 <script>window.PAGE_NAV={"root":"../","pages":["index.html","foundations/index.html","elements/index.html","elements/text.html","elements/lists.html","elements/quote-code.html","elements/tables.html","elements/media.html","elements/forms.html","components/index.html","components/actions.html","components/input.html","components/containers.html","components/overlay.html","components/navigation.html","components/content.html","compositions/index.html"]}</script>
 <script src="../assets/library-view.js"></script>
 <script src="../../../../plugins/page-nav/page-moves.js"></script>
-<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-mixed.js"></script>
-<script defer src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
-<script defer src="../../../../plugins/neu-kit/neu-kit.js"></script>
-<script defer src="../../../../plugins/neu-kit/soft.js"></script>
-<script defer src="../../../../plugins/neu-kit/relief.js"></script>
-<script defer src="../../../../plugins/neu-kit/tabs.js"></script>
-<script defer src="../../../../plugins/state-json/state-json.js"></script>
-<script defer src="../../../../plugins/movable-panel/movable-panel.js"></script>
-<script defer src="../../../../plugins/adjust-guide/adjust-guide.js"></script>
-<script defer src="../../../../plugins/focus-view/focus-view.js"></script>
-<script defer src="../../../../plugins/page-nav/page-nav.js"></script>
-<script defer src="../../../../plugins/search-filter/search-filter.js"></script>
-<script defer src="../assets/library.js"></script>
+<script defer blocking="render" src="../../../../design-systems/visual-design/swiss-design/default/swiss-mixed.js"></script>
+<script defer blocking="render" src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
+<script defer blocking="render" src="../../../../plugins/neu-kit/neu-kit.js"></script>
+<script defer blocking="render" src="../../../../plugins/neu-kit/soft.js"></script>
+<script defer blocking="render" src="../../../../plugins/neu-kit/relief.js"></script>
+<script defer blocking="render" src="../../../../plugins/neu-kit/tabs.js"></script>
+<script defer blocking="render" src="../../../../plugins/state-json/state-json.js"></script>
+<script defer blocking="render" src="../../../../plugins/movable-panel/movable-panel.js"></script>
+<script defer blocking="render" src="../../../../plugins/adjust-guide/adjust-guide.js"></script>
+<script defer blocking="render" src="../../../../plugins/focus-view/focus-view.js"></script>
+<script defer blocking="render" src="../../../../plugins/page-nav/page-nav.js"></script>
+<script defer blocking="render" src="../../../../plugins/search-filter/search-filter.js"></script>
+<script defer blocking="render" src="../assets/library.js"></script>
 </head>
 <body>
 <header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段"><a href="../index.html" class="neu-btn">入口</a><a href="../foundations/index.html" class="neu-btn">基礎</a><a href="../elements/index.html" class="neu-btn">要素</a><a href="../components/index.html" class="neu-btn">部品</a><a href="index.html" class="neu-btn" aria-current="page">構成と型</a></nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div>
@@ -101,7 +101,7 @@ plugins/neu-kit/shadow.css
 plugins/neu-kit/parts.css
 plugins/neu-kit/neu-kit.js
 plugins/search-filter/search-filter.css
-plugins/search-filter/search-filter.js</code></pre><p>この画面の丸い見た目は、柔らかい版（いまは Design Library だけ）。使うときは <code>data-neu="soft"</code> を付けて、soft.css と soft.js も読む。付けなければ Neu Kit の既定になる</p></details></div></section><div id="types"></div><section class="entry" id="template-neu-swiss-app" data-entry="template.neu-swiss-app"><div class="prose"><h2>アプリの出発点</h2><p>新しいアプリは、これを写して始める</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li></ul></div>
+plugins/search-filter/search-filter.js</code></pre><p>この画面の丸い見た目は、柔らかい版（あずまの既定）。<code>data-neu="soft"</code> を付けて、soft.css と soft.js も読む。付けなければ Neu Kit の既定になる</p></details></div></section><div id="types"></div><section class="entry" id="template-neu-swiss-app" data-entry="template.neu-swiss-app"><div class="prose"><h2>アプリの出発点</h2><p>新しいアプリは、これを写して始める</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li></ul></div>
 <div class="prose"><dl><dt>関係</dt><dd><a href="../components/containers.html#component-bar" class="neu-link">上のバー（部品）</a>、<a href="../components/containers.html#component-panel" class="neu-link">道具のパネル（部品）</a>、<a href="../components/containers.html#component-sheet" class="neu-link">紙面（部品）</a>、<a href="../components/actions.html#component-panel-toggle" class="neu-link">パネルの開閉（部品）</a></dd><dt>正本</dt><dd><a href="../../../../templates/neu-swiss-app/index.html" class="neu-link"><code>templates/neu-swiss-app/index.html</code></a></dd></dl></div></section>
 <section class="entry" id="template-swiss-page" data-entry="template.swiss-page"><div class="prose"><h2>比較表のページ</h2><p>スイスの土台だけで組んだ、読み物と表</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium・webkit）</li></ul></div>
 <div class="prose"><dl><dt>関係</dt><dd><a href="../components/content.html#component-hero" class="neu-link">題の帯（部品）</a>、<a href="../components/navigation.html#component-toc" class="neu-link">目次（部品）</a>、<a href="../components/content.html#component-table" class="neu-link">幅に合う表（部品）</a></dd><dt>正本</dt><dd><a href="../../../../templates/swiss-default/example-compare.html" class="neu-link"><code>templates/swiss-default/example-compare.html</code></a></dd></dl></div></section>

@@ -1,5 +1,7 @@
 # COLOR / STUDIO — SGCS v3.0
 
+> **2026-12-30（クラやん claude-chat）**：「俺のデフォルト」を当てた。道具の面は Design Library の柔らかいニューモーフィズム（`data-neu="soft"`）、設定は調整パネル1つに集め、タブで分ける（配色・面積・絵・罫線・部品・保存。単体版だけ。Editorial Studio の中の Color Studio は前のまま）。罫線は初めはオフ。状態は端末に残り、「保存」タブからまるごと JSON で書き出す・読み込む。決まりは [あずまの既定](../../spec/ai/azuma-defaults.json)。
+
 ## 単体の Color Studio と差し込み口（クラやん・2026-12-10）
 
 - 2026-12-10 に `templates/color-studio/` から `apps/color-studio/` へ移し、**記事エディターを持たない単体の配色アプリ**にした。記事エディターと組み合わせた統合版は Editorial Studio（`apps/editorial-studio/`、`python scripts/build_apps.py` で組み立てる）。下の v2.x の記録は、統合していたころのもの（書き換えない）。

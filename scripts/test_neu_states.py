@@ -22,6 +22,8 @@ AREAS = '.app-header,.controls-panel,.fs-tools,#chrome-restore,#rail,#opt,#dock,
 JS = r'''([areas,skip])=>{
  const dir=s=>{if(!s||s==='none')return 'flat';const parts=s.replace(/\([^)]*\)/g,'').split(',');
    const n=parts.filter(p=>/inset/.test(p)).length;if(n===parts.length)return parts.length===1?'line':'in';return n?'mix':'up'};
+ /* 柔らかい版（data-neu=soft）：出っ張りは縁の線（inset）も持つ。オンは線でなくアクセントの塗り。選ぶ組は、溝の中をつまみ（::after）が動くので、ボタン自身は平ら */
+ const soft=document.documentElement.dataset.neu==='soft',near=(a,b)=>a.replace(/\s/g,'')===b.replace(/\s/g,'');
  const bad=[];let n=0;
  for(const e of document.querySelectorAll('button,select,input,label>span')){
   if(!e.closest(areas)||e.matches(skip))continue;
@@ -33,10 +35,12 @@ JS = r'''([areas,skip])=>{
     else if(['text','number'].includes(e.type)){if(e.closest('.fld'))continue;want='in';if(!e.closest('.bm')&&/gradient/.test(c.backgroundImage))bad.push((e.id||e.ariaLabel)+': 入力欄に、オンの線が付いている')}else continue}
   else if(e.tagName==='SELECT')want='up';
   else{on=['aria-pressed','aria-selected','aria-expanded'].some(a=>e.getAttribute(a)==='true')||!!e.getAttribute('aria-current')||e.classList.contains('active');want=e.disabled||(!on&&e.matches('.mp-name'))?'flat':on?'in':'up'}
-  n++;const got=dir(c.boxShadow),name=(e.id||e.getAttribute('aria-label')||e.textContent).trim().slice(0,30);
+  if(soft&&e.matches('.neu-opts>.neu-btn')){n++;const q=e.parentElement,t=getComputedStyle(q,'::after');if(on&&(!q.dataset.thumb||t.boxShadow==='none'))bad.push((e.textContent||e.id).trim().slice(0,30)+': 選んだ物に、つまみが無い');continue}
+  let got=dir(c.boxShadow);if(soft&&got==='mix')got='up';n++;const name=(e.id||e.getAttribute('aria-label')||e.textContent).trim().slice(0,30);
   if(got!==want)bad.push(`${name}: ${want} のはずが ${got}`);
   if(e.tagName==='SELECT'&&!/url/.test(c.backgroundImage))bad.push(`${name}: 選択欄の矢印が無い`);
-  if(on&&e.tagName!=='INPUT'&&!/gradient/.test(c.backgroundImage))bad.push(`${name}: オンの線が無い`);
+  if(soft&&on&&e.tagName==='BUTTON'&&near(c.backgroundColor,'rgba(0, 0, 0, 0)'))bad.push(`${name}: オンの塗りが無い`);
+  if(!soft&&on&&e.tagName!=='INPUT'&&!/gradient/.test(c.backgroundImage))bad.push(`${name}: オンの線が無い`);
  }
  return {n,bad:[...new Set(bad)]}}'''
 

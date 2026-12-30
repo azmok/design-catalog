@@ -60,6 +60,12 @@ for p in ('templates/neu-swiss-app/index.html', *(f.relative_to(ROOT).as_posix()
     html = re.sub(r'<style\b.*?</style>', '', read(p), flags=re.S)
     for what, want in (('タブ', 'data-neu-tabs='), ('罫線', 'data-editorial-slot="grid"'), ('部品', 'data-editorial-slot="parts"'), ('保存', 'id="sp-state"'), ('state-json', 'state-json'), ('組版の道具', 'data-dc-editor')):
         ok(f'{p}: 調整パネルに{what}が無い', want in html)
+# 「俺のデフォルト」（あずま 2026-12-30）：出発点と4つの Studio は、柔らかい版の部品・凹凸・調整パネル1つ・状態の JSON を持つ
+for p in ('templates/neu-swiss-app/index.html', *(f.relative_to(ROOT).as_posix() for f in sorted((ROOT / 'templates/neu-swiss-pages').rglob('*.html'))), *(f'apps/{a}-studio/index.html' for a in ('color', 'typography', 'flow', 'website'))):
+    html = read(p)
+    for what, want in (('柔らかい版の印', 'data-neu="soft"'), ('柔らかい版の CSS', '[data-neu=soft] .neu-btn' if 'pages' not in p else 'neu-kit/soft.css'), ('凹凸の文字', 'NeuRelief' if 'pages' not in p else 'neu-kit/relief.js'), ('調整パネルのタブ', 'data-neu-tabs='), ('罫線', '罫線' if 'color' in p else 'data-editorial-slot="grid"'), ('状態の JSON', 'StateJSON.attach(' if 'pages' not in p else 'state-json.js')):
+        ok(f'{p}: {what}が無い', want in html)
+ok('Editorial Studio の見た目が変わっている', 'data-neu="soft"' not in re.sub(r'<(script|style)\b.*?</\1>', '', read('apps/editorial-studio/index.html'), flags=re.S))
 ok('罫線の初期値がオンになっている', 'lines:false' in read('plugins/editorial-controls/editor.js'))
 
 print('\n'.join(fails) if fails else 'あずまの既定：OK')

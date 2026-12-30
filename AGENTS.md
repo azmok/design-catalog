@@ -8,6 +8,8 @@
 
 ## 新しいアプリ・HTML を作るとき（最初に読む）
 
+**「俺のデフォルト」＝[あずまの既定](spec/ai/azuma-defaults.json) の全部**：レイアウト・タイポグラフィ・スイスデザイン・Design Library のニューモーフィズム（`data-neu="soft"`）・調整パネル1つ・状態の保存と JSON の書き出し／読み込み。言われなくても、アプリにも HTML にも（報告 HTML も）最初から当てる（あずま 2026-12-30）。
+
 [あずまの既定](spec/ai/azuma-defaults.json) を読み、書体・部品・影・レイアウト・配色・アイコンを、何も言われなくてもそのとおりにする。1画面のアプリは [出発点](templates/neu-swiss-app/index.html)、何ページもある HTML は [ページの出発点](templates/neu-swiss-pages/README.md) を写して始める。好みを直すのはこの JSON だけ（あずま 2026-12-27）。部品は [Design Library の読み方](spec/ai/library/README.md) の順に探し、ある物を使う。
 
 ## Studio と見本の編集（2026-12-29）

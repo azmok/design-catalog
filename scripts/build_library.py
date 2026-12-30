@@ -257,6 +257,7 @@ class Page:
         fonts = re.search(r'<link rel="preconnect".*?display=swap"[^>]*>', self.src(SD + 'head.html'), re.S)[0]
         sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', PN + 'page-nav.css', AG + 'adjust-guide.css', NK + 'tabs.css', 'plugins/state-json/state-json.css', NK + 'soft.css', NK + 'relief.css', *[c for c in css if not c.startswith(SD)]]
         scripts = [SD + 'swiss-mixed.js', SD + 'swiss-default.js', NK + 'neu-kit.js', NK + 'soft.js', NK + 'relief.js', NK + 'tabs.js', 'plugins/state-json/state-json.js', MP + 'movable-panel.js', AG + 'adjust-guide.js', FV + 'focus-view.js', PN + 'page-nav.js', *js, f'{HUMAN}/assets/library.js']
+        scripts = list(dict.fromkeys(scripts))  # 同じファイルを2回読まない（relief.js が2回動き、同じ id が2つできていた。2026-12-30）
         nav = ''.join(self.a(f'{HUMAN}/{p}', n, **{'class': 'neu-btn'}, **({'aria_current': 'page' if p == me else 'true'} if p == here else {})) for p, n in TABS)
         secs = '<i aria-hidden="true"></i>' + ''.join(f'<a href="#{i}">{esc(n)}</a>' for i, n in toc)
         # いまの場所：入口 › 段。今のページの名前は題にあるので書かない
@@ -300,7 +301,7 @@ class Page:
 <script>window.PAGE_NAV={json.dumps(dict(root=self.to(HUMAN) + '/', pages=tree()), separators=(',', ':'))}</script>
 <script src="{self.to(f'{HUMAN}/assets/library-view.js')}"></script>
 <script src="{self.to(PN + 'page-moves.js')}"></script>
-{''.join(f'<script defer src="{self.to(f)}"></script>' + chr(10) for f in scripts)}</head>
+{''.join(f'<script defer blocking="render" src="{self.to(f)}"></script>' + chr(10) for f in scripts)}</head>
 <body>
 <header class="ui neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="ライブラリの段">{nav}</nav><button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div>
 <nav class="pn-toc" aria-label="このページの目次">{secs}</nav></header>
@@ -379,7 +380,7 @@ def entry_html(p, e, by_id, verdict):
     parts.append('<div class="prose"><dl>' + ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows if v) + '</dl>')
     if fx:
         loads = '\n'.join(e['imports'])
-        soft = '<p>この画面の丸い見た目は、柔らかい版（いまは Design Library だけ）。使うときは <code>data-neu="soft"</code> を付けて、soft.css と soft.js も読む。付けなければ Neu Kit の既定になる</p>' if neu else ''
+        soft = '<p>この画面の丸い見た目は、柔らかい版（あずまの既定）。<code>data-neu="soft"</code> を付けて、soft.css と soft.js も読む。付けなければ Neu Kit の既定になる</p>' if neu else ''
         parts.append(f'<details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="{esc(e["name"])}の HTML"><code>{esc(src(AI + "/" + fx["default"]).rstrip())}</code></pre><p>先に読むファイル</p><pre tabindex="0" aria-label="読むファイル"><code>{esc(loads)}</code></pre>{soft}</details>')
     return '\n'.join(parts) + '</div></section>'
 
