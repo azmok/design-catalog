@@ -2462,13 +2462,13 @@ const pageOf=el=>PGV.pages.findIndex(p=>p.els.some(x=>x===el||x.contains(el)));
 function keepAnchor(a){const go=()=>{if(!a.el.isConnected||a.el.closest('.pg-hide'))return;const r=a.el.getBoundingClientRect();scrollBy(0,r.top-viewLine()-a.dy)};go();requestAnimationFrame(go);setTimeout(go,160)}
 function setView(on){
   if(on===PGV.on&&on)return pgGo(PGI,false);
-  const anc=PGV.ready?readAnchor():null;
+  const anc=PGV.ready?readAnchor():null,head=!on&&PGI===0&&scrollY<1;   /* 先頭から戻るときは先頭のまま */
   PGV.on=on;document.documentElement.classList.toggle('paged',on);PGV.tabs.hidden=PGV.pager.hidden=!on;
   if(on){PGV.pages=buildPages();
     PGV.tabs.querySelector('.tl').innerHTML=PGV.pages.map((p,i)=>`<button role="tab" data-i="${i}" aria-selected="false"><span class="n">${i?String(i).padStart(2,'0'):'—'}</span>${esc(p.label)}</button>`).join('');
     tabsTop();let gi=Math.min(PGI,PGV.pages.length-1);if(anc){const k=pageOf(anc.el);if(k>=0)gi=k}pgGo(gi,false)}
   else{for(const e of document.querySelectorAll('.pg-hide'))e.classList.remove('pg-hide');relayout()}
-  if(anc)keepAnchor(anc);
+  if(head){snapSections();scrollTo({top:0,behavior:'instant'})}else if(anc)keepAnchor(anc);
 }
 function relayout(){if(window.swissLayout)window.swissLayout();snapLater();drawHL()}
 function pgGo(i,scroll=true){
@@ -3174,8 +3174,8 @@ bindNumStep();
 /* 2回タップで道具を出し入れ（埋め込みでは親に任せる：chrome-toggle） */
 function tapGesture(root,toggle,allowed=()=>true){let first=null,down=null,lastTouch=0;const excluded='button,a,area,input,select,textarea,label,summary,video,audio,dialog,[role="button"],[role="tab"],[role="slider"],[tabindex],[contenteditable],.ui,.app-header,.controls-panel,.article-info,.floating-config,.pgtabs,.pager';const good=e=>allowed()&&!e.target.closest?.(excluded)&&!getSelection()?.toString();root.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;lastTouch=Date.now();if(!e.isPrimary||!good(e)){down=first=null;return}down={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now()}},{passive:true});root.addEventListener('pointermove',e=>{if(down&&e.pointerId===down.id&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)down=first=null},{passive:true});root.addEventListener('pointercancel',()=>{down=first=null},{passive:true});root.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;const d=down;down=null;const now=Date.now();if(!good(e)||now-d.t>280||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12){first=null;return}if(first&&now-first.t<=330&&Math.hypot(e.clientX-first.x,e.clientY-first.y)<=28){first=null;toggle()}else first={x:e.clientX,y:e.clientY,t:now}},{passive:true});root.addEventListener('dblclick',e=>{if(Date.now()-lastTouch>600&&matchMedia('(any-pointer:coarse)').matches&&good(e)){e.preventDefault();toggle()}},true)}
 
-/* 道具の余白（--outer-top）が出入りして記事が上下に動く。大きさは変わらないので ResizeObserver では気づけない。
-   行の箱・文字の基準線は、隠すときに消し、戻すときにその場で測り直して描く（後から直すと、見えてから跳ねる） */
+/* 縦に読む表示では、道具の余白（--outer-top）を残し、記事を動かさない。ページめくりだけ余白を 0 にして見出しの列を上端に置く。
+   余白が出入りすると記事が上下に動くが、大きさは変わらないので ResizeObserver では気づけない。行の箱・文字の基準線は、隠すときに消し、戻すときにその場で測り直して描く（後から直すと、見えてから跳ねる） */
 function setChromeHidden(hidden){let an=null;const was=document.documentElement.classList.contains('chrome-hidden');try{if(PGV.on&&document.documentElement.classList.contains('chrome-hidden')!==!!hidden)an=readAnchor()}catch(_){}document.documentElement.classList.toggle('chrome-hidden',!!hidden);for(const id of ['rail','opt','dock','helpbox']){const el=$(id);if(el)el.inert=!!hidden}try{if(an)keepAnchor(an)}catch(_){}if(hidden){const a=document.activeElement;if(a?.closest('.ui'))a.blur()}else{pinRail(true);clampDock()}if(was!==!!hidden){queuePaint();if(!hidden){const top=scrollY<1;snapSections();if(top)scrollTo({top:0,behavior:'instant'})}} }
 tapGesture(document,()=>{if(!AE_CFG.embedded)setChromeHidden(!document.documentElement.classList.contains('chrome-hidden'));aeEmit('chrome-toggle')},()=>!document.querySelector('dialog[open]'));
 /* Double-click / double-tap a range to reset only its own value. */
@@ -3282,7 +3282,7 @@ capabilities();
 body{padding-top:var(--outer-top)}.glass{backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);box-shadow:inset 0 1px 0 var(--g-hi),0 8px 26px #0002}.pgtabs{top:max(var(--tabs-top,0px),var(--outer-top));background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.pgtabs button{padding:10px 0 9px;min-height:42px}.trail{padding:3px;gap:2px}.opt{top:calc(var(--outer-top) + 6px);min-height:38px;padding:3px 6px;gap:5px}.dock{top:calc(var(--outer-top) + 50px);max-height:calc(100svh - var(--outer-top) - 66px);width:min(324px,calc(100vw - 24px))}.dh{height:32px}.dtabs{padding:3px 4px 0;gap:1px}.dtabs button{padding:6px 5px;font-size:11px}.dbody{padding:8px 10px}.site{padding-block:calc(var(--b)*.7)}.site nav a{padding-block:4px}
 @media(max-width:700px),(max-height:500px){.opt{top:calc(var(--outer-top) + 4px)}.dock:not(.moved){top:auto!important;bottom:8px;max-height:54svh;width:auto}.trail{padding:3px;gap:1px}.trail .ib{width:37px;height:39px}.trail hr{margin:auto 1px}}
 @supports not (backdrop-filter:blur(1px)){.glass{background:var(--bg)}.pgtabs{background:var(--bg)}}
-body{touch-action:manipulation}.trail,.opt,.dock,.helpbox,.pgtabs,.pager{transition:opacity .18s ease,visibility .18s ease,translate .18s ease}.chrome-hidden .trail,.chrome-hidden .opt,.chrome-hidden .dock{translate:12px 0}.chrome-hidden .glass{-webkit-backdrop-filter:none;backdrop-filter:none}.chrome-hidden .trail,.chrome-hidden .opt,.chrome-hidden .dock,.chrome-hidden .helpbox{opacity:0;visibility:hidden;pointer-events:none}html.chrome-hidden{--outer-top:0px!important;--tabs-top:0px!important}.chrome-hidden #pg,.chrome-hidden #hl,.chrome-hidden #ovhl{display:none!important}.chrome-hidden #rh-paint{visibility:hidden}.hero .poster svg{object-fit:contain}@media(prefers-reduced-motion:reduce){.trail,.opt,.dock,.helpbox{transition:none}}
+body{touch-action:manipulation}.trail,.opt,.dock,.helpbox,.pgtabs,.pager{transition:opacity .18s ease,visibility .18s ease,translate .18s ease}.chrome-hidden .trail,.chrome-hidden .opt,.chrome-hidden .dock{translate:12px 0}.chrome-hidden .glass{-webkit-backdrop-filter:none;backdrop-filter:none}.chrome-hidden .trail,.chrome-hidden .opt,.chrome-hidden .dock,.chrome-hidden .helpbox{opacity:0;visibility:hidden;pointer-events:none}html.chrome-hidden.paged{--outer-top:0px!important;--tabs-top:0px!important}.chrome-hidden #pg,.chrome-hidden #hl,.chrome-hidden #ovhl{display:none!important}.chrome-hidden #rh-paint{visibility:hidden}.hero .poster svg{object-fit:contain}@media(prefers-reduced-motion:reduce){.trail,.opt,.dock,.helpbox{transition:none}}
 .hero .poster svg{width:100%;height:auto;max-height:62svh;display:block}.hero .poster{width:100%;max-width:none}.hero .poster svg [style*="fill:"]{stroke-width:0}
 </style>
 <script data-plugin="zen-text">/*<plugin:zen-text>*/

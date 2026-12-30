@@ -552,8 +552,24 @@ def focus(browser, app, w, h, scale):
     tap()
     assert hidden()
     clean = look()
+    assert pos() == start, ('全画面で動く', start, pos())
     tap()
-    assert pos() == start, (start, pos())
+    assert pos() == start, ('戻すと動く', start, pos())
+    go(900)   # 途中まで読んだ所でも動かない
+    start = pos()
+    for _ in range(2):
+        tap()
+        assert pos() == start, ('途中で動く', start, pos())
+    go(0)
+    start = pos()
+    for hide in (False, True):   # ページめくりから戻っても、先頭は先頭のまま（中身だけの間も）
+        if hide:
+            tap()
+        for v in ('true', 'false'):
+            ev(f'setView({v})')
+            wait(500)
+        assert pos() == start, ('ページから戻ると動く', hide, start, pos())
+    tap()
     a.click('rh-line')
     a.click('rh-baseline')
     wait(400)   # ここでスクロールすると描き直しが走り、ずれが隠れる。戻したままの位置で比べる
