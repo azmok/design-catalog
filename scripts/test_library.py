@@ -497,6 +497,31 @@ def moves(_):
                 want = [False, '', ''] if pick == 'device' else [True, rel, title]
                 if can and got != want:
                     bad.append(('', f'履歴{"（減らす設定）" if reduced else ""} {way} ▸ {want} のはずが {got}（{page.evaluate("sessionStorage.why")}）'))
+            # 2026-12-30 18:58 の動画：動き始めるときには、着く場所も飾りも済んでいる。今いるページをもう一度押しても、読み直さず先頭へ
+            if not reduced:
+                ctx.add_init_script("""if(self===top)addEventListener('pagereveal',()=>new MutationObserver((_,o)=>{if(!document.documentElement.dataset.nav)return;o.disconnect();const e=document.getElementById(location.hash.slice(1));sessionStorage.ready0=JSON.stringify({
+                  state:document.readyState,kit:!!window.PageNav||!!document.querySelector('.pn-toc a'),y:Math.round(scrollY),top:e?Math.round(e.getBoundingClientRect().top):null})}).observe(document.documentElement,{attributes:true}));
+                  if(self===top)sessionStorage.loads=1+Number(sessionStorage.loads||0)""")
+                page.goto(url + 'components/index.html')
+                page.wait_for_timeout(900)  # 書体が届いて、行がそろうまで
+                page.evaluate('scrollTo(0,200)')
+                # 押すのは画面の中から。Playwright の click は、押す前に勝手にスクロールすることがある
+                press = lambda sel: page.evaluate('q=>document.querySelector(q).click()', sel)
+                go(lambda: press('main a[href="actions.html#component-button"]'))
+                first = json.loads(page.evaluate("sessionStorage.ready0||'null'") or 'null')
+                if can and (not first or first['state'] == 'loading' or not first['kit'] or not first['y']):
+                    bad.append(('', f'動き始めに、着く場所か飾りが間に合っていない {first}'))
+                end = page.evaluate("Math.round(document.getElementById('component-button').getBoundingClientRect().top)")
+                if can and first and abs(end - (first['top'] or 0)) > 16:  # 書体が後から届くと、半行（14px）までは動く
+                    bad.append(('', f'動きの前後で、節の場所がずれる {first["top"]} → {end}'))
+                go(page.go_back)
+                if abs(page.evaluate('scrollY') - 200) > 3:
+                    bad.append(('', f'戻ったとき、元の場所にいない {page.evaluate("scrollY")}（200 のはず）'))
+                n = page.evaluate('sessionStorage.loads')
+                press('.pn-tabs a[aria-current]')
+                page.wait_for_function('scrollY<2', timeout=4000)
+                if page.evaluate('sessionStorage.loads') != n:
+                    bad.append(('', '今いるページのタブを押すと、読み直してしまう'))
             bad += [('', f'動き ▸ JS のエラー：{e[:200]}') for e in errors]
             ctx.close()
         b.close()

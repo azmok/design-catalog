@@ -125,6 +125,9 @@ def main():
                 "swiss-minimal",
                 "experimental-editorial",
             }
+            # 調整パネルは1つで、書体・役割・保存はタブ（2026-12-30）。先にタブを開く
+            tab = lambda name: page.locator(f'#tyt-{name}').click()
+            tab("pair")
             for pid in preset_ids:
                 page.locator(f'[data-preset="{pid}"]').click()
                 wait_settled(page)
@@ -191,6 +194,7 @@ def main():
             # 3. Contract check: JP-only change keeps Latin fixed, tracking 0 overrides
             page.locator('[data-preset="technical-intelligence"]').click()
             wait_settled(page)
+            tab("role")
             page.locator('[data-role-tab="body"]').click()
             page.locator('#sel-ja-family-pick').click()
             page.locator('.pk-pop input').fill("zen kaku")
@@ -208,6 +212,7 @@ def main():
             report["checks"].append("jp-only-and-track-zero: OK")
 
             # 4. Current Latin Locked mode holds Original Latin across presets
+            tab("pair")
             page.locator("#mode-locked").click()
             page.locator('[data-preset="experimental-editorial"]').click()
             wait_settled(page)
@@ -218,6 +223,7 @@ def main():
                 assert res_locked["roles"][r]["latin"]["weight"] == orig["roles"][r]["latin"]["weight"]
             assert res_locked["roles"]["body"]["ja"]["family"] == "LINE Seed JP"
             assert page.locator("#sel-latin-family").is_disabled()
+            tab("role")
             assert page.locator("#latin-lock-note").is_visible()
             report["checks"].append("current-latin-locked: OK")
 
@@ -231,6 +237,7 @@ def main():
             report["checks"].append("reload-persistence: OK")
 
             # 6. JSON import: reject broken & unknown schemaVersion while preserving current state
+            tab("state")
             page.locator("#btn-open-io").click()
             page.locator("#io-text").fill("{broken json")
             page.locator("#btn-apply-json").click()
@@ -273,6 +280,7 @@ def main():
             assert page.evaluate("() => document.documentElement.dataset.theme") == "dark"
             page.locator("#btn-lang").click()
             assert page.evaluate("() => document.documentElement.lang") == toggled_lang
+            tab("pair")
             page.locator("#btn-reset-original").click()
             wait_settled(page)
             after_reset = page.evaluate("() => window.TypographyStudio.getState()")

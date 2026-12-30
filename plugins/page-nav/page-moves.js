@@ -44,12 +44,23 @@ let hit=null,swapped=false,revealed=false;
 const spotOf=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return{x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),box:[r.left,r.top,r.width,r.height,parseFloat(c.fontSize),c.color]}};
 function leave(to,a){const from=key(location.href),rel=from&&to?relation(from,to):'',e=rel==='down'?word(a||link(to)):rel==='up'?out():null,on=seen(e)&&!e.closest('.pn-bar');
   write({from,to,hash:on&&rel==='up'&&e!==title()?location.hash:'',morph:on,...(on?spotOf(e):{x:0,y:0,box:null})});return on?e:null}
-document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const to=key(a.href);if(to&&to!==key(location.href)){hit={to,a:a.closest('.pn-bar')?null:a};leave(to,hit.a)}});
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(a.target&&a.target!=='_self'))return;const to=key(a.href);
+  /* いまいるページをもう一度：読み直さず、先頭へ戻る（読み直すと、飾りの付く前の姿が一瞬見える。あずま 2026-12-30 18:59） */
+  if(to&&to===key(location.href)&&!a.hash){e.preventDefault();scrollTo({top:0,behavior:still()?'instant':'smooth'});return}
+  if(to&&to!==key(location.href)){hit={to,a:a.closest('.pn-bar')?null:a};leave(to,hit.a)}});
 addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;swapped=true;const to=key(e.activation?.entry?.url)||hit?.to;v.ready.catch(()=>{});v.finished.catch(()=>{}).then(clear);
   if(still()){v.skipTransition();return}
   clear();panels();name(leave(to,hit?.to===to?hit.a:null))});
 /* 押さずに離れるとき（履歴で戻る・進む）も、どこから来たかを残す。pageswap が行き先まで書いたあとは、上書きしない（上書きすると、戻るときの動きが消える。2026-12-29） */
-addEventListener('pagehide',()=>{revealed=false;const from=key(location.href),e=out();if(!from||hit||swapped)return;const on=seen(e);write({from,to:null,hash:on&&e!==title()?location.hash:'',morph:on,...(on?spotOf(e):{x:0,y:0,box:null})})});
+addEventListener('pagehide',()=>{revealed=false;keepSpot();const from=key(location.href),e=out();if(!from||hit||swapped)return;const on=seen(e);write({from,to:null,hash:on&&e!==title()?location.hash:'',morph:on,...(on?spotOf(e):{x:0,y:0,box:null})})});
+/* 動きが始まる前に、着く場所までスクロールしておく。ブラウザに任せると、動きの途中で飛び、上の段が消える（WebKit。あずまの動画 2026-12-30 18:58） */
+const entry=()=>'page-nav-y:'+(window.navigation?.currentEntry?.key||location.href);
+function keepSpot(){try{sessionStorage.setItem(entry(),String(Math.round(scrollY)))}catch{}}
+let settled=false,hashed=false;
+function settle(){if(settled)return;settled=true;dispatchEvent(new Event('pn-settle')); /* 位置を後から直す部品（罫線に揃える）は、ここで先に済ませる */
+  if(performance.getEntriesByType?.('navigation')[0]?.type==='back_forward'){let y=null;try{y=sessionStorage.getItem(entry())}catch{}if(y!==null){scrollTo({top:+y,behavior:'instant'});return}}
+  if(location.hash&&spot()){hashed=true;spot().scrollIntoView({behavior:'instant'})}}
+addEventListener('load',()=>{settled=true});
 /* 取っておいた画面に戻ったとき。pagereveal が来ないブラウザでは、予備の動きで見せる */
 addEventListener('pageshow',e=>{if(!e.persisted)return;hit=null;swapped=false;clear();if('onpagereveal'in window)requestAnimationFrame(()=>{if(!revealed)enter()});else enter()});
 /* 動いている間に押された物を、取りこぼさない。動きの絵が画面に被さって下に届かないので、動きを終わらせてから押し直す */
@@ -64,21 +75,27 @@ function play(rel,s,e2){root.dataset.nav=rel;const css=getComputedStyle(root),ms
   for(const e of document.body.children){const c=getComputedStyle(e);if(e.matches('.pn-bar,script,style,[data-dc-guide]')||c.position==='fixed'||c.display==='none')continue;const q=e.getBoundingClientRect();e.style.transformOrigin=(x-q.left)+'px '+(y-q.top)+'px';
     runs.push(e.animate([{transform:from,opacity:0},{transform:'none',opacity:1}],o).finished.catch(()=>{}).then(()=>{e.style.transformOrigin=''}))}
   if(r&&s.box){const [bl,bt,,bh,bf,bc]=s.box,c=getComputedStyle(e2),k=bf/parseFloat(c.fontSize),g=document.createElement('div');g.textContent=e2.textContent;g.setAttribute('aria-hidden','true');g.className='pn-ghost';
-    g.style.cssText=`position:fixed;z-index:15;left:${r.left}px;top:${r.top}px;width:${r.width+2}px;margin:0;pointer-events:none;transform-origin:0 0;font:${c.font};letter-spacing:${c.letterSpacing};color:${c.color}`;document.body.append(g);e2.style.visibility='hidden';
+    g.style.cssText=`position:fixed;z-index:15;left:${r.left}px;top:${r.top}px;width:${r.width+2}px;margin:0;pointer-events:none;transform-origin:0 0;font-family:${c.fontFamily.replace(/"/g,"'")};font-size:${c.fontSize};font-weight:${c.fontWeight};line-height:${c.lineHeight};letter-spacing:${c.letterSpacing};color:${c.color}`;document.body.append(g);e2.style.visibility='hidden';
     runs.push(g.animate([{transform:`translate(${bl-r.left}px,${bt-r.top}px) scale(${k})`,color:bc},{transform:'none',color:c.color}],o).finished.catch(()=>{}).then(()=>{g.remove();e2.style.visibility=''}))}
-  return Promise.all(runs).then(()=>{delete root.dataset.nav})}
+  /* ブラウザが、動いている途中の場所へ節を合わせてしまうことがある。人が動かしていなければ、着く場所に戻す */
+  let own=false;const at=scrollY,mine=()=>{own=true},hold=()=>{if(!own&&hashed&&Math.abs(scrollY-at)>1)scrollTo({top:at,behavior:'instant'})},ev=['wheel','touchmove','keydown','pointerdown'];ev.forEach(k=>addEventListener(k,mine,{passive:true}));addEventListener('scroll',hold);
+  return Promise.all(runs).then(()=>{delete root.dataset.nav;ev.forEach(k=>removeEventListener(k,mine));removeEventListener('scroll',hold);if(!own&&hashed)spot()?.scrollIntoView({behavior:'instant'})})}
 function enter(){const s=read(),here=key(location.href);if(still()||!here||!s.from||(s.to&&s.to!==here)||Date.now()-s.t>8000||!document.body?.animate)return;const rel=relation(s.from,here);if(!rel)return;
-  write({});if(rel!=='up'&&!s.to)s.morph=false;if(rel==='down'&&location.hash)spot()?.scrollIntoView();play(rel,s.morph||s.to?s:{},!s.morph?null:rel==='down'?(location.hash&&heading(spot()))||title():rel==='up'?word(link(s.from,s.hash)):null)}
+  write({});settle();if(rel!=='up'&&!s.to)s.morph=false;play(rel,s.morph||s.to?s:{},!s.morph?null:rel==='down'?(location.hash&&heading(spot()))||title():rel==='up'?word(link(s.from,s.hash)):null)}
 if(!('onpagereveal'in window)){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enter);else enter()}
 /* 次のページが最初に描かれる前 */
-addEventListener('pagereveal',e=>{revealed=true;const v=e.viewTransition;if(!v){enter();return}const here=key(location.href),s=read(),done=()=>{if(moving!==v)return;moving=null;clear();delete root.dataset.nav;if(broke&&!stopped.has(v))enter()};let broke=false;moving=v;
+addEventListener('pagereveal',e=>{revealed=true;const v=e.viewTransition;if(!v){enter();return}const here=key(location.href),s=read(),done=()=>{if(moving!==v)return;moving=null;clear();delete root.dataset.nav;delete root.dataset.navTitle;if(broke&&!stopped.has(v))enter()};let broke=false;moving=v;
   v.ready.catch(()=>{broke=true});v.finished.catch(()=>{}).then(done);
   if(still()||!here||s.to!==here||!s.from){stopped.add(v);v.skipTransition();return}
   const rel=relation(s.from,here);if(!rel){stopped.add(v);v.skipTransition();return}
+  /* 準備が終わる前に呼ばれたら（script の blocking="render" が効かないブラウザ）、途中の姿で動かさない。準備ができてから、予備の動きで見せる */
+  if(document.readyState==='loading'){stopped.add(v);v.skipTransition();root.style.visibility='hidden';const show=()=>{if(!root.style.visibility)return;root.style.visibility='';enter()};document.addEventListener('DOMContentLoaded',show,{once:true});setTimeout(show,1500);return}
+  settle();
   root.dataset.nav=rel;panels();
   let e2=null;if(s.morph&&rel==='down')e2=(location.hash&&heading(spot()))||title();
   if(s.morph&&rel==='up')e2=word(link(s.from,s.hash));
   name(e2);
+  if(e2&&s.box){const q=e2.getBoundingClientRect(),[x,y,,,f]=s.box;root.style.setProperty('--pn-title',`translate(${x-q.left}px,${y-q.top}px) scale(${f/parseFloat(getComputedStyle(e2).fontSize)})`);root.dataset.navTitle=''}
   const r=rel==='down'?s:e2&&(q=>({x:q.left+q.width/2,y:q.top+q.height/2}))(e2.getBoundingClientRect());
   if(r?.x){root.style.setProperty('--pn-x',r.x+'px');root.style.setProperty('--pn-y',r.y+'px')}});
 /* 1ページのアプリ：同じ文書の中で、同じ動きを使う。中身は、動きが無くても必ず替わる */

@@ -1,5 +1,5 @@
 /* Neu Kit の柔らかい版（クラやん claude-code 2026-12-28・ai-brains #018。あずま承認の見本 DC#018 を移した物。影の値のもとはクラやん claude-chat の案）。
-   <html data-neu="soft"> のときだけ効く。いまは Design Library だけ。ほかのアプリの既定は parts.css のまま。parts.css のあとに読む。
+   <html data-neu="soft"> のときだけ効く。あずまの既定の見た目（2026-12-30。新しいアプリ・HTML と Color・Typography・Flow・Website の各 Studio・Design Library）。Editorial Studio と記事エディターは parts.css のまま。parts.css のあとに読む。
    色は全部 --neu-*（配色と明るさで変わる）から作る。ここに色の値を書かない。
    状態の見せ方：
    ・押せる＝丸い出っ張り　・押している間＝へこむ　・オン（単体・いまのページ）＝へこみ＋アクセントの塗り＋反対色の文字

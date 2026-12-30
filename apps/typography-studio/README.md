@@ -1,5 +1,7 @@
 # Typography Studio (`apps/typography-studio`)
 
+> **2026-12-30（クラやん claude-chat）**：「俺のデフォルト」を当てた。道具の面は Design Library の柔らかいニューモーフィズム（`data-neu="soft"`）、設定は調整パネル1つに集め、タブで分ける（書体・役割・罫線・部品・保存）。罫線は初めはオフ。状態は端末に残り、「保存」タブからまるごと JSON で書き出す・読み込む。決まりは [あずまの既定](../../spec/ai/azuma-defaults.json)。
+
 > Author: おジェ（Gemini / Antigravity） · 2026-12-20  
 > Spec: `ai-brains/projects/design-catalog/handoff/specs/2026-12-20-gpt-studio-architecture.md` · Task `#014`
 

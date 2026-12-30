@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-palette="riso-federal">
+<html lang="ja" data-neu="soft" data-palette="riso-federal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -117,6 +117,113 @@
 @media(prefers-reduced-motion:reduce){.neu-btn{transition:none}}
 
 /*</plugin:neu-parts>*/</style>
+<style data-plugin="neu-soft">/*<plugin:neu-soft>*/
+/* Neu Kit の柔らかい版（クラやん claude-code 2026-12-28・ai-brains #018。あずま承認の見本 DC#018 を移した物。影の値のもとはクラやん claude-chat の案）。
+   <html data-neu="soft"> のときだけ効く。あずまの既定の見た目（2026-12-30。新しいアプリ・HTML と Color・Typography・Flow・Website の各 Studio・Design Library）。Editorial Studio と記事エディターは parts.css のまま。parts.css のあとに読む。
+   色は全部 --neu-*（配色と明るさで変わる）から作る。ここに色の値を書かない。
+   状態の見せ方：
+   ・押せる＝丸い出っ張り　・押している間＝へこむ　・オン（単体・いまのページ）＝へこみ＋アクセントの塗り＋反対色の文字
+   ・選ぶ組（.neu-opts）＝へこんだ溝の中を、浮いたつまみが動く。選んだ文字は太字＋アクセント（つまみの位置は soft.js）
+   ・入力＝へこんだ溝。塗りも、つまみも無い　・無効＝平ら */
+:root[data-neu=soft]{--neu-r:999px;--neu-on-ink:light-dark(#fff,color-mix(in srgb,var(--neu-bg) 60%,#000));
+  --s-lo:color-mix(in srgb,var(--neu-lo) 78%,transparent);--s-lo2:color-mix(in srgb,var(--neu-lo) 46%,transparent);--s-hi:color-mix(in srgb,var(--neu-hi) 70%,transparent);
+  --s-face:linear-gradient(145deg,color-mix(in srgb,var(--neu-bg) 72%,var(--neu-hi)),var(--neu-bg) 55%,color-mix(in srgb,var(--neu-bg) 94%,var(--neu-lo)));
+  /* 影は近い・中・遠いの3段、光は2段、縁の線は2本（クラやん claude-chat 2026-12-29。見本「凹凸の文字」の浮き） */
+  --neu-up-s:1.5px 1.5px 2.5px var(--s-lo),5px 6px 10px var(--s-lo2),11px 13px 24px var(--s-lo2),-2px -2px 4px var(--neu-hi),-6px -6px 14px var(--s-hi),inset 1px 1px 1px var(--neu-hi),inset -1px -1px 1px var(--s-lo2);
+  --neu-up-h:2px 2px 3px var(--s-lo),7px 8px 14px var(--s-lo2),15px 18px 32px var(--s-lo2),-2px -2px 4px var(--neu-hi),-8px -8px 18px var(--s-hi),inset 1px 1px 1px var(--neu-hi),inset -1px -1px 1px var(--s-lo2);
+  --neu-in:inset 1.5px 1.5px 2px var(--s-lo),inset 5px 5px 10px var(--s-lo),inset -1.5px -1.5px 2px var(--neu-hi),inset -5px -5px 10px var(--s-hi);
+  --neu-well-in:inset 1.5px 1.5px 2px var(--s-lo),inset 5px 5px 10px var(--s-lo),inset -1.5px -1.5px 2px var(--neu-hi),inset -5px -5px 10px var(--s-hi);
+  --neu-up:inset 1px 1px 2px var(--s-hi),0 2px 4px rgb(16 20 32/.08),0 12px 28px rgb(16 20 32/.12),0 30px 64px -20px rgb(16 20 32/.36);
+  --neu-key-in:inset 4px 4px 9px rgb(0 0 0/.34),inset -2px -2px 5px rgb(255 255 255/.2);
+  --neu-move:.28s cubic-bezier(.2,.8,.25,1)}
+[data-neu=soft] :is(.neu-btn,.neu-select){min-height:44px;padding:11px 18px;background:var(--s-face);transition:box-shadow .25s,background-color .25s,color .18s,scale .13s}
+[data-neu=soft] .neu-btn[aria-label]:has(>svg:only-child){width:44px;padding:11px}
+[data-neu=soft] .neu-select{padding-right:32px;background:var(--neu-arrow) right 14px center/10px 6px no-repeat,var(--s-face)}
+[data-neu=soft] .neu-btn:active{background:var(--neu-bg);box-shadow:var(--neu-in);scale:.98;transition-duration:.1s}
+[data-neu=soft] .neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){background:var(--neu-acc);color:var(--neu-on-ink);box-shadow:var(--neu-key-in)}
+[data-neu=soft] .neu-btn:disabled{background:none;box-shadow:none}
+[data-neu=soft] .neu-input{min-height:44px;padding:12px 18px;border-radius:999px}
+[data-neu=soft] textarea.neu-input{border-radius:22px}
+[data-neu=soft] .neu-field>.neu-input{padding-left:46px}[data-neu=soft] .neu-field>svg{left:16px;bottom:12px}
+[data-neu=soft] .neu-input:disabled{background:none;box-shadow:none}
+[data-neu=soft] :is(.neu-panel,.neu-bar,.neu-dialog){border-radius:24px;background:var(--s-face)}
+[data-neu=soft] .neu-row{gap:14px}
+/* 選ぶ組：名前（legend）は溝の外の上。::before＝溝、::after＝つまみ */
+[data-neu=soft] .neu-opts{position:relative;isolation:isolate;width:fit-content;max-width:100%;gap:4px;padding:5px}
+[data-neu=soft] .neu-opts:has(>legend){padding-top:29px}
+[data-neu=soft] .neu-opts>legend{position:absolute;left:0;top:0;margin:0;white-space:nowrap}
+[data-neu=soft] .neu-opts::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:27px;background:var(--neu-well);box-shadow:var(--neu-well-in)}
+[data-neu=soft] .neu-opts:has(>legend)::before{top:24px}
+[data-neu=soft] .neu-opts>.neu-btn{position:relative;z-index:1;flex:1 1 auto;padding-inline:16px;background:none;color:var(--neu-mute);box-shadow:none}
+[data-neu=soft] .neu-opts>.neu-btn:is(:hover,:active):not(:disabled){color:var(--neu-ink)}
+[data-neu=soft] .neu-opts>.neu-btn[aria-pressed=true]{background:none;color:var(--neu-acc);box-shadow:none}
+[data-neu=soft] .neu-opts:not([data-thumb])>.neu-btn[aria-pressed=true]{background:var(--s-face);box-shadow:var(--neu-up-s)}
+[data-neu=soft] .neu-opts[data-thumb]::after{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--tw);height:var(--th);border-radius:999px;background:var(--s-face);box-shadow:var(--neu-up-s);transform:translate(var(--tx),var(--ty));pointer-events:none}
+[data-neu=soft] .neu-opts[data-thumb=on]::after{transition:transform var(--neu-move),width var(--neu-move),height var(--neu-move)!important}
+@media(max-width:700px){[data-neu=soft] .neu-opts>.neu-btn{padding-inline:12px}}
+/* 動かせるパネル */
+[data-neu=soft] .mp-head{border-radius:24px;gap:9px;padding:14px 18px 9px}
+[data-neu=soft] .mp-name[aria-pressed=true]{color:var(--neu-on-ink);background:var(--neu-acc);box-shadow:var(--neu-key-in);border-radius:999px}
+[data-neu=soft] .mp-c::after{border-color:var(--neu-acc)}
+/* 動き：画面の設定（data-motion）だけに従う。端末の設定を守るのは、お客さん向け（device）だけ */
+[data-neu=soft] .mp-fly{transition:left var(--neu-move),top var(--neu-move),width var(--neu-move),height var(--neu-move)!important}
+[data-neu=soft][data-motion=slow]{--neu-move:.6s cubic-bezier(.2,.8,.25,1)}
+[data-neu=soft][data-motion=off]{--neu-move:0s}
+[data-neu=soft][data-motion=off] .neu-btn{transition:none}
+@media(prefers-reduced-motion:reduce){[data-neu=soft][data-motion=device]{--neu-move:0s}[data-neu=soft][data-motion=device] .neu-btn{transition:none}}
+@media(forced-colors:active){[data-neu=soft] :is(.neu-btn,.neu-input){border:1px solid ButtonBorder}[data-neu=soft] .neu-btn:is([aria-pressed=true],[aria-current]:not([aria-current=false])){background:Highlight;color:HighlightText}}
+
+/*</plugin:neu-soft>*/</style>
+<style data-plugin="neu-relief">/*<plugin:neu-relief>*/
+/* Neu Kit — 凹凸の文字とリンク（クラやん claude-chat 2026-12-29。あずまが見本「凹凸の文字 4つの作り方」から選んだ3つ。折れは使わない）。
+   色は全部 --neu-* から作る（配色と明るさで変わる）。光は左上、影は右下（neu.css と同じ）。neu.css・palettes.css のあとに読む。
+   使い分け：
+   ・型押し .neu-press   ＝題・大きい見出し（紙に押した面。押せない）。形は relief.js の SVG フィルター
+   ・インク .neu-ink     ＝ふつうの見出し（字の色はそのまま、縁に光だけ。型押しの浅い版）
+   ・浮き   .neu-raised  ＝押せる大きい文字
+   ・へこみ .neu-sunk    ＝いまいる所・選んだ後の大きい文字。形は relief.js
+   ・リンク a.neu-link   ＝文中のリンク。色も下線も使わず、字そのものを面に沈める（あずま 2026-12-29 22:57）
+   ・紙の目 --rl-grain   ＝地の background-image に入れる */
+:root{
+  --rl-wall:light-dark(color-mix(in srgb,var(--neu-ink) 30%,#2a2826),#000);
+  --rl-hi:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 66%,#fff));--rl-keep:.05; /* 字の色を残す割合。暗い画面では影が見えにくいので濃くする */
+  --rl-drop:light-dark(color-mix(in srgb,var(--neu-lo) 74%,var(--neu-ink)),#000);
+  --rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 86%,#000),color-mix(in srgb,var(--neu-bg) 48%,#fff)); /* 彫ったリンクの底 */
+  --rl-floor-h:light-dark(color-mix(in srgb,var(--neu-lo) 34%,#000),color-mix(in srgb,var(--neu-bg) 12%,#fff));
+  --rl-lip:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 88%,#fff));--rl-lip-a:1; /* 縁の光。暗い画面で明るくしすぎると、白い影が付いたように見える（あずま 2026-12-29 23:46） */
+  --rl-ink:.8px .9px 0 light-dark(#fff,color-mix(in srgb,var(--neu-hi) 80%,transparent)),-.4px -.5px .4px light-dark(rgb(0 0 0/.5),#000);
+  --rl-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .9' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 .5 0 0 0'/%3E%3CfeDiffuseLighting surfaceScale='.5' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer result='l'%3E%3CfeFuncA type='identity'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix in='l' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.55 0 0 0 .4763' result='d'/%3E%3CfeColorMatrix in='l' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .8 0 0 0 -.6928'/%3E%3CfeMerge%3E%3CfeMergeNode in='d'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)'/%3E%3C/svg%3E")}
+/* 柔らかい版の画面は、地に紙の目を付ける（あずまの既定 2026-12-30） */
+:root[data-neu=soft] body.neu-app{background-image:var(--rl-grain)}
+/* 暗い画面 */
+:root[data-theme=dark]{--rl-keep:.1}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-keep:.1}}
+/* 文中のリンク。色も下線も使わず、字そのものを面に沈める。壁・底・縁は relief.js のフィルターが描く。JS が無いときは、濃い字と縁の光だけの簡単な版。.prose a などの指定に勝つよう、クラスを2回書く */
+a.neu-link.neu-link{color:var(--rl-floor-h);font-weight:900;text-decoration:none;text-shadow:.05em .055em 0 var(--rl-lip);border-radius:3px;transition:color .15s}
+/* フィルターが効いているときの字の色は、中身を赤・枠を青という「印」。relief.js が印を読み分けて、底・影・枠の色に塗り替える（赤や青は見えない）。枠は字の輪郭の外側だけに出る */
+a.neu-link.neu-link[style*="#rl-link"]{color:#f00;-webkit-text-stroke:calc(var(--rl-line-w)*2) #00f;paint-order:stroke fill;stroke-linejoin:round;text-shadow:none}
+a.neu-link.neu-link :is(code,small){color:inherit;font-weight:inherit;background:none;padding:0}
+@media(hover:hover){a.neu-link.neu-link[href]:hover{--rl-press:var(--rl-deeper)}}
+a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){--rl-press:var(--rl-deeper)}
+/* 底の濃さ。data-link を <html> に付ける：pale＝淡い、書かない＝ふつう、dark＝濃い（底だけで地との明暗差 4.5 以上）。端末が「コントラストを上げる」のときも濃い */
+:root[data-link=pale]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 90%,var(--neu-bg)),color-mix(in srgb,var(--neu-bg) 64%,#fff))}
+:root[data-link=dark]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 56%,#000),color-mix(in srgb,var(--neu-bg) 38%,#fff))}
+/* 字のまわりの色の枠（あずま 2026-12-30 00:14。字の中に色を入れるのはやめ、底は無彩色に戻した）。<html style="--rl-line:#c6213e;--rl-line-a:.8;--rl-line-w:.35px;--rl-blur:6px" data-link-light>。
+   --rl-line＝色、--rl-line-a＝不透明度、--rl-line-w＝太さ（0.01px きざみ。0＝枠なし）、--rl-shade＝影を黒（0%）から枠の色（100%）へ、--rl-blur＝光の広がり。data-link-light が無ければ光は描かない（軽い） */
+:root{--rl-line:#c0ffb8;--rl-line-a:1;--rl-line-w:.3px;--rl-blur:0px;--rl-shade:0%;--rl-deeper:brightness(.72)}
+:root[data-theme=dark]{--rl-lip-a:.8;--rl-deeper:brightness(1.3)}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-lip-a:.8;--rl-deeper:brightness(1.3)}}
+:root[data-link-light]{--rl-lip:light-dark(color-mix(in srgb,var(--rl-line) 14%,#fff),color-mix(in srgb,var(--rl-line) 60%,var(--neu-hi)));--rl-light:drop-shadow(0 0 calc(var(--rl-blur)*.35) var(--rl-line)) drop-shadow(0 0 var(--rl-blur) var(--rl-line))}
+@media(prefers-contrast:more){:root:root:root{--rl-floor:var(--rl-floor-h);--rl-shade:0%}}
+/* 大きい文字 */
+.neu-ink{text-shadow:var(--rl-ink)}
+.neu-raised{color:var(--neu-bg);text-shadow:-1px -1px 1px var(--neu-hi),-3px -3px 6px var(--neu-hi),1px 1px 1px var(--rl-drop),2px 3px 4px color-mix(in srgb,var(--rl-drop) 62%,transparent),6px 7px 14px color-mix(in srgb,var(--rl-drop) 46%,transparent)}
+.neu-relief{margin:0;font:900 clamp(38px,9vw,64px)/1.35 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-deep{flood-color:color-mix(in srgb,var(--rl-line) var(--rl-shade),light-dark(#1d1b19,#000))}.rl-lip{flood-color:var(--rl-lip);flood-opacity:var(--rl-lip-a)}.rl-floor{flood-color:var(--rl-floor)}.rl-line{flood-color:var(--rl-line);flood-opacity:var(--rl-line-a)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
+/* 影が描かれない環境と印刷では、ふつうの字と下線に戻す */
+@media(forced-colors:active){a.neu-link.neu-link{color:LinkText;-webkit-text-stroke:0!important;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:CanvasText}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media print{a.neu-link.neu-link{color:inherit;-webkit-text-stroke:0!important;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:inherit;text-shadow:none}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media(prefers-reduced-motion:reduce){a.neu-link.neu-link{transition:none}}
+
+/*</plugin:neu-relief>*/</style>
 <style>
 .sheet{padding:clamp(20px,4vw,56px);display:grid;gap:42px}
 .sheet h2{margin:0;font-size:clamp(40px,7vw,84px);line-height:1.17;font-weight:900;letter-spacing:-.035em}
@@ -144,7 +251,7 @@
 </header>
 <div class="neu-work" data-panel-closed>
   <main class="neu-sheet sheet">
-    <h2>俺の既定<i>.</i></h2>
+    <h2><span class="neu-press">俺の既定</span><i>.</i></h2>
     <p class="lead" id="lead"></p>
     <div class="items" id="items"></div>
     <p class="neu-label" id="foot"></p>
@@ -207,8 +314,68 @@ if(typeof module==='object'&&module.exports)module.exports=root.NeuKit;
 })(typeof window!=='undefined'?window:globalThis);
 
 /*</plugin:neu-kit>*/</script>
+<script data-plugin="neu-soft-js">/*<plugin:neu-soft-js>*/
+/* 柔らかい版の、選ぶ組のつまみ（クラやん claude-code 2026-12-28・ai-brains #018）。aria-pressed を見て、つまみの場所と大きさを決めるだけ。
+   選ぶ・覚える・値を変えるのは neu-kit.js のまま。このファイルが無くても、選んだ物はその場で浮いて見える */
+(function(){'use strict';
+const root=document.documentElement;if(root.dataset.neu!=='soft')return;
+/* 選び直したときだけ滑らせる。字の読み込みや画面の幅で大きさが変わったときは、すぐ合わせる（ずれて見える間を作らない） */
+const chosen=new WeakMap;
+function place(s,resized){const b=s.querySelector(':scope>.neu-btn[aria-pressed=true]');if(!b||!b.offsetWidth){delete s.dataset.thumb;return}
+  const last=chosen.get(s),now=performance.now();if(last?.b!==b)chosen.set(s,{b,at:now});else if(resized&&now-last.at>400&&s.dataset.thumb==='on')delete s.dataset.thumb;
+  for(const [k,v] of [['--tx',b.offsetLeft],['--ty',b.offsetTop],['--tw',b.offsetWidth],['--th',b.offsetHeight]])s.style.setProperty(k,v+'px');
+  /* 最初の1回は、動かさずに置く */
+  if(s.dataset.thumb===undefined){s.dataset.thumb='';requestAnimationFrame(()=>requestAnimationFrame(()=>{if(s.dataset.thumb==='')s.dataset.thumb='on'}))}}
+const size=new ResizeObserver(list=>{for(const s of new Set(list.map(x=>x.target.closest('.neu-opts'))))if(s)place(s,true)}),known=new WeakSet;
+function watch(scope){for(const s of scope.querySelectorAll('.neu-opts'))if(!known.has(s)){known.add(s);size.observe(s);for(const b of s.children)size.observe(b);place(s)}}
+const boot=()=>{watch(document);new MutationObserver(list=>{for(const m of list){if(m.type==='attributes'){const s=m.target.closest('.neu-opts');if(s)place(s)}else for(const n of m.addedNodes)if(n.nodeType===1){watch(n.parentElement||n);const s=n.closest('.neu-opts');if(s){size.observe(n);place(s)}}}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/*</plugin:neu-soft-js>*/</script>
+<script data-plugin="neu-relief-js">/*<plugin:neu-relief-js>*/
+/* Neu Kit — 型押し（.neu-press）とへこみ（.neu-sunk）の文字、彫ったリンク（a.neu-link）（クラやん claude-chat 2026-12-29）。
+   字の大きさに合う SVG フィルターを作って付けるだけ。文字は本物のまま（選べる・読み上げられる）。色は relief.css の .rl-wall・.rl-hi が決めるので、配色や明るさを変えても作り直さない。
+   このファイルが無ければ、ふつうの色の字になる。濃く残す割合は data-ink="0〜1"（書かなければ relief.css の --rl-keep） */
+(function(){'use strict';
+const NS='http://www.w3.org/2000/svg',made=new Map;let defs;
+function filter(kind,size,ink){
+  const key=[kind,size,ink].join('-').replace(/\./g,'_'),id='rl-'+key;if(made.has(key))return id;
+  if(!defs){const s=document.createElementNS(NS,'svg');s.setAttribute('width',0);s.setAttribute('height',0);s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0';defs=s.appendChild(document.createElementNS(NS,'defs'));document.body.append(s)}
+  if(kind==='link')return link(key,id,size);
+  const soft=kind==='sunk',thin=size<56,e=Math.min(2.4,Math.max(.6,size*(thin?.014:.017))),w=soft?1.7:1;  /* e＝壁の幅（px）。へこみは壁をなだらかに */
+  const off=(k,b,out)=>`<feOffset in="a" dx="${(.7*e*k).toFixed(2)}" dy="${(.75*e*k).toFixed(2)}"/><feGaussianBlur stdDeviation="${b.toFixed(2)}" result="${out}"/>`;
+  const cut=(a,b,c,o,out)=>`<feComposite in="${a}" in2="${b}" operator="out" result="m"/><feFlood class="rl-${c}" flood-opacity="${o}"/><feComposite in2="m" operator="in" result="${out}"/>`;
+  const f=defs.appendChild(document.createElementNS(NS,'filter'));f.id=id;
+  for(const [k,v] of Object.entries({x:'-5%',y:'-25%',width:'110%',height:'150%','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
+  f.innerHTML='<feOffset in="SourceAlpha" result="a"/>'
+    +off(1.1*w,e*.32*w,'o1')+cut('a','o1','wall',soft?.5:.62,'wall')   /* 影の壁：くっきり */
+    +off(2.8*w,e*1.7*w,'o2')+cut('a','o2','wall',soft?.32:.24,'fall')  /* 底に落ちる影：やわらかい */
+    +off((thin?-1:-2.2)*w,e*.7*w,'o3')+cut('a','o3','hi',thin?.5:.95,'lit')  /* 光の壁：内側 */
+    +off(1.4,e*.4,'o4')+cut('o4','a','hi',1,'rim')                     /* 縁の光：外側 */
+    +off(-1.1,e*.8,'o5')+cut('o5','a','wall',.14,'lip')                /* 押されて沈む手前 */
+    +`<feFlood class="rl-ink"${ink===''?'':` style="flood-opacity:${ink}"`}/><feComposite in2="a" operator="in" result="ink"/><feMerge>${['lip','rim','ink','lit','fall','wall'].map(n=>`<feMergeNode in="${n}"/>`).join('')}</feMerge>`;
+  made.set(key,f);return id}
+/* 文中のリンク：細い字なので、字の形は太らせず、内側に壁と影、外側に色の枠と、右下の縁の光を足す。影と光の大きさは字に比例。枠の太さは relief.css の --rl-line-w */
+function link(key,id,size){
+  const u=Math.min(2.2,size/16),n=v=>(v*u).toFixed(2),f=defs.appendChild(document.createElementNS(NS,'filter'));f.id=id;
+  for(const [k,v] of Object.entries({x:'-15%',y:'-20%',width:'130%',height:'140%','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
+  const pick=(ch,out)=>`<feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${ch} 0 0"/><feComposite in2="SourceAlpha" operator="in" result="${out}"/>`;  /* 字の色の印：赤＝中身、青＝枠 */
+  const move=(x,y,b,out)=>`<feOffset in="a" dx="${n(x)}" dy="${n(y)}"/><feGaussianBlur stdDeviation="${n(b)}" result="${out}"/>`,tint=(c,shape,out,a='')=>`<feFlood class="rl-${c}"${a&&` flood-opacity="${a}"`}/><feComposite in2="${shape}" operator="in" result="${out}"/>`,inside=(o,c,a,out)=>`<feComposite in="a" in2="${o}" operator="out" result="m"/>`+tint(c,'m',out,a);
+  f.innerHTML=pick('1 0 0','a')+pick('0 0 1','s')+move(.58,.65,.25,'o1')+inside('o1','deep',.97,'wall')+move(1.65,1.85,.75,'o2')+inside('o2','deep',.17,'fall')
+    +move(.8,.9,.18,'o3')+'<feComposite in="o3" in2="a" operator="out" result="m"/>'+tint('lip','m','rim')+tint('line','s','line')+tint('floor','a','floor')
+    +`<feMerge>${['rim','line','floor','fall','wall'].map(k=>`<feMergeNode in="${k}"/>`).join('')}</feMerge>`;
+  made.set(key,f);return id}
+function dress(el){const a=el.matches('a'),id=filter(a?'link':el.classList.contains('neu-sunk')?'sunk':'press',Math.round(parseFloat(getComputedStyle(el).fontSize)),el.dataset.ink??''),v=`url("#${id}")`+(a?' var(--rl-light,) var(--rl-press,)':'');if(el.style.filter!==v)el.style.filter=v}
+const all=(root=document)=>root.querySelectorAll('.neu-press,.neu-sunk,a.neu-link').forEach(dress);
+window.NeuRelief={dress,refresh:all};
+const boot=()=>{all();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,80)})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/*</plugin:neu-relief-js>*/</script>
 <script data-plugin="data-azuma-defaults">/*<plugin:data-azuma-defaults>*/
-(window.KitData=window.KitData||{})["azuma-defaults"]={"title":"あずまの既定（Azuma Defaults）","version":"1.10.0","updated":"2026-12-30","author":"クラやん（claude-chat・claude-code）","purpose":"新しいアプリ・HTML を作る AI が、最初に読むリファレンス。ここに書いた値を、何も言われなくても使う。あずまがその場で別の指示をしたら、そちらが勝つ。","how_to_edit":"好みが変わったら、このファイルの該当する項目だけを直し、python scripts/build_apps.py を流す（人が見る一覧 spec/human/azuma-defaults.html が作り直される）。細かい数値はここに写さず、source のファイルを直す。","scope":{"applies":["新しいアプリ","新しい HTML（仕様書・見本・資料・報告・説明ページ。あずま 2026-12-27）"],"excludes":["報告 HTML の、紙面の影・凹凸の文字・地の色・ダブルクリックで中身だけにする（報告は、書体と組み方、押せる物のニューモーフィズムだけ寄せて、本文は平らなまま。あずま 2026-12-29）","Noe Shiftica の本番サイト（projects/noe-shiftica-redesign の決定に従う）","既存アプリの、あずまが個別に決めた見た目"]},"start":{"app":"templates/neu-swiss-app/index.html","pages":"templates/neu-swiss-pages/index.html","page":"spec/ai/swiss-default.md","library":"spec/ai/library/README.md"},"defaults":[{"id":"type","label":"書体","value":"欧文 Roboto Mono ＋ 和文 Zen Kaku Gothic New","rules":["コードは欧文 Iosevka・和文 Zen（あずま 2026-12-27 20:43）。mixed-type と各アプリへの反映はまだで、それまでは端末の等幅のまま","大きさ・行の高さ・太さ・字間は、役割ごとの値（19種類）から選ぶ","JetBrains Mono は、はっきり頼まれたときだけ"],"source":"plugins/mixed-type/tokens.json"},{"id":"ui","label":"操作する部品","value":"ニューモーフィズム（Editorial Studio と同じ）","rules":["出っ張り＝押せる。へこみ＋色＋下の線＝オン。平ら＝押せない","入力はへこみ＋少し暗い底。色と短い線は付けない（オンと見分ける印）","選ぶ物は、7つまでタブ（.neu-opts）、8つ以上は検索つきの一覧。端末の選択欄（select）は使わない。<select data-picker> と書けば plugins/picker が自動で変える","部品は plugins/neu-kit を読み込む。影や色を書き写さない"],"source":"plugins/neu-kit/README.md"},{"id":"shadow","label":"影","value":"スイスの紙面にも、影を最初から入れる","rules":["カード・表・コード＝1段目、図・写真・紙面＝2段目、主役・浮いた窓＝3段目","紙面の影には白い光を付けない。白い光と影の組は「押せる」の印","この影は、文字・見出し・罫には付けない。文字の凹凸は「凹凸の文字」を使う"],"source":"plugins/neu-kit/shadow.css"},{"id":"relief","label":"凹凸の文字","value":"ニューモーフィズムの画面では、題を凹凸の文字にし、リンクも字そのものを面に沈める（あずま 2026-12-29）","rules":["題・大きい見出し＝型押し（.neu-press）。ふつうの見出し＝縁に光だけ（.neu-ink）","文中のリンク＝色も下線も使わず、字そのものを面に沈める（a.neu-link と relief.js。あずま 2026-12-29 22:57）。色を足すなら字の中でなく、まわりの 0.1〜0.5px の枠（あずま 2026-12-30）","浮いた大きい字＝押せる物だけ。へこんだ大きい字＝いまいる所・選んだ後","途中で凹と凸が入れ替わる「折れ」は使わない","地は部品と同じ明るさにする。白すぎると光が、黒すぎると影が見えず、凹凸が平らに見える","記事エディターの紙面のリンクは、これまでどおり下線"],"source":"plugins/neu-kit/relief.css","also":["plugins/neu-kit/README.md"]},{"id":"layout","label":"レイアウト","value":"Editorial Studio の規定（アプリ）／スイスのグリッド（ページ）","rules":["アプリ：上に浮いた見出し、左に中身、右に設定。狭い画面では設定を下から出す","ページ：12段グリッド。型は毎回同じにしない","余白は行送りの分割単位で設計","設計時から Swiss グリッドを使用。本文の行送りを4分割し、全見出しと本文を揃える","Design Catalog の Studio・Design Library は共通 GUI と最新版 Editorial Studio を標準装備。新しいアプリも同じ（次の「調整パネルは1つ」）。前からあるアプリへ足すときだけ、範囲が曖昧なら着手前にあずまに確認"],"source":"plugins/neu-kit/parts.css","also":["templates/swiss-layouts/README.md"]},{"id":"one-panel","label":"調整パネルは1つ","value":"設定は全部、1つの調整パネル（オプションパネル）に入れ、種類はタブで分ける（あずま 2026-12-30）","rules":["新しいアプリには、言われなくても最初から付ける。タブは「見た目・罫線・部品・保存」が基本で、アプリの設定はタブを足して入れる。画面の隅に別のボタンや箱を増やさない","罫線：行送りの横罫線を出す・文字を罫線に揃える機能。初めはオフ。オン・オフは、そのアプリの全部のページで1つ（ページを替えても戻らない）","タブは plugins/neu-kit/tabs.js、罫線と部品は plugins/editorial-controls を data-editorial で中に入れる","出発点（start の app と pages）に入っている。外さない"],"source":"plugins/editorial-controls/README.md","also":["plugins/neu-kit/README.md","templates/neu-swiss-app/index.html"]},{"id":"state","label":"状態の保存","value":"変えた設定は端末に自動で残し、今の状態をまるごと JSON で書き出す・読み込む（あずま 2026-12-30）","rules":["新しいアプリには、言われなくても最初から付ける。調整パネルの「保存」タブに置く","書き出す（ファイル）・コピー・読み込む（ファイル／貼り付け）・読み込む前に戻す・全部を初期値に、の5つ","設定も、ページごとの変更も、パネルの場所も、全部入れる。覚える設定を足したら、JSON に入れる名前（keys）にも足す","パスワード・鍵・個人の情報は入れない。中身（作った作品や記事）を持つアプリは、作品のデータとは別に書き出す"],"source":"plugins/state-json/README.md","also":["templates/neu-swiss-app/index.html"]},{"id":"panel","label":"動かせるパネル","value":"設定・プロパティ・道具バーは、動かせて、大きさも変えられる","rules":["パネルに data-movable を付ける。マウスでも指でも、つかむ・はじくで動き、四隅で大きさが変わる","場所と大きさは、広い画面と狭い画面で別々に覚える。いつでも元に戻せる","つまみは四隅とも見せる。大きさはボタンでも、場所は「名前を押す → 置きたい所を押す」と矢印キーでも変えられる"],"source":"plugins/movable-panel/README.md","also":["spec/ai/ui-principles.md"]},{"id":"focus","label":"中身だけにする","value":"画面をダブルクリック（指は2回タップ）で、道具が消えて中身だけになる","rules":["もう一度のダブルクリック・右上の •••・Esc で戻る","見出し・パネル・道具バーに data-focus-hide を付ける","ボタン・リンク・入力・コードの上では働かない"],"source":"plugins/focus-view/README.md","also":["spec/ai/ui-principles.md"]},{"id":"nav","label":"いまいる場所","value":"上に2段：段のタブ（凹凸）と、このページの目次（平ら＋下線）。中身の頭にパンくず","rules":["タブ＝ページを替える。出っ張り＝行ける、へこみ＝今いる段","目次＝同じページの中。凹凸を付けず、見出しが来たら下線が移る。下線は 0.5px（あずま 2026-12-30）。塗りの楕円は使わない（動きがうるさい）","2段目より下のページには、パンくずを必ず置く"],"source":"plugins/page-nav/README.md","also":["spec/ai/hierarchy-transitions.md"]},{"id":"moves","label":"ページの移り変わり","value":"階層を移るときは必ず付ける：子へ＝押した文字が大きくなって中に入る（次の題に広がる）、戻る＝その逆、同じ階層＝左右に滑る","rules":["関係はページの木から決める。リンクごとに動きを選ばない","上の道具は動かさず、中身だけを動かす。長さは 0.42 秒","動いている間に押された物を取りこぼさない。端末の「動きを減らす」設定に関係なく、最初から動く。お客さん向けのサイトだけは data-motion=device を付けて端末の設定を守る"],"source":"plugins/page-nav/README.md","also":["spec/ai/hierarchy-transitions.md"]},{"id":"color","label":"配色","value":"スイスの6配色から、内容に合わせて AI が選ぶ","rules":["6つに合うものが無いときだけ、配色エンジンで作る","アクセントは1画面に1点。選んだ理由を1行残す","Studio のような色を扱う道具の面は、色の見え方を変えない中立の色（neu.css）"],"source":"plugins/color-kit/swiss/style.json","also":["plugins/neu-kit/palettes.css"]},{"id":"icon","label":"文字よりアイコン","value":"UI は極力文字を使わず、ひと目で分かる絵にする","rules":["閉じる＝×、全画面＝外向きの角、設定＝つまみ、保存＝下向きの矢印","文字を残すのは、絵の意味が割れるとき・戻せない操作・選ぶために中身を読む必要があるとき","絵だけのボタンにも、読み上げの名前を必ず付ける"],"source":"spec/ai/ui-principles.md","also":["plugins/neu-kit/neu-kit.js"]},{"id":"library","label":"部品を探す","value":"作る前に Design Library を見て、ある物を使う","rules":["実物・使い方・写す HTML が1か所にある。まだ無い物も「まだ」と書いてある","CSS を書き写さない。直すのは正本だけ"],"source":"spec/human/library/index.html","also":["spec/ai/library/README.md"]},{"id":"principle","label":"考え方","value":"スイスデザインの必要十分 ＋ ドン・ノーマンの原則","rules":["無くても伝わる物は置かない。要る物は省かない","何ができて、今どうなっているかが、触る前に分かる","見た目の美しさとぶつかったら、UI の原則が勝つ"],"source":"spec/ai/design-strategy.md","also":["spec/ai/ui-principles.md"]}],"priority":["その場のあずまの指示","プロジェクトの decisions.md","このファイル","source のファイルの既定値"],"check":["書体が Roboto Mono と Zen Kaku で実際に描かれている","絵だけのボタン全部に aria-label がある","390px と 1280px、ライトとダークで、はみ出し・エラーが無い","オンのボタンを、白黒にしても全部言える","390px と 1280px で、パネルを動かす・大きさを変える・閉じる・元に戻すができる","ダブルクリックで道具が消え、戻せる","調整パネルが1つで、タブに罫線（初めはオフ）と保存がある。書き出した JSON を、まっさらな端末で読み込むと同じ見た目になる","ページを移ったとき、中へ・外へ・隣へが動きで見分けられ、題がつながる"]};
+(window.KitData=window.KitData||{})["azuma-defaults"]={"title":"あずまの既定（Azuma Defaults）","version":"1.11.0","updated":"2026-12-30","author":"クラやん（claude-chat・claude-code）","purpose":"新しいアプリ・HTML を作る AI が、最初に読むリファレンス。ここに書いた値を、何も言われなくても使う。あずまがその場で別の指示をしたら、そちらが勝つ。","called":{"name":"俺のデフォルト","said":"あずま 2026-12-30 18:54","means":["レイアウト（layout）","タイポグラフィ（type）","スイスデザイン（principle・color・shadow）","Design Library のニューモーフィズム（ui・relief。丸くて柔らかい版 data-neu=soft）","調整パネル1つと罫線（one-panel）","状態の保存と、JSON の書き出し・読み込み（state）"],"when":"「俺のデフォルト」と言われたらこの全部。何も言われなくても、アプリと HTML には最初から全部当てる。報告 HTML も含む"},"how_to_edit":"好みが変わったら、このファイルの該当する項目だけを直し、python scripts/build_apps.py を流す（人が見る一覧 spec/human/azuma-defaults.html が作り直される）。細かい数値はここに写さず、source のファイルを直す。","scope":{"applies":["新しいアプリ","新しい HTML（仕様書・見本・資料・説明ページ。あずま 2026-12-27）","報告 HTML（ai-brains の tools/report。あずま 2026-12-30。スワイプのページめくり・見出しのタブ・PC のクリックで前後・明暗の切り替えなど、報告だけの機能はそのまま残す）"],"excludes":["報告 HTML の、ダブルクリックで中身だけにする（報告は、クリックが前後のページめくりなので重なる）","Noe Shiftica の本番サイト（projects/noe-shiftica-redesign の決定に従う）","既存アプリの、あずまが個別に決めた見た目"]},"start":{"app":"templates/neu-swiss-app/index.html","pages":"templates/neu-swiss-pages/index.html","page":"spec/ai/swiss-default.md","library":"spec/ai/library/README.md"},"defaults":[{"id":"type","label":"書体","value":"欧文 Roboto Mono ＋ 和文 Zen Kaku Gothic New","rules":["コードは欧文 Iosevka・和文 Zen（あずま 2026-12-27 20:43）。mixed-type と各アプリへの反映はまだで、それまでは端末の等幅のまま","大きさ・行の高さ・太さ・字間は、役割ごとの値（19種類）から選ぶ","JetBrains Mono は、はっきり頼まれたときだけ"],"source":"plugins/mixed-type/tokens.json"},{"id":"ui","label":"操作する部品","value":"Design Library のニューモーフィズム（丸くて柔らかい版。<html data-neu=\"soft\">）","rules":["丸い出っ張り＝押せる。へこみ＋アクセントの塗り＝オン。平ら＝押せない。選ぶ組は、へこんだ溝の中をつまみが動く（あずま 2026-12-30）","Editorial Studio と記事エディターは、前の版（parts.css。オンは下の線）のまま","入力はへこみ＋少し暗い底。色と短い線は付けない（オンと見分ける印）","選ぶ物は、7つまでタブ（.neu-opts）、8つ以上は検索つきの一覧。端末の選択欄（select）は使わない。<select data-picker> と書けば plugins/picker が自動で変える","部品は plugins/neu-kit を読み込む。影や色を書き写さない"],"source":"plugins/neu-kit/README.md","also":["plugins/neu-kit/soft.css","plugins/neu-kit/soft.js"]},{"id":"shadow","label":"影","value":"スイスの紙面にも、影を最初から入れる","rules":["カード・表・コード＝1段目、図・写真・紙面＝2段目、主役・浮いた窓＝3段目","紙面の影には白い光を付けない。白い光と影の組は「押せる」の印","この影は、文字・見出し・罫には付けない。文字の凹凸は「凹凸の文字」を使う"],"source":"plugins/neu-kit/shadow.css"},{"id":"relief","label":"凹凸の文字","value":"ニューモーフィズムの画面では、題を凹凸の文字にし、リンクも字そのものを面に沈める（あずま 2026-12-29）","rules":["題・大きい見出し＝型押し（.neu-press）。ふつうの見出し＝縁に光だけ（.neu-ink）","文中のリンク＝色も下線も使わず、字そのものを面に沈める（a.neu-link と relief.js。あずま 2026-12-29 22:57）。色を足すなら字の中でなく、まわりの 0.1〜0.5px の枠（あずま 2026-12-30）","浮いた大きい字＝押せる物だけ。へこんだ大きい字＝いまいる所・選んだ後","途中で凹と凸が入れ替わる「折れ」は使わない","地は部品と同じ明るさにする。白すぎると光が、黒すぎると影が見えず、凹凸が平らに見える","記事エディターの紙面のリンクは、これまでどおり下線"],"source":"plugins/neu-kit/relief.css","also":["plugins/neu-kit/README.md"]},{"id":"layout","label":"レイアウト","value":"Editorial Studio の規定（アプリ）／スイスのグリッド（ページ）","rules":["アプリ：上に浮いた見出し、左に中身、右に設定。狭い画面では設定を下から出す","ページ：12段グリッド。型は毎回同じにしない","余白は行送りの分割単位で設計","設計時から Swiss グリッドを使用。本文の行送りを4分割し、全見出しと本文を揃える","Design Catalog の Studio・Design Library は共通 GUI と最新版 Editorial Studio を標準装備。新しいアプリも同じ（次の「調整パネルは1つ」）。前からあるアプリへ足すときだけ、範囲が曖昧なら着手前にあずまに確認"],"source":"plugins/neu-kit/parts.css","also":["templates/swiss-layouts/README.md"]},{"id":"one-panel","label":"調整パネルは1つ","value":"設定は全部、1つの調整パネル（オプションパネル）に入れ、種類はタブで分ける（あずま 2026-12-30）","rules":["新しいアプリには、言われなくても最初から付ける。タブは「見た目・罫線・部品・保存」が基本で、アプリの設定はタブを足して入れる。画面の隅に別のボタンや箱を増やさない","罫線：行送りの横罫線を出す・文字を罫線に揃える機能。初めはオフ。オン・オフは、そのアプリの全部のページで1つ（ページを替えても戻らない）","タブは plugins/neu-kit/tabs.js、罫線と部品は plugins/editorial-controls を data-editorial で中に入れる","出発点（start の app と pages）に入っている。外さない"],"source":"plugins/editorial-controls/README.md","also":["plugins/neu-kit/README.md","templates/neu-swiss-app/index.html"]},{"id":"state","label":"状態の保存","value":"変えた設定は端末に自動で残し、今の状態をまるごと JSON で書き出す・読み込む（あずま 2026-12-30）","rules":["新しいアプリには、言われなくても最初から付ける。調整パネルの「保存」タブに置く","書き出す（ファイル）・コピー・読み込む（ファイル／貼り付け）・読み込む前に戻す・全部を初期値に、の5つ","設定も、ページごとの変更も、パネルの場所も、全部入れる。覚える設定を足したら、JSON に入れる名前（keys）にも足す","パスワード・鍵・個人の情報は入れない。中身（作った作品や記事）を持つアプリは、作品のデータとは別に書き出す"],"source":"plugins/state-json/README.md","also":["templates/neu-swiss-app/index.html"]},{"id":"panel","label":"動かせるパネル","value":"設定・プロパティ・道具バーは、動かせて、大きさも変えられる","rules":["パネルに data-movable を付ける。マウスでも指でも、つかむ・はじくで動き、四隅で大きさが変わる","場所と大きさは、広い画面と狭い画面で別々に覚える。いつでも元に戻せる","つまみは四隅とも見せる。大きさはボタンでも、場所は「名前を押す → 置きたい所を押す」と矢印キーでも変えられる"],"source":"plugins/movable-panel/README.md","also":["spec/ai/ui-principles.md"]},{"id":"focus","label":"中身だけにする","value":"画面をダブルクリック（指は2回タップ）で、道具が消えて中身だけになる","rules":["もう一度のダブルクリック・右上の •••・Esc で戻る","見出し・パネル・道具バーに data-focus-hide を付ける","ボタン・リンク・入力・コードの上では働かない"],"source":"plugins/focus-view/README.md","also":["spec/ai/ui-principles.md"]},{"id":"nav","label":"いまいる場所","value":"上に2段：段のタブ（凹凸）と、このページの目次（平ら＋下線）。中身の頭にパンくず","rules":["タブ＝ページを替える。出っ張り＝行ける、へこみ＝今いる段","目次＝同じページの中。凹凸を付けず、見出しが来たら下線が移る。下線は 0.5px（あずま 2026-12-30）。塗りの楕円は使わない（動きがうるさい）","2段目より下のページには、パンくずを必ず置く"],"source":"plugins/page-nav/README.md","also":["spec/ai/hierarchy-transitions.md"]},{"id":"moves","label":"ページの移り変わり","value":"階層を移るときは必ず付ける：子へ＝押した文字が大きくなって中に入る（次の題に広がる）、戻る＝その逆、同じ階層＝左右に滑る","rules":["関係はページの木から決める。リンクごとに動きを選ばない","上の道具は動かさず、中身だけを動かす。長さは 0.42 秒","動いている間に押された物を取りこぼさない。端末の「動きを減らす」設定に関係なく、最初から動く。お客さん向けのサイトだけは data-motion=device を付けて端末の設定を守る"],"source":"plugins/page-nav/README.md","also":["spec/ai/hierarchy-transitions.md"]},{"id":"color","label":"配色","value":"スイスの6配色から、内容に合わせて AI が選ぶ","rules":["6つに合うものが無いときだけ、配色エンジンで作る","アクセントは1画面に1点。選んだ理由を1行残す","Studio のような色を扱う道具の面は、色の見え方を変えない中立の色（neu.css）"],"source":"plugins/color-kit/swiss/style.json","also":["plugins/neu-kit/palettes.css"]},{"id":"icon","label":"文字よりアイコン","value":"UI は極力文字を使わず、ひと目で分かる絵にする","rules":["閉じる＝×、全画面＝外向きの角、設定＝つまみ、保存＝下向きの矢印","文字を残すのは、絵の意味が割れるとき・戻せない操作・選ぶために中身を読む必要があるとき","絵だけのボタンにも、読み上げの名前を必ず付ける"],"source":"spec/ai/ui-principles.md","also":["plugins/neu-kit/neu-kit.js"]},{"id":"library","label":"部品を探す","value":"作る前に Design Library を見て、ある物を使う","rules":["実物・使い方・写す HTML が1か所にある。まだ無い物も「まだ」と書いてある","CSS を書き写さない。直すのは正本だけ"],"source":"spec/human/library/index.html","also":["spec/ai/library/README.md"]},{"id":"principle","label":"考え方","value":"スイスデザインの必要十分 ＋ ドン・ノーマンの原則","rules":["無くても伝わる物は置かない。要る物は省かない","何ができて、今どうなっているかが、触る前に分かる","見た目の美しさとぶつかったら、UI の原則が勝つ"],"source":"spec/ai/design-strategy.md","also":["spec/ai/ui-principles.md"]}],"priority":["その場のあずまの指示","プロジェクトの decisions.md","このファイル","source のファイルの既定値"],"check":["書体が Roboto Mono と Zen Kaku で実際に描かれている","絵だけのボタン全部に aria-label がある","390px と 1280px、ライトとダークで、はみ出し・エラーが無い","オンのボタンを、白黒にしても全部言える","390px と 1280px で、パネルを動かす・大きさを変える・閉じる・元に戻すができる","ダブルクリックで道具が消え、戻せる","調整パネルが1つで、タブに罫線（初めはオフ）と保存がある。書き出した JSON を、まっさらな端末で読み込むと同じ見た目になる","ページを移ったとき、中へ・外へ・隣へが動きで見分けられ、題がつながる"]};
 /*</plugin:data-azuma-defaults>*/</script>
 <script data-plugin="data-swiss-chosen">/*<plugin:data-swiss-chosen>*/
 (window.KitData=window.KitData||{})["swiss-chosen"]={"label":"Swiss（スイス・スタイル）","refDir":"design-systems/visual-design/favorite-forms/references","refBase":"../../../design-systems/visual-design/favorite-forms/references/","refs":["F02","F03","F04","F07","F08","F09","F10","F01","F05","F06"],"modern":["F01","F05","F06"],"modernWeight":0.5,"priorWeight":3,"external":{"dir":"_corpus-images","sources":"sources.json"},"recency":{"2026":1.0,"2025":0.9,"2024":0.8,"2023":0.7},"recencyNote":"2023年以降の参考の重み。新しいほど重い。2022年以前は入れない（表に無い年は飛ばす）。F01〜F10・選んだ配色の重みは今のまま","prior":{"paperL":[0.955,0.025],"paperC":[0.012,0.008],"warmHue":[70,30],"inkL":[0.3,0.07],"inkC":[0.05,0.04],"coloredInk":0.5,"accentL":[0.62,0.07],"accentC":[0.18,0.04],"relation":{"0":0.5,"120":1,"180":0.5},"relationNote":"OKLCH の色相で数える。赤（約25°）と青（約265°）は約120°離れる。Color Studio の Swiss 150°・反対色 180° は手で置いた値なので、重みを小さくした"},"rules":{"inkOnPaper":7.0,"accentOnPaper":3.0,"minAccentGap":0.14,"note":"prior は Color Studio の型（Swiss 150°・反対色 180°・同じ色の濃淡 0°）と、Article Editor・Riso Federal の紙と墨から置いた値。参考画像が増えるほどデータに寄る"},"chosen":[{"id":"riso-federal","title":"Riso Federal（Noe Shiftica のサイトの配色・決定）","paper":"#F4F1EA","ink":"#2F4472","accents":["#F15060"],"w":2},{"id":"teal-fluoro","title":"Teal Fluoro（保存）","paper":"#F3F1EC","ink":"#004F54","accents":["#FF48B0"],"w":1},{"id":"emerald-coral","title":"Emerald Coral（保存）","paper":"#F4F0E8","ink":"#0B4D3C","accents":["#FF6F5E"],"w":1},{"id":"bordeaux-cornflower","title":"Bordeaux Cornflower（保存）","paper":"#F5F0EA","ink":"#5A1F3D","accents":["#62A8E5"],"w":1},{"id":"mono-bleu","title":"Mono Bleu（保存）","paper":"#F4F2EE","ink":"#24288A","accents":["#5A5FD6"],"w":1},{"id":"editorial","title":"Article Editor の既定（Deep Sea Green × Blaze Orange）","paper":"#FFFFFF","ink":"#111111","accents":["#FF5B04","#075056"],"w":1}],"chosenNote":"あずまが選んだ・保存した配色（projects/noe-shiftica-redesign/specs/palettes/）と、気に入っている Article Editor の既定。画像と同じく分布に入れる。w は重み"};
@@ -229,7 +396,7 @@ const show={
  icon:'<div class="show tool">'+[['close','閉じる'],['expand','全画面'],['shrink','元の大きさに戻す'],['settings','設定'],['search','検索'],['copy','コピー'],['download','保存'],['reload','再読み込み']].map(x=>btn(x[0],x[1]+'（見本）')).join('')+'</div>'};
 const link=p=>`<a href="../../${p}">${esc(p)}</a>`;
 $('lead').textContent='新しいアプリと HTML は、何も言わなくてもこの形で作る。直すときは spec/ai/azuma-defaults.json の1か所だけ。';
-$('items').innerHTML=D.defaults.map(d=>`<section class="neu-card item"><h3>${esc(d.label)}</h3><div><b>${esc(d.value)}</b><ul>${d.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${show[d.id]||''}<div class="src">${[d.source,...(d.also||[])].map(link).join('<br>')}</div></div></section>`).join('')
+$('items').innerHTML=`<section class="neu-card item"><h3>「${esc(D.called.name)}」とは</h3><div><b>${esc(D.called.when)}</b><ul>${D.called.means.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></section>`+D.defaults.map(d=>`<section class="neu-card item"><h3>${esc(d.label)}</h3><div><b>${esc(d.value)}</b><ul>${d.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${show[d.id]||''}<div class="src">${[d.source,...(d.also||[])].map(link).join('<br>')}</div></div></section>`).join('')
  +`<section class="neu-card item"><h3>対象外</h3><div><ul>${D.scope.excludes.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></section>`;
 $('foot').textContent='v'+D.version+' · '+D.updated+' · '+D.author;
 NeuKit.mount($('items'));

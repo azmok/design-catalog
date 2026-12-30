@@ -126,7 +126,7 @@ for(const [name,[title,min,max]] of Object.entries(props)){
 function pick(on){picking=on;$('pick').setAttribute('aria-pressed',String(on));if(dock)document.documentElement.style.cursor=on?'crosshair':'';else $('pick').textContent=on?'選択を中止':'部品を選ぶ'}
 // The page panel opens and closes with its own button.
 const opener=dock?.id&&document.querySelector('[aria-controls="'+CSS.escape(dock.id)+'"],[data-neu-panel="'+CSS.escape(dock.id)+'"]');
-function reveal(open){if(!dock){$('panel').hidden=!open;return}if(dock.hidden===open)opener?.click();if(open)window.NeuTabs?.open(dock.querySelector('[data-editorial-slot=parts]').id)}
+function reveal(open){if(!dock){$('panel').hidden=!open;return}const now=opener?.hasAttribute('aria-expanded')?opener.getAttribute('aria-expanded')==='true':!dock.hidden;if(now!==open)opener?.click();if(open)window.NeuTabs?.open(dock.querySelector('[data-editorial-slot=parts]').id)}
 function attach(d,id){
  if(!d?.body||docs.has(d)||!d.defaultView)return;
  const style=d.createElement('style'),lines=d.createElement('div');
@@ -286,6 +286,8 @@ $('apply').onclick=()=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open){panel(false);pick(false)}});
 attach(document,'page');sync();schedule();
 window.addEventListener('resize',schedule);
+// page-moves.js asks for the final positions before it animates the page in.
+window.addEventListener('pn-settle',()=>draw());
 // Pages kept by the browser, or open in another tab, follow the shared grid.
 const follow=()=>{loadShared();sync();schedule()};
 if(sharedKey){window.addEventListener('pageshow',e=>{if(e.persisted)follow()});window.addEventListener('storage',e=>{if(e.key===sharedKey)follow()})}

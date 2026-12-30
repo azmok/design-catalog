@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-neu="soft">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,7 +23,7 @@
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style data-plugin="neu">/*<plugin:neu>*/
 /* ニューモーフィズムの正本（クラやん 2026-12-23、2026-12-27 に部品 neu-kit へ移した）。build_apps.py が、各アプリの <style data-plugin="neu"> と見本に入れる。
    決まり（あずま 2026-12-23）：出っ張り＝押せる。へこみ＝オン・選択中・押している間。平ら＝押せない（無効・飾り）。入力欄＝へこみ＋少し暗い底（色と短い線は付けない。あずま 2026-12-27）。
@@ -128,6 +128,171 @@
 @media(forced-colors:active){.pk-pop{border:1px solid ButtonBorder}.pk-list [data-active]{outline:2px solid Highlight;outline-offset:-2px}.pk-list [aria-selected=true]::before{border-color:CanvasText}}
 
 /*</plugin:picker-css>*/</style>
+<style data-plugin="movable-panel-css">/*<plugin:movable-panel-css>*/
+/* 動かせるパネル（クラやん claude-chat 2026-12-27）。UI の原則 UI12。並べ方と、つかむ所だけ。色と影は plugins/neu-kit の --neu-* を読む */
+.neu-panel.mp,.neu-work>.neu-panel.mp{display:flex;flex-direction:column;padding:0;overflow:visible}
+.mp-head{border-radius:18px;flex:none;display:flex;align-items:center;gap:7px;padding:12px 18px 8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mp-name{flex:1;min-width:0;min-height:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;border:0;border-radius:10px;background:none;color:inherit;font:700 14px/20px var(--neu-font);text-align:left;cursor:inherit;touch-action:none}
+/* 置く所を待っている間：名前がへこみ、パネルは薄くなって、下の画面が見える */
+.mp-name[aria-pressed=true]{color:var(--neu-acc);background:var(--neu-on);box-shadow:var(--neu-in)}
+.mp-wait{opacity:.42}
+.mp-wait .mp-body{pointer-events:none}
+.mp-veil{position:fixed;inset:0;z-index:45;min-height:0!important;background:color-mix(in srgb,var(--neu-lo) 22%,transparent)!important;cursor:crosshair;touch-action:none}
+.mp-veil i{position:absolute;opacity:0;border:2px dashed var(--neu-acc);border-radius:22px;pointer-events:none}
+.mp-veil p{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;margin:0;padding:6px 8px 6px 16px;border-radius:16px;background:var(--neu-bg);box-shadow:var(--neu-up);white-space:nowrap;font-weight:700}
+.mp-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 16px 18px}
+/* 四隅：大きさを変える。つまみの印は4つとも見せる */
+.mp-c{position:absolute;z-index:1;width:30px;height:30px;touch-action:none}
+.mp-c::after{content:"";position:absolute;width:13px;height:13px;border:0 solid var(--neu-mute)}
+.mp-c[data-c^=n]{top:-9px}.mp-c[data-c^=s]{bottom:-9px}.mp-c[data-c$=w]{left:-9px}.mp-c[data-c$=e]{right:-9px}
+.mp-c[data-c^=n]::after{top:13px;border-top-width:2.5px}.mp-c[data-c^=s]::after{bottom:13px;border-bottom-width:2.5px}
+.mp-c[data-c$=w]::after{left:13px;border-left-width:2.5px}.mp-c[data-c$=e]::after{right:13px;border-right-width:2.5px}
+.mp-c[data-c=nw]{cursor:nwse-resize}.mp-c[data-c=nw]::after{border-top-left-radius:16px}
+.mp-c[data-c=ne]{cursor:nesw-resize}.mp-c[data-c=ne]::after{border-top-right-radius:16px}
+.mp-c[data-c=sw]{cursor:nesw-resize}.mp-c[data-c=sw]::after{border-bottom-left-radius:16px}
+.mp-c[data-c=se]{cursor:nwse-resize}.mp-c[data-c=se]::after{border-bottom-right-radius:16px}
+/* 動かしたあと：画面に浮く。中身の列は、空いた幅まで広がる */
+.neu-panel.mp-on,.neu-work>.neu-panel.mp-on{position:fixed;z-index:30;inset:auto;max-height:none;margin:0}
+.neu-work:has(>.mp-on){grid-template-columns:minmax(0,1fr)}
+.neu-work:not([data-panel-closed]):has(>.neu-panel.mp-on){padding-bottom:32px}
+.mp-drag,.mp-drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.mp-fly{transition:left .25s ease-out,top .25s ease-out,width .25s ease-out,height .25s ease-out}
+@media(pointer:coarse){.mp-name{min-height:44px}.mp-c{width:38px;height:38px}.mp-c[data-c^=n]{top:-16px}.mp-c[data-c^=s]{bottom:-16px}.mp-c[data-c$=w]{left:-16px}.mp-c[data-c$=e]{right:-16px}.mp-c[data-c^=n]::after{top:20px}.mp-c[data-c^=s]::after{bottom:20px}.mp-c[data-c$=w]::after{left:20px}.mp-c[data-c$=e]::after{right:20px}}
+@media(prefers-reduced-motion:reduce){.mp-fly{transition:none}}
+
+/*</plugin:movable-panel-css>*/</style>
+<style data-plugin="focus-view-css">/*<plugin:focus-view-css>*/
+/* 道具を隠して中身だけにする（クラやん claude-chat 2026-12-28）。動きは focus-view.js */
+html{touch-action:manipulation}
+[data-focus-hide]{transition:opacity .18s ease,visibility 0s}
+[data-focus-view] [data-focus-hide]{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s .18s}
+[data-focus-view] .neu-work{grid-template-columns:minmax(0,1fr)}
+.focus-back{position:fixed;z-index:40;right:12px;top:12px;opacity:.72}
+.focus-back:is(:hover,:focus-visible){opacity:1}
+.focus-back[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){[data-focus-hide],[data-focus-view] [data-focus-hide]{transition:none}}
+@media print{.focus-back{display:none!important}}
+
+/*</plugin:focus-view-css>*/</style>
+<style data-plugin="neu-tabs-css">/*<plugin:neu-tabs-css>*/
+/* 調整パネルのタブ（tabs.js）の並び。中身を送っても、上に残る。色と形は parts.css のボタン */
+.neu-tabs{position:sticky;top:0;z-index:4;display:flex;flex-wrap:nowrap;gap:6px;margin:0 -4px 18px;padding:4px 4px 10px;background:var(--neu-bg)}.neu-tabs:has(>:nth-child(6)){flex-wrap:wrap}.neu-tabs:has(>:nth-child(6))>.neu-btn{flex-basis:21%}.neu-tabs>.neu-btn{flex:1 1 0;min-width:0;padding-inline:4px;white-space:nowrap}
+[role=tabpanel][hidden]{display:none}
+
+/*</plugin:neu-tabs-css>*/</style>
+<style data-plugin="state-json-css">/*<plugin:state-json-css>*/
+/* 画面の状態を JSON にする部品（state-json.js）の並び。見た目は Neu Kit */
+.sj>p{margin:0 0 12px}.sj>.neu-row{margin-bottom:12px}.sj>label{display:block;margin:20px 0 10px}
+.sj textarea{display:block;width:100%;margin-top:8px;font:400 13px/20px ui-monospace,monospace;resize:vertical}.sj>output{display:block;margin-bottom:12px;color:var(--neu-acc);font-weight:700}.sj>output:empty{display:none}.sj [hidden]{display:none}
+
+/*</plugin:state-json-css>*/</style>
+<style data-plugin="neu-soft">/*<plugin:neu-soft>*/
+/* Neu Kit の柔らかい版（クラやん claude-code 2026-12-28・ai-brains #018。あずま承認の見本 DC#018 を移した物。影の値のもとはクラやん claude-chat の案）。
+   <html data-neu="soft"> のときだけ効く。あずまの既定の見た目（2026-12-30。新しいアプリ・HTML と Color・Typography・Flow・Website の各 Studio・Design Library）。Editorial Studio と記事エディターは parts.css のまま。parts.css のあとに読む。
+   色は全部 --neu-*（配色と明るさで変わる）から作る。ここに色の値を書かない。
+   状態の見せ方：
+   ・押せる＝丸い出っ張り　・押している間＝へこむ　・オン（単体・いまのページ）＝へこみ＋アクセントの塗り＋反対色の文字
+   ・選ぶ組（.neu-opts）＝へこんだ溝の中を、浮いたつまみが動く。選んだ文字は太字＋アクセント（つまみの位置は soft.js）
+   ・入力＝へこんだ溝。塗りも、つまみも無い　・無効＝平ら */
+:root[data-neu=soft]{--neu-r:999px;--neu-on-ink:light-dark(#fff,color-mix(in srgb,var(--neu-bg) 60%,#000));
+  --s-lo:color-mix(in srgb,var(--neu-lo) 78%,transparent);--s-lo2:color-mix(in srgb,var(--neu-lo) 46%,transparent);--s-hi:color-mix(in srgb,var(--neu-hi) 70%,transparent);
+  --s-face:linear-gradient(145deg,color-mix(in srgb,var(--neu-bg) 72%,var(--neu-hi)),var(--neu-bg) 55%,color-mix(in srgb,var(--neu-bg) 94%,var(--neu-lo)));
+  /* 影は近い・中・遠いの3段、光は2段、縁の線は2本（クラやん claude-chat 2026-12-29。見本「凹凸の文字」の浮き） */
+  --neu-up-s:1.5px 1.5px 2.5px var(--s-lo),5px 6px 10px var(--s-lo2),11px 13px 24px var(--s-lo2),-2px -2px 4px var(--neu-hi),-6px -6px 14px var(--s-hi),inset 1px 1px 1px var(--neu-hi),inset -1px -1px 1px var(--s-lo2);
+  --neu-up-h:2px 2px 3px var(--s-lo),7px 8px 14px var(--s-lo2),15px 18px 32px var(--s-lo2),-2px -2px 4px var(--neu-hi),-8px -8px 18px var(--s-hi),inset 1px 1px 1px var(--neu-hi),inset -1px -1px 1px var(--s-lo2);
+  --neu-in:inset 1.5px 1.5px 2px var(--s-lo),inset 5px 5px 10px var(--s-lo),inset -1.5px -1.5px 2px var(--neu-hi),inset -5px -5px 10px var(--s-hi);
+  --neu-well-in:inset 1.5px 1.5px 2px var(--s-lo),inset 5px 5px 10px var(--s-lo),inset -1.5px -1.5px 2px var(--neu-hi),inset -5px -5px 10px var(--s-hi);
+  --neu-up:inset 1px 1px 2px var(--s-hi),0 2px 4px rgb(16 20 32/.08),0 12px 28px rgb(16 20 32/.12),0 30px 64px -20px rgb(16 20 32/.36);
+  --neu-key-in:inset 4px 4px 9px rgb(0 0 0/.34),inset -2px -2px 5px rgb(255 255 255/.2);
+  --neu-move:.28s cubic-bezier(.2,.8,.25,1)}
+[data-neu=soft] :is(.neu-btn,.neu-select){min-height:44px;padding:11px 18px;background:var(--s-face);transition:box-shadow .25s,background-color .25s,color .18s,scale .13s}
+[data-neu=soft] .neu-btn[aria-label]:has(>svg:only-child){width:44px;padding:11px}
+[data-neu=soft] .neu-select{padding-right:32px;background:var(--neu-arrow) right 14px center/10px 6px no-repeat,var(--s-face)}
+[data-neu=soft] .neu-btn:active{background:var(--neu-bg);box-shadow:var(--neu-in);scale:.98;transition-duration:.1s}
+[data-neu=soft] .neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){background:var(--neu-acc);color:var(--neu-on-ink);box-shadow:var(--neu-key-in)}
+[data-neu=soft] .neu-btn:disabled{background:none;box-shadow:none}
+[data-neu=soft] .neu-input{min-height:44px;padding:12px 18px;border-radius:999px}
+[data-neu=soft] textarea.neu-input{border-radius:22px}
+[data-neu=soft] .neu-field>.neu-input{padding-left:46px}[data-neu=soft] .neu-field>svg{left:16px;bottom:12px}
+[data-neu=soft] .neu-input:disabled{background:none;box-shadow:none}
+[data-neu=soft] :is(.neu-panel,.neu-bar,.neu-dialog){border-radius:24px;background:var(--s-face)}
+[data-neu=soft] .neu-row{gap:14px}
+/* 選ぶ組：名前（legend）は溝の外の上。::before＝溝、::after＝つまみ */
+[data-neu=soft] .neu-opts{position:relative;isolation:isolate;width:fit-content;max-width:100%;gap:4px;padding:5px}
+[data-neu=soft] .neu-opts:has(>legend){padding-top:29px}
+[data-neu=soft] .neu-opts>legend{position:absolute;left:0;top:0;margin:0;white-space:nowrap}
+[data-neu=soft] .neu-opts::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:27px;background:var(--neu-well);box-shadow:var(--neu-well-in)}
+[data-neu=soft] .neu-opts:has(>legend)::before{top:24px}
+[data-neu=soft] .neu-opts>.neu-btn{position:relative;z-index:1;flex:1 1 auto;padding-inline:16px;background:none;color:var(--neu-mute);box-shadow:none}
+[data-neu=soft] .neu-opts>.neu-btn:is(:hover,:active):not(:disabled){color:var(--neu-ink)}
+[data-neu=soft] .neu-opts>.neu-btn[aria-pressed=true]{background:none;color:var(--neu-acc);box-shadow:none}
+[data-neu=soft] .neu-opts:not([data-thumb])>.neu-btn[aria-pressed=true]{background:var(--s-face);box-shadow:var(--neu-up-s)}
+[data-neu=soft] .neu-opts[data-thumb]::after{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--tw);height:var(--th);border-radius:999px;background:var(--s-face);box-shadow:var(--neu-up-s);transform:translate(var(--tx),var(--ty));pointer-events:none}
+[data-neu=soft] .neu-opts[data-thumb=on]::after{transition:transform var(--neu-move),width var(--neu-move),height var(--neu-move)!important}
+@media(max-width:700px){[data-neu=soft] .neu-opts>.neu-btn{padding-inline:12px}}
+/* 動かせるパネル */
+[data-neu=soft] .mp-head{border-radius:24px;gap:9px;padding:14px 18px 9px}
+[data-neu=soft] .mp-name[aria-pressed=true]{color:var(--neu-on-ink);background:var(--neu-acc);box-shadow:var(--neu-key-in);border-radius:999px}
+[data-neu=soft] .mp-c::after{border-color:var(--neu-acc)}
+/* 動き：画面の設定（data-motion）だけに従う。端末の設定を守るのは、お客さん向け（device）だけ */
+[data-neu=soft] .mp-fly{transition:left var(--neu-move),top var(--neu-move),width var(--neu-move),height var(--neu-move)!important}
+[data-neu=soft][data-motion=slow]{--neu-move:.6s cubic-bezier(.2,.8,.25,1)}
+[data-neu=soft][data-motion=off]{--neu-move:0s}
+[data-neu=soft][data-motion=off] .neu-btn{transition:none}
+@media(prefers-reduced-motion:reduce){[data-neu=soft][data-motion=device]{--neu-move:0s}[data-neu=soft][data-motion=device] .neu-btn{transition:none}}
+@media(forced-colors:active){[data-neu=soft] :is(.neu-btn,.neu-input){border:1px solid ButtonBorder}[data-neu=soft] .neu-btn:is([aria-pressed=true],[aria-current]:not([aria-current=false])){background:Highlight;color:HighlightText}}
+
+/*</plugin:neu-soft>*/</style>
+<style data-plugin="neu-relief">/*<plugin:neu-relief>*/
+/* Neu Kit — 凹凸の文字とリンク（クラやん claude-chat 2026-12-29。あずまが見本「凹凸の文字 4つの作り方」から選んだ3つ。折れは使わない）。
+   色は全部 --neu-* から作る（配色と明るさで変わる）。光は左上、影は右下（neu.css と同じ）。neu.css・palettes.css のあとに読む。
+   使い分け：
+   ・型押し .neu-press   ＝題・大きい見出し（紙に押した面。押せない）。形は relief.js の SVG フィルター
+   ・インク .neu-ink     ＝ふつうの見出し（字の色はそのまま、縁に光だけ。型押しの浅い版）
+   ・浮き   .neu-raised  ＝押せる大きい文字
+   ・へこみ .neu-sunk    ＝いまいる所・選んだ後の大きい文字。形は relief.js
+   ・リンク a.neu-link   ＝文中のリンク。色も下線も使わず、字そのものを面に沈める（あずま 2026-12-29 22:57）
+   ・紙の目 --rl-grain   ＝地の background-image に入れる */
+:root{
+  --rl-wall:light-dark(color-mix(in srgb,var(--neu-ink) 30%,#2a2826),#000);
+  --rl-hi:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 66%,#fff));--rl-keep:.05; /* 字の色を残す割合。暗い画面では影が見えにくいので濃くする */
+  --rl-drop:light-dark(color-mix(in srgb,var(--neu-lo) 74%,var(--neu-ink)),#000);
+  --rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 86%,#000),color-mix(in srgb,var(--neu-bg) 48%,#fff)); /* 彫ったリンクの底 */
+  --rl-floor-h:light-dark(color-mix(in srgb,var(--neu-lo) 34%,#000),color-mix(in srgb,var(--neu-bg) 12%,#fff));
+  --rl-lip:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 88%,#fff));--rl-lip-a:1; /* 縁の光。暗い画面で明るくしすぎると、白い影が付いたように見える（あずま 2026-12-29 23:46） */
+  --rl-ink:.8px .9px 0 light-dark(#fff,color-mix(in srgb,var(--neu-hi) 80%,transparent)),-.4px -.5px .4px light-dark(rgb(0 0 0/.5),#000);
+  --rl-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .9' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 .5 0 0 0'/%3E%3CfeDiffuseLighting surfaceScale='.5' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer result='l'%3E%3CfeFuncA type='identity'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix in='l' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.55 0 0 0 .4763' result='d'/%3E%3CfeColorMatrix in='l' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .8 0 0 0 -.6928'/%3E%3CfeMerge%3E%3CfeMergeNode in='d'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)'/%3E%3C/svg%3E")}
+/* 柔らかい版の画面は、地に紙の目を付ける（あずまの既定 2026-12-30） */
+:root[data-neu=soft] body.neu-app{background-image:var(--rl-grain)}
+/* 暗い画面 */
+:root[data-theme=dark]{--rl-keep:.1}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-keep:.1}}
+/* 文中のリンク。色も下線も使わず、字そのものを面に沈める。壁・底・縁は relief.js のフィルターが描く。JS が無いときは、濃い字と縁の光だけの簡単な版。.prose a などの指定に勝つよう、クラスを2回書く */
+a.neu-link.neu-link{color:var(--rl-floor-h);font-weight:900;text-decoration:none;text-shadow:.05em .055em 0 var(--rl-lip);border-radius:3px;transition:color .15s}
+/* フィルターが効いているときの字の色は、中身を赤・枠を青という「印」。relief.js が印を読み分けて、底・影・枠の色に塗り替える（赤や青は見えない）。枠は字の輪郭の外側だけに出る */
+a.neu-link.neu-link[style*="#rl-link"]{color:#f00;-webkit-text-stroke:calc(var(--rl-line-w)*2) #00f;paint-order:stroke fill;stroke-linejoin:round;text-shadow:none}
+a.neu-link.neu-link :is(code,small){color:inherit;font-weight:inherit;background:none;padding:0}
+@media(hover:hover){a.neu-link.neu-link[href]:hover{--rl-press:var(--rl-deeper)}}
+a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){--rl-press:var(--rl-deeper)}
+/* 底の濃さ。data-link を <html> に付ける：pale＝淡い、書かない＝ふつう、dark＝濃い（底だけで地との明暗差 4.5 以上）。端末が「コントラストを上げる」のときも濃い */
+:root[data-link=pale]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 90%,var(--neu-bg)),color-mix(in srgb,var(--neu-bg) 64%,#fff))}
+:root[data-link=dark]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 56%,#000),color-mix(in srgb,var(--neu-bg) 38%,#fff))}
+/* 字のまわりの色の枠（あずま 2026-12-30 00:14。字の中に色を入れるのはやめ、底は無彩色に戻した）。<html style="--rl-line:#c6213e;--rl-line-a:.8;--rl-line-w:.35px;--rl-blur:6px" data-link-light>。
+   --rl-line＝色、--rl-line-a＝不透明度、--rl-line-w＝太さ（0.01px きざみ。0＝枠なし）、--rl-shade＝影を黒（0%）から枠の色（100%）へ、--rl-blur＝光の広がり。data-link-light が無ければ光は描かない（軽い） */
+:root{--rl-line:#c0ffb8;--rl-line-a:1;--rl-line-w:.3px;--rl-blur:0px;--rl-shade:0%;--rl-deeper:brightness(.72)}
+:root[data-theme=dark]{--rl-lip-a:.8;--rl-deeper:brightness(1.3)}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-lip-a:.8;--rl-deeper:brightness(1.3)}}
+:root[data-link-light]{--rl-lip:light-dark(color-mix(in srgb,var(--rl-line) 14%,#fff),color-mix(in srgb,var(--rl-line) 60%,var(--neu-hi)));--rl-light:drop-shadow(0 0 calc(var(--rl-blur)*.35) var(--rl-line)) drop-shadow(0 0 var(--rl-blur) var(--rl-line))}
+@media(prefers-contrast:more){:root:root:root{--rl-floor:var(--rl-floor-h);--rl-shade:0%}}
+/* 大きい文字 */
+.neu-ink{text-shadow:var(--rl-ink)}
+.neu-raised{color:var(--neu-bg);text-shadow:-1px -1px 1px var(--neu-hi),-3px -3px 6px var(--neu-hi),1px 1px 1px var(--rl-drop),2px 3px 4px color-mix(in srgb,var(--rl-drop) 62%,transparent),6px 7px 14px color-mix(in srgb,var(--rl-drop) 46%,transparent)}
+.neu-relief{margin:0;font:900 clamp(38px,9vw,64px)/1.35 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-deep{flood-color:color-mix(in srgb,var(--rl-line) var(--rl-shade),light-dark(#1d1b19,#000))}.rl-lip{flood-color:var(--rl-lip);flood-opacity:var(--rl-lip-a)}.rl-floor{flood-color:var(--rl-floor)}.rl-line{flood-color:var(--rl-line);flood-opacity:var(--rl-line-a)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
+/* 影が描かれない環境と印刷では、ふつうの字と下線に戻す */
+@media(forced-colors:active){a.neu-link.neu-link{color:LinkText;-webkit-text-stroke:0!important;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:CanvasText}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media print{a.neu-link.neu-link{color:inherit;-webkit-text-stroke:0!important;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:inherit;text-shadow:none}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media(prefers-reduced-motion:reduce){a.neu-link.neu-link{transition:none}}
+
+/*</plugin:neu-relief>*/</style>
 <style id="studio-chrome-css">
 /* 道具の面はニューモーフィズム（plugins/neu-kit。あずま 2026-12-27）。色・影・ボタンの形は部品が持つ。ここは、この画面だけの並べ方。見本の側には使わない */
 :root {
@@ -153,14 +318,16 @@
 html { overflow-x: clip; }
 .neu-app { font-size: 13px; }
 .brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; margin-right: auto; }
-.sidebar { display: flex; flex-direction: column; gap: 18px; }
+.sb-stack { display: flex; flex-direction: column; gap: 22px; }
+#all-state + .sb-stack { margin-top: 22px; }
 .sb-sec { display: flex; flex-direction: column; gap: 10px; }
 .sb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sb-title { margin: 0; font-size: 12px; line-height: 18px; font-weight: 700; color: var(--neu-mute); }
 .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .preset-list { display: flex; flex-direction: column; gap: 9px; }
 .preset-btn { display: grid; justify-items: start; justify-content: stretch; gap: 1px; width: 100%; text-align: left; padding: 8px 14px 11px; }
-.preset-btn[aria-pressed="true"] { background-position: 14px calc(100% - 5px); }
+.preset-btn { border-radius: 24px !important; padding-inline: 20px !important; }
+.preset-btn[aria-pressed="true"] :is(.p-cat, .p-pair) { color: inherit; }
 .preset-btn .p-top { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 8px; }
 .preset-btn .p-name { font-weight: 700; }
 .preset-btn :is(.p-cat, .p-pair) { font-size: 11px; line-height: 16px; font-weight: 400; color: var(--neu-mute); }
@@ -347,7 +514,7 @@ html { overflow-x: clip; }
 </head>
 <body class="neu-app">
 
-<header class="neu-bar topbar">
+<header class="neu-bar topbar" data-focus-hide>
   <div class="brand">
     <h1>Typography Studio</h1>
     <span class="neu-label" data-i18n="subtitle">Kit v1 · 単体ワークベンチ（サイト編集タブなし）</span>
@@ -405,7 +572,9 @@ html { overflow-x: clip; }
       <span>おジェ（Gemini / Antigravity） · 2026-12-20</span>
     </footer>
   </main>
-  <aside class="neu-panel sidebar" id="settings" aria-label="Typography Controls">
+  <aside class="neu-panel" id="settings" aria-label="調整パネル" data-i18n-label="settings" data-movable="typography-studio" data-editorial="typography-studio" data-focus-hide>
+<div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="typography-studio"><button type="button" class="neu-btn" role="tab" id="tyt-pair" aria-controls="typ-pair" aria-selected="true" data-i18n="tab_pair">書体</button><button type="button" class="neu-btn" role="tab" id="tyt-role" aria-controls="typ-role" aria-selected="false" tabindex="-1" data-i18n="tab_role">役割</button><button type="button" class="neu-btn" role="tab" id="tyt-grid" aria-controls="typ-grid" aria-selected="false" tabindex="-1" data-i18n="tab_grid">罫線</button><button type="button" class="neu-btn" role="tab" id="tyt-parts" aria-controls="typ-parts" aria-selected="false" tabindex="-1" data-i18n="tab_parts">部品</button><button type="button" class="neu-btn" role="tab" id="tyt-state" aria-controls="typ-state" aria-selected="false" tabindex="-1" data-i18n="tab_state">保存</button></div>
+<div role="tabpanel" id="typ-pair" aria-labelledby="tyt-pair"><div class="sb-stack">
     <section class="sb-sec">
       <div class="sb-head">
         <h2 class="sb-title" data-i18n="modeTitle">Pairing Mode</h2>
@@ -415,7 +584,6 @@ html { overflow-x: clip; }
         <button type="button" class="neu-btn" id="mode-locked" data-mode="current-latin-locked" data-i18n="modeLocked">Current Latin Locked</button>
       </div>
     </section>
-
     <section class="sb-sec">
       <div class="sb-head">
         <h2 class="sb-title" data-i18n="presetsTitle">Presets</h2>
@@ -423,7 +591,18 @@ html { overflow-x: clip; }
       </div>
       <div class="preset-list" id="preset-list"></div>
     </section>
-
+    <section class="sb-sec">
+      <div class="sb-head">
+        <h2 class="sb-title" data-i18n="statusTitle">Font Load Status</h2>
+        <button type="button" class="neu-btn" id="btn-retry-fonts" data-icon="reload" data-i18n-label="retryFonts" aria-label="Reload"></button>
+      </div>
+      <div class="status-box" id="font-status-box">
+        <div id="font-status-summary">Waiting…</div>
+        <div class="mono-list" id="font-status-detail"></div>
+      </div>
+    </section>
+</div></div>
+<div role="tabpanel" id="typ-role" aria-labelledby="tyt-role" hidden><div class="sb-stack">
     <section class="sb-sec">
       <div class="sb-head">
         <h2 class="sb-title" data-i18n="roleEditorTitle">Per-Role Override</h2>
@@ -471,18 +650,10 @@ html { overflow-x: clip; }
         </div>
       </div>
     </section>
-
-    <section class="sb-sec">
-      <div class="sb-head">
-        <h2 class="sb-title" data-i18n="statusTitle">Font Load Status</h2>
-        <button type="button" class="neu-btn" id="btn-retry-fonts" data-icon="reload" data-i18n-label="retryFonts" aria-label="Reload"></button>
-      </div>
-      <div class="status-box" id="font-status-box">
-        <div id="font-status-summary">Waiting…</div>
-        <div class="mono-list" id="font-status-detail"></div>
-      </div>
-    </section>
-
+</div></div>
+<div role="tabpanel" id="typ-grid" aria-labelledby="tyt-grid" data-editorial-slot="grid" hidden></div>
+<div role="tabpanel" id="typ-parts" aria-labelledby="tyt-parts" data-editorial-slot="parts" hidden></div>
+<div role="tabpanel" id="typ-state" aria-labelledby="tyt-state" hidden><div id="all-state"></div><div class="sb-stack">
     <section class="sb-sec">
       <div class="sb-head">
         <h2 class="sb-title" data-i18n="persistenceTitle">Persistence & JSON</h2>
@@ -494,6 +665,7 @@ html { overflow-x: clip; }
       <div class="inline-hint" id="preserved-ns-hint"></div>
       <div class="json-msg" id="inline-msg" hidden></div>
     </section>
+</div></div>
   </aside>
 </div>
 
@@ -613,6 +785,248 @@ if(typeof module==='object'&&module.exports)module.exports=root.NeuKit;
 })(typeof window!=='undefined'?window:globalThis);
 
 /*</plugin:neu-kit>*/</script>
+<script data-plugin="neu-soft-js">/*<plugin:neu-soft-js>*/
+/* 柔らかい版の、選ぶ組のつまみ（クラやん claude-code 2026-12-28・ai-brains #018）。aria-pressed を見て、つまみの場所と大きさを決めるだけ。
+   選ぶ・覚える・値を変えるのは neu-kit.js のまま。このファイルが無くても、選んだ物はその場で浮いて見える */
+(function(){'use strict';
+const root=document.documentElement;if(root.dataset.neu!=='soft')return;
+/* 選び直したときだけ滑らせる。字の読み込みや画面の幅で大きさが変わったときは、すぐ合わせる（ずれて見える間を作らない） */
+const chosen=new WeakMap;
+function place(s,resized){const b=s.querySelector(':scope>.neu-btn[aria-pressed=true]');if(!b||!b.offsetWidth){delete s.dataset.thumb;return}
+  const last=chosen.get(s),now=performance.now();if(last?.b!==b)chosen.set(s,{b,at:now});else if(resized&&now-last.at>400&&s.dataset.thumb==='on')delete s.dataset.thumb;
+  for(const [k,v] of [['--tx',b.offsetLeft],['--ty',b.offsetTop],['--tw',b.offsetWidth],['--th',b.offsetHeight]])s.style.setProperty(k,v+'px');
+  /* 最初の1回は、動かさずに置く */
+  if(s.dataset.thumb===undefined){s.dataset.thumb='';requestAnimationFrame(()=>requestAnimationFrame(()=>{if(s.dataset.thumb==='')s.dataset.thumb='on'}))}}
+const size=new ResizeObserver(list=>{for(const s of new Set(list.map(x=>x.target.closest('.neu-opts'))))if(s)place(s,true)}),known=new WeakSet;
+function watch(scope){for(const s of scope.querySelectorAll('.neu-opts'))if(!known.has(s)){known.add(s);size.observe(s);for(const b of s.children)size.observe(b);place(s)}}
+const boot=()=>{watch(document);new MutationObserver(list=>{for(const m of list){if(m.type==='attributes'){const s=m.target.closest('.neu-opts');if(s)place(s)}else for(const n of m.addedNodes)if(n.nodeType===1){watch(n.parentElement||n);const s=n.closest('.neu-opts');if(s){size.observe(n);place(s)}}}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/*</plugin:neu-soft-js>*/</script>
+<script data-plugin="neu-relief-js">/*<plugin:neu-relief-js>*/
+/* Neu Kit — 型押し（.neu-press）とへこみ（.neu-sunk）の文字、彫ったリンク（a.neu-link）（クラやん claude-chat 2026-12-29）。
+   字の大きさに合う SVG フィルターを作って付けるだけ。文字は本物のまま（選べる・読み上げられる）。色は relief.css の .rl-wall・.rl-hi が決めるので、配色や明るさを変えても作り直さない。
+   このファイルが無ければ、ふつうの色の字になる。濃く残す割合は data-ink="0〜1"（書かなければ relief.css の --rl-keep） */
+(function(){'use strict';
+const NS='http://www.w3.org/2000/svg',made=new Map;let defs;
+function filter(kind,size,ink){
+  const key=[kind,size,ink].join('-').replace(/\./g,'_'),id='rl-'+key;if(made.has(key))return id;
+  if(!defs){const s=document.createElementNS(NS,'svg');s.setAttribute('width',0);s.setAttribute('height',0);s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0';defs=s.appendChild(document.createElementNS(NS,'defs'));document.body.append(s)}
+  if(kind==='link')return link(key,id,size);
+  const soft=kind==='sunk',thin=size<56,e=Math.min(2.4,Math.max(.6,size*(thin?.014:.017))),w=soft?1.7:1;  /* e＝壁の幅（px）。へこみは壁をなだらかに */
+  const off=(k,b,out)=>`<feOffset in="a" dx="${(.7*e*k).toFixed(2)}" dy="${(.75*e*k).toFixed(2)}"/><feGaussianBlur stdDeviation="${b.toFixed(2)}" result="${out}"/>`;
+  const cut=(a,b,c,o,out)=>`<feComposite in="${a}" in2="${b}" operator="out" result="m"/><feFlood class="rl-${c}" flood-opacity="${o}"/><feComposite in2="m" operator="in" result="${out}"/>`;
+  const f=defs.appendChild(document.createElementNS(NS,'filter'));f.id=id;
+  for(const [k,v] of Object.entries({x:'-5%',y:'-25%',width:'110%',height:'150%','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
+  f.innerHTML='<feOffset in="SourceAlpha" result="a"/>'
+    +off(1.1*w,e*.32*w,'o1')+cut('a','o1','wall',soft?.5:.62,'wall')   /* 影の壁：くっきり */
+    +off(2.8*w,e*1.7*w,'o2')+cut('a','o2','wall',soft?.32:.24,'fall')  /* 底に落ちる影：やわらかい */
+    +off((thin?-1:-2.2)*w,e*.7*w,'o3')+cut('a','o3','hi',thin?.5:.95,'lit')  /* 光の壁：内側 */
+    +off(1.4,e*.4,'o4')+cut('o4','a','hi',1,'rim')                     /* 縁の光：外側 */
+    +off(-1.1,e*.8,'o5')+cut('o5','a','wall',.14,'lip')                /* 押されて沈む手前 */
+    +`<feFlood class="rl-ink"${ink===''?'':` style="flood-opacity:${ink}"`}/><feComposite in2="a" operator="in" result="ink"/><feMerge>${['lip','rim','ink','lit','fall','wall'].map(n=>`<feMergeNode in="${n}"/>`).join('')}</feMerge>`;
+  made.set(key,f);return id}
+/* 文中のリンク：細い字なので、字の形は太らせず、内側に壁と影、外側に色の枠と、右下の縁の光を足す。影と光の大きさは字に比例。枠の太さは relief.css の --rl-line-w */
+function link(key,id,size){
+  const u=Math.min(2.2,size/16),n=v=>(v*u).toFixed(2),f=defs.appendChild(document.createElementNS(NS,'filter'));f.id=id;
+  for(const [k,v] of Object.entries({x:'-15%',y:'-20%',width:'130%',height:'140%','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
+  const pick=(ch,out)=>`<feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${ch} 0 0"/><feComposite in2="SourceAlpha" operator="in" result="${out}"/>`;  /* 字の色の印：赤＝中身、青＝枠 */
+  const move=(x,y,b,out)=>`<feOffset in="a" dx="${n(x)}" dy="${n(y)}"/><feGaussianBlur stdDeviation="${n(b)}" result="${out}"/>`,tint=(c,shape,out,a='')=>`<feFlood class="rl-${c}"${a&&` flood-opacity="${a}"`}/><feComposite in2="${shape}" operator="in" result="${out}"/>`,inside=(o,c,a,out)=>`<feComposite in="a" in2="${o}" operator="out" result="m"/>`+tint(c,'m',out,a);
+  f.innerHTML=pick('1 0 0','a')+pick('0 0 1','s')+move(.58,.65,.25,'o1')+inside('o1','deep',.97,'wall')+move(1.65,1.85,.75,'o2')+inside('o2','deep',.17,'fall')
+    +move(.8,.9,.18,'o3')+'<feComposite in="o3" in2="a" operator="out" result="m"/>'+tint('lip','m','rim')+tint('line','s','line')+tint('floor','a','floor')
+    +`<feMerge>${['rim','line','floor','fall','wall'].map(k=>`<feMergeNode in="${k}"/>`).join('')}</feMerge>`;
+  made.set(key,f);return id}
+function dress(el){const a=el.matches('a'),id=filter(a?'link':el.classList.contains('neu-sunk')?'sunk':'press',Math.round(parseFloat(getComputedStyle(el).fontSize)),el.dataset.ink??''),v=`url("#${id}")`+(a?' var(--rl-light,) var(--rl-press,)':'');if(el.style.filter!==v)el.style.filter=v}
+const all=(root=document)=>root.querySelectorAll('.neu-press,.neu-sunk,a.neu-link').forEach(dress);
+window.NeuRelief={dress,refresh:all};
+const boot=()=>{all();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,80)})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/*</plugin:neu-relief-js>*/</script>
+<script data-plugin="movable-panel">/*<plugin:movable-panel>*/
+/* 動かせるパネル（クラやん claude-chat 2026-12-27）。UI の原則 UI12。動きの元は Editorial Studio のプロパティのパネル。
+   使い方：<aside class="neu-panel" id="settings" aria-label="設定" data-movable>…</aside>
+   ・見出しの帯：つかんですぐ動く。中身：横・斜めなら動く、縦はスクロール。はじくと、その向きの端まで滑る
+   ・四隅：大きさを変える
+   ・引っぱらない方法：名前を押してから、置きたい所を押す（やめる＝もう一度名前・×・Esc）。拡大のボタンで大小、戻すボタンで元の場所。名前に合わせて矢印キー＝動かす、Shift＋矢印＝大きさ、Home＝元
+   ・場所と大きさは、広い画面（821px 以上）と狭い画面で別々に、この端末に覚える */
+(function(root){'use strict';
+const MINW=240,MINH=160,M=8,NO='input,select,textarea,[contenteditable],[data-scrub]';
+const lim=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
+function attach(p){
+  if(p.classList.contains('mp'))return;
+  const name=p.getAttribute('aria-label')||'パネル',key='movable-panel:'+(p.dataset.movable||location.pathname+'#'+(p.id||name));
+  const el=(t,c,h)=>{const e=document.createElement(t);e.className=c;if(h)e.innerHTML=h;return e};
+  const body=el('div','mp-body');body.append(...p.childNodes);
+  const head=el('div','mp-head','<button type="button" class="mp-name" aria-pressed="false"></button><button type="button" class="neu-btn" data-icon="expand"></button><button type="button" class="neu-btn" data-icon="reset" aria-label="元の場所と大きさに戻す"></button><button type="button" class="neu-btn" data-icon="close" aria-label="閉じる"></button>');
+  const [title,big,reset,close]=head.children;title.textContent=name;title.setAttribute('aria-label',name+'を動かす：押してから、置きたい所を押す。矢印キーでも動く');title.title='押してから、置きたい所を押す';
+  p.append(head,body);p.classList.add('mp');
+  let boxes={};try{boxes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+  const kind=()=>innerWidth>820?'wide':'narrow',get=()=>boxes[kind()];
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify(boxes))}catch{}};
+  const maxW=()=>innerWidth-M*2,maxH=()=>innerHeight-M*2,isBig=b=>b&&b.big;
+  function icon(){const on=!!isBig(get());big.dataset.icon=on?'shrink':'expand';big.setAttribute('aria-label',on?'小さくする':'大きくする');root.NeuKit?.mount(head)}
+  /* 横は画面の中に収める。下は、見出しの帯が残る所まで隠してよい */
+  let at;function apply(){let b=get();p.classList.toggle('mp-on',!!b);
+    if(!b){for(const k of['left','top','width','height'])p.style[k]='';icon();return}
+    const w=lim(b.w,MINW,maxW()),h=lim(b.h,MINH,maxH()),l=lim(b.l,4,innerWidth-w-4),t=lim(b.t,4,innerHeight-56);
+    at={l:Math.round(l),t:Math.round(t),w:Math.round(w),h:Math.round(h)};Object.assign(p.style,{left:at.l+'px',top:at.t+'px',width:at.w+'px',height:at.h+'px'});icon()}
+  /* 滑っている途中でも、行き先の値を返す */
+  const now=()=>{const q=p.getBoundingClientRect(),r=get()&&at||{l:q.left,t:q.top,w:q.width,h:q.height};return{...r,big:isBig(get()),back:get()?.back}};
+  const put=(b,fly)=>{p.classList.toggle('mp-fly',!!fly);boxes[kind()]=b;apply()};
+  /* つかんで動かす。離すときに速ければ、その向きの端まで滑る */
+  let quiet=0;
+  const mover=()=>{const s=now();let x0=0,y0=0,tr=[];return{
+    go(dx,dy,t){x0=dx;y0=dy;tr.push([dx,dy,t]);tr=tr.filter(a=>t-a[2]<100);put({...s,l:s.l+dx,t:s.t+dy});p.classList.add('mp-drag')},
+    end(){p.classList.remove('mp-drag');quiet=performance.now()+400;const b=now(),a=tr[0],z=tr.at(-1),d=z&&z[2]-a[2];
+      if(d>10){const vx=(z[0]-a[0])/d,vy=(z[1]-a[1])/d;if(Math.max(Math.abs(vx),Math.abs(vy))>.7){if(Math.abs(vx)>Math.abs(vy))b.l=vx>0?innerWidth-b.w-M:M;else b.t=vy>0?innerHeight-b.h-M:M;put(b,1);save();return}}
+      boxes[kind()]=b;save()}}};
+  p.addEventListener('click',e=>{if(performance.now()<quiet){e.preventDefault();e.stopImmediatePropagation()}},true);
+  let st=null;const wait=(dx,dy,free)=>Math.hypot(dx,dy)<(free?(st.touch?8:4):10)?'wait':free||Math.abs(dx)>=Math.abs(dy)*.9?'drag':'scroll';
+  const step=(x,y,t)=>{const dx=x-st.x,dy=y-st.y;if(!st.m){const w=wait(dx,dy,st.free);if(w==='scroll'){st=null;return false}if(w==='wait')return false;st.m=mover();if(st.id!=null)try{p.setPointerCapture(st.id)}catch{}}st.m.go(dx,dy,t);return true};
+  const stop=()=>{st?.m?.end();st=null};
+  p.addEventListener('pointerdown',e=>{const h=head.contains(e.target);quiet=0;if(e.button>0||e.target.closest('.mp-c')||(!h&&(e.pointerType==='touch'||e.target.closest(NO)))||(e.target===body&&e.offsetX>body.clientWidth))return;st={id:e.pointerId,x:e.clientX,y:e.clientY,free:h,touch:e.pointerType==='touch'}});
+  p.addEventListener('pointermove',e=>{if(st&&st.id===e.pointerId&&step(e.clientX,e.clientY,e.timeStamp))e.preventDefault()});
+  p.addEventListener('pointerup',e=>{if(st&&st.id===e.pointerId)stop()});p.addEventListener('pointercancel',e=>{if(st&&st.id===e.pointerId)stop()});
+  body.addEventListener('touchstart',e=>{const t=e.touches[0];st=e.touches.length===1&&!e.target.closest(NO)?{x:t.clientX,y:t.clientY}:null},{passive:true});
+  body.addEventListener('touchmove',e=>{if(!st||st.id!=null)return;const t=e.touches[0];if(step(t.clientX,t.clientY,e.timeStamp)&&e.cancelable)e.preventDefault()},{passive:false});
+  body.addEventListener('touchend',()=>{if(st&&st.id==null)stop()});body.addEventListener('touchcancel',()=>{if(st&&st.id==null)stop()});
+  /* 四隅で大きさを変える */
+  for(const c of['nw','ne','sw','se']){const g=el('span','mp-c');g.dataset.c=c;g.setAttribute('aria-hidden','true');p.append(g);let s=null;
+    g.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();s={x:e.clientX,y:e.clientY,b:now()};try{g.setPointerCapture(e.pointerId)}catch{}});
+    g.addEventListener('pointermove',e=>{if(!s)return;const b={...s.b,big:false},dx=e.clientX-s.x,dy=e.clientY-s.y,r=b.l+b.w,o=b.t+b.h;
+      if(c[1]==='e')b.w=lim(b.w+dx,MINW,innerWidth-b.l-4);else{b.w=lim(b.w-dx,MINW,r-4);b.l=r-b.w}
+      if(c[0]==='s')b.h=lim(b.h+dy,MINH,innerHeight-b.t-4);else{b.h=lim(b.h-dy,MINH,o-4);b.t=o-b.h}put(b)});
+    const end=()=>{if(s){s=null;save()}};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
+  const home=()=>{delete boxes[kind()];p.classList.remove('mp-fly');apply();save()};reset.addEventListener('click',home);
+  /* 引っぱらずに、ボタンとキーでもできるようにする */
+  big.addEventListener('click',()=>{const b=now();if(isBig(b)&&!b.back){home();return}put(isBig(b)?{...b.back}:{l:b.l+b.w/2>innerWidth/2?innerWidth:M,t:M,w:Math.min(640,maxW()),h:maxH(),big:true,back:get()?{l:b.l,t:b.t,w:b.w,h:b.h}:null},1);save()});
+  title.addEventListener('keydown',e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(e.key==='Home'){e.preventDefault();home()}if(!d)return;e.preventDefault();const b=now();if(e.shiftKey){b.w+=d[0];b.h+=d[1];b.big=false}else{b.l+=d[0];b.t+=d[1]}put(b);boxes[kind()]=now();save()});
+  /* 名前を押す → 置きたい所を押す。待っている間は、下の画面の物は押せない（まちがって開かないように） */
+  let veil=null;const box=(x,y)=>{const b=now();return{l:lim(x-b.w/2,4,innerWidth-b.w-4),t:lim(y-28,4,innerHeight-56),w:b.w,h:b.h}};
+  const cancel=()=>{if(!veil)return;veil.remove();veil=null;p.classList.remove('mp-wait');title.setAttribute('aria-pressed','false');removeEventListener('keydown',esc,true)},esc=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancel();title.focus()}};
+  title.addEventListener('click',()=>{if(veil){cancel();return}
+    veil=el('div','neu-app mp-veil','<i></i><p role="status"><span>置きたい所を押す</span><button type="button" class="neu-btn" data-icon="close" aria-label="動かすのをやめる"></button></p>');veil.dataset.focusSkip='';document.body.append(veil);root.NeuKit?.mount(veil);
+    p.classList.add('mp-wait');title.setAttribute('aria-pressed','true');addEventListener('keydown',esc,true);
+    const ghost=veil.firstChild,show=e=>{const b=box(e.clientX,e.clientY);Object.assign(ghost.style,{left:b.l+'px',top:b.t+'px',width:b.w+'px',height:b.h+'px',opacity:1})};
+    veil.addEventListener('pointermove',show);veil.addEventListener('pointerdown',show);
+    veil.addEventListener('click',e=>{if(e.target.closest('button')){cancel();title.focus();return}const b=box(e.clientX,e.clientY);cancel();put({...b,big:false},1);save();title.focus({preventScroll:true})})});
+  /* 閉じる：開け閉めのボタン（aria-controls）に任せる。パネルがそのボタンを隠していても閉じられる */
+  const opener=()=>p.id&&document.querySelector('[aria-controls="'+CSS.escape(p.id)+'"]');close.hidden=!opener();
+  close.addEventListener('click',()=>{cancel();const o=opener();if(o){o.click();opener()?.focus()}});
+  addEventListener('resize',apply);apply()}
+const boot=()=>document.querySelectorAll('[data-movable]').forEach(attach);
+root.MovablePanel={attach};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})(window);
+
+/*</plugin:movable-panel>*/</script>
+<script data-plugin="focus-view">/*<plugin:focus-view>*/
+/* 道具を隠して中身だけにする（クラやん claude-chat 2026-12-28）。元は Color Studio・Editorial Studio の2回タップ。
+   使い方：隠したい面に data-focus-hide を付ける。画面の何もない所・文章をダブルクリック（指は2回タップ）で、隠す ⇄ 戻す。
+   隠れている間は、右上に「•••」が出る。••• か Esc でも戻る。
+   ボタン・リンク・入力・コードなど、押す物や写す物の上では働かない。data-focus-skip を付けた所も除く。
+   変わると document に focus-view が飛ぶ（detail＝隠れているか）。FocusView.set(true / false) でも変えられる */
+(function(root){'use strict';
+const doc=document,html=doc.documentElement,NO='button,a,area,input,select,textarea,label,summary,video,audio,iframe,dialog,pre,code,table,[role="button"],[role="tab"],[role="slider"],[tabindex],[contenteditable],[data-focus-hide],[data-focus-skip]';
+let back,last=0;
+const hidden=()=>'focusView' in html.dataset,parts=()=>doc.querySelectorAll('[data-focus-hide]');
+function set(on){if(on===hidden()||(on&&!parts().length))return;on?html.dataset.focusView='':delete html.dataset.focusView;for(const e of parts())e.inert=on;
+  if(!back){back=doc.createElement('div');back.className='neu-app focus-back';back.style.minHeight='0';back.style.background='none';back.innerHTML='<button type="button" class="neu-btn" aria-label="道具を出す" title="道具を出す"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>';back.firstChild.addEventListener('click',()=>set(false));doc.body.append(back)}
+  back.hidden=!on;doc.dispatchEvent(new CustomEvent('focus-view',{detail:on}))}
+const good=e=>e.target.closest&&!e.target.closest(NO)&&!doc.querySelector('dialog[open]');
+/* 指・ペン：330ms 以内に、同じ場所を2回。なぞる・つまむ・長押しは数えない */
+let down=null,first=null;
+doc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;last=Date.now();if(!e.isPrimary||!good(e)){down=first=null;return}down={id:e.pointerId,x:e.clientX,y:e.clientY,t:last}},{passive:true});
+doc.addEventListener('pointercancel',()=>{down=first=null},{passive:true});
+doc.addEventListener('pointerup',e=>{const d=down,t=Date.now();if(!d||e.pointerId!==d.id)return;down=null;if(t-d.t>280||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12){first=null;return}
+  if(first&&t-first.t<=330&&Math.hypot(e.clientX-first.x,e.clientY-first.y)<=28){first=null;set(!hidden())}else first={x:e.clientX,y:e.clientY,t}},{passive:true});
+/* マウス。文章の上だと単語が選ばれるので、その選択は外す（写すときは、なぞって選ぶ） */
+doc.addEventListener('dblclick',e=>{if(Date.now()-last<600||!good(e))return;e.preventDefault();getSelection()?.removeAllRanges();set(!hidden())});
+doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&hidden()&&!doc.querySelector('dialog[open]'))set(false)});
+root.FocusView={set,hidden};
+})(window);
+
+/*</plugin:focus-view>*/</script>
+<script data-plugin="neu-tabs">/*<plugin:neu-tabs>*/
+/* Neu Kit — パネルの中のタブ（クラやん claude-chat 2026-12-30）。設定の種類が多いパネルを、1つの箱のまま分ける。
+   使い方：<div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="覚える名前">
+     <button type="button" class="neu-btn" role="tab" id="t-a" aria-controls="p-a" aria-selected="true">見た目</button> …</div>
+   <div role="tabpanel" id="p-a" aria-labelledby="t-a">…</div>
+   ・押す、左右の矢印、Home・End で切り替わる。最後に見ていたタブを、この端末に覚える
+   ・ほかの部品から開くときは NeuTabs.open('p-a') */
+(function(root){'use strict';
+const tabs=l=>[...l.querySelectorAll('[role=tab]')],pane=t=>document.getElementById(t.getAttribute('aria-controls'));
+function choose(l,t,focus){for(const x of tabs(l)){const on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;const p=pane(x);if(p)p.hidden=!on}
+  if(focus)t.focus();const box=l.closest('.mp-body');if(box)box.scrollTop=0;
+  if(l.dataset.neuTabs)try{localStorage.setItem('neu-tabs:'+l.dataset.neuTabs,t.id)}catch{}
+  dispatchEvent(new Event('resize'))} /* 隠れていた部品（選ぶ組のつまみなど）が、大きさを測り直せるように */
+function attach(l){let id='';try{id=localStorage.getItem('neu-tabs:'+l.dataset.neuTabs)||''}catch{}
+  const all=tabs(l);choose(l,all.find(t=>t.id===id)||all.find(t=>t.getAttribute('aria-selected')==='true')||all[0]);
+  l.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)choose(l,t)});
+  l.addEventListener('keydown',e=>{const a=tabs(l),i=a.indexOf(e.target),to={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:a.length-1}[e.key];if(i<0||to===undefined)return;e.preventDefault();choose(l,a[(to+a.length)%a.length],true)})}
+root.NeuTabs={attach,open(id){const t=document.querySelector('[data-neu-tabs] [aria-controls="'+CSS.escape(id)+'"]');if(t)choose(t.closest('[role=tablist]'),t)}};
+const boot=()=>document.querySelectorAll('[data-neu-tabs]').forEach(attach);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})(window);
+
+/*</plugin:neu-tabs>*/</script>
+<script data-plugin="state-json">/*<plugin:state-json>*/
+/* 画面の状態をまるごと JSON にする（クラやん claude-chat 2026-12-30）。書き出す・写す・読み込む・元に戻す。
+   ふだんの保存は、それぞれの部品が localStorage に自動でしている。ここは、その中から決めた名前の物だけを集めて1つの JSON にし、逆に戻す。
+   使い方：StateJSON.attach(置き場所の要素, {
+     type:'design-library-state', version:1, file:'design-library-state',
+     keys:['library-view','movable-panel:library-view'],     // この画面の設定の名前（全部）
+     editorial:'範囲の名前',                                  // <aside data-editorial="…"> と同じ名前。罫線と部品の設定が全部入る
+     pages:{名前:k=>'前置き:'+k},                             // ほかに、ページごとの設定があるとき。JSON にはページの道だけを書くので、別の置き場所でも読める
+     root:'/…/library/', list:['index.html',…],              // ページの一覧。1画面のアプリは省く
+     trim:{名前:v=>変えた分だけ, 無ければ null},              // 省ける物を省く
+     now:()=>({…}),                                          // 読む人のための「いまの見た目」。読み込みには使わない
+     adopt:data=>前の形の JSON を今の形へ。分からなければ null
+   })
+   ・書いてある名前だけを読み書きする。知らない名前は捨てる
+   ・読み込むと、書いていない設定は初期値に戻る（＝書き出したときと同じ状態になる）。読み込む前の状態は1回分だけ取っておく */
+(function(root){'use strict';
+const LIMIT=2e6,get=k=>{const v=localStorage.getItem(k);if(v===null)return null;try{return JSON.parse(v)}catch{return v}},put=(k,v)=>v==null?localStorage.removeItem(k):localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v)),plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function full(c){const here=location.pathname.replace(/\/$/,'/index.html'),cut=here.lastIndexOf('/')+1;c={root:here.slice(0,cut),list:[here.slice(cut)],...c,keys:[...c.keys],pages:{...c.pages},trim:{...c.trim}};
+  if(c.editorial){c.keys.push('dc.editorial.grid.v2:'+c.editorial);c.pages['editorial-page']=k=>'dc.editorial.v1:'+k;c.trim['editorial-page']=v=>Object.keys(v?.styles||{}).length?{modes:{},styles:v.styles}:null}
+  return c}
+function make(c){c=full(c);
+  const at=(n,p)=>c.pages[n](c.root+p),each=f=>{for(const n of Object.keys(c.pages))for(const p of c.list)f(n,p,at(n,p))};
+  const read=()=>{const settings={},pages={};for(const k of c.keys){const v=get(k);if(v!==null)settings[k]=v}
+    each((n,p,k)=>{let v=get(k);if(v!==null&&c.trim[n])v=c.trim[n](v);if(v!==null)(pages[n]??={})[p]=v});return{settings,pages}};
+  const write=d=>{for(const k of c.keys)put(k,Object.hasOwn(d.settings,k)?d.settings[k]:null);each((n,p,k)=>put(k,plain(d.pages?.[n])&&Object.hasOwn(d.pages[n],p)?d.pages[n][p]:null))};
+  return{read,write,data:()=>({type:c.type,version:c.version,savedAt:new Date().toISOString(),now:c.now?.(),...read()}),
+    parse(text){if(text.length>LIMIT)throw Error('大きすぎる');let d;try{d=JSON.parse(text)}catch{throw Error('JSON として読めない')}
+      if(plain(d)&&d.type!==c.type)d=c.adopt?.(d);if(!plain(d)||!plain(d.settings))throw Error('この画面の設定ではない');if(d.version>c.version)throw Error('新しい版の JSON なので読めない');return d}}}
+function attach(box,c){
+  const s=make(c),before=c.type+':before',done=c.type+':done',b=(n,icon,t)=>`<button type="button" class="neu-btn" data-do="${n}" data-icon="${icon}">${t}</button>`;
+  box.classList.add('sj');
+  box.innerHTML=`<p class="neu-label">変えた設定は、この端末に自動で残る</p><output class="neu-label" aria-live="polite"></output><div class="neu-row">${b('save','download','書き出す')}${b('copy','copy','コピー')}</div><div class="neu-row">${b('load','upload','ファイルを読み込む')}<input type="file" accept=".json,application/json,text/plain" hidden></div>
+<label class="neu-label">JSON を貼って読み込む<textarea class="neu-input" rows="5" spellcheck="false" autocapitalize="off" placeholder='{"type":"${c.type}",…}'></textarea></label><div class="neu-row">${b('paste','upload','貼った JSON を読み込む')}</div><div class="neu-row">${b('back','undo','読み込む前に戻す')}${b('clear','reset','全部を初期値に')}</div>`;
+  root.NeuKit?.mount(box);
+  const q=n=>box.querySelector(`[data-do=${n}]`),area=box.querySelector('textarea'),file=box.querySelector('input'),say=t=>{box.querySelector('output').textContent=t};
+  const text=()=>JSON.stringify(s.data(),null,1),fits=()=>{q('paste').disabled=!area.value.trim()};
+  /* 開き直して当てる。どの部品も、開いたときに自分の設定を読むので、これがいちばん確か */
+  const apply=(d,msg,keep=true)=>{const old=s.read();try{if(keep)put(before,old);else put(before,null);s.write(d);sessionStorage.setItem(done,msg)}catch{try{s.write(old)}catch{}say('この環境では保存できない');return}location.reload()};
+  const load=t=>{try{apply(s.parse(t),'読み込んだ')}catch(e){say(e.message)}};
+  q('save').onclick=()=>{const a=document.createElement('a'),d=new Date(),z=n=>String(n).padStart(2,'0');a.href=URL.createObjectURL(new Blob([text()],{type:'application/json'}));a.download=`${c.file}-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('書き出した。保存の画面が出ないときは「コピー」')};
+  q('copy').onclick=async()=>{const t=text();try{await navigator.clipboard.writeText(t);say('いまの状態をコピーした')}catch{area.value=t;fits();area.focus();area.select();say('下の欄の JSON を写す')}};
+  q('load').onclick=()=>file.click();file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;if(f.size>LIMIT)return say('大きすぎる');load(await f.text())};
+  area.oninput=fits;q('paste').onclick=()=>load(area.value);
+  q('back').hidden=!get(before);q('back').onclick=()=>{const d=get(before);if(plain(d)&&plain(d.settings))apply(d,'前の状態に戻した',false)};
+  q('clear').onclick=()=>apply({settings:{},pages:{}},'全部を初期値にした');
+  fits();
+  /* 当てたあとの知らせ。パネルを開いて見せる */
+  let msg='';try{msg=sessionStorage.getItem(done)||'';sessionStorage.removeItem(done)}catch{}
+  if(msg){say(msg);const show=()=>setTimeout(()=>c.reveal?.());document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show()} /* パネルの開け閉めの準備が終わってから */
+  return s}
+root.StateJSON={attach,make};
+})(window);
+
+/*</plugin:state-json>*/</script>
 <script data-plugin="search-filter">/*<plugin:search-filter>*/
 /* 検索と絞り込み（クラやん claude-code 2026-12-27・#018）。並んだ項目を、言葉とタブで絞る。見た目は Neu Kit の部品をそのまま使う。
    印：data-search-filter（全体）／data-sf-query（言葉）・data-sf-filter="名前"（.neu-opts の組。select でも動く。値が空なら全部）・data-sf-clear・data-sf-reset・data-sf-count（件数）
@@ -2036,7 +2450,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       presetsTitle: 'プリセット',
       toggleLang: '英語に切り替える',
       darkMode: 'ダークモード',
-      settings: '設定',
+      settings: '調整パネル',
+      tab_pair: '書体', tab_role: '役割', tab_grid: '罫線', tab_parts: '部品', tab_state: '保存',
       catDefault: '既定',
       resetOriginal: '既定に戻す',
       roleEditorTitle: 'ロール別調整',
@@ -2083,7 +2498,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       presetsTitle: 'Presets',
       toggleLang: 'Switch to Japanese',
       darkMode: 'Dark mode',
-      settings: 'Settings',
+      settings: 'Adjust panel',
+      tab_pair: 'Type', tab_role: 'Role', tab_grid: 'Grid', tab_parts: 'Parts', tab_state: 'Save',
       catDefault: 'default',
       resetOriginal: 'Reset to default',
       roleEditorTitle: 'Per-Role Override',
@@ -2652,6 +3068,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   renderSpecimens();
   bindEvents();
   renderAll(true);
+  /* 画面の状態をまるごと（書体の設定も、罫線・部品・パネルの場所も）。下の JSON は、ほかのアプリへ渡す書体だけの形 */
+  StateJSON.attach(document.getElementById('all-state'), { type: 'typography-studio-state', version: 1, file: 'typography-studio-state',
+    keys: [STORAGE_KEY, 'tk-studio-lang', 'tk-studio-theme', 'movable-panel:typography-studio', 'neu-tabs:typography-studio'], editorial: 'typography-studio',
+    now: () => ({ preset: stateDoc.typography.presetId, mode: stateDoc.typography.mode, theme: document.documentElement.dataset.theme }),
+    reveal() { if (document.getElementById('settings').hidden) document.querySelector('[data-neu-panel=settings]').click(); NeuTabs.open('typ-state'); } });
 })();
 </script>
 <script data-dc-editor src="../../plugins/editorial-controls/editor.js"></script></body>

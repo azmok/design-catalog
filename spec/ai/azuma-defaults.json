@@ -1,13 +1,19 @@
 {
   "title": "あずまの既定（Azuma Defaults）",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "updated": "2026-12-30",
   "author": "クラやん（claude-chat・claude-code）",
   "purpose": "新しいアプリ・HTML を作る AI が、最初に読むリファレンス。ここに書いた値を、何も言われなくても使う。あずまがその場で別の指示をしたら、そちらが勝つ。",
+  "called": {
+    "name": "俺のデフォルト",
+    "said": "あずま 2026-12-30 18:54",
+    "means": ["レイアウト（layout）", "タイポグラフィ（type）", "スイスデザイン（principle・color・shadow）", "Design Library のニューモーフィズム（ui・relief。丸くて柔らかい版 data-neu=soft）", "調整パネル1つと罫線（one-panel）", "状態の保存と、JSON の書き出し・読み込み（state）"],
+    "when": "「俺のデフォルト」と言われたらこの全部。何も言われなくても、アプリと HTML には最初から全部当てる。報告 HTML も含む"
+  },
   "how_to_edit": "好みが変わったら、このファイルの該当する項目だけを直し、python scripts/build_apps.py を流す（人が見る一覧 spec/human/azuma-defaults.html が作り直される）。細かい数値はここに写さず、source のファイルを直す。",
   "scope": {
-    "applies": ["新しいアプリ", "新しい HTML（仕様書・見本・資料・報告・説明ページ。あずま 2026-12-27）"],
-    "excludes": ["報告 HTML の、紙面の影・凹凸の文字・地の色・ダブルクリックで中身だけにする（報告は、書体と組み方、押せる物のニューモーフィズムだけ寄せて、本文は平らなまま。あずま 2026-12-29）", "Noe Shiftica の本番サイト（projects/noe-shiftica-redesign の決定に従う）", "既存アプリの、あずまが個別に決めた見た目"]
+    "applies": ["新しいアプリ", "新しい HTML（仕様書・見本・資料・説明ページ。あずま 2026-12-27）", "報告 HTML（ai-brains の tools/report。あずま 2026-12-30。スワイプのページめくり・見出しのタブ・PC のクリックで前後・明暗の切り替えなど、報告だけの機能はそのまま残す）"],
+    "excludes": ["報告 HTML の、ダブルクリックで中身だけにする（報告は、クリックが前後のページめくりなので重なる）", "Noe Shiftica の本番サイト（projects/noe-shiftica-redesign の決定に従う）", "既存アプリの、あずまが個別に決めた見た目"]
   },
   "start": {
     "app": "templates/neu-swiss-app/index.html",
@@ -26,9 +32,10 @@
     {
       "id": "ui",
       "label": "操作する部品",
-      "value": "ニューモーフィズム（Editorial Studio と同じ）",
-      "rules": ["出っ張り＝押せる。へこみ＋色＋下の線＝オン。平ら＝押せない", "入力はへこみ＋少し暗い底。色と短い線は付けない（オンと見分ける印）", "選ぶ物は、7つまでタブ（.neu-opts）、8つ以上は検索つきの一覧。端末の選択欄（select）は使わない。<select data-picker> と書けば plugins/picker が自動で変える", "部品は plugins/neu-kit を読み込む。影や色を書き写さない"],
-      "source": "plugins/neu-kit/README.md"
+      "value": "Design Library のニューモーフィズム（丸くて柔らかい版。<html data-neu=\"soft\">）",
+      "rules": ["丸い出っ張り＝押せる。へこみ＋アクセントの塗り＝オン。平ら＝押せない。選ぶ組は、へこんだ溝の中をつまみが動く（あずま 2026-12-30）", "Editorial Studio と記事エディターは、前の版（parts.css。オンは下の線）のまま", "入力はへこみ＋少し暗い底。色と短い線は付けない（オンと見分ける印）", "選ぶ物は、7つまでタブ（.neu-opts）、8つ以上は検索つきの一覧。端末の選択欄（select）は使わない。<select data-picker> と書けば plugins/picker が自動で変える", "部品は plugins/neu-kit を読み込む。影や色を書き写さない"],
+      "source": "plugins/neu-kit/README.md",
+      "also": ["plugins/neu-kit/soft.css", "plugins/neu-kit/soft.js"]
     },
     {
       "id": "shadow",

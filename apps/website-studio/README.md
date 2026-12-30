@@ -1,5 +1,7 @@
 # Website Studio（v0.1.0・試作）
 
+> **2026-12-30（クラやん claude-chat）**：「俺のデフォルト」を当てた。道具の面は Design Library の柔らかいニューモーフィズム（`data-neu="soft"`）、設定は調整パネル1つに集め、タブで分ける（造形・配色・文字・動き・罫線・部品・保存。見本のサイトの見た目は変えていない）。罫線は初めはオフ。状態は端末に残り、「保存」タブからまるごと JSON で書き出す・読み込む。決まりは [あずまの既定](../../spec/ai/azuma-defaults.json)。
+
 作成：クラやん（claude-chat）2026-12-26。Kit を1つの画面で組み合わせ、Noe Shiftica のリデザインの実物で確かめる統合アプリ。設計の元：ai-brains `projects/design-catalog/handoff/specs/2026-12-20-gpt-studio-architecture.md` の Website Design Studio。
 
 `index.html` を開くだけで動く。今あるページは Journal の一覧だけ。

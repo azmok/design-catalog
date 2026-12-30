@@ -35,7 +35,7 @@ test('standalone HTML uses the same GPU core as the lab',()=>{
   const core=/\/\/ BEGIN FLOW CORE[\s\S]*?\/\/ END FLOW CORE/;
   assert.ok(html.match(core));
   assert.equal(html.match(core)[0],load('gpu.html').match(core)[0]);
-  assert.doesNotMatch(html,/<script[^>]*src=/);
+  assert.doesNotMatch(html.replace(/<script data-dc-editor src="[^"]+"><\/script>/,''),/<script[^>]*src=/); // 組版の道具だけは、共通の部品を外から読む
 });
 test('six holds, five releases, and reverse travel retain one solver',()=>{
   const {env,get,scroll,record,drain}=setup({reduced:false});

@@ -34,7 +34,7 @@
 | `surface` | `paper`＝`.prose` の中に置く。`neu`＝`.ui.neu-app` の中に置く |
 | `implementation` | `implemented`／`partial`／`planned`（まだ無い）／`deprecated` |
 | `gap` | 足りない所。`partial`・`planned` では必須 |
-| `data-neu="soft"` | この画面だけの柔らかい見た目（`plugins/neu-kit/soft.css`・`soft.js`）。写す HTML と `imports` はそのままで、付けなければ Neu Kit の既定の見た目になる |
+| `data-neu="soft"` | あずまの既定の、柔らかい見た目（`plugins/neu-kit/soft.css`・`soft.js`）。写す HTML と `imports` はそのままで、付けなければ `parts.css` の見た目になる |
 | `related`・`patterns`・`used_by` | 近い見本・設計の型・実際に使っているファイル |
 
 `fixtures/composition.search-filter.html` の `{{items}}` は、中身を入れる場所。項目は `<li data-sf-item data-<欄の名前>="値">`（印の一覧は [plugins/search-filter/README.md](../../../plugins/search-filter/README.md)）。

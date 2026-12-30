@@ -68,14 +68,17 @@ PLUGIN_FILES = {
     'data-noe-indigo': 'projects/noe-shiftica-redesign/specs/palettes/indigo-yellow-duo.sgcs-presets.json',
     'data-noe-duo': 'projects/noe-shiftica-redesign/specs/palettes/noe-duo.sgcs-presets.json',
 }
+# あずまのデフォルト（2026-12-30）：柔らかいニューモーフィズム・動かせる調整パネル・タブ・中身だけにする・状態の JSON
+DEFAULTS = ['neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json']
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
     'apps/article-editor/index.html': ['neu', 'mixed-type', 'zen-text', 'table-fit'],
-    'apps/color-studio/index.html': ['neu', 'texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
-    'apps/typography-studio/index.html': ['neu', 'neu-shadow', 'neu-parts', 'neu-kit', 'search-filter', 'picker-css', 'picker', 'typography-kit'],
-    'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json', 'data-swiss-chosen'],
-    'spec/human/azuma-defaults.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'data-azuma-defaults', 'data-swiss-chosen'],
-    'apps/website-studio/index.html': ['color-core', 'color-engine', 'data-swiss-model', 'data-type-tokens', 'data-noe-indigo', 'data-noe-duo', 'motif-kit'],
+    'apps/color-studio/index.html': ['neu', 'neu-parts', 'neu-kit', 'neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json', 'texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
+    'apps/typography-studio/index.html': ['neu', 'neu-shadow', 'neu-parts', 'neu-kit', 'search-filter', 'picker-css', 'picker', 'typography-kit', *DEFAULTS],
+    'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json', 'neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'data-swiss-chosen'],
+    'spec/human/azuma-defaults.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-soft', 'neu-relief', 'neu-kit', 'neu-soft-js', 'neu-relief-js', 'data-azuma-defaults', 'data-swiss-chosen'],
+    'apps/flow-studio/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', *DEFAULTS],
+    'apps/website-studio/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', *DEFAULTS, 'color-core', 'color-engine', 'data-swiss-model', 'data-type-tokens', 'data-noe-indigo', 'data-noe-duo', 'motif-kit'],
 }
 
 GENERATED = {}  # この実行で作った部品（まだ書いていないものも埋め込めるように）
@@ -164,7 +167,8 @@ def srcdoc(doc):
 
 def build_editorial(apps):
     """apps/editorial-studio/index.html を組み立てる"""
-    studio = strip_editor(apps['apps/color-studio/index.html'])
+    # <!--solo…--> は Color Studio を単体で開くときだけの塊（柔らかい見た目・設定のタブ・状態の JSON）
+    studio = re.sub(r'<!--solo.*?<!--/solo-->\n?', '', strip_editor(apps['apps/color-studio/index.html']), flags=re.S).replace(' data-neu="soft"', '', 1)
     doc = srcdoc(article_doc(apps['apps/article-editor/index.html']))
     # 1. 画面の部品を Color Studio の差し込み口へ
     parts = dict(re.findall(r'<template data-for="([\w-]+)">(.*?)</template>', read(f'{ED}/src/host-link.html'), re.S))
