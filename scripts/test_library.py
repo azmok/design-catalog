@@ -499,7 +499,9 @@ def moves(_):
                     bad.append(('', f'履歴{"（減らす設定）" if reduced else ""} {way} ▸ {want} のはずが {got}（{page.evaluate("sessionStorage.why")}）'))
             # 2026-12-30 18:58 の動画：動き始めるときには、着く場所も飾りも済んでいる。今いるページをもう一度押しても、読み直さず先頭へ
             if not reduced:
-                ctx.add_init_script("""if(self===top)addEventListener('pagereveal',()=>new MutationObserver((_,o)=>{if(!document.documentElement.dataset.nav)return;o.disconnect();const e=document.getElementById(location.hash.slice(1));sessionStorage.ready0=JSON.stringify({
+                ctx.add_init_script("""if(self===top)addEventListener('pagereveal',ev=>ev.viewTransition?.ready.then(()=>{const a=document.getAnimations().filter(a=>a.effect?.pseudoElement?.endsWith('(root)'));
+                  sessionStorage.fill=a.map(a=>a.effect.getTiming().fill).join();requestAnimationFrame(()=>{sessionStorage.held=a.every(a=>!a.currentTime)})}).catch(()=>{}));
+                  if(self===top)addEventListener('pagereveal',()=>new MutationObserver((_,o)=>{if(!document.documentElement.dataset.nav)return;o.disconnect();const e=document.getElementById(location.hash.slice(1));sessionStorage.ready0=JSON.stringify({
                   state:document.readyState,kit:!!window.PageNav||!!document.querySelector('.pn-toc a'),y:Math.round(scrollY),top:e?Math.round(e.getBoundingClientRect().top):null})}).observe(document.documentElement,{attributes:true}));
                   if(self===top)sessionStorage.loads=1+Number(sessionStorage.loads||0)""")
                 page.goto(url + 'components/index.html')
@@ -511,6 +513,9 @@ def moves(_):
                 first = json.loads(page.evaluate("sessionStorage.ready0||'null'") or 'null')
                 if can and (not first or first['state'] == 'loading' or not first['kit'] or not first['y']):
                     bad.append(('', f'動き始めに、着く場所か飾りが間に合っていない {first}'))
+                fill, held = page.evaluate("[sessionStorage.fill||'',sessionStorage.held]")
+                if can and (not fill or set(fill.split(',')) != {'both'} or held != 'true'):  # 2026-12-30 21:48 の動画：最初のコマが出る前に時計が進み、動きの前半が飛んでいた
+                    bad.append(('', f'動きの始まりが飛ぶか、終わりに前の画面が見える fill={fill} 止めて待つ={held}'))
                 end = page.evaluate("Math.round(document.getElementById('component-button').getBoundingClientRect().top)")
                 if can and first and abs(end - (first['top'] or 0)) > 16:  # 書体が後から届くと、半行（14px）までは動く
                     bad.append(('', f'動きの前後で、節の場所がずれる {first["top"]} → {end}'))

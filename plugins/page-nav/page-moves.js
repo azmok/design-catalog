@@ -47,7 +47,7 @@ function leave(to,a){const from=key(location.href),rel=from&&to?relation(from,to
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(a.target&&a.target!=='_self'))return;const to=key(a.href);
   /* いまいるページをもう一度：読み直さず、先頭へ戻る（読み直すと、飾りの付く前の姿が一瞬見える。あずま 2026-12-30 18:59） */
   if(to&&to===key(location.href)&&!a.hash){e.preventDefault();scrollTo({top:0,behavior:still()?'instant':'smooth'});return}
-  if(to&&to!==key(location.href)){hit={to,a:a.closest('.pn-bar')?null:a};leave(to,hit.a)}});
+  if(to&&to!==key(location.href)){hit={to,a:a.closest('.pn-bar')?null:a};leave(to,hit.a);if(!still())press(hit.a)}});
 addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;swapped=true;const to=key(e.activation?.entry?.url)||hit?.to;v.ready.catch(()=>{});v.finished.catch(()=>{}).then(clear);
   if(still()){v.skipTransition();return}
   clear();panels();name(leave(to,hit?.to===to?hit.a:null))});
@@ -71,18 +71,27 @@ document.addEventListener('click',e=>{if(!moving||e.target!==root)return;const v
 function play(rel,s,e2){root.dataset.nav=rel;const css=getComputedStyle(root),ms=parseFloat(css.getPropertyValue('--pn-time'))*(/[^m]s$/.test(css.getPropertyValue('--pn-time').trim())?1000:1)||420,o={duration:ms,easing:css.getPropertyValue('--pn-ease').trim()||'ease-out'};
   const r=seen(e2)&&e2.getBoundingClientRect();
   const x=rel==='down'&&s.x?s.x:r?r.left+r.width/2:innerWidth/2,y=rel==='down'&&s.y?s.y:r?r.top+r.height/2:innerHeight*.4;
-  const from={down:'scale(.72)',up:'scale(1.35)',next:'translateX(38%)',prev:'translateX(-38%)'}[rel],runs=[];
+  const own=[],start=(e,k)=>{const a=e.animate(k,o);own.push(a);return a};const from={down:'scale(.86)',up:'scale(1.18)',next:'translateX(38%)',prev:'translateX(-38%)'}[rel],runs=[];
   for(const e of document.body.children){const c=getComputedStyle(e);if(e.matches('.pn-bar,script,style,[data-dc-guide]')||c.position==='fixed'||c.display==='none')continue;const q=e.getBoundingClientRect();e.style.transformOrigin=(x-q.left)+'px '+(y-q.top)+'px';
-    runs.push(e.animate([{transform:from,opacity:0},{transform:'none',opacity:1}],o).finished.catch(()=>{}).then(()=>{e.style.transformOrigin=''}))}
+    runs.push(start(e,[{transform:from,opacity:0},{transform:'none',opacity:1}]).finished.catch(()=>{}).then(()=>{e.style.transformOrigin=''}))}
   if(r&&s.box){const [bl,bt,,bh,bf,bc]=s.box,c=getComputedStyle(e2),k=bf/parseFloat(c.fontSize),g=document.createElement('div');g.textContent=e2.textContent;g.setAttribute('aria-hidden','true');g.className='pn-ghost';
     g.style.cssText=`position:fixed;z-index:15;left:${r.left}px;top:${r.top}px;width:${r.width+2}px;margin:0;pointer-events:none;transform-origin:0 0;font-family:${c.fontFamily.replace(/"/g,"'")};font-size:${c.fontSize};font-weight:${c.fontWeight};line-height:${c.lineHeight};letter-spacing:${c.letterSpacing};color:${c.color}`;document.body.append(g);e2.style.visibility='hidden';
-    runs.push(g.animate([{transform:`translate(${bl-r.left}px,${bt-r.top}px) scale(${k})`,color:bc},{transform:'none',color:c.color}],o).finished.catch(()=>{}).then(()=>{g.remove();e2.style.visibility=''}))}
+    runs.push(start(g,[{transform:`translate(${bl-r.left}px,${bt-r.top}px) scale(${k})`,color:bc},{transform:'none',color:c.color}]).finished.catch(()=>{}).then(()=>{g.remove();e2.style.visibility=''}))}
   /* ブラウザが、動いている途中の場所へ節を合わせてしまうことがある。人が動かしていなければ、着く場所に戻す */
-  let own=false;const at=scrollY,mine=()=>{own=true},hold=()=>{if(!own&&hashed&&Math.abs(scrollY-at)>1)scrollTo({top:at,behavior:'instant'})},ev=['wheel','touchmove','keydown','pointerdown'];ev.forEach(k=>addEventListener(k,mine,{passive:true}));addEventListener('scroll',hold);
-  return Promise.all(runs).then(()=>{delete root.dataset.nav;ev.forEach(k=>removeEventListener(k,mine));removeEventListener('scroll',hold);if(!own&&hashed)spot()?.scrollIntoView({behavior:'instant'})})}
+  hold({ready:Promise.resolve()},own);
+  let used=false;const at=scrollY,mine=()=>{used=true},stay=()=>{if(!used&&hashed&&Math.abs(scrollY-at)>1)scrollTo({top:at,behavior:'instant'})},ev=['wheel','touchmove','keydown','pointerdown'];ev.forEach(k=>addEventListener(k,mine,{passive:true}));addEventListener('scroll',stay);
+  return Promise.all(runs).then(()=>{delete root.dataset.nav;ev.forEach(k=>removeEventListener(k,mine));removeEventListener('scroll',stay);if(!used&&hashed)spot()?.scrollIntoView({behavior:'instant'})})}
 function enter(){const s=read(),here=key(location.href);if(still()||!here||!s.from||(s.to&&s.to!==here)||Date.now()-s.t>8000||!document.body?.animate)return;const rel=relation(s.from,here);if(!rel)return;
   write({});settle();if(rel!=='up'&&!s.to)s.morph=false;play(rel,s.morph||s.to?s:{},!s.morph?null:rel==='down'?(location.hash&&heading(spot()))||title():rel==='up'?word(link(s.from,s.hash)):null)}
 if(!('onpagereveal'in window)){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enter);else enter()}
+/* 時計は、最初のコマが画面に出てから動かす。WebKit（iPad・iPhone）は、重い最初のコマを描いている間も時計を進めるので、動きの前半が飛んで「いきなり着く」ように見える（あずまの動画 2026-12-30 21:48。420ms のうち 90〜240ms が飛んでいた） */
+function hold(v,own){v.ready.then(()=>{const all=own||document.getAnimations().filter(a=>a.effect?.pseudoElement?.startsWith('::view-transition'));if(!all.length)return;
+  for(const a of all){a.pause();a.currentTime=0}
+  let go=()=>{go=()=>{};for(const a of all)if(a.playState==='paused')a.play()},n=0,last=0;setTimeout(()=>go(),400);
+  const beat=t=>{if(++n>2&&(t-last<34||n>8)){go();return}last=t;requestAnimationFrame(beat)};requestAnimationFrame(beat)}).catch(()=>{})}
+/* 押したカードは、次の画面が出るまで押した姿のまま。待つ間に元へ戻ると、押せていないように見える */
+const press=a=>{unpress();a?.setAttribute('data-going','')},unpress=()=>document.querySelectorAll('[data-going]').forEach(a=>a.removeAttribute('data-going'));
+addEventListener('pageshow',unpress);
 /* 次のページが最初に描かれる前 */
 addEventListener('pagereveal',e=>{revealed=true;const v=e.viewTransition;if(!v){enter();return}const here=key(location.href),s=read(),done=()=>{if(moving!==v)return;moving=null;clear();delete root.dataset.nav;delete root.dataset.navTitle;if(broke&&!stopped.has(v))enter()};let broke=false;moving=v;
   v.ready.catch(()=>{broke=true});v.finished.catch(()=>{}).then(done);
@@ -91,7 +100,7 @@ addEventListener('pagereveal',e=>{revealed=true;const v=e.viewTransition;if(!v){
   /* 準備が終わる前に呼ばれたら（script の blocking="render" が効かないブラウザ）、途中の姿で動かさない。準備ができてから、予備の動きで見せる */
   if(document.readyState==='loading'){stopped.add(v);v.skipTransition();root.style.visibility='hidden';const show=()=>{if(!root.style.visibility)return;root.style.visibility='';enter()};document.addEventListener('DOMContentLoaded',show,{once:true});setTimeout(show,1500);return}
   settle();
-  root.dataset.nav=rel;panels();
+  root.dataset.nav=rel;panels();hold(v);
   let e2=null;if(s.morph&&rel==='down')e2=(location.hash&&heading(spot()))||title();
   if(s.morph&&rel==='up')e2=word(link(s.from,s.hash));
   name(e2);
@@ -103,6 +112,6 @@ window.PageMoves={async run(rel,update,{from,to}={}){from=word(from);const on=se
   if(still()||!['down','up','next','prev'].includes(rel)){await update();return}
   if(!document.startViewTransition){const s=on?spotOf(from):{};await update();await play(rel,s,on?word(to?.()):null);return}
   moving?.skipTransition();clear();if(on)name(from);if(on){const r=from.getBoundingClientRect();root.style.setProperty('--pn-x',r.left+r.width/2+'px');root.style.setProperty('--pn-y',r.top+r.height/2+'px')}
-  root.dataset.nav=rel;panels();const v=moving=document.startViewTransition(async()=>{clear();await update();if(on)name(to?.())});v.ready.catch(()=>{});
+  root.dataset.nav=rel;panels();const v=moving=document.startViewTransition(async()=>{clear();await update();if(on)name(to?.())});hold(v);v.ready.catch(()=>{});
   await v.finished.catch(()=>{});if(moving===v){moving=null;clear();delete root.dataset.nav}},relation:(a,b)=>relation(a,b)};
 })();
