@@ -10,11 +10,11 @@
 
 | ファイル | 中身 | 大きさ |
 |---|---|---|
-| [`head.html`](head.html) | フォントの link＋CSS＋混植の補正＋JS。`<head>` に丸ごと貼る。文字の幅まで Article Editor と同じ | 335.7 KB（339,860 字） |
-| [`head-lite.html`](head-lite.html) | 貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ。チャットの AI はこれを貼る。混植の補正（`swiss-mixed.js`）が無いので、文字の幅は未検証（UNVERIFIED）と書いて渡す | 21.9 KB（20,728 字） |
+| [`head.html`](head.html) | フォントの link＋CSS＋混植の補正＋JS。`<head>` に丸ごと貼る。文字の幅まで Article Editor と同じ | 336.5 KB（340,556 字） |
+| [`head-lite.html`](head-lite.html) | 貼る用の軽い版：フォント＋CSS＋文字の計算（swiss-type）だけ。チャットの AI はこれを貼る。混植の補正（`swiss-mixed.js`）が無いので、文字の幅は未検証（UNVERIFIED）と書いて渡す | 22.7 KB（21,417 字） |
 | [`table-fit.html`](table-fit.html) | 表の折り返し。表のあるページだけ `head-lite.html` の後に足す（`figures.html` も一緒に） | 13.0 KB（13,133 字） |
 | [`figures.html`](figures.html) | 図・表・コードの幅の計算。`figure`・表・`pre` のあるページだけ足す | 4.4 KB（4,096 字） |
-| [`swiss-default.css`](swiss-default.css) | 土台の CSS | 18.8 KB |
+| [`swiss-default.css`](swiss-default.css) | 土台の CSS | 19.6 KB |
 | [`swiss-default.js`](swiss-default.js) | 画面幅からの文字の計算・図の幅・表・縦の吸着。本文ができてから走る | 21.3 KB |
 | [`swiss-mixed.js`](swiss-mixed.js) | 混植の字間と大きさの補正（欧文と仮名のフォント入り）。文字の幅を Article Editor と同じにする | 294.9 KB |
 | [`swiss-elements.css`](swiss-elements.css) | フォーム・ボタン・進み具合・ダイアログの見た目。使うページだけ `swiss-default.css` の後に足す | 9.0 KB |

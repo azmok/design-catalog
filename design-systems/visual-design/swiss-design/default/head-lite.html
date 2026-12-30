@@ -10,7 +10,8 @@
    COLOUR white paper, near-black ink, Deep Sea Green #075056 (band, links), Blaze Orange #FF5B04 (one mark: circle, active TOC, focus); night = black paper, teal-lightened green
    TYPE   Noto Sans JP for all running text, Inter Tight for Latin display and numerals; sizes 13 / 16 / 20 / 30 / display, line-heights 21 / 28 / 28 / 42 / round(1.05em)
    LAYOUT laptop: band (title 9 cols, poster 3), then rail 3 | text 6 | notes 3. tablet: text 8 with notes inline. phone: one column, 20px gutters */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1314);--ink:light-dark(#111,#eef1f1);--mute:light-dark(#5b6466,#9aa5a6);--hair:light-dark(#d5dada,#2b3335);--soft:light-dark(#f2f5f5,#161d1e);--gr:light-dark(#075056,#5fb3ae);--band:#075056;--or:#ff5b04;--B:28px;--b:14px;--G:28px;--pad:max(20px,4vw);--jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--lat:"Inter Tight","Noto Sans JP","Hiragino Sans",Arial,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--cols:12}
+/* --cw は1段の幅。記事の中の部品も、ページと同じ段の線（とその 1/2・1/4）に置く */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1314);--ink:light-dark(#111,#eef1f1);--mute:light-dark(#5b6466,#9aa5a6);--hair:light-dark(#d5dada,#2b3335);--soft:light-dark(#f2f5f5,#161d1e);--gr:light-dark(#075056,#5fb3ae);--band:#075056;--or:#ff5b04;--B:28px;--b:14px;--G:28px;--pad:max(20px,4vw);--jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--lat:"Inter Tight","Noto Sans JP","Hiragino Sans",Arial,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--cols:12;--cw:calc((min(1200px,100vw - 2*var(--pad)) - (var(--cols) - 1)*var(--G))/var(--cols))}
 @media(max-width:700px){:root{--cols:4;--G:16px}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,7 +43,7 @@ html{font-size:var(--fs,16px)}
 .poster{grid-column:10/-1;grid-row:2/4;align-self:stretch;min-height:280px}
 .poster svg{width:100%;height:100%;display:block}
 #hp-file{display:block;width:100%;font-size:12px;margin:0 0 8px}
-.hmeta{grid-column:1/10;display:flex;flex-wrap:wrap;gap:var(--b) calc(var(--G)*2);margin:0;font:500 var(--fz13)/21px var(--lat)}
+.hmeta{grid-column:1/10;display:grid;grid-template-columns:repeat(auto-fill,calc(2*var(--cw) + var(--G)));gap:var(--b) var(--G);margin:0;font:500 var(--fz13)/21px var(--lat)}
 .hmeta div{display:grid;grid-template-rows:auto auto;align-content:start;gap:0}
 .hmeta dt{opacity:.65}
 .hmeta dd{margin:0;font-weight:700;font-size:var(--fz14);color:#fff;font-variant-numeric:tabular-nums}
@@ -54,7 +55,7 @@ html{font-size:var(--fs,16px)}
 .rail h2{font:700 var(--fz13)/21px var(--lat);margin:0 0 var(--b);color:var(--mute);letter-spacing:0}
 .toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
 .toc li{counter-increment:t}
-.toc a{display:grid;grid-template-columns:2.2em 1fr;padding-block:7px;color:var(--mute);text-decoration:none;box-shadow:inset 0 1px 0 var(--hair)}
+.toc a{display:grid;grid-template-columns:calc(var(--cw)/2) 1fr;padding-block:7px;color:var(--mute);text-decoration:none;box-shadow:inset 0 1px 0 var(--hair)}
 .toc a::before{content:counter(t);font-variant-numeric:tabular-nums}
 .toc a:hover{color:var(--ink)}
 .toc a.on{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--or)}
@@ -66,6 +67,7 @@ html{font-size:var(--fs,16px)}
 .prose{grid-column:4/10}
 @media(max-width:1100px){.rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}.toc ol{columns:2;column-gap:var(--G)}.prose{grid-column:1/9}}
 @media(max-width:700px){.prose{grid-column:1/-1}.toc ol{columns:1}}
+@media(min-width:701px) and (max-width:1100px){.hmeta{grid-template-columns:repeat(auto-fill,calc(3*var(--cw) + 2*var(--G)))}.toc a{grid-template-columns:var(--cw) 1fr}}
 @media(min-width:701px) and (max-width:1100px){.rail,.prose{grid-column:3/11}}
 /* ===== layout：行長とメディアの幅 ===== */
 /* ---------- layout: text measure in em, media width in % of the window ---------- */
@@ -81,7 +83,8 @@ html{font-size:var(--fs,16px)}
 @media(min-width:1101px){.prose{grid-column:4/-1}
   .prose .note{width:calc((100% + var(--G))/3 - var(--G));margin:0 0 var(--b) var(--G)}}
 /* タブレット・スマホ: 目次と本文を --measure の幅で中央に（上限は画面の幅） */
-@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(var(--m)*var(--fs,16px));justify-self:stretch;margin-left:auto;margin-right:auto}}
+/* 幅は、--measure にいちばん近い偶数の段。中央に置いても両端が段の線に乗る */
+@media(max-width:1100px){.rail,.prose{grid-column:1/-1;width:100%;max-width:calc(round(nearest,calc(var(--m)*var(--fs,16px) + var(--G)),calc(2*(var(--cw) + var(--G)))) - var(--G));justify-self:stretch;margin-left:auto;margin-right:auto}}
 /* メディアの箱 */
 .prose :is(figure:not(:has(audio)),pre,.tbl){
   box-sizing:border-box;width:var(--mw,100%);max-width:none;margin-left:var(--mx,0px);margin-right:0;clear:right}
@@ -126,7 +129,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:4px;cursor:he
 q{quotes:"「" "」" "『" "』"}
 code,kbd,samp{font-family:var(--mono);font-size:.875em}
 code{background:var(--soft);padding:.1em .35em}
-kbd{display:inline-block;line-height:1.3;padding:0 .4em;border:1.5px solid var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+kbd{display:inline;line-height:1.3;padding:0 .4em;border:1.5px solid var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
 samp{color:var(--gr)}
 sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;font-family:var(--lat)}
 sup{top:-.55em}sub{bottom:-.25em}
@@ -140,7 +143,9 @@ hr{border:0;height:var(--B);margin:var(--B) 0;background:linear-gradient(var(--i
 .prose ul>li::marker,.spec ul>li::marker{content:"– "}
 .prose li>ul,.prose li>ol{margin-bottom:0}
 dl:not(.ui *){margin:0 0 var(--B)}
-.prose dl,.spec dl.def{display:grid;grid-template-columns:8em minmax(0,1fr);column-gap:var(--G)}
+.prose dl,.spec dl.def{display:grid;grid-template-columns:calc(2*var(--cw) + var(--G)) minmax(0,1fr);column-gap:var(--G)}
+@media(min-width:1101px){.spec dl.def{grid-template-columns:var(--cw) minmax(0,1fr)}}
+@media(max-width:700px){.prose dl,.spec dl.def{grid-template-columns:var(--cw) minmax(0,1fr)}}
 .prose dt,.spec dl.def dt{font-weight:700;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
 .prose dd,.spec dl.def dd{margin:0;box-shadow:inset 0 1px 0 var(--hair);padding-top:7px;padding-bottom:7px}
 blockquote{margin:var(--B) 0;padding:0 0 0 var(--G);box-shadow:inset 3px 0 0 var(--gr)}
