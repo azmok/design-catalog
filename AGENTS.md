@@ -12,7 +12,7 @@
 
 ## Studio と見本の編集（2026-12-29）
 
-設計時から Swiss の段組み・行送り・揃え位置を決める。基準は最新版 Editorial Studio。Design Catalog の Studio と Design Library は [共通の編集機能](plugins/editorial-controls/README.md) を既定で組み込む。その他のアプリ・HTML は組版を共通にし、編集機能の適用範囲が曖昧なら必ず実装前にあずまに聞く。テンプレートをコピーしただけで有効化を決めない。
+設計時から Swiss の段組み・行送り・揃え位置を決める。基準は最新版 Editorial Studio。Design Catalog の Studio と Design Library は [共通の編集機能](plugins/editorial-controls/README.md) を既定で組み込む。**新しいアプリは、1つの調整パネル（オプションパネル）に、罫線・部品の編集・状態の保存（JSON の書き出しと読み込み）をタブで最初から入れる**（あずま 2026-12-30。出発点に入っている。決まりは [あずまの既定](spec/ai/azuma-defaults.json) の `one-panel` と `state`）。前からあるアプリへ足すときは、範囲が曖昧なら実装前にあずまに聞く。
 
 ## 文章・デザインを作る前に
 
@@ -44,7 +44,7 @@
 - `data/` — カタログの項目（柱ごとのフォルダ）
 - `scripts/` — 検証スクリプト。`scripts/build_apps.py` はアプリの組み立ての道具（プラグインを埋める・Editorial Studio を作る。`--check` で組み立て忘れを止める）
 - `apps/` — 単体で動くアプリ（モジュール）：`article-editor`（記事エディターの正本）・`color-studio`（配色）・`editorial-studio`（統合版。`index.html` は生成物で手で直さない）。設計は `spec/ai/modular-apps.md`
-- `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`・`mixed-type`（共通の文字設定 `tokens.json` の正本）・`neu-kit`（ニューモーフィズムの色・影・部品・操作の絵の正本）・`movable-panel`（動かせて大きさも変えられるパネル。UI12）・`adjust-guide`（パネルの動かし方を指の絵で見せる案内。お客さん向けのページと Design Library）・`focus-view`（ダブルクリックで道具を隠す）・`page-nav`（段のタブ・目次・パンくず・関係の分かるページの動き。UI13）・`search-filter`（検索と絞り込み）・`picker`（選ぶ。7つまでタブ、8つ以上は検索つきの一覧）。アプリの `<script data-plugin="…">`（CSS は `<style data-plugin="…">`）の印へ `build_apps.py` が埋める
+- `plugins/` — 単体では起動しない部品：`poster-kit`・`texture-kit`・`table-fit`・`mixed-type`（共通の文字設定 `tokens.json` の正本）・`neu-kit`（ニューモーフィズムの色・影・部品・操作の絵の正本）・`movable-panel`（動かせて大きさも変えられるパネル。UI12）・`adjust-guide`（パネルの動かし方を指の絵で見せる案内。お客さん向けのページと Design Library）・`focus-view`（ダブルクリックで道具を隠す）・`page-nav`（段のタブ・目次・パンくず・関係の分かるページの動き。UI13）・`search-filter`（検索と絞り込み）・`state-json`（画面の状態をまるごと JSON で書き出す・読み込む）・`picker`（選ぶ。7つまでタブ、8つ以上は検索つきの一覧）。アプリの `<script data-plugin="…">`（CSS は `<style data-plugin="…">`）の印へ `build_apps.py` が埋める
 - `templates/` — ページの型：`neu-swiss-app`（新しいアプリの出発点）・`neu-swiss-pages`（何ページもある HTML の出発点）・`intelligent-report`・`type-grid-lab`
 - `prompts/` — チャットのクラやんが書いた、Claude Code 向けの作業の指示
 

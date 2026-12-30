@@ -255,8 +255,8 @@ class Page:
         colors = {c['id']: c for c in json.loads(self.src(SD + 'tokens.json'))['color']['palettes']}
         me = self.path.removeprefix(HUMAN + '/')
         fonts = re.search(r'<link rel="preconnect".*?display=swap"[^>]*>', self.src(SD + 'head.html'), re.S)[0]
-        sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', PN + 'page-nav.css', AG + 'adjust-guide.css', NK + 'soft.css', NK + 'relief.css', *[c for c in css if not c.startswith(SD)]]
-        scripts = [SD + 'swiss-mixed.js', SD + 'swiss-default.js', NK + 'neu-kit.js', NK + 'soft.js', NK + 'relief.js', NK + 'tabs.js', MP + 'movable-panel.js', AG + 'adjust-guide.js', FV + 'focus-view.js', PN + 'page-nav.js', *js, f'{HUMAN}/assets/library.js']
+        sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', PN + 'page-nav.css', AG + 'adjust-guide.css', NK + 'tabs.css', 'plugins/state-json/state-json.css', NK + 'soft.css', NK + 'relief.css', *[c for c in css if not c.startswith(SD)]]
+        scripts = [SD + 'swiss-mixed.js', SD + 'swiss-default.js', NK + 'neu-kit.js', NK + 'soft.js', NK + 'relief.js', NK + 'tabs.js', 'plugins/state-json/state-json.js', MP + 'movable-panel.js', AG + 'adjust-guide.js', FV + 'focus-view.js', PN + 'page-nav.js', *js, f'{HUMAN}/assets/library.js']
         nav = ''.join(self.a(f'{HUMAN}/{p}', n, **{'class': 'neu-btn'}, **({'aria_current': 'page' if p == me else 'true'} if p == here else {})) for p, n in TABS)
         secs = '<i aria-hidden="true"></i>' + ''.join(f'<a href="#{i}">{esc(n)}</a>' for i, n in toc)
         # いまの場所：入口 › 段。今のページの名前は題にあるので書かない
@@ -268,13 +268,12 @@ class Page:
                 + opts('link', 'リンクの彫り', [('pale', '淡い'), ('', 'ふつう'), ('dark', '濃い')], 'data-view')
                 + '<p class="neu-label lib-mode" data-mode aria-live="polite"></p><label class="lib-knob"><span class="neu-label">枠の色</span><input type="color" name="line" value="#c0ffb8"></label>'
                 + ''.join(f'<label class="lib-knob"><span class="neu-label">{n}</span><input class="neu-range" type="range" name="{k}" min="0" max="{m}" step="{st}" value="{v}"><b data-out="{k}"></b></label>' for k, n, m, st, v in (('lineW', '枠の太さ', .5, .01, .3), ('lineA', '枠の濃さ', 100, 1, 100), ('shade', '影：黒→色', 100, 1, 0), ('edge', '縁の光', 100, 1, 100), ('blur', '光の広がり', 24, .5, 0)))
-                + '<div class="neu-row"><button type="button" class="neu-btn" data-icon="reset" aria-label="この明るさの塗りを既定に戻す"></button><button type="button" class="neu-btn" data-icon="copy" title="いまの設定を JSON で写す">JSON</button><output class="neu-label" data-said></output></div>'
-                + '<textarea class="neu-input" readonly hidden rows="8" spellcheck="false" aria-label="いまの設定の JSON"></textarea></div>')
+                + '<div class="neu-row"><button type="button" class="neu-btn" data-icon="reset" aria-label="この明るさの塗りを既定に戻す"></button></div></div>')
         theme = '<div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div>'
         looks = (theme + opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
                  + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view'))
         # 調整パネルは1つ。設定の種類はタブで分ける（あずま 2026-12-30）。罫線と部品の中身は plugins/editorial-controls/editor.js が入れる
-        kinds = [('look', '見た目', looks, ''), ('link', 'リンク', tune, ''), ('grid', '罫線', '', ' data-editorial-slot="grid"'), ('parts', '部品', '', ' data-editorial-slot="parts"')]
+        kinds = [('look', '見た目', looks, ''), ('link', 'リンク', tune, ''), ('grid', '罫線', '', ' data-editorial-slot="grid"'), ('parts', '部品', '', ' data-editorial-slot="parts"'), ('state', '保存', '', '')]
         on = lambda i: 'true' if i == 'look' else 'false'
         panel = ('<div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="library-view">'
                  + ''.join(f'<button type="button" class="neu-btn" role="tab" id="vt-{i}" aria-controls="vp-{i}" aria-selected="{on(i)}"{"" if i == "look" else TABOFF}>{n}</button>' for i, n, _, _ in kinds) + '</div>'

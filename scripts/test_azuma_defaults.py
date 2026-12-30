@@ -55,5 +55,12 @@ for p in ('templates/neu-swiss-app/index.html', 'apps/typography-studio/index.ht
         ok(f'{p}: 絵 {icon and icon[1]} が neu-kit に無い', not icon or icon[1] in icons)
         ok(f'{p}: 名前の無いボタン {attrs[:60]}', re.sub(r'<[^>]+>', '', inner).strip() or 'aria-label=' in attrs)
 
+# 出発点に、調整パネルのタブ・罫線・部品・保存が入っていて、罫線は初めはオフ（あずま 2026-12-30）
+for p in ('templates/neu-swiss-app/index.html', *(f.relative_to(ROOT).as_posix() for f in sorted((ROOT / 'templates/neu-swiss-pages').rglob('*.html')))):
+    html = re.sub(r'<style\b.*?</style>', '', read(p), flags=re.S)
+    for what, want in (('タブ', 'data-neu-tabs='), ('罫線', 'data-editorial-slot="grid"'), ('部品', 'data-editorial-slot="parts"'), ('保存', 'id="sp-state"'), ('state-json', 'state-json'), ('組版の道具', 'data-dc-editor')):
+        ok(f'{p}: 調整パネルに{what}が無い', want in html)
+ok('罫線の初期値がオンになっている', 'lines:false' in read('plugins/editorial-controls/editor.js'))
+
 print('\n'.join(fails) if fails else 'あずまの既定：OK')
 sys.exit(bool(fails))

@@ -10,7 +10,7 @@
 | `shadow.css` | 紙面の影の3段（`--sh-1`〜`--sh-3`） | 正本 |
 | `parts.css` | アプリの骨組み（`neu-app`・`neu-bar`・`neu-work`・`neu-panel`）と部品（`neu-btn`・`neu-opts`・`neu-input`・`neu-field`・`neu-select`・`neu-sheet`・`neu-card`・`neu-dialog`） | 正本 |
 | `soft.css`・`soft.js` | 柔らかい版（`<html data-neu="soft">` のときだけ）。丸い出っ張り、へこんだ溝の中を動くつまみ、アクセントで塗ったオン。`parts.css` のあとに読む。**いまは Design Library だけ**（DC#018。ほかのアプリの既定は変えていない） | 正本 |
-| `tabs.js` | パネルの中のタブ（`data-neu-tabs`）。設定の種類が多いとき、箱を増やさずに分ける（クラやん claude-chat 2026-12-30） | 正本 |
+| `tabs.js`・`tabs.css` | パネルの中のタブ（`data-neu-tabs`）。設定の種類が多いとき、箱を増やさずに分ける（クラやん claude-chat 2026-12-30） | 正本 |
 | `relief.css`・`relief.js` | 凹凸の文字とリンク：型押し `.neu-press`・浮き `.neu-raised`・へこみ `.neu-sunk`・見出し用のインク `.neu-ink`・彫ったリンク `a.neu-link`・紙の目 `--rl-grain`（クラやん claude-chat 2026-12-29）。JS は型押し・へこみの文字と、リンクが使う | 正本 |
 | `neu-kit.js` | 操作の絵（`data-icon`）と、設定パネルの開閉（`data-neu-panel`） | 正本 |
 

@@ -552,8 +552,12 @@ def kinds(_):
         t.p.keyboard.press('ArrowRight')
         t.ok('', '矢印キーで次のタブへ移らない', t.p.locator('#vp-link').is_visible() and not t.p.locator('#vp-look').is_visible())
         t.p.locator('#vt-grid').click()
+        line = lambda v: t.p.wait_for_function(f"getComputedStyle(document.querySelector('[data-dc-guide]')).opacity{v}'0'")  # 線は次の描画で変わる
+        line('===')  # 初めはオフ
+        t.p.locator('[data-ed=lines] [value=true]').click()
+        line('!==')
         t.p.locator('[data-ed=lines] [value=false]').click()
-        t.p.wait_for_function("getComputedStyle(document.querySelector('[data-dc-guide]')).opacity==='0'")  # 線は次の描画で消える
+        line('===')
         for page in ('elements/index.html', 'components/actions.html', 'index.html'):
             t.p.goto((HUMAN / page).as_uri())
             t.p.wait_for_function("document.querySelector('[data-dc-guide]')?.style.position")
@@ -569,6 +573,27 @@ def kinds(_):
         size.fill('23')
         size.blur()
         t.p.wait_for_function("getComputedStyle(document.querySelector('main h2')).fontSize==='23px'")
+        # 保存：書き出す → 全部を初期値に → 読み込むと、同じ状態に戻る。違う JSON は断る
+        t.p.locator('#vt-grid').click()
+        t.p.locator('[data-ed=lines] [value=true]').click()
+        t.p.locator('#vt-state').click()
+        with t.p.expect_download() as got:
+            t.p.locator('[data-do=save]').click()
+        text = Path(got.value.path()).read_text(encoding='utf-8')
+        look = "[getComputedStyle(document.querySelector('main h2')).fontSize,getComputedStyle(document.querySelector('[data-dc-guide]')).opacity]"
+        was = t.p.evaluate(look)
+        said = lambda m: t.p.wait_for_function("m=>document.querySelector('.sj output')?.textContent===m", arg=m)
+        t.p.locator('[data-do=clear]').click()
+        said('全部を初期値にした')
+        t.ok('', '初期値に戻らない', t.p.evaluate(look)[1] == '0' and t.p.evaluate(look)[0] != '23px')
+        t.p.locator('.sj textarea').fill('{"type":"ほか","settings":{}}')
+        t.p.locator('[data-do=paste]').click()
+        said('この画面の設定ではない')
+        t.p.locator('.sj textarea').fill(text)
+        t.p.locator('[data-do=paste]').click()
+        said('読み込んだ')
+        line('!==')
+        t.ok('', f'読み込んでも同じ状態に戻らない {was}', t.p.evaluate(look) == was)
         bad += t.close()
         b.close()
     return bad
@@ -584,16 +609,19 @@ def templates(size):
             if e['level'] == 'template':
                 t = Tab(b, size, url=(ROOT / e['link']).as_uri(), page=e['link'])
                 if e['id'] == 'template.neu-swiss-app':
-                    t.p.locator('dc-editorial #toggle').click(timeout=5000)
-                    t.p.locator('dc-editorial #pick').click(timeout=5000)
+                    if not t.p.locator('[data-neu-tabs]').is_visible():
+                        t.p.locator('[data-neu-panel=settings]').click(timeout=5000)
+                    t.ok(e['id'], '罫線が初めからオン', t.p.evaluate("getComputedStyle(document.querySelector('[data-dc-guide]')).opacity") == '0')
+                    t.p.locator('#st-parts').click(timeout=5000)
+                    t.p.locator('[data-ed=pick]').click(timeout=5000)
                     target = t.p.locator('main h2').first
                     target.click(timeout=5000)
-                    field = t.p.locator('dc-editorial [id="font-size"]')
+                    field = t.p.locator('[data-ed="font-size"]')
                     before = target.evaluate('e=>getComputedStyle(e).fontSize')
                     field.fill('23')
                     field.blur()
                     t.p.wait_for_function("getComputedStyle(document.querySelector('main h2')).fontSize==='23px'", timeout=5000)
-                    t.p.locator('dc-editorial #undo').click()
+                    t.p.locator('[data-ed=undo]').click()
                     t.p.wait_for_function("v=>getComputedStyle(document.querySelector('main h2')).fontSize===v", arg=before, timeout=5000)
                 over = t.p.evaluate('document.documentElement.scrollWidth-innerWidth')
                 t.ok(e['id'], f'横に {over}px はみ出す', over <= 0)
