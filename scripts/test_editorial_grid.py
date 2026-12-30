@@ -521,6 +521,66 @@ def lines(browser, app, w, h, scale):
     a.done()
 
 
+def focus(browser, app, w, h, scale):
+    """2回タップで中身だけにする（UI12）：行の箱と文字の基準線も消え、戻すと文字の上に戻る。中身だけの間にスクロールしても同じ"""
+    a = App(browser, app, w, h, saved=None, scale=scale, touch=True)
+    a.name += ' 中身だけ'
+    ev, wait = a.ev, a.page.wait_for_timeout
+
+    def tap():
+        for _ in range(2):
+            a.page.touchscreen.tap(w * .3, h * .62)
+        wait(700)
+        a.rest()
+
+    def go(y):
+        ev("y=>scrollTo({top:y,behavior:'instant'})", y)
+        wait(400)
+        a.rest()
+
+    hidden = lambda: ev("document.documentElement.classList.contains('chrome-hidden')")
+    # 題の場所（スクロールも含む）。吸着の測り直しで、戻したときにページが跳ねない
+    pos = lambda: ev("[scrollY,document.querySelector('.hero h1').getBoundingClientRect().top]")
+
+    def look():
+        # 題とリードのまわりだけ。道具のボタンは、押した後の描き直しで 1〜2 画素違うことがある
+        y = a.f.frame_element().bounding_box()['y'] if a.f != a.page.main_frame else 0
+        return a.page.screenshot(clip=dict(x=0, y=round(y + pos()[1]) - 8, width=round(w * .7), height=round(h * .3)))
+
+    go(0)
+    start = pos()
+    tap()
+    assert hidden()
+    clean = look()
+    tap()
+    assert pos() == start, (start, pos())
+    a.click('rh-line')
+    a.click('rh-baseline')
+    wait(400)   # ここでスクロールすると描き直しが走り、ずれが隠れる。戻したままの位置で比べる
+    shown = look()
+    bad = []
+    tap()
+    assert hidden()
+    if look() != clean:
+        bad.append('枠が残る')
+    if SHOTS:
+        a.shot(f'focus-{w}')
+    tap()
+    assert not hidden()
+    if look() != shown:
+        bad.append('戻すとずれる')
+    tap()
+    go(700)
+    go(0)
+    if look() != clean:
+        bad.append('スクロールすると枠が出る')
+    tap()
+    if look() != shown:
+        bad.append('スクロールしてから戻すとずれる')
+    assert not bad, bad
+    a.done()
+
+
 def migration(browser, app):
     """お気に入りは保存した揃えに戻る。吸着を切った保存・固定の間隔は、そのまま"""
     old = dict(REPORTED, pg={**REPORTED['pg'], 'a': 35})
@@ -577,6 +637,12 @@ if __name__ == '__main__':
                     a.done()
                 except Exception:   # 残りの画面も最後まで確かめてから落とす
                     failed.append(f'{app} {w}x{h}')
+                    traceback.print_exc()
+            for w, h, scale in [(390, 844, 3), (820, 1180, 2)]:
+                try:
+                    focus(browser, app, w, h, scale)
+                except Exception:
+                    failed.append(f'{app} focus {w}')
                     traceback.print_exc()
             try:
                 migration(browser, app)
