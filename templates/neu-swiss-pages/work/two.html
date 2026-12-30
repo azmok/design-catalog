@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="../../../plugins/neu-kit/parts.css">
 <link rel="stylesheet" href="../../../plugins/movable-panel/movable-panel.css">
 <link rel="stylesheet" href="../../../plugins/focus-view/focus-view.css">
+<link rel="stylesheet" href="../../../plugins/neu-kit/tabs.css">
+<link rel="stylesheet" href="../../../plugins/state-json/state-json.css">
 <link rel="stylesheet" href="../../../plugins/page-nav/page-nav.css">
 <link rel="stylesheet" href="../site.css">
 <link rel="expect" href="#end" blocking="render">
@@ -19,6 +21,8 @@
 <script src="../site-view.js"></script>
 <script defer src="../../../plugins/neu-kit/neu-kit.js"></script>
 <script defer src="../../../plugins/movable-panel/movable-panel.js"></script>
+<script defer src="../../../plugins/neu-kit/tabs.js"></script>
+<script defer src="../../../plugins/state-json/state-json.js"></script>
 <script defer src="../../../plugins/focus-view/focus-view.js"></script>
 <script defer src="../../../plugins/page-nav/page-nav.js"></script>
 <script defer src="../site.js"></script>
@@ -26,9 +30,13 @@
 <body class="neu-app">
 <header class="neu-app pn-bar" data-focus-hide><div class="pn-tabs"><nav aria-label="段"><a class="neu-btn" href="../index.html">入口</a><a class="neu-btn" href="../work/index.html" aria-current="true">作品</a><a class="neu-btn" href="../notes/index.html">記録</a></nav><button type="button" class="neu-btn" id="set" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div>
 <nav class="pn-toc" aria-label="このページの目次"><i aria-hidden="true"></i><a href="#what">何か</a><a href="#why">なぜ</a></nav></header>
-<aside class="neu-panel site-panel" id="view" aria-label="調整パネル" data-movable="site-view" data-focus-hide hidden>
-<fieldset class="neu-opts" data-view="palette"><legend class="neu-label">配色</legend><button type="button" class="neu-btn" value="riso-federal">Riso Federal</button><button type="button" class="neu-btn" value="teal-fluoro">Teal Fluoro</button><button type="button" class="neu-btn" value="emerald-coral">Emerald Coral</button><button type="button" class="neu-btn" value="bordeaux-cornflower">Bordeaux Cornflower</button><button type="button" class="neu-btn" value="mono-bleu">Mono Bleu</button><button type="button" class="neu-btn" value="editorial">Editorial</button></fieldset>
-<fieldset class="neu-opts" data-view="theme"><legend class="neu-label">明るさ</legend><button type="button" class="neu-btn" value="">端末</button><button type="button" class="neu-btn" value="light">明るい</button><button type="button" class="neu-btn" value="dark">暗い</button></fieldset>
+<aside class="neu-panel site-panel" id="view" aria-label="調整パネル" data-movable="site-view" data-editorial="site-view" data-focus-hide hidden>
+<div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="site-view"><button type="button" class="neu-btn" role="tab" id="st-look" aria-controls="sp-look" aria-selected="true">見た目</button><button type="button" class="neu-btn" role="tab" id="st-grid" aria-controls="sp-grid" aria-selected="false" tabindex="-1">罫線</button><button type="button" class="neu-btn" role="tab" id="st-parts" aria-controls="sp-parts" aria-selected="false" tabindex="-1">部品</button><button type="button" class="neu-btn" role="tab" id="st-state" aria-controls="sp-state" aria-selected="false" tabindex="-1">保存</button></div>
+<div role="tabpanel" id="sp-look" aria-labelledby="st-look"><fieldset class="neu-opts" data-view="palette"><legend class="neu-label">配色</legend><button type="button" class="neu-btn" value="riso-federal">Riso Federal</button><button type="button" class="neu-btn" value="teal-fluoro">Teal Fluoro</button><button type="button" class="neu-btn" value="emerald-coral">Emerald Coral</button><button type="button" class="neu-btn" value="bordeaux-cornflower">Bordeaux Cornflower</button><button type="button" class="neu-btn" value="mono-bleu">Mono Bleu</button><button type="button" class="neu-btn" value="editorial">Editorial</button></fieldset>
+<fieldset class="neu-opts" data-view="theme"><legend class="neu-label">明るさ</legend><button type="button" class="neu-btn" value="">端末</button><button type="button" class="neu-btn" value="light">明るい</button><button type="button" class="neu-btn" value="dark">暗い</button></fieldset></div>
+<div role="tabpanel" id="sp-grid" aria-labelledby="st-grid" data-editorial-slot="grid" hidden></div>
+<div role="tabpanel" id="sp-parts" aria-labelledby="st-parts" data-editorial-slot="parts" hidden></div>
+<div role="tabpanel" id="sp-state" aria-labelledby="st-state" hidden></div>
 </aside>
 <main class="neu-sheet site-page">
 <nav class="pn-crumb" aria-label="いまの場所"><a href="../index.html">入口</a><span aria-hidden="true">›</span><a href="../work/index.html">作品</a><span aria-hidden="true">›</span></nav>
@@ -37,4 +45,4 @@
 <section id="what"><h2>何か</h2><p>ここに中身を書く。</p></section>
 <section id="why"><h2>なぜ</h2><p>ここに理由を書く。</p></section>
 </main><footer id="end"></footer>
-</body></html>
+<script data-dc-editor src="../../../plugins/editorial-controls/editor.js"></script></body></html>

@@ -20,7 +20,10 @@ show();mq.addEventListener('change',show);
 const save=()=>{show();try{localStorage.setItem('library-view',JSON.stringify(view))}catch{}};
 window.LibraryView={mode,show,get:k=>TUNE.includes(k)?view.tune[mode()][k]:k==='motion'?view.motion||'on':view[k],
   set(k,v){if(TUNE.includes(k))view.tune[mode()][k]=v;else view[k]=v;save()},
-  /* いまの設定を、そのまま渡せる形にする。null＝既定のまま */
+  /* 前の形の JSON（リンクのタブの「JSON」で写した物）を、今の覚え方に直す */
+  adopt(d){if(d.type!=='design-library-preset'||!d.link)return null;const t=v=>v==null?'':String(v),one=(o={})=>({line:t(o?.color??o?.fill),lineA:d.version>1?t(o?.opacity):'',lineW:t(o?.width),shade:t(o?.shade),edge:t(o?.edge),blur:t(o?.blur)});
+    return{palette:t(d.palette),size:t(d.size),motion:t(d.motion),link:t(d.link.strength),tune:{light:one(d.link.light),dark:one(d.link.dark)}}},
+  /* いまの設定を、読んで分かる形にする。null＝既定のまま */
   preset(){const n=v=>v===''||v==null?null:+v,s=v=>v||null;return{type:'design-library-preset',version:2,palette:s(view.palette),size:s(view.size),motion:s(view.motion),theme:mode(),
     link:{strength:s(view.link),...Object.fromEntries(['light','dark'].map(m=>[m,{color:s(view.tune[m].line),opacity:n(view.tune[m].lineA),width:n(view.tune[m].lineW),shade:n(view.tune[m].shade),edge:n(view.tune[m].edge),blur:n(view.tune[m].blur)}]))}}}};
 /* 設定を変えたまま戻ってきたとき（ブラウザが前のページを取っておいたとき） */

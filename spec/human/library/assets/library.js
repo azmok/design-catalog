@@ -28,10 +28,14 @@ if(tune){const el=n=>tune.querySelector(`[name="${n}"]`),line=el('line'),names=[
   const show=()=>{line.value=LibraryView.get('line')||getComputedStyle(root).getPropertyValue('--rl-line').trim();for(const n of names){const v=LibraryView.get(n);el(n).value=v===''?base(n):v;tune.querySelector(`[data-out=${n}]`).textContent=(n==='lineW'?(+el(n).value).toFixed(2):el(n).value)+unit[n]}tune.querySelector('[data-mode]').textContent=LibraryView.mode()==='dark'?'ダークの値':'ライトの値'};
   tune.addEventListener('input',e=>{const n=e.target.name;if(!n)return;LibraryView.set(n,n==='blur'&&!+e.target.value?'':e.target.value);show()});
   tune.querySelector('[data-icon=reset]').addEventListener('click',()=>{for(const n of ['line',...names])LibraryView.set(n,'');setTimeout(show,200)});
-  /* いまの設定を JSON で写す。写せない環境では、選んだ状態で見せる */
-  const box=tune.querySelector('textarea'),said=tune.querySelector('[data-said]');
-  tune.querySelector('[data-icon=copy]').addEventListener('click',async()=>{const t=JSON.stringify(LibraryView.preset(),null,1);box.value=t;box.hidden=false;let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false;box.focus();box.select()}
-    said.textContent=ok?'JSON を写した':'下を写す';setTimeout(()=>said.textContent='',4000)});
   document.getElementById('view-open')?.addEventListener('click',show);theme?.addEventListener('click',()=>setTimeout(show,200));mq.addEventListener('change',()=>setTimeout(show,200));view.addEventListener('change',()=>setTimeout(show,200));show()}
+/* 状態をまるごと JSON に（あずま 2026-12-30 15:12）。覚える設定を足したら、ここにも名前を足す */
+const store=document.getElementById('vp-state'),home=new URL(window.PAGE_NAV?.root||'./',location.href).pathname;
+if(store)StateJSON.attach(store,{type:'design-library-state',version:1,file:'design-library-state',root:home,list:PAGE_NAV.pages,
+  keys:['library-view','library-theme','movable-panel:'+view.dataset.movable,'neu-tabs:library-view'],
+  editorial:'library',
+  now:()=>({...LibraryView.preset(),type:undefined,version:undefined,tab:document.querySelector('[data-neu-tabs] [aria-selected=true]')?.textContent}),
+  adopt:d=>{const v=LibraryView.adopt(d);return v&&{type:'design-library-state',version:1,settings:{...StateJSON.make({keys:['library-theme'],editorial:'library'}).read().settings,'library-view':v}}},
+  reveal(){if(view.hidden)opener.click();NeuTabs.open('vp-state')}});
 sync();
 })();

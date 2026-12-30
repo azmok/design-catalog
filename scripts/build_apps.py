@@ -28,6 +28,10 @@ PLUGIN_FILES = {
     'neu-kit': 'plugins/neu-kit/neu-kit.js',
     'neu-relief': 'plugins/neu-kit/relief.css',
     'neu-relief-js': 'plugins/neu-kit/relief.js',
+    'neu-tabs-css': 'plugins/neu-kit/tabs.css',
+    'neu-tabs': 'plugins/neu-kit/tabs.js',
+    'state-json-css': 'plugins/state-json/state-json.css',
+    'state-json': 'plugins/state-json/state-json.js',
     'zen-text': 'plugins/zen-text/zen-text.js',
     'mixed-type': 'plugins/mixed-type/mixed-type.js',
     'table-fit': 'plugins/table-fit/table-fit.js',
@@ -69,7 +73,7 @@ APPS = {
     'apps/article-editor/index.html': ['neu', 'mixed-type', 'zen-text', 'table-fit'],
     'apps/color-studio/index.html': ['neu', 'texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
     'apps/typography-studio/index.html': ['neu', 'neu-shadow', 'neu-parts', 'neu-kit', 'search-filter', 'picker-css', 'picker', 'typography-kit'],
-    'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'data-swiss-chosen'],
+    'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json', 'data-swiss-chosen'],
     'spec/human/azuma-defaults.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'data-azuma-defaults', 'data-swiss-chosen'],
     'apps/website-studio/index.html': ['color-core', 'color-engine', 'data-swiss-model', 'data-type-tokens', 'data-noe-indigo', 'data-noe-duo', 'motif-kit'],
 }
@@ -197,6 +201,7 @@ def editor_tools(out):
     targets = {'templates/neu-swiss-app/index.html'}
     import glob
     targets.update(glob.glob('apps/*-studio/index.html'))
+    targets.update(glob.glob('templates/neu-swiss-pages/**/*.html', recursive=True))
     targets.update(p for p in out if p.startswith('spec/human/library/') and p.endswith('.html'))
     for path in sorted(targets):
         path = path.replace(os.sep, '/')

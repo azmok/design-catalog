@@ -1,0 +1,3 @@
+/* 画面の状態を JSON にする部品（state-json.js）の並び。見た目は Neu Kit */
+.sj>p{margin:0 0 12px}.sj>.neu-row{margin-bottom:12px}.sj>label{display:block;margin:20px 0 10px}
+.sj textarea{display:block;width:100%;margin-top:8px;font:400 13px/20px ui-monospace,monospace;resize:vertical}.sj>output{display:block;margin-bottom:12px;color:var(--neu-acc);font-weight:700}.sj>output:empty{display:none}.sj [hidden]{display:none}

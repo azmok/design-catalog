@@ -19,7 +19,7 @@ if (dock) {
   + opts('div','1行の分割',[2,4,8].map(n=>[n,n])) + opts('snap','文字を罫線に揃える',onoff)
   + opts('role','揃え方を変える文字',['p','h1','h2','h3','h4','h5','h6'].map(t=>[t,t==='p'?'本文':t.toUpperCase()])) + opts('mode','その文字だけ',[['','上と同じ'],['on','揃える'],['off','揃えない']]);
  dock.querySelector('[data-editorial-slot=parts]').innerHTML = '<output class="neu-label" data-ed="status" aria-live="polite">「部品を選ぶ」を押してから、画面の部品を押す</output>'
-  + `<div class="neu-row">${btn('pick','edit','部品を選ぶ')}${btn('undo','undo','戻す')}</div><div data-ed="fields" hidden></div><div class="neu-row">${btn('reset','reset','初期値')}${btn('save','download','書き出す')}${script.dataset.studio==='none'?'':btn('open','expand','Editorial Studio')}</div>`;
+  + `<div class="neu-row">${btn('pick','edit','部品を選ぶ')}${btn('undo','undo','戻す')}</div><div data-ed="fields" hidden></div><div class="neu-row">${btn('reset','reset','初期値')}${script.dataset.studio==='none'?'':btn('open','expand','Editorial Studio')}</div>`;
 }
 ui.innerHTML = `<style>
 :host{all:initial;position:fixed;z-index:2147483600;bottom:max(16px,env(safe-area-inset-bottom));left:12px;color:#252531;font:14px/1.5 "Zen Kaku Gothic New",sans-serif}
@@ -49,22 +49,25 @@ const $ = id => dock?.querySelector(`[data-ed="${id}"]`) || ui.getElementById(id
 ui.querySelector('a').href = studioURL.href;
 const roles = ['p','h1','h2','h3','h4','h5','h6'];
 if (!dock) for (const tag of roles) $('role').add(new Option(tag==='p'?'本文':tag.toUpperCase(),tag));
-const defaults = () => ({lines:true,alpha:20,autoLeading:true,leading:28,div:4,snap:true,modes:{},styles:{}});
+const defaults = () => ({lines:false,alpha:20,autoLeading:true,leading:28,div:4,snap:true,modes:{},styles:{}});
 // One reading and one writing path for native controls and Neu Kit option groups.
 const put=(el,v)=>{if(el.localName==='fieldset'){for(const b of el.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===String(v)));el.dataset.value=v}else if(el.type==='checkbox')el.checked=v;else el.value=v};
 const get=el=>{const v=el.localName==='fieldset'?el.dataset.value:el.value;return el.type==='checkbox'?el.checked:v==='true'||v==='false'?v==='true':Number(v)};
-const key = 'dc.editorial.v1:'+location.pathname, sharedKey = scope && 'dc.editorial.grid.v1:'+scope;
+// A folder address and its index.html are the same page.
+const key = 'dc.editorial.v1:'+location.pathname.replace(/\/$/,'/index.html'), sharedKey = scope && 'dc.editorial.grid.v2:'+scope;
 const SHARED=['lines','alpha','autoLeading','leading','div','snap','modes'], grid=()=>Object.fromEntries(SHARED.map(k=>[k,state[k]]));
 let state = defaults(), selected, picking=false, raf=0;
-try { const saved=JSON.parse(localStorage.getItem(key)); if(saved?.styles && saved.modes) state={...state,...saved} } catch {}
+try { const saved=JSON.parse(localStorage.getItem(key)||localStorage.getItem('dc.editorial.v1:'+location.pathname)); if(saved?.styles && saved.modes) state={...state,...saved} } catch {}
 // Grid settings used to be saved per page, so turning lines off came back on the next page.
 function loadShared(){
  if(!sharedKey)return;
  try{
   const saved=JSON.parse(localStorage.getItem(sharedKey));
-  if(saved){for(const k of SHARED)if(k in saved)state[k]=saved[k];return}
-  const top=new URL(window.PAGE_NAV?.root||'./',location.href).pathname;
-  for(const k of Object.keys(localStorage))if(k.startsWith('dc.editorial.v1:'+top)&&JSON.parse(localStorage.getItem(k))?.lines===false)state.lines=false;
+  if(saved){for(const k of SHARED)if(typeof saved[k]===typeof state[k]&&saved[k]!==null)state[k]=saved[k];return}
+  // v1 recorded lines:true without anyone choosing it, so everything but lines carries over. Lines start off.
+  const old=JSON.parse(localStorage.getItem('dc.editorial.grid.v1:'+scope))||{};
+  for(const k of SHARED)if(k in old)state[k]=old[k];
+  state.lines=false;
  }catch{}
 }
 loadShared();
@@ -122,7 +125,7 @@ for(const [name,[title,min,max]] of Object.entries(props)){
 }
 function pick(on){picking=on;$('pick').setAttribute('aria-pressed',String(on));if(dock)document.documentElement.style.cursor=on?'crosshair':'';else $('pick').textContent=on?'選択を中止':'部品を選ぶ'}
 // The page panel opens and closes with its own button.
-const opener=dock?.id&&document.querySelector('[aria-controls="'+CSS.escape(dock.id)+'"]');
+const opener=dock?.id&&document.querySelector('[aria-controls="'+CSS.escape(dock.id)+'"],[data-neu-panel="'+CSS.escape(dock.id)+'"]');
 function reveal(open){if(!dock){$('panel').hidden=!open;return}if(dock.hidden===open)opener?.click();if(open)window.NeuTabs?.open(dock.querySelector('[data-editorial-slot=parts]').id)}
 function attach(d,id){
  if(!d?.body||docs.has(d)||!d.defaultView)return;
@@ -240,7 +243,7 @@ if(!dock){$('toggle').onclick=()=>panel($('panel').hidden);$('close').onclick=()
 $('pick').onclick=()=>{pick(!picking);if(picking)reveal(false)};
 $('undo').onclick=()=>{if(history.length){state=JSON.parse(history.pop());sync(true);schedule();requestAnimationFrame(renderFields)}};
 $('reset').onclick=()=>{change(()=>state=defaults());requestAnimationFrame(renderFields)};
-$('save').onclick=()=>{
+if($('save'))$('save').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
  a.download='editorial-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
