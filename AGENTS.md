@@ -16,6 +16,10 @@
 
 設計時から Swiss の段組み・行送り・揃え位置を決める。基準は最新版 Editorial Studio。Design Catalog の Studio と Design Library は [共通の編集機能](plugins/editorial-controls/README.md) を既定で組み込む。**新しいアプリは、1つの調整パネル（オプションパネル）に、罫線・部品の編集・状態の保存（JSON の書き出しと読み込み）をタブで最初から入れる**（あずま 2026-12-30。出発点に入っている。決まりは [あずまの既定](spec/ai/azuma-defaults.json) の `one-panel` と `state`）。前からあるアプリへ足すときは、範囲が曖昧なら実装前にあずまに聞く。
 
+## フラッグシップの品質・再発防止（2026-12-31）
+
+Design Library、最新 Editorial Studio Plus／Article Editor とそれらを基準に作る Studio、アプリ、HTML の設計・実装・レビュー前に [フラッグシップ品質・再発防止台帳](https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/flagship-quality/README.md)（ローカル：`../ai-brains/projects/design-catalog/flagship-quality/README.md`）を読む。既知の失敗を確認し、実画面での操作と全行・全要素の整列を測る。別 AI の指摘を修正し再検査したら、原因・修正・回帰テスト・未確認点・独立レビューの証拠を同じ台帳に追加する。既存のデフォルトと個別承認済み仕様を守る。
+
 ## 文章・デザインを作る前に
 
 [共通設計指針 5＋1](spec/ai/design-strategy.md) の「役割と参照先」と該当箇所を読み、読者・判断・情報の順序・視覚表現を確認する。操作があれば結果と回復経路も確認する。[人間向け要約](spec/human/gpt-design-principles.html) は説明用。進捗は共通工程で一度だけ数える。
