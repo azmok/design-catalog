@@ -103,7 +103,7 @@ body>.lib-hero hgroup{grid-column:1/8}
 .lib-state .tbl :is(caption,tr>:first-child){padding-left:0}.lib-state .tbl tr>:last-child{padding-right:0}
 /* 件数の表は5列だけ。表の道具が決める幅（1列144px〜）だと右が切れるので、箱の幅で等分する */
 .lib-state table{width:100%!important}.lib-state col{width:auto!important;min-width:0!important}
-@media(min-width:1101px){.lib-rail .pn-crumb>span:last-child{display:none}}
+.lib-rail .pn-crumb>span:last-child{display:none}
 .lib-group h3{margin:var(--B) 0 7px}
 .lib-list{list-style:none;margin:0!important;padding:0!important;max-width:none!important}
 .lib-find [hidden]{display:none!important}

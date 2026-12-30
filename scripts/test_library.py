@@ -624,6 +624,26 @@ def kinds(_):
         said('読み込んだ')
         line('!==')
         t.ok('', f'読み込んでも同じ状態に戻らない {was}', t.p.evaluate(look) == was)
+        # 縦の罫線と青塗りを出しても、描き直しが止まる（止まらないと、ページの動きが引っかかる。あずま 2026-12-31）
+        t.p.locator('#vt-grid').click()
+        for k in ('columns', 'units'):
+            t.p.locator(f'[data-ed={k}] [value=true]').click()
+        t.p.wait_for_timeout(1200)
+        n = t.p.evaluate("()=>new Promise(r=>{let n=0;const o=new MutationObserver(m=>n+=m.length);o.observe(document.querySelector('[data-dc-guide]'),{childList:true,attributes:true});setTimeout(()=>{o.disconnect();r(n)},500)})")
+        t.ok('', f'罫線の描き直しが止まらない（0.5秒に {n} 回）', n == 0)
+        # いちばん狭くしても、どのタブも横に送らずに読める
+        for w in (280, 320, 390, 1280):
+            t.p.set_viewport_size({'width': w, 'height': 800})
+            t.p.evaluate("()=>{const e=document.querySelector('#view .mp-name');for(let i=0;i<20;i++)e.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',shiftKey:true,bubbles:true}))}")
+            for tab in ('look', 'link', 'grid', 'parts', 'state'):
+                t.p.locator('#vt-' + tab).click()
+                over = t.p.evaluate("()=>{const b=document.querySelector('#view .mp-body'),r=document.querySelector('#view').getBoundingClientRect();return [b.scrollWidth-b.clientWidth,r.left>=0&&r.right<=innerWidth,Math.round(r.width)]}")
+                t.ok('', f'{w}px のパネル（{tab}）が横にはみ出す {over}', over[0] <= 0 and over[1] and over[2] == min(296, w - 16))
+        # 開いたときは、いちばん上から（組み直しで勝手に下がらない）
+        for page in ('components/actions.html', 'elements/text.html'):
+            t.p.goto((HUMAN / page).as_uri())
+            t.p.wait_for_timeout(900)
+            t.ok('', f'{page} を開くと勝手に下がる', t.p.evaluate('scrollY') == 0)
         bad += t.close()
         b.close()
     return bad
