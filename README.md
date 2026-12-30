@@ -6,6 +6,8 @@
 
 **[Design Library（要素・部品・構成の実物）](spec/human/library/index.html)** — AI は [読み方](spec/ai/library/README.md) から
 
+**[フラッグシップ品質・再発防止台帳](https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/flagship-quality/README.md)** — 確認項目、過去の不具合、独立クロスレビュー（AI Brains）。
+
 ## 進捗を見る
 
 - **[Layered Atlas — 階層・共同作業](../ai-brains/layered-atlas.html)** · [MD](../ai-brains/layered-atlas.md)
