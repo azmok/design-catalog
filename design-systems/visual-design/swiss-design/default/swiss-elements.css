@@ -29,6 +29,7 @@ button.b.pri{background:var(--ink);color:var(--bg)}
 button.b:hover{background:var(--gr);border-color:var(--gr);color:#fff}
 button.b:disabled{opacity:.35;cursor:not-allowed;background:transparent;color:var(--ink);border-color:var(--ink)}
 output{font:700 var(--fz16)/28px var(--lat);font-variant-numeric:tabular-nums;color:var(--gr)}
+label output{line-height:0}
 progress.p,meter{width:100%;height:14px;display:block;margin-top:7px}
 progress.p{appearance:none;-webkit-appearance:none;border:0;background:var(--soft);color:var(--gr)}
 progress.p::-webkit-progress-bar{background:var(--soft)}progress.p::-webkit-progress-value{background:var(--gr)}progress.p::-moz-progress-bar{background:var(--gr)}
