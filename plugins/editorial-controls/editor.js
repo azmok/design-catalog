@@ -9,12 +9,15 @@ host.setAttribute('data-focus-hide','');document.body.append(host);
 const ui = host.attachShadow({mode:'open'});
 // Docked: a page panel with [data-editorial="scope"] holds [data-editorial-slot=grid|parts]. No floating button, Neu Kit parts, grid settings shared by every page of the scope.
 const dock = document.querySelector('[data-editorial]'), scope = dock?.dataset.editorial;
+const library=scope==='library';
+const axes=library?['columns','units']:[];
 const opts = (id,name,list) => `<fieldset class="neu-opts" data-ed="${id}"><legend class="neu-label">${name}</legend>${list.map(([v,t])=>`<button type="button" class="neu-btn" value="${v}" aria-pressed="false">${t}</button>`).join('')}</fieldset>`;
 const onoff = [['true','オン'],['false','オフ']];
 const btn = (id,icon,text) => `<button type="button" class="neu-btn" data-ed="${id}" data-icon="${icon}">${text}</button>`;
 if (dock) {
  const css=document.createElement('style');css.textContent='.ed-knob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.ed-knob>*{width:100%}.ed-knob [type=color]{height:44px;padding:6px;cursor:pointer;-webkit-appearance:none;appearance:none}.ed-knob [type=color]::-webkit-color-swatch-wrapper{padding:0}.ed-knob [type=color]::-webkit-color-swatch{border:0;border-radius:999px}[data-ed=status]{display:block;margin-bottom:12px;overflow-wrap:anywhere}[data-editorial-slot]>.neu-opts{width:auto}[data-editorial-slot]>.neu-row{margin-bottom:16px}';document.head.append(css);
  dock.querySelector('[data-editorial-slot=grid]').innerHTML = opts('lines','横の罫線',onoff)
+  + (library?opts('columns','縦の罫線',onoff)+opts('units','列の青塗り',onoff):'')
   + '<label class="ed-knob"><span class="neu-label">濃さ</span><input class="neu-range" data-ed="alpha" type="range" min="0" max="100"></label><label class="ed-knob"><span class="neu-label">本文の行送り px</span><input class="neu-input" data-ed="leading" type="number" min="12" max="96" step=".5"></label>'
   + opts('div','1行の分割',[2,4,8].map(n=>[n,n])) + opts('snap','文字を罫線に揃える',onoff)
   + opts('role','揃え方を変える文字',['p','h1','h2','h3','h4','h5','h6'].map(t=>[t,t==='p'?'本文':t.toUpperCase()])) + opts('mode','その文字だけ',[['','上と同じ'],['on','揃える'],['off','揃えない']]);
@@ -49,13 +52,13 @@ const $ = id => dock?.querySelector(`[data-ed="${id}"]`) || ui.getElementById(id
 ui.querySelector('a').href = studioURL.href;
 const roles = ['p','h1','h2','h3','h4','h5','h6'];
 if (!dock) for (const tag of roles) $('role').add(new Option(tag==='p'?'本文':tag.toUpperCase(),tag));
-const defaults = () => ({lines:false,alpha:20,autoLeading:true,leading:28,div:4,snap:true,modes:{},styles:{}});
+const defaults = () => ({lines:false,columns:false,units:false,alpha:20,autoLeading:true,leading:28,div:4,snap:true,modes:{},styles:{}});
 // One reading and one writing path for native controls and Neu Kit option groups.
 const put=(el,v)=>{if(el.localName==='fieldset'){for(const b of el.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===String(v)));el.dataset.value=v}else if(el.type==='checkbox')el.checked=v;else el.value=v};
 const get=el=>{const v=el.localName==='fieldset'?el.dataset.value:el.value;return el.type==='checkbox'?el.checked:v==='true'||v==='false'?v==='true':Number(v)};
 // A folder address and its index.html are the same page.
 const key = 'dc.editorial.v1:'+location.pathname.replace(/\/$/,'/index.html'), sharedKey = scope && 'dc.editorial.grid.v2:'+scope;
-const SHARED=['lines','alpha','autoLeading','leading','div','snap','modes'], grid=()=>Object.fromEntries(SHARED.map(k=>[k,state[k]]));
+const SHARED=[...axes,'lines','alpha','autoLeading','leading','div','snap','modes'], grid=()=>Object.fromEntries(SHARED.map(k=>[k,state[k]]));
 let state = defaults(), selected, picking=false, raf=0;
 try { const saved=JSON.parse(localStorage.getItem(key)||localStorage.getItem('dc.editorial.v1:'+location.pathname)); if(saved?.styles && saved.modes) state={...state,...saved} } catch {}
 // Grid settings used to be saved per page, so turning lines off came back on the next page.
@@ -107,7 +110,7 @@ function change(fn){
 const role=()=>dock?$('role').dataset.value:$('role').value;
 if(dock)put($('role'),'p');
 function sync(write){
- for(const id of ['lines','alpha','leading','div','snap']) put($(id),state[id]);
+ for(const id of [...axes,'lines','alpha','leading','div','snap']) put($(id),state[id]);
  put($('mode'),state.modes[role()]||'');
  $('undo').disabled=!history.length;
  try{localStorage.setItem(key,JSON.stringify(state));if(sharedKey&&write)localStorage.setItem(sharedKey,JSON.stringify(grid()))}catch{$('status').textContent='この画面だけに反映。保存には書き出しを使用'}
@@ -180,12 +183,15 @@ function layout(d,{style,lines,id}){
  }
  style.textContent=rules.join('\n');
  const sample=d.querySelector('main .prose p:not([data-swiss-role]),main .sheet p,main p:not([data-swiss-role])');
- const bodyLine=sample && parseFloat(css(d,sample).lineHeight);
+ const sheet=library && d===document && d.querySelector('main.lib-art');
+ const zoom=sheet ? parseFloat(css(d,sheet).zoom)||1 : 1;
+ const bodyLine=sheet ? parseFloat(css(d,sheet).getPropertyValue('--B')) : sample && parseFloat(css(d,sample).lineHeight);
  const L=state.autoLeading && bodyLine>=12 && bodyLine<=96 ? bodyLine : state.leading;
  const step=stepFor(L);
  if(d===document && state.autoLeading && (dock?document:ui).activeElement!==$('leading'))$('leading').value=L;
  lines.hidden=false;
- lines.style.cssText='transition:none!important;position:absolute;inset:0 0 auto;pointer-events:none;z-index:'+(dock?19:2147483000)+';height:0;opacity:'+(state.lines?state.alpha/100:0);
+ if(sheet)lines.replaceChildren();
+ lines.style.cssText='transition:none!important;position:absolute;inset:0 0 auto;pointer-events:none;z-index:'+(dock?19:2147483000)+';height:0;opacity:'+((state.lines||sheet&&(state.columns||state.units))?state.alpha/100:0);
  const guides=new Map([[d.body,lines]]);
  for(const old of d.querySelectorAll('[data-dc-scroll-guide]'))old.remove();
  function guide(el){
@@ -203,7 +209,8 @@ function layout(d,{style,lines,id}){
  }
  const items=[];
  for(const el of d.querySelectorAll('h1,h2,h3,h4,h5,h6,p')){
-  if(!el.closest('main,article,[data-grid-content]') && !state.modes[el.localName])continue;
+  if(sheet && el.closest('.stage,.lib-artwork'))continue;
+  if(!(sheet && el.closest('body>.lib-hero')) && !el.closest('main,article,[data-grid-content]') && !state.modes[el.localName])continue;
   const mode=state.modes[el.localName];
   if(!(mode?mode==='on':state.snap)||el.closest('nav,button,dialog,aside,form,[contenteditable],[data-grid-ignore]')||!el.offsetHeight)continue;
   const cs=css(d,el);
@@ -213,7 +220,7 @@ function layout(d,{style,lines,id}){
   const requested=state.styles[id]?.[q]?.['line-height']?natural:el.localName==='p'?unit:natural;
   const height=Math.max(Math.ceil(parseFloat(cs.fontSize)/unit),Math.round(requested/unit),1)*unit;
   items.push({el,q,unit,pad:parseFloat(cs.paddingTop)||0});
-  if(!state.autoLeading || (!nativeSheet && el.closest('main .prose,main.sheet,[data-grid-content]')))rules.push(q+'{line-height:'+height+'px!important}');
+  if(sheet || !state.autoLeading || (!nativeSheet && el.closest('main .prose,main.sheet,[data-grid-content]')))rules.push(q+'{line-height:'+height+'px!important}');
  }
  style.textContent=rules.join('\n');
  for(const {el,q,unit,pad} of items){
@@ -221,21 +228,44 @@ function layout(d,{style,lines,id}){
   probe.style.cssText='all:initial!important;display:inline-block!important;width:0!important;height:0!important;vertical-align:baseline!important';
   el.prepend(probe);
   let y;try{y=probe.getBoundingClientRect().top-guide(el).getBoundingClientRect().top}finally{probe.remove()}
+  if(sheet)y/=zoom;
   const delta=(((-y)%unit)+unit)%unit;
+  if(sheet && el.closest('body>.lib-hero') && delta>.5 && unit-delta>.5){
+   // Padding would re-center the entire group and move the baseline again.
+   style.sheet?.insertRule(q+'{position:relative;top:'+(delta>unit/2?delta-unit:delta)+'px}',style.sheet.cssRules.length);
+   continue;
+  }
   if(delta>.5&&unit-delta>.5)style.sheet?.insertRule(q+'{padding-top:'+(pad+delta)+'px!important}',style.sheet.cssRules.length);
  }
  for(const [root,layer] of guides){
  layer.style.height=(root===d.body?Math.max(0,d.documentElement.scrollHeight-(layer.getBoundingClientRect().top+d.defaultView.scrollY)):root.scrollHeight)+'px';
- layer.style.background='linear-gradient(#37308e 1px,transparent 1px) 0 0/100% '+L+'px,linear-gradient(#37308e55 1px,transparent 1px) 0 0/100% '+step+'px';
+ if(sheet){
+   // Use the same column tracks and gutters as the page, including its size preference.
+   if(root===d.body && (state.columns||state.units)){
+    const cols=d.createElement('div');
+    cols.className='wrap g12';
+    cols.style.cssText='height:100%;zoom:'+zoom;
+    const count=Number(css(d,sheet).getPropertyValue('--cols'));
+    for(let i=0;i<count;i++){
+     const col=d.createElement('div');
+     if(state.columns)col.style.boxShadow='inset 1px 0 #1464ff,inset -1px 0 #1464ff';
+     if(state.units)col.style.background='rgba(41,121,255,.48)';
+     cols.append(col);
+    }
+    layer.append(cols);
+   }
+   const rule=(color,h)=>'repeating-linear-gradient(to bottom,'+color+' 0 1px,transparent 1px '+(h*zoom)+'px)';
+   layer.style.background=state.lines?rule('#2979ff',L)+','+rule('#2979ff66',step):'none';
+  }else layer.style.background='linear-gradient(#37308e 1px,transparent 1px) 0 0/100% '+L+'px,linear-gradient(#37308e55 1px,transparent 1px) 0 0/100% '+step+'px';
  }
 }
 
-for(const id of ['leading','alpha','div','snap','lines']){
+for(const id of [...axes,'leading','alpha','div','snap','lines']){
  const input=$(id);
  input.onchange=()=>{if(input.localName!=='fieldset'&&(!input.value||!input.checkValidity())){sync();return}
  change(()=>{if(id==='leading')state.autoLeading=false;state[id]=get(input)})};
 }
-$('alpha').oninput=()=>{if(state.lines)for(const {lines} of docs.values())lines.style.opacity=$('alpha').value/100};
+$('alpha').oninput=()=>{for(const [d,{lines}] of docs)if(state.lines||library&&d===document&&(state.columns||state.units))lines.style.opacity=$('alpha').value/100};
 $('mode').onchange=()=>change(()=>state.modes[role()]=dock?$('mode').dataset.value:$('mode').value);
 $('role').onchange=()=>sync();
 function panel(open){if(dock){if(!open)pick(false);return}$('panel').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open));if(!open)pick(false)}
@@ -286,6 +316,15 @@ $('apply').onclick=()=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open){panel(false);pick(false)}});
 attach(document,'page');sync();schedule();
 window.addEventListener('resize',schedule);
+if(library){
+ // Search hides groups without replacing nodes. Reflow after the Swiss section pass, too.
+ const filter=document.querySelector('.lib-find');
+ if(filter)new MutationObserver(schedule).observe(filter,{subtree:true,attributes:true,attributeFilter:['hidden']});
+ const sections=new MutationObserver(schedule);
+ for(const el of document.querySelectorAll('body>header,body>main,body>.lib-hero,.prose h2,.prose h3,.prose section>p,iframe.native'))
+  sections.observe(el,{attributes:true,attributeFilter:['style']});
+ window.addEventListener('load',schedule);
+}
 // page-moves.js asks for the final positions before it animates the page in.
 window.addEventListener('pn-settle',()=>draw());
 // Pages kept by the browser, or open in another tab, follow the shared grid.
