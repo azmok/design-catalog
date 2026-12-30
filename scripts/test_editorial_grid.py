@@ -178,6 +178,41 @@ def controls(a):
     a.field('rh-mode', 'auto')
 
 
+def everything_on_grid(a):
+    """本文だけでなく、表・注・数式・コード・リスト・目次・見本帳・フォーム・一覧・フッターの全部の行が横罫線に乗る（あずま 2026-12-30）"""
+    bad = a.ev("""()=>{const rs=getComputedStyle(document.documentElement),B=parseFloat(rs.getPropertyValue('--grid-step')),off=y=>{const r=((y+B/2)%B+B)%B-B/2;return r};
+      const mark=document.createElement('span');mark.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline;line-height:0;padding:0;margin:0;border:0';
+      const out=[];let n=0;const q='.toc a,.rail h2,.hmeta :is(dt,dd),.prose :is(p,li,dt,dd,td,th,caption,figcaption,summary,.note,pre,blockquote footer),#specimen :is(p,li,dt,dd,td,th,caption,label,legend),.related :is(h2,.rt),footer.foot :is(h3,li a,p)';
+      for(const e of document.querySelectorAll(q)){
+        if(!e.getClientRects().length||!e.textContent.trim()||e.closest('details:not([open])')&&!e.closest('summary')||e.querySelector('p,li,td,dt,input,legend')||e.querySelector('[style*=grid]')||/grid|flex/.test(getComputedStyle(e).display))continue;
+        e.prepend(mark);const d=off(mark.getBoundingClientRect().bottom+scrollY);mark.remove();n++;if(Math.abs(d)>.6)out.push([e.localName,e.className,e.textContent.trim().slice(0,16),+d.toFixed(2)])}
+      return {n,out}}""")
+    assert bad['n'] > 150, bad['n']
+    assert not bad['out'], bad['out'][:12]
+    # 列：一覧とフッターと表の列の頭が、段の線（表は 1/4 の線も）の上
+    edge = a.ev("""()=>{const rs=getComputedStyle(document.documentElement),n=+rs.getPropertyValue('--cols'),G=parseFloat(rs.getPropertyValue('--G')),w=document.querySelector('.wrap'),r=w.getBoundingClientRect(),c=getComputedStyle(w),x0=r.left+parseFloat(c.paddingLeft),cw=(r.width-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-(n-1)*G)/n,o=[];
+      const far=(x,k)=>{let m=1e9;for(let i=0;i<n;i++)for(let j=0;j<k;j++)m=Math.min(m,Math.abs(x-x0-i*(cw+G)-cw*j/k));return m};
+      for(const [q,k] of [['.cov li',innerWidth>1100?4:1],['footer.foot .journal-cols>*',1],['.hmeta>*',1]])for(const e of document.querySelectorAll(q)){const d=far(e.getBoundingClientRect().left,k);if(d>1)o.push([q,e.textContent.trim().slice(0,12),+d.toFixed(2)])}
+      if(innerWidth>700)for(const e of document.querySelectorAll('.prose table tr:first-child>*')){const d=far(e.getBoundingClientRect().left,4);if(d>1)o.push(['table',e.textContent,+d.toFixed(2)])}
+      return o}""")
+    assert not edge, edge[:12]
+    # 文の中のキーの絵は、つぶれずに見える
+    assert a.ev("[...document.querySelectorAll('.prose p kbd')].every(k=>k.getBoundingClientRect().height>12)")
+
+
+def column_division(a):
+    """列の線を 2・4・8 等分する。選ぶと列も見え、保存して戻る"""
+    lines = "(document.querySelector('#pg-cols path:nth-child(2)')?.getAttribute('d').match(/M/g)||[]).length"
+    n = int(a.ev("+getComputedStyle(document.documentElement).getPropertyValue('--cols')"))
+    before = a.m('#article section>*')
+    for k in (8, 2, 1, 4):
+        a.f.locator(f'#gd-cdiv [data-v="{k}"]').click()
+        a.page.wait_for_timeout(80)
+        assert a.pressed('rh-cols')
+        assert a.ev(lines) == n * (k - 1), (k, a.ev(lines))
+    same(before, a.m('#article section>*'), tol=0)
+
+
 def painted(a, scale):
     """横罫線と段の帯を実際の画素で読む：同じ位相で、線の濃さは表示どおり"""
     a.tab('grid')
@@ -438,6 +473,10 @@ def exported(a):
 
 def lines(browser, app, w, h, scale):
     """1行ごとの揃え・章の見出しと段の帯・スクロールで線が遅れない（あずま 2026-12-28）"""
+    new = App(browser, app, w, h, saved=None, scale=scale, touch=w < 1000)
+    new.page.wait_for_timeout(600)
+    everything_on_grid(new)
+    new.done()
     # 前の版の画面の状態（v なし・帯 63px）で開くと、1行ごとの揃えに上がる
     old = {k: v for k, v in REPORTED['pg'].items() if k not in ('v', 'unit', 'band', 'bl')}
     a = App(browser, app, w, h, saved=dict(REPORTED, pg=old), scale=scale, touch=True)
@@ -643,6 +682,7 @@ if __name__ == '__main__':
                     a.skip = (100 if w > 500 else 200) if app == 'editorial-studio' else 7   # 外の見出しの下から読む。単体でも、WebKit のスマホ幅で画面のいちばん上の 1px に別の線が重なるので1マス下から
                     a.ev_clip = lambda b=frame, h=h, k=a.skip: dict(x=b['x'], y=b['y'] + k, width=8, height=min(b['height'], h - b['y']) - k)
                     controls(a)
+                    column_division(a)
                     if not dark:
                         painted(a, scale)
                     snapping(a)
