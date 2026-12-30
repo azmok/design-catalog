@@ -157,7 +157,7 @@ html{touch-action:manipulation}
 /*</plugin:focus-view-css>*/</style>
 <style data-plugin="neu-tabs-css">/*<plugin:neu-tabs-css>*/
 /* 調整パネルのタブ（tabs.js）の並び。中身を送っても、上に残る。色と形は parts.css のボタン */
-.neu-tabs{position:sticky;top:0;z-index:4;display:flex;flex-wrap:nowrap;gap:6px;margin:0 -4px 18px;padding:4px 4px 10px;background:var(--neu-bg)}.neu-tabs:has(>:nth-child(6)){flex-wrap:wrap}.neu-tabs:has(>:nth-child(6))>.neu-btn{flex-basis:21%}.neu-tabs>.neu-btn{flex:1 1 0;min-width:0;padding-inline:4px;white-space:nowrap}
+.neu-tabs{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:6px 4px;margin:0 -4px 18px;padding:4px 4px 10px;background:var(--neu-bg)}.neu-tabs:has(>:nth-child(6)){flex-wrap:wrap}.neu-tabs.neu-tabs:has(>:nth-child(6))>.neu-btn{flex-basis:21%}.neu-tabs.neu-tabs>.neu-btn{flex:1 1 0;min-width:max-content;padding-inline:4px;white-space:nowrap}
 [role=tabpanel][hidden]{display:none}
 
 /*</plugin:neu-tabs-css>*/</style>
@@ -434,7 +434,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    ・引っぱらない方法：名前を押してから、置きたい所を押す（やめる＝もう一度名前・×・Esc）。拡大のボタンで大小、戻すボタンで元の場所。名前に合わせて矢印キー＝動かす、Shift＋矢印＝大きさ、Home＝元
    ・場所と大きさは、広い画面（821px 以上）と狭い画面で別々に、この端末に覚える */
 (function(root){'use strict';
-const MINW=240,MINH=160,M=8,NO='input,select,textarea,[contenteditable],[data-scrub]';
+const MINW=296,MINH=160,M=8,NO='input,select,textarea,[contenteditable],[data-scrub]';
 const lim=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
 function attach(p){
   if(p.classList.contains('mp'))return;
@@ -447,12 +447,13 @@ function attach(p){
   let boxes={};try{boxes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
   const kind=()=>innerWidth>820?'wide':'narrow',get=()=>boxes[kind()];
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(boxes))}catch{}};
-  const maxW=()=>innerWidth-M*2,maxH=()=>innerHeight-M*2,isBig=b=>b&&b.big;
+  /* 最小の幅。画面がそれより狭ければ、画面に収まる幅まで */
+  const maxW=()=>innerWidth-M*2,minW=()=>Math.min(MINW,maxW()),maxH=()=>innerHeight-M*2,isBig=b=>b&&b.big;
   function icon(){const on=!!isBig(get());big.dataset.icon=on?'shrink':'expand';big.setAttribute('aria-label',on?'小さくする':'大きくする');root.NeuKit?.mount(head)}
   /* 横は画面の中に収める。下は、見出しの帯が残る所まで隠してよい */
   let at;function apply(){let b=get();p.classList.toggle('mp-on',!!b);
     if(!b){for(const k of['left','top','width','height'])p.style[k]='';icon();return}
-    const w=lim(b.w,MINW,maxW()),h=lim(b.h,MINH,maxH()),l=lim(b.l,4,innerWidth-w-4),t=lim(b.t,4,innerHeight-56);
+    const w=lim(b.w,minW(),maxW()),h=lim(b.h,MINH,maxH()),l=lim(b.l,4,innerWidth-w-4),t=lim(b.t,4,innerHeight-56);
     at={l:Math.round(l),t:Math.round(t),w:Math.round(w),h:Math.round(h)};Object.assign(p.style,{left:at.l+'px',top:at.t+'px',width:at.w+'px',height:at.h+'px'});icon()}
   /* 滑っている途中でも、行き先の値を返す */
   const now=()=>{const q=p.getBoundingClientRect(),r=get()&&at||{l:q.left,t:q.top,w:q.width,h:q.height};return{...r,big:isBig(get()),back:get()?.back}};
@@ -478,7 +479,7 @@ function attach(p){
   for(const c of['nw','ne','sw','se']){const g=el('span','mp-c');g.dataset.c=c;g.setAttribute('aria-hidden','true');p.append(g);let s=null;
     g.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();s={x:e.clientX,y:e.clientY,b:now()};try{g.setPointerCapture(e.pointerId)}catch{}});
     g.addEventListener('pointermove',e=>{if(!s)return;const b={...s.b,big:false},dx=e.clientX-s.x,dy=e.clientY-s.y,r=b.l+b.w,o=b.t+b.h;
-      if(c[1]==='e')b.w=lim(b.w+dx,MINW,innerWidth-b.l-4);else{b.w=lim(b.w-dx,MINW,r-4);b.l=r-b.w}
+      if(c[1]==='e')b.w=lim(b.w+dx,minW(),innerWidth-b.l-4);else{b.w=lim(b.w-dx,minW(),r-4);b.l=r-b.w}
       if(c[0]==='s')b.h=lim(b.h+dy,MINH,innerHeight-b.t-4);else{b.h=lim(b.h-dy,MINH,o-4);b.t=o-b.h}put(b)});
     const end=()=>{if(s){s=null;save()}};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
   const home=()=>{delete boxes[kind()];p.classList.remove('mp-fly');apply();save()};reset.addEventListener('click',home);

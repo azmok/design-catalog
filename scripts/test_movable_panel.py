@@ -62,7 +62,7 @@ def run(browser, w, h):
     drag('.mp-name', -20, dy)
     moved = box()
     ok(f'{w} つかんで動かない {first} {moved}', abs(moved[1] - first[1] - dy) < 3)
-    if moved[2] - 60 >= 240:
+    if moved[2] - 60 >= 296:
         drag('.mp-c[data-c=nw]', 60, 0)
         ok(f'{w} 隅で幅が変わらない', abs(box()[2] - moved[2] + 60) < 3)
     a = box()

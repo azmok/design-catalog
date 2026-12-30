@@ -15,7 +15,7 @@ const opts = (id,name,list) => `<fieldset class="neu-opts" data-ed="${id}"><lege
 const onoff = [['true','オン'],['false','オフ']];
 const btn = (id,icon,text) => `<button type="button" class="neu-btn" data-ed="${id}" data-icon="${icon}">${text}</button>`;
 if (dock) {
- const css=document.createElement('style');css.textContent='.ed-knob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.ed-knob>*{width:100%}.ed-knob [type=color]{height:44px;padding:6px;cursor:pointer;-webkit-appearance:none;appearance:none}.ed-knob [type=color]::-webkit-color-swatch-wrapper{padding:0}.ed-knob [type=color]::-webkit-color-swatch{border:0;border-radius:999px}[data-ed=status]{display:block;margin-bottom:12px;overflow-wrap:anywhere}[data-editorial-slot]>.neu-opts{width:auto}[data-editorial-slot]>.neu-row{margin-bottom:16px}';document.head.append(css);
+ const css=document.createElement('style');css.textContent='.ed-knob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.ed-knob>*{box-sizing:border-box;width:100%;min-width:0;margin:0}.ed-knob [type=color]{height:44px;padding:6px;cursor:pointer;-webkit-appearance:none;appearance:none}.ed-knob [type=color]::-webkit-color-swatch-wrapper{padding:0}.ed-knob [type=color]::-webkit-color-swatch{border:0;border-radius:999px}[data-ed=status]{display:block;margin-bottom:12px;overflow-wrap:anywhere}[data-editorial-slot]>.neu-opts{width:auto}[data-editorial-slot]>.neu-row{margin-bottom:16px}';document.head.append(css);
  dock.querySelector('[data-editorial-slot=grid]').innerHTML = opts('lines','横の罫線',onoff)
   + (library?opts('columns','縦の罫線',onoff)+opts('units','列の青塗り',onoff):'')
   + '<label class="ed-knob"><span class="neu-label">濃さ</span><input class="neu-range" data-ed="alpha" type="range" min="0" max="100"></label><label class="ed-knob"><span class="neu-label">本文の行送り px</span><input class="neu-input" data-ed="leading" type="number" min="12" max="96" step=".5"></label>'
@@ -243,6 +243,8 @@ function layout(d,{style,lines,id}){
    // Use the same column tracks and gutters as the page, including its size preference.
    if(root===d.body && (state.columns||state.units)){
     const cols=d.createElement('div');
+    // Marked as a guide: the observer above must not take it for new content and redraw for ever.
+    cols.dataset.dcGuide='';
     cols.className='wrap g12';
     cols.style.cssText='height:100%;zoom:'+zoom;
     const count=Number(css(d,sheet).getPropertyValue('--cols'));
