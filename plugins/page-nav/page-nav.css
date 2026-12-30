@@ -22,7 +22,10 @@ html{scroll-padding-top:128px}
 [data-page-title]{width:fit-content}
 /* ===== ページの間の動き。関係（data-nav）は page-moves.js が決める ===== */
 @view-transition{navigation:auto}
-:root{--pn-time:420ms;--pn-ease:cubic-bezier(.3,.7,.2,1)}
+:root{--pn-time:520ms;--pn-ease:cubic-bezier(.45,.05,.15,1)}
+/* 端末が付ける灰色の四角は消す。押した姿は部品のへこみで見せる */
+a[href]{-webkit-tap-highlight-color:transparent}
+a.neu-btn[data-going],a.neu-card[data-going]{box-shadow:var(--neu-in)}
 .pn-bar{view-transition-name:pn-bar}.neu-panel[data-movable]{view-transition-class:pn-panel}
 ::view-transition{background:var(--pn-ground,var(--bg,var(--neu-bg)))}
 ::view-transition-group(*){animation-duration:var(--pn-time);animation-timing-function:var(--pn-ease)}
@@ -35,15 +38,19 @@ html{scroll-padding-top:128px}
 :root[data-nav-title]::view-transition-image-pair(title){transform:var(--pn-title);transform-origin:0 0;animation:pn-title var(--pn-time) var(--pn-ease) both}
 :root[data-nav-title]::view-transition-old(title),:root[data-nav-title]::view-transition-new(title){mix-blend-mode:normal;animation:pn-show calc(var(--pn-time)*.6) both}:root[data-nav-title]::view-transition-old(title){animation-name:pn-hide}
 @keyframes pn-title{from{transform:var(--pn-title)}to{transform:none}}@keyframes pn-show{from{opacity:0}}@keyframes pn-hide{to{opacity:0}}
-::view-transition-old(root),::view-transition-new(root){animation:none var(--pn-time) var(--pn-ease) both;mix-blend-mode:normal;transform-origin:var(--pn-x,50vw) var(--pn-y,40vh)}
+/* animation:none … both と1行で書くと、none が「終わったあと残さない」の方に読まれる。分けて書く */
+::view-transition-old(root),::view-transition-new(root){animation-name:none;animation-duration:var(--pn-time);animation-timing-function:var(--pn-ease);animation-fill-mode:both;mix-blend-mode:normal;transform-origin:var(--pn-x,50vw) var(--pn-y,40vh)}
 /* 新しい画面は、動きが始まるまで見せない（始まる前の1コマに、出来上がりが見えるのを防ぐ） */
 :root[data-nav]::view-transition-new(root){opacity:0}
-:root[data-nav=down]::view-transition-old(root){animation-name:pn-near}:root[data-nav=down]::view-transition-new(root){animation-name:pn-grow}
-:root[data-nav=up]::view-transition-old(root){animation-name:pn-shrink}:root[data-nav=up]::view-transition-new(root){animation-name:pn-settle}
+/* 中へ・外へ：前の画面は先に薄れ、次の画面が続けて出る。2つの画面の字が重なって見える間を短くする */
+:root[data-nav=down]::view-transition-old(root){animation-name:pn-near,pn-hide}:root[data-nav=down]::view-transition-new(root){animation-name:pn-grow,pn-show1}
+:root[data-nav=up]::view-transition-old(root){animation-name:pn-shrink,pn-hide}:root[data-nav=up]::view-transition-new(root){animation-name:pn-settle,pn-show1}
+:root:is([data-nav=down],[data-nav=up])::view-transition-old(root){animation-duration:var(--pn-time),calc(var(--pn-time)*.5);animation-timing-function:var(--pn-ease),ease-out}
+:root:is([data-nav=down],[data-nav=up])::view-transition-new(root){animation-duration:var(--pn-time),calc(var(--pn-time)*.5);animation-delay:0s,calc(var(--pn-time)*.14);animation-timing-function:var(--pn-ease),ease-in-out}
 :root[data-nav=next]::view-transition-old(root){animation-name:pn-out-l}:root[data-nav=next]::view-transition-new(root){animation-name:pn-in-r}
 :root[data-nav=prev]::view-transition-old(root){animation-name:pn-out-r}:root[data-nav=prev]::view-transition-new(root){animation-name:pn-in-l}
-@keyframes pn-near{to{transform:scale(1.35);opacity:0}}@keyframes pn-grow{from{transform:scale(.72);opacity:0}to{transform:none;opacity:1}}
-@keyframes pn-shrink{to{transform:scale(.72);opacity:0}}@keyframes pn-settle{from{transform:scale(1.35);opacity:0}to{transform:none;opacity:1}}
+@keyframes pn-near{to{transform:scale(1.18)}}@keyframes pn-grow{from{transform:scale(.86)}to{transform:none}}
+@keyframes pn-shrink{to{transform:scale(.86)}}@keyframes pn-settle{from{transform:scale(1.18)}to{transform:none}}@keyframes pn-show1{from{opacity:0}to{opacity:1}}
 @keyframes pn-out-l{to{transform:translateX(-100%)}}@keyframes pn-in-r{from{transform:translateX(100%);opacity:1}to{transform:none;opacity:1}}
 @keyframes pn-out-r{to{transform:translateX(100%)}}@keyframes pn-in-l{from{transform:translateX(-100%);opacity:1}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pn-toc i{transition:none}}

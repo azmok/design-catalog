@@ -90,7 +90,7 @@ body>.lib-hero hgroup{grid-column:1/8}
 .lib-doors span{grid-row:2;font-size:var(--fz13);line-height:21px;color:var(--mute)}
 .lib-doors svg{grid-row:1/3;grid-column:2;width:24px;height:24px;fill:none;stroke:var(--neu-acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:translate .18s}
 @media(hover:hover){.lib-doors a:hover{box-shadow:var(--neu-up-h)}.lib-doors a:hover svg{translate:3px -3px}}
-.lib-doors a:active{box-shadow:var(--neu-in);scale:.99}
+.lib-doors a:is(:active,[data-going]){box-shadow:var(--neu-in);scale:.99}
 @media(max-width:700px){.lib-doors{gap:18px 16px}.lib-doors .lib-door{padding:14px 16px;border-radius:20px;align-items:start}.lib-doors span{grid-column:1/-1}.lib-doors svg{grid-row:1;width:20px;height:28px}}
 /* 状態と検索：5 段と 7 段 */
 .lib-lower>*{min-width:0}
