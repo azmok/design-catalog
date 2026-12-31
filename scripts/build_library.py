@@ -10,7 +10,7 @@
 - hover などの「再現した状態」の CSS も、正本の規則から機械で作る（assets/simulated-states.css）。
 - 確認の結果は verification.json（scripts/test_library.py が書く）。見本や正本の中身が変わると、ハッシュが合わなくなり「要再確認」に落ちる。
 """
-import hashlib, json, posixpath, re, sys
+import hashlib, json, math, posixpath, re, sys
 from html import escape as esc
 from pathlib import Path
 
@@ -213,6 +213,50 @@ def simulated(src):
     return '\n'.join(out) + '\n'
 
 
+# ---------- 画面幅ごとの文字の大きさと行の高さ
+def type_at(vw):
+    """swiss-default.js の swissTypeCompute と同じ式（balanced・35em）。開くたびに計算させず、幅の段にして CSS に書いておく"""
+    clamp, near = lambda x: max(0, min(1, x)), lambda x: math.floor(x + .5)
+    inner = min(1200, vw - 2 * max(20, vw * .04))
+    a = min(560, max(0, inner - 3 * (inner + 28) / 12 if vw > 1100 else inner))
+    t, desk = clamp((a - 280) / 280), clamp((vw - 1200) / 240)
+    fs, line = near(4 * (14 + 2 * t + 2 * desk)) / 4, 2 * near((22 + 6 * t + 4 * desk) / 2)
+    q = line / 2
+    return fs, line, max(math.ceil(36 / q), near(42 / q)) * q, max(math.ceil(24 / q), near(28 / q)) * q
+
+
+def type_css():
+    out, last = [f'/* {NOTE}。画面幅ごとの文字の大きさ・行の高さ・字間。swiss-default.js が開くたびに計算していた値を、幅の段にして書いておく */'], None
+    for vw in range(240, 1700):
+        now = type_at(vw)
+        if now == last:
+            continue
+        fs, line, h2, h3 = last = now
+        ls = f'clamp(0px,(100vw - 2*var(--pad) - 350px)*{.01 * fs / 210:.7f},.01em)'
+        rule = f':root{{--fs:{fs:g}px;--B:{line}px;--b:{line / 2:g}px;--ls:{ls};--h2-line:{h2:g}px;--h3-line:{h3:g}px}}'
+        out.append(rule if vw == 240 else f'@media(min-width:{vw}px){{{rule}}}')
+    return '\n'.join(out) + '\n'
+
+
+# 中身しだいで高さが変わる枠。幅の段ごとに、いちばん高いときの高さ（本文の行の数）
+BANDS = [240, 380, 460, 701, 1101, 1260]
+
+
+def heights_css(src):
+    path = f'{AI}/heights.json'
+    data = json.loads(src(path))['heights'] if src.exists(path) else {}
+    out, was = [f'/* {NOTE}。見本の枠の高さ（本文の行の数）。元は spec/ai/library/heights.json＝scripts/library_heights.py が測った値 */'], {}
+    for i, start in enumerate(BANDS):
+        now = {sel: v[i] for sel, v in data.items() if v[i] != was.get(sel)}
+        was.update(now)
+        by = {}
+        for sel, n in now.items():
+            by.setdefault((n, sel.endswith('.native')), []).append(sel)
+        rules = ''.join(f'{",".join(sels)}{{{"height" if fixed else "min-height"}:calc(var(--B)*{n})}}\n' for (n, fixed), sels in sorted(by.items()))
+        out.append(rules if start == BANDS[0] else f'@media(min-width:{start}px){{\n{rules}}}')
+    return '\n'.join(out) + '\n'
+
+
 # ---------- ページ
 def tree():
     """ページの並び（同じ段の中の左右の順）"""
@@ -256,7 +300,7 @@ class Page:
         me = self.path.removeprefix(HUMAN + '/')
         fonts = re.search(r'<link rel="preconnect".*?display=swap"[^>]*>', self.src(SD + 'head.html'), re.S)[0]
         sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', PN + 'page-nav.css', AG + 'adjust-guide.css', NK + 'tabs.css', 'plugins/state-json/state-json.css', NK + 'soft.css', NK + 'relief.css', *[c for c in css if not c.startswith(SD)]]
-        scripts = [SD + 'swiss-mixed.js', SD + 'swiss-default.js', NK + 'neu-kit.js', NK + 'soft.js', NK + 'relief.js', NK + 'tabs.js', 'plugins/state-json/state-json.js', MP + 'movable-panel.js', AG + 'adjust-guide.js', FV + 'focus-view.js', PN + 'page-nav.js', *js, f'{HUMAN}/assets/library.js']
+        scripts = [SD + 'swiss-mixed.js', NK + 'neu-kit.js', NK + 'soft.js', NK + 'relief.js', NK + 'tabs.js', 'plugins/state-json/state-json.js', MP + 'movable-panel.js', AG + 'adjust-guide.js', FV + 'focus-view.js', PN + 'page-nav.js', *js, f'{HUMAN}/assets/library.js']
         scripts = list(dict.fromkeys(scripts))  # 同じファイルを2回読まない（relief.js が2回動き、同じ id が2つできていた。2026-12-30）
         nav = ''.join(self.a(f'{HUMAN}/{p}', n, **{'class': 'neu-btn'}, **({'aria_current': 'page' if p == me else 'true'} if p == here else {})) for p, n in TABS)
         secs = '<i aria-hidden="true"></i>' + ''.join(f'<a href="#{i}">{esc(n)}</a>' for i, n in toc)
@@ -287,7 +331,7 @@ class Page:
         else:
             top = f'<main class="wrap g12 art lib-art">\n<aside class="rail lib-rail">{crumb}{side}</aside>'
             body = f'<div class="lib-main"><div class="hero lib-hero">{heading}</div>\n{main}</div>'
-        links = '\n'.join(f'<link rel="stylesheet" href="{self.to(f)}">' for f in (*sheets, f'{HUMAN}/assets/library.css', f'{HUMAN}/assets/library-palettes.css', f'{HUMAN}/assets/simulated-states.css'))
+        links = '\n'.join(f'<link rel="stylesheet" href="{self.to(f)}">' for f in (*sheets, f'{HUMAN}/assets/library-type.css', f'{HUMAN}/assets/library.css', f'{HUMAN}/assets/library-heights.css', f'{HUMAN}/assets/library-palettes.css', f'{HUMAN}/assets/simulated-states.css'))
         return f"""<!doctype html>
 <!-- {NOTE} -->
 <html lang="ja" data-palette="{palette[0]}" data-neu="soft"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -350,7 +394,7 @@ def native(e, html):
     # 自前の固定の HTML だけを入れる。動きの要る見本は、閉じ込めても意味が無い（同じ場所＋スクリプト可）ので sandbox を付けない
     box = '' if e.get('scripted') else ' sandbox="allow-same-origin allow-popups"'
     return (f'<div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p>'
-            f'<iframe class="native" data-grid-ignore loading="lazy"{box} data-min="{e.get("min_height", 60)}" title="{esc(e["name"])}：ブラウザそのまま" srcdoc="{esc(doc)}"></iframe></div>')
+            f'<iframe class="native" data-grid-ignore loading="lazy"{box} title="{esc(e["name"])}：ブラウザそのまま" srcdoc="{esc(doc)}"></iframe></div>')
 
 
 def entry_html(p, e, by_id, verdict):
@@ -435,7 +479,7 @@ def build(pending=None):
     if bad:
         raise SystemExit('Design Library の台帳：\n' + '\n'.join(bad))
     by_id, verdict = {e['id']: e for e in entries}, verdicts(entries, src)
-    out = {f'{HUMAN}/assets/simulated-states.css': simulated(src), f'{HUMAN}/assets/library-palettes.css': f'/* {NOTE}。「調整パネル」で配色を選んだときの、帯と点の色 */\n' + ''.join(f':root[data-pick][data-palette={c["id"]}]{{--band:{c["primary"]};--or:{c["accent"]}}}\n' for c in json.loads(src(SD + 'tokens.json'))['color']['palettes'])}
+    out = {f'{HUMAN}/assets/library-type.css': type_css(), f'{HUMAN}/assets/library-heights.css': heights_css(src), f'{HUMAN}/assets/simulated-states.css': simulated(src), f'{HUMAN}/assets/library-palettes.css': f'/* {NOTE}。「調整パネル」で配色を選んだときの、帯と点の色 */\n' + ''.join(f':root[data-pick][data-palette={c["id"]}]{{--band:{c["primary"]};--or:{c["accent"]}}}\n' for c in json.loads(src(SD + 'tokens.json'))['color']['palettes'])}
     of = lambda lv, cat=None: [e for e in entries if e['level'] == lv and cat in (None, e['category'])]
 
     # 要素・部品：段の入口と、分類ごとのページ

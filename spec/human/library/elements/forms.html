@@ -20,7 +20,9 @@
 <link rel="stylesheet" href="../../../../plugins/state-json/state-json.css">
 <link rel="stylesheet" href="../../../../plugins/neu-kit/soft.css">
 <link rel="stylesheet" href="../../../../plugins/neu-kit/relief.css">
+<link rel="stylesheet" href="../assets/library-type.css">
 <link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/library-heights.css">
 <link rel="stylesheet" href="../assets/library-palettes.css">
 <link rel="stylesheet" href="../assets/simulated-states.css">
 <style>:root{--band:#5A1F3D;--or:#62A8E5}</style>
@@ -29,7 +31,6 @@
 <script src="../assets/library-view.js"></script>
 <script src="../../../../plugins/page-nav/page-moves.js"></script>
 <script defer blocking="render" src="../../../../design-systems/visual-design/swiss-design/default/swiss-mixed.js"></script>
-<script defer blocking="render" src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
 <script defer blocking="render" src="../../../../plugins/neu-kit/neu-kit.js"></script>
 <script defer blocking="render" src="../../../../plugins/neu-kit/soft.js"></script>
 <script defer blocking="render" src="../../../../plugins/neu-kit/relief.js"></script>
@@ -57,7 +58,7 @@
   <div class="fi"><label for="tf-q">検索</label><input id="tf-q" type="search"></div>
   <div class="fi"><label for="tf-pw">パスワード</label><input id="tf-pw" type="password" autocomplete="off"></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="1行の入力：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;1行の入力&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="1行の入力：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;1行の入力&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;tf-name&quot;&gt;名前&lt;/label&gt;&lt;input id=&quot;tf-name&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; placeholder=&quot;あずま&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;tf-mail&quot;&gt;メール &lt;span class=&quot;hint&quot;&gt;公開されない&lt;/span&gt;&lt;/label&gt;&lt;input id=&quot;tf-mail&quot; type=&quot;email&quot; autocomplete=&quot;off&quot; required placeholder=&quot;name@example.com&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;tf-q&quot;&gt;検索&lt;/label&gt;&lt;input id=&quot;tf-q&quot; type=&quot;search&quot;&gt;&lt;/div&gt;
@@ -87,7 +88,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
   <div class="fi"><label for="nm-a">冊数</label><div class="num-step"><button type="button" data-step="-1" aria-label="冊数を減らす">−</button><input id="nm-a" type="number" min="1" max="9" value="1"><button type="button" data-step="1" aria-label="冊数を増やす">+</button></div></div>
   <div class="fi"><label for="nm-b">± なし</label><input id="nm-b" type="number" min="1" max="9" value="1"></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="数の入力：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;数の入力&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="数の入力：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;数の入力&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;nm-a&quot;&gt;冊数&lt;/label&gt;&lt;div class=&quot;num-step&quot;&gt;&lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;冊数を減らす&quot;&gt;−&lt;/button&gt;&lt;input id=&quot;nm-a&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;9&quot; value=&quot;1&quot;&gt;&lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;冊数を増やす&quot;&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;nm-b&quot;&gt;± なし&lt;/label&gt;&lt;input id=&quot;nm-b&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;9&quot; value=&quot;1&quot;&gt;&lt;/div&gt;
 &lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
@@ -104,7 +105,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
 <form class="f">
   <div class="fi full"><label for="ta-a">本文</label><textarea id="ta-a" placeholder="感想や質問"></textarea></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="長い文の入力：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;長い文の入力&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="長い文の入力：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;長い文の入力&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi full&quot;&gt;&lt;label for=&quot;ta-a&quot;&gt;本文&lt;/label&gt;&lt;textarea id=&quot;ta-a&quot; placeholder=&quot;感想や質問&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
 &lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="prose"><dl><dt>状態</dt><dd>ふつう・キーボード・入力中・誤り・無効</dd><dt>守ること</dt><dd>label を必ずつなぐ</dd><dt>関係</dt><dd><a href="forms.html#element-text-field" class="neu-link">1行の入力（要素）</a>、<a href="../components/input.html#component-textarea" class="neu-link">長い文の入力（部品）</a></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.css" class="neu-link"><code>design-systems/visual-design/swiss-design/default/swiss-elements.css</code></a></dd></dl>
@@ -120,7 +121,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
   <div class="fi"><label for="se-a">話題</label><select id="se-a"><optgroup label="記事"><option>見出し</option><option>グリッド</option></optgroup><optgroup label="その他"><option>色</option></optgroup></select></div>
   <div class="fi"><label for="se-b">無効</label><select id="se-b" disabled><option>選べない</option></select></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="一覧から選ぶ：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;一覧から選ぶ&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="一覧から選ぶ：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;一覧から選ぶ&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;se-a&quot;&gt;話題&lt;/label&gt;&lt;select id=&quot;se-a&quot;&gt;&lt;optgroup label=&quot;記事&quot;&gt;&lt;option&gt;見出し&lt;/option&gt;&lt;option&gt;グリッド&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label=&quot;その他&quot;&gt;&lt;option&gt;色&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;&lt;/div&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;se-b&quot;&gt;無効&lt;/label&gt;&lt;select id=&quot;se-b&quot; disabled&gt;&lt;option&gt;選べない&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
 &lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
@@ -139,7 +140,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
     <div class="opts"><label><input type="checkbox" checked>返信</label><label><input type="checkbox">新しい記事</label><label><input type="checkbox" disabled>無効</label></div>
   </fieldset>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="チェック：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;チェック&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="チェック：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;チェック&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;fieldset&gt;&lt;legend&gt;通知&lt;/legend&gt;
     &lt;div class=&quot;opts&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; checked&gt;返信&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt;新しい記事&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; disabled&gt;無効&lt;/label&gt;&lt;/div&gt;
   &lt;/fieldset&gt;
@@ -160,7 +161,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
     <div class="opts"><label><input type="radio" name="rd" checked>とても</label><label><input type="radio" name="rd">少し</label><label><input type="radio" name="rd">いいえ</label></div>
   </fieldset>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="1つだけ選ぶ：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;1つだけ選ぶ&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="1つだけ選ぶ：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;1つだけ選ぶ&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;fieldset&gt;&lt;legend&gt;役に立った？&lt;/legend&gt;
     &lt;div class=&quot;opts&quot;&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;rd&quot; checked&gt;とても&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;rd&quot;&gt;少し&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;rd&quot;&gt;いいえ&lt;/label&gt;&lt;/div&gt;
   &lt;/fieldset&gt;
@@ -179,7 +180,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
 <form class="f">
   <div class="fi"><label for="rg-a">文字の大きさ</label><input id="rg-a" type="range" min="14" max="20" value="16"></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="範囲のつまみ：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;範囲のつまみ&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="範囲のつまみ：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;範囲のつまみ&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;rg-a&quot;&gt;文字の大きさ&lt;/label&gt;&lt;input id=&quot;rg-a&quot; type=&quot;range&quot; min=&quot;14&quot; max=&quot;20&quot; value=&quot;16&quot;&gt;&lt;/div&gt;
 &lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="prose"><dl><dt>状態</dt><dd>ふつう・キーボード・入力中</dd><dt>操作</dt><dd>←→ で1つずつ動く</dd><dt>守ること</dt><dd>今の値を、数字でも見せる（output）</dd><dt>足りない所</dt><dd>塗りの長さが動くのは swiss-elements.js を読んだときだけ。無効の見た目は正本に無い</dd><dt>関係</dt><dd><a href="../components/input.html#component-range" class="neu-link">つまみ（部品）</a>、<a href="forms.html#element-output" class="neu-link">計算の結果（要素）</a>、<a href="forms.html#element-number" class="neu-link">数の入力（要素）</a></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.css" class="neu-link"><code>design-systems/visual-design/swiss-design/default/swiss-elements.css</code></a></dd></dl>
@@ -196,7 +197,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
   <div class="fi"><label for="ot-c">色</label><input id="ot-c" type="color" value="#075056"></div>
   <div class="fi full"><label for="ot-f">画像</label><input id="ot-f" type="file" accept="image/*"></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="日付・色・ファイル：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;日付・色・ファイル&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="日付・色・ファイル：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;日付・色・ファイル&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;ot-d&quot;&gt;日付&lt;/label&gt;&lt;input id=&quot;ot-d&quot; type=&quot;date&quot; value=&quot;2026-12-27&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;ot-c&quot;&gt;色&lt;/label&gt;&lt;input id=&quot;ot-c&quot; type=&quot;color&quot; value=&quot;#075056&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;fi full&quot;&gt;&lt;label for=&quot;ot-f&quot;&gt;画像&lt;/label&gt;&lt;input id=&quot;ot-f&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/div&gt;
@@ -217,7 +218,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
   <button class="b" type="button">消す</button>
   <button class="b" type="button" disabled>無効</button>
 </div>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="ボタン：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;ボタン&lt;/title&gt;&lt;body&gt;&lt;div class=&quot;btns&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="ボタン：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;ボタン&lt;/title&gt;&lt;body&gt;&lt;div class=&quot;btns&quot;&gt;
   &lt;button class=&quot;b pri&quot; type=&quot;button&quot;&gt;送る&lt;/button&gt;
   &lt;button class=&quot;b&quot; type=&quot;button&quot;&gt;消す&lt;/button&gt;
   &lt;button class=&quot;b&quot; type=&quot;button&quot; disabled&gt;無効&lt;/button&gt;
@@ -247,7 +248,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
     <div class="fi"><label for="fs-b">住所</label><input id="fs-b"></div>
   </fieldset>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="入力のまとまり：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;入力のまとまり&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="入力のまとまり：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;入力のまとまり&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;fieldset&gt;&lt;legend&gt;届け先&lt;/legend&gt;
     &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;fs-a&quot;&gt;郵便番号&lt;/label&gt;&lt;input id=&quot;fs-a&quot; inputmode=&quot;numeric&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;fs-b&quot;&gt;住所&lt;/label&gt;&lt;input id=&quot;fs-b&quot;&gt;&lt;/div&gt;
@@ -268,7 +269,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
 <form class="f">
   <div class="fi"><label for="pg-a">読み込み 60%</label><progress class="p" id="pg-a" max="100" value="60">60%</progress></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="進み具合：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;進み具合&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="進み具合：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;進み具合&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;pg-a&quot;&gt;読み込み 60%&lt;/label&gt;&lt;progress class=&quot;p&quot; id=&quot;pg-a&quot; max=&quot;100&quot; value=&quot;60&quot;&gt;60%&lt;/progress&gt;&lt;/div&gt;
 &lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="prose"><dl><dt>守ること</dt><dd>数字も文字で書く</dd><dt>足りない所</dt><dd>見た目は class=&quot;p&quot; を付けたときだけ。終わりの分からない進み具合（value なし）は正本に無い</dd><dt>関係</dt><dd><a href="forms.html#element-meter" class="neu-link">量の目盛り（要素）</a>、<a href="../components/overlay.html#component-progress" class="neu-link">進み具合（部品）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json" class="neu-link">進み具合</a> <code>info-content-015</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.css" class="neu-link"><code>design-systems/visual-design/swiss-design/default/swiss-elements.css</code></a></dd></dl>
@@ -283,7 +284,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
 <form class="f">
   <div class="fi"><label for="mt-a">難しさ 5 / 10</label><meter id="mt-a" min="0" max="10" low="3" high="7" optimum="2" value="5">5 / 10</meter></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="量の目盛り：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;量の目盛り&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="量の目盛り：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;量の目盛り&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;mt-a&quot;&gt;難しさ 5 / 10&lt;/label&gt;&lt;meter id=&quot;mt-a&quot; min=&quot;0&quot; max=&quot;10&quot; low=&quot;3&quot; high=&quot;7&quot; optimum=&quot;2&quot; value=&quot;5&quot;&gt;5 / 10&lt;/meter&gt;&lt;/div&gt;
 &lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="prose"><dl><dt>守ること</dt><dd>良い・悪いは色だけでなく文字でも書く</dd><dt>関係</dt><dd><a href="forms.html#element-progress" class="neu-link">進み具合（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/seed.v0.json" class="neu-link">評価</a> <code>info-content-019</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.css" class="neu-link"><code>design-systems/visual-design/swiss-design/default/swiss-elements.css</code></a></dd></dl>
@@ -298,7 +299,7 @@ design-systems/visual-design/swiss-design/default/swiss-elements.js</code></pre>
 <form class="f">
   <div class="fi"><label for="op-a">幅 <output for="op-a">16</output> px</label><input id="op-a" type="range" min="14" max="20" value="16" oninput="this.previousElementSibling.querySelector('output').value=this.value"></div>
 </form>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" data-min="60" title="計算の結果：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;計算の結果&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" title="計算の結果：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;計算の結果&lt;/title&gt;&lt;body&gt;&lt;form class=&quot;f&quot;&gt;
   &lt;div class=&quot;fi&quot;&gt;&lt;label for=&quot;op-a&quot;&gt;幅 &lt;output for=&quot;op-a&quot;&gt;16&lt;/output&gt; px&lt;/label&gt;&lt;input id=&quot;op-a&quot; type=&quot;range&quot; min=&quot;14&quot; max=&quot;20&quot; value=&quot;16&quot; oninput=&quot;this.previousElementSibling.querySelector(&#x27;output&#x27;).value=this.value&quot;&gt;&lt;/div&gt;
 &lt;/form&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="prose"><dl><dt>守ること</dt><dd>値が変わると、読み上げに伝わる（role=status と同じ）</dd><dt>関係</dt><dd><a href="forms.html#element-range" class="neu-link">範囲のつまみ（要素）</a>、<a href="../compositions/index.html#composition-search-filter" class="neu-link">検索と絞り込み（構成）</a>、<a href="../components/overlay.html#component-toast" class="neu-link">短い知らせ（部品）</a></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-elements.css" class="neu-link"><code>design-systems/visual-design/swiss-design/default/swiss-elements.css</code></a></dd></dl>

@@ -10,7 +10,8 @@ const ui = host.attachShadow({mode:'open'});
 // Docked: a page panel with [data-editorial="scope"] holds [data-editorial-slot=grid|parts]. No floating button, Neu Kit parts, grid settings shared by every page of the scope.
 const dock = document.querySelector('[data-editorial]'), scope = dock?.dataset.editorial;
 const library=scope==='library';
-const axes=library?['columns','units']:[];
+// Design Library ships finished positions in its CSS. There the guides only draw lines: nothing is measured or moved while they are off.
+const axes=library?['columns','units']:[], snapping=!library;
 const opts = (id,name,list) => `<fieldset class="neu-opts" data-ed="${id}"><legend class="neu-label">${name}</legend>${list.map(([v,t])=>`<button type="button" class="neu-btn" value="${v}" aria-pressed="false">${t}</button>`).join('')}</fieldset>`;
 const onoff = [['true','オン'],['false','オフ']];
 const btn = (id,icon,text) => `<button type="button" class="neu-btn" data-ed="${id}" data-icon="${icon}">${text}</button>`;
@@ -18,9 +19,9 @@ if (dock) {
  const css=document.createElement('style');css.textContent='.ed-knob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.ed-knob>*{box-sizing:border-box;width:100%;min-width:0;margin:0}.ed-knob [type=color]{height:44px;padding:6px;cursor:pointer;-webkit-appearance:none;appearance:none}.ed-knob [type=color]::-webkit-color-swatch-wrapper{padding:0}.ed-knob [type=color]::-webkit-color-swatch{border:0;border-radius:999px}[data-ed=status]{display:block;margin-bottom:12px;overflow-wrap:anywhere}[data-editorial-slot]>.neu-opts{width:auto}[data-editorial-slot]>.neu-row{margin-bottom:16px}';document.head.append(css);
  dock.querySelector('[data-editorial-slot=grid]').innerHTML = opts('lines','横の罫線',onoff)
   + (library?opts('columns','縦の罫線',onoff)+opts('units','列の青塗り',onoff):'')
-  + '<label class="ed-knob"><span class="neu-label">濃さ</span><input class="neu-range" data-ed="alpha" type="range" min="0" max="100"></label><label class="ed-knob"><span class="neu-label">本文の行送り px</span><input class="neu-input" data-ed="leading" type="number" min="12" max="96" step=".5"></label>'
-  + opts('div','1行の分割',[2,4,8].map(n=>[n,n])) + opts('snap','文字を罫線に揃える',onoff)
-  + opts('role','揃え方を変える文字',['p','h1','h2','h3','h4','h5','h6'].map(t=>[t,t==='p'?'本文':t.toUpperCase()])) + opts('mode','その文字だけ',[['','上と同じ'],['on','揃える'],['off','揃えない']]);
+  + '<label class="ed-knob"><span class="neu-label">濃さ</span><input class="neu-range" data-ed="alpha" type="range" min="0" max="100"></label><label class="ed-knob"><span class="neu-label">'+(library?'罫線の間隔 px':'本文の行送り px')+'</span><input class="neu-input" data-ed="leading" type="number" min="12" max="96" step=".5"></label>'
+  + opts('div','1行の分割',[2,4,8].map(n=>[n,n])) + (!snapping?'':opts('snap','文字を罫線に揃える',onoff)
+  + opts('role','揃え方を変える文字',['p','h1','h2','h3','h4','h5','h6'].map(t=>[t,t==='p'?'本文':t.toUpperCase()])) + opts('mode','その文字だけ',[['','上と同じ'],['on','揃える'],['off','揃えない']]));
  dock.querySelector('[data-editorial-slot=parts]').innerHTML = '<output class="neu-label" data-ed="status" aria-live="polite">「部品を選ぶ」を押してから、画面の部品を押す</output>'
   + `<div class="neu-row">${btn('pick','edit','部品を選ぶ')}${btn('undo','undo','戻す')}</div><div data-ed="fields" hidden></div><div class="neu-row">${btn('reset','reset','初期値')}${script.dataset.studio==='none'?'':btn('open','expand','Editorial Studio')}</div>`;
 }
@@ -107,11 +108,11 @@ function change(fn){
  history.push(JSON.stringify(state));if(history.length>40)history.shift();
  fn();sync(true);schedule(); // only a person's change writes the shared grid; opening a page never does
 }
-const role=()=>dock?$('role').dataset.value:$('role').value;
-if(dock)put($('role'),'p');
+const role=()=>dock?$('role')?.dataset.value:$('role').value;
+if(dock&&snapping)put($('role'),'p');
 function sync(write){
- for(const id of [...axes,'lines','alpha','leading','div','snap']) put($(id),state[id]);
- put($('mode'),state.modes[role()]||'');
+ for(const id of [...axes,'lines','alpha','leading','div',...(snapping?['snap']:[])]) put($(id),state[id]);
+ if(snapping)put($('mode'),state.modes[role()]||'');
  $('undo').disabled=!history.length;
  try{localStorage.setItem(key,JSON.stringify(state));if(sharedKey&&write)localStorage.setItem(sharedKey,JSON.stringify(grid()))}catch{$('status').textContent='この画面だけに反映。保存には書き出しを使用'}
 }
@@ -143,6 +144,7 @@ function attach(d,id){
   $('status').textContent=selected.localName+' · '+selected.textContent.trim().slice(0,25);
   reveal(true);renderFields();
  },true);
+ if(!snapping)return;
  const observer=new MutationObserver(records=>{
   // Only content replacement changes typography. Ignore counters, probes and live previews.
   const affected=n=>n.nodeType===1 && (n.matches('h1,h2,h3,h4,h5,h6,p,iframe')||n.querySelector('h1,h2,h3,h4,h5,h6,p,iframe'));
@@ -161,6 +163,7 @@ function attach(d,id){
 function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
 function draw(){
  raf=0;
+ if(!snapping){for(const info of docs.values())guides(info);return}
  for(const [d,info] of docs){
   if(d!==document&&(!d.defaultView?.frameElement?.isConnected||d.defaultView.frameElement.contentDocument!==d)){info.observer.disconnect();info.resize.disconnect();docs.delete(d);continue}
   for(const f of d.querySelectorAll('iframe[srcdoc]:not([data-grid-ignore])')){
@@ -169,9 +172,7 @@ function draw(){
   layout(d,info);
  }
 }
-function layout(d,{style,lines,id}){
- const nativeSheet=!!d.querySelector('link[href$="/swiss-default.css"]') || d!==document;
- const stepFor=L=>L/state.div;
+function edits(d,id){
  const rules=[];
  for(const [selector,values] of Object.entries(state.styles[id]||{})){
   try{
@@ -181,17 +182,45 @@ function layout(d,{style,lines,id}){
    if(list.length&&declarations)rules.push(selector+'{'+declarations+'}');
   }catch{}
  }
+ return rules;
+}
+// Lines over a page whose positions are already fixed. CSS draws them; script only switches them on.
+function guides({style,lines,id}){
+ const rules=edits(document,id).join('\n');if(style.textContent!==rules)style.textContent=rules;
+ const on=state.lines||state.columns||state.units;
+ lines.hidden=!on;
+ if(!on){lines.replaceChildren();lines.style.opacity=0;return}
+ const cs=css(document,document.querySelector('main.lib-art')),zoom=parseFloat(cs.zoom)||1,line=parseFloat(cs.getPropertyValue('--B'));
+ // Rows are counted from the top of the title or the body below the bar. The bar has its own height.
+ const top=document.querySelector('body>.lib-hero,body>main.lib-art').getBoundingClientRect().top-document.body.getBoundingClientRect().top;
+ const L=(state.autoLeading&&line?line:state.leading)*zoom,first=top+line*.75*zoom;
+ if(state.autoLeading&&document.activeElement!==$('leading'))$('leading').value=line;
+ lines.style.cssText='transition:none!important;position:absolute;inset:0;pointer-events:none;z-index:19;opacity:'+state.alpha/100;
+ const rule=(color,h)=>'repeating-linear-gradient(to bottom,'+color+' 0 1px,transparent 1px '+h+'px)';
+ lines.style.background=state.lines?rule('#2979ff',L)+' 0 '+first+'px,'+rule('#2979ff66',L/state.div)+' 0 '+first+'px':'none';
+ lines.replaceChildren();
+ if(!state.columns&&!state.units)return;
+ const cols=document.createElement('div');cols.className='wrap g12';cols.style.cssText='height:100%;zoom:'+zoom;
+ for(let i=0;i<Number(cs.getPropertyValue('--cols'));i++){
+  const col=document.createElement('div');
+  if(state.columns)col.style.boxShadow='inset 1px 0 #1464ff,inset -1px 0 #1464ff';
+  if(state.units)col.style.background='rgba(41,121,255,.48)';
+  cols.append(col);
+ }
+ lines.append(cols);
+}
+function layout(d,{style,lines,id}){
+ const nativeSheet=!!d.querySelector('link[href$="/swiss-default.css"]') || d!==document;
+ const stepFor=L=>L/state.div;
+ const rules=edits(d,id);
  style.textContent=rules.join('\n');
  const sample=d.querySelector('main .prose p:not([data-swiss-role]),main .sheet p,main p:not([data-swiss-role])');
- const sheet=library && d===document && d.querySelector('main.lib-art');
- const zoom=sheet ? parseFloat(css(d,sheet).zoom)||1 : 1;
- const bodyLine=sheet ? parseFloat(css(d,sheet).getPropertyValue('--B')) : sample && parseFloat(css(d,sample).lineHeight);
+ const bodyLine=sample && parseFloat(css(d,sample).lineHeight);
  const L=state.autoLeading && bodyLine>=12 && bodyLine<=96 ? bodyLine : state.leading;
  const step=stepFor(L);
  if(d===document && state.autoLeading && (dock?document:ui).activeElement!==$('leading'))$('leading').value=L;
  lines.hidden=false;
- if(sheet)lines.replaceChildren();
- lines.style.cssText='transition:none!important;position:absolute;inset:0 0 auto;pointer-events:none;z-index:'+(dock?19:2147483000)+';height:0;opacity:'+((state.lines||sheet&&(state.columns||state.units))?state.alpha/100:0);
+ lines.style.cssText='transition:none!important;position:absolute;inset:0 0 auto;pointer-events:none;z-index:'+(dock?19:2147483000)+';height:0;opacity:'+(state.lines?state.alpha/100:0);
  const guides=new Map([[d.body,lines]]);
  for(const old of d.querySelectorAll('[data-dc-scroll-guide]'))old.remove();
  function guide(el){
@@ -209,8 +238,7 @@ function layout(d,{style,lines,id}){
  }
  const items=[];
  for(const el of d.querySelectorAll('h1,h2,h3,h4,h5,h6,p')){
-  if(sheet && el.closest('.stage,.lib-artwork'))continue;
-  if(!(sheet && el.closest('body>.lib-hero')) && !el.closest('main,article,[data-grid-content]') && !state.modes[el.localName])continue;
+  if(!el.closest('main,article,[data-grid-content]') && !state.modes[el.localName])continue;
   const mode=state.modes[el.localName];
   if(!(mode?mode==='on':state.snap)||el.closest('nav,button,dialog,aside,form,[contenteditable],[data-grid-ignore]')||!el.offsetHeight)continue;
   const cs=css(d,el);
@@ -220,7 +248,7 @@ function layout(d,{style,lines,id}){
   const requested=state.styles[id]?.[q]?.['line-height']?natural:el.localName==='p'?unit:natural;
   const height=Math.max(Math.ceil(parseFloat(cs.fontSize)/unit),Math.round(requested/unit),1)*unit;
   items.push({el,q,unit,pad:parseFloat(cs.paddingTop)||0});
-  if(sheet || !state.autoLeading || (!nativeSheet && el.closest('main .prose,main.sheet,[data-grid-content]')))rules.push(q+'{line-height:'+height+'px!important}');
+  if(!state.autoLeading || (!nativeSheet && el.closest('main .prose,main.sheet,[data-grid-content]')))rules.push(q+'{line-height:'+height+'px!important}');
  }
  style.textContent=rules.join('\n');
  for(const {el,q,unit,pad} of items){
@@ -228,48 +256,23 @@ function layout(d,{style,lines,id}){
   probe.style.cssText='all:initial!important;display:inline-block!important;width:0!important;height:0!important;vertical-align:baseline!important';
   el.prepend(probe);
   let y;try{y=probe.getBoundingClientRect().top-guide(el).getBoundingClientRect().top}finally{probe.remove()}
-  if(sheet)y/=zoom;
   const delta=(((-y)%unit)+unit)%unit;
-  if(sheet && el.closest('body>.lib-hero') && delta>.5 && unit-delta>.5){
-   // Padding would re-center the entire group and move the baseline again.
-   style.sheet?.insertRule(q+'{position:relative;top:'+(delta>unit/2?delta-unit:delta)+'px}',style.sheet.cssRules.length);
-   continue;
-  }
   if(delta>.5&&unit-delta>.5)style.sheet?.insertRule(q+'{padding-top:'+(pad+delta)+'px!important}',style.sheet.cssRules.length);
  }
  for(const [root,layer] of guides){
  layer.style.height=(root===d.body?Math.max(0,d.documentElement.scrollHeight-(layer.getBoundingClientRect().top+d.defaultView.scrollY)):root.scrollHeight)+'px';
- if(sheet){
-   // Use the same column tracks and gutters as the page, including its size preference.
-   if(root===d.body && (state.columns||state.units)){
-    const cols=d.createElement('div');
-    // Marked as a guide: the observer above must not take it for new content and redraw for ever.
-    cols.dataset.dcGuide='';
-    cols.className='wrap g12';
-    cols.style.cssText='height:100%;zoom:'+zoom;
-    const count=Number(css(d,sheet).getPropertyValue('--cols'));
-    for(let i=0;i<count;i++){
-     const col=d.createElement('div');
-     if(state.columns)col.style.boxShadow='inset 1px 0 #1464ff,inset -1px 0 #1464ff';
-     if(state.units)col.style.background='rgba(41,121,255,.48)';
-     cols.append(col);
-    }
-    layer.append(cols);
-   }
-   const rule=(color,h)=>'repeating-linear-gradient(to bottom,'+color+' 0 1px,transparent 1px '+(h*zoom)+'px)';
-   layer.style.background=state.lines?rule('#2979ff',L)+','+rule('#2979ff66',step):'none';
-  }else layer.style.background='linear-gradient(#37308e 1px,transparent 1px) 0 0/100% '+L+'px,linear-gradient(#37308e55 1px,transparent 1px) 0 0/100% '+step+'px';
+  layer.style.background='linear-gradient(#37308e 1px,transparent 1px) 0 0/100% '+L+'px,linear-gradient(#37308e55 1px,transparent 1px) 0 0/100% '+step+'px';
  }
 }
 
-for(const id of [...axes,'leading','alpha','div','snap','lines']){
+for(const id of [...axes,'leading','alpha','div',...(snapping?['snap']:[]),'lines']){
  const input=$(id);
  input.onchange=()=>{if(input.localName!=='fieldset'&&(!input.value||!input.checkValidity())){sync();return}
  change(()=>{if(id==='leading')state.autoLeading=false;state[id]=get(input)})};
 }
-$('alpha').oninput=()=>{for(const [d,{lines}] of docs)if(state.lines||library&&d===document&&(state.columns||state.units))lines.style.opacity=$('alpha').value/100};
-$('mode').onchange=()=>change(()=>state.modes[role()]=dock?$('mode').dataset.value:$('mode').value);
-$('role').onchange=()=>sync();
+$('alpha').oninput=()=>{for(const [d,{lines}] of docs)if(state.lines||state.columns||state.units)lines.style.opacity=$('alpha').value/100};
+if(snapping)$('mode').onchange=()=>change(()=>state.modes[role()]=dock?$('mode').dataset.value:$('mode').value);
+if(snapping)$('role').onchange=()=>sync();
 function panel(open){if(dock){if(!open)pick(false);return}$('panel').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open));if(!open)pick(false)}
 if(!dock){$('toggle').onclick=()=>panel($('panel').hidden);$('close').onclick=()=>panel(false);$('toggle').addEventListener('click',()=>pick(false))}
 $('pick').onclick=()=>{pick(!picking);if(picking)reveal(false)};
@@ -317,18 +320,9 @@ $('apply').onclick=()=>{
 };
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open){panel(false);pick(false)}});
 attach(document,'page');sync();schedule();
-window.addEventListener('resize',schedule);
-if(library){
- // Search hides groups without replacing nodes. Reflow after the Swiss section pass, too.
- const filter=document.querySelector('.lib-find');
- if(filter)new MutationObserver(schedule).observe(filter,{subtree:true,attributes:true,attributeFilter:['hidden']});
- const sections=new MutationObserver(schedule);
- for(const el of document.querySelectorAll('body>header,body>main,body>.lib-hero,.prose h2,.prose h3,.prose section>p,iframe.native'))
-  sections.observe(el,{attributes:true,attributeFilter:['style']});
- window.addEventListener('load',schedule);
-}
+window.addEventListener('resize',()=>{if(snapping||state.lines||state.columns||state.units)schedule()});
 // page-moves.js asks for the final positions before it animates the page in.
-window.addEventListener('pn-settle',()=>draw());
+if(snapping)window.addEventListener('pn-settle',()=>draw());
 // Pages kept by the browser, or open in another tab, follow the shared grid.
 const follow=()=>{loadShared();sync();schedule()};
 if(sharedKey){window.addEventListener('pageshow',e=>{if(e.persisted)follow()});window.addEventListener('storage',e=>{if(e.key===sharedKey)follow()})}

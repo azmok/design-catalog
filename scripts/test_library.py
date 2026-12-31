@@ -590,7 +590,7 @@ def kinds(_):
         line('===')
         for page in ('elements/index.html', 'components/actions.html', 'index.html'):
             t.p.goto((HUMAN / page).as_uri())
-            t.p.wait_for_function("document.querySelector('[data-dc-guide]')?.style.position")
+            t.p.wait_for_function("document.querySelector('[data-dc-guide]')?.hidden")
             got = t.p.evaluate("[getComputedStyle(document.querySelector('[data-dc-guide]')).opacity,localStorage['dc.editorial.grid.v1:library']]")
             t.ok('', f'{page} へ移ると罫線がオンに戻る {got}', got[0] == '0')
         t.p.locator('#view-open').click()
@@ -649,6 +649,43 @@ def kinds(_):
     return bad
 
 
+ROWS = """opened=>{document.querySelectorAll('.entry details').forEach(d=>d.open=opened);
+const main=document.querySelector('main.lib-art'),B=parseFloat(getComputedStyle(main).getPropertyValue('--B')),start=document.querySelector('body>.lib-hero,body>main.lib-art').getBoundingClientRect().top+B*.75,bad=[];let n=0;
+for(const e of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,dt,dd,li')){
+  if(e.closest('.stage,.neu-app,.lib-artwork')||!e.offsetHeight||e.querySelector('p,li')||getComputedStyle(e).display==='grid')continue;
+  const s=document.createElement('span');s.style.cssText='all:initial;display:inline-block;width:0;height:0;vertical-align:baseline';e.prepend(s);const y=s.getBoundingClientRect().top-start;s.remove();
+  const off=k=>{const v=((y%k)+k)%k;return Math.min(v,k-v)};n++;
+  if(off(B/4)>.6||(e.localName==='p'&&!e.dataset.swissRole&&off(B)>.6))bad.push([e.closest('.entry')?.dataset.entry||'',`「${e.textContent.trim().slice(0,12)}」が罫線から ${off(B/4).toFixed(1)}px（本文の行から ${off(B).toFixed(1)}px）ずれる`])}
+return {n,bad,moved:[...document.querySelectorAll('main,main *')].filter(e=>!e.closest('.stage,.neu-app')&&/margin|padding|top/.test(e.getAttribute('style')||'')).length}}"""
+
+
+def rows(widths):
+    """文字が行の線に乗っている。位置は CSS だけで決まり、開いてから動かさない（あずま 2026-12-31）"""
+    from playwright.sync_api import sync_playwright
+    bad = []
+    calc = (ROOT / lib.SD / 'swiss-default.js').read_text(encoding='utf-8')
+    calc = calc[calc.index('function swissTypeCompute('):calc.index('(function(){const de=document.documentElement;let tm;')]
+    with sync_playwright() as pw:
+        b = engine(pw)
+        for page in PAGES:
+            t = Tab(b, (widths[0], 900), page=page)
+            for w in widths:
+                t.tag = f'{page} {w}'
+                t.p.set_viewport_size({'width': w, 'height': 900})
+                t.p.wait_for_timeout(60)
+                for opened in (False, True):
+                    got = t.p.evaluate(ROWS, opened)
+                    t.bad += [(e, f'{t.tag} ▸ {m}') for e, m in got['bad'][:3]]
+                    t.ok('', '文字が1つも測れない', got['n'])
+                    t.ok('', 'スクリプトが余白を書き換えている', not got['moved'])
+                if page == 'index.html':
+                    same = t.p.evaluate("([src,vw])=>{const f=Function(src+';return swissTypeCompute')(),inner=Math.min(1200,vw-2*Math.max(20,vw*.04)),v=f(vw,vw>1100?inner-3*(inner+28)/12:inner),c=getComputedStyle(document.documentElement),n=k=>parseFloat(c.getPropertyValue(k));return [[v.fs,v.L,v.h2,v.h3],[n('--fs'),n('--B'),n('--h2-line'),n('--h3-line')]]}", [calc, w])
+                    t.ok('', f'文字の大きさ・行の高さが土台の式と違う {same}', same[0] == same[1])
+            bad += t.close()
+        b.close()
+    return bad
+
+
 def templates(size):
     """型：実物のページが開き、エラーと横はみ出しが無い"""
     from playwright.sync_api import sync_playwright
@@ -703,7 +740,7 @@ def main():
     bad = [('', m) for m in static()]
     if '--static' not in sys.argv:
         jobs = [(looks, s, d, PAGES[k::2]) for s in SIZES for d in (False, True) for k in (0, 1)]
-        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), (guide, None), (kinds, None), *((templates, s) for s in SIZES)]
+        jobs += [(baseline, None), (simulated, None), (works, SIZES[0]), (works, SIZES[2]), (guide, None), (kinds, None), *((rows, w) for w in ((320, 360, 390), (430, 600, 700), (768, 1024, 1101), (1280, 1440, 1920))), *((templates, s) for s in SIZES)]
         with ProcessPoolExecutor(min(4, os.cpu_count() or 2)) as pool:
             for r in [pool.submit(*j) for j in jobs]:
                 bad += r.result()

@@ -7,6 +7,7 @@ python scripts/build_apps.py が apps/*-studio/index.html・Design Library・ア
 ## 置き方は2つ
 
 - **調整パネルの中**（Design Library と、新しいアプリの全部。あずまの既定 2026-12-30）：`<aside id="view" data-editorial="範囲の名前">` の中に `<div id="…" data-editorial-slot="grid">` と `data-editorial-slot="parts"` を置く。中身は editor.js が Neu Kit の部品で作り、左下のボタンは出ない。タブは `plugins/neu-kit/tabs.js`。罫線は初めはオフ。罫線の設定は、同じ範囲名のページ全部で1つ（あずま 2026-12-30。ページごとに覚えると、オフにしても次のページで戻る）。部品ごとの書式は、今もページごと
+- Design Library だけは、位置が CSS に書いてある完成品なので、罫線は描くだけ。文字の位置は測らない・動かさない（「揃える」の選択肢も出さない。あずま 2026-12-31）
 - **左下の「組版」ボタン**：`data-editorial` の無い画面。前からのアプリ用
 - Editorial Studio を同梱しない所では、script に `data-studio="none"` を付けると、開くボタンが出ない
 

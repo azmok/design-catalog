@@ -19,7 +19,9 @@
 <link rel="stylesheet" href="../../../../plugins/state-json/state-json.css">
 <link rel="stylesheet" href="../../../../plugins/neu-kit/soft.css">
 <link rel="stylesheet" href="../../../../plugins/neu-kit/relief.css">
+<link rel="stylesheet" href="../assets/library-type.css">
 <link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/library-heights.css">
 <link rel="stylesheet" href="../assets/library-palettes.css">
 <link rel="stylesheet" href="../assets/simulated-states.css">
 <style>:root{--band:#5A1F3D;--or:#62A8E5}</style>
@@ -28,7 +30,6 @@
 <script src="../assets/library-view.js"></script>
 <script src="../../../../plugins/page-nav/page-moves.js"></script>
 <script defer blocking="render" src="../../../../design-systems/visual-design/swiss-design/default/swiss-mixed.js"></script>
-<script defer blocking="render" src="../../../../design-systems/visual-design/swiss-design/default/swiss-default.js"></script>
 <script defer blocking="render" src="../../../../plugins/neu-kit/neu-kit.js"></script>
 <script defer blocking="render" src="../../../../plugins/neu-kit/soft.js"></script>
 <script defer blocking="render" src="../../../../plugins/neu-kit/relief.js"></script>
@@ -52,7 +53,7 @@
 <header class="hero">
   <div class="wrap g12"><hgroup><h1>紙面の題<span>.</span></h1><p>副題は、結論を1文で。</p></hgroup></div>
 </header>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="ページの題：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;ページの題&lt;/title&gt;&lt;body&gt;&lt;header class=&quot;hero&quot;&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="ページの題：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;ページの題&lt;/title&gt;&lt;body&gt;&lt;header class=&quot;hero&quot;&gt;
   &lt;div class=&quot;wrap g12&quot;&gt;&lt;hgroup&gt;&lt;h1&gt;紙面の題&lt;span&gt;.&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;副題は、結論を1文で。&lt;/p&gt;&lt;/hgroup&gt;&lt;/div&gt;
 &lt;/header&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="prose"><dl><dt>守ること</dt><dd>h1 は1ページに1つ。題の点は飾りなので span に入れる</dd><dt>足りない所</dt><dd>h1 の見た目は題の帯（.hero）の中だけにある。本文に裸の h1 を置くと、ブラウザの既定のまま出る</dd><dt>関係</dt><dd><a href="../components/content.html#component-hero" class="neu-link">題の帯（部品）</a>、<a href="text.html#element-headings" class="neu-link">見出し h2–h6（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/section.v0.json" class="neu-link">ヒーロー</a> <code>info-section-002</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css" class="neu-link"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
@@ -68,7 +69,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre><
 <h5>h5 弱い見出し</h5>
 <h6>h6 注の見出し</h6>
 <p>見出しの下に、本文が続く。</p>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="見出し h2–h6：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;見出し h2–h6&lt;/title&gt;&lt;body&gt;&lt;h2&gt;h2 章の見出し&lt;/h2&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="見出し h2–h6：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;見出し h2–h6&lt;/title&gt;&lt;body&gt;&lt;h2&gt;h2 章の見出し&lt;/h2&gt;
 &lt;h3&gt;h3 節の見出し&lt;/h3&gt;
 &lt;h4&gt;h4 段落の見出し&lt;/h4&gt;
 &lt;h5&gt;h5 弱い見出し&lt;/h5&gt;
@@ -86,7 +87,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre><
 <div class="compare"><div><p class="stage-name" data-swiss-role="caption"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <p class="lead">要約の段落は .lead。本文より一段大きい。</p>
 <p>本文の段落。行の長さは和文でおよそ35字までに抑え、段落の間は1行あける。<span>span は意味を足さない</span>ので、見た目も変わらない。<br>br は、詩や住所のように改行そのものに意味があるときだけ使う。</p>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="段落：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;段落&lt;/title&gt;&lt;body&gt;&lt;p class=&quot;lead&quot;&gt;要約の段落は .lead。本文より一段大きい。&lt;/p&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="段落：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;段落&lt;/title&gt;&lt;body&gt;&lt;p class=&quot;lead&quot;&gt;要約の段落は .lead。本文より一段大きい。&lt;/p&gt;
 &lt;p&gt;本文の段落。行の長さは和文でおよそ35字までに抑え、段落の間は1行あける。&lt;span&gt;span は意味を足さない&lt;/span&gt;ので、見た目も変わらない。&lt;br&gt;br は、詩や住所のように改行そのものに意味があるときだけ使う。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="prose"><dl><dt>関係</dt><dd><a href="../foundations/index.html#foundation-typography" class="neu-link">文字（基礎）</a>、<a href="../foundations/index.html#foundation-layout" class="neu-link">余白とグリッド（基礎）</a></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css" class="neu-link"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>
 <details><summary>写して使う HTML</summary><pre tabindex="0" aria-label="段落の HTML"><code>&lt;p class=&quot;lead&quot;&gt;要約の段落は .lead。本文より一段大きい。&lt;/p&gt;
@@ -99,7 +100,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre><
 <p>検索語の<mark>ハイライト（mark）</mark>。</p>
 <p><s>古い価格（s）</s> <del>削除（del）</del> <ins>追加（ins）</ins> <u>綴りの誤り（u）</u></p>
 <p><small>補足・権利表記（small）</small></p>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="強調と印：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;強調と印&lt;/title&gt;&lt;body&gt;&lt;p&gt;&lt;strong&gt;重要（strong）&lt;/strong&gt;と、&lt;b&gt;目立たせるだけ（b）&lt;/b&gt;。&lt;/p&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="強調と印：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;強調と印&lt;/title&gt;&lt;body&gt;&lt;p&gt;&lt;strong&gt;重要（strong）&lt;/strong&gt;と、&lt;b&gt;目立たせるだけ（b）&lt;/b&gt;。&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;強調（em）&lt;/em&gt;は傍点、&lt;i&gt;Neue Grafik（i）&lt;/i&gt;は書名・外国語。&lt;/p&gt;
 &lt;p&gt;検索語の&lt;mark&gt;ハイライト（mark）&lt;/mark&gt;。&lt;/p&gt;
 &lt;p&gt;&lt;s&gt;古い価格（s）&lt;/s&gt; &lt;del&gt;削除（del）&lt;/del&gt; &lt;ins&gt;追加（ins）&lt;/ins&gt; &lt;u&gt;綴りの誤り（u）&lt;/u&gt;&lt;/p&gt;
@@ -118,7 +119,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre><
 <p><time datetime="1958">1958年</time>創刊、<data value="18">全18号</data>。</p>
 <p>H<sub>2</sub>O、10<sup>3</sup>、<ruby>版面<rp>（</rp><rt>はんめん</rt><rp>）</rp></ruby>。</p>
 <p>名前：<bdi>إيان</bdi>、<bdo dir="rtl">Swiss</bdo></p>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="文中の小さい要素：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;文中の小さい要素&lt;/title&gt;&lt;body&gt;&lt;p&gt;&lt;q&gt;形は内容に従う&lt;/q&gt;（&lt;cite&gt;見本の引用&lt;/cite&gt;）&lt;/p&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="文中の小さい要素：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;文中の小さい要素&lt;/title&gt;&lt;body&gt;&lt;p&gt;&lt;q&gt;形は内容に従う&lt;/q&gt;（&lt;cite&gt;見本の引用&lt;/cite&gt;）&lt;/p&gt;
 &lt;p&gt;&lt;dfn&gt;ベースライン&lt;/dfn&gt;は文字の下の線。&lt;abbr title=&quot;International Typographic Style&quot;&gt;ITS&lt;/abbr&gt; は略語。&lt;/p&gt;
 &lt;p&gt;&lt;time datetime=&quot;1958&quot;&gt;1958年&lt;/time&gt;創刊、&lt;data value=&quot;18&quot;&gt;全18号&lt;/data&gt;。&lt;/p&gt;
 &lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O、10&lt;sup&gt;3&lt;/sup&gt;、&lt;ruby&gt;版面&lt;rp&gt;（&lt;/rp&gt;&lt;rt&gt;はんめん&lt;/rt&gt;&lt;rp&gt;）&lt;/rp&gt;&lt;/ruby&gt;。&lt;/p&gt;
@@ -133,7 +134,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre><
 <section class="entry" id="element-link" data-entry="element.link"><div class="prose"><h2>リンク</h2><p>別のページや節へ移る</p><ul class="lib-status" data-swiss-role="caption"><li>実装 <b>● あり</b></li><li>確認 <b>確認済み</b>（chromium）</li><li><code>a[href]</code></li></ul></div>
 <div class="compare"><div><p class="stage-name" data-swiss-role="caption"><b>あずまの既定</b></p><div class="stage prose" data-page-nav-skip>
 <p>続きは<a href="../index.html">ライブラリの入口</a>にある。</p>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="リンク：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;リンク&lt;/title&gt;&lt;body&gt;&lt;p&gt;続きは&lt;a href=&quot;../index.html&quot;&gt;ライブラリの入口&lt;/a&gt;にある。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="リンク：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;リンク&lt;/title&gt;&lt;body&gt;&lt;p&gt;続きは&lt;a href=&quot;../index.html&quot;&gt;ライブラリの入口&lt;/a&gt;にある。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="compare wide"><div><p class="stage-name" data-swiss-role="caption"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p><div class="stage prose" data-page-nav-skip inert data-simulated>
 <p>ふつう <a href="../index.html">リンク</a></p>
 <p>重ねた <a href="../index.html" data-sim="hover">リンク</a></p>
@@ -151,7 +152,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre><
   <nav aria-label="見本の移動"><p><b>nav</b>　<a href="../index.html">主な移動</a></p></nav>
   <footer><p><b>footer</b>　書いた人・日付</p></footer>
 </article>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="ページの骨組み：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;ページの骨組み&lt;/title&gt;&lt;body&gt;&lt;article&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="ページの骨組み：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;ページの骨組み&lt;/title&gt;&lt;body&gt;&lt;article&gt;
   &lt;header&gt;&lt;p&gt;&lt;b&gt;header&lt;/b&gt;　記事の頭&lt;/p&gt;&lt;/header&gt;
   &lt;section aria-label=&quot;見本の節&quot;&gt;&lt;p&gt;&lt;b&gt;section&lt;/b&gt;　見出しを持つまとまり&lt;/p&gt;&lt;/section&gt;
   &lt;aside aria-label=&quot;見本の補足&quot;&gt;&lt;p&gt;&lt;b&gt;aside&lt;/b&gt;　本文から外れる補足&lt;/p&gt;&lt;/aside&gt;
@@ -172,7 +173,7 @@ design-systems/visual-design/swiss-design/default/swiss-default.js</code></pre><
 <p>前の話題。</p>
 <hr>
 <p>次の話題。</p>
-</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" data-min="60" title="話題の区切り：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;話題の区切り&lt;/title&gt;&lt;body&gt;&lt;p&gt;前の話題。&lt;/p&gt;
+</div></div><div><p class="stage-name" data-swiss-role="caption"><b>ブラウザそのまま</b>　CSS なし。OS とブラウザで変わる</p><iframe class="native" data-grid-ignore loading="lazy" sandbox="allow-same-origin allow-popups" title="話題の区切り：ブラウザそのまま" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;&lt;title&gt;話題の区切り&lt;/title&gt;&lt;body&gt;&lt;p&gt;前の話題。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;次の話題。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div>
 <div class="prose"><dl><dt>関係</dt><dd><a href="text.html#element-headings" class="neu-link">見出し h2–h6（要素）</a></dd><dt>設計の型</dt><dd><a href="../../../../data/info/layout.v0.json" class="neu-link">線で区切る</a> <code>info-layout-006</code></dd><dt>正本</dt><dd><a href="../../../../design-systems/visual-design/swiss-design/default/swiss-default.css" class="neu-link"><code>design-systems/visual-design/swiss-design/default/swiss-default.css</code></a></dd></dl>

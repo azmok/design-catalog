@@ -1,0 +1,123 @@
+/* 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない。見本の枠の高さ（本文の行の数）。元は spec/ai/library/heights.json＝scripts/library_heights.py が測った値 */
+#component-dialog>.compare:nth-of-type(2) .stage,#component-toggle>.compare:nth-of-type(2) .stage,#component-icon>.compare:nth-of-type(2) .stage,#component-tabs>.compare:nth-of-type(2) .stage,#element-link>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*2)}
+#element-range>.compare:nth-of-type(2) .native,#element-button>.compare:nth-of-type(2) .native,#element-meter>.compare:nth-of-type(2) .native,#element-output>.compare:nth-of-type(2) .native,#element-dialog>.compare:nth-of-type(2) .native{height:calc(var(--B)*2)}
+#element-button>.compare:nth-of-type(2) .stage,#element-progress>.compare:nth-of-type(2) .stage,#element-meter>.compare:nth-of-type(2) .stage,#component-bar>.compare:nth-of-type(2) .stage,#element-dialog>.compare:nth-of-type(2) .stage,#component-input>.compare:nth-of-type(2) .stage,#component-select>.compare:nth-of-type(2) .stage,#component-range>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*3)}
+#element-select>.compare:nth-of-type(2) .native,#element-progress>.compare:nth-of-type(2) .native,#element-link>.compare:nth-of-type(2) .native{height:calc(var(--B)*3)}
+#element-dl>.compare:nth-of-type(2) .stage,#element-range>.compare:nth-of-type(2) .stage,#element-output>.compare:nth-of-type(2) .stage,#component-panel>.compare:nth-of-type(2) .stage,#component-card>.compare:nth-of-type(2) .stage,#element-quote>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*4)}
+#element-textarea>.compare:nth-of-type(2) .native,#element-checkbox>.compare:nth-of-type(2) .native,#element-radio>.compare:nth-of-type(2) .native{height:calc(var(--B)*4)}
+#element-ul>.compare:nth-of-type(2) .stage,#element-radio>.compare:nth-of-type(2) .stage,#component-button>.compare:nth-of-type(2) .stage,#component-toggle>.compare:nth-of-type(3) .stage,#component-select>.compare:nth-of-type(3) .stage{min-height:calc(var(--B)*5)}
+#element-number>.compare:nth-of-type(2) .native{height:calc(var(--B)*5)}
+#element-ol>.compare:nth-of-type(2) .stage,#element-button>.compare:nth-of-type(3) .stage,#component-sheet>.compare:nth-of-type(2) .stage,#element-link>.compare:nth-of-type(3) .stage,#element-hr>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*6)}
+#element-ul>.compare:nth-of-type(2) .native,#element-dl>.compare:nth-of-type(2) .native,#element-other-inputs>.compare:nth-of-type(2) .native,#element-quote>.compare:nth-of-type(2) .native,#element-code-block>.compare:nth-of-type(2) .native,#element-h1>.compare:nth-of-type(2) .native,#element-hr>.compare:nth-of-type(2) .native,#element-details>.compare:nth-of-type(2) .native{height:calc(var(--B)*6)}
+#element-checkbox>.compare:nth-of-type(2) .stage,#element-code-inline>.compare:nth-of-type(2) .stage,#component-link>.compare:nth-of-type(2) .stage,#element-details>.compare:nth-of-type(2) .stage,#component-input>.compare:nth-of-type(3) .stage,#component-sidenote>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*7)}
+#element-ol>.compare:nth-of-type(2) .native,#element-code-inline>.compare:nth-of-type(2) .native{height:calc(var(--B)*7)}
+#element-number>.compare:nth-of-type(2) .stage,#element-textarea>.compare:nth-of-type(2) .stage,#element-select>.compare:nth-of-type(2) .stage,#component-button>.compare:nth-of-type(3) .stage,#component-picker>.compare:nth-of-type(2) .stage,#component-table>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*8)}
+#element-text-field>.compare:nth-of-type(2) .native,#element-fieldset>.compare:nth-of-type(2) .native,#element-table>.compare:nth-of-type(2) .native{height:calc(var(--B)*8)}
+#element-fieldset>.compare:nth-of-type(2) .stage,#element-code-block>.compare:nth-of-type(2) .stage,#element-table>.compare:nth-of-type(2) .stage,#element-figure>.compare:nth-of-type(2) .stage,#element-img>.compare:nth-of-type(2) .stage,#component-relief-text>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*9)}
+#element-figure>.compare:nth-of-type(2) .native{height:calc(var(--B)*9)}
+#component-button>.compare:nth-of-type(4) .stage,#component-link>.compare:nth-of-type(3) .stage,#element-h1>.compare:nth-of-type(2) .stage,#element-paragraph>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*10)}
+#element-sectioning>.compare:nth-of-type(2) .native,#element-img>.compare:nth-of-type(2) .native{height:calc(var(--B)*10)}
+#element-other-inputs>.compare:nth-of-type(2) .stage,#element-sectioning>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*11)}
+#element-inline-text>.compare:nth-of-type(2) .stage,#element-av>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*12)}
+#element-inline-text>.compare:nth-of-type(2) .native{height:calc(var(--B)*12)}
+#component-toc>.compare:nth-of-type(2) .stage,#component-hero>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*13)}
+#element-paragraph>.compare:nth-of-type(2) .native{height:calc(var(--B)*13)}
+#element-text-field>.compare:nth-of-type(2) .stage,#element-text-field>.compare:nth-of-type(3) .stage,#element-headings>.compare:nth-of-type(2) .stage,#element-emphasis>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*14)}
+#element-headings>.compare:nth-of-type(2) .native,#element-emphasis>.compare:nth-of-type(2) .native,#element-av>.compare:nth-of-type(2) .native{height:calc(var(--B)*14)}
+.lib-find>.sf{min-height:calc(var(--B)*18)}
+#composition-search-filter>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*73)}
+
+@media(min-width:380px){
+#element-progress>.compare:nth-of-type(2) .native{height:calc(var(--B)*2)}
+#component-card>.compare:nth-of-type(2) .stage,#component-input>.compare:nth-of-type(3) .stage{min-height:calc(var(--B)*3)}
+#element-textarea>.compare:nth-of-type(2) .native{height:calc(var(--B)*3)}
+#element-number>.compare:nth-of-type(2) .native,#element-other-inputs>.compare:nth-of-type(2) .native{height:calc(var(--B)*4)}
+#element-checkbox>.compare:nth-of-type(2) .stage,#element-button>.compare:nth-of-type(3) .stage,#component-sheet>.compare:nth-of-type(2) .stage,#component-button>.compare:nth-of-type(3) .stage,#component-link>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*5)}
+#element-fieldset>.compare:nth-of-type(2) .native,#element-quote>.compare:nth-of-type(2) .native,#element-hr>.compare:nth-of-type(2) .native{height:calc(var(--B)*5)}
+#component-table>.compare:nth-of-type(2) .stage,#component-sidenote>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*6)}
+#element-text-field>.compare:nth-of-type(2) .native,#element-code-inline>.compare:nth-of-type(2) .native{height:calc(var(--B)*6)}
+#element-number>.compare:nth-of-type(2) .stage,#element-textarea>.compare:nth-of-type(2) .stage,#element-select>.compare:nth-of-type(2) .stage,#component-picker>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*7)}
+#element-table>.compare:nth-of-type(2) .native{height:calc(var(--B)*7)}
+#element-code-block>.compare:nth-of-type(2) .stage,#element-table>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*8)}
+#component-button>.compare:nth-of-type(4) .stage{min-height:calc(var(--B)*9)}
+#element-other-inputs>.compare:nth-of-type(2) .stage,#element-figure>.compare:nth-of-type(2) .stage,#element-img>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*10)}
+#component-hero>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*11)}
+#element-paragraph>.compare:nth-of-type(2) .native,#element-inline-text>.compare:nth-of-type(2) .native{height:calc(var(--B)*11)}
+.lib-find>.sf{min-height:calc(var(--B)*12)}
+#element-text-field>.compare:nth-of-type(2) .stage,#element-text-field>.compare:nth-of-type(3) .stage,#element-headings>.compare:nth-of-type(2) .stage,#element-emphasis>.compare:nth-of-type(2) .stage,#element-av>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*13)}
+#element-headings>.compare:nth-of-type(2) .native,#element-emphasis>.compare:nth-of-type(2) .native,#element-av>.compare:nth-of-type(2) .native{height:calc(var(--B)*13)}
+#composition-search-filter>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*56)}
+}
+@media(min-width:460px){
+#component-button>.compare:nth-of-type(2) .stage,#component-toggle>.compare:nth-of-type(3) .stage,#component-select>.compare:nth-of-type(3) .stage{min-height:calc(var(--B)*2)}
+#component-panel>.compare:nth-of-type(2) .stage,#component-picker>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*3)}
+#component-button>.compare:nth-of-type(3) .stage{min-height:calc(var(--B)*4)}
+#element-quote>.compare:nth-of-type(2) .native{height:calc(var(--B)*4)}
+#element-ul>.compare:nth-of-type(2) .native,#element-dl>.compare:nth-of-type(2) .native,#element-text-field>.compare:nth-of-type(2) .native,#element-code-block>.compare:nth-of-type(2) .native,#element-details>.compare:nth-of-type(2) .native{height:calc(var(--B)*5)}
+#element-ol>.compare:nth-of-type(2) .native,#element-table>.compare:nth-of-type(2) .native{height:calc(var(--B)*6)}
+#element-code-block>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*7)}
+#element-fieldset>.compare:nth-of-type(2) .stage,#element-paragraph>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*8)}
+#element-paragraph>.compare:nth-of-type(2) .native{height:calc(var(--B)*8)}
+#component-link>.compare:nth-of-type(3) .stage{min-height:calc(var(--B)*9)}
+#element-inline-text>.compare:nth-of-type(2) .native,#element-sectioning>.compare:nth-of-type(2) .native,#element-img>.compare:nth-of-type(2) .native{height:calc(var(--B)*9)}
+.lib-find>.sf,#element-inline-text>.compare:nth-of-type(2) .stage,#component-relief-text>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*11)}
+#element-emphasis>.compare:nth-of-type(2) .native{height:calc(var(--B)*11)}
+#component-toc>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*12)}
+#element-headings>.compare:nth-of-type(2) .native,#element-figure>.compare:nth-of-type(2) .native,#element-av>.compare:nth-of-type(2) .native{height:calc(var(--B)*12)}
+#element-figure>.compare:nth-of-type(2) .stage,#element-img>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*13)}
+#element-av>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*16)}
+#composition-search-filter>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*47)}
+}
+@media(min-width:701px){
+#component-button>.compare:nth-of-type(3) .stage{min-height:calc(var(--B)*2)}
+#element-link>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*3)}
+#element-checkbox>.compare:nth-of-type(2) .native,#element-radio>.compare:nth-of-type(2) .native{height:calc(var(--B)*3)}
+#element-button>.compare:nth-of-type(2) .stage,#element-button>.compare:nth-of-type(3) .stage,#element-progress>.compare:nth-of-type(2) .stage,#element-meter>.compare:nth-of-type(2) .stage,#component-link>.compare:nth-of-type(2) .stage,#element-dialog>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*4)}
+#element-fieldset>.compare:nth-of-type(2) .native{height:calc(var(--B)*4)}
+#element-dl>.compare:nth-of-type(2) .stage,#element-range>.compare:nth-of-type(2) .stage,#element-output>.compare:nth-of-type(2) .stage,#element-quote>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*5)}
+#element-code-inline>.compare:nth-of-type(2) .native,#element-h1>.compare:nth-of-type(2) .native{height:calc(var(--B)*5)}
+#element-ul>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*6)}
+#element-paragraph>.compare:nth-of-type(2) .native{height:calc(var(--B)*6)}
+#element-ol>.compare:nth-of-type(2) .stage,#element-checkbox>.compare:nth-of-type(2) .stage,#component-button>.compare:nth-of-type(4) .stage,#element-paragraph>.compare:nth-of-type(2) .stage,#element-link>.compare:nth-of-type(3) .stage,#element-hr>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*7)}
+#element-code-inline>.compare:nth-of-type(2) .stage,#element-code-block>.compare:nth-of-type(2) .stage,#component-link>.compare:nth-of-type(3) .stage,#element-details>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*8)}
+#element-emphasis>.compare:nth-of-type(2) .native,#element-inline-text>.compare:nth-of-type(2) .native,#element-sectioning>.compare:nth-of-type(2) .native,#element-img>.compare:nth-of-type(2) .native{height:calc(var(--B)*8)}
+#element-fieldset>.compare:nth-of-type(2) .stage,#element-h1>.compare:nth-of-type(2) .stage,#component-hero>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*9)}
+.lib-find>.sf{min-height:calc(var(--B)*10)}
+#component-toc>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*11)}
+#element-headings>.compare:nth-of-type(2) .native,#element-av>.compare:nth-of-type(2) .native{height:calc(var(--B)*11)}
+#element-emphasis>.compare:nth-of-type(2) .stage,#element-inline-text>.compare:nth-of-type(2) .stage,#element-sectioning>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*12)}
+#element-headings>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*14)}
+#element-figure>.compare:nth-of-type(2) .native{height:calc(var(--B)*18)}
+#element-figure>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*20)}
+#element-img>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*21)}
+#element-av>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*23)}
+#composition-search-filter>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*37)}
+}
+@media(min-width:1101px){
+#element-number>.compare:nth-of-type(2) .stage,#element-select>.compare:nth-of-type(2) .stage,#component-link>.compare:nth-of-type(2) .stage,#component-sidenote>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*5)}
+#element-fieldset>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*6)}
+#element-text-field>.compare:nth-of-type(2) .stage,#element-text-field>.compare:nth-of-type(3) .stage,#element-radio>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*7)}
+#element-paragraph>.compare:nth-of-type(2) .native{height:calc(var(--B)*7)}
+#element-checkbox>.compare:nth-of-type(2) .stage,#element-other-inputs>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*8)}
+#element-paragraph>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*9)}
+#element-h1>.compare:nth-of-type(2) .stage,#component-hero>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*10)}
+#element-figure>.compare:nth-of-type(2) .native{height:calc(var(--B)*10)}
+#element-figure>.compare:nth-of-type(2) .stage,#element-img>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*12)}
+#component-toc>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*13)}
+#element-emphasis>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*14)}
+#element-av>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*15)}
+#composition-search-filter>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*41)}
+}
+@media(min-width:1260px){
+#element-link>.compare:nth-of-type(2) .native{height:calc(var(--B)*2)}
+#component-link>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*3)}
+#component-sheet>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*4)}
+#element-text-field>.compare:nth-of-type(2) .native,#element-hr>.compare:nth-of-type(2) .native{height:calc(var(--B)*4)}
+#element-ol>.compare:nth-of-type(2) .native,#element-paragraph>.compare:nth-of-type(2) .native{height:calc(var(--B)*5)}
+#element-checkbox>.compare:nth-of-type(2) .stage,#element-other-inputs>.compare:nth-of-type(2) .stage,#element-code-block>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*7)}
+#component-relief-text>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*10)}
+#element-headings>.compare:nth-of-type(2) .native,#element-av>.compare:nth-of-type(2) .native{height:calc(var(--B)*10)}
+#element-img>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*11)}
+#element-av>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*14)}
+#composition-search-filter>.compare:nth-of-type(2) .stage{min-height:calc(var(--B)*36)}
+}
