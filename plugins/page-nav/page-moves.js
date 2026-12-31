@@ -47,18 +47,24 @@ function leave(to,a){const from=key(location.href),rel=from&&to?relation(from,to
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(a.target&&a.target!=='_self'))return;const to=key(a.href);
   /* いまいるページをもう一度：読み直さず、先頭へ戻る（読み直すと、飾りの付く前の姿が一瞬見える。あずま 2026-12-30 18:59） */
   if(to&&to===key(location.href)&&!a.hash){e.preventDefault();scrollTo({top:0,behavior:still()?'instant':'smooth'});return}
-  if(to&&to!==key(location.href)){hit={to,a:a.closest('.pn-bar')?null:a};leave(to,hit.a);if(!still())press(hit.a)}});
+  if(to&&to!==key(location.href)){hit={to,a:a.closest('.pn-bar')?null:a};keepLink(hit.a);leave(to,hit.a);if(!still())press(hit.a)}});
 addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;swapped=true;const to=key(e.activation?.entry?.url)||hit?.to;v.ready.catch(()=>{});v.finished.catch(()=>{}).then(clear);
   if(still()){v.skipTransition();return}
   clear();panels();name(leave(to,hit?.to===to?hit.a:null))});
 /* 押さずに離れるとき（履歴で戻る・進む）も、どこから来たかを残す。pageswap が行き先まで書いたあとは、上書きしない（上書きすると、戻るときの動きが消える。2026-12-29） */
-addEventListener('pagehide',()=>{revealed=false;keepSpot();const from=key(location.href),e=out();if(!from||hit||swapped)return;const on=seen(e);write({from,to:null,hash:on&&e!==title()?location.hash:'',morph:on,...(on?spotOf(e):{x:0,y:0,box:null})})});
+addEventListener('pagehide',()=>{revealed=false;settled=false;kept=true;keepSpot();const from=key(location.href),e=out();if(!from||hit||swapped)return;const on=seen(e);write({from,to:null,hash:on&&e!==title()?location.hash:'',morph:on,...(on?spotOf(e):{x:0,y:0,box:null})})});
 /* 動きが始まる前に、着く場所までスクロールしておく。ブラウザに任せると、動きの途中で飛び、上の段が消える（WebKit。あずまの動画 2026-12-30 18:58） */
 const entry=()=>'page-nav-y:'+(window.navigation?.currentEntry?.key||location.href);
 function keepSpot(){try{sessionStorage.setItem(entry(),String(Math.round(scrollY)))}catch{}}
-let settled=false,hashed=false;
+/* kept＝一度離れた画面。離れたあとにこの続きが動くのは、取っておいた画面に戻ったときだけ（pagereveal が pageshow より先に来るブラウザがあるので、離れるときに立てておく） */
+/* 押したリンクも覚えておき、戻ったときは同じリンクへ言葉を返す（同じ行き先のリンクが何本もあるため） */
+const links=()=>[...document.querySelectorAll('a[href]')];
+function keepLink(a){try{a?sessionStorage.setItem(entry()+':a',links().indexOf(a)):sessionStorage.removeItem(entry()+':a')}catch{}}
+function lastLink(p){let i=null;try{i=sessionStorage.getItem(entry()+':a')}catch{}const a=i===null?null:links()[+i];return a&&key(a.href)===p&&seen(a)?a:null}
+let settled=false,hashed=false,kept=false;
 function settle(){if(settled)return;settled=true;dispatchEvent(new Event('pn-settle')); /* 位置を後から直す部品（罫線に揃える）は、ここで先に済ませる */
-  if(performance.getEntriesByType?.('navigation')[0]?.type==='back_forward'){let y=null;try{y=sessionStorage.getItem(entry())}catch{}if(y!==null){scrollTo({top:+y,behavior:'instant'});return}}
+  /* 取っておいた画面（kept）に戻るときも同じ。iPad では、ブラウザが元の位置に戻すのが動きの始まりより遅く、押した言葉が「画面の外」と見なされて、言葉の戻る動きが消えていた（あずまの動画 2026-12-31 20:55） */
+  if(kept||performance.getEntriesByType?.('navigation')[0]?.type==='back_forward'){let y=null;try{y=sessionStorage.getItem(entry())}catch{}if(y!==null){if(Math.abs(scrollY-y)>1)scrollTo({top:+y,behavior:'instant'});return}}
   if(location.hash&&spot()){hashed=true;spot().scrollIntoView({behavior:'instant'})}}
 addEventListener('load',()=>{settled=true});
 /* 取っておいた画面に戻ったとき。pagereveal が来ないブラウザでは、予備の動きで見せる */
@@ -82,18 +88,22 @@ function play(rel,s,e2){root.dataset.nav=rel;const css=getComputedStyle(root),ms
   let used=false;const at=scrollY,mine=()=>{used=true},stay=()=>{if(!used&&hashed&&Math.abs(scrollY-at)>1)scrollTo({top:at,behavior:'instant'})},ev=['wheel','touchmove','keydown','pointerdown'];ev.forEach(k=>addEventListener(k,mine,{passive:true}));addEventListener('scroll',stay);
   return Promise.all(runs).then(()=>{delete root.dataset.nav;ev.forEach(k=>removeEventListener(k,mine));removeEventListener('scroll',stay);if(!used&&hashed)spot()?.scrollIntoView({behavior:'instant'})})}
 function enter(){const s=read(),here=key(location.href);if(still()||!here||!s.from||(s.to&&s.to!==here)||Date.now()-s.t>8000||!document.body?.animate)return;const rel=relation(s.from,here);if(!rel)return;
-  write({});settle();if(rel!=='up'&&!s.to)s.morph=false;play(rel,s.morph||s.to?s:{},!s.morph?null:rel==='down'?(location.hash&&heading(spot()))||title():rel==='up'?word(link(s.from,s.hash)):null)}
+  write({});settle();if(rel!=='up'&&!s.to)s.morph=false;play(rel,s.morph||s.to?s:{},!s.morph?null:rel==='down'?(location.hash&&heading(spot()))||title():rel==='up'?word(lastLink(s.from)||link(s.from,s.hash)):null)}
 if(!('onpagereveal'in window)){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enter);else enter()}
 /* 時計は、最初のコマが画面に出てから動かす。WebKit（iPad・iPhone）は、重い最初のコマを描いている間も時計を進めるので、動きの前半が飛んで「いきなり着く」ように見える（あずまの動画 2026-12-30 21:48。420ms のうち 90〜240ms が飛んでいた） */
 function hold(v,own){v.ready.then(()=>{const all=own||document.getAnimations().filter(a=>a.effect?.pseudoElement?.startsWith('::view-transition'));if(!all.length)return;
   for(const a of all){a.pause();a.currentTime=0}
   let go=()=>{go=()=>{};for(const a of all)if(a.playState==='paused')a.play()},n=0,last=0;setTimeout(()=>go(),400);
   const beat=t=>{if(++n>2&&(t-last<34||n>8)){go();return}last=t;requestAnimationFrame(beat)};requestAnimationFrame(beat)}).catch(()=>{})}
+/* 絵の置き場所を確かめる。iPad では、動きの直前にスクロールすると、貼り付いた上の段の場所が古いまま測られ、画面の外（上）に置かれて、動いている間だけ消える（あずまの動画 2026-12-31 20:55）。外れているときだけ、正しい場所に置き直す */
+function place(n,e,stuck){if(!e)return;const q=e.getBoundingClientRect(),y=stuck?Math.max(0,q.top):q.top,m=new DOMMatrixReadOnly(getComputedStyle(root,`::view-transition-group(${n})`).transform);
+  if(m.f>=y-1&&m.f<=y+150)return;root.style.setProperty(`--${n}-at`,`translate(${q.left}px,${y}px)`);root.setAttribute(`data-at-${n}`,'')}
+const unplace=()=>{for(const n of['pn-bar','title'])root.removeAttribute(`data-at-${n}`)};
 /* 押したカードは、次の画面が出るまで押した姿のまま。待つ間に元へ戻ると、押せていないように見える */
 const press=a=>{unpress();a?.setAttribute('data-going','')},unpress=()=>document.querySelectorAll('[data-going]').forEach(a=>a.removeAttribute('data-going'));
 addEventListener('pageshow',unpress);
 /* 次のページが最初に描かれる前 */
-addEventListener('pagereveal',e=>{revealed=true;const v=e.viewTransition;if(!v){enter();return}const here=key(location.href),s=read(),done=()=>{if(moving!==v)return;moving=null;clear();delete root.dataset.nav;delete root.dataset.navTitle;if(broke&&!stopped.has(v))enter()};let broke=false;moving=v;
+addEventListener('pagereveal',e=>{revealed=true;const v=e.viewTransition;if(!v){enter();return}const here=key(location.href),s=read(),done=()=>{if(moving!==v)return;moving=null;clear();delete root.dataset.nav;delete root.dataset.navTitle;unplace();if(broke&&!stopped.has(v))enter()};let broke=false;moving=v;
   v.ready.catch(()=>{broke=true});v.finished.catch(()=>{}).then(done);
   if(still()||!here||s.to!==here||!s.from){stopped.add(v);v.skipTransition();return}
   const rel=relation(s.from,here);if(!rel){stopped.add(v);v.skipTransition();return}
@@ -102,9 +112,10 @@ addEventListener('pagereveal',e=>{revealed=true;const v=e.viewTransition;if(!v){
   settle();
   root.dataset.nav=rel;panels();hold(v);
   let e2=null;if(s.morph&&rel==='down')e2=(location.hash&&heading(spot()))||title();
-  if(s.morph&&rel==='up')e2=word(link(s.from,s.hash));
+  if(s.morph&&rel==='up')e2=word(lastLink(s.from)||link(s.from,s.hash));
   name(e2);
   if(e2&&s.box){const q=e2.getBoundingClientRect(),[x,y,,,f]=s.box;root.style.setProperty('--pn-title',`translate(${x-q.left}px,${y-q.top}px) scale(${f/parseFloat(getComputedStyle(e2).fontSize)})`);root.dataset.navTitle=''}
+  v.ready.then(()=>{place('pn-bar',document.querySelector('.pn-bar'),true);if(e2&&s.box)place('title',e2)}).catch(()=>{});
   const r=rel==='down'?s:e2&&(q=>({x:q.left+q.width/2,y:q.top+q.height/2}))(e2.getBoundingClientRect());
   if(r?.x){root.style.setProperty('--pn-x',r.x+'px');root.style.setProperty('--pn-y',r.y+'px')}});
 /* 1ページのアプリ：同じ文書の中で、同じ動きを使う。中身は、動きが無くても必ず替わる */

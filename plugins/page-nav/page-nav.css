@@ -31,7 +31,9 @@ a.neu-btn[data-going],a.neu-card[data-going]{box-shadow:var(--neu-in)}
 ::view-transition-group(*){animation-duration:var(--pn-time);animation-timing-function:var(--pn-ease)}
 ::view-transition-group(title){z-index:3}::view-transition-group(pn-bar){z-index:5}
 /* 上の段は、動かさず最初から次の姿で出す。画面を描くのが間に合わないとき、段が消えて後から出るのを防ぐ（あずまの動画 2026-12-30 18:58） */
-::view-transition-group(pn-bar),::view-transition-new(pn-bar){animation:none}::view-transition-old(pn-bar){display:none}::view-transition-group(*.pn-panel){z-index:6}
+::view-transition-group(pn-bar),::view-transition-new(pn-bar){animation:none}::view-transition-old(pn-bar){display:none}
+/* 場所を測り間違えたときだけ置き直す（page-moves.js の place） */
+:root[data-at-pn-bar]::view-transition-group(pn-bar){transform:var(--pn-bar-at)!important}:root[data-at-title]::view-transition-group(title){transform:var(--title-at)!important}::view-transition-group(*.pn-panel){z-index:6}
 ::view-transition-old(title),::view-transition-new(title){height:100%;width:auto;animation-duration:calc(var(--pn-time)*.6)}
 /* 題：場所と大きさの差（--pn-title）だけを transform で動かす。幅と高さを動かす既定の動きは、読み込み直後に止まって、最後に飛ぶ */
 :root[data-nav-title]::view-transition-group(title){animation:none}
