@@ -522,6 +522,22 @@ def moves(_):
                 go(page.go_back)
                 if abs(page.evaluate('scrollY') - 200) > 3:
                     bad.append(('', f'戻ったとき、元の場所にいない {page.evaluate("scrollY")}（200 のはず）'))
+                # 2026-12-31 20:55 の動画：一覧の途中から入って戻ると、言葉は、押したそのリンクへ帰る。上の段は、置き場所がずれて測られても消えない
+                ctx.add_init_script("""if(self===top)addEventListener('pagereveal',e=>e.viewTransition?.ready.then(()=>requestAnimationFrame(()=>{const t=document.querySelector('[data-vt]'),R=document.documentElement;
+                  sessionStorage.back=JSON.stringify({nav:R.dataset.nav,i:[...document.querySelectorAll('a[href]')].indexOf(t?.closest('a')),bar:new DOMMatrixReadOnly(getComputedStyle(R,'::view-transition-group(pn-bar)').transform).f})})).catch(()=>{}));
+                  if(self===top)document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='::view-transition-group(pn-bar){transform:translateY(-400px)}';document.head.append(s)})""")
+                page.goto(url + 'index.html')
+                page.wait_for_timeout(900)
+                want = page.evaluate("""()=>{const L=[...document.querySelectorAll('a[href]')],a=L.filter(a=>a.getAttribute('href')==='elements/text.html#element-h1').pop();a.scrollIntoView({block:'center',behavior:'instant'});window.__a=a;return [L.indexOf(a),Math.round(scrollY)]}""")
+                page.wait_for_timeout(200)
+                go(lambda: page.evaluate('__a.click()'))
+                go(page.go_back)
+                back = json.loads(page.evaluate("sessionStorage.back||'null'") or 'null')
+                if can and (not back or back['nav'] != 'up' or back['i'] != want[0]):
+                    bad.append(('', f'戻ったとき、言葉が押したリンクへ帰らない {back}（リンク {want[0]} のはず）'))
+                if can and back and abs(back['bar']) > 1:
+                    bad.append(('', f'動いている間、上の段が画面の外にある {back}'))
+                page.goto(url + 'components/index.html')
                 n = page.evaluate('sessionStorage.loads')
                 press('.pn-tabs a[aria-current]')
                 page.wait_for_function('scrollY<2', timeout=4000)

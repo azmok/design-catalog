@@ -19,7 +19,7 @@
   ["motion","押した時の影だけ 0.15 秒。軽減の設定では止める","partial","unverified"],
   ["responsive","700・820・1100px で組み方が変わる","yes","unverified"]],
  "elements-text.json":[
-  ["h1","1ページに1つ。何のページかを一言で言う","yes","passed"],
+  ["h1","1ページに1つ。何のページかを一言で言う","yes","failed"],
   ["headings","節の始まりと、中身の深さを示す","yes","passed"],
   ["paragraph","本文と、最初の要約（.lead）","yes","passed"],
   ["emphasis","文の中で、重み・変更・補足を区別する","yes","passed"],
@@ -51,7 +51,7 @@
   ["checkbox","それぞれを、選ぶ・選ばない","yes","passed"],
   ["radio","2〜4個を見比べて1つ選ぶ","yes","passed"],
   ["range","だいたいの量を、動かして決める","yes","passed"],
-  ["other-inputs","OS の道具を開いて入れる","yes","passed"],
+  ["other-inputs","OS の道具を開いて入れる","yes","failed"],
   ["button","その場で何かを実行する","yes","passed"],
   ["fieldset","関係する入力を、1つの問いにまとめる","yes","passed"],
   ["progress","終わりのある作業が、どこまで進んだか","yes","passed"],
