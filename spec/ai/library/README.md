@@ -64,6 +64,7 @@ ai-brains の `tools/report`（報告の生成器）は、まだこの台帳を�
 
 1. `entries/*.json` に1件足す（形は [schema/library-entry.schema.json](../../../schema/library-entry.schema.json)）。見本は `fixtures/`。`<style>`・`<script>`・Base64 は入れない。見た目を直すのは正本だけ。
 2. 組み立てる：`python scripts/build_apps.py`（`spec/human/library/` のページと `index.json` ができる。手で直さない。手で書くのは `assets/library.css`・`library.js`・`placeholder.svg` だけ）
+   - 位置は CSS に書いてあり、開いたときに測ったり動かしたりしない（あずま 2026-12-31）。罫線・青塗りは確認用に描くだけ。見本・文・CSS を変えたら、先に枠の高さを測り直す：`uv run --no-project --with playwright==1.62.0 python scripts/library_heights.py`（`heights.json` ができる）→ `python scripts/build_apps.py`。行に乗っているかは `test_library.py` の `rows` が見る
 3. 検査：
 
 ```sh

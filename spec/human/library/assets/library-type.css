@@ -1,0 +1,23 @@
+/* 生成物：scripts/build_library.py が spec/ai/library/ から作る。手で直さない。画面幅ごとの文字の大きさ・行の高さ・字間。swiss-default.js が開くたびに計算していた値を、幅の段にして書いておく */
+:root{--fs:14px;--B:22px;--b:11px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0006667,.01em);--h2-line:44px;--h3-line:33px}
+@media(min-width:338px){:root{--fs:14.25px;--B:22px;--b:11px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0006786,.01em);--h2-line:44px;--h3-line:33px}}
+@media(min-width:367px){:root{--fs:14.25px;--B:24px;--b:12px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0006786,.01em);--h2-line:48px;--h3-line:24px}}
+@media(min-width:373px){:root{--fs:14.5px;--B:24px;--b:12px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0006905,.01em);--h2-line:48px;--h3-line:24px}}
+@media(min-width:408px){:root{--fs:14.75px;--B:24px;--b:12px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007024,.01em);--h2-line:48px;--h3-line:24px}}
+@media(min-width:443px){:root{--fs:15px;--B:24px;--b:12px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007143,.01em);--h2-line:48px;--h3-line:24px}}
+@media(min-width:460px){:root{--fs:15px;--B:26px;--b:13px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007143,.01em);--h2-line:39px;--h3-line:26px}}
+@media(min-width:478px){:root{--fs:15.25px;--B:26px;--b:13px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007262,.01em);--h2-line:39px;--h3-line:26px}}
+@media(min-width:514px){:root{--fs:15.5px;--B:26px;--b:13px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007381,.01em);--h2-line:39px;--h3-line:26px}}
+@media(min-width:552px){:root{--fs:15.75px;--B:26px;--b:13px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007500,.01em);--h2-line:39px;--h3-line:26px}}
+@media(min-width:558px){:root{--fs:15.75px;--B:28px;--b:14px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007500,.01em);--h2-line:42px;--h3-line:28px}}
+@media(min-width:590px){:root{--fs:16px;--B:28px;--b:14px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007619,.01em);--h2-line:42px;--h3-line:28px}}
+@media(min-width:1215px){:root{--fs:16.25px;--B:28px;--b:14px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007738,.01em);--h2-line:42px;--h3-line:28px}}
+@media(min-width:1245px){:root{--fs:16.5px;--B:28px;--b:14px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007857,.01em);--h2-line:42px;--h3-line:28px}}
+@media(min-width:1260px){:root{--fs:16.5px;--B:30px;--b:15px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007857,.01em);--h2-line:45px;--h3-line:30px}}
+@media(min-width:1275px){:root{--fs:16.75px;--B:30px;--b:15px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0007976,.01em);--h2-line:45px;--h3-line:30px}}
+@media(min-width:1305px){:root{--fs:17px;--B:30px;--b:15px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0008095,.01em);--h2-line:45px;--h3-line:30px}}
+@media(min-width:1335px){:root{--fs:17.25px;--B:30px;--b:15px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0008214,.01em);--h2-line:45px;--h3-line:30px}}
+@media(min-width:1365px){:root{--fs:17.5px;--B:30px;--b:15px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0008333,.01em);--h2-line:45px;--h3-line:30px}}
+@media(min-width:1380px){:root{--fs:17.5px;--B:32px;--b:16px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0008333,.01em);--h2-line:48px;--h3-line:32px}}
+@media(min-width:1395px){:root{--fs:17.75px;--B:32px;--b:16px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0008452,.01em);--h2-line:48px;--h3-line:32px}}
+@media(min-width:1425px){:root{--fs:18px;--B:32px;--b:16px;--ls:clamp(0px,(100vw - 2*var(--pad) - 350px)*0.0008571,.01em);--h2-line:48px;--h3-line:32px}}

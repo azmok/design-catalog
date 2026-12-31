@@ -81,7 +81,7 @@ body>.lib-hero hgroup{grid-column:1/8}
 .stage :is(.neu-panel+.neu-card,.neu-card:has(.neu-link)){padding:14px 18px}
 .stage .neu-card:has(.neu-link){font-size:16px;line-height:28px}
 @media(max-width:700px){.stage:not(.neu-app){padding:var(--b)}}
-.native{display:block;width:100%;height:220px;border:0;background:Canvas;box-shadow:var(--sh-1)}
+.native{display:block;width:100%;height:calc(var(--B)*8);border:0;background:Canvas;box-shadow:var(--sh-1)}
 /* 台帳の一覧 */
 .lib-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--B) var(--G);margin-bottom:calc(var(--B)*2)}
 /* 段の入口＝押せる板。浮き→押すとへこむ */
@@ -131,3 +131,37 @@ body>.lib-hero hgroup{grid-column:1/8}
 @media print{.lib-bar,.lib-panel,.native{display:none!important}}
 :root[data-motion=slow]{--pn-time:950ms}
 :root[data-motion=off] :is(.pn-toc i,.lib-doors svg,.mp-fly){transition:none}
+/* 縦の位置は、ここで決めきる。開いてから測って動かさない（あずま 2026-12-31）。
+   高さは全部 --B（本文の1行）の倍数にする。文字は、箱を動かさず top で、いちばん近い --u の線に乗せる。
+   --x は、箱の上から文字の下の線までの距離（1.048 と .271 は Roboto Mono の字の上と下。ブラウザは px に丸めて置く）。--first は、最初の本文の線の位置。罫線（調整パネル）も、これを読んで引くだけ。
+   中身しだいで高さが変わる枠は、scripts/library_heights.py が測って library-heights.css に書く。確かめる：scripts/test_library.py の rows */
+:root{--u:calc(var(--b)/2);--first:calc(var(--u)*3);--h2-gap:calc(round(up,var(--h2-line) + 1px,var(--B)) - var(--h2-line))}
+body{position:relative}
+:is(.lib,.lib-hero,.lib-rail) :is(h1,h2,h3,h4,h5,h6,p,dt,dd,li,.lib-door b,.lib-door span,summary,.pn-crumb):not(.stage *,.neu-app *,.lib-list li),.lib-list li>span{position:relative;--x:calc(round(down,(1lh - round(1.048em,1px) - round(.271em,1px))/2,1px) + round(1.048em,1px));top:calc(round(nearest,var(--x),var(--u)) - var(--x))}
+/* 1行の高さ */
+.lib-hero h1{line-height:round(nearest,1.12em,var(--B))}
+:is(.lib-hero hgroup p,.lib-status,.stage-name,.lib-tally,.lib-foot,.lib-rail .toc,.lib-rail .toc a,.lib-rail .pn-crumb,.lib-doors .lib-door :is(b,span),.lib-list li,.lib-group h3,.lib-state :is(caption,th,td),.type-row>small),.lib :is(.swatches,.shadows,.icons) li{line-height:var(--B)}
+:is(.lib,.lib-rail) :is(p,dt,dd,li,summary) :is(code,small):not(.stage *){line-height:0} /* 文中のコードの書体で、行が高くならないように */
+/* 余白 */
+.entry>.prose>h2{margin-bottom:var(--h2-gap)}.lib-group>h2,.lib-wide .prose>h2{margin-bottom:calc(var(--h2-gap) + var(--B))}
+.lib .lib-status{margin-bottom:calc(var(--B) + var(--b))}
+.stage-name{margin-bottom:0}
+.lib-rail .toc{margin-top:0}.lib-rail .toc a{padding-block:var(--u)}
+.lib-tally{margin-top:var(--B)}
+@media(max-width:1100px){.lib-rail .toc a{padding-block:var(--b)}.lib-rail .lib-tally{margin-top:0}}
+@media(max-width:700px){.entry{padding:var(--B) var(--b)}.lib-doors{gap:var(--B) var(--G)}.lib-doors svg{height:var(--B)}}
+.lib-doors .lib-door{row-gap:0;padding-block:var(--B)}
+.lib-group h3{margin:calc(var(--B) + var(--b)) 0 var(--b)}
+.swatches span{margin-bottom:0}
+.type-row{padding-block:var(--B) 0}.type-row h2{margin-bottom:var(--h2-gap)}.type-row h3{margin-bottom:calc(round(up,var(--h3-line) + 1px,var(--B)) - var(--h3-line))}
+.icons{gap:var(--B) var(--b)}.icons li{gap:0}.icons svg{height:var(--B)}
+.lib-state caption{padding-bottom:var(--b)}
+/* 罫で区切る行は1行半。奇数だと半行ずれるので、最後に半行足す */
+.entry dl :is(dt,dd),.lib-list li,.lib-state :is(th,td){padding-block:var(--u)}
+.entry dl>:nth-last-child(-n+2):nth-of-type(odd),.lib-list li:last-child:nth-child(odd){margin-bottom:var(--b)}
+/* 写して使う HTML：狭い画面では折り返すので、コードも本文の1行ずつ */
+.entry details>summary{padding-block:var(--b)}
+.entry details>pre{line-height:var(--B)}
+.entry details>p:last-child{margin-bottom:var(--B)}
+/* 題が2行になる見本は、題の下も1行にして倍数に戻す。題を変えて rows の検査が落ちたら、ここに足す */
+@media(min-width:1101px){#component-picker>.prose>h2{margin-bottom:var(--B)}}
