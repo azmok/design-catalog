@@ -27,7 +27,7 @@ if(tune){const el=n=>tune.querySelector(`[name="${n}"]`),line=el('line'),names=[
 /* 状態をまるごと JSON に（あずま 2026-12-30 15:12）。覚える設定を足したら、ここにも名前を足す */
 const store=document.getElementById('vp-state'),home=new URL(window.PAGE_NAV?.root||'./',location.href).pathname;
 if(store)StateJSON.attach(store,{type:'design-library-state',version:1,file:'design-library-state',root:home,list:PAGE_NAV.pages,
-  keys:['library-view','library-theme','movable-panel:'+view.dataset.movable,'neu-tabs:library-view'],
+  keys:['library-view','library-theme','movable-panel:'+view.dataset.movable,'neu-tabs:library-view',...(window.LIBRARY_KEYS||[])],
   editorial:'library',
   now:()=>({...LibraryView.preset(),type:undefined,version:undefined,tab:document.querySelector('[data-neu-tabs] [aria-selected=true]')?.textContent}),
   adopt:d=>{const v=LibraryView.adopt(d);return v&&{type:'design-library-state',version:1,settings:{...StateJSON.make({keys:['library-theme'],editorial:'library'}).read().settings,'library-view':v}}},

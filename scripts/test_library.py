@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_library as lib
 
 ROOT, ENGINE = lib.ROOT, os.environ.get('BROWSER', 'chromium')
-HUMAN = ROOT / lib.HUMAN
+HUMAN = ROOT / lib.BENCH  # 1件ずつ開いて確かめるのは検査台。人が見るギャラリーは test_gallery.py
 SRC = lib.Source()
 ENTRIES = lib.load(SRC)
 PAGES = sorted(p.relative_to(HUMAN).as_posix() for p in HUMAN.rglob('*.html'))
@@ -446,7 +446,7 @@ def moves(_):
 
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))  # 公開したときと同じ http で見る
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    url = f'http://127.0.0.1:{server.server_port}/{lib.HUMAN}/'
+    url = f'http://127.0.0.1:{server.server_port}/{lib.BENCH}/'
     # 印（data-nav）が付いた瞬間を記録する。あとから見ると、重いページでは動きが先に終わっている。中の iframe にも同じ合図が来るので、いちばん外だけを見る
     log = """if(self===top)addEventListener('pagereveal',e=>{const h=document.documentElement,put=v=>{sessionStorage.moved=JSON.stringify(v)};put([false,'','']);
       sessionStorage.why=JSON.stringify({vt:!!e.viewTransition,nav:sessionStorage.getItem('page-nav'),state:document.readyState,high:innerHeight,links:[...document.querySelectorAll('.lib-doors a')].map(a=>Math.round(a.getBoundingClientRect().top)),h1:document.querySelector('h1')?.offsetHeight});

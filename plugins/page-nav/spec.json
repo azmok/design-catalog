@@ -13,7 +13,7 @@
     "neu-kit"
   ],
   "used_by": [
-    "spec/human/library/index.html",
+    "spec/ai/library/bench/index.html",
     "templates/neu-swiss-pages/index.html"
   ]
 }

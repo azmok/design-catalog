@@ -15,7 +15,9 @@ on:
       - 'plugins/adjust-guide/**'
       - 'templates/**'
       - 'scripts/build_library.py'
+      - 'scripts/build_gallery.py'
       - 'scripts/test_library.py'
+      - 'scripts/test_gallery.py'
       - 'scripts/test_movable_panel.py'
       - '.github/workflows/library-test.yml'
 permissions:
@@ -42,8 +44,11 @@ jobs:
         env:
           BROWSER: ${{ matrix.browser }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - run: python scripts/test_gallery.py --out gallery-${{ matrix.browser }}.json
+        env:
+          BROWSER: ${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: library-${{ matrix.browser }}
-          path: library-${{ matrix.browser }}.json
+          path: '*-${{ matrix.browser }}.json'

@@ -145,7 +145,8 @@ def plain(tmp):
         ok(f'{name}は使えない', bool(errors(**change)))
 
     # 変えた物だけを選ぶ：昔のページは一覧に無ければ見ない。新しいページは、用途が決まるまで合格にしない
-    ok('一覧にあるページは見る', c.changed('', {'spec/human/library/index.html': 'M'})[0] == [('spec/human/library/index.html', 'article')])
+    ok('一覧にあるページは見る', c.changed('', {'spec/ai/library/bench/index.html': 'M'})[0] == [('spec/ai/library/bench/index.html', 'article')])
+    ok('ギャラリーはアプリとして見る', c.changed('', {'spec/human/library/index.html': 'M'})[0] == [('spec/human/library/index.html', 'app')])
     ok('昔からあるページは見ない', c.changed('', {'spec/human/motion/modular-wave.html': 'M'})[:2] == ([], []))
     ok('用途の無い新しいページを知らせる', c.changed('', {'spec/human/motion/modular-wave.html': 'A'})[1] == ['spec/human/motion/modular-wave.html'])
     ok('対象外は理由を出す', '対象外' in c.changed('', {'apps/color-studio/index.html': 'M'})[2][0])

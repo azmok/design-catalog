@@ -2,7 +2,7 @@
 
 並んだ項目を、言葉とタブで絞る。クラやん（claude-code）・2026-12-27（#018）。
 
-- 見本：[Design Library の「構成」](../../spec/human/library/compositions/index.html)。実際に使っている所：[ライブラリの入口](../../spec/human/library/index.html)
+- 見本：[Design Gallery の「検索と絞り込み」](../../spec/human/library/index.html#fn-search-filter)。実際に使っている所：[ライブラリの検査台](../../spec/ai/library/bench/index.html)
 - 写して使う HTML：[`composition.search-filter.html`](../../spec/ai/library/fixtures/composition.search-filter.html)。`{{items}}` の所に、自分の項目を次の形で並べる。
 
 ```html

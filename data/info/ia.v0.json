@@ -332,7 +332,7 @@
     },
     "references": [
       {
-        "url": "spec/human/library/index.html",
+        "url": "spec/ai/library/bench/index.html",
         "note": "実物。部品は plugins/page-nav（クラやん 2026-12-28）"
       },
       {

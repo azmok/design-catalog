@@ -1,0 +1,340 @@
+{
+ "about": "人が見るギャラリー（spec/human/library/index.html）の対応表。1件＝1つの機能。見本の HTML はここに写さず、台帳（entries/・fixtures/）と実物のページを指すだけ。作るのは scripts/build_gallery.py。読み方は README.md の「ギャラリー」",
+ "categories": [
+  {"id": "typography", "name": "文字", "en": "Typography", "sample": "headings/swiss/h2"},
+  {"id": "color", "name": "色", "en": "Color", "sample": "palette/swiss/riso-federal"},
+  {"id": "material", "name": "素材", "en": "Material", "sample": "relief/neu/press"},
+  {"id": "icon", "name": "アイコン", "en": "Icon", "sample": "icon/neu/search"},
+  {"id": "button", "name": "ボタン", "en": "Button", "sample": "button/neu/primary"},
+  {"id": "form", "name": "フォーム", "en": "Form", "sample": "text-field/neu/standard"},
+  {"id": "navigation", "name": "ナビゲーション", "en": "Navigation", "sample": "link/neu/standard"},
+  {"id": "card", "name": "カードとパネル", "en": "Card & Panel", "sample": "card/neu/standard"},
+  {"id": "overlay", "name": "オーバーレイ", "en": "Overlay", "sample": "dialog/neu/standard"},
+  {"id": "feedback", "name": "フィードバック", "en": "Feedback", "sample": "progress/swiss/standard"},
+  {"id": "data", "name": "データ", "en": "Data", "sample": "table/swiss/full"},
+  {"id": "media", "name": "メディア", "en": "Media", "sample": "image/swiss/figure"},
+  {"id": "section", "name": "セクション", "en": "Section", "sample": "hero/swiss/short"},
+  {"id": "layout", "name": "レイアウト", "en": "Layout", "sample": "divider/swiss/standard"},
+  {"id": "page", "name": "ページ", "en": "Page", "sample": "page-app/neu/standard"},
+  {"id": "motion", "name": "モーション", "en": "Motion", "sample": "zoom/other/demo"}
+ ],
+ "styles": [
+  {"id": "neu", "name": "ニューモーフィズム", "short": "ニューモ"},
+  {"id": "swiss", "name": "スイス", "short": "スイス"},
+  {"id": "native", "name": "ブラウザ標準", "short": "ブラウザ"},
+  {"id": "other", "name": "そのほか", "short": "そのほか"}
+ ],
+ "collections": [
+  {"id": "flagship", "name": "フラッグシップ"},
+  {"id": "adopted", "name": "採用"},
+  {"id": "experimental", "name": "実験"},
+  {"id": "archive", "name": "保管"}
+ ],
+ "projects": [
+  {"id": "app-starter", "name": "アプリの出発点", "paths": ["templates/neu-swiss-app/"]},
+  {"id": "typography-studio", "name": "Typography Studio", "paths": ["apps/typography-studio/"]},
+  {"id": "article", "name": "記事と報告", "paths": ["scripts/article_html.py", "templates/swiss-default/"]},
+  {"id": "noe-shiftica", "name": "Noe Shiftica", "paths": ["apps/website-studio/"]}
+ ],
+ "no_exhibit": [
+  {"id": "component.panel-toggle", "why": "画面の幅で動きが変わるので、単体の見本が無い。実物はアプリの出発点の中"},
+  {"id": "element.sectioning", "why": "意味だけの要素で、見た目を持たない"},
+  {"id": "foundation.layout", "why": "実物はページの組み方（template.swiss-layouts）と同じファイル"},
+  {"id": "foundation.shape", "why": "決まりの文だけで、実物が無い"},
+  {"id": "foundation.interaction", "why": "操作の原則の文書"},
+  {"id": "foundation.responsive", "why": "画面の幅の決まりの文書"}
+ ],
+ "functions": [
+  {"id": "headings", "name": "見出し", "categories": ["typography"], "size": "r", "words": "heading title 章 節 h2 h3 h4", "styles": {
+     "swiss": [
+      {"id": "h2", "name": "章 h2", "from": "element.headings", "pick": ["0"], "has": "h2"},
+      {"id": "h3", "name": "節 h3", "from": "element.headings", "pick": ["1"], "has": "h3"},
+      {"id": "h4", "name": "段落 h4", "from": "element.headings", "pick": ["2"], "has": "h4"},
+      {"id": "h5", "name": "弱い h5", "from": "element.headings", "pick": ["3"], "has": "h5"},
+      {"id": "h6", "name": "注 h6", "from": "element.headings", "pick": ["4"], "has": "h6"}]}},
+  {"id": "paragraph", "name": "段落", "categories": ["typography"], "size": "m", "words": "paragraph lead body 本文 要約 リード 文章", "styles": {
+     "swiss": [
+      {"id": "lead", "name": "要約", "from": "element.paragraph", "pick": ["0"], "has": "lead"},
+      {"id": "body", "name": "本文", "from": "element.paragraph", "pick": ["1"], "has": "本文の段落"}]}},
+  {"id": "type-scale", "name": "文字の段階", "categories": ["typography"], "size": "m", "words": "scale size 大きさ サイズ 書体 フォント font", "styles": {
+     "swiss": [
+      {"id": "scale", "name": "5つの段階", "from": "foundation.typography", "kind": "demo"}]}},
+  {"id": "emphasis", "name": "強調と印", "categories": ["typography"], "size": "r", "words": "strong em mark highlight 太字 傍点 蛍光ペン 取り消し線 下線", "styles": {
+     "swiss": [
+      {"id": "strong", "name": "太字", "from": "element.emphasis", "pick": ["0"], "has": "strong"},
+      {"id": "em", "name": "傍点", "from": "element.emphasis", "pick": ["1"], "has": "<em>"},
+      {"id": "mark", "name": "蛍光", "from": "element.emphasis", "pick": ["2"], "has": "<mark>"},
+      {"id": "edit", "name": "直した跡", "from": "element.emphasis", "pick": ["3"], "has": "<del>"},
+      {"id": "small", "name": "注の字", "from": "element.emphasis", "pick": ["4"], "has": "<small>"}]}},
+  {"id": "inline-text", "name": "文中の要素", "categories": ["typography"], "size": "r", "words": "ruby quote abbr sub sup ルビ 引用 略語 用語 上付き 下付き 日付", "styles": {
+     "swiss": [
+      {"id": "quote", "name": "文中の引用", "from": "element.inline-text", "pick": ["0"], "has": "<q>"},
+      {"id": "term", "name": "用語と略語", "from": "element.inline-text", "pick": ["1"], "has": "<dfn>"},
+      {"id": "time", "name": "日付と数", "from": "element.inline-text", "pick": ["2"], "has": "<time"},
+      {"id": "ruby", "name": "ルビ・上下付き", "from": "element.inline-text", "pick": ["3"], "has": "<ruby>"},
+      {"id": "bidi", "name": "向きの違う字", "from": "element.inline-text", "pick": ["4"], "has": "<bdi>"}]}},
+  {"id": "blockquote", "name": "引用", "categories": ["typography"], "size": "s", "words": "quote blockquote 引用文 出典", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.quote"}]}},
+  {"id": "code-block", "name": "コードのかたまり", "categories": ["typography"], "size": "m", "words": "code pre block 等幅 プログラム コード", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.code-block"}]}},
+  {"id": "code-inline", "name": "文中のコード", "categories": ["typography"], "size": "r", "words": "code kbd samp var 等幅 キー 変数 コード", "styles": {
+     "swiss": [
+      {"id": "inline", "name": "コード", "from": "element.code-inline", "pick": ["0"], "has": "grid-template"},
+      {"id": "key", "name": "キーと出力", "from": "element.code-inline", "pick": ["1"], "has": "<kbd>"},
+      {"id": "var", "name": "変数", "from": "element.code-inline", "pick": ["2"], "has": "<var>"}]}},
+  {"id": "list", "name": "リスト", "categories": ["typography", "data"], "size": "r", "words": "list ul ol 箇条書き 番号 手順 一覧", "styles": {
+     "swiss": [
+      {"id": "bullet", "name": "箇条書き", "from": "element.ul"},
+      {"id": "number", "name": "番号つき", "from": "element.ol", "pick": ["0"], "has": "最初の手順"},
+      {"id": "start", "name": "途中の番号から", "from": "element.ol", "pick": ["1"], "has": "start=\"3\""}]}},
+  {"id": "terms", "name": "名前と中身", "categories": ["typography", "data"], "size": "l", "words": "dl dt dd terms 用語 説明 定義 一覧", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.dl"}]}},
+  {"id": "sidenote", "name": "わき注", "categories": ["typography", "section"], "size": "l", "words": "note aside annotation 注釈 補足", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "component.sidenote"}]}},
+  {"id": "divider", "name": "話題の区切り", "categories": ["typography", "layout"], "size": "s", "words": "hr divider separator 罫線 仕切り", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.hr"}]}},
+  {"id": "type-grid", "name": "文字とグリッドの実験", "categories": ["typography", "layout"], "size": "l", "words": "type grid baseline 行送り 基準線 段組み", "collection": "experimental", "styles": {
+     "swiss": [
+      {"id": "lab", "name": "実験", "page": "templates/type-grid-lab/index.html", "from": "template.type-grid-lab"}]}},
+  {"id": "palette", "name": "配色", "categories": ["color"], "size": "r", "words": "palette swatch theme color 色 パレット 紙 帯 点", "min": 175, "styles": {
+     "swiss": [
+      {"id": "riso-federal", "name": "Riso Federal", "from": "foundation.color", "kind": "demo", "pick": ["0"], "has": "riso-federal"},
+      {"id": "teal-fluoro", "name": "Teal Fluoro", "from": "foundation.color", "kind": "demo", "pick": ["1"], "has": "teal-fluoro"},
+      {"id": "emerald-coral", "name": "Emerald Coral", "from": "foundation.color", "kind": "demo", "pick": ["2"], "has": "emerald-coral"},
+      {"id": "bordeaux-cornflower", "name": "Bordeaux Cornflower", "from": "foundation.color", "kind": "demo", "pick": ["3"], "has": "bordeaux-cornflower"},
+      {"id": "mono-bleu", "name": "Mono Bleu", "from": "foundation.color", "kind": "demo", "pick": ["4"], "has": "mono-bleu"},
+      {"id": "editorial", "name": "Editorial", "from": "foundation.color", "kind": "demo", "pick": ["5"], "has": "editorial"}]}},
+  {"id": "palette-engine", "name": "配色を試す", "categories": ["color"], "size": "l", "words": "palette engine generator 色 生成 比較", "styles": {
+     "other": [
+      {"id": "engine", "name": "6配色と生成", "page": "plugins/color-kit/swiss/index.html"}]}},
+  {"id": "shadow", "name": "影", "categories": ["material"], "size": "w", "words": "shadow elevation 奥行き 高さ 浮き", "min": 150, "styles": {
+     "swiss": [
+      {"id": "sh1", "name": "1段目", "from": "foundation.elevation", "kind": "demo", "pick": ["0"], "has": "--sh-1"},
+      {"id": "sh2", "name": "2段目", "from": "foundation.elevation", "kind": "demo", "pick": ["1"], "has": "--sh-2"},
+      {"id": "sh3", "name": "3段目", "from": "foundation.elevation", "kind": "demo", "pick": ["2"], "has": "--sh-3"}]}},
+  {"id": "relief", "name": "凹凸の文字", "categories": ["material", "typography"], "size": "r", "words": "relief emboss deboss press 型押し へこみ 立体 ニューモーフィズム", "min": 190, "styles": {
+     "neu": [
+      {"id": "press", "name": "型押し", "from": "component.relief-text", "pick": ["0"], "has": "neu-press"},
+      {"id": "raised", "name": "浮き", "from": "component.relief-text", "pick": ["1"], "has": "neu-raised"},
+      {"id": "sunk", "name": "へこみ", "from": "component.relief-text", "pick": ["2"], "has": "neu-sunk"}]}},
+  {"id": "relief-lab", "name": "凹凸の作り方", "categories": ["material", "typography"], "size": "l", "words": "relief emboss 折れ 型押し 浮き 比較 実験", "collection": "experimental", "styles": {
+     "other": [
+      {"id": "four", "name": "4つの作り方", "page": "design-systems/visual-design/neumorphism/relief-type-claude-2026-12-29.html"}]}},
+  {"id": "texture", "name": "質感", "categories": ["material"], "size": "l", "words": "texture noise grain pattern ノイズ 紙の目 粒 背景", "styles": {
+     "other": [
+      {"id": "kit", "name": "ノイズと背景", "page": "plugins/texture-kit/index.html"}]}},
+  {"id": "icon", "name": "操作の絵", "categories": ["icon"], "size": "r", "words": "icon svg symbol アイコン 記号 線画", "min": 110, "names": {"close": "閉じる", "expand": "広げる", "shrink": "縮める", "plus": "足す", "minus": "減らす", "undo": "元に戻す", "redo": "やり直す", "reset": "既定に戻す", "reload": "読み直す", "dark": "明るさ", "language": "言語", "settings": "設定", "panel": "パネル", "search": "探す", "copy": "写す", "download": "書き出す", "upload": "読み込む", "edit": "直す", "check": "選んだ", "play": "再生", "pause": "停止", "back": "前へ", "forward": "次へ", "help": "説明"}, "styles": {
+     "neu": [
+      {"id": "*", "name": "*", "from": "foundation.icons", "kind": "demo"}]}},
+  {"id": "button", "name": "ボタン", "categories": ["button"], "size": "r", "words": "button action cta 押す 実行 主役 送信", "min": 150, "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.button", "pick": ["0.1"], "has": "文字だけ"},
+      {"id": "primary", "name": "主役", "from": "component.button", "pick": ["0.3"], "has": "primary"},
+      {"id": "icon-text", "name": "絵と文字", "from": "component.button", "pick": ["0.2"], "has": "data-icon=\"reset\""},
+      {"id": "disabled", "name": "無効", "from": "component.button", "kind": "states", "pick": ["0.4"], "has": "disabled"},
+      {"id": "loading", "name": "処理中", "from": "component.button", "missing": true}],
+     "swiss": [
+      {"id": "primary", "name": "主役", "from": "element.button", "pick": ["0.0"], "has": "pri"},
+      {"id": "standard", "name": "標準", "from": "element.button", "pick": ["0.1"], "has": "消す"},
+      {"id": "disabled", "name": "無効", "from": "element.button", "pick": ["0.2"], "has": "disabled"}]}},
+  {"id": "icon-button", "name": "アイコンボタン", "categories": ["button", "icon"], "size": "w", "words": "icon button アイコン 絵だけ 閉じる 設定 コピー", "min": 100, "styles": {
+     "neu": [
+      {"id": "copy", "name": "コピー", "from": "component.button", "pick": ["0.0"], "has": "data-icon=\"copy\""},
+      {"id": "close", "name": "閉じる", "from": "component.icon", "pick": ["0.0"], "has": "data-icon=\"close\""},
+      {"id": "settings", "name": "設定", "from": "component.icon", "pick": ["0.1"], "has": "data-icon=\"settings\""},
+      {"id": "language", "name": "言語", "from": "component.icon", "pick": ["0.2"], "has": "data-icon=\"language\""}]}},
+  {"id": "toggle", "name": "切り替えボタン", "categories": ["button"], "size": "w", "words": "toggle pressed on off オン オフ", "min": 150, "styles": {
+     "neu": [
+      {"id": "text", "name": "文字つき", "from": "component.toggle", "pick": ["0.0"], "has": "目盛り"},
+      {"id": "icon", "name": "絵だけ", "from": "component.toggle", "pick": ["0.1"], "has": "aria-label=\"拡大\""},
+      {"id": "disabled", "name": "無効", "from": "component.toggle", "kind": "states", "pick": ["0.3"], "has": "disabled"}]}},
+  {"id": "button-group", "name": "ボタンの並び", "categories": ["button"], "size": "m", "words": "button group toolbar segmented ツールバー まとまり", "styles": {
+     "neu": [
+      {"id": "toolbar", "name": "道具の並び", "from": "component.button", "kind": "context", "pick": ["0"], "has": "道具の面"},
+      {"id": "segmented", "name": "1つだけ選ぶ", "from": "component.picker", "pick": ["0.1"], "has": "pk-weight"}]}},
+  {"id": "button-states", "name": "ボタンの状態（前の版）", "categories": ["button"], "size": "l", "words": "button state neumorphism 状態 前の版", "collection": "archive", "styles": {
+     "other": [
+      {"id": "sheet", "name": "状態の一覧", "page": "design-systems/visual-design/neumorphism/button-states-claude-2026-12-23.html"}]}},
+  {"id": "text-field", "name": "1行の入力", "categories": ["form"], "size": "r", "words": "input text field email password search テキスト 名前 メール 検索", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.input"},
+      {"id": "invalid", "name": "誤り", "from": "component.input", "missing": true}],
+     "swiss": [
+      {"id": "text", "name": "文字", "from": "element.text-field", "pick": ["0.0"], "has": "tf-name"},
+      {"id": "email", "name": "メール", "from": "element.text-field", "pick": ["0.1"], "has": "tf-mail"},
+      {"id": "search", "name": "検索", "from": "element.text-field", "pick": ["0.2"], "has": "tf-q"},
+      {"id": "password", "name": "パスワード", "from": "element.text-field", "pick": ["0.3"], "has": "tf-pw"},
+      {"id": "disabled", "name": "無効", "from": "element.text-field", "kind": "states", "pick": ["0.3"], "has": "tfs-d"}]}},
+  {"id": "textarea", "name": "長い文の入力", "categories": ["form"], "size": "m", "words": "textarea multiline 本文 感想 複数行", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.textarea"}],
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.textarea", "missing": true}]}},
+  {"id": "select", "name": "選択欄", "categories": ["form"], "size": "m", "words": "select dropdown プルダウン ドロップダウン 選ぶ", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.select"},
+      {"id": "disabled", "name": "無効", "from": "component.select", "kind": "states", "pick": ["0.2"], "has": "disabled"}],
+     "swiss": [
+      {"id": "grouped", "name": "まとまりつき", "from": "element.select", "pick": ["0.0"], "has": "optgroup"},
+      {"id": "disabled", "name": "無効", "from": "element.select", "pick": ["0.1"], "has": "disabled"}]}},
+  {"id": "picker", "name": "検索して選ぶ", "categories": ["form"], "size": "m", "words": "picker combobox search 書体 一覧 選ぶ", "styles": {
+     "neu": [
+      {"id": "list", "name": "検索つきの一覧", "from": "component.picker", "pick": ["0.0"], "has": "pk-font"}]}},
+  {"id": "checkbox", "name": "チェック", "categories": ["form"], "size": "s", "words": "checkbox check チェックボックス 複数 選ぶ 通知", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.checkbox"},
+      {"id": "mixed", "name": "一部だけ", "from": "element.checkbox", "missing": true}],
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.checkbox", "missing": true}]}},
+  {"id": "radio", "name": "1つだけ選ぶ", "categories": ["form"], "size": "s", "words": "ラジオボタン radio option ラジオ 択一", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.radio"}],
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.radio", "missing": true}]}},
+  {"id": "switch", "name": "スイッチ", "categories": ["form", "button"], "size": "s", "words": "switch on off オン オフ 切り替え", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.switch", "missing": true}]}},
+  {"id": "range", "name": "つまみ", "categories": ["form"], "size": "s", "words": "range slider スライダー 範囲 調整", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.range"}],
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.range"}]}},
+  {"id": "number", "name": "数の入力", "categories": ["form"], "size": "m", "words": "number stepper 数字 増やす 減らす 冊数", "styles": {
+     "swiss": [
+      {"id": "stepper", "name": "± つき", "from": "element.number", "pick": ["0.0"], "has": "num-step"},
+      {"id": "plain", "name": "± なし", "from": "element.number", "pick": ["0.1"], "has": "nm-b"}]}},
+  {"id": "date", "name": "日付の入力", "categories": ["form"], "size": "s", "words": "date calendar カレンダー 日にち", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.other-inputs", "pick": ["0.0"], "has": "type=\"date\""}]}},
+  {"id": "color-input", "name": "色の入力", "categories": ["form", "color"], "size": "s", "words": "color picker カラー 色を選ぶ", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.other-inputs", "pick": ["0.1"], "has": "type=\"color\""}]}},
+  {"id": "file", "name": "ファイルの入力", "categories": ["form", "media"], "size": "s", "words": "file upload アップロード 画像 添付", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.other-inputs", "pick": ["0.2"], "has": "type=\"file\""}]}},
+  {"id": "fieldset", "name": "入力のまとまり", "categories": ["form"], "size": "s", "words": "fieldset form group 住所 届け先 フォーム", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.fieldset"}]}},
+  {"id": "output", "name": "計算の結果", "categories": ["form", "data"], "size": "s", "words": "output result 値 数字 結果", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.output"}]}},
+  {"id": "link", "name": "リンク", "categories": ["navigation", "typography"], "size": "m", "words": "link anchor 移動 文中 彫り", "styles": {
+     "neu": [
+      {"id": "standard", "name": "彫り", "from": "component.link"}],
+     "swiss": [
+      {"id": "standard", "name": "下線", "from": "element.link"}]}},
+  {"id": "tabs", "name": "タブ", "categories": ["navigation"], "size": "s", "words": "tabs tab 切り替え", "styles": {
+     "neu": [
+      {"id": "standard", "name": "見た目", "from": "component.tabs"},
+      {"id": "switching", "name": "中身の切り替え", "from": "component.tabs", "missing": true}]}},
+  {"id": "toc", "name": "目次", "categories": ["navigation"], "size": "s", "words": "toc contents 章 節 もくじ", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "component.toc"},
+      {"id": "follow", "name": "読んでいる節を追う", "from": "component.toc", "missing": true}]}},
+  {"id": "app-bar", "name": "上のバー", "categories": ["navigation"], "size": "m", "words": "bar header toolbar ヘッダー 道具", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.bar"}]}},
+  {"id": "menu", "name": "メニュー", "categories": ["navigation", "overlay"], "size": "s", "words": "menu dropdown 項目", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.menu", "missing": true}]}},
+  {"id": "navigation-lab", "name": "移動のしかた", "categories": ["navigation"], "size": "l", "words": "navigation transition 画面遷移 タブ 目次 比較 実験", "collection": "experimental", "styles": {
+     "other": [
+      {"id": "compare", "name": "組み合わせを試す", "page": "design-systems/visual-design/neumorphism/library-navigation-claude-2026-12-27.html"}]}},
+  {"id": "card", "name": "カード", "categories": ["card"], "size": "s", "words": "card tile 紙 札", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.card"}]}},
+  {"id": "panel", "name": "パネル", "categories": ["card"], "size": "s", "words": "panel settings 道具 設定 面", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.panel"}]}},
+  {"id": "sheet", "name": "紙面", "categories": ["card"], "size": "s", "words": "sheet paper 紙 面", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.sheet"}]}},
+  {"id": "accordion", "name": "折りたたみ", "categories": ["card", "navigation"], "size": "s", "words": "accordion details disclosure 開閉 アコーディオン", "styles": {
+     "swiss": [
+      {"id": "open", "name": "開いている", "from": "element.details", "pick": ["0"], "has": "open"},
+      {"id": "closed", "name": "閉じている", "from": "element.details", "pick": ["1"], "has": "閉じている"}],
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.accordion", "missing": true}]}},
+  {"id": "dialog", "name": "ダイアログ", "categories": ["overlay"], "size": "s", "words": "dialog modal popup モーダル 確認 窓", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.dialog"}],
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.dialog"}]}},
+  {"id": "tooltip", "name": "吹き出し", "categories": ["overlay"], "size": "s", "words": "tooltip hint ヒント ツールチップ 説明", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.tooltip", "missing": true}]}},
+  {"id": "progress", "name": "進み具合", "categories": ["feedback"], "size": "s", "words": "progress loading 読み込み 進捗", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.progress"},
+      {"id": "indeterminate", "name": "終わりが不明", "from": "element.progress", "missing": true}],
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.progress", "missing": true}]}},
+  {"id": "meter", "name": "量の目盛り", "categories": ["feedback", "data"], "size": "s", "words": "meter gauge 難しさ 量 ゲージ", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "element.meter"}]}},
+  {"id": "toast", "name": "短い知らせ", "categories": ["feedback", "overlay"], "size": "s", "words": "toast notification snackbar 通知 お知らせ", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "component.toast", "missing": true}]}},
+  {"id": "table", "name": "表", "categories": ["data"], "size": "l", "words": "table grid 一覧 比較 数字 列 行", "styles": {
+     "swiss": [
+      {"id": "fit", "name": "幅に合う表", "from": "component.table"},
+      {"id": "full", "name": "脚つきの表", "from": "element.table"}]}},
+  {"id": "image", "name": "図と画像", "categories": ["media"], "size": "m", "words": "image figure picture 写真 絵 図版", "styles": {
+     "swiss": [
+      {"id": "figure", "name": "図と説明", "from": "element.figure"},
+      {"id": "image", "name": "画像", "from": "element.img"}]}},
+  {"id": "player", "name": "動画と音声", "categories": ["media"], "size": "m", "words": "video audio player 再生 映像 音", "styles": {
+     "swiss": [
+      {"id": "video", "name": "動画", "from": "element.av", "pick": ["0"], "has": "<video"},
+      {"id": "audio", "name": "音声", "from": "element.av", "pick": ["1"], "has": "<audio"}]}},
+  {"id": "forms-abstract", "name": "抽象図形", "categories": ["media"], "size": "l", "words": "shape form geometric 図形 幾何 飾り SVG", "styles": {
+     "other": [
+      {"id": "favorites", "name": "好きな図形", "page": "plugins/form-kit/index.html"},
+      {"id": "swiss", "name": "スイスの図形", "page": "plugins/form-kit/swiss/index.html"}]}},
+  {"id": "poster", "name": "ポスターの造形", "categories": ["media", "layout"], "size": "l", "words": "poster composition 構図 印刷 造形", "styles": {
+     "other": [
+      {"id": "atlas", "name": "13の軸", "page": "spec/human/poster-studio/poster-atlas.html"}]}},
+  {"id": "hero", "name": "題の帯", "categories": ["section", "typography"], "size": "l", "words": "hero header title 題 タイトル 見出し h1 冒頭", "min": 400, "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "from": "component.hero"},
+      {"id": "short", "name": "短い題", "from": "element.h1"}]}},
+  {"id": "search-filter", "name": "検索と絞り込み", "categories": ["section", "form"], "size": "l", "words": "search filter 探す 検索 条件", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "from": "composition.search-filter"}]}},
+  {"id": "layouts", "name": "ページの組み方", "categories": ["layout"], "size": "l", "words": "layout grid column 段組み 余白 組版 グリッド", "styles": {
+     "swiss": [
+      {"id": "six", "name": "6つの型", "page": "templates/swiss-layouts/index.html", "from": "template.swiss-layouts"}]}},
+  {"id": "page-app", "name": "アプリの出発点", "categories": ["page"], "size": "l", "words": "app starter template アプリ ひな形 設定 パネル", "styles": {
+     "neu": [
+      {"id": "standard", "name": "標準", "page": "templates/neu-swiss-app/index.html", "from": "template.neu-swiss-app"}]}},
+  {"id": "page-multi", "name": "何ページもある HTML", "categories": ["page"], "size": "l", "words": "site pages template サイト 複数 ひな形", "styles": {
+     "neu": [
+      {"id": "standard", "name": "入口", "page": "templates/neu-swiss-pages/index.html"}]}},
+  {"id": "page-compare", "name": "比較のページ", "categories": ["page"], "size": "l", "words": "compare table article 比較表 案", "styles": {
+     "swiss": [
+      {"id": "standard", "name": "標準", "page": "templates/swiss-default/example-compare.html", "from": "template.swiss-page"}]}},
+  {"id": "page-report", "name": "報告のページ", "categories": ["page"], "size": "l", "words": "report 報告 まとめ", "collection": "archive", "styles": {
+     "other": [
+      {"id": "standard", "name": "標準", "page": "templates/intelligent-report/index.html", "from": "template.intelligent-report"}]}},
+  {"id": "page-plan", "name": "開発計画のページ", "categories": ["page"], "size": "l", "words": "plan roadmap 計画 工程", "collection": "archive", "styles": {
+     "other": [
+      {"id": "standard", "name": "標準", "page": "templates/development-plan/index.html", "from": "template.development-plan"}]}},
+  {"id": "page-map", "name": "プロジェクトマップ", "categories": ["page"], "size": "l", "words": "map project 地図 全体", "collection": "archive", "styles": {
+     "other": [
+      {"id": "standard", "name": "標準", "page": "templates/project-map/index.html", "from": "template.project-map"}]}},
+  {"id": "page-studio", "name": "サイトの造形案", "categories": ["page", "section"], "size": "l", "words": "website studio journal ウェブサイト Noe 記事 ブログ", "collection": "experimental", "projects": ["noe-shiftica"], "styles": {
+     "other": [
+      {"id": "journal", "name": "7案", "page": "apps/website-studio/index.html"}]}},
+  {"id": "wave", "name": "モジュラーの波", "categories": ["motion"], "size": "l", "words": "motion animation wave 動き アニメーション 波", "styles": {
+     "other": [
+      {"id": "atlas", "name": "Modular Wave", "page": "spec/human/motion/modular-wave.html", "from": "foundation.motion"}]}},
+  {"id": "zoom", "name": "入れ子ズーム", "categories": ["motion", "navigation"], "size": "l", "words": "zoom recursive 拡大 階層 入れ子 動き", "styles": {
+     "other": [
+      {"id": "demo", "name": "試す", "page": "plugins/zoom-kit/index.html"}]}}
+ ]
+}

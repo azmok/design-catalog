@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AI, HUMAN = 'spec/ai/library', 'spec/human/library'
+BENCH = f'{AI}/bench'  # 検査台：HTML の写し・状態・正本までを1件ずつ並べた技術のページ（AI と検査が使う）。人が見るのは HUMAN のギャラリー（build_gallery.py）
 SD = 'design-systems/visual-design/swiss-design/default/'
 NK = 'plugins/neu-kit/'
 MP = 'plugins/movable-panel/'
@@ -146,7 +147,7 @@ def problems(entries, src):
                 bad.append(f'{i}: {f} が無い')
         used.update(e.get('fixtures', {}).values())
         for ref in ([s] if s.get('file') else []) + e.get('used_by', []):
-            if ref['file'].startswith(HUMAN + '/'):
+            if ref['file'].startswith((HUMAN + '/', BENCH + '/')):
                 continue  # このあと自分で作るページ。中身は scripts/test_library.py が見る
             need = ref['match'] if isinstance(ref['match'], list) else [ref['match']]
             text = src(ref['file']) if src.exists(ref['file']) else ''
@@ -281,7 +282,7 @@ ARTWORK = '<div class="lib-artwork" aria-hidden="true"><i class="la-tray"><i cla
 
 class Page:
     def __init__(self, src, path):
-        self.src, self.path = src, f'{HUMAN}/{path}'
+        self.src, self.path = src, f'{BENCH}/{path}'
         self.dir = posixpath.dirname(self.path)
 
     def to(self, rel):
@@ -297,21 +298,18 @@ class Page:
         """ファイルへの道。手元でも GitHub でも開ける相対のリンク"""
         return self.a(rel, f'<code>{esc(label or rel)}</code>')
 
-    def render(self, title, lead, palette, main, *, css=(), js=(), layout, toc=(), here='', side=''):
-        colors = {c['id']: c for c in json.loads(self.src(SD + 'tokens.json'))['color']['palettes']}
-        me = self.path.removeprefix(HUMAN + '/')
-        fonts = re.search(r'<link rel="preconnect".*?display=swap"[^>]*>', self.src(SD + 'head.html'), re.S)[0]
-        sheets = [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', PN + 'page-nav.css', AG + 'adjust-guide.css', NK + 'tabs.css', 'plugins/state-json/state-json.css', NK + 'soft.css', NK + 'relief.css', *[c for c in css if not c.startswith(SD)]]
-        scripts = [SD + 'swiss-mixed.js', NK + 'neu-kit.js', NK + 'soft.js', NK + 'relief.js', NK + 'tabs.js', 'plugins/state-json/state-json.js', MP + 'movable-panel.js', AG + 'adjust-guide.js', FV + 'focus-view.js', PN + 'page-nav.js', *js, f'{HUMAN}/assets/library.js']
-        scripts = list(dict.fromkeys(scripts))  # 同じファイルを2回読まない（relief.js が2回動き、同じ id が2つできていた。2026-12-30）
-        nav = ''.join(self.a(f'{HUMAN}/{p}', n, **{'class': 'neu-btn'}, **({'aria_current': 'page' if p == me else 'true'} if p == here else {})) for p, n in TABS)
-        secs = '<i aria-hidden="true"></i>' + ''.join(f'<a href="#{i}">{esc(n)}</a>' for i, n in toc)
-        # いまの場所：入口 › 段。今のページの名前は題にあるので書かない
-        up = [] if me == 'index.html' else TABS[:1] + [t for t in TABS if t[0] == here and here != me]
-        crumb = '<nav class="pn-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{HUMAN}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
+    def colors(self):
+        return {c['id']: c for c in json.loads(self.src(SD + 'tokens.json'))['color']['palettes']}
+
+    def fonts(self):
+        return re.search(r'<link rel="preconnect".*?display=swap"[^>]*>', self.src(SD + 'head.html'), re.S)[0]
+
+    def panel(self, extra=(), link=BENCH + '/components/navigation.html#component-link'):
+        """調整パネル（1つ）の中身。extra＝前に足すタブ [(id, 名前, 中身, 属性)]"""
+        colors = self.colors()
         swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
         tune = ('<div class="lib-tune" role="group" aria-label="リンクの彫り">'
-                f'<p data-page-nav-skip>続きは{self.a(HUMAN + "/components/navigation.html#component-link", "彫ったリンク")}にある</p>'
+                f'<p data-page-nav-skip>続きは{self.a(link, "彫ったリンク")}にある</p>'
                 + opts('link', 'リンクの彫り', [('pale', '淡い'), ('', 'ふつう'), ('dark', '濃い')], 'data-view')
                 + '<p class="neu-label lib-mode" data-mode aria-live="polite"></p><label class="lib-knob"><span class="neu-label">枠の色</span><input type="color" name="line" value="#c0ffb8"></label>'
                 + ''.join(f'<label class="lib-knob"><span class="neu-label">{n}</span><input class="neu-range" type="range" name="{k}" min="0" max="{m}" step="{st}" value="{v}"><b data-out="{k}"></b></label>' for k, n, m, st, v in (('lineW', '枠の太さ', .5, .01, .3), ('lineA', '枠の濃さ', 100, 1, 100), ('shade', '影：黒→色', 100, 1, 0), ('edge', '縁の光', 100, 1, 100), ('blur', '光の広がり', 24, .5, 0)))
@@ -320,11 +318,29 @@ class Page:
         looks = (theme + opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
                  + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view'))
         # 調整パネルは1つ。設定の種類はタブで分ける（あずま 2026-12-30）。罫線と部品の中身は plugins/editorial-controls/editor.js が入れる
-        kinds = [('look', '見た目', looks, ''), ('link', 'リンク', tune, ''), ('grid', '罫線', '', ' data-editorial-slot="grid"'), ('parts', '部品', '', ' data-editorial-slot="parts"'), ('state', '保存', '', '')]
-        on = lambda i: 'true' if i == 'look' else 'false'
-        panel = ('<div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="library-view">'
-                 + ''.join(f'<button type="button" class="neu-btn" role="tab" id="vt-{i}" aria-controls="vp-{i}" aria-selected="{on(i)}"{"" if i == "look" else TABOFF}>{n}</button>' for i, n, _, _ in kinds) + '</div>'
-                 + ''.join(f'<div role="tabpanel" id="vp-{i}" aria-labelledby="vt-{i}"{slot}{"" if i == "look" else " hidden"}>{c}</div>' for i, _, c, slot in kinds))
+        kinds = [*extra, ('look', '見た目', looks, ''), ('link', 'リンク', tune, ''), ('grid', '罫線', '', ' data-editorial-slot="grid"'), ('parts', '部品', '', ' data-editorial-slot="parts"'), ('state', '保存', '', '')]
+        first = kinds[0][0]
+        on = lambda i: 'true' if i == first else 'false'
+        return ('<div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="library-view">'
+                 + ''.join(f'<button type="button" class="neu-btn" role="tab" id="vt-{i}" aria-controls="vp-{i}" aria-selected="{on(i)}"{"" if i == first else TABOFF}>{n}</button>' for i, n, _, _ in kinds) + '</div>'
+                 + ''.join(f'<div role="tabpanel" id="vp-{i}" aria-labelledby="vt-{i}"{slot}{"" if i == first else " hidden"}>{c}</div>' for i, _, c, slot in kinds))
+
+    def sheets(self, css=()):
+        return [SD + 'swiss-default.css', *[c for c in css if c.startswith(SD)], *(NK + f for f in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css')), MP + 'movable-panel.css', FV + 'focus-view.css', PN + 'page-nav.css', AG + 'adjust-guide.css', NK + 'tabs.css', 'plugins/state-json/state-json.css', NK + 'soft.css', NK + 'relief.css', *[c for c in css if not c.startswith(SD)]]
+
+    def scripts(self, js=(), nav=(PN + 'page-nav.js',)):
+        found = [SD + 'swiss-mixed.js', NK + 'neu-kit.js', NK + 'soft.js', NK + 'relief.js', NK + 'tabs.js', 'plugins/state-json/state-json.js', MP + 'movable-panel.js', AG + 'adjust-guide.js', FV + 'focus-view.js', *nav, *js, f'{HUMAN}/assets/library.js']
+        return list(dict.fromkeys(found))  # 同じファイルを2回読まない（relief.js が2回動き、同じ id が2つできていた。2026-12-30）
+
+    def render(self, title, lead, palette, main, *, css=(), js=(), layout, toc=(), here='', side=''):
+        colors, fonts, sheets, scripts = self.colors(), self.fonts(), self.sheets(css), self.scripts(js)
+        me = self.path.removeprefix(BENCH + '/')
+        nav = ''.join(self.a(f'{BENCH}/{p}', n, **{'class': 'neu-btn'}, **({'aria_current': 'page' if p == me else 'true'} if p == here else {})) for p, n in TABS)
+        secs = '<i aria-hidden="true"></i>' + ''.join(f'<a href="#{i}">{esc(n)}</a>' for i, n in toc)
+        # いまの場所：入口 › 段。今のページの名前は題にあるので書かない
+        up = [] if me == 'index.html' else TABS[:1] + [t for t in TABS if t[0] == here and here != me]
+        crumb = '<nav class="pn-crumb" aria-label="いまの場所">' + ''.join(self.a(f'{BENCH}/{p}', n) + '<span aria-hidden="true">›</span>' for p, n in up) + '</nav>' if up else ''
+        panel = self.panel()
         # 表紙：題と、盆と板の絵。中のページ：左に道と同じ段のページ、右に題と中身（DC#018 の A・B）
         heading = f'<hgroup><h1 data-page-title><b class="neu-press">{esc(title)}</b><span>.</span></h1><p>{esc(lead)}</p></hgroup>'
         if me == 'index.html':
@@ -344,7 +360,7 @@ class Page:
 {links}
 <style>:root{{--band:{colors[palette[0]]['primary']};--or:{colors[palette[0]]['accent']}}}</style>
 <link rel="expect" href="#lib-end" blocking="render">
-<script>window.PAGE_NAV={json.dumps(dict(root=self.to(HUMAN) + '/', pages=tree()), separators=(',', ':'))}</script>
+<script>window.PAGE_NAV={json.dumps(dict(root=self.to(BENCH) + '/', pages=tree()), separators=(',', ':'))}</script>
 <script src="{self.to(f'{HUMAN}/assets/library-view.js')}"></script>
 <script src="{self.to(PN + 'page-moves.js')}"></script>
 {''.join(f'<script defer blocking="render" src="{self.to(f)}"></script>' + chr(10) for f in scripts)}</head>
@@ -371,8 +387,8 @@ def side(p, entries, lv):
     """左の列：同じ段のページ（今のページに印）と、この段の数"""
     es = [e for e in entries if e['level'] in lv]
     cats = CATEGORIES.get(lv[0], [])
-    here = lambda c: ' class="on" aria-current="page"' if p.path == f'{HUMAN}/{lv[0]}s/{c}.html' else ''
-    links = ''.join(f'<li><a href="{esc(p.to(f"{HUMAN}/{lv[0]}s/{c}.html"))}"{here(c)}>{esc(n)}</a></li>' for c, n in cats)
+    here = lambda c: ' class="on" aria-current="page"' if p.path == f'{BENCH}/{lv[0]}s/{c}.html' else ''
+    links = ''.join(f'<li><a href="{esc(p.to(f"{BENCH}/{lv[0]}s/{c}.html"))}"{here(c)}>{esc(n)}</a></li>' for c, n in cats)
     tally = '　'.join(f'{IMPL[k][0]} {IMPL[k][1]} {n}' for k in IMPL if (n := sum(e['implementation'] == k for e in es)))
     return (f'<nav class="toc" aria-label="{esc(LEVELS[lv[0]][0])}の分類"><ol>{links}</ol></nav>' if links else '') + f'<p class="lib-tally" data-swiss-role="caption">見本 {len(es)}<br>{tally}</p>'
 
@@ -386,8 +402,11 @@ def sample_items():
     return '\n'.join(f'      <li data-sf-item data-size="{x["granularity"]}" data-sf-text="{esc(x["id"])}"><b>{esc(x["name"])}</b>　{esc(x["summary"].split("。")[0])}</li>' for x in out)
 
 
-def fixture(src, e, kind='default'):
+def fixture(src, e, kind='default', p=None):
+    """見本の HTML。p（置くページ）を渡すと、見本の中の仮の道（../assets・../index.html）を、そのページからの道に直す"""
     html = src(f"{AI}/{e['fixtures'][kind]}").rstrip('\n')
+    if p:
+        html = html.replace('"../assets/', f'"{p.to(HUMAN + "/assets")}/').replace('"../index.html"', f'"{p.to(BENCH + "/index.html")}"')
     return html.replace('{{items}}', sample_items()).replace('<ul data-sf-list>', '<ul data-sf-list class="sample-list">') if '{{items}}' in html else html
 
 
@@ -406,16 +425,16 @@ def entry_html(p, e, by_id, verdict):
              f'<ul class="lib-status" data-swiss-role="caption">{status(e, verdict)}{f'<li><code>{esc(e["semantic"])}</code></li>' if e["semantic"] != "—" else ""}</ul></div>']
     fx = e.get('fixtures', {})
     if fx:
-        html = fixture(src, e)
+        html = fixture(src, e, p=p)
         name = '見た目だけ。押しても切り替わらない' if e.get('static') else 'あずまの既定' if e.get('compare') else '触って試せる' if neu else '実物'
         own = f'<div><p class="stage-name" data-swiss-role="caption"><b>{name}</b></p>{stage(html, " inert" if e.get("static") else "")}</div>'
         wide = ' wide' if e.get('wide') else ''
         parts.append(f'<div class="compare{wide}">{own}{native(e, html) if e.get("compare") else ""}</div>')
         if 'states' in fx:
-            parts.append(f'<div class="compare wide"><div><p class="stage-name" data-swiss-role="caption"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p>{stage(fixture(src, e, "states"), " inert data-simulated")}</div></div>')
+            parts.append(f'<div class="compare wide"><div><p class="stage-name" data-swiss-role="caption"><b>状態を並べた見本</b>　見た目だけを再現。押せない</p>{stage(fixture(src, e, "states", p), " inert data-simulated")}</div></div>')
         if 'context' in fx:
-            parts.append(f'<div class="compare wide"><div><p class="stage-name" data-swiss-role="caption"><b>使う場面</b></p>{stage(fixture(src, e, "context"))}</div></div>')
-    ref = lambda i: p.a(f'{HUMAN}/{page_of(by_id[i])}#{anchor(by_id[i])}', esc(by_id[i]['name']) + f'（{LEVELS[by_id[i]["level"]][0]}）')
+            parts.append(f'<div class="compare wide"><div><p class="stage-name" data-swiss-role="caption"><b>使う場面</b></p>{stage(fixture(src, e, "context", p))}</div></div>')
+    ref = lambda i: p.a(f'{BENCH}/{page_of(by_id[i])}#{anchor(by_id[i])}', esc(by_id[i]['name']) + f'（{LEVELS[by_id[i]["level"]][0]}）')
     back = [x['id'] for x in by_id.values() if e['id'] in x.get('related', []) and x['id'] not in e.get('related', [])]
     rows = [('種類', '・'.join(map(esc, e.get('variants', [])))), ('状態', '・'.join(STATES[s] for s in e.get('states', []))), ('使う所', esc(e.get('use', ''))), ('操作', esc(e.get('interaction', ''))),
             ('守ること', esc(e.get('a11y', ''))), ('足りない所', esc(e.get('gap', ''))),
@@ -433,7 +452,7 @@ def entry_html(p, e, by_id, verdict):
 
 def listing(p, entries, verdict, title, tag='h3', group='', ident=''):
     rows = ''.join(f'<li data-sf-item data-level="{e["level"]}" data-impl="{e["implementation"]}" data-sf-text="{esc(e["id"] + " " + e["semantic"] + " " + e["purpose"])}">'
-                   f'<span>{p.a(f"{HUMAN}/{page_of(e)}#{anchor(e)}", esc(e["name"]))}</span><span>{esc(e["purpose"])}</span><span>{IMPL[e["implementation"]][0]} {IMPL[e["implementation"]][1]}</span></li>\n' for e in entries)
+                   f'<span>{p.a(f"{BENCH}/{page_of(e)}#{anchor(e)}", esc(e["name"]))}</span><span>{esc(e["purpose"])}</span><span>{IMPL[e["implementation"]][0]} {IMPL[e["implementation"]][1]}</span></li>\n' for e in entries)
     return f'<div class="lib-group"{" data-sf-group" if group else ""}{f' id="{ident}"' if ident else ""}><{tag}>{title}</{tag}><ul class="lib-list" data-swiss-role="table-cell">\n{rows}</ul></div>'
 
 
@@ -445,7 +464,7 @@ def counts_table(p, entries, verdict):
         ok = sum(verdict[e['id']][0] == 'passed' for e in es)
         redo = sum(verdict[e['id']][0] in ('stale', 'failed') for e in es)
         home = {'foundation': 'foundations/index.html', 'element': 'elements/index.html', 'component': 'components/index.html'}.get(lv, 'compositions/index.html' + ('#types' if lv == 'template' else ''))
-        rows.append(f'<tr data-level="{lv}"><th scope="row">{p.a(f"{HUMAN}/{home}", name)}</th>' + ''.join(f'<td class="n">{v}</td>' for v in (n('implemented'), n('partial'), n('planned'), f'{ok}（要再確認 {redo}）' if redo else ok)) + '</tr>')
+        rows.append(f'<tr data-level="{lv}"><th scope="row">{p.a(f"{BENCH}/{home}", name)}</th>' + ''.join(f'<td class="n">{v}</td>' for v in (n('implemented'), n('partial'), n('planned'), f'{ok}（要再確認 {redo}）' if redo else ok)) + '</tr>')
     return ('<table id="counts"><caption>いまの状態（件数）</caption><thead><tr><th scope="col">段</th>'
             + ''.join(f'<th scope="col" class="n">{h}</th>' for h in ('● あり', '△ 一部', '○ まだ', '確認済み')) + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table>')
 
@@ -488,7 +507,7 @@ def build(pending=None):
     for lv, cats in CATEGORIES.items():
         name, lead, *palette = LEVELS[lv]
         p = Page(src, f'{lv}s/index.html')
-        main = '<div class="lib prose">' + ''.join(listing(p, of(lv, c), verdict, p.a(f'{HUMAN}/{lv}s/{c}.html', esc(n)), 'h2', ident=f'group-{c}') for c, n in cats) + '</div>'
+        main = '<div class="lib prose">' + ''.join(listing(p, of(lv, c), verdict, p.a(f'{BENCH}/{lv}s/{c}.html', esc(n)), 'h2', ident=f'group-{c}') for c, n in cats) + '</div>'
         out[p.path] = p.render(name, lead, palette, main, layout='P06 一覧から選ぶページなので索引', here=f'{lv}s/index.html', toc=[(f'group-{c}', n) for c, n in cats], side=side(p, entries, [lv]))
         for c, n in cats:
             p, es = Page(src, f'{lv}s/{c}.html'), of(lv, c)
@@ -513,8 +532,8 @@ def build(pending=None):
     # 入口
     p = Page(src, 'index.html')
     arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
-    door = lambda lv, name, lead: p.a(f'{HUMAN}/{lv}s/index.html', f'<b>{name}</b><span>{lead}</span>{arrow}', **{'class': 'lib-door'})
-    jumps = lambda lv: f'<p>{LEVELS[lv][0]}：' + '、'.join(p.a(f'{HUMAN}/{lv}s/{c}.html', esc(n)) for c, n in CATEGORIES[lv]) + '</p>'
+    door = lambda lv, name, lead: p.a(f'{BENCH}/{lv}s/index.html', f'<b>{name}</b><span>{lead}</span>{arrow}', **{'class': 'lib-door'})
+    jumps = lambda lv: f'<p>{LEVELS[lv][0]}：' + '、'.join(p.a(f'{BENCH}/{lv}s/{c}.html', esc(n)) for c, n in CATEGORIES[lv]) + '</p>'
     groups = ''.join(listing(p, of(lv), verdict, LEVELS[lv][0], group='y') for lv in ('element', 'component', 'composition', 'template', 'foundation'))
     main = f"""<div class="lib lib-wide">
 <div class="prose"><h2 id="doors">段を選ぶ</h2><div class="lib-doors">{door('foundation', *LEVELS['foundation'][:2])}{door('element', *LEVELS['element'][:2])}{door('component', *LEVELS['component'][:2])}{door('composition', '構成と型', '部品を組んだ場面と、ページの出発点')}</div>
@@ -532,6 +551,11 @@ def build(pending=None):
 <div class="lib-sheet">{groups}<p data-sf-empty hidden>合う物が無い。言葉を短くするか、「戻す」を押す。</p></div>
 </div></div></div>"""
     out[p.path] = p.render('Design Library', '実物を見て、そのまま使う', INDEX_PALETTE, main, css=sf[0], js=sf[1], layout='P06 一覧から選ぶ入口なので索引', here='index.html', toc=[('doors', '段を選ぶ'), ('state', 'いまの状態'), ('find', '探す')])
+
+    # 人が見る入口＝ギャラリー（DC#022）。build_gallery はこのファイルを読むので、使うときに読み込む
+    sys.modules.setdefault('build_library', sys.modules[__name__])
+    import build_gallery
+    out.update(build_gallery.build(src, entries))
 
     # AI の目次：段 → 台帳のファイル → [id, 使うとき, 実装, 確認]
     short = {'implemented': 'yes', 'partial': 'partial', 'planned': 'planned', 'deprecated': 'deprecated'}

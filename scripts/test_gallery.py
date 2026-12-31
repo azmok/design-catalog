@@ -1,0 +1,670 @@
+#!/usr/bin/env python3
+"""Design Gallery（spec/human/library/index.html）の試験（クラやん claude-code 2026-12-31・DC#022）。
+
+  python scripts/test_gallery.py --static                                        対応表とページの中身だけ（ブラウザ不要）
+  uv run --no-project --with playwright==1.62.0 python scripts/test_gallery.py [--out 記録.json]
+環境変数：CHROME＝Chromium の場所。つまむ操作は CDP の指（再現）で、実機ではない。
+"""
+import copy
+import json
+import os
+import re
+import sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build_gallery as gal  # noqa: E402
+import build_library as lib  # noqa: E402
+
+SRC = lib.Source()
+ENTRIES = lib.load(SRC)
+ENGINE = os.environ.get('BROWSER', 'chromium')
+HUMAN = ROOT / lib.HUMAN
+HOME = (HUMAN / 'index.html').as_uri()
+KEY = 'design-gallery'
+SIZES = [(390, 844), (820, 1180), (1180, 820), (1440, 900)]
+
+
+# ---------- 静的
+def static():
+    """対応表・ページの中身・数。わざと壊した対応表を、検査が見つけるかも"""
+    bad = []
+    raw, by = json.loads(SRC(gal.MAP)), {e['id']: e for e in ENTRIES}
+    bad += [f'対応表：{m}' for m in gal.problems(raw, by, SRC)]
+
+    def broken(what, change, word):
+        g = copy.deepcopy(raw)
+        change(g)
+        if not any(word in m for m in gal.problems(g, by, SRC)):
+            bad.append(f'壊した対応表を見逃す：{what}')
+    fn = lambda g, i: next(f for f in g['functions'] if f['id'] == i)
+    broken('台帳の1件が抜けた', lambda g: fn(g, 'meter')['styles'].clear(), 'element.meter')
+    broken('同じ機能が2つ', lambda g: g['functions'].append(copy.deepcopy(fn(g, 'button'))), '重複')
+    broken('知らない分類', lambda g: fn(g, 'button')['categories'].append('nope'), '知らない分類')
+    broken('無い項目を指す', lambda g: fn(g, 'button')['styles']['neu'][0].update({'from': 'component.nope'}), 'component.nope')
+    broken('見本の並びが変わった', lambda g: next(v for v in fn(g, 'button')['styles']['neu'] if v.get('has')).update(has='zzz'), '並びが変わった')
+    broken('まだ無い物を、ある物にした', lambda g: [v.pop('missing') for v in fn(g, 'switch')['styles']['neu']], 'まだ無い')
+    broken('ある物を、未実装にした', lambda g: [v.update(missing=True) for v in fn(g, 'meter')['styles']['swiss']], '未実装')
+
+    page = (HUMAN / 'index.html').read_text(encoding='utf-8')
+    g = gal.load(SRC, ENTRIES)
+    ids = re.findall(r'\sid="([^"]+)"', page)
+    bad += [f'ページの id が重複：{i}' for i, n in Counter(ids).items() if n > 1]
+    for at in ('for', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'popovertarget', 'list'):
+        for v in re.findall(rf'\s{at}="([^"]+)"', page):
+            bad += [f'{at} の先が無い：{x}' for x in v.split() if x not in ids]
+    want = [f"{f['id']}/{s}/{v['id']}" for f in g['functions'] for s, vs in f['styles'].items() for v in vs]
+    if sorted(re.findall(r'data-v="([^"]+)"', page)) != sorted(want):
+        bad.append('ページの種類が、対応表と違う')
+    if Counter(re.findall(r'data-fn="([^"]+)"', page)) != Counter(f['id'] for f in g['functions']):
+        bad.append('機能1つにカード1枚、になっていない')
+    gaps = [f"{f['id']}/{s}/{v['id']}" for f in g['functions'] for s, vs in f['styles'].items() for v in vs if v.get('missing')]
+    if page.count('× 未実装') != len(gaps):
+        bad.append(f'未実装の枠が {page.count("× 未実装")} 個。対応表は {len(gaps)} 個')
+    names = Counter(m for m in re.findall(r'type="radio"[^>]*?\sname="([^"]+)"', page))
+    bad += [f'ラジオの組が見本をまたぐ：{n}' for n in names if not re.match(r'(cat-)?[a-z0-9-]+-(neu|swiss|native|other)-', n)]
+    # 人の画面に、技術の話を出さない（カードの枠・題・説明。見本そのものの中身は別）
+    shell = re.sub(r'<div class="stage gx-stage.*?</div></figure>', '', page.split('<div class="gx gx-grid">')[1].split('<div class="gx-empty"')[0], flags=re.S)
+    text = re.sub(r'<[^>]+>', ' ', shell)
+    bad += [f'カードの枠に技術の話が出ている：{w}' for w in ('HTML をコピー', 'spec/', 'plugins/', 'class=', 'PASS', '検査', '確認済み', '使う場面', '台帳') if w in text]
+    if re.search(r'(?:src|href)="https?://(?!fonts\.)', page):
+        bad.append('書体のほかに、外から取ってくる物がある')
+    for rel in gal.OLD:
+        t = (HUMAN / rel).read_text(encoding='utf-8')
+        if 'location.replace' not in t or '../index.html' not in t:
+            bad.append(f'前のページ {rel} が、ギャラリーへ送らない')
+    sizes = json.loads(SRC(gal.SIZES))['sizes']
+    keys = {f"{f['id']}-{s}-{n}" for f in g['functions'] for s in f['styles'] for n in range(1, 6)} | {f"cat-{c['id']}-{n}" for c in g['categories'] for n in range(1, 6)}
+    bad += [f'高さを測っていない：{k}（python scripts/library_heights.py --gallery）' for k in sorted(keys - sizes.keys())] + [f'もう無い物の高さが残っている：{k}' for k in sorted(sizes.keys() - keys)]
+    to = gal.anchors(g, ENTRIES)
+    bad += [f"{e['id']} の前のリンク #{lib.anchor(e)} の着く先が無い" for e in ENTRIES if lib.anchor(e) not in to and e['id'] not in {x['id'] for x in raw['no_exhibit']}]
+    return bad
+
+
+# ---------- ブラウザ
+def engine(p):
+    kw = {'executable_path': os.environ['CHROME']} if os.environ.get('CHROME') and ENGINE == 'chromium' else {}
+    return getattr(p, ENGINE).launch(**kw)
+
+
+class Tab:
+    def __init__(self, browser, size, state=None, dark=False, url=HOME, reduced='reduce', init=''):
+        self.ctx = browser.new_context(viewport=dict(width=size[0], height=size[1]), color_scheme='dark' if dark else 'light', has_touch=size[0] < 1300, reduced_motion=reduced)
+        self.ctx.set_default_timeout(8000)
+        self.p, self.touch, self.bad, self.errors = self.ctx.new_page(), size[0] < 1300, [], []
+        self.tag = f'{size[0]}{" 暗" if dark else ""}'
+        self.p.on('pageerror', lambda e: self.errors.append(str(e)))
+        self.p.on('console', lambda m: self.errors.append(m.text) if m.type == 'error' and 'fonts.g' not in m.text + str(m.location) else None)
+        self.p.add_init_script("window.GalleryLog=[];" + init)
+        # 設定は、一度開いてから書いて開き直す。初めの読み込みの最中（add_init_script）に書くと、Chromium が次の読み込みで全部を失くすことがある（7/30 回。仕込み無しは 0/50）
+        self.go(url)
+        if state is not None:
+            self.p.evaluate("([k,v])=>{GalleryState.save=()=>{};localStorage.setItem('adjust-guide','1');localStorage.setItem(k,v)}", [KEY, json.dumps(state if 'version' in state else {'version': 1, **state})])
+            self.go(url)
+        elif not init:
+            self.p.evaluate("()=>localStorage.setItem('adjust-guide','1')")
+
+    def go(self, url):
+        self.p.goto(url, wait_until='domcontentloaded', timeout=30000)
+        self.ready()
+
+    def ready(self):
+        self.p.wait_for_function("()=>window.Gallery&&document.fonts.status==='loaded'", timeout=20000)
+        self.p.wait_for_timeout(150)
+
+    def js(self, code, *a):
+        return self.p.evaluate(code, *a)
+
+    def state(self):
+        return self.js(f"()=>JSON.parse(localStorage.getItem('{KEY}'))")
+
+    def ok(self, what, cond, seen=''):
+        if not cond:
+            self.bad.append(f'{self.tag} ▸ {what}' + (f'：{seen}' if seen != '' else ''))
+
+    def press(self, css):
+        x = self.p.locator(css).first
+        x.tap() if self.touch else x.click()
+
+    def total(self):
+        return int(self.js("()=>document.querySelector('[data-total]').textContent"))
+
+    def close(self):
+        self.bad += [f'{self.tag} ▸ JS のエラー：{e[:200]}' for e in self.errors]
+        self.ctx.close()
+        return self.bad
+
+
+def run(fn, *a):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b = engine(pw)
+        try:
+            return fn(b, *a)
+        except Exception as e:
+            if os.environ.get('TRACE'):
+                raise
+            return [f'{fn.__name__} {a} が途中で止まった：{type(e).__name__} {str(e)[:400]}']
+        finally:
+            b.close()
+
+
+# 並び：横のはみ出し・重なり・段の線・行の線・読む順・切れ・押す大きさ
+GRID = r"""()=>{const bad=[],r=e=>e.getBoundingClientRect(),de=document.documentElement,vis=e=>e.offsetParent!==null,B=parseFloat(getComputedStyle(document.querySelector('.gx-main')).getPropertyValue('--B'));
+ if(de.scrollWidth>innerWidth)bad.push(`横に ${de.scrollWidth-innerWidth}px はみ出す`);
+ const g=[...document.querySelectorAll('.gx')].find(vis);if(!g)return ['並びが無い'];
+ const box=r(g),cs=getComputedStyle(g),tr=cs.gridTemplateColumns.split(' ').map(parseFloat),gap=parseFloat(cs.columnGap),left=tr.map((_,i)=>box.left+tr.slice(0,i).reduce((a,b)=>a+b+gap,0)),right=left.map((x,i)=>x+tr[i]);
+ const near=(v,l)=>Math.min(...l.map(x=>Math.abs(x-v))),cards=[...g.querySelectorAll('.gx-card,.gx-tile')].filter(vis),rect=cards.map(r),name=e=>e.dataset.fn||'cat-'+e.dataset.cat;let last=null;
+ cards.forEach((c,i)=>{const b=rect[i];
+  if(near(b.left,left)>.6||near(b.right,right)>.6)bad.push(`${name(c)}：段の線に合わない`);
+  const y=(b.top-box.top)/B;if(Math.abs(y-Math.round(y))*B>.6)bad.push(`${name(c)}：行の線から ${((y-Math.round(y))*B).toFixed(1)}px`);
+  if(last&&(b.top<last.top-1||(Math.abs(b.top-last.top)<1&&b.left<last.left)))bad.push(`${name(c)}：読む順が前と逆`);last=b;
+  for(let j=0;j<i;j++){const a=rect[j];if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)bad.push(`${name(c)} と ${name(cards[j])} が重なる`)}
+  const ex=[...c.querySelectorAll('.gx-ex')].find(vis),end=r(ex).bottom;if(end>b.bottom+1)bad.push(`${name(c)}：見本がカードから ${Math.round(end-b.bottom)}px 出る`);
+  for(const s of ex.querySelectorAll('.gx-stage')){if(!vis(s))continue;const w=r(s);if(s.scrollWidth>s.clientWidth+1)bad.push(`${s.parentElement.dataset.v||name(c)}：横に ${s.scrollWidth-s.clientWidth}px はみ出す`);
+   if(w.bottom>b.bottom-1)bad.push(`${s.parentElement.dataset.v||name(c)}：下が切れる`);if(w.height<8||!s.children.length)bad.push(`${name(c)}：見本が空`)}});
+ /* 行の線に乗る文字：題・数・種類の名前 */
+ let n=0;for(const e of g.querySelectorAll('.gx-h,.gx-head h3,.gx-head .gx-n,.gx-cap>span,.gx-none p')){if(!vis(e))continue;const s=document.createElement('span');s.style.cssText='all:initial;display:inline-block;width:0;height:0;vertical-align:baseline';e.prepend(s);const y=r(s).top-box.top;s.remove();
+  const off=k=>{const v=(((y-B*.75)%k)+k)%k;return Math.min(v,k-v)};n++;if(off(B/4)>.7)bad.push(`「${e.textContent.trim().slice(0,10)}」の文字が線から ${off(B/4).toFixed(1)}px`)}
+ if(!n)bad.push('文字が1つも測れない');
+ for(const b of document.querySelectorAll('.gx-bar button,.gx-nav button,.gx-star,.gx-look button,.gx-clear')){if(!vis(b)||b.closest('[hidden]'))continue;const q=r(b);if(q.height<43.5||q.width<(b.closest('.gx-look,.gx-star,.gx-views')?35:43.5))bad.push(`押す所が小さい ${b.textContent.trim()||b.getAttribute('aria-label')} ${Math.round(q.width)}×${Math.round(q.height)}`)}
+ for(const e of document.querySelectorAll('button,input,select,textarea,iframe'))if(!e.hidden&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.title||e.labels?.length))bad.push(`名前の無い ${e.localName}`);
+ const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);for(const i of new Set(ids.filter((x,i)=>ids.indexOf(x)!==i)))bad.push(`id の重複 ${i}`);
+ return bad.slice(0,14)}"""
+
+
+def layout(b, size, dark, view):
+    """全部の見た目 × 全部の段 × 目次の置き方"""
+    t = Tab(b, size, {}, dark)
+    t.p.add_style_tag(content='.gx-stage *{hanging-punctuation:none!important}')  # WebKit は、行の終わりの句点を版面の外へ出す（土台の既定）。はみ出しに数えない
+    navs = ['', 'side', 'tabs', 'float'] if size[0] > 900 else ['', 'tabs', 'float']
+    for level in range(1, 6):
+        for look in (('', 'neu', 'swiss', 'native') if view == 'all' and not dark else ('',)):
+            for nav in (navs if view == 'sections' and level in (1, 3) and not dark else ('',)):
+                t.js("s=>{GalleryState.set(s);Gallery.apply()}", dict(view=view, level=level, look=look, nav=nav))
+                t.p.wait_for_timeout(40)
+                for m in t.js(GRID):
+                    t.bad.append(f'{t.tag} {view} {level}段 {look or "それぞれ"} {nav or "自動"} ▸ {m}')
+    # 罫線は絵だけ：出しても、1つも動かない
+    t.js("()=>{GalleryState.set({view:'sections',level:3,look:'',nav:''});Gallery.apply()}")
+    at = "()=>[...document.querySelectorAll('.gx-card,.gx-v')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top+scrollY,r.width,r.height].map(Math.round).join()}).join('|')"
+    was = t.js(at)
+    t.js("()=>{for(const f of document.querySelectorAll('.lib-panel [data-guide-key],.lib-panel [data-e-guide],.lib-panel input[type=checkbox]'))f.click()}")
+    t.p.wait_for_timeout(250)
+    t.ok('罫線を出すと並びが動く', was == t.js(at))
+    return t.close()
+
+
+COUNT = "()=>[...document.querySelectorAll('.gx-card')].filter(e=>e.offsetParent).length"
+
+
+LOOK = """root=>{const P=['fontFamily','fontSize','fontWeight','letterSpacing','color','backgroundColor','borderRadius','boxShadow','borderTopWidth','borderBottomWidth','paddingTop','paddingLeft','textDecorationLine','opacity'],text=e=>e.textContent.replace(/\\s+/g,' ').trim(),out={};
+ for(const e of document.querySelectorAll(root)){if(e.closest('svg,iframe'))continue;const id=(e.closest('[data-entry]')?.dataset.entry||'')+'|'+e.localName+'.'+[...e.classList].join('.')+'|'+text(e).slice(0,40)+'|'+(e.getAttribute('type')||'')+(e.disabled?'!':'')+(e.getAttribute('aria-pressed')||'');const c=getComputedStyle(e);(out[id]??=[]).push(P.map(k=>k+':'+c[k]).join(';'))}return out}"""
+
+
+def same(b, size):
+    """見本の見た目が、検査台（台帳の1件ずつのページ）と同じか。全部の CSS を1枚で読むので、部品どうしの漏れをここで見つける"""
+    t = Tab(b, size)
+    t.js("()=>{for(const x of document.querySelectorAll('.gx-ex'))x.hidden=false;for(const v of document.querySelectorAll('.gx-v'))v.hidden=false}")
+    t.p.add_style_tag(content='*{transition:none!important;animation:none!important}')
+    t.p.wait_for_timeout(200)
+    real = {}
+    here = t.js(LOOK, '.gx-card .gx-stage:not(.gx-window,.gx-demo) *')
+    pages = sorted({lib.page_of(e) for e in ENTRIES if e.get('fixtures')})
+    for page in pages:
+        t.p.goto((ROOT / lib.BENCH / page).as_uri(), wait_until='domcontentloaded')
+        t.p.wait_for_function("()=>document.documentElement.dataset.faceReady!==undefined&&document.fonts.status==='loaded'", timeout=20000)
+        t.p.add_style_tag(content='*{transition:none!important;animation:none!important}')
+        t.js("p=>{const d=document.documentElement;d.dataset.palette=p.id;d.style.setProperty('--band',p.primary);d.style.setProperty('--or',p.accent)}", next(c for c in json.loads(SRC(lib.SD + 'tokens.json'))['color']['palettes'] if c['id'] == gal.PALETTE[0]))
+        t.p.wait_for_timeout(150)
+        for k, v in t.js(LOOK, '[data-entry] .stage *').items():
+            real.setdefault(k.split('|', 1)[1], set()).update(v)
+    n = 0
+    for k, v in here.items():
+        k = k.split('|', 1)[1]
+        if re.match(r'(summary|dt|dd)\.', k):  # 検査台は自分の行に合わせて上下の余白を変えている。ギャラリーは土台の既定のまま
+            v, real[k] = [re.sub(r'padding(Top|Bottom):[^;]*', '', x) for x in v], {re.sub(r'padding(Top|Bottom):[^;]*', '', x) for x in real.get(k, ())}
+        for look in v:
+            if k in real:
+                n += 1
+                if look not in real[k]:
+                    near = min((set(look.split(';')) - set(r.split(';')) for r in real[k]), key=len)
+                    t.bad.append(f'{t.tag} ▸ 検査台と見た目が違う {k}：{sorted(near)[:4]}')
+    t.ok('検査台と比べられた物が少ない', n > 200, n)
+    return t.close()
+
+
+def counts(b, size):
+    """数・絞り込みの組み合わせ・解除・検索・未実装の枠"""
+    raw = gal.load(SRC, ENTRIES)
+    fns = raw['functions']
+    t = Tab(b, size)
+    t.ok('初めは、まとまり・標準・絞り込み無し', t.js("()=>[GalleryState.now.view,GalleryState.now.level,GalleryState.now.cat]") == ['sections', 3, ''])
+    t.ok('機能の数が対応表と違う', t.total() == len(fns) == t.js(COUNT), t.total())
+    side = t.js("()=>Object.fromEntries([...document.querySelectorAll('.gx-nav [data-jump]')].map(b=>[b.dataset.jump,+b.querySelector('[data-n]').textContent]))")
+    t.ok('節の数を足しても全部にならない', sum(v for k, v in side.items() if k) == side[''] == len(fns), side)
+    t.press('[data-set-view=categories]')
+    tiles = t.js("()=>Object.fromEntries([...document.querySelectorAll('.gx-tile')].filter(e=>e.offsetParent).map(e=>[e.dataset.cat,+e.querySelector('[data-n]').textContent]))")
+    t.ok('分類ごとの数が違う', tiles == dict(Counter(c for f in fns for c in f['categories'])), tiles)
+    t.ok('分類の見本が無い', t.js("()=>[...document.querySelectorAll('.gx-tile .gx-stage')].every(e=>e.children.length)"))
+    t.press('.gx-go[data-go=button]')
+    want = sum('button' in f['categories'] for f in fns)
+    t.ok('分類を押しても、その分類だけにならない', t.total() == want == t.js(COUNT), t.total())
+    t.press('[data-set-view=all]')
+    t.ok('並べ方を変えると、絞り込みが消える', t.state()['cat'] == 'button' and t.total() == want)
+    # 組み合わせ：分類 × 見た目 × 集まり × プロジェクト × 星
+    def pick(**s):
+        t.js("s=>{GalleryState.set(s);Gallery.apply()}", s)
+        return t.total()
+    for f in (dict(cat='form', style='neu'), dict(cat='button', style='swiss'), dict(style='other', coll='experimental'), dict(cat='form', style='neu', proj='app-starter'), dict(coll='archive'), dict(proj='noe-shiftica')):
+        full = dict(cat='', style='', coll='', proj='', fav='', q='') | f
+        hit = [x for x in fns if (not full['cat'] or full['cat'] in x['categories']) and (not full['style'] or full['style'] in x['styles']) and full['coll'] in ('', x['collection']) and (not full['proj'] or full['proj'] in x['projects'])]
+        t.ok(f'組み合わせ {f} の数', pick(**full) == len(hit) == t.js(COUNT), [t.total(), len(hit)])
+    t.ok('絞り込みの数がボタンに出ない', t.js("()=>document.querySelector('[data-act=find]').dataset.count") == '1')
+    t.js("()=>{GalleryState.set({coll:'',proj:'',style:'',cat:''});Gallery.apply()}")
+    for word, fid in (('ぼたん', 'button'), ('ボタン', 'button'), ('BUTTON', 'button'), ('チェックボックス', 'checkbox'), ('入力 色', 'color-input'), ('モーダル', 'dialog'), ('スライダー', 'range'), ('目次', 'toc')):
+        t.p.fill('[data-q]', word)
+        t.p.wait_for_timeout(220)
+        t.ok(f'「{word}」で {fid} が出ない', t.js(f"()=>document.querySelector('[data-fn={fid}]').offsetParent!==null"))
+        t.ok(f'「{word}」で絞れていない', 0 < t.total() < len(fns), t.total())
+    t.js("()=>{GalleryState.set({cat:'motion',style:'neu'});Gallery.apply()}")
+    t.p.fill('[data-q]', 'zzzz')
+    t.p.wait_for_timeout(220)
+    t.ok('0件のときの案内が出ない', t.total() == 0 and t.p.locator('.gx-empty').is_visible())
+    t.press('.gx-empty [data-act=clear]')
+    t.p.wait_for_timeout(200)
+    t.ok('0件から1回で全部に戻らない', t.total() == len(fns) and t.p.input_value('[data-q]') == '', t.total())
+    # 未実装：初めは見える。隠すと、空のカードが消えて数え直す
+    gap = "()=>[...document.querySelectorAll('.gx-none')].filter(e=>e.offsetParent).length"
+    whole = [f['id'] for f in fns if f['missing']]
+    t.ok('未実装の枠が見えない', t.js(gap) > 0 and t.p.locator('[data-fn=switch] .gx-none').is_visible())
+    t.ok('ボタンの数え方（未実装も1つ）', t.js("()=>document.querySelector('[data-fn=button] [data-n]').textContent") == '5')
+    pick(gaps='hide')
+    t.ok('未実装を隠しても残る', t.js(gap) == 0)
+    t.ok('隠したあとの機能の数', t.total() == len(fns) - len(whole), t.total())
+    t.ok('隠したあとの種類の数', t.js("()=>document.querySelector('[data-fn=button] [data-n]').textContent") == '4')
+    t.ok('並びのすき間・はみ出し', not t.js(GRID), t.js(GRID))
+    return t.close()
+
+
+def looks(b, size):
+    """見た目：全体・1枚だけ・元に戻す。絞り込みとは別。無い見た目を名乗らない。画面と見本の色は別"""
+    t = Tab(b, size)
+    shown = "i=>document.querySelector(`[data-fn=${i}] .gx-ex:not([hidden])`).dataset.style"
+    n = t.total()
+    t.press('[data-act=find]')
+    t.p.wait_for_timeout(300)
+    t.ok('絞り込みのパネルが開かない', t.p.locator('#vp-find').is_visible())
+    t.press('#view [role=tab]:nth-of-type(2)')
+    t.press('[data-gx=look] [value=swiss]')
+    t.p.wait_for_timeout(200)
+    t.ok('全体の見た目が当たらない', t.js(shown, 'button') == 'swiss' and t.total() == n)
+    t.ok('無い見た目を、その名で出している', t.js(shown, 'toggle') == 'neu' and 'ニューモ' in t.js("()=>document.querySelector('[data-fn=toggle] [data-n]').textContent"))
+    t.ok('1枚に、見た目が2つ見える', t.js("()=>[...document.querySelectorAll('.gx-card')].every(c=>c.querySelectorAll('.gx-ex:not([hidden])').length===1)"))
+    t.press('#view-open')
+    t.p.wait_for_timeout(200)
+    t.press('[data-fn=button] [data-look=neu]')
+    t.ok('1枚だけの見た目が効かない', t.js(shown, 'button') == 'neu' and t.js(shown, 'text-field') == 'swiss')
+    t.press('[data-fn=button] .gx-back')
+    t.ok('全体の見た目に戻らない', t.js(shown, 'button') == 'swiss' and t.state()['over'] == {} and t.p.locator('[data-fn=button] .gx-back').is_disabled())
+    t.js("()=>{GalleryState.set({look:'native'});Gallery.apply()}")
+    t.p.wait_for_timeout(500)
+    t.ok('ブラウザ標準が空', t.js("()=>[...document.querySelectorAll('.gx-ex[data-style=native]:not([hidden]) iframe')].filter(f=>f.offsetParent).every(f=>f.contentDocument?.body?.childElementCount)"))
+    # 色：画面と見本は別。つなぐ・戻す
+    t.js("()=>{GalleryState.set({look:'',theme:'dark',pal:'teal-fluoro'});Gallery.apply()}")
+    color = "()=>{const c=e=>getComputedStyle(document.querySelector(e));return [c('body').backgroundColor,c('[data-fn=button] .gx-ex').backgroundColor,document.documentElement.dataset.exPalette]}"
+    c = t.js(color)
+    t.ok('見本だけ暗く、が効かない', c[0] != c[1] and c[2] == 'teal-fluoro', c)
+    t.js("()=>GalleryState.set({link:'on'})")
+    c = t.js(color)
+    t.ok('画面に合わせる、が効かない', c[2] == 'riso-federal' and t.js("()=>document.documentElement.dataset.exTheme") == 'light', c)
+    t.js("()=>GalleryState.set({link:''})")
+    t.ok('つなぐのをやめると、選んだ色に戻らない', t.js("()=>[document.documentElement.dataset.exTheme,document.documentElement.dataset.exPalette]") == ['dark', 'teal-fluoro'])
+    return t.close()
+
+
+def stars(b, size):
+    """星：カードと種類は別。種類だけの星は、その種類が見える。再読み込み・JSON・壊れた設定・保存できない端末"""
+    t = Tab(b, size)
+    t.press('[data-fav="button/neu/primary"]')
+    t.press('[data-fav="toc"]')
+    s = t.state()
+    t.ok('カードと種類の星が混ざる', s['favV'] == ['button/neu/primary'] and s['favC'] == ['toc'], [s['favV'], s['favC']])
+    t.js("()=>{GalleryState.set({over:{button:'swiss'},level:1});Gallery.apply()}")
+    t.press('[data-act=fav]')
+    t.p.wait_for_timeout(150)
+    t.ok('お気に入りだけにならない', t.total() == 2, t.total())
+    t.ok('星を付けた種類が見えない', t.p.locator('[data-v="button/neu/primary"]').is_visible() and not t.p.locator('[data-v="button/neu/standard"]').is_visible())
+    t.press('[data-fav="button/neu/primary"]')
+    t.p.wait_for_timeout(150)
+    t.ok('星を外しても残る', t.total() == 1 and t.state()['favV'] == [])
+    t.press('[data-act=fav]')
+    # 戻ってくる：並べ方・段・見ていた場所
+    t.js("()=>{GalleryState.set({view:'all',level:2,over:{link:'swiss'},gaps:'hide',favV:['button/neu/primary']});Gallery.apply();document.querySelector('[data-fn=dialog]').scrollIntoView({block:'center'})}")
+    t.p.wait_for_timeout(500)
+    y = "()=>document.querySelector('[data-fn=dialog]').getBoundingClientRect().top"
+    was, saved = t.js(y), t.state()
+    t.p.reload(wait_until='domcontentloaded')
+    t.ready()
+    t.ok('再読み込みで見ていた場所がずれる', abs(t.js(y) - was) <= 2, [round(was), round(t.js(y))])
+    t.ok('再読み込みで設定が変わる', {k: v for k, v in t.state().items() if k != 'at'} == {k: v for k, v in saved.items() if k != 'at'})
+    # 入力した文字は残さない
+    t.js("()=>{GalleryState.set({view:'sections',level:3,gaps:''});Gallery.apply()}")
+    t.p.fill('[data-fn=text-field] .gx-ex:not([hidden]) input', 'ひみつ')
+    t.p.wait_for_timeout(300)
+    t.ok('入力した文字が端末に残る', 'ひみつ' not in t.js("()=>JSON.stringify({...localStorage})"))
+    # JSON の書き出し→初期化→読み込み
+    t.js("()=>{GalleryState.set({cat:'button',look:'swiss',theme:'dark',favC:['toc','button'],level:4});Gallery.apply()}")
+    t.p.wait_for_timeout(400)
+    before = {k: v for k, v in t.state().items() if k != 'at'}
+    t.press('#view-open')
+    t.press('#view [role=tab]:last-of-type')
+    with t.p.expect_download() as d:
+        t.press('#view [data-do=save]')
+    path = d.value.path()
+    t.ok('書き出した JSON にギャラリーの設定が無い', KEY in Path(path).read_text(encoding='utf-8'))
+    t.js(f"()=>localStorage.removeItem('{KEY}')")
+    t.p.reload(wait_until='domcontentloaded')
+    t.ready()
+    t.ok('消したのに残る', t.js("()=>GalleryState.now.look") == '')
+    t.p.locator('#view input[type=file]').set_input_files({'name': 'state.json', 'mimeType': 'application/json', 'buffer': Path(path).read_bytes()})
+    t.p.wait_for_timeout(900)
+    t.ready()
+    after = {k: v for k, v in t.state().items() if k != 'at'}
+    t.ok('JSON で戻らない', before == after, {k: [before[k], after.get(k)] for k in before if before[k] != after.get(k)})
+    bad = t.close()
+    # 古い名前・壊れた値
+    t = Tab(b, size, dict(version=1, view='zz', level=99, cat='gone', style='gone', look='gone', over={'nope': 'neu', 'button': 'zz'}, favC=['gone', 'toc'], favV=['button/neu/gone', 'button/neu/primary'], at=dict(id='gone', f=1, y=1)))
+    s = t.js("()=>GalleryState.now")
+    t.ok('無くなった名前を捨てない', [s['view'], s['level'], s['cat'], s['style'], s['look'], s['over'], s['favC'], s['favV']] == ['sections', 3, '', '', '', {}, ['toc'], ['button/neu/primary']], s)
+    t.ok('壊れた設定で空になる', t.total() > 60)
+    bad += t.close()
+    t = Tab(b, size)
+    t.js(f"()=>{{GalleryState.save=()=>{{}};localStorage.setItem('{KEY}','{{こわれた')}}")
+    t.go(HOME)
+    t.ok('読めない設定で空になる', t.total() > 60)
+    bad += t.close()
+    t = Tab(b, size, init="for(const k of ['getItem','setItem','removeItem'])Storage.prototype[k]=()=>{throw new Error('no')}")
+    t.press('[data-act=in]')
+    t.ok('保存できない端末で動かない', t.total() > 60 and t.js("()=>GalleryState.now.level") == 4)
+    t.ok('保存できないことを言わない', '残せない' in t.p.inner_text('[data-status]'))
+    t.errors = [e for e in t.errors if e != 'no']
+    return bad + t.close()
+
+
+def links(b, size):
+    """前からのリンク：台帳の全部の節と、前の16ページ"""
+    t = Tab(b, size)
+    to = gal.anchors(gal.load(SRC, ENTRIES), ENTRIES)
+    for e in ENTRIES:
+        a = lib.anchor(e)
+        if a not in to:
+            continue
+        t.js("a=>{GalleryState.set({cat:'motion',q:'',view:'categories'});Gallery.apply();history.replaceState(null,'','#'+a);Gallery.open()}", a)
+        got = t.js("i=>{const e=document.querySelector(`[data-fn=${i}]`),r=e.getBoundingClientRect(),end=document.documentElement.scrollHeight-innerHeight;return [e.offsetParent!==null,Math.round(r.top),scrollY>=end-2]}", to[a][0])
+        t.ok(f'#{a} が {to[a][0]} に着かない', got[0] and (0 <= got[1] <= 200 or got[2] and got[1] < size[1]), got)
+    base = HUMAN.as_uri()
+    for rel, h, sel in (('components/actions.html', '#component-button', '[data-fn=button]'), ('elements/forms.html', '#element-checkbox', '[data-fn=checkbox]'), ('components/overlay.html', '', '#sec-overlay'), ('foundations/index.html', '#foundation-elevation', '[data-fn=shadow]'), ('compositions/index.html', '', '#sec-section')):
+        t.p.goto(f'{base}/{rel}{h}', wait_until='commit')
+        t.p.wait_for_url('**/library/index.html*')
+        t.ready()
+        y = t.js("q=>Math.round(document.querySelector(q).getBoundingClientRect().top)", sel)
+        t.ok(f'{rel}{h} が見本に着かない', 0 <= y <= 260, y)
+    return t.close()
+
+
+def works(b, size):
+    """見本が、その場で動く。カードを押しても別の画面へ行かない。キーボードだけでも使える"""
+    t = Tab(b, size)
+    x = '[data-v="toggle/neu/text"] .gx-stage button'
+    was = t.p.get_attribute(x, 'aria-pressed')
+    t.press(x)
+    t.ok('切り替えボタンが動かない', t.p.get_attribute(x, 'aria-pressed') != was)
+    t.ok('ほかの見本まで変わる', t.p.get_attribute('[data-v="toggle/neu/icon"] .gx-stage button', 'aria-pressed') == 'true')
+    t.press('[data-v="checkbox/swiss/standard"] input >> nth=1')
+    t.press('[data-v="radio/swiss/standard"] input >> nth=1')
+    t.ok('1つだけ選ぶ、が動かない', t.js("()=>document.querySelectorAll('[data-v=\"radio/swiss/standard\"] input:checked').length") == 1)
+    t.press('[data-v="dialog/neu/standard"] .gx-stage button')
+    t.p.wait_for_timeout(250)
+    t.ok('ダイアログが開かない', t.js("()=>!!document.querySelector('dialog[open]')"))
+    t.p.keyboard.press('Escape')
+    t.p.wait_for_timeout(250)
+    t.ok('ダイアログが閉じない', not t.js("()=>!!document.querySelector('dialog[open]')"))
+    here = t.p.url
+    for q in ('[data-v="button/neu/primary"] .gx-stage button', '[data-v="link/neu/standard"] a', '[data-v="toc/swiss/standard"] a', '[data-fn=button] h3'):
+        t.press(q)
+    t.ok('見本を押すと、ほかへ移る', t.p.url == here, t.p.url)
+    # 実物のページ：押すまでは指を取らない。押すと使える
+    w = '[data-v="page-app/neu/standard"]'
+    t.p.locator(w).scroll_into_view_if_needed()
+    t.p.wait_for_timeout(600)
+    t.press(w + ' .gx-shield')
+    t.ok('実物のページが使えない', t.js("q=>getComputedStyle(document.querySelector(q)).display", w + ' .gx-shield') == 'none')
+    # キーボード：+ −、並べ方、見本。フォーカスは失わない・見える
+    t.js("()=>{scrollTo(0,0);document.activeElement.blur()}")
+    t.p.keyboard.press('+')
+    t.ok('＋キーで大きくならない', t.js("()=>GalleryState.now.level") == 4)
+    t.p.keyboard.press('-')
+    t.p.keyboard.press('-')
+    t.ok('−キーで小さくならない', t.js("()=>GalleryState.now.level") == 2)
+    t.p.keyboard.press('+')
+    t.p.focus('[data-v="text-field/neu/standard"] input')
+    t.p.keyboard.type('+-')
+    t.ok('入力中の ＋− を取ってしまう', t.js("()=>GalleryState.now.level") == 3)
+    t.p.focus('[data-v="toggle/neu/text"] .gx-stage button')
+    t.p.keyboard.press('Tab')
+    ring = t.js("()=>{const e=document.activeElement,c=getComputedStyle(e);return [e.closest('[data-v]')?.dataset.v,c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>0||c.boxShadow!=='none']}")
+    t.ok('キーのフォーカスが見えない', ring[0] and ring[1], ring)
+    t.p.focus('[data-v="toggle/neu/icon"] .gx-stage button')
+    t.p.keyboard.press('-')
+    t.p.keyboard.press('-')
+    t.ok('段を変えるとフォーカスが消える', t.js("()=>document.activeElement!==document.body"))
+    # 指で何度押しても、枠の線が出ない
+    if t.touch:
+        t.js("()=>{GalleryState.set({level:3});Gallery.apply()}")
+        for _ in range(3):
+            t.press('[data-fav="button"]')
+        t.ok('指で押すと枠が出る', t.js("()=>{const c=getComputedStyle(document.querySelector('[data-fav=button]'));return c.outlineStyle==='none'||parseFloat(c.outlineWidth)===0}"))
+    # 上のバーは、どこまで送っても残る
+    for f in (.3, .7, 1):
+        t.js("f=>scrollTo(0,document.documentElement.scrollHeight*f)", f)
+        t.p.wait_for_timeout(120)
+        t.ok('上のバーが消える', t.js("()=>Math.abs(document.querySelector('.gx-bar').getBoundingClientRect().top)<1&&!!document.elementFromPoint(innerWidth-60,30)?.closest('.gx-bar')"))
+    t.js("()=>scrollTo(0,0)")
+    # 目次
+    if t.js("()=>document.documentElement.dataset.nav") == 'float':
+        t.press('.gx-navbtn')
+    t.press('.gx-nav [data-jump=overlay]')
+    t.p.wait_for_timeout(200)
+    y = t.js("()=>document.querySelector('#sec-overlay').getBoundingClientRect().top")
+    t.ok('目次で節へ着かない', 0 <= y <= 200, round(y))
+    return t.close()
+
+
+# ---------- つまむ
+class Fingers:
+    def __init__(self, t):
+        self.t, self.c = t, t.ctx.new_cdp_session(t.p)
+
+    def send(self, kind, pts):
+        self.c.send('Input.dispatchTouchEvent', dict(type=kind, touchPoints=[dict(x=x, y=y, id=i) for i, (x, y) in enumerate(pts)]))
+
+    def pair(self, x, y, d):
+        return [(x - d / 2, y), (x + d / 2, y)]
+
+    def start(self, x, y, d):
+        self.send('touchStart', [self.pair(x, y, d)[0]])
+        self.send('touchStart', self.pair(x, y, d))
+
+    def to(self, x, y, a, z, n=6):
+        for i in range(1, n + 1):
+            self.send('touchMove', self.pair(x, y, a + (z - a) * i / n))
+            self.t.p.wait_for_timeout(20)
+
+    def end(self, kind='touchEnd'):
+        self.send(kind, [])
+        self.t.p.wait_for_timeout(60)
+
+
+def pinch(b, size):
+    """2本指。段・指の下の点・すぐ反対へ・取りやめ・向き・1本指の送り・切ったとき。ずれの記録を返す"""
+    t = Tab(b, size)
+    f, w, h = Fingers(t), *size
+    lv, cx, cy = (lambda: t.js("()=>GalleryState.now.level")), w * .55, h * .5
+    log = []
+
+    def put(fn):
+        t.js("i=>{const r=document.querySelector(`[data-fn=${i}]`).getBoundingClientRect();scrollBy(0,r.top+Math.min(r.height,300)/2-innerHeight/2)}", fn)
+        t.p.wait_for_timeout(80)
+        t.js("()=>{GalleryLog.length=0}")
+
+    def take(what, limit=2):
+        got = t.js("()=>GalleryLog.splice(0)")
+        for g in got:
+            edge = g['scrollY'] <= 1 or g['scrollY'] >= g['max'] - 1
+            log.append(dict(size=f'{w}×{h}', what=what, **g, edge=edge))
+            t.ok(f'{what}：{g["level"]}段で、指の下の点が縦に {g["after"][1]}px ずれる', edge or abs(g['after'][1]) <= limit)
+        return got
+
+    for start in ('button', 'table', 'dialog', 'page-app'):
+        put(start)
+        f.start(cx, cy, 200)
+        f.to(cx, cy, 200, 90, 8)
+        t.ok(f'{start}：縮めても段が下がらない', lv() < 3, lv())
+        f.to(cx, cy, 90, 300, 12)
+        t.ok(f'{start}：すぐ広げても段が上がらない', lv() > 3, lv())
+        f.end()
+        t.ok(f'{start}：ずれの記録が無い', len(take(f'{start} 縮める→広げる')) >= 3)
+        t.js("()=>{GalleryState.set({level:3});Gallery.apply()}")
+    # 少し動かしただけでは変わらない
+    put('button')
+    f.start(cx, cy, 200)
+    f.to(cx, cy, 200, 230)
+    f.end()
+    t.ok('少し動かしただけで段が変わる', lv() == 3)
+    # つまんだ直後に、見本を押したことにならない
+    box = t.p.locator('[data-v="toggle/neu/text"] .gx-stage button').bounding_box()
+    if box:
+        was = t.p.get_attribute('[data-v="toggle/neu/text"] .gx-stage button', 'aria-pressed')
+        x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+        f.send('touchStart', [(x, y)])
+        f.send('touchStart', [(x, y), (min(w - 8, x + 120), y)])
+        f.send('touchMove', [(x, y), (min(w - 8, x + 121), y)])
+        f.end()
+        t.ok('つまむと、下のボタンが押される', t.p.get_attribute('[data-v="toggle/neu/text"] .gx-stage button', 'aria-pressed') == was)
+    # 端の段：止まる
+    t.js("()=>{GalleryState.set({level:5});Gallery.apply()}")
+    put('button')
+    f.start(cx, cy, 100)
+    f.to(cx, cy, 100, 320)
+    f.end()
+    t.ok('最後の段より先へ行く', lv() == 5)
+    # 取りやめ：元の段へ
+    t.js("()=>{GalleryState.set({level:3});Gallery.apply()}")
+    put('table')
+    f.start(cx, cy, 200)
+    f.to(cx, cy, 200, 120)
+    mid = lv()
+    f.end('touchCancel')
+    t.ok('取りやめても元の段に戻らない', mid != 3 and lv() == 3, [mid, lv()])
+    take('取りやめ')
+    # つまんでいる間に向きが変わる：元の段へ戻り、設定もそのまま
+    put('table')
+    f.start(cx, cy, 200)
+    f.to(cx, cy, 200, 120)
+    t.p.set_viewport_size(dict(width=h, height=w))
+    t.js("()=>dispatchEvent(new Event('orientationchange'))")
+    t.p.wait_for_timeout(300)
+    f.end('touchCancel')
+    t.ok('向きを変えると段がおかしい', lv() == 3, lv())
+    m = t.js(GRID)
+    t.ok('向きを変えたあとの並び', not m, m)
+    t.p.set_viewport_size(dict(width=w, height=h))
+    t.p.wait_for_timeout(200)
+    # 1本指の送りは、そのまま
+    put('button')
+    y0 = t.js('()=>scrollY')
+    f.send('touchStart', [(cx, cy + 150)])
+    for i in range(1, 9):
+        f.send('touchMove', [(cx, cy + 150 - i * 30)])
+        t.p.wait_for_timeout(16)
+    f.end()
+    t.p.wait_for_timeout(300)
+    t.ok('1本指で送れない', t.js('()=>scrollY') - y0 > 100, t.js('()=>scrollY') - y0)
+    # つまみの上・道具の上・切ってあるときは、受け取らない（ブラウザの拡大が使える）
+    t.js("()=>document.querySelector('[data-fn=range]').scrollIntoView({block:'center'})")
+    t.p.wait_for_timeout(100)
+    r = t.p.locator('[data-fn=range] .gx-ex:not([hidden]) input').first.bounding_box()
+    f.start(r['x'] + r['width'] / 2, r['y'] + r['height'] / 2, 60)
+    f.to(r['x'] + r['width'] / 2, r['y'] + r['height'] / 2, 60, 160)
+    f.end()
+    t.ok('つまみの上の2本指を取る', lv() == 3)
+    t.ok('並びのほかでも拡大を止めている', t.js("()=>[document.body,document.documentElement,document.querySelector('.gx-hero'),document.querySelector('.gx-bar')].every(e=>['auto','manipulation'].includes(getComputedStyle(e).touchAction))&&!/user-scalable|maximum-scale/.test(document.querySelector('[name=viewport]').content)"))
+    t.js("()=>GalleryState.set({pinch:'off'})")
+    put('button')
+    f.start(cx, cy, 200)
+    f.to(cx, cy, 200, 90)
+    f.end()
+    t.ok('「しない」にしても段が変わる', lv() == 3 and t.js("()=>getComputedStyle(document.querySelector('.gx-grid')).touchAction") == 'auto', lv())
+    t.log = log
+    return t.close() + [('log', log)]
+
+
+def wheel(b, size):
+    """トラックパッド（Ctrl つきの wheel）・ボタン・動きを減らす設定・段を変える速さ"""
+    t = Tab(b, size, reduced='no-preference')
+    t.js("()=>document.querySelector('[data-fn=dialog]').scrollIntoView({block:'center'})")
+    t.p.wait_for_timeout(150)
+    fire = "([d,ctrl,q])=>{const e=document.querySelector(q),r=e.getBoundingClientRect(),w=new WheelEvent('wheel',{deltaY:d,ctrlKey:ctrl,clientX:r.left+80,clientY:innerHeight/2,bubbles:true,cancelable:true});e.dispatchEvent(w);return [w.defaultPrevented,GalleryState.now.level]}"
+    t.ok('トラックパッドのつまみが効かない', t.js(fire, [40, True, '[data-fn=dialog]']) == [True, 2])
+    t.ok('ふつうの送りを止める', t.js(fire, [40, False, '[data-fn=dialog]']) == [False, 2])
+    t.ok('並びの外の Ctrl＋ホイールを取る', t.js(fire, [40, True, '.gx-bar'])[0] is False)
+    t.p.keyboard.down('Control')
+    t.ok('Ctrl キー＋ホイール（ブラウザの拡大）を取る', t.js(fire, [40, True, '[data-fn=dialog]'])[0] is False)
+    t.p.keyboard.up('Control')
+    t.press('[data-act=in]')
+    t.ok('並べ替わる動きが無い', t.js("()=>document.getAnimations().some(a=>a.effect?.target?.classList?.contains('gx-card'))"))
+    t.p.wait_for_timeout(400)
+    g = t.js("()=>GalleryLog")
+    t.ok('ボタンで見ている所がずれる', all(abs(x['after'][1]) <= 2 or x['scrollY'] <= 1 or x['scrollY'] >= x['max'] - 1 for x in g), g)
+    speed = t.js("()=>{const o=[];for(let i=0;i<10;i++){const a=performance.now();Gallery.level(i%2?3:1);document.body.offsetHeight;o.push(performance.now()-a)}return o.sort((a,b)=>a-b)}")
+    bad = t.close()
+    t = Tab(b, size)
+    t.press('[data-act=in]')
+    t.ok('動きを減らす設定なのに動く', not t.js("()=>document.getAnimations().some(a=>a.effect?.target?.classList?.contains('gx-card'))"))
+    return bad + t.close() + [('speed', dict(size=f'{size[0]}×{size[1]}', ms=[round(x, 1) for x in speed]))]
+
+
+def main():
+    bad, extra, slow = static(), [], []
+    if '--static' not in sys.argv:
+        jobs = [(layout, s, d, v) for s in SIZES for d in (False, True) for v in ('sections', 'categories', 'all')] + [(f, s) for s in (SIZES[0], SIZES[3]) for f in (counts, looks, stars, works)] + [(same, SIZES[0]), (same, SIZES[3]), (works, SIZES[1]), (links, SIZES[0]), (links, SIZES[3])]
+        jobs += [(pinch, s) for s in ((390, 844), (820, 1180), (1180, 820))] if ENGINE == 'chromium' else []
+        only = [a[7:] for a in sys.argv if a.startswith('--only=')]
+        jobs = [j for j in jobs if not only or j[0].__name__ in only]
+        with ProcessPoolExecutor(min(5, (os.cpu_count() or 2) + 1)) as pool:  # 待ち時間が多いので、1つ多めに
+            for r in [pool.submit(run, *j) for j in jobs]:
+                bad += r.result()
+        if not only or 'wheel' in only:
+            bad += run(wheel, SIZES[3])  # 速さも測るので、ほかが終わってから1つだけで
+    extra, bad = [m for m in bad if isinstance(m, tuple)], [m for m in bad if isinstance(m, str)]
+    for m in dict.fromkeys(bad):
+        print('✕', m)
+    log = [x for k, v in extra if k == 'log' for x in v]
+    if log:
+        inner = [abs(x['after'][1]) for x in log if not x['edge']]
+        print(f'つまむ（再現）：{len(log)} 回。端に当たった {len(log) - len(inner)} 回を除き、指の下の点の縦のずれは最大 {max(inner, default=0)}px')
+    speed = [v for k, v in extra if k == 'speed']
+    for v in speed:
+        print(f'段を変える時間（{v["size"]}）：中央 {v["ms"][5]}ms・最大 {v["ms"][-1]}ms')
+    if '--out' in sys.argv:
+        Path(sys.argv[sys.argv.index('--out') + 1]).write_text(json.dumps(dict(engine=ENGINE, failed=bad, pinch=log, speed=speed), ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'{"静的な検査" if "--static" in sys.argv else ENGINE}：{len(set(bad))} 件が不合格' if bad else f'{"静的な検査" if "--static" in sys.argv else ENGINE}：全部合格')
+    sys.exit(bool(bad))
+
+
+if __name__ == '__main__':
+    main()

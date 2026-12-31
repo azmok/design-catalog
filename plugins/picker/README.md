@@ -2,7 +2,7 @@
 
 いくつかの中から1つ選ぶ欄。`<select data-picker>` と書くだけで、7つまではタブ、8つ以上は検索つきの一覧に、自動で変わる。クラやん（claude-chat）・2026-12-28。あずまの既定（端末の選択欄は使わない）。
 
-- 触れる見本：[Design Library の「入力」](../../spec/human/library/components/input.html)。使っている所：[Typography Studio](../../apps/typography-studio/index.html)
+- 触れる見本：[Design Gallery の「検索して選ぶ」](../../spec/human/library/index.html#fn-picker)。使っている所：[Typography Studio](../../apps/typography-studio/index.html)
 
 ## 使い方
 

@@ -1,0 +1,139 @@
+/* Design Gallery の並べ方（クラやん claude-code 2026-12-31・DC#022）。文字・色・余白の値は土台（swiss-default.css・library.css）、操作の部品は plugins/neu-kit。ここに値を写さない。
+   高さは全部 --B（本文の1行）の倍数。カードの行の数は、作るときに測った見本の高さ（gallery-sizes.css の --sh・--vc・--sel）と、いま見えている種類の数（--c）から CSS が計算する。開いてから測って並べ直さない */
+.lib-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gx-alias{position:absolute;scroll-margin-top:96px}
+/* 上の道具 */
+.neu-app.gx-bar{position:sticky;top:0;z-index:20;min-height:0;margin:0;padding:8px max(var(--pad),calc((100% - 1200px)/2));background:var(--bg);box-shadow:inset 0 -1px 0 var(--hair)}
+.gx-bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
+.gx-views{flex-wrap:nowrap!important}.gx-views>.neu-btn{white-space:nowrap}
+.gx-tools,.gx-zoom{display:flex;align-items:center;gap:10px}
+.gx-tools>.gx-zoom{margin-right:12px}
+.gx-zoom output{min-width:4em;text-align:center}
+.gx-bar .neu-btn[data-count]::after{content:attr(data-count);position:absolute;translate:15px -13px;min-width:18px;height:18px;border-radius:9px;background:var(--neu-acc);color:var(--neu-on-ink);font-size:11px;line-height:18px;text-align:center}
+[data-act=fav][aria-pressed=true]>svg{fill:currentColor}
+/* 題・数・探す */
+.gx-hero .g12{align-items:end!important;padding-block:var(--B) calc(var(--B)*2)!important;box-shadow:none!important}
+.gx-hero hgroup{grid-column:1/-1!important}
+.gx-total{grid-column:1/5;margin:0;line-height:calc(var(--B)*2);white-space:nowrap}
+.gx-total b{font-size:var(--fz40);--ae-c:var(--mix-700);font-variant-numeric:tabular-nums}
+.gx-search{grid-column:5/-1;min-height:0!important;background:none!important}.gx-search .neu-field{display:block}.gx-search .neu-input{width:100%;height:calc(var(--B)*2)}
+.gx-search .neu-field>svg{bottom:calc(var(--B) - 10px)}
+@media(max-width:700px){.gx-total,.gx-search{grid-column:1/-1}}
+/* 目次：横の列・上のタブ・浮かせる、の3つ。置き方は <html data-nav> */
+.art.gx-main{padding-block:0 calc(var(--B)*2);row-gap:0}
+.gx-nav{grid-column:1/-1;min-width:0;font-size:var(--fz14);line-height:var(--B)}
+.gx-nav ol{list-style:none;margin:0;padding:0}.gx-nav li::marker{content:""}
+.gx-nav li>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font:inherit;text-align:left;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gx-nav li>button[aria-current=true]{color:var(--ink);font-weight:700;--ae-c:var(--mix-700)}
+.gx-nav li>button:disabled{opacity:.4;cursor:default}
+@media(hover:hover){.gx-nav li>button:hover:not(:disabled){color:var(--ink)}}
+.gx-navbtn{display:none}
+:root[data-nav=side] .gx-nav{grid-column:1/4;position:sticky;top:78px;align-self:start;max-height:calc(100dvh - 86px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+:root[data-nav=side] .gx-nav li{box-shadow:inset 0 -1px 0 var(--hair)}
+:root[data-nav=side] .gx-lib{grid-column:4/-1}
+:root[data-nav=tabs] .gx-nav{position:sticky;top:70px;z-index:15;margin-inline:calc(var(--pad)*-1);background:var(--bg);box-shadow:inset 0 -1px 0 var(--hair);height:calc(var(--B)*2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+:root[data-nav=tabs] .gx-nav::-webkit-scrollbar{display:none}
+:root[data-nav=tabs] .gx-nav ol{display:flex;gap:0 var(--B);width:max-content;padding-inline:var(--pad)}
+:root[data-nav=tabs] .gx-nav li>button{justify-content:center;min-width:44px;gap:6px;height:calc(var(--B)*2)}
+:root[data-nav=tabs] .gx-nav li>button[aria-current=true]{box-shadow:inset 0 -2px 0 var(--or)}
+:root[data-nav=float] .gx-nav{position:fixed;z-index:22;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column-reverse;align-items:start;gap:10px}
+:root[data-nav=float] .gx-navbtn{display:block;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--s-face);box-shadow:var(--sh-2);color:var(--ink);font:inherit;font-weight:700;--ae-c:var(--mix-700);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:root[data-nav=float] .gx-nav ol{display:none;width:230px;max-height:min(66dvh,560px);overflow:auto;overscroll-behavior:contain;padding:8px 20px;border-radius:24px;background:var(--s-face);box-shadow:var(--sh-3)}
+:root[data-nav=float] .gx-nav[data-open] ol{display:block}
+.gx-lib{grid-column:1/-1;min-width:0}
+.gx-n{font-weight:400;--ae-c:var(--mix-400);font-size:var(--fz13);color:var(--mute);font-variant-numeric:tabular-nums}
+/* いま何を見ているか */
+.gx-status{display:flex;align-items:start;justify-content:space-between;gap:var(--G);height:calc(var(--B)*2);padding-top:var(--b);font-size:var(--fz13);line-height:var(--B);color:var(--mute)}
+.gx-status p{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-clear{flex:none;min-width:44px;height:44px;margin:calc((var(--B) - 44px)/2) 0;padding:0 0 0 12px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;--ae-c:var(--mix-700);text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+.gx-empty{min-height:60vh;padding-top:var(--B)}.gx-empty p{margin:0 0 var(--B)}.gx-empty .neu-app{min-height:0;background:none}
+.gx-lib [hidden],.gx-lib[hidden],.gx-clear[hidden]{display:none!important}
+/* 並び：段は紙面と同じ。行は本文の1行ずつ。前から順に詰めるので、読む順は変わらない */
+.gx{--gc:12;display:grid;grid-template-columns:repeat(var(--gc),minmax(0,1fr));column-gap:var(--G);grid-auto-rows:minmax(var(--B),auto)}
+:root[data-nav=side] .gx{--gc:9}
+@media(max-width:700px){:root .gx{--gc:4}}
+.gx-sec{display:contents}
+.gx-h{grid-column:1/-1;grid-row:span 4;margin:0!important;padding-top:var(--B)!important;scroll-margin-top:150px;box-shadow:none!important}
+.gx-h .gx-n{margin-left:.7em}
+.gx[data-flat] .gx-h{display:none}
+.gx-card,.gx-tile{--w:3;--rows:round(up,var(--c,1)/var(--vc,1),1);--sh:4;--sel:0;position:relative;display:flex;flex-direction:column;min-width:0;grid-column:span var(--w);grid-row:span calc(4 + var(--sel) + var(--rows)*(2 + var(--sh)));margin-bottom:var(--B);border-radius:8px;background:var(--lib-face);box-shadow:var(--sh-1);scroll-margin-top:150px}
+.gx-tile,.gx-card[data-lv="1"]{grid-row:span calc(4 + var(--sh))}
+/* 段ごとの幅（段の数）。紙面はスマホ4・それ以外12（横の目次があるときは9）。
+   data-size：s・m＝ふつう、w＝小さい物がいくつか、r＝種類が多くて横に並べて比べる、l＝中身そのものが幅を要る */
+:is(.gx-card,.gx-tile)[data-lv="1"]{--w:3}:is(.gx-card,.gx-tile)[data-lv="1"][data-size=l]{--w:6}:is(.gx-card,.gx-tile)[data-lv="2"]{--w:4}:is(.gx-card,.gx-tile)[data-lv="2"][data-size=r]{--w:8}:is(.gx-card,.gx-tile)[data-lv="2"][data-size=l]{--w:8}:is(.gx-card,.gx-tile)[data-lv="3"]{--w:6}:is(.gx-card,.gx-tile)[data-lv="3"][data-size=r]{--w:12}:is(.gx-card,.gx-tile)[data-lv="3"][data-size=l]{--w:12}:is(.gx-card,.gx-tile)[data-lv="4"]{--w:12}:is(.gx-card,.gx-tile)[data-lv="4"][data-size=s]{--w:6}:is(.gx-card,.gx-tile)[data-lv="5"]{--w:12}
+@media(min-width:1101px){:is(.gx-card,.gx-tile)[data-lv="1"]{--w:2}:is(.gx-card,.gx-tile)[data-lv="1"][data-size=l]{--w:4}:is(.gx-card,.gx-tile)[data-lv="2"]{--w:3}:is(.gx-card,.gx-tile)[data-lv="2"][data-size=r]{--w:6}:is(.gx-card,.gx-tile)[data-lv="2"][data-size=l]{--w:6}:is(.gx-card,.gx-tile)[data-lv="3"]{--w:4}:is(.gx-card,.gx-tile)[data-lv="3"][data-size=w]{--w:8}:is(.gx-card,.gx-tile)[data-lv="3"][data-size=r]{--w:12}:is(.gx-card,.gx-tile)[data-lv="3"][data-size=l]{--w:12}:is(.gx-card,.gx-tile)[data-lv="4"]{--w:6}:is(.gx-card,.gx-tile)[data-lv="4"][data-size=w]{--w:12}:is(.gx-card,.gx-tile)[data-lv="4"][data-size=r]{--w:12}:is(.gx-card,.gx-tile)[data-lv="4"][data-size=l]{--w:12}}
+:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="1"]{--w:3}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="1"][data-size=l]{--w:6}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="2"]{--w:3}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="2"][data-size=r]{--w:6}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="2"][data-size=l]{--w:6}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="3"]{--w:3}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="3"][data-size=w]{--w:6}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="3"][data-size=r]{--w:9}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="3"][data-size=l]{--w:9}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="4"]{--w:9}:root[data-nav=side] :is(.gx-card,.gx-tile)[data-lv="5"]{--w:9}
+@media(max-width:700px){:root:root :is(.gx-card,.gx-tile)[data-lv="1"]{--w:2}:root:root :is(.gx-card,.gx-tile)[data-lv="1"][data-size=l]{--w:4}:root:root :is(.gx-card,.gx-tile)[data-lv="2"]{--w:4}:root:root :is(.gx-card,.gx-tile)[data-lv="2"][data-size=s]{--w:2}:root:root :is(.gx-card,.gx-tile)[data-lv="3"]{--w:4}:root:root :is(.gx-card,.gx-tile)[data-lv="4"]{--w:4}:root:root :is(.gx-card,.gx-tile)[data-lv="5"]{--w:4}}
+/* カード */
+.gx-head{position:relative;flex:none;height:calc(var(--B)*2);padding:var(--b) 44px 0 var(--b);display:flex;gap:.7em;align-items:start}
+.gx-head h3{margin:0!important;min-width:0;font-size:var(--fz15);line-height:var(--B)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-head .gx-n{white-space:nowrap}
+.gx-star{position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:calc(var(--B)*2);min-height:44px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gx-star svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.gx-star[aria-pressed=true]{color:var(--neu-acc)}.gx-star[aria-pressed=true] svg{fill:currentColor}
+:root[data-keys] :is(.gx-star,.gx-go,.gx-nav button,.gx-clear,.gx-shield,.gx-navbtn):focus-visible{outline:2px solid var(--neu-acc);outline-offset:-2px}
+.gx-go{display:block;max-width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}
+.gx-go::after{content:"";position:absolute;inset:0;width:auto} /* 見出しの帯の全部が押せる */
+.gx-tile .gx-head{position:relative;justify-content:space-between;padding-right:var(--b)}
+.gx-look{flex:none;display:flex;align-items:start;gap:8px;min-height:calc(var(--sel)*var(--B))!important;padding:0 var(--b);background:none!important}
+.gx-look .neu-opts{flex-wrap:nowrap;gap:0;padding:3px}.gx-look .neu-opts>.neu-btn{min-width:0;min-height:44px;padding-inline:8px;white-space:nowrap}.gx-look .neu-opts::before{border-radius:25px}
+.gx-back{margin-top:3px}.gx-back:disabled{visibility:hidden}
+/* 見本の面。明るさと配色は gallery-theme.css がここだけに掛ける */
+.gx-ex{flex:1;display:grid;grid-template-columns:repeat(var(--vc,1),minmax(0,1fr));align-content:start;column-gap:var(--b);padding:0 var(--b) var(--B);border-radius:0 0 8px 8px;background:var(--bg);color:var(--ink);box-shadow:inset 0 1px 0 var(--hair)}
+.gx-v{min-width:0;margin:0!important;padding:0;background:none;box-shadow:none}
+.gx-cap{position:relative;height:calc(var(--B)*2);margin:0;padding:var(--b) 40px 0 0;font-size:var(--fz13);line-height:var(--B);color:var(--mute);white-space:nowrap}
+.gx-cap>span{display:block;overflow:hidden;text-overflow:ellipsis}
+.gx-cap .gx-star{right:-10px}
+:is(.lib,.gx-lib) .stage.gx-stage{min-height:calc(var(--sh)*var(--B));margin:0;padding:0;border-radius:0;background:none;box-shadow:none;align-content:start}
+.gx-stage.prose>:first-child,.gx-stage.prose>:first-child>:first-child{margin-top:0!important}
+.gx-stage form.f{display:block;margin:0}.gx-stage .fi{margin:0;max-width:none}
+.gx-stage .btns{margin:0}
+.gx-none .gx-stage{min-height:calc(var(--sh)*var(--B));box-sizing:border-box;padding-top:calc((var(--sh) - 1)*var(--b));display:grid;place-content:start center;border-radius:6px!important;box-shadow:inset 0 0 0 1px var(--hair)!important}
+.gx-none p{margin:0;font-size:var(--fz13);line-height:var(--B);color:var(--mute);white-space:nowrap}
+.gx-tile .gx-ex,[data-lv="1"] .gx-ex{padding-block:var(--b)}
+[data-lv="1"] :is(.gx-cap,.gx-look,.gx-star),[data-lv="1"].gx-card .gx-n,[data-lv="2"] :is(.gx-cap .gx-star,.gx-look){display:none}
+[data-lv="1"] .gx-head{padding-right:var(--b)}
+[data-lv="4"] .gx-v:not(.gx-none)>.gx-stage:not(.gx-window)>*{zoom:1.25}[data-lv="5"] .gx-v:not(.gx-none)>.gx-stage:not(.gx-window)>*{zoom:1.6}
+.gx-native{display:block;width:100%;height:calc(var(--sh)*var(--B));border:0;background:Canvas;color-scheme:light}
+:root[data-ex-theme=dark] .gx-native{color-scheme:dark}
+[data-lv="4"] .gx-native{height:calc(var(--sh)*var(--B)/1.25)}[data-lv="5"] .gx-native{height:calc(var(--sh)*var(--B)/1.6)}
+/* 実物のページ。押すまでは、上に透明のボタンを置く（指で送るとき・つまむときに、中のページに取られない） */
+.stage.gx-window{position:relative;overflow:hidden;border-radius:4px!important;box-shadow:var(--sh-1)!important}
+.gx-embed{display:block;width:100%;height:calc(var(--sh)*var(--B));border:0;background:var(--bg)}
+.gx-shield{position:absolute;inset:0;display:grid;place-items:end;width:100%;padding:12px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gx-shield>span{min-height:0;background:none;pointer-events:none}
+[data-lv="1"] .gx-shield>span{display:none}
+.gx-window[data-on] .gx-shield{display:none}
+/* 基礎の見本：1つずつ */
+.gx-demo :is(.swatches,.shadows,.icons){display:block;margin:0!important}
+.gx-demo .icons li{justify-items:start}.gx-demo :is(.icons,.swatches,.shadows) li{font-size:0;line-height:0}.gx-demo li small{display:none}
+/* 見本の彫った字：見本の明るさの色で塗るフィルター（gallery.js が作る） */
+.gx-ex :is(.neu-press,.neu-sunk,a.neu-link){filter:var(--exf)!important}
+/* 2本指：見本の並びの上だけ、拡大の動きを受け取る。送る動きは止めない。ほかの所と、切ってあるときは、ふつうの拡大ができる */
+:root[data-pinch]:not([data-zoomed]) .gx{touch-action:pan-x pan-y}
+.gx-filters{margin-bottom:20px}
+:root[data-size=small] .gx-hero,:root[data-size=large] .gx-hero{zoom:normal}
+@media(max-width:700px){
+.gx-bar-in{gap:6px}.gx-tools{gap:8px}
+.gx-tools>.gx-zoom{position:fixed;z-index:22;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));margin:0;gap:4px;padding:4px;border-radius:26px;background:var(--s-face);box-shadow:var(--sh-2)}
+.gx-zoom .neu-btn{box-shadow:none!important;background:none!important}.gx-zoom output{min-width:3.2em}
+.gx-views>.neu-btn{padding-inline:11px!important}
+.gx-ex{padding-inline:12px}.gx-head{padding-left:12px}.gx-look{padding-inline:12px}
+.lib-foot{margin-bottom:64px}}
+@media print{.gx-bar,.gx-nav,.gx-star,.gx-shield{display:none!important}}
+@media(forced-colors:active){.gx-card,.gx-tile{border:1px solid CanvasText}}
+/* 見本を面の幅に収める。入力と選ぶ欄だけ（部品の形・色は変えない） */
+.gx-stage>label,.gx-stage>.neu-row>*{max-width:100%;min-width:0}
+.gx-stage :is(.neu-input:not(textarea),.neu-select,.pk){max-width:100%}
+.gx-stage>label .neu-input,.gx-stage>label .neu-range{width:100%}
+.gx-stage .neu-row :is(div,label){min-width:0;max-width:100%}.gx-stage .pk-btn{max-width:100%}.gx-stage .neu-label{overflow-wrap:anywhere}
+.gx-stage.stage.neu-app{grid-template-columns:minmax(0,1fr)}.gx-stage>.neu-row{max-width:100%}
+.gx-stage .hero .g12{column-gap:2%}
+/* 小さい字の行の高さは 21px（記事エディターの既定）。上の余白は、本文の1行目と同じ線（--first）に来る分 */
+:is(.gx-n,.gx-cap>span,.gx-status p,.gx-none p){line-height:21px}
+:is(.gx-cap>span,.gx-head .gx-n,.gx-status p,.gx-none p){margin-top:calc(var(--first) - round(nearest,var(--x),var(--u)))}
+/* 小さい字も、本文と同じ線に乗せる（式は library.css の「文字の線」と同じ） */
+:is(.gx-cap>span,.gx-head .gx-n,.gx-status p,.gx-none p){position:relative;--x:calc(round(down,(1lh - round(1.048em,1px) - round(.271em,1px))/2,1px) + round(1.048em,1px));top:calc(round(nearest,var(--x),var(--u)) - var(--x))}
+.gx-stage .toc ol{columns:auto}
+.gx-stage.neu-app :is(legend,output){font-family:var(--neu-font);font-weight:inherit} /* 要素の素の規則（swiss-elements.css）が、道具の部品へ漏れないように */
+#lib-end.lib-foot{line-height:21px}

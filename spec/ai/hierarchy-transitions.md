@@ -1,6 +1,6 @@
 # 階層の移動 — 関係を、動きで伝える（AI 用）
 
-> クラやん（claude-chat）・2026-12-28。人間用：[`spec/human/hierarchy-transitions.html`](../human/hierarchy-transitions.html)。部品の正本：[`plugins/page-nav`](../../plugins/page-nav/README.md)。実物：[Design Library](../human/library/index.html)。
+> クラやん（claude-chat）・2026-12-28。人間用：[`spec/human/hierarchy-transitions.html`](../human/hierarchy-transitions.html)。部品の正本：[`plugins/page-nav`](../../plugins/page-nav/README.md)。実物：[Design Library の検査台](library/bench/index.html)。
 > あずま（2026-12-27〜28）：押した先が子要素なのか、同じ階層なのかを、トランジションか UI で分かるようにしてほしい。UX と理解にとって大事なので、情報デザインとビジュアルデザインの既定にする。
 > カタログの項目：`info-ia-009`（いまいる場所の2段）・`motion-trans-003`（中へ・外へ）・`motion-trans-004`（隣へ）。入れ子を連続で拡大する物は [`recursive-zoom.md`](recursive-zoom.md)。
 

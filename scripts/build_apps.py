@@ -208,7 +208,7 @@ def editor_tools(out):
     import glob
     targets.update(glob.glob('apps/*-studio/index.html'))
     targets.update(glob.glob('templates/neu-swiss-pages/**/*.html', recursive=True))
-    targets.update(p for p in out if p.startswith('spec/human/library/') and p.endswith('.html'))
+    targets.update(p for p in out if p.startswith(('spec/ai/library/bench/', 'spec/human/library/index.html')) and p.endswith('.html'))
     for path in sorted(targets):
         path = path.replace(os.sep, '/')
         if path == 'apps/editorial-studio/index.html':
