@@ -4,7 +4,7 @@
 
 **[俺の既定（書体・UI・影・配色・アイコン）](spec/human/azuma-defaults.html)** — 直すのは [azuma-defaults.json](spec/ai/azuma-defaults.json)
 
-**[Design Library（要素・部品・構成の実物）](spec/human/library/index.html)** — AI は [読み方](spec/ai/library/README.md) から
+**[Design Gallery（Design Library の実物を、並べて触る）](spec/human/library/index.html)** — AI は [読み方](spec/ai/library/README.md) から
 
 **[フラッグシップ品質・再発防止台帳](https://github.com/azmok/ai-brains/blob/main/projects/design-catalog/flagship-quality/README.md)** — 確認項目、過去の不具合、独立クロスレビュー（AI Brains）。
 
@@ -48,7 +48,7 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 
 | テーマ | 見本 |
 | --- | --- |
-| 要素と部品の実物 | [Design Library](spec/human/library/index.html)（[Claude で開く](https://claude.ai/artifact/NXNq5viVaSF658cuGVmVMo)） · [要素](spec/human/library/elements/index.html) · [部品](spec/human/library/components/index.html) · [検索と絞り込み](spec/human/library/compositions/index.html) |
+| 要素と部品の実物 | [Design Gallery](spec/human/library/index.html)（[前の版を Claude で開く](https://claude.ai/artifact/NXNq5viVaSF658cuGVmVMo)） · [ボタン](spec/human/library/index.html#cat-button) · [入力](spec/human/library/index.html#cat-form) · [検索と絞り込み](spec/human/library/index.html#fn-search-filter) |
 | Design Library の移動と操作（検討用） | [タブ・目次・入力・画面遷移・動かせるパネルを切り替えて比べる](design-systems/visual-design/neumorphism/library-navigation-claude-2026-12-27.html)（[Claude で開く](https://claude.ai/artifact/C2tkcwXm82HgCV3KCrbPCz)） |
 | 既定の一覧・出発点 | [俺の既定](spec/human/azuma-defaults.html) · [新しいアプリの出発点](templates/neu-swiss-app/index.html) · [何ページもある HTML の出発点](templates/neu-swiss-pages/index.html) |
 | 階層の移動（中へ・外へ・隣へ） | [図入りの説明](spec/human/hierarchy-transitions.html) |

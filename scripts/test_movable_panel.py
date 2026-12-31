@@ -122,7 +122,7 @@ def picker(browser):
     for w, h in ((390, 800), (1280, 860)):
         page = browser.new_context(viewport=dict(width=w, height=h)).new_page()
         page.on('pageerror', lambda e: fails.append(f'選ぶ JS エラー {e}'))
-        page.goto(URL.replace('templates/neu-swiss-app/index.html', 'spec/human/library/components/input.html'))
+        page.goto(URL.replace('templates/neu-swiss-app/index.html', 'spec/ai/library/bench/components/input.html'))
         value = lambda: page.evaluate("document.querySelector('#pk-font').value")
         before = value()
         page.locator('#pk-font-pick').click()

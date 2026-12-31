@@ -3,7 +3,7 @@
 段のタブ・このページの目次・パンくず・ページの間の動き。「今どこにいて、押したらどこへ行くか」を、位置と動きの両方で伝える。クラやん（claude-chat）・2026-12-28。あずまの既定。
 決まりは [階層の移動](../../spec/ai/hierarchy-transitions.md)（UI の原則 UI13）。
 
-- 実際に使っている所：[Design Library](../../spec/human/library/index.html)。写して始める：[templates/neu-swiss-pages](../../templates/neu-swiss-pages/index.html)
+- 実際に使っている所：[Design Library の検査台](../../spec/ai/library/bench/index.html)。写して始める：[templates/neu-swiss-pages](../../templates/neu-swiss-pages/index.html)
 
 | ファイル | 中身 | 読み方 |
 |---|---|---|

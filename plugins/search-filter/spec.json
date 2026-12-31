@@ -7,5 +7,5 @@
   "plugins": { "search-filter-css": "search-filter.css", "search-filter": "search-filter.js" },
   "requires": ["neu-kit"],
   "library": "composition.search-filter",
-  "used_by": ["spec/human/library/index.html", "spec/human/library/compositions/index.html"]
+  "used_by": ["spec/ai/library/bench/index.html", "spec/ai/library/bench/compositions/index.html"]
 }

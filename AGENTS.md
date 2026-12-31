@@ -45,7 +45,7 @@ Design Library、最新 Editorial Studio Plus／Article Editor とそれらを�
 
 - `spec/ai/SPEC.md` — AI 用の仕様（判断手順と規約）
 - `spec/human/` — 人間用の仕様書
-- `spec/ai/library/`・`spec/human/library/` — Design Library。台帳（`entries/`・`fixtures/`）が正本で、人のページと `index.json` は `build_apps.py` の生成物。正本の部品を変えたら `scripts/test_library.py` を流し直す（流さないと「要再確認」になる）
+- `spec/ai/library/`・`spec/human/library/` — Design Library。台帳（`entries/`・`fixtures/`）が正本。人が見る Design Gallery（並べ方の正本は `spec/ai/library/gallery.json`）・検査台（`spec/ai/library/bench/`）・`index.json` は `build_apps.py` の生成物。正本の部品を変えたら `scripts/test_library.py` と `scripts/test_gallery.py` を流し直す（流さないと「要再確認」になる）
 - `schema/` — JSON Schema
 - `data/` — カタログの項目（柱ごとのフォルダ）
 - `scripts/` — 検証スクリプト。`scripts/build_apps.py` はアプリの組み立ての道具（プラグインを埋める・Editorial Studio を作る。`--check` で組み立て忘れを止める）

@@ -113,6 +113,15 @@
       "ref": "plugins/neu-kit/README.md"
     },
     {
+      "id": "design-gallery",
+      "name": "Design Gallery（Design Library の人が見る画面）",
+      "status": "done",
+      "owner": "クラやん",
+      "date": "2026-12-31",
+      "detail": "技術の段で分けたページを、機能1つ＝カード1枚のギャラリーに替えた（DC#022）。並べ方3つ・大きさ5段・2本指・見た目の切り替え・星・未実装の枠。Chromium で確認、WebKitGTK で主な所を確認。本物の iPad・iPhone と、別の AI のレビューはまだ。",
+      "ref": "spec/ai/library/README.md"
+    },
+    {
       "id": "swiss-check",
       "name": "文字と段組みの自動検査（swiss-check）",
       "status": "done",

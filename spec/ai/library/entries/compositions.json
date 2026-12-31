@@ -50,7 +50,7 @@
     ],
     "used_by": [
       {
-        "file": "spec/human/library/index.html",
+        "file": "spec/ai/library/bench/index.html",
         "match": "data-search-filter"
       }
     ]

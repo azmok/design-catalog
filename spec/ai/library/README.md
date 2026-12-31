@@ -2,7 +2,7 @@
 
 作成：クラやん（claude-code）・2026-12-27・ai-brains #018（Phase 00〜03）
 
-実装済みの要素・部品・構成・型の台帳。HTML を作る前に、使える物をここで探し、写して使う。人が見るページは [spec/human/library/](../../human/library/index.html)。
+実装済みの要素・部品・構成・型の台帳。HTML を作る前に、使える物をここで探し、写して使う。人が見るのは [Design Gallery](../../human/library/index.html)（下の「ギャラリー」）。1件ずつ開いて確かめる検査台は [bench/](bench/index.html)。
 
 ## 読む順（全部は読まない）
 
@@ -21,7 +21,7 @@
 | 段 | `foundation`・`element`・`component`・`composition`・`template` | |
 | 目次の名前 | ID から段を取った物。段はファイル名の先頭 | `components-actions.json` の `button` |
 | 写す HTML | `fixtures/<ID>.html`（`.states`＝状態の再現、`.context`＝使う場面） | |
-| 人のページの節 | ID の `.` を `-` に | `components/actions.html#component-button` |
+| ギャラリーのリンク | ID の `.` を `-` に。または `fn-<機能>` | `spec/human/library/index.html#component-button`・`#fn-button`（前の `components/actions.html#component-button` も同じ所へ着く） |
 
 `element.*` と `component.*` に同じ名前があるとき：記事・報告の本文に置くなら `element`（スイスの紙面）、道具・アプリの操作なら `component`（Neu Kit）。
 
@@ -63,18 +63,32 @@ ai-brains の `tools/report`（報告の生成器）は、まだこの台帳を�
 ## 足す・直す
 
 1. `entries/*.json` に1件足す（形は [schema/library-entry.schema.json](../../../schema/library-entry.schema.json)）。見本は `fixtures/`。`<style>`・`<script>`・Base64 は入れない。見た目を直すのは正本だけ。
-2. 組み立てる：`python scripts/build_apps.py`（`spec/human/library/` のページと `index.json` ができる。手で直さない。手で書くのは `assets/library.css`・`library.js`・`placeholder.svg` だけ）
-   - 位置は CSS に書いてあり、開いたときに測ったり動かしたりしない（あずま 2026-12-31）。罫線・青塗りは確認用に描くだけ。見本・文・CSS を変えたら、先に枠の高さを測り直す：`uv run --no-project --with playwright==1.62.0 python scripts/library_heights.py`（`heights.json` ができる）→ `python scripts/build_apps.py`。行に乗っているかは `test_library.py` の `rows` が見る
+2. 組み立てる：`python scripts/build_apps.py`（ギャラリー・検査台・`index.json` ができる。手で直さない。手で書くのは `spec/human/library/assets/` の `library.css`・`library.js`・`gallery.css`・`gallery.js`・`gallery-view.js`・`placeholder.svg` だけ）
+   - 位置は CSS に書いてあり、開いたときに測ったり動かしたりしない（あずま 2026-12-31）。罫線・青塗りは確認用に描くだけ。見本・文・CSS を変えたら、先に枠の高さを測り直す：`uv run --no-project --with playwright==1.62.0 python scripts/library_heights.py`（`heights.json` と `gallery-sizes.json` ができる。`--gallery` でギャラリーだけ）→ `python scripts/build_apps.py`。行に乗っているかは `test_library.py` の `rows` が見る
 3. 検査：
 
 ```sh
 uv run --no-project --with jsonschema python scripts/build_library.py          # 台帳の形・正本の印・関係
 python scripts/test_library.py --static                                        # リンク・件数
 uv run --no-project --with playwright==1.62.0 python scripts/test_library.py --out 結果.json   # ブラウザ（BROWSER=webkit で WebKit）
+uv run --no-project --with playwright==1.62.0 python scripts/test_gallery.py    # ギャラリー（--static でブラウザ無し、--only=pinch などで1つだけ）
 python scripts/test_library.py --merge 結果.json && python scripts/build_apps.py               # 確認の結果を入れる
 ```
 
 PR では `library-test` が Chromium と WebKit の両方で流す。結果のファイルは、その run の Artifacts にある。
+
+## ギャラリー（DC#022）
+
+人が見る画面。技術の段（foundation〜template）ではなく、**機能1つ＝カード1枚**で並べる。同じ機能の見た目違い（ニューモーフィズム・スイス・ブラウザ標準）と種類は、1枚の中で切り替わる。
+
+- 並べ方の正本は [gallery.json](gallery.json)（作るのは `scripts/build_gallery.py`）。見本の HTML は書かず、台帳の ID（`from`）と、写す HTML の何番目の要素か（`pick`）、または実物のページ（`page`）を指すだけ。
+- 台帳に1件足したら、`functions` のどれかに入れるか、`no_exhibit` に理由を書く。書かないと組み立てが止まる。
+- `missing:true` は「× 未実装」の枠。台帳に `gap` があるか `planned` の物だけに付けられる。確認がまだ（`unverified`）なだけの物には付けない。見た目の組み合わせが無いだけの所も、枠を作らない。
+- `size`：`s`・`m`＝ふつう、`w`＝小さい物がいくつか、`r`＝種類が多くて横に並べて比べる、`l`＝中身が幅を要る。`min`＝種類1つに要る幅（px。書かなければ 250）。
+- `集まり`（flagship・adopted・experimental・archive）は、書かなければ `used_by` から決まる（Editorial Studio・Article Editor で使っていれば flagship）。
+- 設定は端末の `design-gallery`（版つき）。調整パネルの「保存」の JSON にも入る。見本に入力した文字は残さない。
+- 段は5つ（一覧・小さめ・標準・大きめ・展示）。＋−、キーの `+` `-`、並びの上での2本指、トラックパッドで変わる。2本指を受け取るのは見本の並びの上だけで、調整パネルの「展示」で切れる。
+- 実物のページは枠（iframe）で見せる。`file://` では砂場（sandbox）に入れると開けないので入れていない。中のページは自分の設定を使い、「見本の色」には従わない。
 
 ## まだ無い物・見ていない物
 
