@@ -26,6 +26,7 @@ PLUGIN_FILES = {
     'neu-soft': 'plugins/neu-kit/soft.css',
     'neu-soft-js': 'plugins/neu-kit/soft.js',
     'neu-kit': 'plugins/neu-kit/neu-kit.js',
+    'neu-tap-ring': 'plugins/neu-kit/tap-ring.js',
     'neu-relief': 'plugins/neu-kit/relief.css',
     'neu-relief-js': 'plugins/neu-kit/relief.js',
     'neu-tabs-css': 'plugins/neu-kit/tabs.css',
@@ -72,7 +73,7 @@ PLUGIN_FILES = {
 DEFAULTS = ['neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json']
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
-    'apps/article-editor/index.html': ['neu', 'mixed-type', 'zen-text', 'table-fit'],
+    'apps/article-editor/index.html': ['neu', 'neu-tap-ring', 'mixed-type', 'zen-text', 'table-fit'],
     'apps/color-studio/index.html': ['neu', 'neu-parts', 'neu-kit', 'neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json', 'texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
     'apps/typography-studio/index.html': ['neu', 'neu-shadow', 'neu-parts', 'neu-kit', 'search-filter', 'picker-css', 'picker', 'typography-kit', *DEFAULTS],
     'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json', 'neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'data-swiss-chosen'],
@@ -189,7 +190,8 @@ def build_editorial(apps):
         studio = studio.replace(f'/*<host-css:{n}>*/', t, 1)
     # 3. 記事のデータとつなぎ：最後
     tail = ('<script type="application/json" id="noe-posts">' + noe_posts_json() + '</script>'
-            '<script id="host-link">' + script_ok(read(f'{ED}/src/host-link.js'), 'host-link.js') + '</script>\n')
+            '<script id="host-link">' + script_ok(read(f'{ED}/src/host-link.js'), 'host-link.js') + '</script>'
+            '<script data-plugin="neu-tap-ring">' + plugin_code('neu-tap-ring') + '</script>\n')
     j = studio.rindex('</body>')
     studio = studio[:j] + tail + studio[j:]
     # 4. 生成物の注記
