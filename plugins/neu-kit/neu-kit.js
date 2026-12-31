@@ -7,6 +7,10 @@
    3. 1つだけ選ぶ：<fieldset class="neu-opts"> の中の button[value]。押すと1つだけ aria-pressed="true" になり、fieldset に change が飛ぶ。
       今の値は fieldset.dataset.value、変えるのは NeuKit.pick(fieldset, 値)。 */
 (function(root){'use strict';
+/* いまキーボードで動かしているか。Tab で立て、指・マウスで押したら消す。parts.css が、外枠の線を出すかどうかに使う */
+if(typeof document!=='undefined'){const h=document.documentElement;
+ addEventListener('keydown',e=>{if(e.key==='Tab')h.setAttribute('data-keys','')},true);
+ for(const k of ['pointerdown','mousedown','touchstart'])addEventListener(k,()=>h.removeAttribute('data-keys'),{capture:true,passive:true})}
 const P={
  close:'<path d="M6 6l12 12M18 6L6 18"/>',
  expand:'<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',

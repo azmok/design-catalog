@@ -43,6 +43,8 @@
 .neu-field>.neu-input{padding-left:42px}
 .neu-range{accent-color:var(--neu-acc);min-height:36px}
 .neu-app :focus-visible:not(.neu-input){outline:2px solid var(--neu-acc);outline-offset:3px}
+/* 押した物には、外枠の線を出さない（iPad は、もう一度押すと出していた。へこみと塗りで足りる。あずま 2026-12-31 21:40）。Tab キーで動かしている間（neu-kit.js の data-keys）だけ、いまの場所を示す */
+:root:not([data-keys]) :focus-visible:not(textarea,input:not([type=range],[type=checkbox],[type=radio],[type=button])){outline:none!important}
 @media(pointer:coarse){.neu-btn,.neu-select,.neu-input{min-height:44px}.neu-btn{min-width:44px}.neu-input,.neu-select{font-size:16px}.neu-field>svg{bottom:12px}}
 /* 中身（スイスの紙面）。影は「物として置いてある面」に付ける。光（白い縁）は付けない＝押せる物と見分ける */
 .neu-sheet{border-radius:4px;background:var(--neu-paper,#fff);color:var(--neu-text,#111);box-shadow:var(--sh-2)}
