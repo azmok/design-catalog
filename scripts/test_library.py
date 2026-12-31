@@ -238,6 +238,7 @@ def simulated(_):
                     t.p.mouse.move(0, 0)
                     # キーボードで来た形にする：Tab を押してから当てる（:focus-visible は、最後の操作がキーなら付く）
                     t.p.keyboard.press('Shift')
+                    t.p.evaluate("document.documentElement.setAttribute('data-keys','')")  # 線は、キーボードで動かしているときだけ出る
                     real.focus()
                 else:
                     real.hover()
@@ -541,6 +542,13 @@ def moves(_):
                 n = page.evaluate('sessionStorage.loads')
                 press('.pn-tabs a[aria-current]')
                 page.wait_for_function('scrollY<2', timeout=4000)
+                # 2026-12-31 21:40：もう一度押しても、外枠の線を出さない。Tab キーのときだけ出す
+                ring = "(()=>{const e=document.querySelector('.pn-tabs a[aria-current]');e.focus({focusVisible:true});const c=getComputedStyle(e);return e.matches(':focus-visible')&&c.outlineStyle!=='none'})()"
+                if page.evaluate(ring):
+                    bad.append(('', '押したタブに、外枠の線が出る'))
+                page.keyboard.press('Tab')
+                if not page.evaluate(ring):
+                    bad.append(('', 'Tab キーで動かしているのに、いまの場所が出ない'))
                 if page.evaluate('sessionStorage.loads') != n:
                     bad.append(('', '今いるページのタブを押すと、読み直してしまう'))
             bad += [('', f'動き ▸ JS のエラー：{e[:200]}') for e in errors]

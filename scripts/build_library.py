@@ -202,6 +202,8 @@ def simulated(src):
         for at, sel, body in rules(src(f)):
             picked = []
             for one in split_selectors(sel):
+                if '[data-keys]' in one:  # 押した物の外枠を消す規則。見本は「キーボードで動かしているとき」の姿なので、当てない
+                    continue
                 new = one
                 for pseudo, name in SIM:
                     new = new.replace(pseudo, f'[data-sim={name}]')
