@@ -59,3 +59,15 @@ test('矢印は 1px、Shift は次の線まで',()=>{
 });
 test('並びへの差し込み',()=>{assert.deepEqual(C.insert(['a','b','c'],'c','a'),['c','a','b']);assert.deepEqual(C.insert(['a','b','c'],'a',null),['b','c','a']);assert.deepEqual(C.insert(['a','b'],'a','b'),['a','b'])});
 test('公開用の処理は単体で読める JS・タグを閉じない',()=>{const js=C.runtime({base:{x:['</script>']},widths:{},toc:null});new Function(js);assert.ok(!/<\//.test(js.replace(/\\u003c/g,'')))});
+
+test('余白：検査・往復・CSS',()=>{
+  const p=sample();p.nodes['article-3']=node([3],'ul');p.nodes['article-4']=node([4],'dl');
+  p.widths={desktop:{spaces:{'article-0':{top:{px:-7.504,grid:true}},'article-3':{top:{px:30,grid:true},gap:{px:9,grid:false}},'article-4':{gap:{px:4,grid:true}}}}};
+  assert.deepEqual(C.validate(p).errors,[]);const a=C.serialize(p);assert.deepEqual(a.widths.desktop.spaces['article-0'],{top:{px:-7.5,grid:true}});assert.deepEqual(C.serialize(a),a);assert.ok(!C.isEmpty(a));
+  assert.equal(C.toCSS(p),'');const css=C.spaceCSS(p,{skip:['article-4']});
+  assert.ok(css.includes('[data-edit-id="article-3"]:not(#_#_)>li~li{margin-top:9px}'));assert.ok(!css.includes('article-4'));
+  for(const v of [{},{top:{px:'1',grid:true}},{top:{px:1}},{left:{px:1,grid:true}},{top:{px:1e9,grid:true}},{gap:{px:1,grid:true}}]){const q=sample();q.widths={phone:{spaces:{'article-0':v}}};assert.equal(C.validate(q).ok,false,JSON.stringify(v))}
+});
+test('余白：相殺を越えてから動く・上はすぐマイナス',()=>{
+  const g={zero:100,free:28};assert.equal(C.marginAt(g,100),0);assert.equal(C.marginAt(g,107),35);assert.equal(C.marginAt(g,93),-7);
+});

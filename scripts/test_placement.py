@@ -1,6 +1,6 @@
 """配置（自由移動・並べ替え・保存・書き出し）の検査。DC#024・クラやん（claude-code）2027-01-01。本物の画面を開いて操作し、位置を測る。
 
-  uv run --no-project --python 3.12 --with playwright==1.63.0 python scripts/test_placement.py [identity|move|order|export|host] [--app article-editor|editorial-studio]
+  uv run --no-project --python 3.12 --with playwright==1.63.0 python scripts/test_placement.py [identity|move|order|space|export|host] [--app article-editor|editorial-studio]
   BROWSER=webkit で WebKit。PLACEMENT_SHOTS=<置き場所> で撮影。計算だけの試験は node --test plugins/placement/test.mjs
 """
 import base64
@@ -850,7 +850,175 @@ def host(browser, app):
     ctx.close()
 
 
-TESTS = dict(identity=identity, move=move, touch=touch, parts=parts, order=order, export=export, host=host)
+# ---------- 余白（margin-top）：リストの1つ目＝全体、2つ目から後ろ＝項目の間を全部 ----------
+LISTS = dict(A, id='l1', html='<section><h2 id="s1">章1</h2><p>リストの前の段落。</p><ul><li>甲</li><li>乙<strong>太字</strong></li><li>丙<ol><li>子一</li><li>子二</li></ol></li><li>丁</li></ul><p>リストの後の段落。</p>'
+             '<dl><dt>語一</dt><dd>説明一</dd><dt>語二</dt><dd>説明二</dd><dt>語三</dt><dd>説明三</dd></dl><p>最後の段落。</p></section>' + A['html'])
+UL = '#article>section:nth-of-type(1)>ul'
+DL = '#article>section:nth-of-type(1)>dl'
+TOPS = """([l,after])=>{const e=document.querySelector(l),t=x=>Math.round((x.getBoundingClientRect().top+scrollY)*10)/10;return [[...e.children].filter(x=>!x.matches('dd')).map(t),t(document.querySelector(after))]}"""
+
+
+def spaces(a, width='desktop'):
+    return a.placement()['widths'].get(width, {}).get('spaces', {})
+
+
+def space(browser, app):
+    a = App(browser, app, post=LISTS)
+    after = UL + '+p'
+    a.select(UL + '>li:nth-child(1)')
+    btn(a, '余白')
+    scroll_to(a, UL)
+    B = a.state()['pageGrid']['B']
+    first = a.js(TOPS, [UL, after])
+    clean = a.js(RECTS)
+
+    # 1つ目をつかむ＝リスト全体。下へ動かすと後ろの段落も下がり、項目の間は変わらない
+    mouse(a, UL + '>li:nth-child(1)', 0, 4 * B, at=(20, 10))
+    a.settle(200)
+    now = a.js(TOPS, [UL, after])
+    eq([round(y - x, 1) for x, y in zip(first[0], now[0])], [4 * B] * 4, '全体が下がる')
+    assert now[1] > first[1] + B, ('後ろも下がる', first, now)
+    s = list(spaces(a).values())[0]
+    assert set(s) == {'top'} and s['top']['px'] > 0 and s['top']['grid'], s
+    eq(a.js("()=>[...document.querySelectorAll('.pl-num')].map(i=>+i.value)"), [s['top']['px'], 0], '数字の欄')
+    a.js('()=>{relayout();snapSections();snapSections()}')
+    eq(a.js(TOPS, [UL, after]), now, '揃え直しても動かない')
+    # 上へ：元より上へ動かすとマイナス
+    mouse(a, UL + '>li:nth-child(1)', 0, -6 * B, at=(20, 10))
+    a.settle(200)
+    up = a.js(TOPS, [UL, after])
+    eq([round(y - x, 1) for x, y in zip(first[0], up[0])], [-2 * B] * 4, '全体が上がる')
+    eq(list(spaces(a).values())[0]['top'], dict(px=-2 * B, grid=True), 'マイナスの余白')
+    a.js('()=>{ArticleEditor.undo();ArticleEditor.undo()}')
+    a.settle()
+    eq(a.js(RECTS), clean, '2回戻すと元どおり')
+    eq(spaces(a), {}, '戻した後のデータ')
+
+    # 2つ目から後ろ＝間を全部。つかんだ項目は指に付いてくる（4つ目を 3 段分下げると、間は 1 段ずつ）
+    for n in (2, 4):
+        a.select(UL + f'>li:nth-child({n})')
+        mouse(a, UL + f'>li:nth-child({n})', 0, (n - 1) * 2 * B, at=(20, 10))
+        a.settle(200)
+        g = a.js(TOPS, [UL, after])
+        eq([round(y - x, 1) for x, y in zip(first[0], g[0])], [0, 2 * B, 4 * B, 6 * B], f'{n}つ目で間が開く')
+        eq(list(spaces(a).values()), [dict(gap=dict(px=2 * B, grid=True))], '間のデータ')
+        a.js('()=>ArticleEditor.undo()')
+        a.settle()
+    eq(a.js(RECTS), clean, '間も戻る')
+    # 指で動かしても同じ。微調整・取り消し
+    a.select(UL + '>li:nth-child(2)')
+    mouse(a, UL + '>li:nth-child(2)', 0, 20, up=False, at=(20, 10))
+    a.page.keyboard.press('Escape')
+    a.page.mouse.up()
+    a.settle()
+    eq(a.js(RECTS), clean, 'Esc で元どおり')
+    a.page.keyboard.press('ArrowUp')
+    a.page.keyboard.press('ArrowUp')
+    a.settle()
+    eq(list(spaces(a).values()), [dict(gap=dict(px=-2, grid=False))], '矢印で 1px ずつ・マイナス')
+    g = a.js(TOPS, [UL, after])
+    eq([round(y - x, 1) for x, y in zip(first[0], g[0])], [0, -2, -4, -6], '矢印の分だけ全部つまる')
+    text = a.js("s=>[...document.querySelectorAll(s)].map(e=>{const r=document.createRange();r.selectNodeContents(e.firstChild);return Math.round((r.getBoundingClientRect().top-e.getBoundingClientRect().top)*10)/10})", UL + '>li')
+    assert len(set(text)) == 1, ('文字だけが別にずれない', text)
+    btn(a, '余白を戻す')
+    a.settle()
+    eq(a.js(RECTS), clean, '余白を戻す')
+    # 数字の欄。1つ目を選んだままでも「間」を変えられる
+    a.select(UL + '>li:nth-child(1)')
+    num = a.f.locator('.pl-num')
+    num.nth(1).fill('9')
+    num.nth(1).press('Enter')
+    num.nth(0).fill('-5')
+    num.nth(0).press('Enter')
+    a.settle()
+    eq(list(spaces(a).values()), [dict(top=dict(px=-5, grid=False), gap=dict(px=9, grid=False))], '数字')
+    eq([round(y - x, 1) for x, y in zip(first[0], a.js(TOPS, [UL, after])[0])], [-5, 4, 13, 22], '数字どおり')
+    css = a.js('()=>ArticleEditor.css()')
+    assert '>li~li{margin-top:9px}' in css and '{margin-top:-5px}' in css, css[-900:]
+    # JSON で往復
+    st = a.state()
+    a.js('()=>{ArticleEditor.undo();ArticleEditor.undo()}')
+    a.settle()
+    eq(a.js(RECTS), clean, '戻る')
+    q = a.js('s=>ArticleEditor.importState(s)', st)
+    assert q['ok'], q
+    a.settle()
+    eq(a.placement(), st['placement'], 'JSON の往復')
+    eq([round(y - x, 1) for x, y in zip(first[0], a.js(TOPS, [UL, after])[0])], [-5, 4, 13, 22], 'JSON から同じ位置')
+    # ほかの幅には効かない
+    a.page.set_viewport_size(dict(width=600, height=900))
+    a.settle(400)
+    eq(a.js("s=>[getComputedStyle(document.querySelector(s+'>li:nth-child(2)')).marginTop]", UL), ['0px'], '別の幅')
+    a.page.set_viewport_size(dict(width=1280, height=900))
+    a.settle(400)
+    # 線に合わせた余白を書き出す（幅ごとの配置つき・並びを固定）。編集画面と同じ位置になる
+    a.js(f"()=>{{const s=ArticleEditor.state();for(const q of Object.values(s.placement.widths.desktop.spaces))Object.assign(q,{{top:{{px:-{B},grid:true}},gap:{{px:{2 * B},grid:true}}}});ArticleEditor.importState(s)}}")
+    a.settle(400)
+    want = a.js(TOPS, [UL, after])
+    a.js(SAVE)
+    for b in ('#xresp', '#xfix'):
+        n = a.js('()=>saved.length')
+        a.js('b=>document.querySelector(b).click()', b)
+        a.f.wait_for_function('n=>saved.length>n', arg=n, timeout=15000)
+        page = browser.new_page(viewport=dict(width=1280, height=900))
+        page.route(re.compile('^https?://'), lambda r: r.fulfill(status=200, content_type='text/css', body=''))
+        page.set_content(a.js('()=>saved.at(-1)'), wait_until='load')
+        page.wait_for_timeout(700)
+        got = page.evaluate(TOPS, [UL, after])
+        eq([round(x - got[0][0], 1) for x in got[0] + got[1:]], [round(x - want[0][0], 1) for x in want[0] + want[1:]], '書き出し ' + b)
+        gap = "s=>{const e=document.querySelector(s);return Math.round((e.getBoundingClientRect().top-e.previousElementSibling.getBoundingClientRect().bottom)*10)/10}"
+        eq(page.evaluate(gap, UL), a.js(gap, UL), '書き出し ' + b + ' の前の段落との間')
+        page.close()
+    a.js('s=>ArticleEditor.importState(s)', st)
+    a.settle()
+    # あとから「ボックス」で決めた余白が勝つ
+    a.select(UL)
+    a.js("()=>{setProp('margin-top','50px');ArticleEditor.commit('試験')}")
+    a.settle()
+    eq(list(spaces(a).values()), [dict(gap=dict(px=9, grid=False))], 'ボックスで上書き')
+    eq(a.js("s=>getComputedStyle(document.querySelector(s)).marginTop", UL), '50px', 'ボックスの値')
+
+    # 入れ子のリスト・定義の一覧・段落
+    a.open(LISTS)
+    a.js("()=>{for(let i=0;i<9;i++)ArticleEditor.undo()}")
+    a.settle()
+    for sel, root, key, want in ((UL + ' ol>li:nth-child(2)', UL + ' ol', 'gap', [0, 2 * B]), (UL + ' ol>li:nth-child(1)', UL + ' ol', 'top', [2 * B] * 2),
+                                 (DL + '>dd:nth-of-type(2)', DL, 'gap', [0, 2 * B, 4 * B]), (DL + '>dt:nth-of-type(1)', DL, 'top', [2 * B] * 3)):
+        a.select(sel)
+        scroll_to(a, sel)
+        t0, k0 = a.js(TOPS, [root, after]), len(a.js(RECTS))
+        mouse(a, sel, 0, 2 * B, at=(20, 12))
+        a.settle(200)
+        t1 = a.js(TOPS, [root, after])
+        eq([round(y - x, 1) for x, y in zip(t0[0], t1[0])], want, sel)
+        a.js('()=>ArticleEditor.undo()')
+        a.settle()
+        eq(a.js(TOPS, [root, after]), t0, '戻す ' + sel)
+    p = '#article>section:nth-of-type(1)>p:nth-of-type(2)'
+    a.select(p)
+    scroll_to(a, p)
+    y = a.js("s=>document.querySelector(s).getBoundingClientRect().top", p)
+    mouse(a, p, 0, 3 * B, at=(20, 10))
+    a.settle(200)
+    eq(round(a.js("s=>document.querySelector(s).getBoundingClientRect().top", p) - y, 1), 3 * B, '段落')
+    a.close()
+
+    # 指（スマホ幅）
+    a = App(browser, app, w=390, h=800, touch=True, post=LISTS)
+    a.select(UL + '>li:nth-child(3)')
+    btn(a, '余白')
+    a.js("()=>{document.getElementById('dock').hidden=true}")
+    scroll_to(a, UL)
+    B = a.state()['pageGrid']['B']
+    t0 = a.js(TOPS, [UL, after])
+    Finger(a).drag(*spot(a, UL + '>li:nth-child(3)', 20, 10), 0, 4 * B)
+    a.settle(300)
+    eq([round(y - x, 1) for x, y in zip(t0[0], a.js(TOPS, [UL, after])[0])], [0, 2 * B, 4 * B, 6 * B], '指')
+    eq(list(spaces(a, 'phone').values()), [dict(gap=dict(px=2 * B, grid=True))], 'スマホ幅に保存')
+    a.close()
+
+
+TESTS = dict(identity=identity, move=move, touch=touch, parts=parts, order=order, space=space, export=export, host=host)
 
 
 def main():
