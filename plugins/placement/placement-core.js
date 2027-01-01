@@ -1,8 +1,8 @@
-/* Placement Core v1.0.0 — 配置のデータと計算（画面を持たない）。クラやん（claude-code）2027-01-01・DC#024
+/* Placement Core v1.1.0 — 配置のデータと計算（画面を持たない）。クラやん（claude-code）2027-01-01・DC#024
    何の仕組みか：部品をどれだけずらしたか（offsets）と、どの順に並べるか（orders）を、画面幅ごとに JSON で持つ。
    ここは入力も画面も知らない。アプリ固有のセレクタ・グローバル変数は読まない。契約は README.md と spec.json。 */
 (function(root){'use strict';
-const VERSION='1.0.0',FORMAT=1,ATTR='data-edit-id';
+const VERSION='1.1.0',FORMAT=1,ATTR='data-edit-id';
 /* 幅の区分。CSS と JS で同じ条件を使い、700.5px のような小数の幅にも隙間を作らない */
 const WIDTHS={phone:'(width <= 700px)',tablet:'(700px < width <= 1100px)',desktop:'(width > 1100px)'};
 const widthOf=w=>w<=700?'phone':w<=1100?'tablet':'desktop';
@@ -97,16 +97,18 @@ function resolve(p,indexes){
 }
 
 /* ---------- データ ---------- */
+const SPACES=['top','gap'];
 const empty=(documentId,sourceHash)=>({version:FORMAT,documentId,sourceHash,nodes:{},widths:{}});
-const isEmpty=p=>!p||!Object.values(p.widths||{}).some(v=>Object.keys(v.offsets||{}).length||Object.keys(v.orders||{}).length);
+const isEmpty=p=>!p||!Object.values(p.widths||{}).some(v=>Object.keys(v.offsets||{}).length||Object.keys(v.orders||{}).length||Object.keys(v.spaces||{}).length);
 /* 並びをそろえ、使っていない物を落とした写し。keep は、ほかの保存（要素の編集など）が指している ID */
 function serialize(p,keep=[]){
   const out={version:FORMAT,documentId:p.documentId,sourceHash:p.sourceHash,nodes:{},widths:{}},use=new Set(keep);
   for(const w of Object.keys(WIDTHS)){
-    const v=(p.widths||{})[w];if(!v)continue;const offsets={},orders={};
+    const v=(p.widths||{})[w];if(!v)continue;const offsets={},orders={},spaces={};
     for(const id of Object.keys(v.offsets||{}).sort()){const {x,y}=v.offsets[id];if(round(x)||round(y)){offsets[id]={x:round(x),y:round(y)};use.add(id)}}
     for(const id of Object.keys(v.orders||{}).sort()){orders[id]=v.orders[id].slice();use.add(id);orders[id].forEach(k=>use.add(k))}
-    const o={};if(Object.keys(offsets).length)o.offsets=offsets;if(Object.keys(orders).length)o.orders=orders;if(Object.keys(o).length)out.widths[w]=o;
+    for(const id of Object.keys(v.spaces||{}).sort()){const a={};for(const k of SPACES){const q=v.spaces[id][k];if(q)a[k]={px:round(q.px),grid:!!q.grid}}if(Object.keys(a).length){spaces[id]=a;use.add(id)}}
+    const o={};if(Object.keys(offsets).length)o.offsets=offsets;if(Object.keys(orders).length)o.orders=orders;if(Object.keys(spaces).length)o.spaces=spaces;if(Object.keys(o).length)out.widths[w]=o;
   }
   for(const id of [...use].sort())if(own(p.nodes,id))out.nodes[id]=copy(p.nodes[id]);
   if(p.held&&(Object.keys(p.held.rules||{}).length||Object.keys(p.held.ov||{}).length))out.held=copy(p.held);
@@ -135,11 +137,16 @@ function validate(p,o={}){
   }
   for(const [w,v] of Object.entries(p.widths)){
     if(!own(WIDTHS,w)){bad('知らない幅：'+w.slice(0,20));continue}
-    if(!isObj(v)||v.offsets!==undefined&&!isObj(v.offsets)||v.orders!==undefined&&!isObj(v.orders)){bad(w+' の形が違う');continue}
-    for(const k of Object.keys(v))if(k!=='offsets'&&k!=='orders')bad('知らない項目：'+w+'.'+k.slice(0,20));
+    if(!isObj(v)||v.offsets!==undefined&&!isObj(v.offsets)||v.orders!==undefined&&!isObj(v.orders)||v.spaces!==undefined&&!isObj(v.spaces)){bad(w+' の形が違う');continue}
+    for(const k of Object.keys(v))if(!['offsets','orders','spaces'].includes(k))bad('知らない項目：'+w+'.'+k.slice(0,20));
     for(const [id,q] of Object.entries(v.offsets||{})){
       if(!own(p.nodes,id))bad('nodes に無い部品：'+id.slice(0,40));
       if(!isObj(q)||!['x','y'].every(k=>typeof q[k]==='number'&&Number.isFinite(q[k])&&Math.abs(q[k])<=LIMIT))bad('ずらす量が数ではない：'+id.slice(0,40));
+    }
+    for(const [id,a] of Object.entries(v.spaces||{})){
+      if(!own(p.nodes,id)){bad('nodes に無い部品：'+id.slice(0,40));continue}
+      if(!isObj(a)||!Object.keys(a).length||!Object.entries(a).every(([k,q])=>SPACES.includes(k)&&isObj(q)&&typeof q.px==='number'&&Number.isFinite(q.px)&&Math.abs(q.px)<=LIMIT&&typeof q.grid==='boolean'&&Object.keys(q).length===2))bad('余白の形が違う：'+id.slice(0,40));
+      else if(a.gap&&!/^(ul|ol|dl)$/.test(p.nodes[id]?.tag))bad('項目の間を決められるのはリストだけ：'+id.slice(0,40));
     }
     for(const [pid,list] of Object.entries(v.orders||{})){
       if(!own(p.nodes,pid)){bad('nodes に無い親：'+pid.slice(0,40));continue}
@@ -167,6 +174,23 @@ function toCSS(p,o={}){
   }
   return out.join('\n');
 }
+
+/* 余白（margin-top）。top＝部品の上、gap＝リストの2つ目から後ろの項目の上。translate と違って、後ろの文も一緒に動く。
+   :not(#_#_) は何も除かない。ID 2つ分の強さを足して、ページや要素ごとの指定に勝つための書き方 */
+const gapOf=tag=>tag==='dl'?':is(dt~dt,dt~dt~dd,div~div)':'li~li';
+function spaceCSS(p,o={}){
+  const skip=new Set(o.skip||[]),imp=o.important?'!important':'',out=[];
+  for(const [w,media] of Object.entries(WIDTHS)){
+    const L=[];
+    for(const [id,a] of Object.entries(((p.widths||{})[w]||{}).spaces||{})){if(skip.has(id))continue;const s='  '+sel(id)+':not(#_#_)';
+      if(a.top)L.push(s+'{margin-top:'+round(a.top.px)+'px'+imp+'}');if(a.gap)L.push(s+'>'+gapOf(p.nodes[id].tag)+'{margin-top:'+round(a.gap.px)+'px'+imp+'}')}
+    if(L.length)out.push('@media '+media+'{',...L,'}');
+  }
+  return out.join('\n');
+}
+/* 上端を to（ページの位置）に置く margin-top。g.zero＝margin-top が 0 のときの上端、g.free＝前の部品の余白と重なって（相殺）、足しても動かない分。
+   上へは 0 からすぐマイナスになり、下へは重なる分を越えた値になる */
+const marginAt=(g,to)=>{const d=to-g.zero;return round(Math.abs(d)<.05?0:d<0?d:d+Math.max(0,g.free))};
 
 /* ---------- 動かす計算 ---------- */
 /* 指の動き（画面の px）→ ずらす量（CSS px）。scale はアプリが自分で掛けた拡大だけ。ratio は微調整の倍率（4 なら 4px で 1px） */
@@ -240,7 +264,7 @@ function runtime(cfg){
     ';\nconst run=()=>{for(const k in media)if(matchMedia(media[k]).matches)applyOrder(document,cfg,k)};\nrun();for(const k in media)matchMedia(media[k]).addEventListener("change",run)})();\n';
 }
 
-const api={VERSION,FORMAT,ATTR,WIDTHS,widthOf,sel,sha256,index,idFor,describe,resolve,empty,isEmpty,serialize,validate,toCSS,travel,snap,step,insert,applyOrder,runtime};
+const api={VERSION,FORMAT,ATTR,WIDTHS,widthOf,sel,sha256,index,idFor,describe,resolve,empty,isEmpty,serialize,validate,toCSS,spaceCSS,gapOf,marginAt,travel,snap,step,insert,applyOrder,runtime};
 root.PlacementCore=Object.freeze(api);
 if(typeof module==='object'&&module.exports)module.exports=root.PlacementCore;
 })(typeof window!=='undefined'?window:globalThis);

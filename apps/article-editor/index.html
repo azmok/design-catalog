@@ -1318,11 +1318,11 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
 </style>
 <style>.fontbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fontbar select{flex:1 1 15em}.fontbar button{flex:none;white-space:nowrap}.gf-dialog{width:min(850px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--button,var(--gr)),0 20px 80px #0004;line-height:1.5}.gf-head,.gf-line,.gf-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}.gf-head h2{font-size:30px;margin:4px 0 12px}.gf-head small,.gf-line{font-size:12px;color:var(--mute)}.gf-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:8px 0}.gf-dialog label{display:grid;gap:4px;font-size:12px}.gf-dialog input:not([type=checkbox]),.gf-dialog select,.gf-dialog button{min-height:42px;background:var(--bg);color:var(--ink);border:1px solid var(--hair);padding:6px 8px;font:inherit}.gf-dialog button:disabled{opacity:.5}.gf-dialog button.pri,.gf-dialog button[aria-pressed=true]{background:var(--button,var(--gr));color:var(--on-button,var(--bg))}.gf-dialog #gf-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:240px;overflow:auto;margin:8px 0 16px}.gf-dialog .gf-item{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}.gf-item small{font-size:10px}.gf-selected{border-top:1px solid var(--hair);padding-top:12px;display:grid;gap:8px}.gf-selected h3{margin:0}.gf-preview{background:var(--soft);color:var(--on-soft,var(--ink));padding:16px;font-size:clamp(23px,4vw,38px);line-height:1.3;min-height:105px}.gf-dialog #gf-weights{display:flex;flex-wrap:wrap;gap:6px}.gf-dialog #gf-weights label{display:flex;align-items:center;min-height:38px;padding:4px 8px;border:1px solid var(--hair);border-radius:4px}.gf-dialog input[type=checkbox]{accent-color:var(--button,var(--gr))}.gf-dialog #gf-status{font-size:13px;margin:0;min-height:20px}.gf-dialog details{font-size:12px;margin-top:14px}.gf-dialog a{color:var(--gr)}.gf-loaded{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}@media(max-width:580px){.gf-filters{grid-template-columns:1fr 1fr}.gf-dialog #gf-list{grid-template-columns:1fr}.gf-dialog{padding:12px}}</style>
 <script data-plugin="placement-core">/*<plugin:placement-core>*/
-/* Placement Core v1.0.0 — 配置のデータと計算（画面を持たない）。クラやん（claude-code）2027-01-01・DC#024
+/* Placement Core v1.1.0 — 配置のデータと計算（画面を持たない）。クラやん（claude-code）2027-01-01・DC#024
    何の仕組みか：部品をどれだけずらしたか（offsets）と、どの順に並べるか（orders）を、画面幅ごとに JSON で持つ。
    ここは入力も画面も知らない。アプリ固有のセレクタ・グローバル変数は読まない。契約は README.md と spec.json。 */
 (function(root){'use strict';
-const VERSION='1.0.0',FORMAT=1,ATTR='data-edit-id';
+const VERSION='1.1.0',FORMAT=1,ATTR='data-edit-id';
 /* 幅の区分。CSS と JS で同じ条件を使い、700.5px のような小数の幅にも隙間を作らない */
 const WIDTHS={phone:'(width <= 700px)',tablet:'(700px < width <= 1100px)',desktop:'(width > 1100px)'};
 const widthOf=w=>w<=700?'phone':w<=1100?'tablet':'desktop';
@@ -1417,16 +1417,18 @@ function resolve(p,indexes){
 }
 
 /* ---------- データ ---------- */
+const SPACES=['top','gap'];
 const empty=(documentId,sourceHash)=>({version:FORMAT,documentId,sourceHash,nodes:{},widths:{}});
-const isEmpty=p=>!p||!Object.values(p.widths||{}).some(v=>Object.keys(v.offsets||{}).length||Object.keys(v.orders||{}).length);
+const isEmpty=p=>!p||!Object.values(p.widths||{}).some(v=>Object.keys(v.offsets||{}).length||Object.keys(v.orders||{}).length||Object.keys(v.spaces||{}).length);
 /* 並びをそろえ、使っていない物を落とした写し。keep は、ほかの保存（要素の編集など）が指している ID */
 function serialize(p,keep=[]){
   const out={version:FORMAT,documentId:p.documentId,sourceHash:p.sourceHash,nodes:{},widths:{}},use=new Set(keep);
   for(const w of Object.keys(WIDTHS)){
-    const v=(p.widths||{})[w];if(!v)continue;const offsets={},orders={};
+    const v=(p.widths||{})[w];if(!v)continue;const offsets={},orders={},spaces={};
     for(const id of Object.keys(v.offsets||{}).sort()){const {x,y}=v.offsets[id];if(round(x)||round(y)){offsets[id]={x:round(x),y:round(y)};use.add(id)}}
     for(const id of Object.keys(v.orders||{}).sort()){orders[id]=v.orders[id].slice();use.add(id);orders[id].forEach(k=>use.add(k))}
-    const o={};if(Object.keys(offsets).length)o.offsets=offsets;if(Object.keys(orders).length)o.orders=orders;if(Object.keys(o).length)out.widths[w]=o;
+    for(const id of Object.keys(v.spaces||{}).sort()){const a={};for(const k of SPACES){const q=v.spaces[id][k];if(q)a[k]={px:round(q.px),grid:!!q.grid}}if(Object.keys(a).length){spaces[id]=a;use.add(id)}}
+    const o={};if(Object.keys(offsets).length)o.offsets=offsets;if(Object.keys(orders).length)o.orders=orders;if(Object.keys(spaces).length)o.spaces=spaces;if(Object.keys(o).length)out.widths[w]=o;
   }
   for(const id of [...use].sort())if(own(p.nodes,id))out.nodes[id]=copy(p.nodes[id]);
   if(p.held&&(Object.keys(p.held.rules||{}).length||Object.keys(p.held.ov||{}).length))out.held=copy(p.held);
@@ -1455,11 +1457,16 @@ function validate(p,o={}){
   }
   for(const [w,v] of Object.entries(p.widths)){
     if(!own(WIDTHS,w)){bad('知らない幅：'+w.slice(0,20));continue}
-    if(!isObj(v)||v.offsets!==undefined&&!isObj(v.offsets)||v.orders!==undefined&&!isObj(v.orders)){bad(w+' の形が違う');continue}
-    for(const k of Object.keys(v))if(k!=='offsets'&&k!=='orders')bad('知らない項目：'+w+'.'+k.slice(0,20));
+    if(!isObj(v)||v.offsets!==undefined&&!isObj(v.offsets)||v.orders!==undefined&&!isObj(v.orders)||v.spaces!==undefined&&!isObj(v.spaces)){bad(w+' の形が違う');continue}
+    for(const k of Object.keys(v))if(!['offsets','orders','spaces'].includes(k))bad('知らない項目：'+w+'.'+k.slice(0,20));
     for(const [id,q] of Object.entries(v.offsets||{})){
       if(!own(p.nodes,id))bad('nodes に無い部品：'+id.slice(0,40));
       if(!isObj(q)||!['x','y'].every(k=>typeof q[k]==='number'&&Number.isFinite(q[k])&&Math.abs(q[k])<=LIMIT))bad('ずらす量が数ではない：'+id.slice(0,40));
+    }
+    for(const [id,a] of Object.entries(v.spaces||{})){
+      if(!own(p.nodes,id)){bad('nodes に無い部品：'+id.slice(0,40));continue}
+      if(!isObj(a)||!Object.keys(a).length||!Object.entries(a).every(([k,q])=>SPACES.includes(k)&&isObj(q)&&typeof q.px==='number'&&Number.isFinite(q.px)&&Math.abs(q.px)<=LIMIT&&typeof q.grid==='boolean'&&Object.keys(q).length===2))bad('余白の形が違う：'+id.slice(0,40));
+      else if(a.gap&&!/^(ul|ol|dl)$/.test(p.nodes[id]?.tag))bad('項目の間を決められるのはリストだけ：'+id.slice(0,40));
     }
     for(const [pid,list] of Object.entries(v.orders||{})){
       if(!own(p.nodes,pid)){bad('nodes に無い親：'+pid.slice(0,40));continue}
@@ -1487,6 +1494,23 @@ function toCSS(p,o={}){
   }
   return out.join('\n');
 }
+
+/* 余白（margin-top）。top＝部品の上、gap＝リストの2つ目から後ろの項目の上。translate と違って、後ろの文も一緒に動く。
+   :not(#_#_) は何も除かない。ID 2つ分の強さを足して、ページや要素ごとの指定に勝つための書き方 */
+const gapOf=tag=>tag==='dl'?':is(dt~dt,dt~dt~dd,div~div)':'li~li';
+function spaceCSS(p,o={}){
+  const skip=new Set(o.skip||[]),imp=o.important?'!important':'',out=[];
+  for(const [w,media] of Object.entries(WIDTHS)){
+    const L=[];
+    for(const [id,a] of Object.entries(((p.widths||{})[w]||{}).spaces||{})){if(skip.has(id))continue;const s='  '+sel(id)+':not(#_#_)';
+      if(a.top)L.push(s+'{margin-top:'+round(a.top.px)+'px'+imp+'}');if(a.gap)L.push(s+'>'+gapOf(p.nodes[id].tag)+'{margin-top:'+round(a.gap.px)+'px'+imp+'}')}
+    if(L.length)out.push('@media '+media+'{',...L,'}');
+  }
+  return out.join('\n');
+}
+/* 上端を to（ページの位置）に置く margin-top。g.zero＝margin-top が 0 のときの上端、g.free＝前の部品の余白と重なって（相殺）、足しても動かない分。
+   上へは 0 からすぐマイナスになり、下へは重なる分を越えた値になる */
+const marginAt=(g,to)=>{const d=to-g.zero;return round(Math.abs(d)<.05?0:d<0?d:d+Math.max(0,g.free))};
 
 /* ---------- 動かす計算 ---------- */
 /* 指の動き（画面の px）→ ずらす量（CSS px）。scale はアプリが自分で掛けた拡大だけ。ratio は微調整の倍率（4 なら 4px で 1px） */
@@ -1560,14 +1584,14 @@ function runtime(cfg){
     ';\nconst run=()=>{for(const k in media)if(matchMedia(media[k]).matches)applyOrder(document,cfg,k)};\nrun();for(const k in media)matchMedia(media[k]).addEventListener("change",run)})();\n';
 }
 
-const api={VERSION,FORMAT,ATTR,WIDTHS,widthOf,sel,sha256,index,idFor,describe,resolve,empty,isEmpty,serialize,validate,toCSS,travel,snap,step,insert,applyOrder,runtime};
+const api={VERSION,FORMAT,ATTR,WIDTHS,widthOf,sel,sha256,index,idFor,describe,resolve,empty,isEmpty,serialize,validate,toCSS,spaceCSS,gapOf,marginAt,travel,snap,step,insert,applyOrder,runtime};
 root.PlacementCore=Object.freeze(api);
 if(typeof module==='object'&&module.exports)module.exports=root.PlacementCore;
 })(typeof window!=='undefined'?window:globalThis);
 
 /*</plugin:placement-core>*/</script>
 <style data-plugin="placement-css">/*<plugin:placement-css>*/
-/* Placement v1.0.0 — 配置の枠・線・ハンドル・調整欄。色は --pl-*（host が自分の色をつなぐ） */
+/* Placement v1.1.0 — 配置の枠・線・ハンドル・調整欄。色は --pl-*（host が自分の色をつなぐ） */
 [data-pl-grab]{touch-action:pinch-zoom!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 .pl-dragging,.pl-dragging *{cursor:grabbing!important}
 .pl-layer{--pl:var(--pl-accent,#0b66d8);--pl-on:var(--pl-on-accent,#fff);font:600 12px/16px system-ui,sans-serif}
@@ -1588,18 +1612,25 @@ if(typeof module==='object'&&module.exports)module.exports=root.PlacementCore;
 .pl-pad button{display:grid;place-items:center;min-width:36px}
 .pl-at{font-variant-numeric:tabular-nums;font-size:12px;margin-left:4px}
 .pl-who{margin:0 0 8px}
+.pl-fields{margin-top:8px}
+.pl-fields .pl-row{display:flex;align-items:center;gap:6px}
+.pl-fields .pl-row>span:first-child{flex:1}
+.pl-num{width:84px;flex:none;min-height:36px;text-align:right;font-variant-numeric:tabular-nums}
+.pl-fields .pl-row:has([data-on])>span:first-child{font-weight:700;color:var(--pl-accent,#0b66d8)}
+.pl-px{font-size:12px}
 
 /*</plugin:placement-css>*/</style>
 <script data-plugin="placement">/*<plugin:placement>*/
-/* Placement v1.0.0 — 選んだ部品を指・マウス・キーで動かす操作と画面（計算は placement-core.js）。クラやん（claude-code）2027-01-01・DC#024
+/* Placement v1.1.0 — 選んだ部品を指・マウス・キーで動かす操作と画面（計算は placement-core.js）。クラやん（claude-code）2027-01-01・DC#024
    PlacementKit.mount(host) → {setMode,cancel,reset,refresh,state,dispose}。保存・履歴・DOM の書き換えは全部 host がやる。host の契約は README.md。
    外す（dispose）と、聞いている操作・枠・ハンドル・目印が消える。保存したデータには触らない */
 (function(root){'use strict';
-const TEXT={free:'自由移動',order:'並べ替え',mode:'動かし方',snap:'線に吸着',on:'オン',off:'オフ',handle:'ハンドル',fine:'微調整',normal:'通常',ratio:'微調整の倍率（仮）',
+const TEXT={free:'自由移動',order:'並べ替え',space:'余白',mode:'動かし方',snap:'線に吸着',on:'オン',off:'オフ',handle:'ハンドル',fine:'微調整',normal:'通常',ratio:'微調整の倍率（仮）',
   resetPosition:'位置を戻す',resetOrder:'並びを戻す',left:'左へ 1px',up:'上へ 1px',down:'下へ 1px',right:'右へ 1px',before:'1つ前へ',after:'1つ後ろへ',enter:'ここに入れる',
   grip:'動かすハンドル。矢印キーで 1px、Shift と矢印で 1目盛り',speed:'ハンドルの速さ',moves:n=>'動かす部品：'+n,only:w=>w+'だけに保存する',handleOnly:'大きい部品・中を送れる部品は、指ではハンドルで動かす（なぞると画面が送れる）',
-  outside:'画面の外にはみ出している',overlap:n=>'ほかの部品 '+n+'件と重なっている（ほかの部品は動かさない）',orderHint:'矢印で入れる場所を選び、Enter で確定',cancelled:'動かすのをやめた'};
-const THRESHOLD={mouse:4,touch:8,pen:8},LARGE=.6,SWIPE_MIN=4,EDGE=56,RATIOS=[2,4,8];
+  outside:'画面の外にはみ出している',overlap:n=>'ほかの部品 '+n+'件と重なっている（ほかの部品は動かさない）',orderHint:'矢印で入れる場所を選び、Enter で確定',cancelled:'動かすのをやめた',resetSpace:'余白を戻す',spaceUp:'余白を 1px 減らす',spaceDown:'余白を 1px 増やす',spaceHint:'上へ動かすと余白が減り（マイナスにもなる）、下へ動かすと増える。後ろの文も一緒に動く',
+  hidden:n=>'前の部品の余白 '+n+'px と重なっているので、'+n+'px を越えるまで見た目は変わらない'};
+const THRESHOLD={mouse:4,touch:8,pen:8},LARGE=.6,SWIPE_MIN=4,EDGE=56,RATIOS=[2,4,8],MODES=['free','order','space'];
 const ICON={grip:'<path d="M12 3v18M3 12h18M12 3l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12l3-3m-3 3l3 3M21 12l-3-3m3 3l-3 3"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',up:'<path d="M5 15l7-7 7 7"/>',down:'<path d="M5 9l7 7 7-7"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -1607,7 +1638,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function mount(host){
   const C=root.PlacementCore;if(!C)throw new Error('placement-core.js を先に読み込む');
   const T={...TEXT,...host.text},ui={button:'',segment:'',note:'',label:'',row:'',...host.ui},doc=host.layer.ownerDocument,win=doc.defaultView;
-  const st={mode:'free',snap:true,fine:true,ratio:4,...host.settings?.get()};if(!RATIOS.includes(st.ratio))st.ratio=4;if(st.mode!=='order')st.mode='free';
+  const st={mode:'free',snap:true,fine:true,ratio:4,...host.settings?.get()};if(!RATIOS.includes(st.ratio))st.ratio=4;if(!MODES.includes(st.mode))st.mode='free';
   const ac=new AbortController(),on=(t,n,f,o={})=>t.addEventListener(n,f,{...o,signal:ac.signal});
   let corner=[0,0],sel=null,grab=null,drag=null,pick=null,only=false,frame=0,scroll=0,dead=false;const down=new Set();
   const el=(tag,cls,parent)=>{const e=doc.createElement(tag);if(cls)e.className=cls;parent?.append(e);return e};
@@ -1620,42 +1651,64 @@ function mount(host){
   const button=(k,label,parent,icon)=>{const b=el('button',ui.button,parent);b.type='button';if(icon){b.innerHTML=svg(icon);b.setAttribute('aria-label',label);b.title=label}else b.textContent=label;B[k]=b;return b};
   const segment=(label,list)=>{const row=el('div','pl-row '+ui.row,panel);const l=el('span',ui.label,row);l.textContent=label;const g=el('div','pl-seg '+ui.segment,row);g.setAttribute('role','group');g.setAttribute('aria-label',label);for(const [k,t] of list){const b=el('button','',g);b.type='button';b.textContent=t;B[k]=b}return row};
   panel.append(say);
-  segment(T.mode,[['free',T.free],['order',T.order]]);
+  segment(T.mode,[['free',T.free],['order',T.order],['space',T.space]]);
   const rowSnap=segment(T.snap,[['snapOn',T.on],['snapOff',T.off]]),rowHandle=segment(T.handle,[['fine',T.fine],['normal',T.normal]]),rowRatio=segment(T.ratio,RATIOS.map(n=>['r'+n,n+':1']));
   const pad=el('div','pl-pad',panel);for(const k of ['left','up','down','right'])button(k,T[k],pad,k);const at=el('output','pl-at',pad);
-  const acts=el('div','pl-acts',panel);button('enter',T.enter,acts);button('resetPosition',T.resetPosition,acts);button('resetOrder',T.resetOrder,acts);
+  const fields=el('div','pl-fields',panel);
+  const acts=el('div','pl-acts',panel);button('enter',T.enter,acts);button('resetPosition',T.resetPosition,acts);button('resetOrder',T.resetOrder,acts);button('resetSpace',T.resetSpace,acts);
   const status=el('p','pl-status '+ui.note,panel);status.setAttribute('role','status');
   host.panel?.append(panel);
 
   const keep=()=>host.settings?.set({mode:st.mode,snap:st.snap,fine:st.fine,ratio:st.ratio});
   const scroller=n=>[n,...n.querySelectorAll('*')].some(e=>{if(e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1)return false;const c=win.getComputedStyle(e);return e.scrollWidth>e.clientWidth+1&&/auto|scroll/.test(c.overflowX)||e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(c.overflowY)});
-  const part=()=>!sel?null:st.mode==='order'?sel.order:sel;          /* いま動かす相手（並べ替えは章ごとのことがある） */
+  const part=()=>!sel?null:st.mode==='order'?sel.order:st.mode==='space'?sel.space||{reason:sel.reason}:sel;          /* いま動かす相手（並べ替えは章ごと、余白はリストごとのことがある） */
+  const hold=()=>part().grab||part().node;          /* つかむ所。リスト全体を動かすときも、つかむのは選んだ1つ目の項目 */
   const can=()=>{const p=part();return !!p&&!p.reason&&!!p.node};
   function setGrab(n){if(grab===n)return;grab?.removeAttribute('data-pl-grab');grab=n;grab?.setAttribute('data-pl-grab','')}
   function refresh(){
     if(dead)return;
     sel=host.selection();const p=part(),ok=can();
-    only=ok&&(p.node.getBoundingClientRect().height>win.innerHeight*LARGE||scroller(p.node));
-    setGrab(ok&&!only?p.node:null);
+    only=ok&&(hold().getBoundingClientRect().height>win.innerHeight*LARGE||scroller(hold()));
+    setGrab(ok&&!only?hold():null);
     if(!ok||pick&&(pick.id!==p.id||pick.width!==sel.width))pick=null;
     const press=(k,v)=>B[k].setAttribute('aria-pressed',String(v));
-    press('free',st.mode==='free');press('order',st.mode==='order');press('snapOn',st.snap);press('snapOff',!st.snap);press('fine',st.fine);press('normal',!st.fine);for(const n of RATIOS)press('r'+n,st.ratio===n);
-    const free=st.mode==='free';rowSnap.hidden=rowHandle.hidden=!free;rowRatio.hidden=!free||!st.fine;
+    press('free',st.mode==='free');press('order',st.mode==='order');press('space',st.mode==='space');press('snapOn',st.snap);press('snapOff',!st.snap);press('fine',st.fine);press('normal',!st.fine);for(const n of RATIOS)press('r'+n,st.ratio===n);
+    const free=st.mode==='free',space=st.mode==='space',order=st.mode==='order';rowSnap.hidden=rowHandle.hidden=order;rowRatio.hidden=order||!st.fine;
     say.textContent=!sel?'':p?.reason?p.reason:T.moves(p.label)+'。'+T.only(sel.widthLabel||sel.width)+(only&&win.matchMedia('(any-pointer:coarse)').matches?'。'+T.handleOnly:'');
-    for(const k of ['left','up','down','right'])B[k].disabled=!ok;
-    for(const [k,t] of [['left',free?T.left:T.before],['up',free?T.up:T.before],['down',free?T.down:T.after],['right',free?T.right:T.after]]){B[k].setAttribute('aria-label',t);B[k].title=t}
-    B.enter.hidden=free;B.enter.disabled=!pick;
-    B.resetPosition.hidden=!free;B.resetPosition.disabled=!ok||!sel.offset.x&&!sel.offset.y;B.resetOrder.hidden=free;B.resetOrder.disabled=!sel?.order?.custom;
-    speed.textContent=st.fine?st.ratio+':1':'1:1';speed.setAttribute('aria-label',T.speed+'：'+(st.fine?T.fine+' '+st.ratio+':1':T.normal));speed.setAttribute('aria-pressed',String(st.fine));speed.hidden=!free;
-    at.textContent=free&&ok?fmt(sel.offset):'';
-    if(!drag)status.textContent=!ok?'':free?warnings():pick?T.orderHint:'';
+    for(const k of ['left','up','down','right'])B[k].disabled=!ok;B.left.hidden=B.right.hidden=space;
+    for(const [k,t] of [['left',free?T.left:T.before],['up',free?T.up:space?T.spaceUp:T.before],['down',free?T.down:space?T.spaceDown:T.after],['right',free?T.right:T.after]]){B[k].setAttribute('aria-label',t);B[k].title=t}
+    B.enter.hidden=!order;B.enter.disabled=!pick;
+    B.resetPosition.hidden=!free;B.resetPosition.disabled=!ok||!sel.offset.x&&!sel.offset.y;B.resetOrder.hidden=!order;B.resetSpace.hidden=!space;B.resetSpace.disabled=!ok||!p.custom;B.resetOrder.disabled=!sel?.order?.custom;
+    speed.textContent=st.fine?st.ratio+':1':'1:1';speed.setAttribute('aria-label',T.speed+'：'+(st.fine?T.fine+' '+st.ratio+':1':T.normal));speed.setAttribute('aria-pressed',String(st.fine));speed.hidden=order;
+    at.textContent=free&&ok?fmt(sel.offset):'';drawFields(space&&ok?p:null);
+    if(!drag)status.textContent=!ok?'':free?warnings():space?spaceNote():pick?T.orderHint:'';
     draw();
   }
   const fmt=o=>'x '+o.x+' ・ y '+o.y;
-  function warnings(){
-    if(!sel.offset.x&&!sel.offset.y)return '';
-    const r=sel.node.getBoundingClientRect(),W=doc.documentElement.clientWidth,out=[];if(r.left<-.5||r.right>W+.5)out.push(T.outside);
-    const n=(sel.siblings||[]).filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.height&&Math.min(r.right,b.right)-Math.max(r.left,b.left)>1&&Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top)>1}).length;
+  /* 余白の数字。リストなら「全体の上」と「項目の間」を並べ、ドラッグに合わせて動く。数字を直しても同じ所が動く */
+  let shown='';const inputs=new Map();
+  function drawFields(p){
+    fields.hidden=!p;if(!p){shown='';return}
+    const key=JSON.stringify([sel.width,p.fields.map(f=>[f.id,f.key,f.label])]);
+    if(shown!==key){shown=key;fields.replaceChildren();inputs.clear();
+      for(const f of p.fields){
+        const row=el('label','pl-row '+ui.row,fields),name=el('span',ui.label,row),i=el('input','pl-num '+(ui.input||''),row),px=el('span','pl-px',row);name.textContent=f.label;px.textContent='px';
+        i.type='number';i.step='1';i.inputMode='decimal';
+        i.onchange=()=>{const now=part()?.fields?.find(q=>q.id===f.id&&q.key===f.key),v=i.valueAsNumber;if(!now)return;if(!Number.isFinite(v)||Math.abs(v)>2000){i.value=now.value;return}commitSpace(now,{px:v,grid:false})};
+        inputs.set(f.id+f.key,i)}}
+    for(const f of p.fields){const i=inputs.get(f.id+f.key);i.value=f.value;i.toggleAttribute('data-on',f.key===p.key&&f.id===p.id)}
+  }
+  function spaceNote(){const p=part(),g=p.custom&&p.value>0?host.geometry('space'):null;if(g&&p.value<g.free-.05)return T.hidden(Math.round(g.free*10)/10);return warnings(p)||T.spaceHint}
+  function commitSpace(f,after,key=''){
+    const before={type:'space',width:sel.width,id:f.id,key:f.key,value:f.custom?{px:f.value,grid:!!f.grid}:null},a={...before,value:after};if(same(before,a))return '';
+    const why=host.commit(before,a,{key})||'';refresh();if(why)status.textContent=why;return why;
+  }
+  /* 指の動き → 余白。k 番目の項目をつかんだら、間 1つあたり 1/k ずつ変えて、つかんだ項目が指に付いてくるようにする */
+  function spaceTo(g,dy,snapped){const y=Math.max(g.min-g.top,dy);return {px:C.marginAt(g,g.top+y),grid:snapped&&y===dy,still:Math.abs(y)<.05}}
+  function warnings(q=sel){
+    if(q===sel&&!sel.offset.x&&!sel.offset.y)return '';
+    const r=q.node.getBoundingClientRect(),W=doc.documentElement.clientWidth,out=[];if(r.left<-.5||r.right>W+.5)out.push(T.outside);
+    const n=(q.siblings||[]).filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.height&&Math.min(r.right,b.right)-Math.max(r.left,b.left)>1&&Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top)>1}).length;
     if(n)out.push(T.overlap(n));return out.join('。');
   }
   const place=(e,l,t,w,h)=>{e.hidden=false;Object.assign(e.style,{left:l+'px',top:t+'px',width:w==null?'':w+'px',height:h==null?'':h+'px'})};
@@ -1664,7 +1717,7 @@ function mount(host){
     const r=p.node.getBoundingClientRect(),W=doc.documentElement.clientWidth,H=win.innerHeight;
     if(p.node!==sel.styled||drag)place(box,r.left,r.top,r.width,r.height);else box.hidden=true;
     /* ハンドルは部品の角の外（右下から順に、host の道具に隠れない角）。画面の外に出そうなら、見える所へ寄せる */
-    const gw=st.mode==='free'?92:44,seen=r.bottom>0&&r.top<H;
+    const gw=st.mode!=='order'?92:44,seen=r.bottom>0&&r.top<H;
     if(seen&&!drag?.active){
       const fit=(x,y)=>[Math.max(4,Math.min(W-gw-4,x)),Math.max(4,Math.min(H-48,y))],walls=host.avoid?.()||[];
       const spots=[[r.right-gw,r.bottom+4],[r.left,r.bottom+4],[r.right-gw,r.top-48],[r.left,r.top-48],[(r.left+r.right-gw)/2,r.bottom+4],[r.left,r.top+4]].map(q=>fit(...q));
@@ -1674,7 +1727,7 @@ function mount(host){
     else if(drag.from)place(grips,drag.from[0]+r.left-drag.from[2],drag.from[1]+r.top-drag.from[3]);
     const g=drag?.line;if(g?.x!=null)place(lineX,g.x-win.scrollX,0,1,H);else lineX.hidden=true;if(g?.y!=null)place(lineY,0,g.y-win.scrollY,W,1);else lineY.hidden=true;
     const s=(drag||pick)?.slot;if(s)place(slot,s.x-win.scrollX,s.y-win.scrollY,s.w,s.h);else slot.hidden=true;
-    if(drag?.active&&drag.mode==='free'){tip.textContent=fmt(drag.value);place(tip,Math.max(4,Math.min(W-130,r.left)),Math.max(4,r.top-30))}else tip.hidden=true;
+    if(drag?.active&&drag.mode!=='order'){tip.textContent=drag.mode==='space'?p.short+' '+drag.value.px+'px':fmt(drag.value);place(tip,Math.max(4,Math.min(W-130,r.left)),Math.max(4,r.top-30))}else tip.hidden=true;
   }
   const later=()=>{if(!frame)frame=win.requestAnimationFrame(()=>{frame=0;if(!dead)draw()})};
 
@@ -1716,9 +1769,9 @@ function mount(host){
     if(down.size>1||!e.isPrimary){cancel();return}      /* 2本目の指＝拡大。仮の移動を取り消して任せる */
     if(e.button!==0)return;
     const own=handle.contains(e.target);if(!can())return;
-    if(!own){if(e.target.closest?.('.pl-layer')||!part().node.contains(e.target)||host.excluded?.(e.target))return;if(only&&e.pointerType!=='mouse')return}
+    if(!own){if(e.target.closest?.('.pl-layer')||!hold().contains(e.target)||host.excluded?.(e.target))return;if(only&&e.pointerType!=='mouse')return}
     pick=null;if(!doc.hasFocus())win.focus();   /* iframe の中でも、続けて矢印キーが使えるように */
-    drag={pointer:e.pointerId,type:e.pointerType,x:e.pageX,y:e.pageY,cx:e.clientX,cy:e.clientY,owner:own?handle:part().node,own,mode:st.mode,fine:own&&st.fine&&st.mode==='free',start:{...sel.offset},value:{...sel.offset},active:false};
+    drag={pointer:e.pointerId,type:e.pointerType,x:e.pageX,y:e.pageY,cx:e.clientX,cy:e.clientY,owner:own?handle:hold(),own,mode:st.mode,fine:own&&st.fine&&st.mode!=='order',start:{...sel.offset},value:{...sel.offset},active:false};
     if(e.pointerType==='mouse'&&!own){e.preventDefault();if(doc.activeElement!==doc.body)doc.activeElement?.blur?.()}   /* 文字を選ぶ動きにしない。クリックはそのまま届く */
   }
   function move(e){
@@ -1729,10 +1782,15 @@ function mount(host){
       if(far<(THRESHOLD[drag.type]||8)){if(far>=SWIPE_MIN&&!drag.told&&drag.type!=='mouse'){drag.told=true;host.claimGesture(e.pointerId,'move')}return}
       host.claimGesture(e.pointerId,'drag');try{drag.owner.setPointerCapture(e.pointerId)}catch(x){}
       const q=part().node.getBoundingClientRect();drag.from=[...corner,q.left,q.top];drag.active=true;doc.documentElement.classList.add('pl-dragging');
-      if(drag.mode==='free')drag.geometry=host.geometry();else{drag.slots=slots(sel.order);edge()}
+      if(drag.mode==='free')drag.geometry=host.geometry();else if(drag.mode==='space')drag.geometry=host.geometry('space');else{drag.slots=slots(sel.order);edge()}
     }
     e.preventDefault();
     if(drag.mode==='order')return hover();
+    if(drag.mode==='space'){
+      const p=part(),g=drag.geometry,n=p.factor||1,to=C.travel({x:0,y:0},{x:0,y:dy},{scale:g.scale||1,ratio:(drag.fine?st.ratio:1)*n}),on=st.snap&&!drag.fine&&!!g.lines.y,s=on?C.snap(to,{...g,start:{x:0,y:0}}):to;
+      drag.value=spaceTo(g,s.y,on);drag.line=on&&n===1?{x:null,y:s.line.y}:null;
+      host.preview({type:'space',width:sel.width,id:p.id,key:p.key,px:drag.value.px});const i=inputs.get(p.id+p.key);if(i)i.value=drag.value.px;return later();
+    }
     const g=drag.geometry,to=C.travel(drag.start,{x:dx,y:dy},{scale:g.scale||1,ratio:drag.fine?st.ratio:1}),snapped=st.snap&&!drag.fine?C.snap(to,{...g,start:drag.start}):{...to,line:null};
     drag.value={x:snapped.x,y:snapped.y};drag.line=snapped.line;
     host.preview({type:'offset',width:sel.width,id:sel.id,...drag.value});at.textContent=fmt(drag.value);later();
@@ -1744,6 +1802,7 @@ function mount(host){
     down.delete(e.pointerId);if(!drag||e.pointerId!==drag.pointer)return;
     const d=drag;stop();if(!d.active)return;
     if(d.mode==='free'){if(same(d.value,d.start)){host.rollback();refresh()}else commit('offset',d.value)}
+    else if(d.mode==='space'){const {still,...v}=d.value;if(still||v.px===undefined){host.rollback();refresh()}else commitSpace(part(),v)||refresh()}
     else{host.rollback();if(d.index!=null)commit('order',listAt(sel.order,d.index));else refresh()}
   }
   on(doc,'pointerdown',begin,{capture:true});on(doc,'pointermove',move,{capture:true,passive:false});on(doc,'pointerup',end,{capture:true});
@@ -1758,6 +1817,7 @@ function mount(host){
   function nudge(dx,dy,grid){
     if(!can()||drag?.active)return;
     if(st.mode==='free'){commit('offset',C.step(sel.offset,host.geometry(),dx,dy,grid),'nudge:'+sel.width+':'+sel.id);return}
+    if(st.mode==='space'){if(!dy)return;const p=part(),g=host.geometry('space'),on=grid&&!!g.lines.y,{still,...v}=spaceTo(g,C.step({x:0,y:0},g,0,dy,grid).y,on);if(!still)commitSpace(p,v,'nudge:'+sel.width+':'+p.id+':'+p.key);return}
     const o=sel.order,G=slots(o),now=pick?pick.index:o.list.indexOf(o.id),from=o.list.indexOf(o.id),lock=o.lock||0;
     let i=now+(dx||dy);if(!pick&&(dx||dy)>0)i=from+2;else if(i===from+1)i+=dx||dy;   /* 自分のすぐ前と後ろは同じ場所 */
     i=Math.max(lock,Math.min(o.list.length,i));const list=listAt(o,i);
@@ -1774,20 +1834,20 @@ function mount(host){
     else if(e.key==='Enter'&&pick&&(!mine||t===handle)){e.preventDefault();e.stopPropagation();settle()}
   },{capture:true});
   const set=o=>{cancel();Object.assign(st,o);keep();refresh()};
-  B.free.onclick=()=>set({mode:'free'});B.order.onclick=()=>set({mode:'order'});B.snapOn.onclick=()=>set({snap:true});B.snapOff.onclick=()=>set({snap:false});
+  B.free.onclick=()=>set({mode:'free'});B.order.onclick=()=>set({mode:'order'});B.space.onclick=()=>set({mode:'space'});B.snapOn.onclick=()=>set({snap:true});B.snapOff.onclick=()=>set({snap:false});
   B.fine.onclick=()=>set({fine:true});B.normal.onclick=()=>set({fine:false});for(const n of RATIOS)B['r'+n].onclick=()=>set({ratio:n,fine:true});
   speed.onclick=()=>set({fine:!st.fine});
   for(const [k,x,y] of [['left',-1,0],['up',0,-1],['down',0,1],['right',1,0]])B[k].onclick=e=>nudge(x,y,e.shiftKey);
-  B.enter.onclick=settle;B.resetPosition.onclick=()=>reset('position');B.resetOrder.onclick=()=>reset('order');
+  B.enter.onclick=settle;B.resetPosition.onclick=()=>reset('position');B.resetOrder.onclick=()=>reset('order');B.resetSpace.onclick=()=>reset('space');
   /* 位置＝いまの部品・いまの幅だけ。並び＝いまの親・いまの幅だけ */
-  function reset(what){cancel();if(!sel)return;if(what==='order'){if(sel.order?.custom)commit('order',null)}else commit('offset',{x:0,y:0})}
+  function reset(what){cancel();if(!sel)return;if(what==='space'){if(sel.space?.custom)commitSpace(sel.space,null);return}if(what==='order'){if(sel.order?.custom)commit('order',null)}else commit('offset',{x:0,y:0})}
 
   const off=host.onChange(why=>{if(dead)return;if(why==='view'){later();return}if(why!=='state'||drag?.active)cancel();refresh()});
   refresh();
-  return {setMode:m=>set({mode:m==='order'?'order':'free'}),cancel,reset,refresh,state:()=>({...st,dragging:!!drag?.active,handleOnly:only}),
+  return {setMode:m=>set({mode:MODES.includes(m)?m:'free'}),cancel,reset,refresh,state:()=>({...st,dragging:!!drag?.active,handleOnly:only}),
     dispose(){if(dead)return;cancel();dead=true;off?.();ac.abort();win.cancelAnimationFrame(frame);setGrab(null);layer.remove();panel.remove()}};
 }
-root.PlacementKit=Object.freeze({VERSION:'1.0.0',mount});
+root.PlacementKit=Object.freeze({VERSION:'1.1.0',mount});
 })(window);
 
 /*</plugin:placement>*/</script>
@@ -2062,6 +2122,7 @@ const BOXES='img,video,canvas,iframe,audio,svg,input:not([type=radio],[type=chec
 function sizePass(plan,placed){
   const B=S.pg.B,L=metrics.L,jobs=[],hand=new Map(),leaves=gridLeaves(),free=floating(),whole=v=>Math.abs(v-Math.round(v/B)*B)<=.02,q=v=>(Math.round(v/B)||(v>=B*.4?1:0))*B;
   for(const [sel,d] of Object.entries(rules))for(const e of matches(sel)||[]){const h=hand.get(e)||new Set();for(const k in d)h.add(k);hand.set(e,h)}
+  for(const e of plan.space.keys())for(const x of [e,...(e.matches('ul,ol,dl')?plSpaceEls(e,'gap'):[])])hand.set(x,(hand.get(x)||new Set()).add('margin-top'));   /* 手で決めた余白は丸めない */
   const put=(el,p,v)=>{const h=hand.get(el);if(h&&[...h].some(k=>k===p||p.startsWith(k+'-')||k==='font'&&p==='line-height'))return;jobs.push([el,p,Math.round(v*1e4)/1e4+'px'])};
   for(const root of document.querySelectorAll(ROOTS)){
     if(root.matches('.ui'))continue;
@@ -2121,13 +2182,14 @@ function fillPass(placed){
 }
 /* 3. 文字：1行目の基準線を、いちばん近い横罫線へ（動くのは 1B の半分まで）。箱の大きさは変えない。
    余白のある箱は中で上下の余白を入れ替え、無い箱は相対の位置で動かす */
-function linePass(done){
+function linePass(done,space){
+  const exact=[...space].filter(([,q])=>!q.grid).map(([e])=>e);   /* 手で決めた値のままにする部品（リストは中の項目も） */
   const B=S.pg.B,off=S.pg.off,jobs=[],moved=new Map(),leaves=gridLeaves();
   for(const m of document.querySelectorAll('.prose math[display=block],.spec math[display=block]'))leaves.set(m,null);
   for(const e of document.querySelectorAll(':is(.prose,.spec,.site) :is(input:not([type=radio],[type=checkbox],[type=range],[type=color],[type=file]),select)'))if(e.getClientRects().length)leaves.set(e,null);
   const order=[...leaves].sort(([a],[b])=>a===b?0:a.compareDocumentPosition(b)&4?-1:1);
   for(const [el,nodes] of order){
-    if(done.has(el))continue;
+    if(done.has(el)||exact.some(e=>e.contains(el)))continue;
     const cs=getComputedStyle(el);if(/^(absolute|fixed|sticky)$/.test(cs.position))continue;
     const pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom),field=el.matches('input,select');let y;
     if(field){const f=fontBox(cs),r=el.getBoundingClientRect(),bt=parseFloat(cs.borderTopWidth),bb=parseFloat(cs.borderBottomWidth);y=f&&r.top+bt+pt+(r.height-bt-bb-pt-pb-f.h)/2+f.up}
@@ -2176,12 +2238,13 @@ function snapPlan(){
   for(const [els,o] of hits)for(const e of els)own.set(e,{...own.get(e),...o});
   for(const [sel,d] of Object.entries(rules))if('margin-top' in d||'margin' in d)for(const e of matches(sel)||[])manual.add(e);
   const lead=new Set();for(const [sel,d] of Object.entries(rules))if('line-height' in d||'font' in d)for(const e of matches(sel)||[])lead.add(e);
-  return {own,manual,lead,per:bandPer(),full:fullGrid(),line:S.pg.unit==='line'};
+  const space=plSpaced();for(const [e,q] of space)if(q.top)manual.delete(e);
+  return {own,manual,lead,space,per:bandPer(),full:fullGrid(),line:S.pg.unit==='line'};
 }
 function snapWish(el,plan){
   const o=plan.own.get(el)||{},P=S.pg,manual=plan.manual.has(el);
   const lv=levelOf(el),text=P.bl&&(P.blP&&inScope(el,'body')||P.blH&&P.lv[lv]&&inScope(el,'heads'));
-  if(plan.per&&!manual&&!o.top&&!o.base&&el.matches('.prose h2'))return P.to==='text'&&text?{own:o,manual,base:true,top:false,band:true}:{own:o,manual,base:false,top:true,band:true};
+  if(plan.per&&!manual&&!plan.space.has(el)&&!o.top&&!o.base&&el.matches('.prose h2'))return P.to==='text'&&text?{own:o,manual,base:true,top:false,band:true}:{own:o,manual,base:false,top:true,band:true};
   const part=!!plan.full&&isPart(el)&&!manual;
   return {own:o,manual,part,anchor:part&&el.matches('ul,ol,dl,blockquote,.note'),
     base:o.base?o.base==='on':text,
@@ -2274,7 +2337,7 @@ function alignPass(fix){return plWithout(()=>alignNow(fix))}
 function alignNow(fix){
   unsnap();snapInfo=new Map();const out=[];
   if(disabledGrid())return out;
-  const plan=snapPlan(),B=snapB(),off=S.pg.off,near=(r,u=B)=>r<=.5||u-r<=.5,down=(y,u=B,o=off)=>{const r=rhythm.mod(y-o,u);return near(r,u)?0:u-r};
+  const plan=snapPlan(),B0=snapB(),off=S.pg.off,near=(r,u)=>r<=.5||u-r<=.5,down=(y,u,o=off)=>{const r=rhythm.mod(y-o,u);return near(r,u)?0:u-r};
   const set=new Set([...document.querySelectorAll(topBlocks()+','+scope().body+','+scope().heads),...plan.own.keys(),...(fix?fix.els:[])]);
   if(plan.full)for(const e of document.querySelectorAll('.prose>*,.prose section>*'))if(isPart(e))set.add(e);
   /* リストと定義の行は、リストごと線に乗せる（1行ずつ余白を足すと、罫線と項目の間がばらつく） */
@@ -2286,6 +2349,8 @@ function alignNow(fix){
   if(plan.full){document.documentElement.style.setProperty('--cw',columnWidth()+'px');tableColumns();sizePass(plan,new Set([...placed].filter(e=>!isPart(e))));fillPass(new Set([...placed].filter(e=>!isPart(e)&&!e.matches(ROOTS))))}
   if(metrics&&(S.pg.fit==='all'||S.pg.os||S.pg.oe)){for(const el of list){const w=snapWish(el,plan);if(!w.base||!el.getClientRects().length||!canBase(el))continue;if(S.pg.fit==='all')wholeLeading(el,plan);optical(el)}}
   for(const el of list){
+    /* 余白を手で決めた部品は、細かい線（1B）に合わせる。線に合わせずに決めた物は、その値のまま */
+    const sp=plan.space.get(el)?.top,B=sp?S.pg.B:B0;if(sp&&!sp.grid&&!fix?.els.includes(el))continue;
     const w=snapWish(el,plan),hand=!!fix&&fix.els.includes(el);if(!w.top&&!w.base&&!hand)continue;
     const box=el.getBoundingClientRect();if(!box.height)continue;   /* ページごとの表示で隠れている */
     const cs=getComputedStyle(el),top=box.top+scrollY,before=[el.style.getPropertyValue('margin-top'),el.style.getPropertyPriority('margin-top')];
@@ -2293,7 +2358,7 @@ function alignNow(fix){
     if(hand&&!w.base&&w.own.top!=='on'&&!fixed&&canBase(el)){
       const y=anchorY(el);
       if(y!=null){
-        const s=w.top?down(top):0,r=rhythm.mod(y+s-off,B),d=near(r)?0:fix.dir<0?-r:fix.dir>0||r>B/2?B-r:-r;
+        const s=w.top?down(top,B):0,r=rhythm.mod(y+s-off,B),d=near(r,B)?0:fix.dir<0?-r:fix.dir>0||r>B/2?B-r:-r;
         let v=d?placeTop(el,top+s+d):null;
         if(v==null&&d<0&&!fix.dir)v=placeTop(el,top+s+B-r);   /* 近い方が上でも、重なるなら下へ */
         if(v!=null){out.push([el,v,before]);continue}
@@ -2301,7 +2366,7 @@ function alignNow(fix){
       }
     }
     if(!w.top&&!w.base)continue;
-    const info={kind:w.base?'base':w.band?'band':'top',band:!!w.band,delta:0,rest:0,why:''};snapInfo.set(el,info);
+    const info={kind:w.base?'base':w.band?'band':'top',band:!!w.band,delta:0,rest:0,why:'',B};snapInfo.set(el,info);
     let y=top;
     if(w.base){y=canBase(el)?anchorY(el):null;if(y==null){info.why=canBase(el)?'基準線を測れない':'文字の段落ではない';continue}}
     if(w.anchor){const n=gridLeaves(),k=[...n.keys()].find(e=>e===el||el.contains(e)),l=k&&leafLines(k,n.get(k))[0];if(l)y=l.y+scrollY}   /* 箱の見えないリスト・定義の一覧・引用・注は、1行目の文字で揃える */
@@ -2322,18 +2387,18 @@ function alignNow(fix){
     }
     info.rest=rhythm.offset(y+el.getBoundingClientRect().top+scrollY-top,{origin:inBand?off:from,step:u});
   }
-  if(S.pg.fit==='all')checkLines(B);
-  if(plan.full)linePass(new Set([...snapInfo].filter(([,i])=>i.kind==='base'&&!i.why).map(([e])=>e)));
+  if(S.pg.fit==='all')checkLines();
+  if(plan.full)linePass(new Set([...snapInfo].filter(([,i])=>i.kind==='base'&&!i.why).map(([e])=>e)),plan.space);
   for(const [el,,before] of out)putMargin(el,...before);
   return out;
 }
 /* 全部の行を、置いたあとの位置で測り直す。1行目がずれていたら（後から動いた横の注など）最大2回だけ置き直す。残ったものは件数と理由を出す */
-function checkLines(B){
+function checkLines(){
   if(!metrics)return;
   for(let pass=0;pass<3;pass++){
     let moved=false;
     for(const [el,i] of snapInfo){
-      if(i.kind!=='base'||i.why&&!i.n)continue;
+      if(i.kind!=='base'||i.why&&!i.n)continue;const B=i.B;
       const up=edgeUp(el,edgeOf(el)),ys=measuredLines(el).map(l=>l.y+scrollY-up);if(!ys.length){i.why='基準線を測れない';continue}
       const first=rhythm.offset(ys[0],{origin:S.pg.off,step:B});
       if(Math.abs(first)>.3&&pass<2&&!i.why){const before=[el.style.getPropertyValue('margin-top'),el.style.getPropertyPriority('margin-top')];
@@ -2870,6 +2935,8 @@ function uniq(el){
    配置・個別の要素の編集・個別の揃えは記事ごとに分けて保存する（DOCS）。配色・書体・全体のルールは今までどおり共通 */
 const PLC=window.PlacementCore,DOCS='swiss-blog-docs-v1',SAMPLE_ID='article-editor-sample',PL_ROOTS=['article','hero','related','footer'];
 const plStyle=document.createElement('style');plStyle.id='placement';document.head.appendChild(plStyle);
+/* 余白は流れの一部なので、揃える計算の間も外さない。別の <style> に分ける */
+const plSpaceStyle=document.createElement('style');plSpaceStyle.id='placement-space';document.head.appendChild(plSpaceStyle);
 const PL={doc:SAMPLE_ID,ix:{},ids:new Map(),els:new Map(),data:null,res:null,cfg:{base:{},widths:{},toc:null},toc:[],off:0,preview:null,saved:'',ready:false,legacy:null,same:new Set(document.querySelectorAll('body>header.hero *,body>section.related *,body>footer.foot *'))};
 const plWidth=()=>Object.keys(PLC.WIDTHS).find(k=>matchMedia(PLC.WIDTHS[k]).matches)||PLC.widthOf(innerWidth);
 const plRootEl=k=>k==='article'?$('article'):document.querySelector({hero:'body>header.hero',related:'body>section.related',footer:'body>footer.foot'}[k]);
@@ -2933,7 +3000,8 @@ function plOrder(){
   if(PGV.on){PGV.on=false;setView(true)}drawHL();return true;
 }
 const plCSS=(d,res,order=true)=>PLC.toCSS(d,{skip:res.held.map(h=>h.id),orders:order?res.orders:{}});
-function plPaint(){const t=plCSS(PL.preview||PL.data,PL.res);if(plStyle.textContent!==t){plStyle.textContent=t;plStyle.disabled=PL.off>0}}
+const plSpaceCSS=(d,res,important=false)=>PLC.spaceCSS(d,{skip:res.held.map(h=>h.id),important});
+function plPaint(){const q=plSpaceCSS(PL.data,PL.res,true);if(plSpaceStyle.textContent!==q)plSpaceStyle.textContent=q;const t=plCSS(PL.preview||PL.data,PL.res);if(plStyle.textContent!==t){plStyle.textContent=t;plStyle.disabled=PL.off>0}}
 /* 自由移動だけを外して測る。並びはそのまま。例外でも必ず戻す */
 function plWithout(fn){if(!plStyle.textContent)return fn();PL.off++;plStyle.disabled=true;try{return fn()}finally{if(!--PL.off)plStyle.disabled=false}}
 /* 読み込んだ個別の指定を、いまの原文に合わせる。p＝一緒に保存した配置（古い保存には無い）。別の記事の個別の指定は使わない */
@@ -3021,25 +3089,82 @@ function plSortable(el){
 const plName=e=>{const t=e.textContent.replace(/\s+/g,' ').trim();return tagLabel(e)+(t?'「'+(t.length>14?t.slice(0,14)+'…':t)+'」':'')};
 function plSelection(){
   if(tool!=='select'||!selEl||!selEl.isConnected||document.documentElement.classList.contains('chrome-hidden'))return null;
-  const w=plWidth(),base={documentId:PL.doc,width:w,widthLabel:PL_W[w],styled:selEl,offset:{x:0,y:0}},m=plMovable(selEl);if(!m.node)return {...base,reason:m.reason,order:{reason:m.reason}};
+  const w=plWidth(),base={documentId:PL.doc,width:w,widthLabel:PL_W[w],styled:selEl,offset:{x:0,y:0}},m=plMovable(selEl);base.space=plSpaceInfo(w);if(!m.node)return {...base,reason:m.reason,order:{reason:m.reason}};
   const id=plId(m.node,false),at=PL.data.widths[w]?.offsets?.[id],q=plSortable(m.node),out={...base,id,node:m.node,label:plName(m.node),reason:m.reason||'',offset:{x:at?.x||0,y:at?.y||0},siblings:[...m.node.parentElement.children].filter(e=>e!==m.node&&plRec(e))};
   const pid=q.node?plId(q.parent,false):'';
   out.order=q.node?{id:plId(q.node,false),node:q.node,label:plName(q.node),parentId:pid,parent:q.parent,nodes:q.nodes,list:q.nodes.map(e=>plId(e,false)),lock:q.lock,custom:!!PL.data.widths[w]?.orders?.[pid]}:{reason:q.reason,custom:false};
   return out;
 }
+/* 余白で動かす相手。リストの1つ目（とリスト自身）は「リスト全体」、2つ目から後ろは「項目の間」全部。ほかの部品はその部品の上の余白 */
+function plSpaceTarget(el){
+  const LIST='ul,ol,dl';let e=el;while(e&&!plRec(e))e=e.parentElement;if(!e)return null;
+  for(;e&&plRec(e)?.path.length;e=e.parentElement){
+    const up=e.parentElement;if(e.matches('p')&&up.matches('li,dd')&&e===up.firstElementChild)continue;
+    if(e.closest('svg')||up.closest('table')||/^(inline|inline-.*|contents|none|ruby.*|table-.*)$/.test(getComputedStyle(e).display))continue;
+    if(/^(absolute|fixed|sticky)$/.test(getComputedStyle(e).position))return {reason:'重ねて置いた部品は、余白では動かせない'};
+    const item=up.matches('ul,ol')&&e.matches('li')||up.matches('dl')&&e.matches('dt,dd,div')&&plRec(up)?.path.length,list=item&&plRec(up)?.path.length?up:e.matches(LIST)?e:null;
+    if(!list)return {node:e,el:e,key:'top',factor:1};
+    const rows=plSpaceRows(list),k=!item?0:e.matches('dd')?[...list.children].filter(c=>c.matches('dt')&&c.compareDocumentPosition(e)&4).length-1:rows.indexOf(e);
+    return k>0?{node:e,grab:e,el:list,key:'gap',factor:k,list,rows}:{node:list,grab:item?e:list,el:list,key:'top',factor:1,list,rows};
+  }
+  return null;
+}
+const plSpaceRows=list=>[...list.children].filter(c=>c.matches(list.localName==='dl'?list.querySelector(':scope>div')?'div':'dt':'li'));
+/* いまの幅で、余白を手で決めた部品 → {grid,top}。grid が偽なら、中の文字も線に寄せない（上か間のどちらかが「値のまま」）。top は上の余白を決めたときだけ */
+function plSpaced(){
+  const out=new Map();for(const [id,a] of Object.entries(PL.data?.widths[plWidth()]?.spaces||{})){const e=PL.els.get(id);if(e)out.set(e,{grid:Object.values(a).every(q=>q.grid),top:a.top})}return out;
+}
+function plSpaceInfo(w){
+  const t=plSpaceTarget(selEl);if(!t||t.reason)return t;
+  const id=plId(t.el,false),all=PL.data.widths[w]?.spaces?.[id]||{},row=t.rows?.[1],now=e=>Math.round(parseFloat(getComputedStyle(e).marginTop)*100)/100||0;
+  const field=(key,label,e)=>({id,key,label,custom:!!all[key],value:all[key]?all[key].px:now(e),grid:!!all[key]?.grid});
+  const fields=t.list?[field('top','リスト全体の上の余白',t.el),...(row?[field('gap','項目の間の余白',row)]:[])]:[field('top','上の余白',t.el)],on=fields.find(f=>f.key===t.key);
+  return {...on,node:t.node,grab:t.grab,factor:t.factor,fields,short:t.key==='gap'?'間':'上',
+    label:t.key==='gap'?'項目の間（'+plName(t.list)+' の '+t.rows.length+'件まとめて）':t.list?'リスト全体（'+plName(t.list)+'）':plName(t.el),
+    siblings:t.key==='gap'?t.rows.filter(e=>e!==t.node):[...t.el.parentElement.children].filter(e=>e!==t.el&&plRec(e))};
+}
+/* 余白を変える要素：間なら2つ目から後ろの項目 */
+const plSpaceEls=(el,key)=>key==='gap'?[...el.querySelectorAll(':scope>'+PLC.gapOf(el.localName))]:[el];
+/* 余白が 0 のときの上端と、前の余白との重なりを測る。測る間だけ余白を変え、必ず戻す */
+function plSpaceGeometry(){
+  const t=plSpaceTarget(selEl),e=t.key==='gap'?t.rows[1]:t.el,keep=[e.style.getPropertyValue('margin-top'),e.style.getPropertyPriority('margin-top')],y=scrollY;
+  return plWithout(()=>{
+    const top=()=>e.getBoundingClientRect().top+scrollY,at=v=>{putMargin(e,v+'px','important');return top()},now=top();let zero,far;
+    try{zero=at(0);far=at(4096)}finally{putMargin(e,...keep);if(scrollY!==y)scrollTo({top:y,behavior:'instant'})}
+    const n=gridLeaves(),k=[...n.keys()].find(x=>x===e||e.contains(x)),line=k&&leafLines(k,n.get(k))[0];
+    return {width:plWidth(),scale:1,left:0,top:now,zero,free:4096-(far-zero),base:line?line.y+scrollY:null,min:t.key==='gap'?t.rows[0].getBoundingClientRect().top+scrollY:zero-2000,
+      lines:{x:[],y:metrics&&!disabledGrid()&&S.pg.snap?{origin:S.pg.off,step:S.pg.B}:null}};
+  });
+}
+/* あとから「ボックス」などで上の余白を決めたら、そちらを使う（最後に決めた方が勝つ） */
+function plDropSpace(els){
+  let hit=false;for(const v of Object.values(PL.data?.widths||{}))for(const [id,a] of Object.entries(v.spaces||{})){
+    const e=PL.els.get(id);if(!e)continue;if(a.top&&els.includes(e)){delete a.top;hit=true}if(a.gap&&plSpaceEls(e,'gap').some(x=>els.includes(x))){delete a.gap;hit=true}
+    if(!Object.keys(a).length)delete v.spaces[id]}
+  if(hit){plPaint();plTell('state')}
+}
 /* 動かす前の位置と、見えるガイドと同じ細かい線（ページの CSS px） */
-function plGeometry(){
+function plGeometry(kind){
+  if(kind==='space')return plSpaceGeometry();
   const n=plMovable(selEl).node,c=pageColumns(),k=Math.max(1,S.pg.cdiv),x=[];for(let i=0;i<c.n;i++)for(let j=0;j<=k;j++)x.push(c.left+i*(c.cw+c.G)+c.cw*j/k);
   return plWithout(()=>{const r=n.getBoundingClientRect(),base=canBase(n)&&!n.matches('figure,table,pre')?anchorY(n):null;
     return {width:plWidth(),scale:1,left:r.left+scrollX,top:r.top+scrollY,base,lines:{x,y:metrics&&!disabledGrid()?{origin:metrics.origin,step:metrics.step}:null}}});
 }
 function plPreview(c){
-  if(!c){PL.preview=null;plPaint();return}
+  if(!c){PL.preview=null;plPaint();if(PL.spacing){PL.spacing=false;snapSections()}return}
+  if(c.type==='space'){PL.spacing=true;for(const e of plSpaceEls(PL.els.get(c.id),c.key)){if(!snapped.has(e))snapped.set(e,[e.style.getPropertyValue('margin-top'),e.style.getPropertyPriority('margin-top')]);putMargin(e,c.px+'px','important')}drawHL();return}
   const w={...PL.data.widths};plId(PL.els.get(c.id));w[c.width]={...w[c.width],offsets:{...w[c.width]?.offsets,[c.id]:{x:c.x,y:c.y}}};PL.preview={...PL.data,widths:w};plPaint();drawHL();
 }
 /* 1回の操作を確定して、履歴を1つ足す。できないときは理由を返す */
 function plCommit(before,after,o={}){
-  PL.drag=false;PL.preview=null;const d=PL.data,w=d.widths[after.width]??={},what=after.type==='offset'?'offsets':'orders',id=after.type==='offset'?after.id:after.parent;
+  PL.drag=false;PL.preview=null;
+  if(after.type==='space'){
+    const e=PL.els.get(after.id),all=(PL.data.widths[after.width]??={}).spaces??={},a=all[after.id]??={};plId(e);PL.data.nodes[after.id]??=plNode(e);PL.res.nodes.set(after.id,plRec(e));
+    if(after.value)a[after.key]=after.value;else delete a[after.key];if(!Object.keys(a).length)delete all[after.id];
+    PL.spacing=false;plPaint();relayout();snapSections();showProps();
+    commit((after.value?'余白：':'余白を戻す：')+plName(e)+(after.key==='gap'?' の項目の間':'')+(after.value?' '+after.value.px+'px':'')+'（'+PL_W[after.width]+'）',false,o.key||'');return '';
+  }
+  const d=PL.data,w=d.widths[after.width]??={},what=after.type==='offset'?'offsets':'orders',id=after.type==='offset'?after.id:after.parent;
   if(what==='orders'){const why=plMigrate();if(why){plPaint();return why}}
   const all=w[what]??={},node=PL.els.get(id),name=plName(node);
   if(what==='offsets'){plId(node);PL.res.nodes.set(id,plRec(node));if(after.x||after.y)all[id]={x:after.x,y:after.y};else delete all[id];plPaint()}
@@ -3060,7 +3185,7 @@ const PLS='swiss-blog-placement-v1';
 let plKit=null;
 function plMount(){
   if(plKit||AE_CFG.placement===false)return;$('pl-grp').hidden=false;
-  plKit=PlacementKit.mount({layer:$('pl'),panel:$('pl-panel'),ui:{button:'sb',segment:'sg',note:'msg',label:'lbl',row:'al-row'},
+  plKit=PlacementKit.mount({layer:$('pl'),panel:$('pl-panel'),ui:{button:'sb',segment:'sg',note:'msg',label:'lbl',row:'al-row',input:'tin'},
     settings:{get(){try{return JSON.parse(localStorage.getItem(PLS)||'{}')}catch(e){return {}}},set(v){try{localStorage.setItem(PLS,JSON.stringify(v))}catch(e){}}},
     excluded:t=>inUI(t)||editable(t)||!!t.closest('button,input,select,textarea,video,audio,summary,label,[contenteditable],[role="slider"]'),
     avoid:()=>['dock','rail','opt'].map($).filter(e=>e&&!e.hidden).map(e=>e.getBoundingClientRect()),
@@ -3082,7 +3207,7 @@ function setTool(t){PGV.ready=true;
 document.addEventListener('mouseover',e=>{if(tool!=='select'||inUI(e.target)||matchMedia('(hover:none)').matches)return;hovEl=e.target;drawHL()},true);
 document.addEventListener('mouseout',e=>{if(tool==='select'&&hovEl&&!e.relatedTarget){hovEl=null;drawHL()}},true);
 document.addEventListener('click',e=>{if(tool!=='select'||inUI(e.target))return;e.preventDefault();e.stopPropagation();pickEl(e.target)},true);
-function pickEl(el){if(!el||inUI(el))return;selEl=el;setSel(uniq(el))}
+function pickEl(el){if(!el?.parentElement||inUI(el))return;selEl=el;setSel(uniq(el))}
 function setSel(sel){
   const m=matches(sel);if(!m){$('emsg').textContent='このセレクタは使えない';return}
   selector=sel;$('selin').value=sel;$('selcount').textContent=m.length+'件';$('emsg').textContent=m.length?'':'一致する要素がない';
@@ -3111,6 +3236,7 @@ function setProp(p,v){
   if(!selector){$('emsg').textContent='先に要素を選ぶ';return}
   v=String(v);if(/[;{}<]/.test(v)){$('emsg').textContent='値に ; { } < は使えない';return}
   const d=rules[selector]||(rules[selector]={});if(v==='')delete d[p];else d[p]=v;if(!Object.keys(d).length)delete rules[selector];
+  if(/^margin(-top)?$/.test(p))plDropSpace(matches(selector)||[]);
   applyRules();showProps();
 }
 const PU=()=>S.pg.B;
@@ -3212,7 +3338,7 @@ function buildProps(){
   const col=(id,p)=>{$(id).addEventListener('input',e=>setProp(p,e.target.value.toUpperCase()));$(id).addEventListener('change',()=>commit(p));$(id+'-t').addEventListener('change',e=>{let v=e.target.value.trim();if(v&&!v.startsWith('#'))v='#'+v;if(!v||isHex(v)){setProp(p,v.toUpperCase());commit(p)}})};
   col('ep-col','color');col('ep-bg','background-color');
   $('esnap').onclick=e=>{const b=e.target.closest('button');if(!b)return;esnap=+b.dataset.s;showProps()};
-  $('pform').addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(!b)return;e.preventDefault();++gfChangeID;++gfActionID;const d=rules[selector];if(d){for(const p of b.dataset.reset.split(','))delete d[p];if(b.dataset.reset.includes('font-family'))delete d.font;if(!Object.keys(d).length)delete rules[selector]}applyRules();showProps();commit('リセット')});
+  $('pform').addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(!b)return;e.preventDefault();++gfChangeID;++gfActionID;if(b.dataset.reset.includes('margin-top'))plDropSpace(matches(selector)||[]);const d=rules[selector];if(d){for(const p of b.dataset.reset.split(','))delete d[p];if(b.dataset.reset.includes('font-family'))delete d.font;if(!Object.keys(d).length)delete rules[selector]}applyRules();showProps();commit('リセット')});
   $('cpadd').onclick=()=>{const n=$('cpn').value.trim().toLowerCase(),v=$('cpv').value.trim();if(!/^-{0,2}[a-z][a-z0-9-]*$/.test(n)){$('emsg').textContent='プロパティ名が正しくない';return}setProp(n,v);commit(n);$('emsg').textContent=v?`${n}: ${v} を追加`:`${n} を戻した`};
   $('blup').onclick=()=>blFix(-1);$('blnear').onclick=()=>blFix(0);$('bldown').onclick=()=>blFix(1);for(const k of ['top','base'])$('al-'+k).onclick=e=>{const b=e.target.closest('button');if(b)setOwn(k,b.dataset.v)};
   $('selin').addEventListener('change',e=>{const v=e.target.value.trim(),m=matches(v);if(m&&m.length)selEl=m[0];setSel(v)});
@@ -3293,6 +3419,7 @@ function setOwn(k,v){
 function blFix(dir){
   const els=matches(selector)||[];if(!els.length||disabledGrid())return;
   const out=keepView(()=>alignPass({els,dir}));
+  plDropSpace(out.map(([e])=>e));
   for(const [el,v] of out){const k=els.length===1?selector:uniq(el),d={...rules[k]};delete d['margin-top'];rules[k]={...d,'margin-top':r4(v)+'px'}}
   applyRules();snapSections();showProps();
   if(out.length)commit(dir<0?'上へ吸着':dir>0?'下へ吸着':'近い方へ吸着',false);
@@ -3696,7 +3823,7 @@ function plPage(st,fixed='',run=!fixed){
   /* いまの画面で測った幅は写しに残さない。公開する側の幅で決め直す */
   for(const e of doc.querySelectorAll('.prose,.prose figure'))for(const k of ['--tw','--mw','--mx','--fw','--fx','--pl','--cpl','--cpr'])e.style.removeProperty(k);
   add('style',cssFor(st,fixed?PL_W[fixed]+'の並びに固定':'幅ごとの配置つき',!fixed||fixed===plWidth(),true),'swiss-css');
-  if(plLive(st)){const css=plCSS(st.placement,PLC.resolve(st.placement,PL.ix));if(css)add('style','/* 配置 */\n'+css,'placement-css')}
+  if(plLive(st)){const css=plCSS(st.placement,PLC.resolve(st.placement,PL.ix));if(css)add('style','/* 配置 */\n'+css,'placement-css');const sp=plSpaceCSS(st.placement,PLC.resolve(st.placement,PL.ix));if(sp)add('style','/* 余白 */\n'+sp,'placement-space-css')}
   if(run){
     if(order&&!fixed)add('script',PLC.runtime(order),'',doc.body);
     add('script',plLayoutJS(),'',doc.body);add('script',readerJS(st),'',doc.body);
@@ -3759,7 +3886,8 @@ function cssFor(st,name,live=false,full=false){
 function plExport(st){
   const p=st.placement;if(PLC.isEmpty(p))return [];
   if(p.documentId!==PL.doc)return ['','/* 配置は別の記事（'+p.documentId.replace(/[*/]/g,'')+'）の物なので入れていない */'];
-  const res=PLC.resolve(p,PL.ix),css=plCSS(p,res,false),L=css?['','/* 配置：元の位置からのずれ（幅ごと）。HTML の部品に data-edit-id が要る（「配置つき HTML」に入っている） */',css]:[];
+  const res=PLC.resolve(p,PL.ix),css=plCSS(p,res,false),L=css?['','/* 配置：元の位置からのずれ（幅ごと）。HTML の部品に data-edit-id が要る（「配置つき HTML」に入っている） */',css]:[],sp=plSpaceCSS(p,res);
+  if(sp)L.push('','/* 余白：手で決めた上の余白と、リストの項目の間（幅ごと）。data-edit-id が要る */',sp);
   const w=Object.keys(res.orders);if(w.length)L.push('','/* 注意：'+w.map(k=>PL_W[k]).join('・')+' は並べ替えがある。CSS だけでは並び順を変えられないので、ここに入るのは位置のずれだけ。','   並べ替えた幅で測った上の余白・揃えも省いた。そのまま使うなら「配置つき HTML」で書き出す */');
   if(res.held.length)L.push('','/* 保留 '+res.held.length+'件：原文が変わって、同じ部品だと言い切れない物は入れていない */');
   return L;

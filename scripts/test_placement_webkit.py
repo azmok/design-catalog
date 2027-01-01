@@ -61,5 +61,9 @@ try:
         q=js("const d=document.querySelector('#probe').contentDocument;const o=[[...d.querySelectorAll('#article h2')].map(e=>e.textContent),d.documentElement.scrollWidth-d.documentElement.clientWidth,d.querySelectorAll('script').length];document.querySelector('#probe').remove();return o")
         t('書き出し '+i,q[0]==h1 and q[1]<=1 and (i=='#xresp' or q[2]==0),[r[:60],q[1:]])
     st=js("return JSON.stringify(ArticleEditor.state().placement)");load();t('開き直し',js("return JSON.stringify(ArticleEditor.state().placement)")==st and js(T)==h1)
+    js("[...document.querySelectorAll('#pl-panel button')].find(b=>b.textContent==='余白').click();document.querySelector('#pl-panel [aria-label=\"線に吸着\"] button:last-child').click()")
+    L='#article section>ol';tops=lambda:js("return [...document.querySelector(arguments[0]).children].map(e=>Math.round((e.getBoundingClientRect().top+scrollY)*10)/10)",L)
+    for n,want,name in ((1,[20]*4,'余白：リスト全体'),(3,[0,10,20,30],'余白：項目の間')):
+        q=L+f'>li:nth-child({n})';sel(q);js("document.activeElement.blur()");a=tops();x,y=at(q,30,10);act('mouse',[(x,y),(x,y+8),(x,y+14),(x,y+20)]);time.sleep(.5);b=tops();t(name,[round(j-i,1) for i,j in zip(a,b)]==want,[a,b])
     call('DELETE',B);print('失敗',ok.count(False));sys.exit(1 if ok.count(False) or len(ok)<10 else 0)
 finally:D.terminate();X.terminate()
