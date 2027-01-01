@@ -210,7 +210,7 @@ def specimen(p, f, s, v, by, demos, where=''):
     name = f"{f['en']}: {v['en']}"
     if v.get('page'):
         return (f'<iframe class="gx-embed" data-grid-ignore loading="lazy" title="{esc(name)}" data-src="{esc(p.to(v["page"]))}"></iframe>'
-                f'<button type="button" class="gx-shield" lang="en" aria-label="Interact with {esc(name)}"><span class="neu-app"><b class="neu-btn">Interact</b></span></button>'), 'gx-window', ''
+                f'<button type="button" class="gx-shield" lang="en" aria-label="Interact with {esc(name)} in full screen"><span class="neu-app"><b class="neu-btn">Interact</b></span></button>'), 'gx-window', ''
     if v.get('native'):
         html = isolate(lib.fixture(src, e, p=p), pre)
         frame = re.search(r'<iframe.*</iframe>', lib.native(e, html), re.S)[0].replace('class="native"', 'class="gx-native"', 1)

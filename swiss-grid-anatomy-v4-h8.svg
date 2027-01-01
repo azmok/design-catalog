@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="swiss-grid-diagram" viewBox="0 0 1120 1560" width="1120" height="1560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-title svg-desc" version="1.1">
+        <title id="svg-title">スイスデザイン・グリッドシステム解剖図（6 Columns × 4 Rows）</title>
+        <desc id="svg-desc">6 Columns × 4 Rows（Header Row + Row 1〜Row 3）で構成されたスイスグリッドシステムの解剖図。縦サブカラム（赤破線）と横ベースライン（赤実線）の分割数比較、1モジュール拡大、ガター有無比較、用語クイック一覧を含む。</desc>
+
+        <defs>
+          <style type="text/css">
+            .sg-font { font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+            .sg-num { font-variant-numeric: tabular-nums; }
+            .sg-ink { fill: #141413; }
+            .sg-sub { fill: #52524D; }
+            .sg-muted { fill: #707069; }
+            .sg-red-h { fill: #C92A2A; }
+            .sg-red-v { fill: #961028; }
+            .sg-pink { fill: #FCE6E6; }
+            .sg-leader { stroke: #3A3A36; stroke-width: 1; fill: none; }
+            .sg-hairline { stroke: #DDDCD6; stroke-width: 1; fill: none; }
+            .sg-rule { stroke: #141413; fill: none; }
+          </style>
+        </defs>
+
+        <!-- Pure White Canvas -->
+        <rect x="0" y="0" width="1120" height="1560" fill="#FFFFFF"/>
+
+        <!-- ================================================================
+             HEADER / MASTHEAD (y=0..136)
+        ================================================================= -->
+        <g id="svg-masthead">
+          <text x="48" y="34" class="sg-font sg-muted" font-size="11" font-weight="700" letter-spacing="1.8">SWISS GRID SYSTEM — INTERACTIVE REFERENCE POSTER</text>
+          <text x="1072" y="34" class="sg-font sg-muted sg-num" font-size="11" font-weight="600" text-anchor="end">6 COLUMNS × 4 ROWS</text>
+
+          <text x="48" y="70" class="sg-font sg-ink" font-size="30" font-weight="800" letter-spacing="-0.5">スイスデザイン・グリッドシステム解剖図</text>
+          <text id="svg-live-subtitle" x="48" y="92" class="sg-font sg-sub sg-num" font-size="13.5" font-weight="500">6 Columns × 4 Rows（Header + Row 1〜3）｜ 縦サブカラム: 4等分 × 横ベースライン: 8等分</text>
+
+          <!-- Visual Legend Bar (y=102..130) -->
+          <rect x="48" y="102" width="1024" height="28" fill="#F7F7F4" stroke="#DDDCD6" stroke-width="1"/>
+
+          <g transform="translate(62, 110)">
+            <rect x="0" y="0" width="14" height="12" fill="#FCE6E6" stroke="#DFBABA" stroke-width="0.8"/>
+            <text x="20" y="10" class="sg-font sg-ink" font-size="10.5" font-weight="600">ピンクの面（Module / Column / Row）</text>
+          </g>
+          <g transform="translate(278, 110)">
+            <rect x="0" y="0" width="14" height="12" fill="#FFFFFF" stroke="#BDBCB5" stroke-width="0.8"/>
+            <text x="20" y="10" class="sg-font sg-ink" font-size="10.5" font-weight="600">白い隙間（Gutter）</text>
+          </g>
+          <g transform="translate(422, 110)">
+            <line x1="0" y1="6" x2="22" y2="6" stroke="#C92A2A" stroke-width="1.6"/>
+            <text x="28" y="10" class="sg-font sg-red-h" font-size="10.5" font-weight="700">横線（Baseline Grid）</text>
+          </g>
+          <g transform="translate(604, 110)">
+            <line x1="0" y1="6" x2="22" y2="6" stroke="#961028" stroke-width="1.5" stroke-dasharray="5 2.5"/>
+            <text x="28" y="10" class="sg-font sg-red-v" font-size="10.5" font-weight="700">縦線（Sub-column / Subdivision）</text>
+          </g>
+          <g transform="translate(866, 110)">
+            <rect x="0" y="0" width="16" height="12" fill="#141413" fill-opacity="0.09" stroke="#141413" stroke-width="1.2"/>
+            <text x="22" y="10" class="sg-font sg-ink" font-size="10.5" font-weight="600">ずらし配置例（Offset）</text>
+          </g>
+        </g>
+
+        <!-- ================================================================
+             SECTION 01 — 全体構造図：6 Columns × 4 Rows (y=150..765)
+             Type Area: x=160..940 (w=780), y=216..708 (h=492)
+             6 cols × 120 + 5 gutters × 12 = 780 exact!
+             Header Row: y=216, h=96
+             Row 1: y=324, h=120
+             Row 2: y=456, h=120
+             Row 3: y=588, h=120
+        ================================================================= -->
+        <g id="section-01">
+          <!-- Section Heading -->
+          <rect x="48" y="148" width="28" height="20" fill="#181817"/>
+          <text x="62" y="162.5" class="sg-font sg-num" fill="#FFFFFF" font-size="11.5" font-weight="700" text-anchor="middle">01</text>
+          <text x="84" y="164" class="sg-font sg-ink" font-size="16" font-weight="800">全体構造図（6 Columns × 4 Rows）</text>
+          <line x1="48" y1="172" x2="1072" y2="172" class="sg-hairline"/>
+
+          <!-- Outer Margin Frame (x=136, y=198, w=828, h=528) -->
+          <rect x="136" y="198" width="828" height="528" fill="#F7F7F4" stroke="#CCCCC4" stroke-width="1" stroke-dasharray="4 3"/>
+
+          <!-- White Type Area backing (shows through as crisp white Gutters) -->
+          <rect x="160" y="216" width="780" height="492" fill="#FFFFFF" stroke="#E0DFD9" stroke-width="0.6"/>
+
+          <!-- Static Pink Modules (6 columns × 4 rows) -->
+          <g id="s01-modules">
+            <!-- Header Row (y=216, h=96) -->
+            <rect x="160" y="216" width="120" height="96" class="sg-pink"/>
+            <rect x="292" y="216" width="120" height="96" class="sg-pink"/>
+            <rect x="424" y="216" width="120" height="96" class="sg-pink"/>
+            <rect x="556" y="216" width="120" height="96" class="sg-pink"/>
+            <rect x="688" y="216" width="120" height="96" class="sg-pink"/>
+            <rect x="820" y="216" width="120" height="96" class="sg-pink"/>
+
+            <!-- Row 1 (y=324, h=120) -->
+            <rect x="160" y="324" width="120" height="120" class="sg-pink"/>
+            <rect x="292" y="324" width="120" height="120" class="sg-pink"/>
+            <rect x="424" y="324" width="120" height="120" class="sg-pink"/>
+            <rect x="556" y="324" width="120" height="120" class="sg-pink"/>
+            <rect x="688" y="324" width="120" height="120" class="sg-pink"/>
+            <rect x="820" y="324" width="120" height="120" class="sg-pink"/>
+
+            <!-- Row 2 (y=456, h=120) -->
+            <rect x="160" y="456" width="120" height="120" class="sg-pink"/>
+            <rect x="292" y="456" width="120" height="120" class="sg-pink"/>
+            <rect x="424" y="456" width="120" height="120" class="sg-pink"/>
+            <rect x="556" y="456" width="120" height="120" class="sg-pink"/>
+            <rect x="688" y="456" width="120" height="120" class="sg-pink"/>
+            <rect x="820" y="456" width="120" height="120" class="sg-pink"/>
+
+            <!-- Row 3 (y=588, h=120) -->
+            <rect x="160" y="588" width="120" height="120" class="sg-pink"/>
+            <rect x="292" y="588" width="120" height="120" class="sg-pink"/>
+            <rect x="424" y="588" width="120" height="120" class="sg-pink"/>
+            <rect x="556" y="588" width="120" height="120" class="sg-pink"/>
+            <rect x="688" y="588" width="120" height="120" class="sg-pink"/>
+            <rect x="820" y="588" width="120" height="120" class="sg-pink"/>
+          </g>
+
+          <!-- Faint Reference Watermark in Header Row (opacity 0.22) -->
+          <g id="s01-watermark" opacity="0.22">
+            <text x="166" y="254" class="sg-font sg-ink" font-size="24" font-weight="800" letter-spacing="-0.6">The</text>
+            <text x="166" y="280" class="sg-font sg-ink" font-size="24" font-weight="800" letter-spacing="-0.6">Grid</text>
+            <text x="166" y="302" class="sg-font sg-ink" font-size="14" font-weight="700">System</text>
+            <!-- Spatial Zone quote lines across Col 3–5 -->
+            <rect x="424" y="216" width="384" height="96" fill="none" stroke="#141413" stroke-width="1" stroke-dasharray="3 2"/>
+            <rect x="434" y="234" width="310" height="5" fill="#141413"/>
+            <rect x="434" y="248" width="276" height="4" fill="#141413"/>
+            <rect x="434" y="262" width="290" height="4" fill="#141413"/>
+            <rect x="434" y="276" width="190" height="4" fill="#141413"/>
+            <!-- Tiny Search Box in Col 6 -->
+            <rect x="828" y="278" width="104" height="18" fill="#FFFFFF" stroke="#141413" stroke-width="1"/>
+            <text x="835" y="290.5" class="sg-font sg-ink" font-size="9" font-weight="600">Search</text>
+          </g>
+
+          <!-- Dynamic Horizontal Baseline Lines (Solid #C92A2A) -->
+          <g id="s01-baselines"><line x1="160" y1="228" x2="940" y2="228" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="240" x2="940" y2="240" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="160" y1="252" x2="940" y2="252" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="264" x2="940" y2="264" stroke="#C92A2A" stroke-width="0.95" opacity="0.85"/><line x1="160" y1="276" x2="940" y2="276" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="288" x2="940" y2="288" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="160" y1="300" x2="940" y2="300" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="339" x2="940" y2="339" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="354" x2="940" y2="354" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="160" y1="369" x2="940" y2="369" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="384" x2="940" y2="384" stroke="#C92A2A" stroke-width="0.95" opacity="0.85"/><line x1="160" y1="399" x2="940" y2="399" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="414" x2="940" y2="414" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="160" y1="429" x2="940" y2="429" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="471" x2="940" y2="471" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="486" x2="940" y2="486" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="160" y1="501" x2="940" y2="501" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="516" x2="940" y2="516" stroke="#C92A2A" stroke-width="0.95" opacity="0.85"/><line x1="160" y1="531" x2="940" y2="531" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="546" x2="940" y2="546" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="160" y1="561" x2="940" y2="561" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="603" x2="940" y2="603" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="618" x2="940" y2="618" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="160" y1="633" x2="940" y2="633" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="648" x2="940" y2="648" stroke="#C92A2A" stroke-width="0.95" opacity="0.85"/><line x1="160" y1="663" x2="940" y2="663" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="160" y1="678" x2="940" y2="678" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="160" y1="693" x2="940" y2="693" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/></g>
+
+          <!-- Dynamic Vertical Sub-column Lines (Dashed #961028) -->
+          <g id="s01-subcolumns"><line x1="190" y1="216" x2="190" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="220" y1="216" x2="220" y2="312" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="250" y1="216" x2="250" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="322" y1="216" x2="322" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="352" y1="216" x2="352" y2="312" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="382" y1="216" x2="382" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="454" y1="216" x2="454" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="484" y1="216" x2="484" y2="312" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="514" y1="216" x2="514" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="586" y1="216" x2="586" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="616" y1="216" x2="616" y2="312" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="646" y1="216" x2="646" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="718" y1="216" x2="718" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="748" y1="216" x2="748" y2="312" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="778" y1="216" x2="778" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="850" y1="216" x2="850" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="880" y1="216" x2="880" y2="312" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="910" y1="216" x2="910" y2="312" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="190" y1="324" x2="190" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="220" y1="324" x2="220" y2="444" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="250" y1="324" x2="250" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="322" y1="324" x2="322" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="352" y1="324" x2="352" y2="444" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="382" y1="324" x2="382" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="454" y1="324" x2="454" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="484" y1="324" x2="484" y2="444" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="514" y1="324" x2="514" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="586" y1="324" x2="586" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="616" y1="324" x2="616" y2="444" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="646" y1="324" x2="646" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="718" y1="324" x2="718" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="748" y1="324" x2="748" y2="444" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="778" y1="324" x2="778" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="850" y1="324" x2="850" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="880" y1="324" x2="880" y2="444" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="910" y1="324" x2="910" y2="444" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="190" y1="456" x2="190" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="220" y1="456" x2="220" y2="576" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="250" y1="456" x2="250" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="322" y1="456" x2="322" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="352" y1="456" x2="352" y2="576" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="382" y1="456" x2="382" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="454" y1="456" x2="454" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="484" y1="456" x2="484" y2="576" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="514" y1="456" x2="514" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="586" y1="456" x2="586" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="616" y1="456" x2="616" y2="576" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="646" y1="456" x2="646" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="718" y1="456" x2="718" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="748" y1="456" x2="748" y2="576" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="778" y1="456" x2="778" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="850" y1="456" x2="850" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="880" y1="456" x2="880" y2="576" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="910" y1="456" x2="910" y2="576" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="190" y1="588" x2="190" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="220" y1="588" x2="220" y2="708" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="250" y1="588" x2="250" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="322" y1="588" x2="322" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="352" y1="588" x2="352" y2="708" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="382" y1="588" x2="382" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="454" y1="588" x2="454" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="484" y1="588" x2="484" y2="708" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="514" y1="588" x2="514" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="586" y1="588" x2="586" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="616" y1="588" x2="616" y2="708" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="646" y1="588" x2="646" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="718" y1="588" x2="718" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="748" y1="588" x2="748" y2="708" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="778" y1="588" x2="778" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="850" y1="588" x2="850" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="880" y1="588" x2="880" y2="708" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="910" y1="588" x2="910" y2="708" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/></g>
+
+          <!-- Subtle highlight border on Module Col 6, Row 1 -->
+          <rect x="820" y="324" width="120" height="120" fill="none" stroke="#141413" stroke-width="1.4"/>
+
+          <!-- Dynamic Offset Alignment Overlay (toggled by ずらし例) -->
+          <g id="s01-offset-overlay" style="display: none;"/>
+
+          <!-- Callout Labels Group (toggled by 用語ラベル) -->
+          <g id="s01-labels" style="display: inline;">
+            <!-- Top Bracket: 6 Columns (Type Area / 版面) -->
+            <path d="M160,185 L160,179 L940,179 L940,185" class="sg-leader"/>
+            <rect x="454" y="170" width="192" height="16" fill="#FFFFFF"/>
+            <text x="550" y="182" class="sg-font sg-ink sg-num" font-size="11" font-weight="700" text-anchor="middle">6 Columns（Type Area / 版面）</text>
+
+            <!-- Col 1..6 Labels -->
+            <g class="sg-font sg-sub sg-num" font-size="10.5" font-weight="700" text-anchor="middle">
+              <text x="220" y="194">Col 1</text>
+              <text x="352" y="194">Col 2</text>
+              <text x="484" y="194">Col 3</text>
+              <text x="616" y="194">Col 4</text>
+              <text x="748" y="194">Col 5</text>
+              <text x="880" y="194">Col 6</text>
+            </g>
+
+            <!-- Left Outer Vertical Bracket: 全 4 Rows -->
+            <path d="M84,216 L76,216 L76,708 L84,708" stroke="#141413" stroke-width="1.2" fill="none"/>
+            <text x="66" y="458" class="sg-font sg-ink sg-num" font-size="11.5" font-weight="800" text-anchor="end">全 4 Rows</text>
+            <text x="66" y="473" class="sg-font sg-muted sg-num" font-size="9.5" text-anchor="end">Header + 1〜3</text>
+
+            <!-- Individual Row Labels -->
+            <g class="sg-font" text-anchor="end">
+              <path d="M134,216 L128,216 L128,312 L134,312" class="sg-leader"/>
+              <text x="122" y="261" class="sg-ink" font-size="10.5" font-weight="700">Header Row</text>
+              <text x="122" y="274" class="sg-muted" font-size="9.5">上段</text>
+
+              <path d="M134,324 L128,324 L128,444 L134,444" class="sg-leader"/>
+              <text x="122" y="381" class="sg-ink" font-size="10.5" font-weight="700">Row 1</text>
+              <text x="122" y="394" class="sg-muted" font-size="9.5">記事1</text>
+
+              <path d="M134,456 L128,456 L128,576 L134,576" class="sg-leader"/>
+              <text x="122" y="513" class="sg-ink" font-size="10.5" font-weight="700">Row 2</text>
+              <text x="122" y="526" class="sg-muted" font-size="9.5">記事2</text>
+
+              <path d="M134,588 L128,588 L128,708 L134,708" class="sg-leader"/>
+              <text x="122" y="645" class="sg-ink" font-size="10.5" font-weight="700">Row 3</text>
+              <text x="122" y="658" class="sg-muted" font-size="9.5">記事3</text>
+            </g>
+
+            <!-- Right Callouts (x=968..1100, ZERO overlap) -->
+            <g class="sg-font">
+              <!-- Margin -->
+              <line x1="952" y1="224" x2="968" y2="224" class="sg-leader"/>
+              <circle cx="952" cy="224" r="2.2" fill="#3A3A36"/>
+              <text x="974" y="227" class="sg-ink" font-size="11" font-weight="700">Margin（余白）</text>
+
+              <!-- Spatial Zone -->
+              <line x1="808" y1="264" x2="968" y2="264" class="sg-leader"/>
+              <circle cx="808" cy="264" r="2.2" fill="#3A3A36"/>
+              <text x="974" y="261" class="sg-ink" font-size="11" font-weight="700">Spatial Zone</text>
+              <text x="974" y="274" class="sg-muted" font-size="9.5">複数列結合エリア</text>
+
+              <!-- Module / Grid Field -->
+              <line x1="940" y1="364" x2="968" y2="364" class="sg-leader"/>
+              <circle cx="940" cy="364" r="2.4" fill="#141413"/>
+              <text x="974" y="361" class="sg-ink" font-size="11" font-weight="800">Module / Grid Field</text>
+              <text x="974" y="374" class="sg-muted" font-size="9.5">基本1マス (120×120)</text>
+
+              <!-- Row Gutter / Flowline -->
+              <line x1="940" y1="450" x2="968" y2="450" class="sg-leader"/>
+              <circle cx="940" cy="450" r="2.2" fill="#3A3A36"/>
+              <text x="974" y="447" class="sg-ink" font-size="11" font-weight="700">Row Gutter / Flowline</text>
+              <text x="974" y="460" class="sg-muted" font-size="9.5">横隙間・行境界（12px）</text>
+
+              <!-- Baseline Grid -->
+              <line x1="922" y1="516" x2="968" y2="516" stroke="#C92A2A" stroke-width="1"/>
+              <circle cx="922" cy="516" r="2.2" fill="#C92A2A"/>
+              <text x="974" y="513" class="sg-red-h" font-size="11" font-weight="700">Baseline Grid</text>
+              <text x="974" y="526" class="sg-muted" font-size="9.5">横赤線（実線）</text>
+
+              <!-- Sub-column -->
+              <line x1="880" y1="628" x2="968" y2="628" stroke="#961028" stroke-width="1" stroke-dasharray="3 2"/>
+              <circle cx="880" cy="628" r="2.2" fill="#961028"/>
+              <text x="974" y="625" class="sg-red-v" font-size="11" font-weight="700">Sub-column</text>
+              <text x="974" y="638" class="sg-muted" font-size="9.5">縦赤線（破線）</text>
+            </g>
+
+            <!-- Bottom Callout: Column Gutter -->
+            <g>
+              <line x1="418" y1="708" x2="418" y2="721" class="sg-leader"/>
+              <circle cx="418" cy="708" r="2.2" fill="#3A3A36"/>
+              <text x="418" y="734" class="sg-font sg-ink" font-size="10.5" font-weight="700" text-anchor="middle">Column Gutter（縦の白い隙間 / 12px）</text>
+            </g>
+          </g>
+
+          <!-- Footnote explaining 4 Rows correction -->
+          <text x="48" y="756" class="sg-font sg-muted" font-size="10.5">
+            ※ 本図解では主要レイアウト帯（Header Row + 記事3行）を「全4行（4 Rows）」として表記。元の『The Grid System』画面には、さらに Hide Grid・見出し帯（Articles 等）・View All などの細い補助帯も含まれます。
+          </text>
+        </g>
+
+        <!-- ================================================================
+             SECTION 02 — 1モジュール拡大図 & 運用比較 (y=780..1215)
+        ================================================================= -->
+        <g id="section-02">
+          <!-- Section Heading -->
+          <rect x="48" y="778" width="28" height="20" fill="#181817"/>
+          <text x="62" y="792.5" class="sg-font sg-num" fill="#FFFFFF" font-size="11.5" font-weight="700" text-anchor="middle">02</text>
+          <text id="s02-title" x="84" y="794" class="sg-font sg-ink sg-num" font-size="16" font-weight="800">1モジュール拡大（縦 4等分 × 横 8等分）とサブカラム運用</text>
+          <line x1="48" y1="802" x2="1072" y2="802" class="sg-hairline"/>
+
+          <!-- Left Panel: 1 Module Live Zoom (336 × 336 at x=84, y=840) -->
+          <g id="s02-zoom-panel">
+            <rect x="48" y="814" width="416" height="398" fill="#FFFFFF" stroke="#DDDCD6" stroke-width="1"/>
+            <text x="84" y="832" class="sg-font sg-ink" font-size="12" font-weight="700">1 Module 拡大（336 × 336）</text>
+
+            <!-- 336×336 Pink Square (divisible cleanly by 4=84, 8=42, 12=28!) -->
+            <rect x="84" y="852" width="336" height="312" fill="none"/>
+            <!-- Keep exact 336x336 height inside container: y=842..1178 -->
+            <rect x="84" y="842" width="336" height="336" class="sg-pink" stroke="#DFBABA" stroke-width="1"/>
+
+            <!-- Dynamic Zoom Lines & Ticks -->
+            <g id="s02-zoom-h-lines"><line x1="84" y1="884" x2="420" y2="884" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="84" y1="926" x2="420" y2="926" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="84" y1="968" x2="420" y2="968" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="84" y1="1010" x2="420" y2="1010" stroke="#C92A2A" stroke-width="0.95" opacity="0.85"/><line x1="84" y1="1052" x2="420" y2="1052" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/><line x1="84" y1="1094" x2="420" y2="1094" stroke="#C92A2A" stroke-width="0.7" opacity="0.62"/><line x1="84" y1="1136" x2="420" y2="1136" stroke="#C92A2A" stroke-width="0.55" opacity="0.42"/></g>
+            <g id="s02-zoom-v-lines"><line x1="168" y1="842" x2="168" y2="1178" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="252" y1="842" x2="252" y2="1178" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="336" y1="842" x2="336" y2="1178" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/></g>
+            <g id="s02-zoom-ticks"><line x1="79" y1="842" x2="84" y2="842" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="845.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">0</text><line x1="79" y1="884" x2="84" y2="884" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="887.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">1/8</text><line x1="79" y1="926" x2="84" y2="926" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="929.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">2/8</text><line x1="79" y1="968" x2="84" y2="968" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="971.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">3/8</text><line x1="79" y1="1010" x2="84" y2="1010" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="1013.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">4/8</text><line x1="79" y1="1052" x2="84" y2="1052" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="1055.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">5/8</text><line x1="79" y1="1094" x2="84" y2="1094" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="1097.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">6/8</text><line x1="79" y1="1136" x2="84" y2="1136" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="1139.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">7/8</text><line x1="79" y1="1178" x2="84" y2="1178" stroke="#C92A2A" stroke-width="0.9"/><text x="76" y="1181.5" class="sg-font sg-num" fill="#52524D" font-size="8.8" text-anchor="end">1</text><line x1="84" y1="837" x2="84" y2="842" stroke="#961028" stroke-width="0.9"/><text x="84" y="834" class="sg-font sg-num" fill="#52524D" font-size="8.8" font-weight="500" text-anchor="middle">0</text><line x1="168" y1="837" x2="168" y2="842" stroke="#961028" stroke-width="0.9"/><text x="168" y="834" class="sg-font sg-num" fill="#52524D" font-size="8.8" font-weight="500" text-anchor="middle">1/4</text><line x1="252" y1="837" x2="252" y2="842" stroke="#961028" stroke-width="0.9"/><text x="252" y="834" class="sg-font sg-num" fill="#961028" font-size="8.8" font-weight="800" text-anchor="middle">1/2軸</text><line x1="336" y1="837" x2="336" y2="842" stroke="#961028" stroke-width="0.9"/><text x="336" y="834" class="sg-font sg-num" fill="#52524D" font-size="8.8" font-weight="500" text-anchor="middle">3/4</text><line x1="420" y1="837" x2="420" y2="842" stroke="#961028" stroke-width="0.9"/><text x="420" y="834" class="sg-font sg-num" fill="#52524D" font-size="8.8" font-weight="500" text-anchor="middle">1</text></g>
+
+            <!-- Bottom Status Strip -->
+            <text id="s02-cell-summary" x="84" y="1198" class="sg-font sg-ink sg-num" font-size="11.5" font-weight="700">分割セル数: 32セル</text>
+            <g id="s02-badge-group">
+              <rect id="s02-badge-rect" x="234" y="1184" width="186" height="20" rx="3" fill="#F2F2EE" stroke="#D0CFC8" stroke-width="0.9"/>
+              <text id="s02-badge-text" x="327" y="1198" class="sg-font sg-sub" font-size="10" font-weight="700" text-anchor="middle" fill="#52524D">非正方形メッシュ</text>
+            </g>
+          </g>
+
+          <!-- Right Panel: 2 Sub-column Pattern Comparisons (x=488..1072, w=584) -->
+          <g id="s02-compare-panel">
+            <!-- Sub-card A: ガターなし (x=488, y=814, w=584, h=190) -->
+            <rect x="488" y="814" width="584" height="190" fill="#FFFFFF" stroke="#DDDCD6" stroke-width="1"/>
+            <text x="514" y="840" class="sg-font sg-ink" font-size="13.5" font-weight="800">A. ガターなし（線のみ / Axis・Subdivision Line）</text>
+            <text x="514" y="857" class="sg-font sg-sub" font-size="11">幅 408px（4=102 / 8=51 / 12=34 の整数等分）— タイポ・ずらし配置に最適</text>
+
+            <!-- Pink box 408 × 90 at x=514, y=874 -->
+            <rect x="514" y="874" width="408" height="90" class="sg-pink" stroke="#DFBABA" stroke-width="0.8"/>
+            <g id="s02-compare-a-lines"><line x1="616" y1="874" x2="616" y2="964" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/><line x1="718" y1="874" x2="718" y2="964" stroke="#961028" stroke-width="1.25" stroke-dasharray="6 3" opacity="0.95"/><line x1="820" y1="874" x2="820" y2="964" stroke="#B51B32" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/></g>
+            <!-- Example dark alignment bars snapped to vertical lines -->
+            <g id="s02-compare-a-bars"><rect x="514" y="888" width="142.79999999999998" height="12" fill="#141413"/><rect x="616" y="912" width="294" height="12" fill="#961028"/><rect x="718" y="936" width="192" height="12" fill="#3A3A36"/></g>
+
+            <text x="514" y="986" class="sg-font sg-muted" font-size="10.5">※ 要素の左端・インデント位置を赤破線の軸（0, 1/4, 1/2, 1/3…）にピタッと揃えて「ずらし」を作る方式。</text>
+
+            <!-- Sub-card B: ガターあり (x=488, y=1022, w=584, h=190) -->
+            <rect x="488" y="1022" width="584" height="190" fill="#FFFFFF" stroke="#DDDCD6" stroke-width="1"/>
+            <text x="514" y="1048" class="sg-font sg-ink" font-size="13.5" font-weight="800">B. ガターあり（Sub-column + Sub-gutter）</text>
+            <text x="514" y="1065" class="sg-font sg-sub" font-size="11">モジュール内に白い細い隙間（Sub-gutter）を入れ、小カードやフォームを均等配置</text>
+
+            <!-- Dynamic Sub-gutter boxes at x=514, y=1082, w=408, h=90 -->
+            <rect x="514" y="1082" width="408" height="90" fill="#FFFFFF" stroke="#E0DFD9" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <g id="s02-compare-b-cols"><rect x="514" y="1082" width="96" height="90" fill="#FCE6E6" stroke="#DFBABA" stroke-width="0.6"/><rect x="618" y="1082" width="96" height="90" fill="#FCE6E6" stroke="#DFBABA" stroke-width="0.6"/><rect x="722" y="1082" width="96" height="90" fill="#FCE6E6" stroke="#DFBABA" stroke-width="0.6"/><rect x="826" y="1082" width="96" height="90" fill="#FCE6E6" stroke="#DFBABA" stroke-width="0.6"/><text x="614" y="1130" class="sg-font" fill="#961028" font-size="7.5" font-weight="700" text-anchor="middle">SG</text></g>
+
+            <text id="s02-compare-caption" x="514" y="1194" class="sg-font sg-muted" font-size="10.5">※ 使い分け：タイポ・ずらし配置 → ガターなし ／ 小カード・フォーム並列 → ガターあり</text>
+          </g>
+
+          <!-- Universal 12-split note -->
+          <text id="s02-twelve-note" x="48" y="1229" class="sg-font sg-red-v" font-size="11" font-weight="700" opacity="0.65">
+            ヒント：12等分は 1/2・1/3・1/4 がすべて揃う万能比率（3 × 4 = 12 の最小公倍数）。
+          </text>
+        </g>
+
+        <!-- ================================================================
+             SECTION 03 — 用語クイック整理表 (y=1246..1536)
+        ================================================================= -->
+        <g id="section-03">
+          <rect x="48" y="1246" width="28" height="20" fill="#181817"/>
+          <text x="62" y="1260.5" class="sg-font sg-num" fill="#FFFFFF" font-size="11.5" font-weight="700" text-anchor="middle">03</text>
+          <text x="84" y="1262" class="sg-font sg-ink" font-size="16" font-weight="800">スイスデザイン・グリッド用語クイック一覧</text>
+          <line x1="48" y1="1270" x2="1072" y2="1270" class="sg-hairline"/>
+
+          <!-- Table Container (x=48, y=1280, w=1024) -->
+          <g transform="translate(48, 1280)">
+            <!-- Dark Header Bar -->
+            <rect x="0" y="0" width="1024" height="32" fill="#181817"/>
+            <text x="16" y="20.5" class="sg-font" fill="#FFFFFF" font-size="12" font-weight="700">部位・見え方</text>
+            <text x="236" y="20.5" class="sg-font" fill="#FFFFFF" font-size="12" font-weight="700">用語（英語 / 日本語）</text>
+            <text x="580" y="20.5" class="sg-font" fill="#FFFFFF" font-size="12" font-weight="700">役割・本図での仕様</text>
+
+            <!-- 7 Generous Hairline Rows × 34px -->
+            <g class="sg-font" font-size="12">
+              <!-- Row 1 -->
+              <rect x="0" y="32" width="1024" height="34" fill="#FFFFFF"/>
+              <text x="16" y="53" class="sg-ink" font-weight="700">ピンク1マス</text>
+              <text x="236" y="53" class="sg-ink" font-weight="700">Module / Grid Field（グリッドフィールド）</text>
+              <text x="580" y="53" class="sg-sub">縦と横が交差した基本単位。本図では 120×120 比率（Row 1〜3）</text>
+              <line x1="0" y1="66" x2="1024" y2="66" class="sg-hairline"/>
+
+              <!-- Row 2 -->
+              <rect x="0" y="66" width="1024" height="34" fill="#FAFAF8"/>
+              <text x="16" y="87" class="sg-ink" font-weight="700">ピンク縦1本 / 横1本</text>
+              <text x="236" y="87" class="sg-ink" font-weight="700">Column（段）/ Row（行）</text>
+              <text x="580" y="87" class="sg-sub sg-num">本図全体で 6 Columns × 4 Rows（Header + Row 1〜3）</text>
+              <line x1="0" y1="100" x2="1024" y2="100" class="sg-hairline"/>
+
+              <!-- Row 3 -->
+              <rect x="0" y="100" width="1024" height="34" fill="#FFFFFF"/>
+              <text x="16" y="121" class="sg-ink" font-weight="700">複数マスの結合</text>
+              <text x="236" y="121" class="sg-ink" font-weight="700">Spatial Zone（空間ゾーン）</text>
+              <text x="580" y="121" class="sg-sub">見出し・引用・画像など機能単位でまたぐ領域</text>
+              <line x1="0" y1="134" x2="1024" y2="134" class="sg-hairline"/>
+
+              <!-- Row 4 -->
+              <rect x="0" y="134" width="1024" height="34" fill="#FAFAF8"/>
+              <text x="16" y="155" class="sg-ink" font-weight="700">白い縦・横の隙間</text>
+              <text x="236" y="155" class="sg-ink" font-weight="700">Column Gutter / Row Gutter（Flowline）</text>
+              <text x="580" y="155" class="sg-sub">マス同士を離す余白。横の切れ目は基準線（Flowline）とも呼ぶ</text>
+              <line x1="0" y1="168" x2="1024" y2="168" class="sg-hairline"/>
+
+              <!-- Row 5 (Baseline live) -->
+              <rect x="0" y="168" width="1024" height="34" fill="#FDF3F3"/>
+              <text x="16" y="189" class="sg-red-h" font-weight="700">赤い横線（実線）</text>
+              <text x="236" y="189" class="sg-red-h" font-weight="700">Baseline Grid（ベースライングリッド）</text>
+              <text id="tbl-h-state" x="580" y="189" class="sg-sub sg-num">縦リズム（Vertical Rhythm）を作る水平基準（現在: 8等分）</text>
+              <line x1="0" y1="202" x2="1024" y2="202" class="sg-hairline"/>
+
+              <!-- Row 6 (Sub-column live) -->
+              <rect x="0" y="202" width="1024" height="34" fill="#FDF3F3"/>
+              <text x="16" y="223" class="sg-red-v" font-weight="700">赤い縦線（破線）</text>
+              <text x="236" y="223" class="sg-red-v" font-weight="700">Sub-column / Subdivision Line（細分割線）</text>
+              <text id="tbl-v-state" x="580" y="223" class="sg-sub sg-num">カラム内の要素配置やずらし（Offset）の軸（現在: 4等分）</text>
+              <line x1="0" y1="236" x2="1024" y2="236" class="sg-hairline"/>
+
+              <!-- Row 7 -->
+              <rect x="0" y="236" width="1024" height="34" fill="#FFFFFF"/>
+              <text x="16" y="257" class="sg-ink" font-weight="700">細い内側ガター</text>
+              <text x="236" y="257" class="sg-ink" font-weight="700">Sub-gutter（サブガター）</text>
+              <text x="580" y="257" class="sg-sub">ガターありで小カード・UIを並列させる時の内部隙間</text>
+              <line x1="0" y1="270" x2="1024" y2="270" stroke="#181817" stroke-width="1.2"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Footer -->
+        <text x="48" y="1548" class="sg-font sg-muted" font-size="10">SWISS GRID SYSTEM ANATOMY — 6 COLUMNS × 4 ROWS</text>
+        <text x="1072" y="1548" class="sg-font sg-muted" font-size="10" text-anchor="end">横実線 #C92A2A（Baseline） ／ 縦破線 #961028（Sub-column）</text>
+      </svg>

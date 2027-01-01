@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>スイスデザイン・グリッドシステム解剖図（6 Columns × 4 Rows）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-page: #F5F5F2;
+      --bg-surface: #FFFFFF;
+      --border-hairline: #DDDCD6;
+      --border-control: #D0CFC8;
+      --ink-primary: #141413;
+      --ink-secondary: #2B2B29;
+      --ink-muted: #52524D;
+      --active-bg: #181817;
+      --red-h: #C92A2A;
+      --red-v: #961028;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Segmented controls */
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-control);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background-color: #FFFFFF;
+      border: 0;
+      border-right: 1px solid var(--border-control);
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:last-child {
+      border-right: 0;
+    }
+
+    .seg-btn:hover {
+      background-color: #F2F2EE;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--active-bg);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Toggle pills */
+    .toggle-pill {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-control);
+      background-color: #FFFFFF;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .toggle-pill:hover {
+      background-color: #F2F2EE;
+    }
+
+    .toggle-pill[aria-pressed="true"] {
+      background-color: var(--active-bg);
+      border-color: var(--active-bg);
+      color: #FFFFFF;
+    }
+
+    .toggle-pill .check-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      border: 1px solid #A8A7A0;
+      font-size: 11px;
+      line-height: 1;
+      color: transparent;
+      background-color: #FFFFFF;
+    }
+
+    .toggle-pill[aria-pressed="true"] .check-mark {
+      background-color: #FFFFFF;
+      border-color: #FFFFFF;
+      color: var(--active-bg);
+      font-weight: 800;
+    }
+
+    /* Action buttons */
+    .action-btn {
+      min-height: 38px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-control);
+      background-color: #FFFFFF;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .action-btn:hover {
+      background-color: #F2F2EE;
+      border-color: #181817;
+    }
+
+    .action-btn.primary {
+      background-color: var(--active-bg);
+      border-color: var(--active-bg);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .action-btn.primary:hover {
+      background-color: #2D2D2B;
+    }
+
+    /* Fit vs 100% zoom sizing */
+    .zoom-fit #swiss-grid-diagram {
+      width: 100%;
+      max-width: 1120px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .zoom-actual #swiss-grid-diagram {
+      width: 1120px;
+      min-width: 1120px;
+      max-width: none;
+      height: auto;
+      display: block;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Swiss Editorial Control Header -->
+  <header class="sticky top-0 z-30 bg-[#FFFFFF]/95 backdrop-blur border-b border-[#DDDCD6]">
+    <div class="max-w-[1168px] mx-auto px-4 sm:px-6 pt-3.5 pb-2.5">
+
+      <!-- Controls Row -->
+      <div class="flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
+
+        <!-- Left / Center Filter Groups -->
+        <div class="flex flex-wrap items-end gap-x-5 gap-y-3">
+
+          <!-- Group 1: Vertical Sub-column Selector -->
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-bold tracking-wide text-[#961028] flex items-center gap-1.5">
+              <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true">
+                <line x1="0" y1="4" x2="14" y2="4" stroke="#961028" stroke-width="1.6" stroke-dasharray="4 2" />
+              </svg>
+              縦線（サブカラム・破線）
+            </span>
+            <div class="seg-group" role="group" aria-label="縦線サブカラム分割数">
+              <button type="button" class="seg-btn" data-v-split="0" aria-pressed="false">なし</button>
+              <button type="button" class="seg-btn" data-v-split="4" aria-pressed="true">4等分</button>
+              <button type="button" class="seg-btn" data-v-split="8" aria-pressed="false">8等分</button>
+              <button type="button" class="seg-btn" data-v-split="12" aria-pressed="false">12等分</button>
+            </div>
+          </div>
+
+          <!-- Group 2: Horizontal Baseline Selector -->
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-bold tracking-wide text-[#C92A2A] flex items-center gap-1.5">
+              <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true">
+                <line x1="0" y1="4" x2="14" y2="4" stroke="#C92A2A" stroke-width="1.6" />
+              </svg>
+              横線（ベースライン・実線）
+            </span>
+            <div class="seg-group" role="group" aria-label="横線ベースライン分割数">
+              <button type="button" class="seg-btn" data-h-split="0" aria-pressed="false">なし</button>
+              <button type="button" class="seg-btn" data-h-split="4" aria-pressed="false">4等分</button>
+              <button type="button" class="seg-btn" data-h-split="8" aria-pressed="true">8等分</button>
+              <button type="button" class="seg-btn" data-h-split="12" aria-pressed="false">12等分</button>
+            </div>
+          </div>
+
+          <!-- Group 3: Display Toggles -->
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-bold tracking-wide text-[#52524D]">表示</span>
+            <div class="inline-flex items-center gap-2" role="group" aria-label="補助表示切り替え">
+              <button type="button" id="toggle-labels" class="toggle-pill" aria-pressed="true">
+                <span class="check-mark" aria-hidden="true">✓</span>
+                用語ラベル
+              </button>
+              <button type="button" id="toggle-offset" class="toggle-pill" aria-pressed="false">
+                <span class="check-mark" aria-hidden="true">✓</span>
+                ずらし例
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-zoom" class="action-btn">拡大 100%</button>
+          <button type="button" id="btn-copy" class="action-btn">コピー</button>
+          <button type="button" id="btn-download" class="action-btn primary">SVG保存</button>
+        </div>
+
+      </div>
+
+      <!-- Live Status Summary Strip -->
+      <div class="mt-3 pt-2 border-t border-[#ECEBE6] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#52524D] tabular-nums">
+        <div id="status-metrics" class="font-medium text-[#2B2B29]">
+          構成: 6 Columns × 4 Rows（Header + Row 1〜3） ｜ 縦: 4等分 ｜ 横: 8等分 ｜ 1マス分割数: 32セル（非正方形メッシュ）
+        </div>
+        <div class="text-[11.5px] text-[#52524D]">
+          ※ 横＝<span class="text-[#C92A2A] font-semibold">実線（暖赤）</span> ／ 縦＝<span class="text-[#961028] font-semibold">破線（ワイン赤）</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Feedback -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-[#181817] text-white text-[13px] font-semibold px-4 py-2.5 rounded-md">
+  </div>
+
+  <!-- Main Poster Viewer -->
+  <main class="flex-1 w-full px-3 sm:px-6 py-6 sm:py-8">
+    <div id="scroll-wrap" class="max-w-[1120px] mx-auto overflow-x-auto zoom-fit bg-white border border-[#DDDCD6]">
+      <!-- Master Self-Contained SVG -->
+      <svg id="swiss-grid-diagram" viewBox="0 0 1120 1560" width="1120" height="1560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">スイスデザイン・グリッドシステム解剖図（6 Columns × 4 Rows）</title>
+        <desc id="svg-desc">6 Columns × 4 Rows（Header Row + Row 1〜Row 3）で構成されたスイスグリッドシステムの解剖図。縦サブカラム（赤破線）と横ベースライン（赤実線）の分割数比較、1モジュール拡大、ガター有無比較、用語クイック一覧を含む。</desc>
+
+        <defs>
+          <style type="text/css"><![CDATA[
+            .sg-font { font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+            .sg-num { font-variant-numeric: tabular-nums; }
+            .sg-ink { fill: #141413; }
+            .sg-sub { fill: #52524D; }
+            .sg-muted { fill: #707069; }
+            .sg-red-h { fill: #C92A2A; }
+            .sg-red-v { fill: #961028; }
+            .sg-pink { fill: #FCE6E6; }
+            .sg-leader { stroke: #3A3A36; stroke-width: 1; fill: none; }
+            .sg-hairline { stroke: #DDDCD6; stroke-width: 1; fill: none; }
+            .sg-rule { stroke: #141413; fill: none; }
+          ]]></style>
+        </defs>
+
+        <!-- Pure White Canvas -->
+        <rect x="0" y="0" width="1120" height="1560" fill="#FFFFFF" />
+
+        <!-- ================================================================
+             HEADER / MASTHEAD (y=0..136)
+        ================================================================= -->
+        <g id="svg-masthead">
+          <text x="48" y="34" class="sg-font sg-muted" font-size="11" font-weight="700" letter-spacing="1.8">SWISS GRID SYSTEM — INTERACTIVE REFERENCE POSTER</text>
+          <text x="1072" y="34" class="sg-font sg-muted sg-num" font-size="11" font-weight="600" text-anchor="end">6 COLUMNS × 4 ROWS</text>
+
+          <text x="48" y="70" class="sg-font sg-ink" font-size="30" font-weight="800" letter-spacing="-0.5">スイスデザイン・グリッドシステム解剖図</text>
+          <text id="svg-live-subtitle" x="48" y="92" class="sg-font sg-sub sg-num" font-size="13.5" font-weight="500">6 Columns × 4 Rows（Header + Row 1〜3）｜ 縦サブカラム: 4等分 × 横ベースライン: 8等分</text>
+
+          <!-- Visual Legend Bar (y=102..130) -->
+          <rect x="48" y="102" width="1024" height="28" fill="#F7F7F4" stroke="#DDDCD6" stroke-width="1" />
+
+          <g transform="translate(62, 110)">
+            <rect x="0" y="0" width="14" height="12" fill="#FCE6E6" stroke="#DFBABA" stroke-width="0.8" />
+            <text x="20" y="10" class="sg-font sg-ink" font-size="10.5" font-weight="600">ピンクの面（Module / Column / Row）</text>
+          </g>
+          <g transform="translate(278, 110)">
+            <rect x="0" y="0" width="14" height="12" fill="#FFFFFF" stroke="#BDBCB5" stroke-width="0.8" />
+            <text x="20" y="10" class="sg-font sg-ink" font-size="10.5" font-weight="600">白い隙間（Gutter）</text>
+          </g>
+          <g transform="translate(422, 110)">
+            <line x1="0" y1="6" x2="22" y2="6" stroke="#C92A2A" stroke-width="1.6" />
+            <text x="28" y="10" class="sg-font sg-red-h" font-size="10.5" font-weight="700">横線（Baseline Grid）</text>
+          </g>
+          <g transform="translate(604, 110)">
+            <line x1="0" y1="6" x2="22" y2="6" stroke="#961028" stroke-width="1.5" stroke-dasharray="5 2.5" />
+            <text x="28" y="10" class="sg-font sg-red-v" font-size="10.5" font-weight="700">縦線（Sub-column / Subdivision）</text>
+          </g>
+          <g transform="translate(866, 110)">
+            <rect x="0" y="0" width="16" height="12" fill="#141413" fill-opacity="0.09" stroke="#141413" stroke-width="1.2" />
+            <text x="22" y="10" class="sg-font sg-ink" font-size="10.5" font-weight="600">ずらし配置例（Offset）</text>
+          </g>
+        </g>
+
+        <!-- ================================================================
+             SECTION 01 — 全体構造図：6 Columns × 4 Rows (y=150..765)
+             Type Area: x=160..940 (w=780), y=216..708 (h=492)
+             6 cols × 120 + 5 gutters × 12 = 780 exact!
+             Header Row: y=216, h=96
+             Row 1: y=324, h=120
+             Row 2: y=456, h=120
+             Row 3: y=588, h=120
+        ================================================================= -->
+        <g id="section-01">
+          <!-- Section Heading -->
+          <rect x="48" y="148" width="28" height="20" fill="#181817" />
+          <text x="62" y="162.5" class="sg-font sg-num" fill="#FFFFFF" font-size="11.5" font-weight="700" text-anchor="middle">01</text>
+          <text x="84" y="164" class="sg-font sg-ink" font-size="16" font-weight="800">全体構造図（6 Columns × 4 Rows）</text>
+          <line x1="48" y1="172" x2="1072" y2="172" class="sg-hairline" />
+
+          <!-- Outer Margin Frame (x=136, y=198, w=828, h=528) -->
+          <rect x="136" y="198" width="828" height="528" fill="#F7F7F4" stroke="#CCCCC4" stroke-width="1" stroke-dasharray="4 3" />
+
+          <!-- White Type Area backing (shows through as crisp white Gutters) -->
+          <rect x="160" y="216" width="780" height="492" fill="#FFFFFF" stroke="#E0DFD9" stroke-width="0.6" />
+
+          <!-- Static Pink Modules (6 columns × 4 rows) -->
+          <g id="s01-modules">
+            <!-- Header Row (y=216, h=96) -->
+            <rect x="160" y="216" width="120" height="96" class="sg-pink" />
+            <rect x="292" y="216" width="120" height="96" class="sg-pink" />
+            <rect x="424" y="216" width="120" height="96" class="sg-pink" />
+            <rect x="556" y="216" width="120" height="96" class="sg-pink" />
+            <rect x="688" y="216" width="120" height="96" class="sg-pink" />
+            <rect x="820" y="216" width="120" height="96" class="sg-pink" />
+
+            <!-- Row 1 (y=324, h=120) -->
+            <rect x="160" y="324" width="120" height="120" class="sg-pink" />
+            <rect x="292" y="324" width="120" height="120" class="sg-pink" />
+            <rect x="424" y="324" width="120" height="120" class="sg-pink" />
+            <rect x="556" y="324" width="120" height="120" class="sg-pink" />
+            <rect x="688" y="324" width="120" height="120" class="sg-pink" />
+            <rect x="820" y="324" width="120" height="120" class="sg-pink" />
+
+            <!-- Row 2 (y=456, h=120) -->
+            <rect x="160" y="456" width="120" height="120" class="sg-pink" />
+            <rect x="292" y="456" width="120" height="120" class="sg-pink" />
+            <rect x="424" y="456" width="120" height="120" class="sg-pink" />
+            <rect x="556" y="456" width="120" height="120" class="sg-pink" />
+            <rect x="688" y="456" width="120" height="120" class="sg-pink" />
+            <rect x="820" y="456" width="120" height="120" class="sg-pink" />
+
+            <!-- Row 3 (y=588, h=120) -->
+            <rect x="160" y="588" width="120" height="120" class="sg-pink" />
+            <rect x="292" y="588" width="120" height="120" class="sg-pink" />
+            <rect x="424" y="588" width="120" height="120" class="sg-pink" />
+            <rect x="556" y="588" width="120" height="120" class="sg-pink" />
+            <rect x="688" y="588" width="120" height="120" class="sg-pink" />
+            <rect x="820" y="588" width="120" height="120" class="sg-pink" />
+          </g>
+
+          <!-- Faint Reference Watermark in Header Row (opacity 0.22) -->
+          <g id="s01-watermark" opacity="0.22">
+            <text x="166" y="254" class="sg-font sg-ink" font-size="24" font-weight="800" letter-spacing="-0.6">The</text>
+            <text x="166" y="280" class="sg-font sg-ink" font-size="24" font-weight="800" letter-spacing="-0.6">Grid</text>
+            <text x="166" y="302" class="sg-font sg-ink" font-size="14" font-weight="700">System</text>
+            <!-- Spatial Zone quote lines across Col 3–5 -->
+            <rect x="424" y="216" width="384" height="96" fill="none" stroke="#141413" stroke-width="1" stroke-dasharray="3 2" />
+            <rect x="434" y="234" width="310" height="5" fill="#141413" />
+            <rect x="434" y="248" width="276" height="4" fill="#141413" />
+            <rect x="434" y="262" width="290" height="4" fill="#141413" />
+            <rect x="434" y="276" width="190" height="4" fill="#141413" />
+            <!-- Tiny Search Box in Col 6 -->
+            <rect x="828" y="278" width="104" height="18" fill="#FFFFFF" stroke="#141413" stroke-width="1" />
+            <text x="835" y="290.5" class="sg-font sg-ink" font-size="9" font-weight="600">Search</text>
+          </g>
+
+          <!-- Dynamic Horizontal Baseline Lines (Solid #C92A2A) -->
+          <g id="s01-baselines"></g>
+
+          <!-- Dynamic Vertical Sub-column Lines (Dashed #961028) -->
+          <g id="s01-subcolumns"></g>
+
+          <!-- Subtle highlight border on Module Col 6, Row 1 -->
+          <rect x="820" y="324" width="120" height="120" fill="none" stroke="#141413" stroke-width="1.4" />
+
+          <!-- Dynamic Offset Alignment Overlay (toggled by ずらし例) -->
+          <g id="s01-offset-overlay" style="display: none;"></g>
+
+          <!-- Callout Labels Group (toggled by 用語ラベル) -->
+          <g id="s01-labels">
+            <!-- Top Bracket: 6 Columns (Type Area / 版面) -->
+            <path d="M160,185 L160,179 L940,179 L940,185" class="sg-leader" />
+            <rect x="454" y="170" width="192" height="16" fill="#FFFFFF" />
+            <text x="550" y="182" class="sg-font sg-ink sg-num" font-size="11" font-weight="700" text-anchor="middle">6 Columns（Type Area / 版面）</text>
+
+            <!-- Col 1..6 Labels -->
+            <g class="sg-font sg-sub sg-num" font-size="10.5" font-weight="700" text-anchor="middle">
+              <text x="220" y="194">Col 1</text>
+              <text x="352" y="194">Col 2</text>
+              <text x="484" y="194">Col 3</text>
+              <text x="616" y="194">Col 4</text>
+              <text x="748" y="194">Col 5</text>
+              <text x="880" y="194">Col 6</text>
+            </g>
+
+            <!-- Left Outer Vertical Bracket: 全 4 Rows -->
+            <path d="M84,216 L76,216 L76,708 L84,708" stroke="#141413" stroke-width="1.2" fill="none" />
+            <text x="66" y="458" class="sg-font sg-ink sg-num" font-size="11.5" font-weight="800" text-anchor="end">全 4 Rows</text>
+            <text x="66" y="473" class="sg-font sg-muted sg-num" font-size="9.5" text-anchor="end">Header + 1〜3</text>
+
+            <!-- Individual Row Labels -->
+            <g class="sg-font" text-anchor="end">
+              <path d="M134,216 L128,216 L128,312 L134,312" class="sg-leader" />
+              <text x="122" y="261" class="sg-ink" font-size="10.5" font-weight="700">Header Row</text>
+              <text x="122" y="274" class="sg-muted" font-size="9.5">上段</text>
+
+              <path d="M134,324 L128,324 L128,444 L134,444" class="sg-leader" />
+              <text x="122" y="381" class="sg-ink" font-size="10.5" font-weight="700">Row 1</text>
+              <text x="122" y="394" class="sg-muted" font-size="9.5">記事1</text>
+
+              <path d="M134,456 L128,456 L128,576 L134,576" class="sg-leader" />
+              <text x="122" y="513" class="sg-ink" font-size="10.5" font-weight="700">Row 2</text>
+              <text x="122" y="526" class="sg-muted" font-size="9.5">記事2</text>
+
+              <path d="M134,588 L128,588 L128,708 L134,708" class="sg-leader" />
+              <text x="122" y="645" class="sg-ink" font-size="10.5" font-weight="700">Row 3</text>
+              <text x="122" y="658" class="sg-muted" font-size="9.5">記事3</text>
+            </g>
+
+            <!-- Right Callouts (x=968..1100, ZERO overlap) -->
+            <g class="sg-font">
+              <!-- Margin -->
+              <line x1="952" y1="224" x2="968" y2="224" class="sg-leader" />
+              <circle cx="952" cy="224" r="2.2" fill="#3A3A36" />
+              <text x="974" y="227" class="sg-ink" font-size="11" font-weight="700">Margin（余白）</text>
+
+              <!-- Spatial Zone -->
+              <line x1="808" y1="264" x2="968" y2="264" class="sg-leader" />
+              <circle cx="808" cy="264" r="2.2" fill="#3A3A36" />
+              <text x="974" y="261" class="sg-ink" font-size="11" font-weight="700">Spatial Zone</text>
+              <text x="974" y="274" class="sg-muted" font-size="9.5">複数列結合エリア</text>
+
+              <!-- Module / Grid Field -->
+              <line x1="940" y1="364" x2="968" y2="364" class="sg-leader" />
+              <circle cx="940" cy="364" r="2.4" fill="#141413" />
+              <text x="974" y="361" class="sg-ink" font-size="11" font-weight="800">Module / Grid Field</text>
+              <text x="974" y="374" class="sg-muted" font-size="9.5">基本1マス (120×120)</text>
+
+              <!-- Row Gutter / Flowline -->
+              <line x1="940" y1="450" x2="968" y2="450" class="sg-leader" />
+              <circle cx="940" cy="450" r="2.2" fill="#3A3A36" />
+              <text x="974" y="447" class="sg-ink" font-size="11" font-weight="700">Row Gutter / Flowline</text>
+              <text x="974" y="460" class="sg-muted" font-size="9.5">横隙間・行境界（12px）</text>
+
+              <!-- Baseline Grid -->
+              <line x1="922" y1="516" x2="968" y2="516" stroke="#C92A2A" stroke-width="1" />
+              <circle cx="922" cy="516" r="2.2" fill="#C92A2A" />
+              <text x="974" y="513" class="sg-red-h" font-size="11" font-weight="700">Baseline Grid</text>
+              <text x="974" y="526" class="sg-muted" font-size="9.5">横赤線（実線）</text>
+
+              <!-- Sub-column -->
+              <line x1="880" y1="628" x2="968" y2="628" stroke="#961028" stroke-width="1" stroke-dasharray="3 2" />
+              <circle cx="880" cy="628" r="2.2" fill="#961028" />
+              <text x="974" y="625" class="sg-red-v" font-size="11" font-weight="700">Sub-column</text>
+              <text x="974" y="638" class="sg-muted" font-size="9.5">縦赤線（破線）</text>
+            </g>
+
+            <!-- Bottom Callout: Column Gutter -->
+            <g>
+              <line x1="418" y1="708" x2="418" y2="721" class="sg-leader" />
+              <circle cx="418" cy="708" r="2.2" fill="#3A3A36" />
+              <text x="418" y="734" class="sg-font sg-ink" font-size="10.5" font-weight="700" text-anchor="middle">Column Gutter（縦の白い隙間 / 12px）</text>
+            </g>
+          </g>
+
+          <!-- Footnote explaining 4 Rows correction -->
+          <text x="48" y="756" class="sg-font sg-muted" font-size="10.5">
+            ※ 本図解では主要レイアウト帯（Header Row + 記事3行）を「全4行（4 Rows）」として表記。元の『The Grid System』画面には、さらに Hide Grid・見出し帯（Articles 等）・View All などの細い補助帯も含まれます。
+          </text>
+        </g>
+
+        <!-- ================================================================
+             SECTION 02 — 1モジュール拡大図 & 運用比較 (y=780..1215)
+        ================================================================= -->
+        <g id="section-02">
+          <!-- Section Heading -->
+          <rect x="48" y="778" width="28" height="20" fill="#181817" />
+          <text x="62" y="792.5" class="sg-font sg-num" fill="#FFFFFF" font-size="11.5" font-weight="700" text-anchor="middle">02</text>
+          <text id="s02-title" x="84" y="794" class="sg-font sg-ink sg-num" font-size="16" font-weight="800">1モジュール拡大（縦 4等分 × 横 8等分）とサブカラム運用</text>
+          <line x1="48" y1="802" x2="1072" y2="802" class="sg-hairline" />
+
+          <!-- Left Panel: 1 Module Live Zoom (336 × 336 at x=84, y=840) -->
+          <g id="s02-zoom-panel">
+            <rect x="48" y="814" width="416" height="398" fill="#FFFFFF" stroke="#DDDCD6" stroke-width="1" />
+            <text x="84" y="832" class="sg-font sg-ink" font-size="12" font-weight="700">1 Module 拡大（336 × 336）</text>
+
+            <!-- 336×336 Pink Square (divisible cleanly by 4=84, 8=42, 12=28!) -->
+            <rect x="84" y="852" width="336" height="312" fill="none" />
+            <!-- Keep exact 336x336 height inside container: y=842..1178 -->
+            <rect x="84" y="842" width="336" height="336" class="sg-pink" stroke="#DFBABA" stroke-width="1" />
+
+            <!-- Dynamic Zoom Lines & Ticks -->
+            <g id="s02-zoom-h-lines"></g>
+            <g id="s02-zoom-v-lines"></g>
+            <g id="s02-zoom-ticks"></g>
+
+            <!-- Bottom Status Strip -->
+            <text id="s02-cell-summary" x="84" y="1198" class="sg-font sg-ink sg-num" font-size="11.5" font-weight="700">分割セル数: 32セル</text>
+            <g id="s02-badge-group">
+              <rect id="s02-badge-rect" x="234" y="1184" width="186" height="20" rx="3" fill="#F2F2EE" stroke="#D0CFC8" stroke-width="0.9" />
+              <text id="s02-badge-text" x="327" y="1198" class="sg-font sg-sub" font-size="10" font-weight="700" text-anchor="middle">非正方形メッシュ</text>
+            </g>
+          </g>
+
+          <!-- Right Panel: 2 Sub-column Pattern Comparisons (x=488..1072, w=584) -->
+          <g id="s02-compare-panel">
+            <!-- Sub-card A: ガターなし (x=488, y=814, w=584, h=190) -->
+            <rect x="488" y="814" width="584" height="190" fill="#FFFFFF" stroke="#DDDCD6" stroke-width="1" />
+            <text x="514" y="840" class="sg-font sg-ink" font-size="13.5" font-weight="800">A. ガターなし（線のみ / Axis・Subdivision Line）</text>
+            <text x="514" y="857" class="sg-font sg-sub" font-size="11">幅 408px（4=102 / 8=51 / 12=34 の整数等分）— タイポ・ずらし配置に最適</text>
+
+            <!-- Pink box 408 × 90 at x=514, y=874 -->
+            <rect x="514" y="874" width="408" height="90" class="sg-pink" stroke="#DFBABA" stroke-width="0.8" />
+            <g id="s02-compare-a-lines"></g>
+            <!-- Example dark alignment bars snapped to vertical lines -->
+            <g id="s02-compare-a-bars"></g>
+
+            <text x="514" y="986" class="sg-font sg-muted" font-size="10.5">※ 要素の左端・インデント位置を赤破線の軸（0, 1/4, 1/2, 1/3…）にピタッと揃えて「ずらし」を作る方式。</text>
+
+            <!-- Sub-card B: ガターあり (x=488, y=1022, w=584, h=190) -->
+            <rect x="488" y="1022" width="584" height="190" fill="#FFFFFF" stroke="#DDDCD6" stroke-width="1" />
+            <text x="514" y="1048" class="sg-font sg-ink" font-size="13.5" font-weight="800">B. ガターあり（Sub-column + Sub-gutter）</text>
+            <text x="514" y="1065" class="sg-font sg-sub" font-size="11">モジュール内に白い細い隙間（Sub-gutter）を入れ、小カードやフォームを均等配置</text>
+
+            <!-- Dynamic Sub-gutter boxes at x=514, y=1082, w=408, h=90 -->
+            <rect x="514" y="1082" width="408" height="90" fill="#FFFFFF" stroke="#E0DFD9" stroke-width="0.8" stroke-dasharray="2 2" />
+            <g id="s02-compare-b-cols"></g>
+
+            <text id="s02-compare-caption" x="514" y="1194" class="sg-font sg-muted" font-size="10.5">※ 使い分け：タイポ・ずらし配置 → ガターなし ／ 小カード・フォーム並列 → ガターあり</text>
+          </g>
+
+          <!-- Universal 12-split note -->
+          <text id="s02-twelve-note" x="48" y="1229" class="sg-font sg-red-v" font-size="11" font-weight="700" opacity="0.9">
+            ヒント：12等分は 1/2・1/3・1/4 がすべて揃う万能比率（3 × 4 = 12 の最小公倍数）。
+          </text>
+        </g>
+
+        <!-- ================================================================
+             SECTION 03 — 用語クイック整理表 (y=1246..1536)
+        ================================================================= -->
+        <g id="section-03">
+          <rect x="48" y="1246" width="28" height="20" fill="#181817" />
+          <text x="62" y="1260.5" class="sg-font sg-num" fill="#FFFFFF" font-size="11.5" font-weight="700" text-anchor="middle">03</text>
+          <text x="84" y="1262" class="sg-font sg-ink" font-size="16" font-weight="800">スイスデザイン・グリッド用語クイック一覧</text>
+          <line x1="48" y1="1270" x2="1072" y2="1270" class="sg-hairline" />
+
+          <!-- Table Container (x=48, y=1280, w=1024) -->
+          <g transform="translate(48, 1280)">
+            <!-- Dark Header Bar -->
+            <rect x="0" y="0" width="1024" height="32" fill="#181817" />
+            <text x="16" y="20.5" class="sg-font" fill="#FFFFFF" font-size="12" font-weight="700">部位・見え方</text>
+            <text x="236" y="20.5" class="sg-font" fill="#FFFFFF" font-size="12" font-weight="700">用語（英語 / 日本語）</text>
+            <text x="580" y="20.5" class="sg-font" fill="#FFFFFF" font-size="12" font-weight="700">役割・本図での仕様</text>
+
+            <!-- 7 Generous Hairline Rows × 34px -->
+            <g class="sg-font" font-size="12">
+              <!-- Row 1 -->
+              <rect x="0" y="32" width="1024" height="34" fill="#FFFFFF" />
+              <text x="16" y="53" class="sg-ink" font-weight="700">ピンク1マス</text>
+              <text x="236" y="53" class="sg-ink" font-weight="700">Module / Grid Field（グリッドフィールド）</text>
+              <text x="580" y="53" class="sg-sub">縦と横が交差した基本単位。本図では 120×120 比率（Row 1〜3）</text>
+              <line x1="0" y1="66" x2="1024" y2="66" class="sg-hairline" />
+
+              <!-- Row 2 -->
+              <rect x="0" y="66" width="1024" height="34" fill="#FAFAF8" />
+              <text x="16" y="87" class="sg-ink" font-weight="700">ピンク縦1本 / 横1本</text>
+              <text x="236" y="87" class="sg-ink" font-weight="700">Column（段）/ Row（行）</text>
+              <text x="580" y="87" class="sg-sub sg-num">本図全体で 6 Columns × 4 Rows（Header + Row 1〜3）</text>
+              <line x1="0" y1="100" x2="1024" y2="100" class="sg-hairline" />
+
+              <!-- Row 3 -->
+              <rect x="0" y="100" width="1024" height="34" fill="#FFFFFF" />
+              <text x="16" y="121" class="sg-ink" font-weight="700">複数マスの結合</text>
+              <text x="236" y="121" class="sg-ink" font-weight="700">Spatial Zone（空間ゾーン）</text>
+              <text x="580" y="121" class="sg-sub">見出し・引用・画像など機能単位でまたぐ領域</text>
+              <line x1="0" y1="134" x2="1024" y2="134" class="sg-hairline" />
+
+              <!-- Row 4 -->
+              <rect x="0" y="134" width="1024" height="34" fill="#FAFAF8" />
+              <text x="16" y="155" class="sg-ink" font-weight="700">白い縦・横の隙間</text>
+              <text x="236" y="155" class="sg-ink" font-weight="700">Column Gutter / Row Gutter（Flowline）</text>
+              <text x="580" y="155" class="sg-sub">マス同士を離す余白。横の切れ目は基準線（Flowline）とも呼ぶ</text>
+              <line x1="0" y1="168" x2="1024" y2="168" class="sg-hairline" />
+
+              <!-- Row 5 (Baseline live) -->
+              <rect x="0" y="168" width="1024" height="34" fill="#FDF3F3" />
+              <text x="16" y="189" class="sg-red-h" font-weight="700">赤い横線（実線）</text>
+              <text x="236" y="189" class="sg-red-h" font-weight="700">Baseline Grid（ベースライングリッド）</text>
+              <text id="tbl-h-state" x="580" y="189" class="sg-sub sg-num">縦リズム（Vertical Rhythm）を作る水平基準（現在: 8等分）</text>
+              <line x1="0" y1="202" x2="1024" y2="202" class="sg-hairline" />
+
+              <!-- Row 6 (Sub-column live) -->
+              <rect x="0" y="202" width="1024" height="34" fill="#FDF3F3" />
+              <text x="16" y="223" class="sg-red-v" font-weight="700">赤い縦線（破線）</text>
+              <text x="236" y="223" class="sg-red-v" font-weight="700">Sub-column / Subdivision Line（細分割線）</text>
+              <text id="tbl-v-state" x="580" y="223" class="sg-sub sg-num">カラム内の要素配置やずらし（Offset）の軸（現在: 4等分）</text>
+              <line x1="0" y1="236" x2="1024" y2="236" class="sg-hairline" />
+
+              <!-- Row 7 -->
+              <rect x="0" y="236" width="1024" height="34" fill="#FFFFFF" />
+              <text x="16" y="257" class="sg-ink" font-weight="700">細い内側ガター</text>
+              <text x="236" y="257" class="sg-ink" font-weight="700">Sub-gutter（サブガター）</text>
+              <text x="580" y="257" class="sg-sub">ガターありで小カード・UIを並列させる時の内部隙間</text>
+              <line x1="0" y1="270" x2="1024" y2="270" stroke="#181817" stroke-width="1.2" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Footer -->
+        <text x="48" y="1548" class="sg-font sg-muted" font-size="10">SWISS GRID SYSTEM ANATOMY — 6 COLUMNS × 4 ROWS</text>
+        <text x="1072" y="1548" class="sg-font sg-muted" font-size="10" text-anchor="end">横実線 #C92A2A（Baseline） ／ 縦破線 #961028（Sub-column）</text>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("swiss-grid-diagram");
+
+      // Dynamic layers
+      const s01Baselines = document.getElementById("s01-baselines");
+      const s01Subcolumns = document.getElementById("s01-subcolumns");
+      const s01Offset = document.getElementById("s01-offset-overlay");
+      const s01Labels = document.getElementById("s01-labels");
+
+      const s02ZoomH = document.getElementById("s02-zoom-h-lines");
+      const s02ZoomV = document.getElementById("s02-zoom-v-lines");
+      const s02ZoomTicks = document.getElementById("s02-zoom-ticks");
+
+      const s02CompareALines = document.getElementById("s02-compare-a-lines");
+      const s02CompareABars = document.getElementById("s02-compare-a-bars");
+      const s02CompareBCols = document.getElementById("s02-compare-b-cols");
+
+      // Text nodes synced to state
+      const statusMetrics = document.getElementById("status-metrics");
+      const svgLiveSubtitle = document.getElementById("svg-live-subtitle");
+      const s02Title = document.getElementById("s02-title");
+      const s02CellSummary = document.getElementById("s02-cell-summary");
+      const s02BadgeRect = document.getElementById("s02-badge-rect");
+      const s02BadgeText = document.getElementById("s02-badge-text");
+      const tblHState = document.getElementById("tbl-h-state");
+      const tblVState = document.getElementById("tbl-v-state");
+      const s02TwelveNote = document.getElementById("s02-twelve-note");
+
+      // Controls
+      const vBtns = Array.from(document.querySelectorAll("[data-v-split]"));
+      const hBtns = Array.from(document.querySelectorAll("[data-h-split]"));
+      const toggleLabelsBtn = document.getElementById("toggle-labels");
+      const toggleOffsetBtn = document.getElementById("toggle-offset");
+      const btnZoom = document.getElementById("btn-zoom");
+      const btnCopy = document.getElementById("btn-copy");
+      const btnDownload = document.getElementById("btn-download");
+      const scrollWrap = document.getElementById("scroll-wrap");
+      const toastEl = document.getElementById("toast");
+
+      // Application State
+      const state = {
+        vSplit: 4,
+        hSplit: 8,
+        showLabels: true,
+        showOffset: false,
+        zoomActual: false
+      };
+
+      // Exact integer geometry for Section 01
+      const colStarts = [160, 292, 424, 556, 688, 820];
+      const colW = 120;
+      const rows = [
+        { y: 216, h: 96 },   // Header Row
+        { y: 324, h: 120 },  // Row 1
+        { y: 456, h: 120 },  // Row 2
+        { y: 588, h: 120 }   // Row 3
+      ];
+
+      function el(tag, attrs) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        return node;
+      }
+
+      function labelForSplit(n) {
+        return n === 0 ? "なし" : `${n}等分`;
+      }
+
+      // Vertical dashed wine-red line hierarchy
+      function getVLineStyle(i, count) {
+        const isHalf = (count % 2 === 0) && (i === count / 2);
+        const isQuarter = (count % 4 === 0) && (i % (count / 4) === 0);
+        const isThird = (count === 12) && (i === 4 || i === 8);
+
+        if (isHalf) {
+          return { stroke: "#961028", "stroke-width": 1.25, "stroke-dasharray": "6 3", opacity: 0.95 };
+        }
+        if (isQuarter) {
+          return { stroke: "#B51B32", "stroke-width": 0.9, "stroke-dasharray": "3 3", opacity: 0.78 };
+        }
+        if (isThird) {
+          return { stroke: "#A6142A", "stroke-width": 0.95, "stroke-dasharray": "6 2 1.5 2", opacity: 0.85 };
+        }
+        return { stroke: "#CC3A4B", "stroke-width": 0.6, "stroke-dasharray": "2 2.5", opacity: 0.55 };
+      }
+
+      // Horizontal solid warm-red line hierarchy
+      function getHLineStyle(i, count) {
+        const isHalf = (count % 2 === 0) && (i === count / 2);
+        const isQuarterOrThird =
+          (count % 4 === 0 && i % (count / 4) === 0) ||
+          (count === 12 && (i === 4 || i === 8));
+
+        if (isHalf) {
+          return { stroke: "#C92A2A", "stroke-width": 0.95, opacity: 0.85 };
+        }
+        if (isQuarterOrThird) {
+          return { stroke: "#C92A2A", "stroke-width": 0.7, opacity: 0.62 };
+        }
+        return { stroke: "#C92A2A", "stroke-width": 0.55, opacity: 0.42 };
+      }
+
+      function renderSection01() {
+        // Horizontal Baseline Grid
+        s01Baselines.innerHTML = "";
+        if (state.hSplit > 0) {
+          rows.forEach((row) => {
+            const step = row.h / state.hSplit;
+            for (let i = 1; i < state.hSplit; i++) {
+              const y = row.y + i * step;
+              const style = getHLineStyle(i, state.hSplit);
+              s01Baselines.appendChild(el("line", { x1: 160, y1: y, x2: 940, y2: y, ...style }));
+            }
+          });
+        }
+
+        // Vertical Sub-columns
+        s01Subcolumns.innerHTML = "";
+        if (state.vSplit > 0) {
+          rows.forEach((row) => {
+            colStarts.forEach((colX) => {
+              const step = colW / state.vSplit;
+              for (let i = 1; i < state.vSplit; i++) {
+                const x = colX + i * step;
+                const style = getVLineStyle(i, state.vSplit);
+                s01Subcolumns.appendChild(el("line", { x1: x, y1: row.y, x2: x, y2: row.y + row.h, ...style }));
+              }
+            });
+          });
+        }
+
+        // Offset Alignment Overlay
+        s01Offset.innerHTML = "";
+        s01Offset.style.display = state.showOffset ? "inline" : "none";
+        if (state.showOffset) {
+          const cards = [];
+          if (state.vSplit === 4 || state.vSplit === 0) {
+            cards.push({ x: 292 + 30, y: 344, w: 90, h: 72, badge: "+1/4", baseX: 292 });
+            cards.push({ x: 556 + 60, y: 476, w: 60, h: 72, badge: "+1/2", baseX: 556 });
+            cards.push({ x: 160 + 30, y: 608, w: 90, h: 64, badge: "3/4幅", baseX: 160 });
+          } else if (state.vSplit === 8) {
+            cards.push({ x: 292 + 15, y: 344, w: 105, h: 72, badge: "+1/8", baseX: 292 });
+            cards.push({ x: 556 + 45, y: 476, w: 75, h: 72, badge: "+3/8", baseX: 556 });
+            cards.push({ x: 160 + 30, y: 608, w: 90, h: 64, badge: "+1/4", baseX: 160 });
+          } else if (state.vSplit === 12) {
+            cards.push({ x: 292 + 40, y: 344, w: 80, h: 72, badge: "+1/3 (4/12)", baseX: 292 });
+            cards.push({ x: 556, y: 476, w: 80, h: 72, badge: "8/12 split", baseX: 556 });
+            cards.push({ x: 160 + 20, y: 608, w: 100, h: 64, badge: "+2/12", baseX: 160 });
+          }
+
+          cards.forEach((c) => {
+            if (c.x > c.baseX) {
+              s01Offset.appendChild(el("line", {
+                x1: c.baseX, y1: c.y + 10, x2: c.x, y2: c.y + 10,
+                stroke: "#141413", "stroke-width": 1.1, "stroke-dasharray": "2 2"
+              }));
+            }
+            s01Offset.appendChild(el("rect", {
+              x: c.x, y: c.y, width: c.w, height: c.h,
+              fill: "rgba(20, 20, 19, 0.09)", stroke: "#141413", "stroke-width": 1.5
+            }));
+            s01Offset.appendChild(el("circle", {
+              cx: c.x, cy: c.y + 10, r: 3.2,
+              fill: "#C92A2A", stroke: "#141413", "stroke-width": 0.9
+            }));
+            const bw = c.badge.length > 6 ? 64 : 42;
+            s01Offset.appendChild(el("rect", {
+              x: c.x + 6, y: c.y + c.h - 20, width: bw, height: 15, rx: 2, fill: "#961028"
+            }));
+            const t = el("text", {
+              x: c.x + 6 + bw / 2, y: c.y + c.h - 9.5,
+              class: "sg-font sg-num", fill: "#FFFFFF", "font-size": 8.5, "font-weight": 700, "text-anchor": "middle"
+            });
+            t.textContent = c.badge;
+            s01Offset.appendChild(t);
+          });
+        }
+
+        // Labels toggle
+        s01Labels.style.display = state.showLabels ? "inline" : "none";
+      }
+
+      function renderSection02Zoom() {
+        const x0 = 84, y0 = 842, size = 336;
+        s02ZoomH.innerHTML = "";
+        s02ZoomV.innerHTML = "";
+        s02ZoomTicks.innerHTML = "";
+
+        // Horizontal lines
+        if (state.hSplit > 0) {
+          const step = size / state.hSplit;
+          for (let i = 1; i < state.hSplit; i++) {
+            const y = y0 + i * step;
+            s02ZoomH.appendChild(el("line", { x1: x0, y1: y, x2: x0 + size, y2: y, ...getHLineStyle(i, state.hSplit) }));
+          }
+          // Left ticks
+          for (let i = 0; i <= state.hSplit; i++) {
+            const y = y0 + i * step;
+            s02ZoomTicks.appendChild(el("line", { x1: x0 - 5, y1: y, x2: x0, y2: y, stroke: "#C92A2A", "stroke-width": 0.9 }));
+            const showLabel = state.hSplit <= 8 || i === 0 || i === state.hSplit || i === 3 || i === 4 || i === 6 || i === 8 || i === 9;
+            if (showLabel) {
+              const txt = el("text", {
+                x: x0 - 8, y: y + 3.5, class: "sg-font sg-num", fill: "#52524D",
+                "font-size": 8.8, "text-anchor": "end"
+              });
+              if (i === 0) txt.textContent = "0";
+              else if (i === state.hSplit) txt.textContent = "1";
+              else txt.textContent = `${i}/${state.hSplit}`;
+              s02ZoomTicks.appendChild(txt);
+            }
+          }
+        }
+
+        // Vertical lines
+        if (state.vSplit > 0) {
+          const step = size / state.vSplit;
+          for (let i = 1; i < state.vSplit; i++) {
+            const x = x0 + i * step;
+            s02ZoomV.appendChild(el("line", { x1: x, y1: y0, x2: x, y2: y0 + size, ...getVLineStyle(i, state.vSplit) }));
+          }
+          // Top ticks
+          for (let i = 0; i <= state.vSplit; i++) {
+            const x = x0 + i * step;
+            s02ZoomTicks.appendChild(el("line", { x1: x, y1: y0 - 5, x2: x, y2: y0, stroke: "#961028", "stroke-width": 0.9 }));
+            let label = null;
+            if (i === 0) label = "0";
+            else if (i === state.vSplit) label = "1";
+            else if (state.vSplit === 12) {
+              if (i === 3) label = "1/4";
+              else if (i === 4) label = "1/3";
+              else if (i === 6) label = "1/2";
+              else if (i === 8) label = "2/3";
+              else if (i === 9) label = "3/4";
+            } else {
+              label = `${i}/${state.vSplit}`;
+            }
+            if (label) {
+              const isAxis = (i === state.vSplit / 2);
+              const txt = el("text", {
+                x, y: y0 - 8, class: "sg-font sg-num",
+                fill: isAxis ? "#961028" : "#52524D",
+                "font-size": 8.8, "font-weight": isAxis ? 800 : 500, "text-anchor": "middle"
+              });
+              txt.textContent = isAxis ? "1/2軸" : label;
+              s02ZoomTicks.appendChild(txt);
+            }
+          }
+        }
+      }
+
+      function renderSection02Compare() {
+        const x0 = 514, w = 408; // 408 divides cleanly by 4 (102), 8 (51), 12 (34)
+        const ay = 874, ah = 90;
+        const by = 1082, bh = 90;
+
+        s02CompareALines.innerHTML = "";
+        s02CompareABars.innerHTML = "";
+        s02CompareBCols.innerHTML = "";
+
+        const displayV = state.vSplit === 0 ? 4 : state.vSplit;
+        const step = w / displayV;
+
+        // Card A: Gutterless lines
+        for (let i = 1; i < displayV; i++) {
+          const x = x0 + i * step;
+          s02CompareALines.appendChild(el("line", {
+            x1: x, y1: ay, x2: x, y2: ay + ah,
+            ...(state.vSplit === 0 ? { stroke: "#CC3A4B", "stroke-width": 0.6, "stroke-dasharray": "2 3", opacity: 0.35 } : getVLineStyle(i, displayV))
+          }));
+        }
+
+        // Example staggered dark accent bars snapped to active axis
+        const start1 = displayV === 12 ? x0 + step * 4 : x0 + step;
+        const start2 = x0 + w / 2;
+        s02CompareABars.appendChild(el("rect", { x: x0, y: ay + 14, width: Math.max(48, step * 1.4), height: 12, fill: "#141413" }));
+        s02CompareABars.appendChild(el("rect", { x: start1, y: ay + 38, width: x0 + w - start1 - 12, height: 12, fill: "#961028" }));
+        s02CompareABars.appendChild(el("rect", { x: start2, y: ay + 62, width: w / 2 - 12, height: 12, fill: "#3A3A36" }));
+
+        // Card B: Sub-gutter boxes
+        const gap = displayV === 12 ? 4 : displayV === 8 ? 6 : 8;
+        const colWidth = (w - gap * (displayV - 1)) / displayV;
+        for (let i = 0; i < displayV; i++) {
+          const cx = x0 + i * (colWidth + gap);
+          s02CompareBCols.appendChild(el("rect", {
+            x: cx, y: by, width: colWidth, height: bh,
+            fill: "#FCE6E6", stroke: "#DFBABA", "stroke-width": 0.6
+          }));
+        }
+        // Subtle SG marker inside first gap
+        const sgText = el("text", {
+          x: x0 + colWidth + gap / 2, y: by + bh / 2 + 3,
+          class: "sg-font", fill: "#961028", "font-size": 7.5, "font-weight": 700, "text-anchor": "middle"
+        });
+        sgText.textContent = "SG";
+        s02CompareBCols.appendChild(sgText);
+      }
+
+      function updateTextAndMetrics() {
+        const vLabel = labelForSplit(state.vSplit);
+        const hLabel = labelForSplit(state.hSplit);
+        const cells = state.vSplit > 0 && state.hSplit > 0 ? state.vSplit * state.hSplit : 0;
+        const isSquare = state.vSplit > 0 && state.vSplit === state.hSplit;
+
+        const meshText = cells === 0
+          ? "メッシュなし（単方向ガイド）"
+          : isSquare
+            ? "Square / Graph Grid（正方形方眼）"
+            : "非正方形メッシュ";
+
+        statusMetrics.textContent =
+          `構成: 6 Columns × 4 Rows（Header + Row 1〜3） ｜ 縦: ${vLabel} ｜ 横: ${hLabel} ｜ 1マス分割数: ${cells > 0 ? `${cells}セル（${meshText}）` : meshText}`;
+
+        svgLiveSubtitle.textContent =
+          `6 Columns × 4 Rows（Header + Row 1〜3）｜ 縦サブカラム: ${vLabel} × 横ベースライン: ${hLabel}`;
+
+        s02Title.textContent =
+          `1モジュール拡大（縦 ${vLabel} × 横 ${hLabel}）とサブカラム運用`;
+
+        s02CellSummary.textContent = cells > 0 ? `分割セル数: ${cells}セル` : "分割セル数: —";
+
+        s02BadgeText.textContent = meshText;
+        if (isSquare) {
+          s02BadgeRect.setAttribute("fill", "#181817");
+          s02BadgeRect.setAttribute("stroke", "#181817");
+          s02BadgeText.setAttribute("fill", "#FFFFFF");
+        } else {
+          s02BadgeRect.setAttribute("fill", "#F2F2EE");
+          s02BadgeRect.setAttribute("stroke", "#D0CFC8");
+          s02BadgeText.setAttribute("fill", "#52524D");
+        }
+
+        tblHState.textContent = `縦リズム（Vertical Rhythm）を作る水平基準（現在: ${hLabel}）`;
+        tblVState.textContent = `カラム内の要素配置やずらし（Offset）の軸（現在: ${vLabel}）`;
+
+        const has12 = state.vSplit === 12 || state.hSplit === 12;
+        s02TwelveNote.setAttribute("opacity", has12 ? "1" : "0.65");
+      }
+
+      function renderAll() {
+        renderSection01();
+        renderSection02Zoom();
+        renderSection02Compare();
+        updateTextAndMetrics();
+      }
+
+      // Wire Segmented Controls
+      vBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.vSplit = Number(btn.getAttribute("data-v-split"));
+          vBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderAll();
+        });
+      });
+
+      hBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.hSplit = Number(btn.getAttribute("data-h-split"));
+          hBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderAll();
+        });
+      });
+
+      // Wire Toggles
+      toggleLabelsBtn.addEventListener("click", () => {
+        state.showLabels = !state.showLabels;
+        toggleLabelsBtn.setAttribute("aria-pressed", String(state.showLabels));
+        renderSection01();
+      });
+
+      toggleOffsetBtn.addEventListener("click", () => {
+        state.showOffset = !state.showOffset;
+        toggleOffsetBtn.setAttribute("aria-pressed", String(state.showOffset));
+        renderSection01();
+      });
+
+      // Zoom toggle
+      btnZoom.addEventListener("click", () => {
+        state.zoomActual = !state.zoomActual;
+        if (state.zoomActual) {
+          scrollWrap.classList.remove("zoom-fit");
+          scrollWrap.classList.add("zoom-actual");
+          btnZoom.textContent = "画面に合わせる";
+        } else {
+          scrollWrap.classList.remove("zoom-actual");
+          scrollWrap.classList.add("zoom-fit");
+          btnZoom.textContent = "拡大 100%";
+        }
+      });
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("opacity-0", "translate-y-2");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("opacity-100", "translate-y-0");
+          toastEl.classList.add("opacity-0", "translate-y-2");
+        }, 2200);
+      }
+
+      function serializeSvg() {
+        const clone = svg.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        clone.setAttribute("version", "1.1");
+        return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeString(clone);
+      }
+
+      btnCopy.addEventListener("click", () => {
+        try {
+          const xml = serializeSvg();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(xml).then(() => showToast("コピーしました")).catch(() => fallbackCopy(xml));
+          } else {
+            fallbackCopy(xml);
+          }
+        } catch (err) {
+          showToast("コピーに失敗しました");
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ok ? "コピーしました" : "コピーに失敗しました");
+      }
+
+      btnDownload.addEventListener("click", () => {
+        try {
+          const xml = serializeSvg();
+          const filename = `swiss-grid-anatomy-v${state.vSplit}-h${state.hSplit}.svg`;
+          const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`${filename} を保存しました`);
+        } catch (err) {
+          showToast("保存に失敗しました");
+        }
+      });
+
+      // Initial render (default: 縦4等分 × 横8等分)
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

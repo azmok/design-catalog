@@ -6,6 +6,8 @@
 
 [Design Strategy](design-strategy.md) の目的と5＋1を両領域に適用する。[採用版の要約](../human/gpt-design-principles.html) と [書き出し・進捗表示の例](../human/design-strategy.html) を参照。
 
+Swiss Grid の用語・視覚・分割方法は [Grid System / Atlas](../../design-systems/visual-design/swiss-design/foundations/README.md#grid-system--atlas) を参照する（あずま指定 2027-01-01）。
+
 新しいアプリ・HTML の書体・部品・影・レイアウト・配色・アイコンは、[あずまの既定](azuma-defaults.json) に従う。
 
 ## 0. 正本の優先順位
