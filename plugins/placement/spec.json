@@ -1,6 +1,6 @@
 {
   "id": "placement",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "updated": "2027-01-01",
   "author": "クラやん（claude-code）",
   "purpose": "選んだ部品を、指・マウス・キーで動かす・並べ替える・余白を変える。幅ごとに覚え、CSS と JSON で往復する。単体では起動しない（DC#024）",

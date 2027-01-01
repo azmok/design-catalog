@@ -31,6 +31,7 @@ PLUGIN_FILES = {
     'neu-relief-js': 'plugins/neu-kit/relief.js',
     'neu-tabs-css': 'plugins/neu-kit/tabs.css',
     'neu-tabs': 'plugins/neu-kit/tabs.js',
+    'atlas-grid': 'plugins/atlas-grid/atlas-grid.js',
     'placement-core': 'plugins/placement/placement-core.js',
     'placement': 'plugins/placement/placement.js',
     'placement-css': 'plugins/placement/placement.css',
@@ -76,7 +77,7 @@ PLUGIN_FILES = {
 DEFAULTS = ['neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json']
 # どのアプリの正本に、どのプラグインを埋めるか（この順に並んでいる前提はない）
 APPS = {
-    'apps/article-editor/index.html': ['neu', 'neu-tap-ring', 'mixed-type', 'zen-text', 'table-fit', 'placement-core', 'placement-css', 'placement'],
+    'apps/article-editor/index.html': ['neu', 'neu-tap-ring', 'mixed-type', 'zen-text', 'table-fit', 'atlas-grid', 'placement-core', 'placement-css', 'placement'],
     'apps/color-studio/index.html': ['neu', 'neu-parts', 'neu-kit', 'neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json', 'texture-kit', 'poster-kit', 'color-area', 'color-core', 'color-engine', 'color-distribution', 'form-kit', 'color-swiss-preview', 'color-swiss-sets', 'color-swiss-embed'],
     'apps/typography-studio/index.html': ['neu', 'neu-shadow', 'neu-parts', 'neu-kit', 'search-filter', 'picker-css', 'picker', 'typography-kit', *DEFAULTS],
     'templates/neu-swiss-app/index.html': ['neu', 'neu-palettes', 'neu-shadow', 'neu-parts', 'neu-kit', 'movable-panel-css', 'movable-panel', 'focus-view-css', 'focus-view', 'neu-tabs-css', 'neu-tabs', 'state-json-css', 'state-json', 'neu-soft', 'neu-soft-js', 'neu-relief', 'neu-relief-js', 'data-swiss-chosen'],

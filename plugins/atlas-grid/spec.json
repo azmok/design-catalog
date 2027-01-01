@@ -1,0 +1,21 @@
+{
+  "id": "atlas-grid",
+  "version": "1.0.0",
+  "updated": "2027-01-01",
+  "author": "クラやん（claude-code）",
+  "purpose": "Swiss Grid System Atlas の区画と線を計算し、SVG の文字列にする。画面に触らない。単体では起動しない（DC#026 Phase 1）",
+  "plugins": { "atlas-grid": "atlas-grid.js" },
+  "requires": [],
+  "globals": { "AtlasGrid": "layout・columns・rows・xLines・yLines・textLines・score・startOf・density・rank・svg" },
+  "unit": "ページの CSS px。丸めるのは描くときだけ",
+  "min_x_px": 8,
+  "tests": [
+    "node --test plugins/atlas-grid/test.mjs",
+    "scripts/test_atlas_grid.py（still・audit・moved・snap・saved・widths・export・before）",
+    "scripts/test_placement_webkit.py（WebKitGTK の短い検査）"
+  ],
+  "used_by": [
+    "apps/article-editor/index.html",
+    "apps/editorial-studio/index.html（記事エディターごと入る）"
+  ]
+}
