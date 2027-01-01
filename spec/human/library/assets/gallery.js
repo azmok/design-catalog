@@ -150,7 +150,8 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('button');if(!t
   if(t.classList.contains('gx-style')){const c=byId.get(t.closest('.gx-card').dataset.fn);choose(c,c.row.hidden);return}
   if(d.look!==undefined){const id=t.closest('.gx-card').dataset.fn,over={...S.now.over};delete temp[id];d.look?over[id]=d.look:delete over[id];change({over});return}
   if(d.fav){const k=d.fav.includes('/')?'favV':'favC',list=S.now[k];const next={[k]:list.includes(d.fav)?list.filter(v=>v!==d.fav):[...list,d.fav]};if(S.now.fav)refine(next);else{S.set(next);t.setAttribute('aria-pressed',String(next[k].includes(d.fav)))}return}
-  if(t.classList.contains('gx-shield')){const w=t.parentElement;wake(w);w.dataset.on='';$('iframe',w).focus();return}
+  if(t.classList.contains('gx-shield')){expand(t.parentElement);return}
+  if(t.classList.contains('gx-shut')){shrink();return}
   if(t.classList.contains('gx-navbtn')){const on=nav.toggleAttribute('data-open');t.setAttribute('aria-expanded',String(on));return}
   switch(d.act){case'edit':{const on=lib.toggleAttribute('data-edit');t.innerHTML=on?'Done':'Edit<span> Favorites</span>';t.setAttribute('aria-label',on?'Done editing favorites':'Edit Favorites');break}case'in':level(S.now.level+1);break;case'out':level(S.now.level-1);break;case'fav':refine({fav:S.now.fav?'':'1'});break;case'clear':query.value='';refine({...none});break;case'reset':{const s=S.now,keep={favC:s.favC,favV:s.favV};S.reset();change({...keep});break}}});
 document.addEventListener('change',e=>{const f=e.target;if(f.matches?.('[data-gx]')){const k=f.dataset.gx,v=f.dataset.value;if(S.now[k]===v)return;['style','coll','proj','fav','gaps'].includes(k)?refine({[k]:v}):change({[k]:v})}
@@ -158,11 +159,11 @@ document.addEventListener('change',e=>{const f=e.target;if(f.matches?.('[data-gx
 query.value=S.now.q;let typing;query.addEventListener('input',()=>{clearTimeout(typing);typing=setTimeout(()=>refine({q:query.value.slice(0,80).trim()}),120)});
 query.closest('search').addEventListener('keydown',e=>{if(e.key==='Escape'&&query.value){query.value='';refine({q:''})}});
 lib.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;const c=byId.get(e.target.closest('.gx-look,.gx-style')?.closest('.gx-card').dataset.fn);if(c&&!c.row.hidden){e.preventDefault();c.chip.focus({preventScroll:true});choose(c,false)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.hasAttribute('data-open')){nav.removeAttribute('data-open');$('.gx-navbtn').setAttribute('aria-expanded','false');$('.gx-navbtn').focus()}
+document.addEventListener('keydown',e=>{if(full){if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();shrink()}return}
+  if(e.key==='Escape'&&nav.hasAttribute('data-open')){nav.removeAttribute('data-open');$('.gx-navbtn').setAttribute('aria-expanded','false');$('.gx-navbtn').focus()}
   if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||e.target.closest?.('input,textarea,select,[contenteditable],[role=slider],.lib-panel,.pk-pop,dialog'))return;
   if(e.key==='+'||e.key==='=')level(S.now.level+1);else if(e.key==='-')level(S.now.level-1);else return;e.preventDefault()});
-document.addEventListener('pointerdown',e=>{if(nav.hasAttribute('data-open')&&!nav.contains(e.target)){nav.removeAttribute('data-open');$('.gx-navbtn').setAttribute('aria-expanded','false')}
-  for(const w of $$('.gx-window[data-on]'))if(!w.contains(e.target))delete w.dataset.on});
+document.addEventListener('pointerdown',e=>{if(nav.hasAttribute('data-open')&&!nav.contains(e.target)){nav.removeAttribute('data-open');$('.gx-navbtn').setAttribute('aria-expanded','false')}});
 /* ---- 見本を閉じ込める：送信・移動・入力の記憶は、ギャラリーの外に出さない */
 lib.addEventListener('submit',e=>{if(e.target.closest('.gx-stage')&&(e.submitter?.formMethod||e.target.method)!=='dialog')e.preventDefault()},true);
 lib.addEventListener('click',e=>{if(e.target.closest?.('.gx-stage a[href]'))e.preventDefault()},true);
@@ -188,6 +189,23 @@ const wake=w=>{const f=$('iframe[data-src]',w);if(!f)return;f.src=f.dataset.src;
   /* 絵や字の読み込みを待たずに、中身が来たらすぐ明るさを合わせる */
   let n=0;const wait=setInterval(()=>{tone(f);let d;try{d=f.contentDocument}catch{}if(++n>100||!d||d.URL!=='about:blank'&&d.readyState==='complete')clearInterval(wait)},60)};
 const io=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){wake(x.target);io.unobserve(x.target)}},{rootMargin:'300px 0px'});for(const w of $$('.gx-window'))io.observe(w);
+/* 実物のページを全画面で使う（あずま 2027-01-01）。枠を別の所へ動かすと中のページが読み直されるので、その場で画面いっぱいに広げる。
+   ブラウザの全画面（requestFullscreen）は iPhone で使えないことがあるので使わない。閉じるのは右上の × か Esc。中のページを触っている間の Esc は、中のページの物 */
+let full=null;const head=document.createElement('div');head.className='neu-app gx-fullbar';head.lang='en';head.dataset.focusSkip='';
+head.innerHTML='<p></p><button type="button" class="neu-btn gx-shut" aria-label="Close full screen" title="Close full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+const grow=(w,r,back)=>{const cut=[r.top,innerWidth-r.right,innerHeight-r.bottom,r.left].map(v=>Math.max(0,v)+'px').join(' '),k=[{clipPath:`inset(${cut} round 4px)`},{clipPath:'inset(0px round 0px)'}];
+  return w.animate(back?k.reverse():k,{duration:260,easing:'cubic-bezier(.2,.8,.25,1)',fill:back?'forwards':'none'})};
+function expand(w){if(full)return;wake(w);const r=w.getBoundingClientRect(),name=$('iframe',w).title,off=[];full={w,r,off,size:innerWidth+'x'+innerHeight};
+  $('p',head).textContent=name;w.prepend(head);w.dataset.full='';root.dataset.full='';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',name);
+  /* 後ろの物は、押せない・キーで行けない */
+  for(let e=w;e!==document.body;e=e.parentElement)for(const s of e.parentElement.children)if(s!==e&&!s.inert){s.inert=true;off.push(s)}
+  $('.gx-shut',head).focus({preventScroll:true});if(slides()){const a=grow(w,r);setTimeout(()=>a.cancel(),270)}}
+function shrink(){if(!full||full.shut)return;const {w,r,off,size}=full;full.shut=true;
+  const done=a=>{for(const k of ['role','aria-modal','aria-label','data-full'])w.removeAttribute(k);head.remove();delete root.dataset.full;for(const e of off)e.inert=false;full=null;a?.cancel();
+    /* 開いている間に向きが変わっても、元のカードを同じ高さに戻す */
+    scrollBy({top:w.getBoundingClientRect().top-r.top,behavior:'instant'});$('.gx-shield',w).focus({preventScroll:true});remember()};
+  /* 動きの終わりの知らせは、Safari 系で遅れることがある。時間で閉じる */
+  if(slides()&&size===innerWidth+'x'+innerHeight){const a=grow(w,r,true);setTimeout(()=>done(a),270)}else done()}
 /* 彫った字のフィルターは、見本の明るさの色で塗った写しを使う（元は relief.js） */
 let copies;function relief(){if(!window.NeuRelief)return;NeuRelief.refresh(lib);
   if(!copies){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','gx-scope');s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0';copies=s.appendChild(document.createElementNS(s.namespaceURI,'defs'));document.body.append(s)}
@@ -204,7 +222,7 @@ const STEP=1.28;let pinch=null,quiet=0;
 const spread=t=>[Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
 const zoomed=()=>{root.toggleAttribute('data-zoomed',(window.visualViewport?.scale||1)>1.01)};window.visualViewport?.addEventListener('resize',zoomed);
 function start(e){if(pinch){if(e.touches.length>2)stop(true);return}
-  if(e.touches.length!==2||!e.cancelable||S.now.pinch==='off'||root.hasAttribute('data-zoomed')||[...e.touches].some(t=>!lib.contains(t.target)||t.target.closest?.('input,textarea,select,[role=slider],[contenteditable]')))return;
+  if(full||e.touches.length!==2||!e.cancelable||S.now.pinch==='off'||root.hasAttribute('data-zoomed')||[...e.touches].some(t=>!lib.contains(t.target)||t.target.closest?.('input,textarea,select,[role=slider],[contenteditable]')))return;
   e.preventDefault();const [d,x,y]=spread(e.touches);pinch={base:d,last:[d,x,y],was:{level:S.now.level,cat:S.now.cat,back:S.now.back},a:grab(x,y),frame:0};
   addEventListener('touchmove',move,{passive:false});addEventListener('touchend',end);addEventListener('touchcancel',cancel)}
 function move(e){if(!pinch)return;if(e.cancelable)e.preventDefault();if(e.touches.length<2)return;pinch.last=spread(e.touches);pinch.frame||=requestAnimationFrame(step)}
@@ -218,7 +236,7 @@ lib.addEventListener('click',e=>{if(performance.now()<quiet){e.preventDefault();
 addEventListener('orientationchange',()=>stop(true));
 /* トラックパッドのつまみは Ctrl つきの wheel で来る。Ctrl キーを本当に押しているときは、ブラウザの拡大に任せる */
 let ctrl=false,sum=0,rest;addEventListener('keydown',e=>{if(e.key==='Control')ctrl=true},true);addEventListener('keyup',e=>{if(e.key==='Control')ctrl=false},true);addEventListener('blur',()=>{ctrl=false});
-const wheel=e=>{if(!e.ctrlKey||ctrl||S.now.pinch==='off')return;e.preventDefault();clearTimeout(rest);rest=setTimeout(()=>{sum=0},250);sum+=e.deltaY;if(Math.abs(sum)<25)return;const to=S.now.level+(sum<0?1:-1);sum=0;level(to,grab(e.clientX,e.clientY))};
+const wheel=e=>{if(full||!e.ctrlKey||ctrl||S.now.pinch==='off')return;e.preventDefault();clearTimeout(rest);rest=setTimeout(()=>{sum=0},250);sum+=e.deltaY;if(Math.abs(sum)<25)return;const to=S.now.level+(sum<0?1:-1);sum=0;level(to,grab(e.clientX,e.clientY))};
 for(const g of [grid,tiles])g.addEventListener('wheel',wheel,{passive:false});
 /* Mac の Safari のトラックパッド。指で触る端末は上の touch で受ける */
 if('ongesturestart' in window&&!navigator.maxTouchPoints){let g=null;for(const b of [grid,tiles]){b.addEventListener('gesturestart',e=>{if(S.now.pinch==='off')return;e.preventDefault();g={base:1,a:grab(e.clientX,e.clientY)}});

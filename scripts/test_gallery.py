@@ -559,6 +559,7 @@ def works(b, size):
     t.p.wait_for_timeout(600)
     t.press(w + ' .gx-shield')
     t.ok('実物のページが使えない', t.js("q=>getComputedStyle(document.querySelector(q)).display", w + ' .gx-shield') == 'none')
+    t.press('.gx-shut')
     # キーボード：+ −、並べ方、見本。フォーカスは失わない・見える
     t.js("()=>{scrollTo(0,0);document.activeElement.blur()}")
     t.p.keyboard.press('+')
@@ -599,6 +600,72 @@ def works(b, size):
     y = t.js("()=>document.querySelector('#sec-overlay').getBoundingClientRect().top")
     t.ok('目次で節へ着かない', 0 <= y <= 200, round(y))
     return t.close()
+
+
+FULL = """q=>{const w=document.querySelector(q),f=w.querySelector('iframe'),x=w.querySelector('.gx-shut'),r=w.getBoundingClientRect(),i=f.getBoundingClientRect(),b=x.getBoundingClientRect(),hit=(a,c)=>document.elementFromPoint(a,c);
+ return {fill:[r.left,r.top,r.right-innerWidth,r.bottom-innerHeight].every(v=>Math.abs(v)<1),frame:i.width>=innerWidth-1&&i.height>innerHeight*.75,corner:innerWidth-b.right<=24&&b.top<=24,size:Math.min(b.width,b.height)>=44,press:x.contains(hit(b.left+b.width/2,b.top+b.height/2)),
+  use:hit(innerWidth/2,innerHeight/2)===f&&hit(12,innerHeight-12)===f,clear:b.bottom<=i.top+.5,focus:document.activeElement===x,behind:!!document.querySelector('.gx-bar').closest('[inert]')}}"""
+
+
+def full(b, size):
+    """実物のページ（Interact）：全部が画面いっぱいに開き、右上の × か Esc で元の場所へ戻る。中のページは読み直さない"""
+    bad = []
+    for reduced in ('reduce', 'no-preference'):
+        t = Tab(b, size, reduced=reduced)
+        t.ctx.set_default_timeout(60000)  # 凹凸の作り方のページは、画面を描くだけで10秒かかる端末がある
+        shown = lambda on: t.p.wait_for_function("on=>'full' in document.documentElement.dataset===on&&![...document.querySelectorAll('.gx-window')].some(w=>w.getAnimations().length)", arg=on)
+        where = "q=>[Math.round(document.querySelector(q).getBoundingClientRect().top),Math.round(scrollY)]"
+        keys = t.js("()=>[...document.querySelectorAll('.gx-card .gx-window')].filter(w=>w.offsetParent).map(w=>w.closest('[data-v]').dataset.v)")
+        t.ok('実物のページが少ない', len(keys) > 10, len(keys))
+        for n, k in enumerate(keys if reduced == 'reduce' else keys[:2]):
+            w = f'[data-v="{k}"] .gx-window'
+            t.js("q=>document.querySelector(q+' .gx-shield').scrollIntoView({block:'center'})", w)
+            t.p.wait_for_timeout(120)
+            was = t.js(where, w)
+            t.press(w + ' .gx-shield')
+            shown(True)
+            see = t.js(FULL, w)
+            t.ok(f'{k}：全画面になっていない', all(see.values()), see)
+            if n % 2:
+                t.p.keyboard.press('Escape')
+            else:
+                t.press('.gx-shut')
+            shown(False)
+            now = t.js(where, w)
+            t.ok(f'{k}：閉じると、元の場所に戻らない', all(abs(x - y) <= 1 for x, y in zip(was, now)), [was, now])
+            left = t.js("q=>[document.querySelectorAll('[data-full],.gx-fullbar,[aria-modal]').length,!!document.querySelector('.gx-bar').closest('[inert]'),document.activeElement===document.querySelector(q+' .gx-shield')]", w)
+            t.ok(f'{k}：閉じたあとに、残り物がある', left == [0, False, True], left)
+        # 中を触れる。閉じて開き直しても、中のページは読み直さない
+        w = '[data-v="forms-abstract/other/favorites"] .gx-window'
+        t.js("q=>document.querySelector(q+' .gx-shield').scrollIntoView({block:'center'})", w)
+        inner = t.p.locator(w + ' iframe').element_handle().content_frame()
+        inner.wait_for_load_state()
+        t.press(w + ' .gx-shield')
+        shown(True)
+        x = inner.locator('button', has_text='swiss').first
+        was = x.evaluate("e=>getComputedStyle(e).backgroundColor")
+        x.tap() if t.touch else x.click()
+        t.ok('中のページのボタンが効かない', x.evaluate("e=>{window.kept=1;return getComputedStyle(e).backgroundColor}") != was)
+        t.p.keyboard.press('Escape')
+        t.p.wait_for_timeout(400)
+        t.ok('中を触っている間の Esc で閉じる', t.js("()=>'full' in document.documentElement.dataset"))
+        t.press('.gx-shut')
+        shown(False)
+        t.press(w + ' .gx-shield')
+        shown(True)
+        t.ok('開き直すと、中のページが読み直される', inner.evaluate("()=>window.kept") == 1)
+        # 開いたまま向きを変えて閉じても、カードは見える。後ろの段は変わらない
+        level = t.js("()=>GalleryState.now.level")
+        t.p.set_viewport_size(dict(width=size[1], height=size[0]))
+        t.p.wait_for_timeout(250)
+        t.p.focus('.gx-shut')
+        t.p.keyboard.press('-')
+        t.press('.gx-shut')
+        shown(False)
+        seen = t.js("q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.bottom>0&&r.top<innerHeight,GalleryState.now.level]}", w)
+        t.ok('向きを変えて閉じると、カードが見えないか、段が変わる', seen == [True, level], seen)
+        bad += t.close()
+    return bad
 
 
 # ---------- DC#023：英語・0段・見た目の選択・星・使う場面
@@ -1014,7 +1081,7 @@ def wheel(b, size):
 def main():
     bad, extra, slow = static(), [], []
     if '--static' not in sys.argv:
-        jobs = [(layout, s, d, v) for s in SIZES for d in (False, True) for v in ('sections', 'categories', 'all')] + [(f, s) for s in (SIZES[0], SIZES[3]) for f in (counts, looks, stars, works, english, groups, zoom, compact, context)] + [(f, s) for s in (SIZES[1], SIZES[2]) for f in (zoom, compact, context)] + [(f, (360, 740)) for f in (english, compact)] + [(panels, s) for s in ((360, 740), *SIZES)] + [(themes, SIZES[1], d) for d in (False, True)] + [(same, SIZES[0]), (same, SIZES[3]), (works, SIZES[1]), (links, SIZES[0]), (links, SIZES[3])]
+        jobs = [(layout, s, d, v) for s in SIZES for d in (False, True) for v in ('sections', 'categories', 'all')] + [(f, s) for s in (SIZES[0], SIZES[3]) for f in (counts, looks, stars, works, english, groups, zoom, compact, context)] + [(f, s) for s in (SIZES[1], SIZES[2]) for f in (zoom, compact, context)] + [(f, (360, 740)) for f in (english, compact)] + [(f, s) for f in (panels, full) for s in ((360, 740), *SIZES)] + [(themes, SIZES[1], d) for d in (False, True)] + [(same, SIZES[0]), (same, SIZES[3]), (works, SIZES[1]), (links, SIZES[0]), (links, SIZES[3])]
         jobs += [(pinch, s) for s in ((390, 844), (820, 1180), (1180, 820))] if ENGINE == 'chromium' else []
         only = [a[7:] for a in sys.argv if a.startswith('--only=')]
         jobs = [j for j in jobs if not only or j[0].__name__ in only]
