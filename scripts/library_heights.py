@@ -56,19 +56,19 @@ def one(job):
 SIDE = [[901, 1024, 1100], [1101, 1180, 1240], [1260, 1366, 1440, 1920]]
 MEASURE = """async([embed,start,vcs])=>{
 const S=GalleryState,out={},wait=()=>new Promise(r=>setTimeout(r,70)),px=getComputedStyle(document.querySelector('main.lib-art')),B=parseFloat(px.getPropertyValue('--B'));
-const zoom={4:1.25,5:1.6},over=[];
+const zoom={4:1.25,5:1.25},over=[];
 for(const level of [1,2,3,4,5])for(let round=0;round<4;round++){
   const pick={};for(const c of Gallery.cards)pick[c.id]=(c.ex[round]||c.ex[0]).style;
-  S.now.level=level;S.now.over=pick;S.now.view=round===3?'categories':'all';S.show();Gallery.apply();
+  S.now.level=level;S.now.over=pick;S.now.view=round===3?'categories':'all';S.show();Gallery.apply();Gallery.unfold(level>2&&round<3);
   const boxes=[...document.querySelectorAll('.gx-card:not([hidden]),.gx-tile:not([hidden])')].filter(e=>e.offsetParent);
   for(const e of boxes){const k=e.dataset.k,ex=e.querySelector('.gx-ex:not([hidden])'),st=getComputedStyle(ex),w=ex.clientWidth-parseFloat(st.paddingLeft)*2,g=parseFloat(st.columnGap),window_=!!ex.querySelector('.gx-window'),min=(+e.dataset.min||250)*(zoom[level]||1);
-    if(start||!vcs[k])vcs[k]=window_||level===1||e.matches('.gx-tile')?1:Math.max(1,Math.min(12,ex.querySelectorAll('.gx-v').length,Math.floor((w+g)/(min+g))));e.style.setProperty('--vc',vcs[k])}
+    if(start||!vcs[k])vcs[k]=window_||level===1||e.dataset.lv==='5'||e.matches('.gx-tile')?1:Math.max(1,Math.min(12,ex.querySelectorAll('.gx-v').length,Math.floor((w+g)/(min+g))));e.style.setProperty('--vc',vcs[k])}
   await wait();
   for(const e of boxes){const k=e.dataset.k,ex=e.querySelector('.gx-ex:not([hidden])');let h=2*B;
-    if(ex.querySelector('.gx-window'))h=embed[level-1]*B;
-    else for(const t of ex.querySelectorAll('.gx-v:not([hidden]):not(.gx-none) .gx-stage')){const f=t.querySelector('.gx-native');
+    if(ex.querySelector('.gx-window'))h=embed[Math.min(level,embed.length)-1]*B;
+    else for(const t of ex.querySelectorAll('.gx-v:not([hidden]):not(.gx-none) .gx-stage')){if(t.offsetParent===null||e.dataset.lv==='5'&&!t.matches('.gx-ctx'))continue;const f=t.querySelector('.gx-native');
       h=Math.max(h,f?(f.contentDocument.documentElement.getBoundingClientRect().height+2)*(zoom[level]||1):t.getBoundingClientRect().height+(t.querySelector('code,kbd,samp,var,sub,sup,em')?B*.3:0));
-      const r=t.getBoundingClientRect(),z=zoom[level]||1;for(const q of f?[]:t.querySelectorAll('*')){const b=q.getBoundingClientRect();if(b.width&&b.right>r.right+3*z&&!q.closest('svg,.tbl,pre,dialog,[data-table-fit]')){over.push(k+' '+q.localName+' +'+Math.round(b.right-r.right));break}}}
+      const r=t.getBoundingClientRect(),z=t.matches('.gx-ctx')?1:zoom[level]||1;for(const q of f?[]:t.querySelectorAll('*')){const b=q.getBoundingClientRect();if(b.width&&b.right>r.right+3*z&&!q.closest('svg,.tbl,pre,dialog,[data-table-fit]')){over.push(k+' '+q.localName+' +'+Math.round(b.right-r.right));break}}}
     const look=e.querySelector('.gx-look'),lh=look&&look.offsetParent?Math.max(...[...look.children].map(c=>c.getBoundingClientRect().height)):0;
     out[k]=[Math.max(2,Math.ceil((h-.3)/B)),vcs[k],lh?Math.ceil(lh/B):0]}}
 return[out,vcs,over]}"""
