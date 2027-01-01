@@ -1114,6 +1114,11 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
         <p class="msg" id="xmsg"></p>
         <pre class="code" id="code" tabindex="0" aria-label="書き出したCSS"></pre>
       </details>
+      <details class="grp"><summary>JSON を読み込む / Import</summary>
+        <textarea class="tin mono" id="im-text" rows="4" spellcheck="false" placeholder="書き出した JSON を貼る" aria-label="書き出した JSON" style="width:100%;height:auto;min-height:72px;padding:6px 8px;resize:vertical"></textarea>
+        <div class="seg" style="gap:6px;margin-top:6px"><button class="sb" id="im-file">ファイルから</button><button class="sb" id="im-check">確かめる</button><button class="sb pri" id="im-go" disabled>読み込む</button></div><input type="file" id="im-in" accept=".json,application/json" hidden>
+        <p class="msg" id="im-msg" role="status" style="white-space:pre-line"></p>
+      </details>
     </div>
 
     <div class="pn" data-p="hist">
@@ -1308,6 +1313,252 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
 #gd .rh-layers svg{flex:none;width:22px;height:16px;fill:var(--tone);stroke:none}
 </style>
 <style>.fontbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fontbar select{flex:1 1 15em}.fontbar button{flex:none;white-space:nowrap}.gf-dialog{width:min(850px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--button,var(--gr)),0 20px 80px #0004;line-height:1.5}.gf-head,.gf-line,.gf-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}.gf-head h2{font-size:30px;margin:4px 0 12px}.gf-head small,.gf-line{font-size:12px;color:var(--mute)}.gf-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:8px 0}.gf-dialog label{display:grid;gap:4px;font-size:12px}.gf-dialog input:not([type=checkbox]),.gf-dialog select,.gf-dialog button{min-height:42px;background:var(--bg);color:var(--ink);border:1px solid var(--hair);padding:6px 8px;font:inherit}.gf-dialog button:disabled{opacity:.5}.gf-dialog button.pri,.gf-dialog button[aria-pressed=true]{background:var(--button,var(--gr));color:var(--on-button,var(--bg))}.gf-dialog #gf-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:240px;overflow:auto;margin:8px 0 16px}.gf-dialog .gf-item{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}.gf-item small{font-size:10px}.gf-selected{border-top:1px solid var(--hair);padding-top:12px;display:grid;gap:8px}.gf-selected h3{margin:0}.gf-preview{background:var(--soft);color:var(--on-soft,var(--ink));padding:16px;font-size:clamp(23px,4vw,38px);line-height:1.3;min-height:105px}.gf-dialog #gf-weights{display:flex;flex-wrap:wrap;gap:6px}.gf-dialog #gf-weights label{display:flex;align-items:center;min-height:38px;padding:4px 8px;border:1px solid var(--hair);border-radius:4px}.gf-dialog input[type=checkbox]{accent-color:var(--button,var(--gr))}.gf-dialog #gf-status{font-size:13px;margin:0;min-height:20px}.gf-dialog details{font-size:12px;margin-top:14px}.gf-dialog a{color:var(--gr)}.gf-loaded{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}@media(max-width:580px){.gf-filters{grid-template-columns:1fr 1fr}.gf-dialog #gf-list{grid-template-columns:1fr}.gf-dialog{padding:12px}}</style>
+<script data-plugin="placement-core">/*<plugin:placement-core>*/
+/* Placement Core v1.0.0 — 配置のデータと計算（画面を持たない）。クラやん（claude-code）2027-01-01・DC#024
+   何の仕組みか：部品をどれだけずらしたか（offsets）と、どの順に並べるか（orders）を、画面幅ごとに JSON で持つ。
+   ここは入力も画面も知らない。アプリ固有のセレクタ・グローバル変数は読まない。契約は README.md と spec.json。 */
+(function(root){'use strict';
+const VERSION='1.0.0',FORMAT=1,ATTR='data-edit-id';
+/* 幅の区分。CSS と JS で同じ条件を使い、700.5px のような小数の幅にも隙間を作らない */
+const WIDTHS={phone:'(width <= 700px)',tablet:'(700px < width <= 1100px)',desktop:'(width > 1100px)'};
+const widthOf=w=>w<=700?'phone':w<=1100?'tablet':'desktop';
+const LIMIT=20000;
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const ID=/^[a-z][a-z0-9]*(-[a-z0-9]+)+$/i,HASH=/^[0-9a-f]{64}$/,TAG=/^[a-z][a-z0-9-]*$/;
+const sel=id=>'['+ATTR+'="'+id+'"]';
+const round=v=>Math.round(v*100)/100||0;
+const copy=o=>JSON.parse(JSON.stringify(o));
+
+/* SHA-256。crypto.subtle は非同期で、読み込みの途中で使えないので持つ */
+const K=[],H0=[];
+{let n=2;const frac=x=>(x-Math.floor(x))*0x100000000|0,prime=p=>{for(let i=2;i*i<=p;i++)if(p%i===0)return false;return true};
+ while(K.length<64){if(prime(n)){if(H0.length<8)H0.push(frac(Math.sqrt(n)));K.push(frac(Math.cbrt(n)))}n++}}
+function sha256(text){
+  const b=new TextEncoder().encode(text),n=b.length,len=((n+8>>6)+1)*64,d=new DataView(new ArrayBuffer(len)),h=H0.slice(),w=new Int32Array(64);
+  for(let i=0;i<n;i++)d.setUint8(i,b[i]);
+  d.setUint8(n,128);d.setUint32(len-8,Math.floor(n/0x20000000));d.setUint32(len-4,n<<3);
+  const r=(x,k)=>x>>>k|x<<32-k;
+  for(let o=0;o<len;o+=64){
+    for(let i=0;i<16;i++)w[i]=d.getInt32(o+i*4);
+    for(let i=16;i<64;i++){const a=w[i-15],c=w[i-2];w[i]=w[i-16]+(r(a,7)^r(a,18)^a>>>3)+w[i-7]+(r(c,17)^r(c,19)^c>>>10)|0}
+    let [A,B,C,D,E,F,G,I]=h;
+    for(let i=0;i<64;i++){
+      const t=I+(r(E,6)^r(E,11)^r(E,25))+(E&F^~E&G)+K[i]+w[i]|0,u=(r(A,2)^r(A,13)^r(A,22))+(A&B^A&C^B&C)|0;
+      I=G;G=F;F=E;E=D+t|0;D=C;C=B;B=A;A=t+u|0;
+    }
+    [A,B,C,D,E,F,G,I].forEach((v,i)=>h[i]=h[i]+v|0);
+  }
+  return h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('');
+}
+
+/* ---------- 部品の同定 ----------
+   原文の木を1回たどり、要素ごとに「どこに（root と path）・何が（tag と指紋）」を控える。指紋は構造・属性・文字から作る。
+   style・class・data-*・aria の状態など、画面が後から足す物は入れない。skip＝数えない要素、opaque＝中を見ない要素、attr＝その属性を使うか */
+const UNSTABLE=/^(style|class|data-.*|open|hidden|inert|tabindex|contenteditable|value|checked|selected|aria-(current|selected|expanded|pressed|hidden))$/;
+function index(el,name,o={}){
+  const byPath=new Map(),byEl=new Map(),count=new Map();
+  const walk=(e,path,parent)=>{
+    const rec={el:e,root:name,path,tag:e.localName,parent,kids:[]};
+    byPath.set(path.join('.'),rec);byEl.set(e,rec);
+    const attrs=[...e.attributes].filter(a=>!UNSTABLE.test(a.name)&&(!o.attr||o.attr(e,a.name))).map(a=>a.name+'='+a.value).sort(),parts=[];
+    if(!o.opaque||!o.opaque(e)){
+      let i=0;
+      for(const n of e.childNodes){
+        if(n.nodeType===3){const t=n.data.replace(/\s+/g,' ');if(t.trim())parts.push('t'+t.trim())}
+        else if(n.nodeType===1&&!(o.skip&&o.skip(n))){const k=walk(n,[...path,i++],rec);rec.kids.push(k);parts.push('e'+k.hash)}
+      }
+    }
+    rec.hash=sha256(JSON.stringify([rec.tag,attrs,parts]));
+    const key=rec.tag+rec.hash;count.set(key,(count.get(key)||0)+1);
+    return rec;
+  };
+  const top=walk(el,[],null);
+  return {name,top,hash:top.hash,byPath,byEl,count:r=>count.get(r.tag+r.hash)||0};
+}
+const idFor=rec=>rec.root+'-'+(rec.path.length?rec.path.join('-'):'root');
+/* 保存する1件。n・up・upN は、原文が変わったときに「同じ物だ」と言い切れるかを見るための手がかり。
+   source は、その root の指紋が文書の sourceHash と違うとき（表紙・フッターなど）だけ付ける */
+function describe(ix,rec,sourceHash){
+  const d={root:rec.root,path:rec.path.slice(),tag:rec.tag,hash:rec.hash,n:ix.count(rec)};
+  if(rec.parent){d.up=rec.parent.hash;d.upN=ix.count(rec.parent)}
+  if(ix.hash!==sourceHash)d.source=ix.hash;
+  return d;
+}
+/* 保存した ID を、いまの原文の要素へ結び直す。indexes は root の名前 → index() の結果。
+   原文の指紋が保存したときと同じなら位置を信じる。違うときは「その指紋の要素が、前も今も1つだけ」のときだけ結び、
+   言い切れない物は推測せず保留（held）にする */
+function resolve(p,indexes){
+  const nodes=new Map(),held=[],hold=(id,reason)=>held.push({id,reason,node:p.nodes[id]});
+  const taken=new Map();
+  for(const [id,d] of Object.entries(p.nodes||{})){
+    const ix=indexes[d.root];if(!ix){hold(id,'missing');continue}
+    const rec=ix.byPath.get(d.path.join('.'));if(!rec){hold(id,'missing');continue}
+    if(!d.path.length){nodes.set(id,rec);continue}   /* root 自身は文書 ID で決まる */
+    if(rec.tag!==d.tag||rec.hash!==d.hash){hold(id,'changed');continue}
+    const same=(d.source||p.sourceHash)===ix.hash;
+    const unique=d.n===1&&ix.count(rec)===1,inside=d.upN===1&&rec.parent&&rec.parent.hash===d.up&&ix.count(rec.parent)===1;
+    if(!same&&!unique&&!inside){hold(id,'ambiguous');continue}
+    if(taken.has(rec)){hold(id,'ambiguous');continue}
+    taken.set(rec,id);nodes.set(id,rec);
+  }
+  /* 並べ替えは、親と全部の兄弟がそろったときだけ使う */
+  const orders={};
+  for(const [w,v] of Object.entries(p.widths||{}))for(const [pid,list] of Object.entries(v.orders||{})){
+    const up=nodes.get(pid),kids=up&&list.map(id=>nodes.get(id));
+    const ok=up&&kids.every(k=>k&&k.parent===up)&&new Set(kids).size===up.kids.length;
+    if(ok)(orders[w]??={})[pid]=list.slice();
+    else held.push({id:pid,reason:'order',width:w,node:p.nodes[pid]});
+  }
+  return {nodes,held,orders};
+}
+
+/* ---------- データ ---------- */
+const empty=(documentId,sourceHash)=>({version:FORMAT,documentId,sourceHash,nodes:{},widths:{}});
+const isEmpty=p=>!p||!Object.values(p.widths||{}).some(v=>Object.keys(v.offsets||{}).length||Object.keys(v.orders||{}).length);
+/* 並びをそろえ、使っていない物を落とした写し。keep は、ほかの保存（要素の編集など）が指している ID */
+function serialize(p,keep=[]){
+  const out={version:FORMAT,documentId:p.documentId,sourceHash:p.sourceHash,nodes:{},widths:{}},use=new Set(keep);
+  for(const w of Object.keys(WIDTHS)){
+    const v=(p.widths||{})[w];if(!v)continue;const offsets={},orders={};
+    for(const id of Object.keys(v.offsets||{}).sort()){const {x,y}=v.offsets[id];if(round(x)||round(y)){offsets[id]={x:round(x),y:round(y)};use.add(id)}}
+    for(const id of Object.keys(v.orders||{}).sort()){orders[id]=v.orders[id].slice();use.add(id);orders[id].forEach(k=>use.add(k))}
+    const o={};if(Object.keys(offsets).length)o.offsets=offsets;if(Object.keys(orders).length)o.orders=orders;if(Object.keys(o).length)out.widths[w]=o;
+  }
+  for(const id of [...use].sort())if(own(p.nodes,id))out.nodes[id]=copy(p.nodes[id]);
+  if(p.held&&(Object.keys(p.held.rules||{}).length||Object.keys(p.held.ov||{}).length))out.held=copy(p.held);
+  return out;
+}
+/* 読み込む前の検査。1つでも合わなければ全部断る（一部だけ入れない）。documentId を渡すと、違う文書も断る */
+function validate(p,o={}){
+  const errors=[],bad=m=>{if(errors.length<20)errors.push(m)};
+  if(!isObj(p))return {ok:false,errors:['placement がオブジェクトではない']};
+  if(p.version!==FORMAT)return {ok:false,errors:['知らない版：'+String(p.version).slice(0,20)]};
+  if(typeof p.documentId!=='string'||!p.documentId||p.documentId.length>200)bad('documentId が無い');
+  else if(o.documentId!=null&&p.documentId!==o.documentId)bad('別の文書の配置：'+p.documentId.slice(0,60));
+  if(!HASH.test(p.sourceHash))bad('sourceHash の形が違う');
+  if(!isObj(p.nodes))bad('nodes が無い');
+  if(!isObj(p.widths))bad('widths が無い');
+  for(const k of Object.keys(p))if(!['version','documentId','sourceHash','nodes','widths','held'].includes(k))bad('知らない項目：'+k.slice(0,40));
+  if(errors.length)return {ok:false,errors};
+  const at=new Map();
+  for(const [id,d] of Object.entries(p.nodes)){
+    if(!ID.test(id)||id.length>120){bad('部品の ID の形が違う：'+id.slice(0,40));continue}
+    if(!isObj(d)||typeof d.root!=='string'||!/^[a-z]+$/.test(d.root)||!Array.isArray(d.path)||d.path.length>64||!d.path.every(n=>Number.isInteger(n)&&n>=0)||!TAG.test(d.tag)||!HASH.test(d.hash)){bad('部品の記録の形が違う：'+id);continue}
+    if(o.roots&&!o.roots.includes(d.root)){bad('知らない場所：'+d.root);continue}
+    if(d.source!==undefined&&!HASH.test(d.source)||d.up!==undefined&&!HASH.test(d.up)||['n','upN'].some(k=>d[k]!==undefined&&!(Number.isInteger(d[k])&&d[k]>0))||d.sel!==undefined&&(typeof d.sel!=='string'||d.sel.length>600||/[{};<]/.test(d.sel))){bad('部品の記録の形が違う：'+id);continue}
+    const key=(d.source||p.sourceHash)+d.root+d.path.join('.');
+    if(at.has(key))bad('同じ場所を2つの ID が指す：'+at.get(key)+'・'+id);at.set(key,id);
+  }
+  for(const [w,v] of Object.entries(p.widths)){
+    if(!own(WIDTHS,w)){bad('知らない幅：'+w.slice(0,20));continue}
+    if(!isObj(v)||v.offsets!==undefined&&!isObj(v.offsets)||v.orders!==undefined&&!isObj(v.orders)){bad(w+' の形が違う');continue}
+    for(const k of Object.keys(v))if(k!=='offsets'&&k!=='orders')bad('知らない項目：'+w+'.'+k.slice(0,20));
+    for(const [id,q] of Object.entries(v.offsets||{})){
+      if(!own(p.nodes,id))bad('nodes に無い部品：'+id.slice(0,40));
+      if(!isObj(q)||!['x','y'].every(k=>typeof q[k]==='number'&&Number.isFinite(q[k])&&Math.abs(q[k])<=LIMIT))bad('ずらす量が数ではない：'+id.slice(0,40));
+    }
+    for(const [pid,list] of Object.entries(v.orders||{})){
+      if(!own(p.nodes,pid)){bad('nodes に無い親：'+pid.slice(0,40));continue}
+      if(!Array.isArray(list)||list.length<2||!list.every(id=>typeof id==='string'&&own(p.nodes,id))){bad('並びの中に知らない部品：'+pid);continue}
+      if(new Set(list).size!==list.length){bad('並びに同じ部品が2回：'+pid);continue}
+      const up=p.nodes[pid],kids=list.map(id=>p.nodes[id]);if(!isObj(up)||!Array.isArray(up.path)||!kids.every(k=>isObj(k)&&Array.isArray(k.path)))continue;
+      if(!kids.every(k=>k.root===up.root&&k.path.length===up.path.length+1&&k.path.slice(0,-1).join('.')===up.path.join('.'))){bad('親子が合わない並び：'+pid);continue}
+      if(new Set(kids.map(k=>k.source||'')).size===1&&kids.map(k=>k.path.at(-1)).sort((a,b)=>a-b).some((n,i)=>n!==i))bad('兄弟が全部そろっていない並び：'+pid);
+    }
+  }
+  if(p.held!==undefined&&(!isObj(p.held)||Object.entries(p.held).some(([k,v])=>!['rules','ov'].includes(k)||!isObj(v)||!Object.values(v).every(isObj))))bad('held の形が違う');
+  return {ok:!errors.length,errors};
+}
+
+/* ---------- CSS ----------
+   ずらした分だけを、その幅の条件の中に translate で書く。元の transform は消さない。
+   skip＝保留などで出さない ID、orders＝いま使える並べ替え（resolve の結果）。flex・grid の親でも DOM の順に並ぶよう、子の order を 0 にそろえる */
+function toCSS(p,o={}){
+  const skip=new Set(o.skip||[]),orders=o.orders||{},imp=o.important?'!important':'',out=[];
+  for(const [w,media] of Object.entries(WIDTHS)){
+    const v=(p.widths||{})[w]||{},L=[];
+    for(const [id,q] of Object.entries(v.offsets||{}))if(!skip.has(id)&&(round(q.x)||round(q.y)))L.push('  '+sel(id)+'{translate:'+round(q.x)+'px '+round(q.y)+'px'+imp+'}');
+    for(const id of Object.keys(orders[w]||{}).sort())L.push('  '+sel(id)+'>*{order:0'+imp+'}');
+    if(L.length)out.push('@media '+media+'{',...L,'}');
+  }
+  return out.join('\n');
+}
+
+/* ---------- 動かす計算 ---------- */
+/* 指の動き（画面の px）→ ずらす量（CSS px）。scale はアプリが自分で掛けた拡大だけ。ratio は微調整の倍率（4 なら 4px で 1px） */
+const travel=(start,d,o={})=>{const k=(o.scale||1)*(o.ratio||1);return {x:round(start.x+Math.round(d.x/k)),y:round(start.y+Math.round(d.y/k))}};
+const nearest=(v,list)=>list.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
+/* 線への吸着。g.left・g.top は動かす前の位置、g.base は1行目の基準線（無ければ上端で合わせる）。
+   元の位置（0）と、つかんだときの位置（g.start）も候補に入れる。横だけ動かしたつもりで縦の位置まで変わらないように */
+function snap(at,g){
+  const s=g.lines.y,from=g.base??g.top,pick=(v,k,line,edge)=>{
+    const c=[[0,edge]];if(g.start)c.push([g.start[k],edge+g.start[k]]);if(line!=null)c.push([line-edge,line]);
+    return c.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a)};
+  const x=g.lines.x&&g.lines.x.length?pick(at.x,'x',nearest(g.left+at.x,g.lines.x),g.left):null;
+  const y=s&&s.step>0?pick(at.y,'y',s.origin+Math.round((from+at.y-s.origin)/s.step)*s.step,from):null;
+  return {x:round(x?x[0]:at.x),y:round(y?y[0]:at.y),line:{x:x&&x[1],y:y&&y[1]}};
+}
+/* 矢印1回分。grid なら、その向きの次の線まで（線が無ければ 1px） */
+function step(at,g,dx,dy,grid){
+  let {x,y}=at;const e=.05,s=g.lines.y;
+  if(dx){const now=g.left+x,to=grid&&(g.lines.x||[]).filter(v=>dx>0?v>now+e:v<now-e).sort((a,b)=>dx*(a-b))[0];x=to==null||to===false?x+dx:to-g.left}
+  if(dy){const from=g.base??g.top;if(grid&&s&&s.step>0){const n=(from+y-s.origin)/s.step,k=e/s.step;y=s.origin+(dy>0?Math.floor(n+k)+1:Math.ceil(n-k)-1)*s.step-from}else y+=dy}
+  return {x:round(x),y:round(y)};
+}
+/* 並びの中で id を before の前へ（null なら最後へ） */
+function insert(list,id,before){const a=list.filter(k=>k!==id),i=before==null?a.length:a.indexOf(before);a.splice(i<0?a.length:i,0,id);return a}
+
+/* ---------- 並べ替えを DOM に当てる ----------
+   公開ページにもこの関数をそのまま入れる（外の変数を使わない）。cfg.base＝元の並び、cfg.widths[幅]＝その幅の並び、cfg.toc＝{sel,base}：目次と、元の順の href。
+   知らない要素は元の場所に残し、無い ID は飛ばす。動かすのは必要な物だけ（動かさない物を最長の並びで選ぶ） */
+function applyOrder(root,cfg,width){
+  const at=id=>[...root.querySelectorAll('[data-edit-id]')].find(e=>e.getAttribute('data-edit-id')===id);
+  const put=(parent,want)=>{
+    const kids=[...parent.children],known=new Set(want);let i=0;
+    const target=kids.map(k=>known.has(k)?want[i++]:k),pos=new Map(kids.map((k,n)=>[k,n])),seq=target.map(k=>pos.get(k));
+    if(seq.every((n,k)=>n===k))return false;
+    const best=[],prev=[];let end=-1;
+    seq.forEach((n,k)=>{best[k]=1;prev[k]=-1;for(let j=0;j<k;j++)if(seq[j]<n&&best[j]+1>best[k]){best[k]=best[j]+1;prev[k]=j}if(end<0||best[k]>best[end])end=k});
+    const stay=new Set();for(let k=end;k>=0;k=prev[k])stay.add(k);
+    const doc=parent.ownerDocument,focus=doc.activeElement;let next=null;
+    for(let k=target.length-1;k>=0;k--){
+      if(!stay.has(k)){
+        try{if(!parent.moveBefore||!parent.isConnected)throw 0;parent.moveBefore(target[k],next)}catch(e){parent.insertBefore(target[k],next)}
+      }
+      next=target[k];
+    }
+    if(focus&&focus!==doc.body&&doc.activeElement!==focus&&parent.contains(focus))focus.focus({preventScroll:true});
+    return true;
+  };
+  let moved=false;const now=cfg.widths[width]||{};
+  for(const pid in cfg.base){
+    const parent=at(pid);if(!parent)continue;
+    const byId=new Map([...parent.children].map(e=>[e.getAttribute('data-edit-id'),e]));
+    const list=now[pid]||cfg.base[pid],want=list.concat(cfg.base[pid].filter(id=>!list.includes(id))).map(id=>byId.get(id)).filter(Boolean);
+    if(put(parent,want))moved=true;
+  }
+  const toc=cfg.toc&&root.querySelector(cfg.toc.sel);
+  if(toc){
+    const ids=new Map([...root.querySelectorAll('[id]')].reverse().map(e=>[e.id,e]));
+    const rows=[...toc.children].map(li=>{const a=li.querySelector('a[href^="#"]'),href=a?a.getAttribute('href'):'';let id='';try{id=decodeURIComponent(href.slice(1))}catch(e){}return [li,ids.get(id),cfg.toc.base.indexOf(href)]}).filter(r=>r[1]&&r[2]>=0);
+    const custom=Object.keys(now).length;
+    rows.sort((a,b)=>custom?a[1]===b[1]?0:a[1].compareDocumentPosition(b[1])&4?-1:1:a[2]-b[2]);
+    if(put(toc,rows.map(r=>r[0])))moved=true;
+  }
+  return moved;
+}
+/* 公開ページに付ける小さな処理。編集の画面は入らない */
+function runtime(cfg){
+  return '/* 画面幅ごとの並び（placement '+VERSION+'）。読む順・Tab の順も一緒に変わる */\n(()=>{const applyOrder='+applyOrder.toString()+',cfg='+JSON.stringify(cfg).replace(/</g,'\\u003c')+',media='+JSON.stringify(WIDTHS)+
+    ';\nconst run=()=>{for(const k in media)if(matchMedia(media[k]).matches)applyOrder(document,cfg,k)};\nrun();for(const k in media)matchMedia(media[k]).addEventListener("change",run)})();\n';
+}
+
+const api={VERSION,FORMAT,ATTR,WIDTHS,widthOf,sel,sha256,index,idFor,describe,resolve,empty,isEmpty,serialize,validate,toCSS,travel,snap,step,insert,applyOrder,runtime};
+root.PlacementCore=Object.freeze(api);
+if(typeof module==='object'&&module.exports)module.exports=root.PlacementCore;
+})(typeof window!=='undefined'?window:globalThis);
+
+/*</plugin:placement-core>*/</script>
 <script data-plugin="mixed-type">/*<plugin:mixed-type>*/
 /* 生成物：plugins/mixed-type/build.py。手で直さない。正本は tokens.json と mixed-type.core.js。
    欧文は Roboto Mono（SIL OFL 1.1）の送り幅だけを足したもの
@@ -1787,7 +2038,8 @@ function bandLine(y,el,plan,from){
   return {down:at(k)-y,up:y-at(k-1)};
 }
 /* fix＝{els,dir}：手動の吸着。求めた余白を [要素, px] で返す（呼ぶ側がルールにする） */
-function alignPass(fix){
+function alignPass(fix){return plWithout(()=>alignNow(fix))}
+function alignNow(fix){
   unsnap();snapInfo=new Map();const out=[];
   if(disabledGrid())return out;
   const plan=snapPlan(),B=snapB(),off=S.pg.off,near=(r,u=B)=>r<=.5||u-r<=.5,down=(y,u=B,o=off)=>{const r=rhythm.mod(y-o,u);return near(r,u)?0:u-r};
@@ -1874,7 +2126,7 @@ function measuredCSS(){
 }
 /* ページごとの表示では隠れたページを測っていないので、書き出すときだけ全部出して測る */
 function snapStyles(){
-  if(snapCSS!=null)return snapCSS;
+  plOrder();if(snapCSS!=null)return snapCSS;
   const hid=[...document.querySelectorAll('.pg-hide')];for(const e of hid)e.classList.remove('pg-hide');
   alignPass();snapCSS=measuredCSS();
   for(const e of hid)e.classList.add('pg-hide');alignPass();return snapCSS;
@@ -1889,7 +2141,7 @@ function keepView(run){
 /* 吸着し終わったときのページの高さ。画像・表紙・表などが後から届いて変わったら、測り直す（下の ResizeObserver） */
 let snapH=null;
 function snapSections(){
-  clearTimeout(snapLater.k);
+  clearTimeout(snapLater.k);plOrder();
   keepView(()=>{alignPass();snapCSS=PGV.on?null:measuredCSS()});snapH=document.body.getBoundingClientRect().height;
   pgRender();drawHL();snapReport();if(selector&&dtab==='props')blInfo();if(xsrc==='cur')showCode();
 }
@@ -2374,11 +2626,133 @@ const edStyle=document.createElement('style');edStyle.id='edits';document.head.a
 const inUI=el=>!el||el.nodeType!==1||!!el.closest('.ui,#hl,#ovhl,#pg,#pgtabs,#pager,dialog[open]');
 function matches(sel){if(!sel||/[{}]/.test(sel))return null;try{return [...document.querySelectorAll(sel)].filter(e=>!inUI(e))}catch(e){return null}}
 function uniq(el){
-  if(el.id)return '#'+CSS.escape(el.id);const parts=[];let n=el;
-  while(n&&n.nodeType===1&&n!==document.body){if(n.id){parts.unshift('#'+CSS.escape(n.id));break}
+  if(el.id)return '#'+CSS.escape(el.id);const byId=plByID()&&plKeyFor(el);if(byId)return byId;const parts=[];let n=el;
+  while(n&&n.nodeType===1&&n!==document.body){const up=byId===null&&plKeyFor(n);if(up){parts.unshift(up);break}if(n.id){parts.unshift('#'+CSS.escape(n.id));break}
     let s=n.tagName.toLowerCase();const sib=[...n.parentElement.children].filter(c=>c.tagName===n.tagName);if(sib.length>1)s+=`:nth-of-type(${sib.indexOf(n)+1})`;parts.unshift(s);n=n.parentElement}
   if(n===document.body)parts.unshift('body');return parts.join(' > ');
 }
+/* ---------- 部品の目印と配置 / Placement（DC#024。データと計算は plugins/placement/placement-core.js）----------
+   記事を読み込むたびに、画面が書き足す前の原文から部品の目録（PL.ix）を作る。目印（data-edit-id）は、動かした・並べ替えた・個別に編集した部品だけに付ける。
+   並べ替えると「3つめの段落」のような位置の指定は別の段落を指すので、最初の並べ替えの前に、個別の指定を全部この目印へ移す。
+   配置・個別の要素の編集・個別の揃えは記事ごとに分けて保存する（DOCS）。配色・書体・全体のルールは今までどおり共通 */
+const PLC=window.PlacementCore,DOCS='swiss-blog-docs-v1',SAMPLE_ID='article-editor-sample',PL_ROOTS=['article','hero','related','footer'];
+const plStyle=document.createElement('style');plStyle.id='placement';document.head.appendChild(plStyle);
+const PL={doc:SAMPLE_ID,ix:{},ids:new Map(),els:new Map(),data:null,res:null,cfg:{base:{},widths:{},toc:null},toc:[],off:0,preview:null,saved:'',ready:false,legacy:null,same:new Set(document.querySelectorAll('body>header.hero *,body>section.related *,body>footer.foot *'))};
+const plWidth=()=>Object.keys(PLC.WIDTHS).find(k=>matchMedia(PLC.WIDTHS[k]).matches)||PLC.widthOf(innerWidth);
+const plRootEl=k=>k==='article'?$('article'):document.querySelector({hero:'body>header.hero',related:'body>section.related',footer:'body>footer.foot'}[k]);
+function plIndex(){
+  for(const e of document.querySelectorAll('[data-edit-id]'))e.removeAttribute('data-edit-id');
+  PL.ix={};PL.ids.clear();PL.els.clear();
+  /* colgroup は表の部品（table-fit）が後から足すので数えない */
+  for(const k of PL_ROOTS){const el=plRootEl(k);if(!el)continue;const frame=new Set([el,...el.querySelectorAll(':scope>.wrap')]);
+    PL.ix[k]=PLC.index(el,k,{opaque:e=>e.matches('svg,canvas'),skip:e=>e.localName==='colgroup'||k!=='article'&&frame.has(e.parentElement)&&!PL.same.has(e),
+      attr:(e,a)=>!/^(src|srcset|poster)$/.test(a)||!e.matches('[data-art],:has(~[data-art]),[data-art]~*')})}
+  PL.toc=[...document.querySelectorAll('.toc ol>li')].map(li=>li.querySelector('a[href^="#"]')?.getAttribute('href')||'');
+}
+function plRec(el){for(const k of PL_ROOTS){const r=PL.ix[k]?.byEl.get(el);if(r)return r}return null}
+/* 保存する1件：その部品が原文のどこの・何か */
+function plNode(el){const r=plRec(el);return PLC.describe(PL.ix[r.root],r,PL.data.sourceHash)}
+/* 部品の ID。mark を付けると、画面の要素に目印を書く */
+function plId(el,mark=true){
+  let id=PL.ids.get(el);const rec=plRec(el);if(!rec)return '';
+  if(!id){id=PLC.idFor(rec);while(PL.els.has(id)||PL.data?.nodes[id])id+='-b';PL.ids.set(el,id);PL.els.set(id,el)}
+  if(mark)el.setAttribute(PLC.ATTR,id);return id;
+}
+const PL_WHY={missing:'原文に無い',changed:'原文が変わった',ambiguous:'同じ内容の部品が複数ある',order:'兄弟がそろわないので並べ替えは保留'};
+const ID_KEY=/^#article \[data-edit-id="([^"]+)"\]/,plSel=id=>'#article '+PLC.sel(id);
+const plOrders=()=>Object.values(PL.data?.widths||{}).some(v=>Object.keys(v.orders||{}).length);
+const plByID=()=>plOrders()||[...Object.keys(rules),...Object.keys(S.pg.ov)].some(k=>ID_KEY.test(k));
+/* 目印での指定。記事の中の部品でなければ null */
+function plKeyFor(el){const r=PL.ix.article?.byEl.get(el);return r&&r.path.length?plSel(plId(el)):null}
+/* 元の並びに戻して fn を実行する（位置の指定は、元の並びでしか意味を持たない） */
+function plInSource(fn){if(!Object.keys(PL.cfg.widths[plWidth()]||{}).length)return fn();PLC.applyOrder(document,PL.cfg,'');try{return fn()}finally{PLC.applyOrder(document,PL.cfg,plWidth())}}
+/* その指定が「この記事の、その1つの部品」だけを指すなら、その要素 */
+function plOwn(sel){const m=sel.match(ID_KEY);if(m)return PL.els.get(m[1])||null;const e=matches(sel);return e&&e.length===1&&PL.ix.article?.byEl.get(e[0])?.path.length&&uniq(e[0])===sel?e[0]:null}
+/* いまの配置。個別の指定（rules・pg.ov）が指す部品も控える（sel＝位置の指定） */
+function plSave(){
+  const d=PL.data,nodes={...d.nodes},keep=[],sel={};
+  for(const [id,el] of PL.els)nodes[id]=plNode(el);
+  plInSource(()=>{for(const k of new Set([...Object.keys(rules),...Object.keys(S.pg.ov)])){
+    const m=k.match(ID_KEY);if(m){keep.push(m[1]);continue}
+    const el=plOwn(k);if(el){const id=plId(el,false);nodes[id]??=plNode(el);sel[id]=k;keep.push(id)}}});
+  if(d.held)for(const [id,n] of Object.entries(d.nodes))if(n.sel&&(n.sel in (d.held.rules||{})||n.sel in (d.held.ov||{})))keep.push(id);
+  const out=PLC.serialize({...d,nodes},keep);for(const id in sel)out.nodes[id].sel=sel[id];return out;
+}
+/* 配置を読み込んで、目印・並び・ずれを画面に当てる。p が無い・別の記事の物なら空にする */
+function plSet(p){
+  PLC.applyOrder(document,PL.cfg,'');
+  const hash=PL.ix.article?.hash||'',d=p&&p.documentId===PL.doc?clone(p):PLC.empty(PL.doc,hash);
+  for(const e of document.querySelectorAll('[data-edit-id]'))e.removeAttribute('data-edit-id');PL.ids.clear();PL.els.clear();
+  const res=PLC.resolve(d,PL.ix);
+  for(const [id,rec] of res.nodes){PL.ids.set(rec.el,id);PL.els.set(id,rec.el);if(!d.nodes[id].sel)rec.el.setAttribute(PLC.ATTR,id)}
+  for(const h of res.held)if(h.reason!=='order')d.nodes[h.id].source??=d.sourceHash;   /* 保留は、もとの原文の指紋ごと残す */
+  d.sourceHash=hash;PL.data=d;PL.res=res;PL.preview=null;plApply();
+}
+/* 並びと CSS を、いまの幅に当てる */
+function plApply(){
+  const base={};for(const v of Object.values(PL.res.orders))for(const pid in v)base[pid]=plRec(PL.els.get(pid)).kids.map(k=>PL.ids.get(k.el));
+  for(const pid in PL.cfg.base)base[pid]??=PL.cfg.base[pid].every(id=>PL.els.has(id))&&PL.els.has(pid)?PL.cfg.base[pid]:undefined;
+  for(const pid in base)if(!base[pid])delete base[pid];
+  PL.cfg={base,widths:PL.res.orders,toc:{sel:'.toc ol',base:PL.toc}};plOrder();plPaint();
+}
+function plOrder(){
+  if(!Object.keys(PL.cfg.base).length||!PLC.applyOrder(document,PL.cfg,plWidth()))return false;
+  if(PGV.on){PGV.on=false;setView(true)}drawHL();return true;
+}
+const plCSS=(d,res,order=true)=>PLC.toCSS(d,{skip:res.held.map(h=>h.id),orders:order?res.orders:{}});
+function plPaint(){const t=plCSS(PL.preview||PL.data,PL.res);if(plStyle.textContent!==t){plStyle.textContent=t;plStyle.disabled=PL.off>0}}
+/* 自由移動だけを外して測る。並びはそのまま。例外でも必ず戻す */
+function plWithout(fn){if(!plStyle.textContent)return fn();PL.off++;plStyle.disabled=true;try{return fn()}finally{if(!--PL.off)plStyle.disabled=false}}
+/* 読み込んだ個別の指定を、いまの原文に合わせる。p＝一緒に保存した配置（古い保存には無い）。別の記事の個別の指定は使わない */
+function plAdopt(R,O,p){
+  const own=!p||p.documentId===PL.doc,by=new Map(Object.entries(p?.nodes||{}).filter(([,n])=>n.sel).map(([id,n])=>[n.sel,id])),ids=plOrders()||own&&[...Object.keys(R),...Object.keys(O)].some(k=>ID_KEY.test(k)),back={rules:{},ov:{}};
+  const held=own&&p?.held||{};
+  const one=(k,from)=>{   /* 新しい指定。null＝使わない・undefined＝保留 */
+    if(ID_KEY.test(k)){const id=k.match(ID_KEY)[1],rec=!PL.els.has(id)&&own&&PL.ix.article.byPath.get(id.replace(/^article-/,'').replace(/-/g,'.'));if(rec)plId(rec.el);return own?k:null}
+    if(by.has(k)){if(!own)return null;const el=PL.els.get(by.get(k));if(!el)return undefined;return ids?plKeyFor(el):uniq(el)}
+    if(from)return undefined;
+    if(ids){const el=plOwnSource(k);if(el)return el.id&&'#'+CSS.escape(el.id)===k?k:plKeyFor(el)}
+    return k};
+  const all=(src,extra,to)=>{const out={};for(const [list,from] of [[src||{},false],[extra||{},true]])for(const [k,v] of Object.entries(list)){const n=one(k,from);if(n===undefined)back[to][k]=v;else if(n&&(!from||matches(n)))out[n]=from?v:{...out[n],...v}}return out};
+  const r=plInSource(()=>[all(R,held.rules,'rules'),all(O,held.ov,'ov')]);
+  if(PL.data&&own&&p){if(Object.keys(back.rules).length||Object.keys(back.ov).length)PL.data.held=back;else delete PL.data.held}
+  return r;
+}
+function plOwnSource(sel){const e=matches(sel);return e&&e.length===1&&PL.ix.article?.byEl.get(e[0])?.path.length?e[0]:null}
+/* 最初の並べ替えの前に、位置で指している個別の指定を目印へ移す。移せない物があれば理由を返す */
+function plMigrate(){
+  return plInSource(()=>{
+    const pos=/:(nth|first|last|only)-/,names=[...new Set([...Object.keys(rules),...Object.keys(S.pg.ov)])];
+    for(const k of names){const n=(matches(k)||[]).filter(e=>PL.ix.article.byEl.has(e));if(pos.test(k)&&!ID_KEY.test(k)&&n.length>1)return '「'+short(k)+'」は位置で '+n.length+'件をまとめて指している。並べ替えると別の部品に付くので、先にそのルールを消すか、1件ずつにする'}
+    const move=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>{const el=!ID_KEY.test(k)&&(pos.test(k)||/^#\S+ > /.test(k)||k.startsWith('#article'))&&plOwnSource(k);return [el&&!(el.id&&k==='#'+CSS.escape(el.id))?plKeyFor(el):k,v]}));
+    rules=move(rules);S.pg.ov=move(S.pg.ov);
+    return ''});
+}
+/* 記事ごとの保存 */
+function plDocs(){try{const d=JSON.parse(localStorage.getItem(DOCS)||'{}');return d&&typeof d.docs==='object'&&d.docs?d.docs:{}}catch(e){return {}}}
+const plSplit=o=>{const mine={},rest={};plInSource(()=>{for(const [k,v] of Object.entries(o))(ID_KEY.test(k)||plOwn(k)?mine:rest)[k]=v});return [mine,rest]};
+function plWrite(){
+  if(!PL.ready)return;const placement=plSave(),[r]=plSplit(rules),[o]=plSplit(S.pg.ov),now={placement,rules:r,ov:o},t=JSON.stringify(now);if(t===PL.saved)return;PL.saved=t;PL.touched=true;
+  const docs=plDocs();if(Object.keys(placement.nodes).length)docs[PL.doc]=now;else delete docs[PL.doc];
+  try{localStorage.setItem(DOCS,JSON.stringify({v:1,docs}))}catch(e){toast('この記事の配置を保存できない（ブラウザの保存がいっぱい）')}
+}
+const plOK=p=>PLC.validate(p,{documentId:PL.doc,roots:PL_ROOTS}).ok;
+/* 保存してあるこの記事の状態を入れる */
+function plEnter(){
+  const d=plDocs()[PL.doc],ok=d&&plOK(d.placement);
+  plSet(ok?d.placement:null);
+  if(ok){const [r,o]=plAdopt(okRules(d.rules),cleanOv(d.ov),d.placement);rules={...rules,...r};S.pg.ov={...S.pg.ov,...o}}
+  PL.saved=JSON.stringify({placement:plSave(),rules:plSplit(rules)[0],ov:plSplit(S.pg.ov)[0]});PL.ready=true;
+}
+/* いまの記事を保存して離れる。個別の指定を外し、元の並びに戻す */
+function plLeave(){flushLive();plWrite();rules=plSplit(rules)[1];S.pg.ov=plSplit(S.pg.ov)[1];PL.ready=false;PLC.applyOrder(document,PL.cfg,'');PL.cfg={base:{},widths:{},toc:null}}
+const okRules=o=>{const out={};for(const [sel,d] of Object.entries(o&&typeof o==='object'?o:{})){if(!matches(sel)||!d||typeof d!=='object')continue;const x={};for(const [p,v] of Object.entries(d))if(/^-{0,2}[a-z][a-z0-9-]*$/.test(p)&&typeof v==='string'&&!/[;{}<]/.test(v))x[p]=v;if(Object.keys(x).length)out[sel]=x}return out};
+/* ほかの画面（3画面の見本など）で変わったら読み直す。自分で編集した画面は上書きしない */
+addEventListener('storage',e=>{if(e.key!==DOCS||PL.touched||!PL.ready)return;rules=plSplit(rules)[1];S.pg.ov=plSplit(S.pg.ov)[1];plEnter();applyRules();relayout()});
+aeFields.set('placement',{save:plSave,restore:v=>{if(v!==undefined&&plOK(v))plSet(v)},json:v=>v});
+plIndex();PL.data=PLC.empty(PL.doc,PL.ix.article?.hash||'');PL.res={nodes:new Map(),held:[],orders:{}};
+for(const q of Object.values(PLC.WIDTHS))matchMedia(q).addEventListener('change',e=>{if(e.matches){plOrder();snapLater()}});
+
 const tagLabel=el=>el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+[...el.classList].slice(0,2).map(c=>'.'+c).join('');
 function setTool(t){PGV.ready=true;
   tool=t;document.documentElement.classList.toggle('editing',t==='select');
@@ -2563,7 +2937,8 @@ function firstBaseline(el){
  const line=measuredLines(el)[0];return line?line.y+scrollY:null;
 }
 /* 選んだ要素の揃え：継承・オン・オフと、いま実際に効いている状態。手動の吸着は1件ずつ別の差分で動かす */
-function blInfo(){
+function blInfo(){return plWithout(blNow)}
+function blNow(){
   const all=(matches(selector)||[]).filter(e=>e.getClientRects().length),off=disabledGrid(),btn=[$('blup'),$('blnear'),$('bldown')],own=S.pg.ov[selector]||{};
   for(const k of ['top','base'])for(const b of $('al-'+k).children){b.disabled=off||!all.length;b.setAttribute('aria-pressed',String((own[k]||'')===b.dataset.v))}
   btn.forEach((b,i)=>{b.disabled=true;b.textContent=['上へ','近い方へ','下へ'][i]});$('al-top-i').textContent=$('al-base-i').textContent=$('blinfo').textContent='';
@@ -2662,7 +3037,7 @@ function setView(on){
   else{for(const e of document.querySelectorAll('.pg-hide'))e.classList.remove('pg-hide');relayout()}
   if(head){snapSections();scrollTo({top:0,behavior:'instant'})}else if(anc)keepAnchor(anc);
 }
-function relayout(){if(window.swissLayout)window.swissLayout();snapLater();drawHL()}
+function relayout(){if(window.swissLayout)plWithout(window.swissLayout);snapLater();drawHL()}
 function pgGo(i,scroll=true){
   const P=PGV.pages;if(!P.length)return;i=Math.max(0,Math.min(P.length-1,i));PGI=i;const pg=P[i],show=new Set(pg.els);
   if(pg.main)show.add($('main'));if(pg.last)for(const e of [document.querySelector('section.related'),document.querySelector('footer.foot')])if(e)show.add(e);
@@ -2718,7 +3093,7 @@ document.addEventListener('click',e=>{if(!PGV.on)return;const a=e.target.closest
 /* ---------- dock ---------- */
 const dock=$('dock'),UK='swiss-blog-ui-v1';let dtab='props';
 const TT={props:'プロパティ',swatch:'スウォッチ',lay:'レイアウト',grid:'グリッド',lib:'ライブラリ',hist:'履歴',fonts:'Fonts'};
-function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,dw:dock.classList.contains('sized')?dock.style.width:'',dhh:dock.classList.contains('sized')?dock.style.height:'',open:!dock.hidden,mv:dock.classList.contains('moved'),tab:dtab,opt:!$('opt').hidden,view:S.view,pg:S.pg,vis:visibleLayers,lay:S.lay}))}catch(e){}}
+function saveUI(){try{localStorage.setItem(UK,JSON.stringify({rx:rail.classList.contains('placed')?rail.style.left:'',ry:rail.classList.contains('placed')?rail.style.top:'',x:dock.style.left,y:dock.style.top,dw:dock.classList.contains('sized')?dock.style.width:'',dhh:dock.classList.contains('sized')?dock.style.height:'',open:!dock.hidden,mv:dock.classList.contains('moved'),tab:dtab,opt:!$('opt').hidden,view:S.view,pg:PL.ready?{...S.pg,ov:plSplit(S.pg.ov)[1]}:S.pg,doc:PL.doc,vis:visibleLayers,lay:S.lay}))}catch(e){}}
 const panelState=()=>({toolbar:!$('rail').hidden,properties:!dock.hidden});
 function showDock(on){
   dock.hidden=!on;$('tg-dock')?.setAttribute('aria-pressed',on);
@@ -2869,9 +3244,14 @@ function initDockMove(){
     if(b)b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
   });
 }
+/* 起動：見本の記事の保存を入れる。前の版が共通に保存していた個別の揃えは、最初に開いた記事の物として1度だけ引き継ぐ */
+function plBoot(){
+  if(!PL.old&&AE_CFG.embedded){PL.legacy=Object.fromEntries(Object.entries(S.pg.ov).filter(([k])=>/^#.*(>|:nth)|^body > .*#article/.test(k)))}
+  plEnter();if(!PL.old&&Object.keys(S.pg.ov).length)PL.saved='';
+}
 function initUI(){
   let s={};try{s=JSON.parse(localStorage.getItem(UK)||'{}')||{}}catch(e){}
-  readPg(s.pg);for(const k in visibleLayers)visibleLayers[k]=s.vis?.[k]===true;
+  PL.old='doc' in s;readPg(s.pg);for(const k in visibleLayers)visibleLayers[k]=s.vis?.[k]===true;
   if(s.lay||s.pg){
     if(!s.lay?.rhythm)try{if(!localStorage.getItem(UK+'-pre-rhythm'))localStorage.setItem(UK+'-pre-rhythm',JSON.stringify(s))}catch{}
     readLay(s.lay||{},s.pg);
@@ -2886,16 +3266,18 @@ function initUI(){
 /* ---------- history ---------- */
 let HS=[],hi=-1,restoring=false;
 const snapAll=()=>({...aeSave(true),primary:S.primary,accent:S.accent,gridColor:S.gridColor,rules:clone(rules),lay:clone(S.lay),pg:{v:S.pg.v,snap:S.pg.snap,unit:S.pg.unit,band:S.pg.band,bl:S.pg.bl,blP:S.pg.blP,blH:S.pg.blH,to:S.pg.to,fit:S.pg.fit,os:S.pg.os,oe:S.pg.oe,lv:S.pg.lv,eg:S.pg.eg,mod:S.pg.mod,ov:S.pg.ov,B:S.pg.B,off:S.pg.off,L:S.pg.L,g:S.pg.g,a:S.pg.a}});
-function commit(lb,merge=true){
+/* key：同じ key が続く間は、時間に関係なく1つの履歴にまとめる（矢印での移動） */
+function commit(lb,merge=true,key=''){
   if(restoring)return;const s=snapAll(),now=Date.now(),top=HS[hi];
   if(top&&JSON.stringify(top.s)===JSON.stringify(s))return;
   HS=HS.slice(0,hi+1);
-  if(merge&&top&&top.lb===lb&&now-top.t<1200&&hi>0)HS[hi]={lb,t:now,s};else{HS.push({lb,t:now,s});if(HS.length>80)HS.shift();hi=HS.length-1}
+  if(hi>0&&top&&(key?top.key===key:merge&&!top.key&&top.lb===lb&&now-top.t<1200))HS[hi]={lb,t:now,s,key};else{HS.push({lb,t:now,s,key});if(HS.length>80)HS.shift();hi=HS.length-1}
   renderHist();
 }
-function restore(i){if(i<0||i>=HS.length)return;hi=i;restoring=true;const s=HS[i].s;
+function restore(i){if(i<0||i>=HS.length)return;hi=i;HS[i].key='';restoring=true;const s=HS[i].s;
   rules=clone(s.rules);aeBusy++;try{for(const k of Object.keys(KL))setColor(k,s[k],true);aeRestore(s,true)}finally{aeBusy--}if(xsrc==='cur')showCode();if(s.pg)Object.assign(S.pg,s.pg);if(s.lay){readLay(s.lay);applyLay();syncNums()}if(s.pg){snapSections();syncNums();saveUI()}applyRules();showProps();restoring=false;renderHist();toast(HS[i].lb)}
 function renderHist(){
+  plWrite();
   if($('undo'))$('undo').disabled=hi<=0;if($('redo'))$('redo').disabled=hi>=HS.length-1;aeEmit('history',{canUndo:hi>0,canRedo:hi<HS.length-1,label:HS[hi]?.lb||''});$('hcount').textContent=`${HS.length} ステップ`;
   $('hist').innerHTML=HS.map((h,i)=>`<li data-i="${i}" class="${i===hi?'on':i>hi?'fut':''}"><span class="dot"></span><span class="nm">${esc(h.lb)}</span><span class="cnt">${new Date(h.t).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span></li>`).reverse().join('');
 }
@@ -3006,7 +3388,18 @@ function zip(files){const en=new TextEncoder(),parts=[],cen=[];let off=0;
   const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)])}
 const slug=s=>(s||'current').replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-|-$/g,'').slice(0,60)||'current';
+/* 読み込み：貼る・選ぶ → 確かめる（いくつ当たり、いくつ保留か） → 読み込む */
+function buildImport(){
+  let ready=null;const msg=t=>{$('im-msg').textContent=t},clear=()=>{ready=null;$('im-go').disabled=true};
+  const check=()=>{clear();let o;try{o=JSON.parse($('im-text').value)}catch(e){msg('JSON として読めない。何も変えていない');return}
+    const q=importState(o,true);if(!q.ok){msg('読み込めない。何も変えていない\n'+q.errors.slice(0,6).join('\n'));return}
+    ready=o;$('im-go').disabled=false;msg(!q.placement?'読み込める（配置の項目は無いので、いまの配置はそのまま）':'読み込める。部品 '+q.applied+'件に当たる'+(q.held.length?'・保留 '+q.held.length+'件（原文が変わって、同じ部品だと言い切れない。値は残す）\n'+q.held.slice(0,8).map(h=>h.id+'：'+PL_WHY[h.reason]).join('\n'):''))};
+  $('im-text').oninput=()=>{clear();msg('')};$('im-check').onclick=check;$('im-file').onclick=()=>$('im-in').click();
+  $('im-in').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>5e6){msg('大きすぎる（5MB まで）');return}$('im-text').value=await f.text();check()};
+  $('im-go').onclick=()=>{if(!ready)return;const q=importState(ready);clear();msg(q.ok?'読み込んだ。「元に戻す」で前の状態に戻る':'読み込めなかった\n'+q.errors.join('\n'));if(q.ok)toast('JSON を読み込んだ')};
+}
 function buildExport(){
+  buildImport();
   $('xcur').onclick=()=>{xsrc='cur';xname='current';snapSections();$('xmsg').textContent='いまの設定（操作に合わせて更新）'};
   /* いまの状態を JSON で（あずま 2026-12-21）。お気に入りに保存する中身と同じ。コピーして Claude に渡すと、消せない基準のプリセットに書き込める */
   $('xjson').onclick=()=>{xsrc='json';const st=snapState();$('code').textContent=JSON.stringify({format:'article-editor-state/v1',at:new Date().toISOString(),...st,...aeJSON(st)},null,1);$('xmsg').textContent='いまの状態（JSON）。「コピー」で写して Claude に渡すと、消せない基準のプリセットに書き込める'};
@@ -3031,11 +3424,32 @@ function renderFavs(){
   $('favs').innerHTML=list.map(f=>`<li><span class="nm"><i style="background:${f.primary}"></i><i style="background:${f.accent}"></i>${esc(f.name)}<small>${f.fixed?'固定・消せない':Object.keys(f.rules||{}).length+' ルール'}・${esc(f.at||'')}</small></span><span class="act"><button class="sb" data-a="use" data-id="${esc(f.id)}">適用</button><button class="sb" data-a="css" data-id="${esc(f.id)}">CSS</button>${f.fixed?'':`<button class="sb" data-a="del" data-id="${esc(f.id)}">削除</button>`}</span></li>`).join('')+(favs.some(okFav)?'':'<li><span class="nm"><small>自分のお気に入りはまだない。気に入った組み合わせに名前を付けて保存する。</small></span></li>');
 }
 function apply(f){
-  if(f.colors!==false){aeBusy++;try{for(const k of Object.keys(KL))if(isHex(f[k]))setColor(k,f[k],true);aeRestore(f)}finally{aeBusy--}}if(xsrc==='cur')showCode();
+  if(f.colors!==false){aeBusy++;try{for(const k of Object.keys(KL))if(isHex(f[k]))setColor(k,f[k],true);aeRestore(f)}finally{aeBusy--}}
+  applyStyle(f,'お気に入り: '+f.name);
+}
+/* part：書いてある項目だけ変える（JSON の読み込み） */
+function applyStyle(f,label,part=false){
+  if(xsrc==='cur')showCode();
   readPg(f.pg);
   if(f.lay){readLay(typeof f.lay.face==='string'?f.lay:{...f.lay,face:'original'});applyLay()}
-  rules={};if(f.rules&&typeof f.rules==='object')for(const [sel,d] of Object.entries(f.rules)){if(!matches(sel)||!d||typeof d!=='object')continue;const o={};for(const [p,v] of Object.entries(d))if(/^-{0,2}[a-z][a-z0-9-]*$/.test(p)&&typeof v==='string'&&!/[;{}<]/.test(v))o[p]=v;if(Object.keys(o).length)rules[sel]=o}
-  applyRules();showProps();syncNums();snapSections();commit('お気に入り: '+f.name);
+  /* 別の記事で保存した個別の指定は持ち込まない */
+  if(!part||f.rules||f.pg)[rules,S.pg.ov]=plAdopt(part&&!f.rules?rules:okRules(f.rules),S.pg.ov,f.placement);
+  applyRules();showProps();syncNums();snapSections();if(part)saveUI();commit(label,!part);
+}
+/* 書き出した JSON（swiss-blog/v1・article-editor-state/v1）を読み込む。壊れている・知らない版・別の記事なら何も変えない。dry は数を見るだけ */
+function importState(o,dry=false){
+  const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),errors=[],bad=m=>errors.push(m);
+  if(!obj(o))return {ok:false,errors:['JSON の中身がオブジェクトではない']};
+  const v1=o.format==='swiss-blog/v1';if(!v1&&o.format!=='article-editor-state/v1')return {ok:false,errors:['知らない形式：'+String(o.format).slice(0,40)]};
+  const c=v1?o.colors:o,f={primary:c?.primary,accent:c?.accent,gridColor:v1?c?.grid:c?.gridColor,pg:v1?o.pageGrid:o.pg,lay:v1?o.layout:o.lay,rules:o.rules,placement:o.placement};
+  for(const k of Object.keys(KL))if(f[k]!==undefined&&!isHex(f[k]))bad('色の形が違う：'+k);
+  for(const [k,n] of [['pg','グリッド'],['lay','レイアウト'],['rules','ルール']])if(f[k]!==undefined&&!obj(f[k]))bad(n+'の形が違う');
+  if(obj(f.rules)&&Object.keys(okRules(f.rules)).length<Object.keys(f.rules).length)bad('使えないルールがある');
+  if(f.placement!==undefined){const v=PLC.validate(f.placement,{documentId:PL.doc,roots:PL_ROOTS});errors.push(...v.errors.map(e=>'配置：'+e))}
+  if(errors.length)return {ok:false,errors};
+  let applied=0,held=[];if(f.placement){const res=PLC.resolve(f.placement,PL.ix);held=res.held.map(h=>({id:h.id,reason:h.reason,width:h.width}));applied=res.nodes.size}
+  if(!dry){flushLive();aeBusy++;try{for(const k of Object.keys(KL))if(f[k])setColor(k,f[k],true);for(const [n,d] of aeFields)if(!d.historyOnly&&o[n]!==undefined)d.restore(o[n],o)}finally{aeBusy--}applyStyle(f,'JSON を読み込む',true)}
+  return {ok:true,errors:[],applied,held,placement:!!f.placement};
 }
 function buildFavs(){
   $('fsave').onclick=async()=>{const name=$('fname').value.trim()||`お気に入り ${favs.length+1}`;favs.unshift({id:Date.now().toString(36),name:name.slice(0,60),at:new Date().toLocaleString('ja-JP'),...snapState()});$('fname').value='';renderFavs();await persist();note();toast('保存した')};
@@ -3238,7 +3652,7 @@ function captureRhythm(){
 }
 function restoreRhythm(){
  const a=clone(reference);
- rules=a.rules;Object.assign(S.pg,a.pg);readLay(a.lay,a.pg);
+ Object.assign(S.pg,a.pg);[rules,S.pg.ov]=plAdopt(a.rules,S.pg.ov);readLay(a.lay,a.pg);
  for(const key of Object.keys(KL))if(a[key]!==S[key])setColor(key,a[key],true);
  applyRules();applyLay();snapSections();saveUI();commit('比較前のスタイルに戻す',false);
 }
@@ -3348,7 +3762,7 @@ function openCompare(){
 buildRhythm();
 if(AE_CFG.embedded)for(const id of ['undo','redo','history-divider','tg-dock'])$(id).remove();
 gfBoot();buildPG();buildColors();buildSelColor();buildProps();buildLay();if(AE_CFG.heroPhotoPanel)buildHeroPhoto();else $('hp-grp')?.remove();buildDock();buildHist();buildExport();buildFavs();
-initUI();initBars();addGrips();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');if(AE_CFG.startPanels==='closed'){showDock(false);$('opt').hidden=true}
+initUI();plBoot();initBars();addGrips();applyLay();for(const k of Object.keys(KL))setColor(k,S[k],true);renderFavs();note();applyRules();showProps();syncNums();setTool('browse');if(AE_CFG.startPanels==='closed'){showDock(false);$('opt').hidden=true}
 HS=[{lb:'開始',t:Date.now(),s:snapAll()}];hi=0;renderHist();showCode();
 new ResizeObserver(()=>{if(snapH!=null&&Math.abs(document.body.getBoundingClientRect().height-snapH)>.1)snapLater();clearTimeout(pgRender.k);pgRender.k=setTimeout(()=>{pgRender();drawHL()},80)}).observe(document.body);
 const ready=()=>snapSections();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ready);setTimeout(ready,350);
@@ -3410,13 +3824,18 @@ for(const el of document.querySelectorAll('input[type="range"]'))rangeReset(el,(
 });
 
 
+/* 見本の記事は、最初に差し替えるときに覚える（元の並びで） */
 let artSample=null;
+function keepSample(){const hero=document.querySelector('header.hero'),q=x=>hero?.querySelector(x),art=$('article');if(!hero||!art)return;
+ artSample={h1:q('h1')?.innerHTML,lead:q('hgroup p')?.innerHTML,crumbs:[...hero.querySelectorAll('.crumb li')].map(li=>li.innerHTML),dd:[...hero.querySelectorAll('.hmeta dd')].map(d=>d.innerHTML),note:q('.sample')?.innerHTML,art:art.innerHTML,toc:document.querySelector('.toc ol')?.innerHTML,title:document.title}}
+const articleId=p=>!p?SAMPLE_ID:p.id!=null&&p.id!==''?'post-'+String(p.id).slice(0,120):p.slug?'slug-'+String(p.slug).slice(0,120):'text-'+PLC.sha256(String(p.title||'')+String(p.html||'')).slice(0,24);
 /* 記事を差し替える（null で見本に戻す）。形は apps/article-editor/spec.json の post */
 function loadArticle(p){const hero=document.querySelector('header.hero'),art=document.getElementById('article'),toc=document.querySelector('.toc ol');if(!hero||!art)return;const q=x=>hero.querySelector(x),crumbs=[...hero.querySelectorAll('.crumb li')],dd=[...hero.querySelectorAll('.hmeta dd')];
  $('specimen').hidden=!!p;
  for(const link of document.querySelectorAll('nav li > a[href="#specimen"]'))link.parentElement.hidden=!!p;
  unsnap(); // 吸着の余白を元の記事として覚えない
- if(!artSample)artSample={h1:q('h1')?.innerHTML,lead:q('hgroup p')?.innerHTML,crumbs:crumbs.map(li=>li.innerHTML),dd:dd.map(d=>d.innerHTML),note:q('.sample')?.innerHTML,art:art.innerHTML,toc:toc?.innerHTML,title:document.title};
+ if(!artSample)plInSource(keepSample);
+ const id=articleId(p),same=id===PL.doc,mine=!same&&PL.legacy;if(mine){PL.legacy=null;for(const k in mine)delete S.pg.ov[k]}plLeave();
  if(!p){if(q('h1'))q('h1').innerHTML=artSample.h1;if(q('hgroup p'))q('hgroup p').innerHTML=artSample.lead;crumbs.forEach((li,i)=>li.innerHTML=artSample.crumbs[i]);dd.forEach((d,i)=>d.innerHTML=artSample.dd[i]);if(q('.sample'))q('.sample').innerHTML=artSample.note;art.innerHTML=artSample.art;if(toc)toc.innerHTML=artSample.toc;document.title=artSample.title}
  else{const [y,m,d]=String(p.published).split('-').map(Number),cat=String(p.categories||'').split(' / ')[0]||'Blog';
   if(q('h1'))q('h1').textContent=p.title;if(q('hgroup p'))q('hgroup p').textContent=p.description;
@@ -3425,13 +3844,17 @@ function loadArticle(p){const hero=document.querySelector('header.hero'),art=doc
   if(q('.sample'))q('.sample').textContent='Noe Shiftica の記事の写し（2026-12-06 に DB から取得）。本番には書き戻さない。';
   art.innerHTML='<div class="lead">'+esc(p.description)+'</div>'+String(p.html||'');
   if(toc)toc.innerHTML=(p.toc||[]).map(t=>`<li><a href="#${esc(t.id)}">${esc(t.text)}</a></li>`).join('');document.title=p.title}
- if(PGV.on){PGV.on=false;setView(true)}relayout();scrollTo(0,0)}
+ PL.doc=id;plIndex();
+ const first=mine&&!plDocs()[id];plEnter();if(first){S.pg.ov={...S.pg.ov,...mine};PL.saved=''}plWrite();
+ /* 履歴は記事ごと。別の記事へ移ったら、前の記事への「戻す」が当たらないように始め直す */
+ if(!same){reference=null;deselect();HS=[{lb:'開始',t:Date.now(),s:snapAll()}];hi=0;renderHist()}
+ applyRules();if(PGV.on){PGV.on=false;setView(true)}relayout();saveUI();scrollTo(0,0)}
 
 
 
-/* 差し込み口 window.ArticleEditor（api 1.1。形は apps/article-editor/spec.json の api） */
+/* 差し込み口 window.ArticleEditor（api 1.2。形は apps/article-editor/spec.json の api） */
 window.ArticleEditor=Object.freeze({
-  api:'1.1',config:AE_CFG,
+  api:'1.2',config:AE_CFG,
   get ready(){return aeReady},
   on(n,f){if(typeof f!=='function')return this;if(!aeOn.has(n))aeOn.set(n,[]);aeOn.get(n).push(f);if(n==='ready'&&aeReady)f();return this},
   setLayout(l){if(!okLay(l))return;readLay(l);applyLay();syncNums()},
@@ -3441,6 +3864,10 @@ window.ArticleEditor=Object.freeze({
     if(!o.silent)for(const [k,h] of done)aeEmit('color',k,h,{manual:false});if(o.commit)commit(String(o.commit));if(xsrc==='cur')showCode()},
   setPalette(p){aePal=p&&typeof p==='object'?p:null},
   loadArticle(p){loadArticle(p&&typeof p==='object'?p:null)},
+  get documentId(){return PL.doc},
+  state(){flushLive();return JSON.parse(jsonFor(snapState(),'current'))},
+  importState(o,{dry=false}={}){return importState(o,dry)},
+  css(){flushLive();return cssFor(snapState(),'current',true)},
   resetStyles(){++gfChangeID;++gfActionID;rules={};S.pg.ov={};S.lay=clone(DEF.lay);applyLay();saveUI();applyRules();showProps();syncNums();commit('記事CSSリセット')},
   commit(label){flushLive();commit(String(label),false)},
   undo(){flushLive();restore(hi-1)},redo(){flushLive();restore(hi+1)},
