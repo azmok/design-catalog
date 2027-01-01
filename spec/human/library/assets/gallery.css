@@ -121,7 +121,12 @@
 .gx-shield{position:absolute;inset:0;display:grid;place-items:end;width:100%;padding:12px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gx-shield>span{min-height:0;background:none;pointer-events:none}
 [data-lv="1"] .gx-shield>span{display:none}
-.gx-window[data-on] .gx-shield{display:none}
+/* 全画面：その場で広げる。上の帯に名前と閉じるボタン（中のページの右上のボタンと重ねない） */
+:root[data-full]{overflow:hidden}
+:root .gx-lib .stage.gx-window[data-full]{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:stretch;width:auto;height:auto;border-radius:0!important;box-shadow:none!important;background:var(--bg)}
+.gx-window[data-full]>.gx-embed{flex:1;min-height:0;height:auto}.gx-window[data-full]>.gx-shield{display:none}
+.neu-app.gx-fullbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:0;margin:0;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));background:var(--bg);box-shadow:inset 0 -1px 0 var(--hair)}
+.gx-fullbar p{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fz14);line-height:var(--B)}.gx-shut{flex:none}
 /* 基礎の見本：1つずつ */
 .gx-demo :is(.swatches,.shadows,.icons){display:block;margin:0!important}
 .gx-demo .icons li{justify-items:start}.gx-demo :is(.icons,.swatches,.shadows) li{font-size:0;line-height:0}.gx-demo li small{display:none}
