@@ -146,7 +146,7 @@ function jump(cat){const s=S.now;if(!s.level){S.set({level:1});apply()}nav.remov
 document.addEventListener('click',e=>{const t=e.target.closest?.('button');if(!t)return;const d=t.dataset;
   if(d.setView!==undefined){if(!S.now.level){if(d.setView===S.now.view&&!cover())level(1);else{const b=S.now.back;change({view:d.setView,level:1},b?anchorOf(byId.get(b.id)?.el||tileOf(b.cat),b.f,b.y):null)}}else if(d.setView!==S.now.view)change({view:d.setView});return}
   if(d.jump!==undefined)return jump(d.jump);
-  if(d.go){if(!S.now.level)level(1,anchorOf(t.closest('.gx-tile'),0));else{S.set({cat:d.go});apply();top();remember()}return}
+  if(d.go){if(!S.now.level){S.now.back=null;level(1,anchorOf(t.closest('.gx-tile'),0))} /* 題を押すのは、選ぶこと。元いた分類でも、その分類を開く */else{S.set({cat:d.go});apply();top();remember()}return}
   if(t.classList.contains('gx-style')){const c=byId.get(t.closest('.gx-card').dataset.fn);choose(c,c.row.hidden);return}
   if(d.look!==undefined){const id=t.closest('.gx-card').dataset.fn,over={...S.now.over};delete temp[id];d.look?over[id]=d.look:delete over[id];change({over});return}
   if(d.fav){const k=d.fav.includes('/')?'favV':'favC',list=S.now[k];const next={[k]:list.includes(d.fav)?list.filter(v=>v!==d.fav):[...list,d.fav]};if(S.now.fav)refine(next);else{S.set(next);t.setAttribute('aria-pressed',String(next[k].includes(d.fav)))}return}

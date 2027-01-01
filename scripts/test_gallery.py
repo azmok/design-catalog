@@ -699,8 +699,26 @@ def zoom(b, size):
     t.ok('引いても同じ分類へ戻らない', now()[0] == 0 and t.js(see, 'overlay'), now())
     t.press('[data-act=in]')
     t.ok('もう一度寄ると、分類が変わる', now() == [1, 'sections', 'overlay', 'neu'], now())
+    # 元いた分類の題を押す・Enter：選んだことになるので、その分類が開く。＋は元の並びへ戻る（Gやんの指摘 2027-01-01）
+    fns = gal.load(SRC, ENTRIES)['functions']
+    for view in ('sections', 'all'):
+        for style in ('', 'neu'):
+            for act in ('tap', 'enter', 'plus'):
+                t.js("s=>{GalleryState.set({...s,cat:'',level:1});Gallery.apply();document.querySelector('[data-fn=range]').scrollIntoView({block:'center'});Gallery.level(0)}", dict(view=view, style=style))
+                t.p.wait_for_timeout(50)
+                k = t.js("()=>GalleryState.now.back.cat")
+                if act == 'enter':
+                    t.p.focus(f'.gx-go[data-go={k}]')
+                    t.p.keyboard.press('Enter')
+                else:
+                    t.press(f'.gx-go[data-go={k}]' if act == 'tap' else '[data-act=in]')
+                cat = '' if act == 'plus' else k
+                n = sum((not cat or cat in f['categories']) and (not style or style in f['styles']) for f in fns)
+                t.ok(f'{view}/{style}：元の分類 {k} で {act}', now() == [1, view, cat, style] and t.total() == n, [now(), t.total(), n])
+                t.js("()=>Gallery.level(0)")
+                t.ok(f'{view}/{style}：{act} のあと引くと、同じ分類へ戻らない', now()[0] == 0 and t.js(see, k), now())
     # キーボード：フォーカスを失わない
-    t.js("()=>{GalleryState.set({cat:'',style:'',level:1});Gallery.apply()}")
+    t.js("()=>{GalleryState.set({view:'sections',cat:'',style:'',level:1});Gallery.apply()}")
     t.p.focus('[data-v="button/neu/standard"] .gx-stage button')
     t.p.keyboard.press('-')
     t.ok('0段でフォーカスが分類へ移らない', now()[0] == 0 and t.js("()=>document.activeElement.dataset.go") == 'button', t.js("()=>document.activeElement.outerHTML.slice(0,80)"))
