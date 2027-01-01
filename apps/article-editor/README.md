@@ -7,7 +7,7 @@
 - これが記事エディターの**正本**。ここだけを直す。Editorial Studio（`apps/editorial-studio/`）は `python scripts/build_apps.py` でこれを組み込んで作る（手で写さない）。
 - 単体で開くと Noe Shiftica Journal の見た目（書体は Roboto Mono＋Zen Kaku、道具の面はニューモーフィズム）で動く。ヒーロー画像の読み込み欄あり。
 - 表の部品は `plugins/table-fit/table-fit.js`（TableLayout 2.0）を、`<script data-plugin="table-fit">` の印の所へ組み立ての道具が埋める。印の中は手で直さない。
-- 外からつなぐ口：設定 `window.ARTICLE_EDITOR_CONFIG`（起動前に置く）と差し込み口 `window.ArticleEditor`（api 1.1）。形は `spec.json` の `module`。設計は `spec/ai/modular-apps.md` の 3。
+- 外からつなぐ口：設定 `window.ARTICLE_EDITOR_CONFIG`（起動前に置く）と差し込み口 `window.ArticleEditor`（api 1.2）。形は `spec.json` の `module`。設計は `spec/ai/modular-apps.md` の 3。
 
 | 設定 | 単体の既定 | 意味 |
 | --- | --- | --- |
@@ -15,6 +15,7 @@
 | `outerTop` | `0` | 親の見出しの高さ（px） |
 | `heroPhotoPanel` | `true` | ヒーロー画像の読み込み欄を出す |
 | `startPanels` | `"open"` | 起動時にドックとオプションを開く |
+| `placement` | `true` | 部品を動かす・並べ替える操作を出す。`false` でも、保存した配置はそのまま表示する（2027-01-01） |
 | `splitView` | `false` | `true` で「閲覧」と「ページごとに表示」を別のボタンにする（統合版。2026-12-23） |
 | `typeface` | `"roboto-zen"` | 書体プリセットの既定（`roboto-zen`＝Zen／`original`＝Noto）。Editorial Studio も `roboto-zen` |
 
@@ -24,6 +25,7 @@
 | `setLayout`・`setColors(c,{silent,commit})`・`setPalette`・`loadArticle`・`resetStyles` | 外から文字組み・色・記事を入れる、CSS を戻す |
 | `addStateField`・`addExportCSS` | 履歴・お気に入り・設定の保存と CSS の書き出しに項目を足す。`historyOnly: true` は履歴専用 |
 | `commit`・`undo`・`redo`・`canUndo`・`canRedo`・`historyState` | 編集履歴 |
+| `documentId`・`state()`・`importState(json,{dry})`・`css()` | いまの記事の ID、状態 JSON、読み込み（`dry` は確かめるだけ。断るときは状態を変えない）、CSS（1.2） |
 | `panelState`・`togglePanel`・`setChromeHidden` | ツールバーとプロパティパネルの表示を読み取り、切り替える |
 
 スイスデザインの原則で組んだブログ記事ページの型と、文字組み・色・余白をその場で調整して CSS に書き出せる編集の道具。
@@ -209,6 +211,26 @@ claude.ai 以外で開いたときは、お気に入りはブラウザ内に保�
 
 2026-12-29 に `v`（3）・`to`（`text` / `box`）・`fit`（`all` / `first`）・`lv`（H1〜H6 ごと）・`eg`（段ごとの縁）・`os`・`oe`（光学的な揃え）を足した。`v` が 3 より前の保存は、箱の上端・1行目だけ・題は動かさない・線の表示も前のまま、で読む。勝手に新しい既定へは上げない。タブに「新しい既定にする」が出て、押すと切り替わり、取り消せる。
 
+### 部品を動かす・並べ替える（DC#024・2027-01-01）
+
+部品を選ぶと、プロパティに「配置 / Placement」が出る。操作の決まりと、ほかのアプリへの載せ方は `plugins/placement/README.md`。
+
+- **記事ごとに覚える**：配置・「要素」だけに当てた編集・その部品の揃えの指定は、記事の ID ごとに保存する（`swiss-blog-docs-v1`）。別の記事を開いても混ざらず、履歴も記事ごと。タグ全体の編集・配色・文字組みは、今までどおり全記事共通。
+- **部品の目印**（`data-edit-id`）は、動かした物にだけ付く。何も動かしていない記事の HTML・CSS は前と同じ。並べ替えると、「要素」の編集と揃えの指定も目印で指し直すので、同じ種類の別の部品へ移らない。
+- 原文が変わって「同じ部品」と言い切れない物は、当てずに保留として残し、状態 JSON にもそのまま出す。
+- **読み込み**：ライブラリの「JSON を読み込む」。「確かめる」で、当たる数と保留の数を先に見られる。別の記事・知らない版・壊れた JSON は断り、何も変えない。
+- お気に入り：`placement` の無い古い物と固定の基準は、配置に触らない。空の配置を保存した物だけが、配置を消す。
+- 自動の揃え（吸着・図の幅）は、動かす前の位置で測る。だから、揃え直しても、ずれは積み重ならない。
+
+| 書き出し | 並べ替え | 中身 |
+| --- | --- | --- |
+| CSS | 入らない（注意書きが付く） | 位置のずれだけ。並べ替えた幅で測った上の余白は省く |
+| 幅ごとの配置つき HTML | 幅ごと | 1枚で完結。小さなスクリプトが、幅に合わせて並べる |
+| 並びを固定・JS なし | 選んだ幅（既定は PC） | 1枚で完結。スクリプトなし。幅の名前がファイル名に入る。ほかの幅で開いても、並びは同じで、はみ出さない |
+| zip | 幅ごと | 今までの中身に、配置があるときだけ `placement.js` が足される |
+
+上の余白の微調整（実測）は、どの書き出しでも、そのとき表示していた幅の分だけ入る。
+
 ### 書き出しの範囲
 
 吸着した余白は、CSS の最後の `/* 位置の吸着 */` に、宣言として1回だけ入る。書き出した HTML で測り直すことはない。
@@ -217,6 +239,8 @@ claude.ai 以外で開いたときは、お気に入りはブラウザ内に保�
 - 書体が届かない・画像や表の高さが変わった場合も、そこから下の位置はずれる。余白の値は変わらない。
 
 ### 試験
+
+`python scripts/test_placement.py [identity|move|touch|parts|order|export|host] [--app article-editor|editorial-studio]` は、部品の移動・並べ替え・保存・書き出しを、本物のマウスと指の入力（Chromium）で試す。
 
 `python scripts/test_editorial_lines.py`（`BROWSER=webkit`・`PART=390|820|1440|rest` 可）は、全部の行を、アプリの計算とは別に、行の中へ置いた印で測る。拡大 100・125・150・200%、画素の密度 1・2 倍、長いスクロールの往復、画面の大きさ・文字・画像・書体の変化、縁、前の保存、書き出しを含む。合格は、文字が線から 0.5px 以内、線の位置が画面の 1 画素以内。拡大は、画面の幅と画素の密度を変えて作ったもので、指で広げる拡大は、Chromium の擬似操作（1.5・1.8・2.5 倍）で線の間隔がずれないことを1回だけ手で確かめた。実機は未確認。
 

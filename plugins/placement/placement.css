@@ -1,0 +1,21 @@
+/* Placement v1.0.0 — 配置の枠・線・ハンドル・調整欄。色は --pl-*（host が自分の色をつなぐ） */
+[data-pl-grab]{touch-action:pinch-zoom!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.pl-dragging,.pl-dragging *{cursor:grabbing!important}
+.pl-layer{--pl:var(--pl-accent,#0b66d8);--pl-on:var(--pl-on-accent,#fff);font:600 12px/16px system-ui,sans-serif}
+.pl-layer>*{position:fixed;z-index:var(--pl-z,87);box-sizing:border-box}
+.pl-layer [hidden],.pl-panel [hidden]{display:none!important}
+.pl-target{border:1.5px dashed var(--pl);border-radius:2px;pointer-events:none}
+.pl-line{background:var(--pl);pointer-events:none}
+.pl-slot{background:var(--pl);border-radius:2px;pointer-events:none}
+.pl-tip{padding:3px 8px;border-radius:6px;background:var(--pl);color:var(--pl-on);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.pl-grips{display:flex;gap:4px}
+.pl-grips button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:var(--pl);color:var(--pl-on);font:inherit;font-variant-numeric:tabular-nums;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.pl-grips .pl-handle{cursor:grab}
+.pl-grips .pl-speed{background:var(--pl-surface,#fff);color:var(--pl-ink,#1d1d1f);box-shadow:inset 0 0 0 1.5px var(--pl)}
+.pl-grips button:focus-visible,.pl-panel button:focus-visible{outline:2px solid var(--pl-accent,#0b66d8);outline-offset:2px}
+.pl-layer svg,.pl-pad svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pl-pad svg{width:16px;height:16px}
+.pl-pad,.pl-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.pl-pad button{display:grid;place-items:center;min-width:36px}
+.pl-at{font-variant-numeric:tabular-nums;font-size:12px;margin-left:4px}
+.pl-who{margin:0 0 8px}

@@ -1,0 +1,37 @@
+{
+  "id": "placement",
+  "version": "1.0.0",
+  "updated": "2027-01-01",
+  "author": "クラやん（claude-code）",
+  "purpose": "選んだ部品を、指・マウス・キーで動かす・並べ替える。幅ごとに覚え、CSS と JSON で往復する。単体では起動しない（DC#024）",
+  "plugins": {
+    "placement-core": "placement-core.js",
+    "placement-css": "placement.css",
+    "placement": "placement.js"
+  },
+  "requires": [],
+  "globals": {
+    "PlacementCore": "計算とデータ。画面に触らない",
+    "PlacementKit": "mount(host) → {setMode, cancel, reset, refresh, state, dispose}"
+  },
+  "data": {
+    "field": "swiss-blog/v1 の placement",
+    "version": 1,
+    "widths": { "phone": "≤700", "tablet": ">700 ≤1100", "desktop": ">1100" },
+    "unit": "CSS px。元の位置からのずれ"
+  },
+  "provisional": {
+    "fine_ratio": "4:1（実機で未確認。2:1・8:1 も選べる）",
+    "touch_threshold_px": 8,
+    "large_part": "高さが画面の 60% を超えたら、指ではハンドルだけ"
+  },
+  "tests": [
+    "node --test plugins/placement/test.mjs",
+    "scripts/test_placement.py（identity・move・touch・parts・order・export・host）",
+    "scripts/test_placement_webkit.py（WebKitGTK の短い検査）"
+  ],
+  "used_by": [
+    "apps/article-editor/index.html",
+    "apps/editorial-studio/index.html（記事エディターごと入る）"
+  ]
+}
