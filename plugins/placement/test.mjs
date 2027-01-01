@@ -49,6 +49,7 @@ test('吸着：縦の線と、文字は基準線',()=>{
   assert.deepEqual(C.snap({x:1,y:1},g),{x:0,y:0,line:{x:103,y:64}});
 });
 test('吸着：横だけ動かすと、線の外に置いた縦の位置は変わらない',()=>{const r=C.snap({x:95,y:3},{...g,start:{x:0,y:3}});assert.equal(r.y,3);assert.equal(r.x,97)});
+test('吸着と矢印：拡大した画面でも、見える線に合う',()=>{const z={scale:2,left:60,top:20,base:null,lines:{x:[0,100,200],y:null}};assert.deepEqual(C.snap({x:65,y:0},z),{x:70,y:0,line:{x:200,y:null}});assert.equal(C.step({x:0,y:0},z,1,0,true).x,20)});
 test('吸着：グリッドが停止なら動きのまま',()=>{assert.deepEqual(C.snap({x:5,y:5},{left:0,top:0,lines:{x:[],y:null}}),{x:5,y:5,line:{x:null,y:null}})});
 test('矢印は 1px、Shift は次の線まで',()=>{
   assert.deepEqual(C.step({x:0,y:0},g,1,0),{x:1,y:0});assert.deepEqual(C.step({x:0,y:0},g,1,0,true),{x:7,y:0});
