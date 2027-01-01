@@ -52,7 +52,7 @@ Textastic：Working Copy の最上位（Repositories）を外部フォルダと�
 | Design Library の移動と操作（検討用） | [タブ・目次・入力・画面遷移・動かせるパネルを切り替えて比べる](design-systems/visual-design/neumorphism/library-navigation-claude-2026-12-27.html)（[Claude で開く](https://claude.ai/artifact/C2tkcwXm82HgCV3KCrbPCz)） |
 | 既定の一覧・出発点 | [俺の既定](spec/human/azuma-defaults.html) · [新しいアプリの出発点](templates/neu-swiss-app/index.html) · [何ページもある HTML の出発点](templates/neu-swiss-pages/index.html) |
 | 階層の移動（中へ・外へ・隣へ） | [図入りの説明](spec/human/hierarchy-transitions.html) |
-| タイポグラフィ | [Type / Grid Lab](templates/type-grid-lab/index.html) |
+| タイポグラフィ | [Type / Grid Lab](templates/type-grid-lab/index.html) · [Swiss Grid System Atlas（HTML）](atlas-of-swiss-grid-system.html) · [SVG](atlas-of-swiss-grid-system.svg) · [用語・設計の参照](design-systems/visual-design/swiss-design/foundations/README.md#grid-system--atlas) |
 | 配色 | [Swiss Palette Engine](plugins/color-kit/swiss/index.html) · [面積検証](spec/human/color-distribution.html) |
 | 図形・レイアウト | [Form Kit](plugins/form-kit/index.html) · [Swiss Forms](plugins/form-kit/swiss/index.html) · [Swiss Layouts](templates/swiss-layouts/index.html) |
 | サイトの造形 | [Journal 7案（Website Studio）](apps/website-studio/index.html) · [Claude](https://claude.ai/artifact/SQVXGjaxYZZJSYZ6sdkdVX) |
