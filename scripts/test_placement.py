@@ -698,7 +698,7 @@ def export(browser, app):
     OVER = '()=>document.documentElement.scrollWidth-document.documentElement.clientWidth'
     html, name = save('#xresp')
     assert name.endswith('-responsive.html'), name
-    for bad in ('#pl-panel', 'PlacementKit', 'data-pl-', 'localStorage', 'class="ui', 'hit main', 'id="dock"'):
+    for bad in ('#pl-panel', 'PlacementKit', 'data-pl-', 'localStorage', 'class="ui', 'hit main', 'id="dock"', 'id="gridbtn"', 'id="share"'):
         assert bad not in html, f'編集の道具が混ざった：{bad}'
     fixed = {w: save('#xfix', w) for w in ('desktop', 'tablet', 'phone')}
     eq([n.rsplit('-', 2)[1] for _, n in fixed.values()], ['desktop', 'tablet', 'phone'], 'ファイル名に幅')
@@ -712,6 +712,7 @@ def export(browser, app):
     page.on('pageerror', lambda e: errs.append(str(e)))
     page.set_content(html, wait_until='load')
     page.wait_for_timeout(500)
+    eq(page.evaluate("()=>[getComputedStyle(document.querySelector('.toc ol')).listStyleType,getComputedStyle(document.querySelector('.rail')).gridColumnEnd,getComputedStyle(document.querySelector('header.hero')).backgroundColor!=='rgba(0, 0, 0, 0)']"), ['none', '4', True], '題・目次の見た目')
     eq(page.evaluate(H), order_pc, '公開 HTML の並び')
     eq(page.evaluate("()=>[...document.querySelectorAll('.toc ol a')].map(e=>e.textContent)"), ['章2', '章1', '章3'], '公開 HTML の目次')
     red = "()=>[...document.querySelectorAll('#article p')].filter(e=>getComputedStyle(e).color==='rgb(255, 0, 0)').length"

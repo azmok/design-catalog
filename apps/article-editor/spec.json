@@ -454,6 +454,10 @@
         ],
         "means": "起動時にドックとオプションを開くか"
       },
+      "placement": {
+        "default": true,
+        "means": "部品を動かす・並べ替える操作を出すか。false でも保存した配置は表示する"
+      },
       "typeface": {
         "default": "roboto-zen",
         "enum": [
@@ -465,7 +469,7 @@
     },
     "api": {
       "global": "window.ArticleEditor",
-      "version": "1.1",
+      "version": "1.2",
       "events": {
         "color": "fn(key, hex, {manual}) スウォッチの色が変わった",
         "layout": "fn(layout) 文字組みが変わった",
@@ -485,6 +489,9 @@
         "loadArticle": "(post | null)",
         "resetStyles": "()",
         "commit": "(label) 編集を履歴に追加",
+        "state": "() → 状態 JSON（swiss-blog/v1）",
+        "importState": "(json, {dry}) → {ok, applied, held, …}。断るときは状態を変えない",
+        "css": "() → いまの設定の CSS",
         "undo": "()",
         "redo": "()",
         "canUndo": "()",
@@ -495,10 +502,15 @@
         "setChromeHidden": "(bool)"
       },
       "properties": {
-        "api": "\"1.1\"",
+        "api": "\"1.2\"",
+        "documentId": "いまの記事の ID（post-…・slug-…・text-…・article-editor-sample）",
         "config": "今の設定",
         "ready": "起動が済んだら true"
       }
+    },
+    "storage_keys": {
+      "swiss-blog-docs-v1": "記事ごとの配置・要素の編集・揃えの指定（2027-01-01）",
+      "swiss-blog-placement-v1": "配置の操作の設定（動かし方・吸着・倍率）"
     },
     "storage_keys_unchanged": [
       "swiss-blog-ui-v1",

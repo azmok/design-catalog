@@ -3957,6 +3957,8 @@ function plPage(st,fixed='',run=!fixed){
   if(order)PLC.applyOrder(doc,order,fixed);
   for(const a of doc.querySelectorAll('a[href]'))if(/^\s*javascript:/i.test(a.getAttribute('href')))a.removeAttribute('href');
   for(const e of doc.querySelectorAll('.ui'))e.remove();
+  /* 共有の窓とグリッドの表示は、編集画面にしか無い。押しても何も起きないボタンを残さない */
+  for(const e of doc.querySelectorAll('.rail #share,.rail #gridbtn')){const up=e.closest('menu');(e.closest('li')||e).remove();if(up&amp;&amp;!up.children.length)up.remove()}
   /* いまの画面で測った幅は写しに残さない。公開する側の幅で決め直す */
   for(const e of doc.querySelectorAll('.prose,.prose figure'))for(const k of ['--tw','--mw','--mx','--fw','--fx','--pl','--cpl','--cpr'])e.style.removeProperty(k);
   add('style',cssFor(st,fixed?PL_W[fixed]+'の並びに固定':'幅ごとの配置つき',!fixed||fixed===plWidth(),true),'swiss-css');
@@ -4001,9 +4003,10 @@ function typeCSS(ly,st){
  out.push(w?'@media(min-width:'+w+'px){'+css+'}':css);
  }}return out.join('\n');
 }
-/* full：配置つきの HTML に入れる CSS（配置は別の &lt;style&gt;、並べ替えた幅の実測も入れる） */
+/* full：配置つきの HTML に入れる CSS（配置は別の &lt;style&gt;、並べ替えた幅の実測と、題・目次・関連記事・フッターの見た目も入れる） */
+const plPageStyle=e=&gt;/^(noe-css|article-colors)$/.test(e.id)||/^\s*\.(hero|art|related)\{/.test(e.textContent);
 function cssFor(st,name,live=false,full=false){
-  const base=[...document.querySelectorAll('style[data-export]')].map(s=&gt;s.textContent.trim()).join('\n\n');
+  const base=[...document.querySelectorAll('style')].filter(e=&gt;e.hasAttribute('data-export')||full&amp;&amp;plPageStyle(e)).map(s=&gt;s.textContent.trim()).join('\n\n');
   const L=['@import url(&quot;https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&amp;family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&amp;display=swap&quot;);',gfExport(st.rules),`/* Swiss blog — ${name}`,` * --B は行送り、--b は半行、--grid-step がガイド間隔、12段→4段、2色＋グリッド色`,` * ページのグリッド B=${st.pg.B}px offset ${st.pg.off}px、モジュール ${st.pg.L}行＋${st.pg.g}行 */`,'',
     base,'','/* 色（パネルで選んだ値で上書き） */',':root{',`  --band:${st.primary};`,`  --gr:${grVal(st.primary)};`,`  --or:${st.accent};`,`  --grid-color:${st.gridColor};`,'}'];
   for(const fn of aeCSS){const t=fn(st);if(t&amp;&amp;t.length)L.push(...(Array.isArray(t)?t:['',String(t)]))}
