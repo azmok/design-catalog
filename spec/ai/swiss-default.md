@@ -6,6 +6,8 @@
 > 対象：仕様書・見本・資料・報告・アプリの説明ページ。独自ブランドの本番サイト（Noe Shiftica など）は対象外。
 > **報告も同じ見た目**：Editorial の既定で作り、配色は内容に合わせて選ぶ（あずま 2026-12-27。2026-12-13 の「報告はレイアウト固定・配色だけ変える」を置きかえた）。タブ・スワイプ・明暗の切り替えは、用途に要る範囲で残す。ai-brains の `tools/report` は、文字・段組みと、押せる物（タブ・選択肢・ボタン）のニューモーフィズムまで移した。本文は平らなまま（あずま 2026-12-29）。
 
+> Grid の用語・視覚・細分割の参照は [Swiss Grid System / Atlas](../../design-systems/visual-design/swiss-design/foundations/README.md#grid-system--atlas)。図解の列数・寸法は媒体に応じて使い分ける。
+
 ## ① 固定する所（どの AI でも同じ）
 
 - **土台をそのまま使う**：[`design-systems/visual-design/swiss-design/default/`](../../design-systems/visual-design/swiss-design/default/README.md) の CSS・JS（Article Editor から書き出した生成物）。値を写して書き直さない。
