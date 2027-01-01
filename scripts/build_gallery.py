@@ -7,7 +7,8 @@
 
 - 1機能＝1枚のカード。種類は、見本の中の要素を道（pick＝子の番号の並び）で取り出す。親の要素は残すので、並びの CSS はそのまま効く
 - 種類ごとに id・for・name などへ前置きを付ける。同じページに並べても、ほかの種類とぶつからない
-- 見本の明るさと配色は、画面と別にできる。色の変数の規則だけを正本の CSS から写して、見本の面（.gx-ex）に掛け直す（gallery-theme.css）
+- 画面の枠（名前・道具・案内）は英語。見本の中身は日本語のまま（lang="ja"）。英語の名前は gallery.json の en（DC#023・claude-chat 2027-01-01）
+- 見本の配色は、画面と別にできる。明るさはいつも画面と同じ。色の変数の規則だけを正本の CSS から写して、見本の面（.gx-ex）に掛け直す（gallery-theme.css）
 """
 import json, re
 from html import escape as esc
@@ -20,8 +21,8 @@ MAP, SIZES = f'{lib.AI}/gallery.json', f'{lib.AI}/gallery-sizes.json'
 ASSETS = f'{lib.HUMAN}/assets'
 NOTE = '生成物：scripts/build_gallery.py が spec/ai/library/gallery.json と台帳から作る。手で直さない'
 PALETTE = ('riso-federal', '配色を決め打ちしない見本の置き場なので、強く出過ぎない紺と赤。見本の配色は別に選べる')
-LEVELS = [(1, '一覧'), (2, '小さめ'), (3, '標準'), (4, '大きめ'), (5, '展示')]
-EMBED = [8, 10, 16, 22, 28]     # 実物のページを開く窓の高さ（本文の行の数）。中が自分で縦に送れるので、測らない
+LEVELS = ['Categories', 'Overview', 'Compact', 'Standard', 'Large', 'Context']  # 大きさの段 0〜5。5 は、使う場面の見本（context）がある種類だけ。無ければ 4 の見せ方
+EMBED = [8, 10, 16, 22]             # 実物のページを開く窓の高さ（本文の行の数）。中が自分で縦に送れるので、測らない
 MIN = 250                       # 1つの種類に要る幅（px）。押す物・絵などの小さい物は、gallery.json の min で決める
 VOID = {'area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use'}
 
@@ -121,12 +122,12 @@ def load(src, entries):
         styles = {}
         for s, vs in f['styles'].items():
             if vs[0]['id'] == '*':  # 絵は、Neu Kit にある物を全部
-                vs = [dict(vs[0], id=n, name=f['names'].get(n, n), pick=[str(i)], has='<svg') for i, (n, _) in enumerate(icons)]
+                vs = [dict(vs[0], id=n, name=f['names'].get(n, n), en=f['names_en'].get(n, n.capitalize()), pick=[str(i)], has='<svg') for i, (n, _) in enumerate(icons)]
             styles[s] = [dict(v) for v in vs]
         froms = list(dict.fromkeys(v['from'] for vs in styles.values() for v in vs if v.get('from') and not v.get('missing')))
         native = [i for i in froms if by[i].get('compare') and by[i].get('fixtures')]
         if native:
-            styles['native'] = [dict(id='standard' if len(native) == 1 else i.split('.')[1], name='標準' if len(native) == 1 else by[i]['name'], native=True, **{'from': i}) for i in native]
+            styles['native'] = [dict(id='standard' if len(native) == 1 else i.split('.')[1], name='標準' if len(native) == 1 else by[i]['name'], en='Standard' if len(native) == 1 else g['native_en'][i], native=True, **{'from': i}) for i in native]
         used = [u['file'] for i in froms for u in by[i].get('used_by', [])] + [v['page'] for vs in styles.values() for v in vs if v.get('page')]
         proj = list(dict.fromkeys(f.get('projects', []) + [p['id'] for p in g['projects'] if any(x.startswith(tuple(p['paths'])) for x in used)]))
         whole = all(v.get('missing') for vs in styles.values() for v in vs)
@@ -135,6 +136,7 @@ def load(src, entries):
     return dict(g, functions=out)
 
 
+JA = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
 FLAGSHIP = ('apps/editorial-studio/', 'apps/article-editor/')  # フラッグシップ＝Editorial Studio・Article Editor で実際に使っている物
 
 
@@ -143,6 +145,12 @@ def problems(g, by, src):
     cats, styles = [c['id'] for c in g['categories']], [s['id'] for s in g['styles']]
     colls, projs = [c['id'] for c in g['collections']], [p['id'] for p in g['projects']]
     ids = [f['id'] for f in g['functions']]
+    grouped = [c for x in g['groups'] for c in x['categories']]
+    if grouped != cats:
+        bad.append('4つの見出し（groups）の中身が、分類の並びと違う')
+    named = [(x['id'], x) for k in ('categories', 'groups', 'styles', 'collections', 'projects', 'functions') for x in g[k]] + [(f"{f['id']}/{s}/{v['id']}", v) for f in g['functions'] for s, vs in f['styles'].items() for v in vs if v['id'] != '*']
+    bad += [f'{i}：英語の名前（en）が無い・日本語が混ざる' for i, x in named if not x.get('en') or JA.search(x['en'])]
+    bad += [f'ui_en の「{k}」の英語がおかしい' for k, v in g['ui_en'].items() if not v or JA.search(v)]
     bad += [f'機能の id が重複：{i}' for i in sorted({i for i in ids if ids.count(i) > 1})]
     for f in g['functions']:
         i = f['id']
@@ -157,6 +165,12 @@ def problems(g, by, src):
             bad += [f'{i}/{s}：種類の id が重複 {v}' for v in sorted({v for v in vids if vids.count(v) > 1})]
             for v in vs:
                 at, e = f"{i}/{s}/{v['id']}", by.get(v.get('from'))
+                if v.get('context'):
+                    x, c = v['context'], by.get(v['context']['from'])
+                    if not c or x.get('kind', 'default') not in c.get('fixtures', {}) or v.get('missing'):
+                        bad.append(f'{at}：使う場面の見本が無い')
+                    elif not re.search(('' if x['mark'][0] == '<' else r'<\w[^>]*') + re.escape(x['mark']), pick(src(f"{lib.AI}/{c['fixtures'][x.get('kind', 'default')]}"), x.get('pick'))):
+                        bad.append(f"{at}：使う場面の見本に {x['mark']!r} が無い")
                 if v.get('from'):
                     seen.setdefault(v['from'], []).append(at)
                     if not e:
@@ -193,10 +207,10 @@ def problems(g, by, src):
 def specimen(p, f, s, v, by, demos, where=''):
     """見本の中身（面の中に置く HTML）と、面のクラス・属性"""
     src, e, pre = p.src, by.get(v.get('from')), f"{where}{f['id']}-{s}-{v['id']}"
-    name = f"{f['name']}：{v['name']}"
+    name = f"{f['en']}: {v['en']}"
     if v.get('page'):
         return (f'<iframe class="gx-embed" data-grid-ignore loading="lazy" title="{esc(name)}" data-src="{esc(p.to(v["page"]))}"></iframe>'
-                f'<button type="button" class="gx-shield" aria-label="{esc(name)}を操作する"><span class="neu-app"><b class="neu-btn">操作する</b></span></button>'), 'gx-window', ''
+                f'<button type="button" class="gx-shield" lang="en" aria-label="Interact with {esc(name)}"><span class="neu-app"><b class="neu-btn">Interact</b></span></button>'), 'gx-window', ''
     if v.get('native'):
         html = isolate(lib.fixture(src, e, p=p), pre)
         frame = re.search(r'<iframe.*</iframe>', lib.native(e, html), re.S)[0].replace('class="native"', 'class="gx-native"', 1)
@@ -208,14 +222,29 @@ def specimen(p, f, s, v, by, demos, where=''):
     return html, 'ui neu-app' if e['surface'] == 'neu' else 'prose', ' inert' if e.get('static') and v.get('kind') != 'context' else ''
 
 
+def context(p, f, s, v, by):
+    """使う場面：その部品が入っている、台帳の別の見本。どれがその種類かに印（data-here）を付ける。無ければ空"""
+    x = v.get('context')
+    if not x:
+        return ''
+    e, mark = by[x['from']], x['mark']
+    html = pick(lib.fixture(p.src, e, x.get('kind', 'default'), p), x.get('pick'))
+    n = iter(range(10 ** 6))
+    html = re.sub(r'<li data-sf-item.*?</li>\s*', lambda m: m[0] if next(n) < 4 else '', html, flags=re.S)  # 一覧の項目は4つまで。場面が分かればよい
+    html = html.replace(mark, re.sub(r'^<\w+', r'\g<0> data-here', mark), 1) if mark[0] == '<' else re.sub(r'(<\w+)([^>]*' + re.escape(mark) + ')', r'\1 data-here\2', html, count=1)
+    cls = 'ui neu-app' if e['surface'] == 'neu' else 'prose'
+    return f'<div class="stage gx-stage gx-ctx {cls}" lang="ja" data-page-nav-skip>\n{isolate(html, f"ctx-{f["id"]}-{s}-{v["id"]}")}\n</div>'
+
+
 def variant(p, f, s, v, i, by, demos):
     key, star = f"{f['id']}/{s}/{v['id']}", ''
-    cap = f'<figcaption class="gx-cap" data-swiss-role="caption"><span>{esc(v["name"])}</span>%s</figcaption>'
+    where = f'<span class="gx-in"> in {esc(v["context"]["en"])}</span>' if v.get('context') else ''
+    cap = f'<figcaption class="gx-cap" data-swiss-role="caption"><span>{esc(v["en"])}{where}</span>%s</figcaption>'
     if v.get('missing'):
-        return f'<figure class="gx-v gx-none" data-v="{key}" data-gap>{cap % ""}<div class="gx-stage"><p data-swiss-role="caption">× 未実装</p></div></figure>'
+        return f'<figure class="gx-v gx-none" data-v="{key}" data-gap>{cap % ""}<div class="gx-stage"><p data-swiss-role="caption">× Not implemented</p></div></figure>'
     html, cls, extra = specimen(p, f, s, v, by, demos)
-    star = f'<button type="button" class="gx-star" data-fav="{key}" aria-pressed="false" aria-label="{esc(f["name"])}の{esc(v["name"])}をお気に入りにする">{STAR}</button>'
-    return f'<figure class="gx-v" data-v="{key}">{cap % star}<div class="stage gx-stage {cls}" data-page-nav-skip{extra}>\n{html}\n</div></figure>'
+    star = f'<button type="button" class="gx-star" data-fav="{key}" aria-pressed="false" aria-label="Favorite {esc(f["en"])}: {esc(v["en"])}">{STAR}</button>'
+    return f'<figure class="gx-v" data-v="{key}"{" data-ctx" if where else ""}>{cap % star}<div class="stage gx-stage {cls}" lang="ja" data-page-nav-skip{extra}>\n{html}\n</div>{context(p, f, s, v, by)}</figure>'
 
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>'
@@ -228,16 +257,17 @@ def card(p, g, f, by, demos):
     order.sort(key=lambda s: all(v.get('missing') for v in f['styles'][s]))
     first = order[0]
     slots = ''.join(f'<div class="gx-ex" data-style="{s}"{"" if s == first else " hidden"}>\n' + '\n'.join(variant(p, f, s, v, n, by, demos) for n, v in enumerate(f['styles'][s])) + '\n</div>' for s in order)
-    pickers = ''
+    pickers = chip = ''
     if len(order) > 1:
-        pickers = ('<div class="gx-look ui neu-app"><div class="neu-opts" role="group" aria-label="' + esc(f['name']) + 'の見た目">'
-                   + ''.join(f'<button type="button" class="neu-btn" data-look="{s}" aria-pressed="{"true" if s == first else "false"}" title="{names[s]["name"]}">{names[s]["short"]}</button>' for s in order)
-                   + f'</div><button type="button" class="neu-btn gx-back" data-look="" data-icon="undo" aria-label="全体の見た目に戻す" disabled></button></div>')
+        chip = f'<button type="button" class="gx-style" aria-expanded="false" aria-controls="look-{i}"><span class="lib-sr">{esc(f["en"])} style: </span><span data-style-name>{names[first]["en_short"]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>'
+        pickers = (f'<div class="gx-look ui neu-app" id="look-{i}" hidden><div class="neu-opts" role="group" aria-label="' + esc(f['en']) + ' style">'
+                   + ''.join(f'<button type="button" class="neu-btn" data-look="{s}" aria-pressed="{"true" if s == first else "false"}" title="{names[s]["en"]}">{names[s]["en_short"]}</button>' for s in order)
+                   + f'</div><button type="button" class="neu-btn gx-back" data-look="" data-icon="undo" aria-label="Use gallery style" title="Use gallery style" disabled></button></div>')
     alias = ''.join(f'<span class="gx-alias" id="{a}"></span>' for a in f['anchors'])
-    words = ' '.join([f['name'], i, f['words'], *(names[s]['name'] for s in order), *(v['name'] for vs in f['styles'].values() for v in vs), *(by[x]['semantic'] for x in f['sources'])])
+    words = ' '.join([f['name'], f['en'], i, f['words'], *(f"{names[s]['name']} {names[s]['en']}" for s in order), *(f"{v['name']} {v['en']}" for vs in f['styles'].values() for v in vs), *(by[x]['semantic'] for x in f['sources'])])
     return (f'<article class="gx-card" id="fn-{i}" data-fn="{i}" data-size="{f["size"]}" data-min="{f.get("min", MIN)}" data-cats="{" ".join(f["categories"])}" data-coll="{f["collection"]}" data-proj="{" ".join(f["projects"])}" data-lv="3" data-k="{i}-{first}-3" data-words="{esc(words)}" aria-labelledby="fn-{i}-t">{alias}'
-            f'<header class="gx-head"><h3 id="fn-{i}-t">{esc(f["name"])}</h3><span class="gx-n" data-swiss-role="caption" data-n></span>'
-            f'<button type="button" class="gx-star" data-fav="{i}" aria-pressed="false" aria-label="{esc(f["name"])}をお気に入りにする">{STAR}</button></header>{pickers}{slots}</article>')
+            f'<header class="gx-head"><h3 id="fn-{i}-t">{esc(f["en"])}</h3><span class="gx-n" data-swiss-role="caption" data-n></span>{chip}'
+            f'<button type="button" class="gx-star" data-fav="{i}" aria-pressed="false" aria-label="Favorite {esc(f["en"])}">{STAR}</button></header>{pickers}{slots}</article>')
 
 
 def tile(p, g, c, by, demos, n):
@@ -246,8 +276,8 @@ def tile(p, g, c, by, demos, n):
     v = next(x for x in f['styles'][s] if x['id'] == vid)
     html, cls, extra = specimen(p, f, s, v, by, demos, 'cat-')
     return (f'<article class="gx-tile" data-lv="3" data-k="cat-{c["id"]}-3" data-size="{"l" if f["size"] == "l" else "m"}" data-cat="{c["id"]}" aria-labelledby="cat-{c["id"]}-t">'
-            f'<header class="gx-head"><h3 id="cat-{c["id"]}-t"><button type="button" class="gx-go" data-go="{c["id"]}">{esc(c["name"])}</button></h3><span class="gx-n" data-swiss-role="caption" data-n>{n}</span></header>'
-            f'<div class="gx-ex"><div class="gx-v"><div class="stage gx-stage {cls}" data-page-nav-skip{extra}>\n{html}\n</div></div></div></article>')
+            f'<header class="gx-head"><h3 id="cat-{c["id"]}-t"><button type="button" class="gx-go" data-go="{c["id"]}">{esc(c["en"])}</button></h3><span class="gx-n" data-swiss-role="caption" data-n>{n}</span></header>'
+            f'<div class="gx-ex"><div class="gx-v"><div class="stage gx-stage {cls}" lang="ja" data-page-nav-skip{extra}>\n{html}\n</div></div></div></article>')
 
 
 # ---------- 前からのリンク（#component-button など）が着く先
@@ -276,11 +306,11 @@ def stub(rel, cat):
     to = '../index.html' + (f'#cat-{cat}' if cat else '')
     return f"""<!doctype html>
 <!-- {NOTE} -->
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Design Gallery へ移動</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Go to Design Gallery</title>
 <script>location.replace('../index.html'+(location.hash.length>1?location.hash:{json.dumps(f'#cat-{cat}' if cat else '')}))</script>
 <noscript><meta http-equiv="refresh" content="0;url={to}"></noscript></head>
-<body><p><a href="{to}">Design Gallery を開く</a></p></body></html>
+<body><p><a href="{to}">Open Design Gallery</a></p></body></html>
 """
 
 
@@ -336,13 +366,27 @@ def sizes_css(src):
             was = {}  # 目次の列があるときは、最初の段で全部書く
         by = {}
         for k, v in data.items():
-            if v[n] != was.get(k):
-                by.setdefault(tuple(v[n]), []).append(k)
-                was[k] = v[n]
+            row = (*v[n], data[k[:-1] + '4'][n][0] if k.endswith('-5') else 0)  # --shp＝使う場面の見本が無い種類の高さ（4段と同じ）
+            if row != was.get(k):
+                by.setdefault(row, []).append(k)
+                was[k] = row
         pre = ':root[data-nav=side] ' if nav else ''
-        rules = '\n'.join(','.join(f'{pre}[data-k={k}]' for k in ks) + f'{{--sh:{sh};--vc:{vc};--sel:{sel}}}' for (sh, vc, sel), ks in sorted(by.items()))
+        rules = '\n'.join(','.join(f'{pre}[data-k={k}]' for k in ks) + f'{{--sh:{sh};--vc:{vc};--sel:{sel}{f";--shp:{low}" if low else ""}}}' for (sh, vc, sel, low), ks in sorted(by.items()))
         out.append(rules if n == 0 else f'@media(min-width:{start}px){{\n{rules}\n}}')
     return '\n'.join(out) + '\n'
+
+
+def english(html, words):
+    """共通の部品が出した日本語（文字と読み上げの名前）を、この画面だけ英語にする。辞書に無ければ止める"""
+    def one(t):
+        k = re.sub(r'\s+', ' ', t).strip()
+        if not JA.search(k):
+            return t
+        if k not in words:
+            raise SystemExit(f'gallery.json の ui_en に無い言葉：{k}')
+        return t.replace(t.strip(), esc(words[k]))
+    html = re.sub(r'(?<=>)[^<>]+(?=<)', lambda m: one(m[0]), html)
+    return re.sub(r'(\s(?:aria-label|title|placeholder)=")([^"]*)"', lambda m: f'{m[1]}{one(m[2])}"', html)
 
 
 # ---------- ページ
@@ -356,18 +400,25 @@ def page(src, entries, g):
     member = lambda c: [f for f in fns if c in f['categories']]
     own = lambda c: [f for f in fns if f['categories'][0] == c]
     secs = ''.join(f'<section class="gx-sec" id="cat-{c["id"]}" data-sec="{c["id"]}" aria-labelledby="sec-{c["id"]}">'
-                   f'<h2 class="gx-h" id="sec-{c["id"]}">{esc(c["name"])}<span class="gx-n" data-swiss-role="caption" data-n>{len(own(c["id"]))}</span></h2>\n'
+                   f'<h2 class="gx-h" id="sec-{c["id"]}">{esc(c["en"])}<span class="gx-n" data-swiss-role="caption" data-n>{len(own(c["id"]))}</span></h2>\n'
                    + '\n'.join(card(p, g, f, by, demos) for f in own(c['id'])) + '\n</section>\n' for c in cats)
-    tiles = ''.join(tile(p, g, c, by, demos, len(member(c['id']))) + '\n' for c in cats)
-    nav = '<li><button type="button" data-jump="" aria-current="true"><span>すべて</span><span class="gx-n" data-n></span></button></li>' + ''.join(f'<li><button type="button" data-jump="{c["id"]}"><span>{esc(c["name"])}</span><span class="gx-n" data-n></span></button></li>' for c in cats)
+    # 4つの見出し：名前だけで、押す段は増やさない。中身が同じ名前の1つだけのとき（Motion）は、名前を重ねずに間だけ空ける
+    groups = [(x, [c for c in cats if c['id'] in x['categories']]) for x in g['groups']]
+    groups = [(x, cs, not (len(cs) == 1 and cs[0]['en'] == x['en'])) for x, cs in groups if cs]
+    tiles = ''.join((f'<h2 class="gx-h gx-gh" data-group="{" ".join(c["id"] for c in cs)}">{esc(x["en"])}</h2>\n' if head else f'<div class="gx-gh" role="presentation" data-group="{cs[0]["id"]}"></div>\n')
+                    + ''.join(tile(p, g, c, by, demos, len(member(c['id']))) + '\n' for c in cs) for x, cs, head in groups)
+    item = lambda k, n, now='': f'<li><button type="button" data-jump="{k}"{now}><span>{esc(n)}</span><span class="gx-n" data-n></span></button></li>'
+    nav = item('', 'All', ' aria-current="true"') + ''.join((f'<li class="gx-ng"><span class="gx-nh" id="ng-{x["id"]}">{esc(x["en"])}</span><ol aria-labelledby="ng-{x["id"]}">' if head else '<li class="gx-ng"><ol>')
+                                                          + ''.join(item(c['id'], c['en']) for c in cs) + '</ol></li>' for x, cs, head in groups)
     opts = lambda n, label, pairs: lib.opts(n, label, pairs, 'data-gx')
-    own_icon = {'star': STAR, 'filter': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>'}
-    btn = lambda n, icon, label, extra='': f'<button type="button" class="neu-btn" data-act="{n}"' + ('' if icon in own_icon else f' data-icon="{icon}"') + f' aria-label="{label}"{extra}>{own_icon.get(icon, "")}</button>'
-    find = ('<div class="gx-filters"><label class="neu-label" for="gx-cat">分類</label><div><select data-picker id="gx-cat" data-gx-select="cat"><option value="">すべて</option>' + ''.join(f'<option value="{c["id"]}">{esc(c["name"])}</option>' for c in cats) + '</select></div></div>'
-            + opts('style', '見た目がある物だけ', [('', 'すべて')] + [(s['id'], s['name']) for s in g['styles']])
-            + opts('coll', '集まり', [('', 'すべて')] + [(c['id'], c['name']) for c in g['collections'] if any(f['collection'] == c['id'] for f in fns)])
-            + opts('proj', 'プロジェクト', [('', 'すべて')] + [(x['id'], x['name']) for x in g['projects'] if any(x['id'] in f['projects'] for f in fns)])
-            + '<div class="neu-row"><button type="button" class="neu-btn" data-act="clear" data-icon="reset">絞り込みを解除</button></div>')
+    own_icon = {'star': STAR, 'filter': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+                'sections': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M4 9h16M4 15h9M4 19h16"/></svg>', 'categories': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>', 'all': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v2H5zM11 5h2v2h-2zM17 5h2v2h-2zM5 11h2v2H5zM11 11h2v2h-2zM17 11h2v2h-2zM5 17h2v2H5zM11 17h2v2h-2zM17 17h2v2h-2z"/></svg>'}
+    btn = lambda n, icon, label, extra='': f'<button type="button" class="neu-btn" data-act="{n}"' + ('' if icon in own_icon else f' data-icon="{icon}"') + f' aria-label="{label}" title="{label}"{extra}>{own_icon.get(icon, "")}</button>'
+    find = ('<div class="gx-filters"><label class="neu-label" for="gx-cat">Category</label><div><select data-picker id="gx-cat" data-gx-select="cat"><option value="">All</option>' + ''.join(f'<option value="{c["id"]}" data-search="{esc(c["name"])}">{esc(c["en"])}</option>' for c in cats) + '</select></div></div>'
+            + opts('style', 'Available style', [('', 'All')] + [(s['id'], s['en']) for s in g['styles']])
+            + opts('coll', 'Collection', [('', 'All')] + [(c['id'], c['en']) for c in g['collections'] if any(f['collection'] == c['id'] for f in fns)])
+            + opts('proj', 'Project', [('', 'All')] + [(x['id'], x['en']) for x in g['projects'] if any(x['id'] in f['projects'] for f in fns)])
+            + '<div class="neu-row"><button type="button" class="neu-btn" data-act="clear" data-icon="reset">Clear filters</button></div>')
     colors = p.colors()
     swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
     show = (opts('look', '全体の見た目', [('', 'それぞれ')] + [(s['id'], s['name']) for s in g['styles'] if s['id'] != 'other'])
@@ -376,7 +427,7 @@ def page(src, entries, g):
             + opts('nav', '目次の置き方', [('', '自動'), ('side', '横の列'), ('tabs', '上のタブ'), ('float', '浮かせる')])
             + opts('pinch', '2本指で段を変える', [('', 'する'), ('off', 'しない')])
             + '<div class="neu-row"><button type="button" class="neu-btn" data-act="reset" data-icon="reset">展示の設定を初期値に</button></div>')
-    panel = p.panel([('show', '展示', show, '')], HOME + '#component-link', theme=False)
+    panel = english(p.panel([('show', '展示', show, '')], HOME + '#component-link', theme=False), g['ui_en'])
     imports = [f for e in entries for f in e['imports']]
     css = list(dict.fromkeys(f for f in imports if f.endswith('.css') and f != lib.SD + 'swiss-default.css' and not f.startswith(lib.NK)))
     js = list(dict.fromkeys(f for f in imports if f.endswith('.js') and f not in (lib.SD + 'swiss-default.js', lib.NK + 'neu-kit.js', 'plugins/table-fit/table-fit.js')))
@@ -386,11 +437,11 @@ def page(src, entries, g):
     sheets = [f for f in p.sheets(css) if not f.startswith(lib.PN)] + [f'{ASSETS}/{x}' for x in ('library-type.css', 'library.css', 'library-palettes.css', 'gallery.css', 'gallery-theme.css', 'gallery-sizes.css')]
     scripts = [f for f in p.scripts(js, nav=()) if not f.endswith('/library.js')] + [f'{ASSETS}/gallery.js', f'{ASSETS}/library.js']
     links = '\n'.join(f'<link rel="stylesheet" href="{p.to(f)}">' for f in sheets)
-    data = dict(cats=[c['id'] for c in cats], anchors=anchors(g, entries), groups=GROUPS, embed=EMBED)
-    views = [('sections', 'まとまり'), ('categories', '分類'), ('all', '全部')]
+    data = dict(cats=[c['id'] for c in cats], anchors=anchors(g, entries), groups=GROUPS, levels=LEVELS, styles={s['id']: s['en_short'] for s in g['styles']}, words=g['ui_en'])
+    views = [('sections', 'Sections'), ('categories', 'Categories'), ('all', 'All')]
     return f"""<!doctype html>
 <!-- {NOTE} -->
-<html lang="ja" data-palette="{PALETTE[0]}" data-neu="soft" data-nav="tabs" data-ex-theme="light" data-ex-palette="{PALETTE[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-palette="{PALETTE[0]}" data-neu="soft" data-nav="tabs" data-ex-theme="light" data-ex-palette="{PALETTE[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design Gallery</title>
 <meta name="swiss:palette" content="{PALETTE[0]} {esc(PALETTE[1])}">
 <meta name="swiss:layout" content="P06 実物を見比べて選ぶページなので、段のそろった並び">
@@ -405,25 +456,24 @@ def page(src, entries, g):
 {''.join(f'<script defer blocking="render" src="{p.to(f)}"></script>' + chr(10) for f in scripts)}</head>
 <body>
 <header class="ui neu-app gx-bar" data-focus-hide><div class="gx-bar-in">
-<div class="neu-opts gx-views" role="group" aria-label="並べ方">{''.join(f'<button type="button" class="neu-btn" data-set-view="{i}" aria-pressed="{"true" if i == "sections" else "false"}">{n}</button>' for i, n in views)}</div>
-<div class="gx-tools"><div class="gx-zoom" role="group" aria-label="見本の大きさ">{btn('out', 'minus', '小さくして、多く見る')}<output class="neu-label" data-level aria-live="polite">標準</output>{btn('in', 'plus', '大きくする')}</div>
-{btn('fav', 'star', 'お気に入りだけ', ' aria-pressed="false"')}{btn('find', 'filter', '絞り込み', ' aria-controls="find" aria-expanded="false"')}{lib.THEME}<button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div></div></header>
-<aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="調整パネル" data-movable="library-view" data-guide data-focus-hide data-editorial="library" hidden>{panel}</aside>
-<aside class="ui neu-app neu-panel lib-panel gx-find" id="find" aria-label="絞り込み" data-movable="gallery-find" data-focus-hide hidden>{find}</aside>
+<div class="neu-opts gx-views" role="group" aria-label="View">{''.join(f'<button type="button" class="neu-btn" data-set-view="{i}" aria-pressed="{"true" if i == "sections" else "false"}" aria-label="{n}" title="{n}">{own_icon[i]}<span>{n}</span></button>' for i, n in views)}</div>
+<div class="gx-tools"><div class="gx-zoom" role="group" aria-label="Zoom">{btn('out', 'minus', 'Zoom out')}<output class="neu-label" data-level aria-live="polite">{LEVELS[3]}</output>{btn('in', 'plus', 'Zoom in')}</div>
+{btn('fav', 'star', 'Favorites only', ' aria-pressed="false"')}{btn('find', 'filter', 'Filters', ' aria-controls="find" aria-expanded="false"')}{english(lib.THEME, g['ui_en'])}<button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="Settings" aria-controls="view" aria-expanded="false"></button></div></div></header>
+<aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="Settings" data-movable="library-view" data-guide data-focus-hide data-editorial="library" hidden>{panel}</aside>
+<aside class="ui neu-app neu-panel lib-panel gx-find" id="find" aria-label="Filters" data-movable="gallery-find" data-focus-hide hidden>{find}</aside>
 <div class="hero lib-hero gx-hero"><div class="wrap g12"><hgroup><h1 data-page-title><b class="neu-press">Design Gallery</b><span>.</span></h1></hgroup>
-<p class="gx-total"><b data-total>{len(fns)}</b><span>の機能</span></p>
-<search class="ui neu-app gx-search" aria-label="見本を探す"><label class="neu-field" data-icon="search"><span class="lib-sr">見本を探す</span><input class="neu-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="ボタン、入力、色…" data-q></label></search></div></div>
+<search class="ui neu-app gx-search" aria-label="Search components"><label class="neu-field" data-icon="search"><span class="lib-sr">Search components</span><input class="neu-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Button, form, color…" data-q></label></search></div></div>
 <main class="wrap g12 art lib-art gx-main">
-<nav class="gx-nav" aria-label="分類" data-focus-hide><button type="button" class="gx-navbtn" aria-expanded="false" aria-controls="gx-list">目次</button><ol id="gx-list">{nav}</ol></nav>
+<nav class="gx-nav" aria-label="Categories" data-focus-hide><button type="button" class="gx-navbtn" aria-expanded="false" aria-controls="gx-list">Contents</button><ol id="gx-list">{nav}</ol></nav>
 <div class="lib gx-lib">
-<div class="gx-status" data-swiss-role="caption"><p aria-live="polite" data-status></p><button type="button" class="gx-clear" data-act="clear" hidden>解除</button></div>
+<div class="gx-status" data-swiss-role="caption"><p aria-live="polite" data-status><span><b data-total>{len(fns)}</b><span data-unit> Components</span></span><span data-terms></span></p><button type="button" class="gx-clear" data-act="clear" hidden>Clear</button><button type="button" class="gx-clear gx-edit" data-act="edit" aria-label="Edit Favorites">Edit<span> Favorites</span></button></div>
 <div class="gx gx-tiles" hidden>
 {tiles}</div>
 <div class="gx gx-grid">
 {secs}</div>
-<div class="gx-empty" hidden><p>合う見本が無い。</p><div class="ui neu-app"><button type="button" class="neu-btn" data-act="clear" data-icon="reset">絞り込みを解除</button></div></div>
+<div class="gx-empty" hidden><p>No components match.</p><div class="ui neu-app"><button type="button" class="neu-btn" data-act="clear" data-icon="reset">Clear filters</button></div></div>
 </div>
-<footer class="lib-foot" id="lib-end" data-swiss-role="caption">クラやん（claude-code）・2026-12-31</footer>
+<footer class="lib-foot" id="lib-end" data-swiss-role="caption">Claude (claude-code, claude-chat) · 2027-01-01</footer>
 </main>
 </body></html>
 """
