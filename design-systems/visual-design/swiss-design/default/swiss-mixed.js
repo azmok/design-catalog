@@ -48,7 +48,7 @@ const MIX_WEIGHT=[
   [500,'.site nav a, .site .mark small, .crumb ol, .hmeta, .rail, .hero hgroup p, .lead, blockquote p, .hs span, .cov li, .rel .rd'],
   [700,'strong, b, th, dfn, summary, legend, h2, h3, h4, h5, h6, button, caption, dt, label, output, sup a, code .k, .lab, .covsum, .hmeta dd, .toc a.on, .related .rt, .foot .brand, .hs :is(.h2,.h3,.h4,.h5,.h6)'],
   [900,'.hero h1, .hs .h1, .site .mark'],
-  [500,'.site .mark small, .foot .mission strong, .inl dt, .hmeta dt, cite, em'],
+  [500,'.site .mark small, .foot .mission strong, .inl dt, .hmeta dt, cite, em, kbd'],
   [400,'.site input, .opts label, label .hint']];
 const mixPre=(pre,sel)=>sel.split(/,\s*(?![^()]*\))/).map(x=>pre+'body>'+x+','+pre+MIX_SCOPE+' '+x).join(',');
 function mixRules(pre,f){const c=w=>MIX.comp(w);return MIX.PROPERTY+'\n'+pre+'body{--ae-ls:var(--ls,.01em)}\n'+pre+MIX_SCOPE+'{--jp:'+MIX.family(f)+';--lat:var(--jp);--mono:var(--jp);--ae-c:'+c(400)+';font-family:var(--jp);font-synthesis-weight:none}\n'+pre+MIX_SCOPE+','+pre+MIX_SCOPE+' *{letter-spacing:'+MIX.LS+'}\n'+MIX_LS.map(([sel,v])=>mixPre(pre,sel)+'{--ae-ls:'+v+'}').join('\n')+'\n'+MIX_WEIGHT.map(([w,sel])=>mixPre(pre,sel)+'{--ae-c:'+c(w)+'}').join('\n')}

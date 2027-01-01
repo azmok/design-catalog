@@ -280,6 +280,10 @@ def opts(name, label, pairs, attr='data-sf-filter'):
 ARTWORK = '<div class="lib-artwork" aria-hidden="true"><i class="la-tray"><i class="la-raised"></i><i class="la-recess"></i><i class="la-plate"></i><i class="la-accent"></i></i></div>'
 
 
+# 明るい・暗いのボタン。動きは library.js
+THEME = '<button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button>'
+
+
 class Page:
     def __init__(self, src, path):
         self.src, self.path = src, f'{BENCH}/{path}'
@@ -304,8 +308,8 @@ class Page:
     def fonts(self):
         return re.search(r'<link rel="preconnect".*?display=swap"[^>]*>', self.src(SD + 'head.html'), re.S)[0]
 
-    def panel(self, extra=(), link=BENCH + '/components/navigation.html#component-link'):
-        """調整パネル（1つ）の中身。extra＝前に足すタブ [(id, 名前, 中身, 属性)]"""
+    def panel(self, extra=(), link=BENCH + '/components/navigation.html#component-link', theme=True):
+        """調整パネル（1つ）の中身。extra＝前に足すタブ [(id, 名前, 中身, 属性)]。theme＝明るい・暗いのボタンをここに置くか（ギャラリーは上のバーに置く）"""
         colors = self.colors()
         swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
         tune = ('<div class="lib-tune" role="group" aria-label="リンクの彫り">'
@@ -314,8 +318,8 @@ class Page:
                 + '<p class="neu-label lib-mode" data-mode aria-live="polite"></p><label class="lib-knob"><span class="neu-label">枠の色</span><input type="color" name="line" value="#c0ffb8"></label>'
                 + ''.join(f'<label class="lib-knob"><span class="neu-label">{n}</span><input class="neu-range" type="range" name="{k}" min="0" max="{m}" step="{st}" value="{v}"><b data-out="{k}"></b></label>' for k, n, m, st, v in (('lineW', '枠の太さ', .5, .01, .3), ('lineA', '枠の濃さ', 100, 1, 100), ('shade', '影：黒→色', 100, 1, 0), ('edge', '縁の光', 100, 1, 100), ('blur', '光の広がり', 24, .5, 0)))
                 + '<div class="neu-row"><button type="button" class="neu-btn" data-icon="reset" aria-label="この明るさの塗りを既定に戻す"></button></div></div>')
-        theme = '<div class="neu-row"><button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button></div>'
-        looks = (theme + opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
+        switch = f'<div class="neu-row">{THEME}</div>' if theme else ''
+        looks = (switch + opts('palette', '配色', [('', '段ごと')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-view')
                  + opts('size', '文字の大きさ', [('small', '小'), ('', '中'), ('large', '大')], 'data-view') + opts('motion', 'ページの動き', [('slow', 'ゆっくり'), ('on', 'ふつう'), ('off', 'なし')], 'data-view'))
         # 調整パネルは1つ。設定の種類はタブで分ける（あずま 2026-12-30）。罫線と部品の中身は plugins/editorial-controls/editor.js が入れる
         kinds = [*extra, ('look', '見た目', looks, ''), ('link', 'リンク', tune, ''), ('grid', '罫線', '', ' data-editorial-slot="grid"'), ('parts', '部品', '', ' data-editorial-slot="parts"'), ('state', '保存', '', '')]

@@ -129,7 +129,11 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:4px;cursor:he
 q{quotes:"「" "」" "『" "』"}
 code,kbd,samp{font-family:var(--mono);font-size:.875em}
 code{background:var(--soft);padding:.1em .35em}
-kbd{display:inline;line-height:1.3;padding:0 .4em;border:1.5px solid var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+/* キー：上の面と、少し見える前の厚みを、1枚の SVG の線で描く。幅は文字に合わせて伸び、線の太さと角は変わらない。色は文字と同じ（あずま 2027-01-01） */
+kbd{display:inline;position:relative;white-space:nowrap;line-height:1.3;padding:0 .6em;font-size:.8em;font-weight:500}
+kbd:has(kbd){padding:0;font-size:1em}kbd:has(kbd)::before{content:none} /* 同時に押すキー：枠は中の1つずつだけ */
+kbd::before{content:"";position:absolute;inset:-.22em 0 calc(-.22em - 3px);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Crect x='.6' y='.6' rx='3' style='width:calc(100%25 - 1.2px);height:calc(100%25 - 4.2px)'/%3E%3Crect x='.6' y='.6' rx='3' style='width:calc(100%25 - 1.2px);height:calc(100%25 - 1.2px)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Crect x='.6' y='.6' rx='3' style='width:calc(100%25 - 1.2px);height:calc(100%25 - 4.2px)'/%3E%3Crect x='.6' y='.6' rx='3' style='width:calc(100%25 - 1.2px);height:calc(100%25 - 1.2px)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media(forced-colors:active){kbd::before{background:none;-webkit-mask:none;mask:none;border:1px solid CanvasText;border-radius:3px}}
 samp{color:var(--gr)}
 sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;font-family:var(--lat)}
 sup{top:-.55em}sub{bottom:-.25em}
@@ -261,7 +265,7 @@ const MIX_WEIGHT=[
   [500,'.site nav a, .site .mark small, .crumb ol, .hmeta, .rail, .hero hgroup p, .lead, blockquote p, .hs span, .cov li, .rel .rd'],
   [700,'strong, b, th, dfn, summary, legend, h2, h3, h4, h5, h6, button, caption, dt, label, output, sup a, code .k, .lab, .covsum, .hmeta dd, .toc a.on, .related .rt, .foot .brand, .hs :is(.h2,.h3,.h4,.h5,.h6)'],
   [900,'.hero h1, .hs .h1, .site .mark'],
-  [500,'.site .mark small, .foot .mission strong, .inl dt, .hmeta dt, cite, em'],
+  [500,'.site .mark small, .foot .mission strong, .inl dt, .hmeta dt, cite, em, kbd'],
   [400,'.site input, .opts label, label .hint']];
 const mixPre=(pre,sel)=>sel.split(/,\s*(?![^()]*\))/).map(x=>pre+'body>'+x+','+pre+MIX_SCOPE+' '+x).join(',');
 function mixRules(pre,f){const c=w=>MIX.comp(w);return MIX.PROPERTY+'\n'+pre+'body{--ae-ls:var(--ls,.01em)}\n'+pre+MIX_SCOPE+'{--jp:'+MIX.family(f)+';--lat:var(--jp);--mono:var(--jp);--ae-c:'+c(400)+';font-family:var(--jp);font-synthesis-weight:none}\n'+pre+MIX_SCOPE+','+pre+MIX_SCOPE+' *{letter-spacing:'+MIX.LS+'}\n'+MIX_LS.map(([sel,v])=>mixPre(pre,sel)+'{--ae-ls:'+v+'}').join('\n')+'\n'+MIX_WEIGHT.map(([w,sel])=>mixPre(pre,sel)+'{--ae-c:'+c(w)+'}').join('\n')}

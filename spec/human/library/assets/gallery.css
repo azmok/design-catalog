@@ -96,6 +96,7 @@
 [data-lv="4"] .gx-v:not(.gx-none)>.gx-stage:not(.gx-window)>*{zoom:1.25}[data-lv="5"] .gx-v:not(.gx-none)>.gx-stage:not(.gx-window)>*{zoom:1.6}
 .gx-native{display:block;width:100%;height:calc(var(--sh)*var(--B));border:0;background:Canvas;color-scheme:light}
 :root[data-ex-theme=dark] .gx-native{color-scheme:dark}
+.gx-embed{color-scheme:light}:root[data-ex-theme=dark] .gx-embed{color-scheme:dark}
 [data-lv="4"] .gx-native{height:calc(var(--sh)*var(--B)/1.25)}[data-lv="5"] .gx-native{height:calc(var(--sh)*var(--B)/1.6)}
 /* 実物のページ。押すまでは、上に透明のボタンを置く（指で送るとき・つまむときに、中のページに取られない） */
 .stage.gx-window{position:relative;overflow:hidden;border-radius:4px!important;box-shadow:var(--sh-1)!important}
@@ -111,15 +112,18 @@
 .gx-ex :is(.neu-press,.neu-sunk,a.neu-link){filter:var(--exf)!important}
 /* 2本指：見本の並びの上だけ、拡大の動きを受け取る。送る動きは止めない。ほかの所と、切ってあるときは、ふつうの拡大ができる */
 :root[data-pinch]:not([data-zoomed]) .gx{touch-action:pan-x pan-y}
-.gx-filters{margin-bottom:20px}
+.gx-filters{margin-bottom:20px}.gx-filters :is(.pk,.pk-btn,.neu-select){width:100%;max-width:none}
+/* 絞り込みのパネル：調整パネルと並べて開ける */
+@media(min-width:821px){.neu-app.gx-find:not(.mp-on){right:366px}}
 :root[data-size=small] .gx-hero,:root[data-size=large] .gx-hero{zoom:normal}
 @media(max-width:700px){
-.gx-bar-in{gap:6px}.gx-tools{gap:8px}
+.gx-bar-in{gap:6px}.gx-tools{gap:4px}
 .gx-tools>.gx-zoom{position:fixed;z-index:22;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));margin:0;gap:4px;padding:4px;border-radius:26px;background:var(--s-face);box-shadow:var(--sh-2)}
 .gx-zoom .neu-btn{box-shadow:none!important;background:none!important}.gx-zoom output{min-width:3.2em}
-.gx-views>.neu-btn{padding-inline:11px!important}
+.gx-views>.neu-btn{padding-inline:8px!important}
 .gx-ex{padding-inline:12px}.gx-head{padding-left:12px}.gx-look{padding-inline:12px}
 .lib-foot{margin-bottom:64px}}
+@media(max-width:380px){.neu-app.gx-bar{padding-inline:8px}.gx-views>.neu-btn{padding-inline:3px!important}}
 @media print{.gx-bar,.gx-nav,.gx-star,.gx-shield{display:none!important}}
 @media(forced-colors:active){.gx-card,.gx-tile{border:1px solid CanvasText}}
 /* 見本を面の幅に収める。入力と選ぶ欄だけ（部品の形・色は変えない） */

@@ -3,7 +3,7 @@
 (function(){'use strict';
 const S=window.GalleryState,root=document.documentElement,$=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const DATA=JSON.parse($('#gx-data').textContent),NAMES={1:'一覧',2:'小さめ',3:'標準',4:'大きめ',5:'展示'};
-const grid=$('.gx-grid'),tiles=$('.gx-tiles'),lib=$('.gx-lib'),nav=$('.gx-nav'),query=$('[data-q]'),panel=$('#view'),opener=$('#view-open');
+const grid=$('.gx-grid'),tiles=$('.gx-tiles'),lib=$('.gx-lib'),nav=$('.gx-nav'),query=$('[data-q]'),panel=$('#view'),opener=$('#view-open'),finder=$('#find'),findBtn=$('[data-act=find]');
 const fold=t=>t.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s\u30fb]+/g,' ').trim();
 const cards=$$('.gx-card').map(el=>({el,id:el.dataset.fn,cats:el.dataset.cats.split(' '),coll:el.dataset.coll,proj:el.dataset.proj.split(' '),words:fold(el.dataset.words+' '+$('h3',el).textContent),n:$('.gx-head [data-n]',el),looks:$$('[data-look]',el),
   ex:$$('.gx-ex',el).map(x=>({el:x,style:x.dataset.style,v:$$('.gx-v',x).map(f=>({el:f,id:f.dataset.v,gap:f.hasAttribute('data-gap')}))}))}));
@@ -58,7 +58,7 @@ function apply(){const s=S.now;
   const f=filters(s),total=cards.filter(c=>c.plan).length;
   $('[data-total]').textContent=n;$('.gx-empty').hidden=!!n;$('.gx-clear').hidden=!f.length;
   const say=(f.length?`${total} のうち ${n}　${f.join('・')}`:`種類は ${slots}`)+(S.kept?'':'　設定はこの端末に残せない');if($('[data-status]').textContent!==say)$('[data-status]').textContent=say;
-  const find=$('[data-act=find]'),extra=['cat','style','coll','proj'].filter(k=>s[k]).length;extra?find.dataset.count=extra:delete find.dataset.count;
+  const extra=['cat','style','coll','proj'].filter(k=>s[k]).length;extra?findBtn.dataset.count=extra:delete findBtn.dataset.count;
   $('[data-act=fav]').setAttribute('aria-pressed',String(!!s.fav));$('output[data-level]').textContent=NAMES[s.level];$('[data-act=out]').disabled=s.level===1;$('[data-act=in]').disabled=s.level===5;
   for(const b of $$('[data-set-view]'))b.setAttribute('aria-pressed',String(b.dataset.setView===s.view));
   for(const b of $$('.gx-star'))b.setAttribute('aria-pressed',String((b.dataset.fav.includes('/')?s.favV:s.favC).includes(b.dataset.fav)));
@@ -98,8 +98,12 @@ const slides=()=>root.dataset.motion!=='off'&&(!matchMedia('(prefers-reduced-mot
 const near=r=>r.bottom>-200&&r.top<innerHeight+200,first=()=>new Map(boxes().map(e=>[e,e.getBoundingClientRect()]).filter(([,r])=>near(r)));
 function glide(was){for(const e of boxes()){const a=was.get(e),b=e.getBoundingClientRect();if(!near(b))continue;e.animate(a?[{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}]:[{opacity:0},{opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.25,1)'})}}
 /* ---- 押す物 */
-const show=tab=>{if(panel.hidden)opener.click();NeuTabs.open('vp-'+tab);$('[data-act=find]').setAttribute('aria-expanded','true')};
-new MutationObserver(()=>{if(panel.hidden)$('[data-act=find]').setAttribute('aria-expanded','false')}).observe(panel,{attributeFilter:['hidden']});
+/* 絞り込みと調整は、別のパネル（あずま 2027-01-01）。狭い画面では重なるので、片方を開くともう片方を閉じる */
+const narrow=matchMedia('(max-width:820px)');
+findBtn.addEventListener('click',()=>{finder.hidden=!finder.hidden});
+finder.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){finder.hidden=true;findBtn.focus()}});
+new MutationObserver(()=>{findBtn.setAttribute('aria-expanded',String(!finder.hidden));if(!finder.hidden&&!panel.hidden&&narrow.matches)opener.click()}).observe(finder,{attributeFilter:['hidden']});
+new MutationObserver(()=>{if(!panel.hidden&&narrow.matches)finder.hidden=true}).observe(panel,{attributeFilter:['hidden']});
 const none={cat:'',style:'',coll:'',proj:'',fav:'',q:''};
 function jump(cat){const s=S.now;nav.removeAttribute('data-open');$('.gx-navbtn').setAttribute('aria-expanded','false');
   if(s.view==='sections'&&!s.cat&&cat){const x=secs.find(x=>x.cat===cat);scrollTo({top:scrollY+$('.gx-h',x.el).getBoundingClientRect().top-barEnd(),behavior:slides()?'smooth':'instant'});mark(cat);return}
@@ -112,8 +116,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('button');if(!t
   if(d.fav){const k=d.fav.includes('/')?'favV':'favC',list=S.now[k];const next={[k]:list.includes(d.fav)?list.filter(v=>v!==d.fav):[...list,d.fav]};if(S.now.fav)refine(next);else{S.set(next);t.setAttribute('aria-pressed',String(next[k].includes(d.fav)))}return}
   if(t.classList.contains('gx-shield')){const w=t.parentElement;wake(w);w.dataset.on='';$('iframe',w).focus();return}
   if(t.classList.contains('gx-navbtn')){const on=nav.toggleAttribute('data-open');t.setAttribute('aria-expanded',String(on));return}
-  switch(d.act){case'in':level(S.now.level+1);break;case'out':level(S.now.level-1);break;case'fav':refine({fav:S.now.fav?'':'1'});break;case'find':panel.hidden||$('#vp-find').hidden?show('find'):opener.click();break;
-    case'clear':query.value='';refine({...none});break;case'reset':{const s=S.now,keep={favC:s.favC,favV:s.favV};S.reset();change({...keep});break}}});
+  switch(d.act){case'in':level(S.now.level+1);break;case'out':level(S.now.level-1);break;case'fav':refine({fav:S.now.fav?'':'1'});break;case'clear':query.value='';refine({...none});break;case'reset':{const s=S.now,keep={favC:s.favC,favV:s.favV};S.reset();change({...keep});break}}});
 document.addEventListener('change',e=>{const f=e.target;if(f.matches?.('[data-gx]')){const k=f.dataset.gx,v=f.dataset.value;if(S.now[k]===v)return;['style','coll','proj','fav','gaps'].includes(k)?refine({[k]:v}):change({[k]:v})}
   else if(f.id==='gx-cat'&&f.value!==S.now.cat){S.set({cat:f.value});apply();top();remember()}});
 query.value=S.now.q;let typing;query.addEventListener('input',()=>{clearTimeout(typing);typing=setTimeout(()=>refine({q:query.value.slice(0,80).trim()}),120)});
@@ -128,13 +131,17 @@ lib.addEventListener('submit',e=>{if(e.target.closest('.gx-stage')&&(e.submitter
 lib.addEventListener('click',e=>{if(e.target.closest?.('.gx-stage a[href]'))e.preventDefault()},true);
 for(const i of $$('.gx-stage :is(input,textarea,select)'))i.autocomplete='off';
 /* 見本から出る一覧（検索して選ぶ）にも、見本の色を掛ける */
-let from=null;lib.addEventListener('pointerdown',e=>{from=e.target.closest('.gx-ex')},true);lib.addEventListener('keydown',e=>{from=e.target.closest('.gx-ex')},true);panel.addEventListener('pointerdown',()=>{from=null},true);panel.addEventListener('keydown',()=>{from=null},true);
+let from=null;lib.addEventListener('pointerdown',e=>{from=e.target.closest('.gx-ex')},true);lib.addEventListener('keydown',e=>{from=e.target.closest('.gx-ex')},true);for(const p of [panel,finder])for(const k of ['pointerdown','keydown'])p.addEventListener(k,()=>{from=null},true);
 new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1&&n.classList.contains('pk-pop')&&from)n.classList.add('gx-scope')}).observe(document.body,{childList:true});
-/* ブラウザ標準の見本の明るさ */
-const tone=f=>{try{const d=f.contentDocument;if(d?.body?.childElementCount)d.documentElement.style.colorScheme=root.dataset.exTheme}catch{}},natives=$$('.gx-native');
-for(const f of natives)f.addEventListener('load',()=>tone(f));
+/* 枠の中（ブラウザ標準の見本・実物のページ）の明るさも、画面と同じにする。実物のページが覚えた設定は書き換えない。ファイルで直接開いたときは、実物のページの中に触れない（ブラウザの決まり） */
+const tone=f=>{try{const d=f.contentDocument;if(!d?.body?.childElementCount)return;const h=d.documentElement,t=root.dataset.exTheme;h.style.colorScheme=t;if(!f.matches('.gx-embed'))return;if(h.dataset.theme!==t)h.dataset.theme=t;
+  /* 端末の明るさだけを見ているページ：その条件を、画面の明るさで読み替える */
+  for(const s of d.styleSheets){let r;try{r=s.cssRules}catch{continue}for(const m of r){if(!m.media)continue;const q=asked.get(m)||/^\(prefers-color-scheme:\s*(dark|light)\)$/.exec(m.media.mediaText)?.[1];if(!q)continue;asked.set(m,q);m.media.mediaText=q===t?'all':'not all'}}}catch{}},asked=new WeakMap(),frames=$$('.gx-native,.gx-embed');
+for(const f of frames)f.addEventListener('load',()=>tone(f));
 /* 実物のページは、近づいたら開く */
-const wake=w=>{const f=$('iframe[data-src]',w);if(f){f.src=f.dataset.src;f.removeAttribute('data-src')}};
+const wake=w=>{const f=$('iframe[data-src]',w);if(!f)return;f.src=f.dataset.src;f.removeAttribute('data-src');
+  /* 絵や字の読み込みを待たずに、中身が来たらすぐ明るさを合わせる */
+  let n=0;const wait=setInterval(()=>{tone(f);let d;try{d=f.contentDocument}catch{}if(++n>100||!d||d.URL!=='about:blank'&&d.readyState==='complete')clearInterval(wait)},60)};
 const io=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){wake(x.target);io.unobserve(x.target)}},{rootMargin:'300px 0px'});for(const w of $$('.gx-window'))io.observe(w);
 /* 彫った字のフィルターは、見本の明るさの色で塗った写しを使う（元は relief.js） */
 let copies;function relief(){if(!window.NeuRelief)return;NeuRelief.refresh(lib);
@@ -142,7 +149,7 @@ let copies;function relief(){if(!window.NeuRelief)return;NeuRelief.refresh(lib);
   for(const e of $$('.gx-ex :is(.neu-press,.neu-sunk,a.neu-link)')){const id=/#(rl-[\w-]+)/.exec(e.style.filter)?.[1];if(!id)continue;const f=document.getElementById(id);if(f&&!document.getElementById('ex-'+id)){const c=f.cloneNode(true);c.id='ex-'+id;copies.append(c)}
     const v=e.style.filter.replace('#'+id,'#ex-'+id);if(e.style.getPropertyValue('--exf')!==v)e.style.setProperty('--exf',v)}}
 let late;addEventListener('resize',()=>{clearTimeout(late);late=setTimeout(()=>{relief();remember()},160)});
-new MutationObserver(()=>natives.forEach(tone)).observe(root,{attributeFilter:['data-ex-theme']});
+new MutationObserver(()=>frames.forEach(tone)).observe(root,{attributeFilter:['data-ex-theme']});
 /* ---- 目次の「いまここ」 */
 let now='';function mark(k){if(k===now)return;now=k;for(const b of $$('[data-jump]',nav)){const on=b.dataset.jump===k;b.setAttribute('aria-current',String(on));if(on&&root.dataset.nav==='tabs')nav.scrollTo({left:b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2,behavior:slides()?'smooth':'instant'})}}
 function spy(){const s=S.now;if(s.view!=='sections'||s.cat){now='';return}const y=barEnd()+60;let k='';for(const x of secs){if(x.el.hidden)continue;if($('.gx-h',x.el).getBoundingClientRect().top<=y)k=x.cat;else break}mark(k)}
@@ -184,5 +191,5 @@ prune();history.scrollRestoration='manual';apply();
 const again=performance.getEntriesByType?.('navigation')[0]?.type;if(!((again!=='reload'&&again!=='back_forward')&&open()))restore();
 addEventListener('pagehide',()=>{clearTimeout(timer);keep()});
 /* 高さを測る道具（scripts/library_heights.py）と試験が使う */
-window.Gallery={level,apply,cards,open};
+window.Gallery={level,apply,cards,open,wake};
 })();
