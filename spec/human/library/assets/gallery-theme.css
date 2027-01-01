@@ -1,4 +1,4 @@
-/* 生成物：scripts/build_gallery.py が spec/ai/library/gallery.json と台帳から作る。手で直さない。見本の面だけに掛ける色。画面の明るさ・配色とは別に、:root の data-ex-theme・data-ex-palette で決まる */
+/* 生成物：scripts/build_gallery.py が spec/ai/library/gallery.json と台帳から作る。手で直さない。見本の面だけに掛ける色。明るさはいつも画面と同じ、配色は見本だけ変えられる。:root の data-ex-theme・data-ex-palette で決まる */
 .gx-ex,.gx-scope{color-scheme:light}:root[data-ex-theme=dark] :is(.gx-ex,.gx-scope){color-scheme:dark}
 /* design-systems/visual-design/swiss-design/default/swiss-default.css */
 :is(.gx-ex,.gx-scope){--bg:light-dark(#fff,#0f1314);--ink:light-dark(#111,#eef1f1);--mute:light-dark(#5b6466,#9aa5a6);--hair:light-dark(#d5dada,#2b3335);--soft:light-dark(#f2f5f5,#161d1e);--gr:light-dark(#075056,#5fb3ae);--band:#075056;--or:#ff5b04}

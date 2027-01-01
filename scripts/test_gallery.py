@@ -97,7 +97,7 @@ class Tab:
         self.p, self.touch, self.bad, self.errors = self.ctx.new_page(), size[0] < 1300, [], []
         self.tag = f'{size[0]}{" 暗" if dark else ""}'
         self.p.on('pageerror', lambda e: self.errors.append(str(e)))
-        self.p.on('console', lambda m: self.errors.append(m.text) if m.type == 'error' and 'fonts.g' not in m.text + str(m.location) else None)
+        self.p.on('console', lambda m: self.errors.append(m.text) if m.type == 'error' and 'fonts.g' not in m.text + str(m.location) and 'favicon' not in str(m.location) else None)
         self.p.add_init_script("window.GalleryLog=[];" + init)
         # 設定は、一度開いてから書いて開き直す。初めの読み込みの最中（add_init_script）に書くと、Chromium が次の読み込みで全部を失くすことがある（7/30 回。仕込み無しは 0/50）
         self.go(url)
@@ -295,10 +295,9 @@ def looks(b, size):
     t = Tab(b, size)
     shown = "i=>document.querySelector(`[data-fn=${i}] .gx-ex:not([hidden])`).dataset.style"
     n = t.total()
-    t.press('[data-act=find]')
+    t.press('#view-open')
     t.p.wait_for_timeout(300)
-    t.ok('絞り込みのパネルが開かない', t.p.locator('#vp-find').is_visible())
-    t.press('#view [role=tab]:nth-of-type(2)')
+    t.press('#vt-show')
     t.press('[data-gx=look] [value=swiss]')
     t.p.wait_for_timeout(200)
     t.ok('全体の見た目が当たらない', t.js(shown, 'button') == 'swiss' and t.total() == n)
@@ -313,17 +312,106 @@ def looks(b, size):
     t.js("()=>{GalleryState.set({look:'native'});Gallery.apply()}")
     t.p.wait_for_timeout(500)
     t.ok('ブラウザ標準が空', t.js("()=>[...document.querySelectorAll('.gx-ex[data-style=native]:not([hidden]) iframe')].filter(f=>f.offsetParent).every(f=>f.contentDocument?.body?.childElementCount)"))
-    # 色：画面と見本は別。つなぐ・戻す
-    t.js("()=>{GalleryState.set({look:'',theme:'dark',pal:'teal-fluoro'});Gallery.apply()}")
-    color = "()=>{const c=e=>getComputedStyle(document.querySelector(e));return [c('body').backgroundColor,c('[data-fn=button] .gx-ex').backgroundColor,document.documentElement.dataset.exPalette]}"
-    c = t.js(color)
-    t.ok('見本だけ暗く、が効かない', c[0] != c[1] and c[2] == 'teal-fluoro', c)
-    t.js("()=>GalleryState.set({link:'on'})")
-    c = t.js(color)
-    t.ok('画面に合わせる、が効かない', c[2] == 'riso-federal' and t.js("()=>document.documentElement.dataset.exTheme") == 'light', c)
-    t.js("()=>GalleryState.set({link:''})")
-    t.ok('つなぐのをやめると、選んだ色に戻らない', t.js("()=>[document.documentElement.dataset.exTheme,document.documentElement.dataset.exPalette]") == ['dark', 'teal-fluoro'])
+    # 配色：選ばなければ画面と同じ。見本だけ変えても、明るさは画面と同じ
+    pal = "()=>[document.documentElement.dataset.palette,document.documentElement.dataset.exPalette,document.documentElement.dataset.exTheme]"
+    t.js("()=>{GalleryState.set({look:'',pal:'teal-fluoro'});Gallery.apply()}")
+    c = t.js(pal)
+    t.ok('見本の配色が効かない', c == ['riso-federal', 'teal-fluoro', 'light'], c)
+    t.js("()=>{GalleryState.set({pal:''});LibraryView.set('palette','mono-bleu')}")
+    t.p.wait_for_timeout(100)
+    c = t.js(pal)
+    t.ok('見本の配色が画面と同じにならない', c[0] == c[1] == 'mono-bleu', c)
     return t.close()
+
+
+def panels(b, size):
+    """絞り込みと調整は別のパネル。同じ設定を2か所に置かない。明るい・暗いは上のバー（あずま 2027-01-01）"""
+    t = Tab(b, size)
+    seen = "()=>['#find','#view'].map(q=>!document.querySelector(q).hidden)"
+    t.press('[data-act=find]')
+    t.p.wait_for_timeout(300)
+    t.ok('絞り込みだけが開かない', t.js(seen) == [True, False], t.js(seen))
+    t.ok('絞り込みのパネルを動かせない', t.js("()=>document.querySelector('#find').classList.contains('mp')"))
+    t.ok('開いたことがボタンに出ない', t.p.get_attribute('[data-act=find]', 'aria-expanded') == 'true')
+    t.press('#find [data-gx=style] [value=native]')
+    n = t.total()
+    t.ok('絞り込みが効かない', 0 < n < 71 and t.p.locator('[data-act=find]').get_attribute('data-count') == '1', n)
+    if size[0] > 820:  # 広い画面では、両方を開いたまま使える
+        t.press('#view-open')
+        t.p.wait_for_timeout(300)
+        t.ok('両方を開けない', t.js(seen) == [True, True], t.js(seen))
+        r = t.js("()=>['#find','#view'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]})")
+        t.ok('2つのパネルが重なって開く', r[0][2] <= r[1][0] + 1 or r[1][2] <= r[0][0] + 1 or r[0][3] <= r[1][1] + 1 or r[1][3] <= r[0][1] + 1, r)
+    else:
+        t.js("()=>document.querySelector('#view-open').click()")
+        t.p.wait_for_timeout(300)
+        t.ok('狭い画面で、片方が閉じない', t.js(seen) == [False, True], t.js(seen))
+    sets = t.js("()=>['#find','#view'].map(q=>[...document.querySelectorAll(q+' :is([data-gx],[data-gx-select],[data-view])')].map(e=>e.dataset.gx||e.dataset.gxSelect||e.dataset.view))")
+    t.ok('同じ設定が2つのパネルにある', not set(sets[0]) & set(sets[1]) and set(sets[0]) == {'cat', 'style', 'coll', 'proj'}, sets)
+    t.ok('明るい・暗いが、上のバーに1つだけ無い', t.js("()=>[document.querySelectorAll('#theme').length,!!document.querySelector('.gx-bar #theme'),document.querySelectorAll('[data-gx=theme],[data-gx=link]').length]") == [1, True, 0])
+    t.js("()=>{document.querySelector('#view').hidden=true;document.querySelector('#find').hidden=false}")
+    t.p.locator('#find [data-gx=style] [value=native]').focus()
+    t.p.keyboard.press('Escape')
+    t.ok('Esc で絞り込みが閉じない', t.js(seen) == [False, False] and t.js("()=>document.activeElement.dataset.act") == 'find', t.js(seen))
+    r = t.js("()=>{const v=document.querySelector('.gx-views').getBoundingClientRect(),z=[...document.querySelectorAll('.gx-tools>.neu-btn')].map(e=>e.getBoundingClientRect());return [v.right,z[0].left,z.at(-1).right,innerWidth]}")
+    t.ok('上のバーが重なる・はみ出す', r[0] <= r[1] and r[2] <= r[3], r)
+    return t.close()
+
+
+class Serve:
+    """localhost で配る（Textastic と同じ開き方）。枠の中のページの明るさは、この開き方のときだけ合わせられる"""
+    def __enter__(self):
+        import functools
+        import http.server
+        import threading
+
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+        self.s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT)))
+        threading.Thread(target=self.s.serve_forever, daemon=True).start()
+        return f'http://127.0.0.1:{self.s.server_port}/{gal.HOME}'
+
+    def __exit__(self, *a):
+        self.s.shutdown()
+
+
+def themes(b, size, dark):
+    """明るい画面なら見本も全部明るい。暗い画面なら全部暗い。端末の設定と、画面で選んだ明るさが逆のときも（あずま 2027-01-01）"""
+    lum = """()=>{const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),L=v=>{c.clearRect(0,0,1,1);c.fillStyle=v;c.fillRect(0,0,1,1);const d=c.getImageData(0,0,1,1).data;return d[3]<128?null:(d[0]*.3+d[1]*.6+d[2]*.1)/255},bg=e=>L(getComputedStyle(e).backgroundColor);
+      const all=[...document.querySelectorAll('.gx-ex')].map(e=>[e.closest('[data-fn],[data-cat]').dataset.fn||'cat',bg(e)]);
+      const inner=[...document.querySelectorAll('.gx-native,.gx-embed')].filter(f=>f.contentDocument?.body?.childElementCount).map(f=>{const d=f.contentDocument;return [f.title||f.closest('[data-fn]')?.dataset.fn,f.className,getComputedStyle(d.documentElement).colorScheme,d.documentElement.dataset.theme||'',bg(d.body)??bg(d.documentElement)]});
+      return {page:bg(document.body),all,inner}}"""
+    with Serve() as url:
+        t = Tab(b, size, {'view': 'all', 'theme': 'dark', 'link': ''}, dark=dark, url=url)  # 前の版で覚えた「見本の明るさ」は捨てる
+        t.ok('前の設定が残る', t.js("()=>'theme' in GalleryState.now") is False)
+        t.js("()=>{for(const w of document.querySelectorAll('.gx-window')){w.querySelector('iframe').loading='eager';Gallery.wake(w)}for(const e of document.querySelectorAll('.gx-ex,.gx-v'))e.hidden=false}")
+        try:  # 20 枚近い実物のページの中身が来るまで待つ（外の字を取れない所では、読み終わりの合図はとても遅い）
+            t.p.wait_for_function("()=>[...document.querySelectorAll('.gx-embed')].every(f=>f.contentDocument?.URL!=='about:blank'&&f.contentDocument?.body?.childElementCount)", timeout=40000)
+        except Exception:
+            t.ok('実物のページの中身が来ない', False, t.js("()=>[...document.querySelectorAll('.gx-embed')].filter(f=>!f.contentDocument?.body?.childElementCount).map(f=>f.title)"))
+        t.p.wait_for_timeout(300)
+        for press in (False, True):
+            if press:
+                t.js("()=>document.querySelector('#theme').click()")  # 実物のページを全部開いていて重いので、座標では押さない（押せることは panels が見る）
+                t.p.wait_for_timeout(500)
+            now = dark != press
+            got = t.js(lum)
+            side = lambda v: v is None or (v < .5) == now
+            t.ok('画面の明るさが変わらない', side(got['page']), got['page'])
+            wrong = sorted({n for n, v in got['all'] if v is None or not side(v)})
+            t.ok(f'{"暗" if now else "明る"}い画面に、逆の明るさの見本がある', not wrong and len(got['all']) > 70, wrong[:8])
+            inside = [x for x in got['inner'] if x[2] != ('dark' if now else 'light') or ('gx-embed' in x[1] and x[3] != x[2])]
+            t.ok('枠の中の明るさの指定が画面と違う', not inside and len(got['inner']) > 30, [len(got['inner']), inside[:4]])
+            fixed = sorted({x[0] for x in got['inner'] if not side(x[4])})
+            if fixed:
+                t.notes = getattr(t, 'notes', []) + [f'{"暗" if now else "明"}：{"・".join(fixed)}']
+        t.go(url)  # 外の字を待つ「全部読み終わり」は待たない
+        t.ready()
+        t.ok('再読み込みで明るさが戻る', t.js("()=>[document.documentElement.dataset.theme,document.documentElement.dataset.exTheme]") == ['light' if dark else 'dark'] * 2)
+        for x in getattr(t, 'notes', []):
+            print(f'{t.tag} 片方の明るさしか持たない実物のページ {x}')
+        return t.close()
 
 
 def stars(b, size):
@@ -357,7 +445,7 @@ def stars(b, size):
     t.p.wait_for_timeout(300)
     t.ok('入力した文字が端末に残る', 'ひみつ' not in t.js("()=>JSON.stringify({...localStorage})"))
     # JSON の書き出し→初期化→読み込み
-    t.js("()=>{GalleryState.set({cat:'button',look:'swiss',theme:'dark',favC:['toc','button'],level:4});Gallery.apply()}")
+    t.js("()=>{GalleryState.set({cat:'button',look:'swiss',pal:'teal-fluoro',favC:['toc','button'],level:4});Gallery.apply()}")
     t.p.wait_for_timeout(400)
     before = {k: v for k, v in t.state().items() if k != 'at'}
     t.press('#view-open')
@@ -641,7 +729,7 @@ def wheel(b, size):
 def main():
     bad, extra, slow = static(), [], []
     if '--static' not in sys.argv:
-        jobs = [(layout, s, d, v) for s in SIZES for d in (False, True) for v in ('sections', 'categories', 'all')] + [(f, s) for s in (SIZES[0], SIZES[3]) for f in (counts, looks, stars, works)] + [(same, SIZES[0]), (same, SIZES[3]), (works, SIZES[1]), (links, SIZES[0]), (links, SIZES[3])]
+        jobs = [(layout, s, d, v) for s in SIZES for d in (False, True) for v in ('sections', 'categories', 'all')] + [(f, s) for s in (SIZES[0], SIZES[3]) for f in (counts, looks, stars, works)] + [(panels, s) for s in ((360, 740), *SIZES)] + [(themes, SIZES[1], d) for d in (False, True)] + [(same, SIZES[0]), (same, SIZES[3]), (works, SIZES[1]), (links, SIZES[0]), (links, SIZES[3])]
         jobs += [(pinch, s) for s in ((390, 844), (820, 1180), (1180, 820))] if ENGINE == 'chromium' else []
         only = [a[7:] for a in sys.argv if a.startswith('--only=')]
         jobs = [j for j in jobs if not only or j[0].__name__ in only]

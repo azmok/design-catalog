@@ -303,7 +303,7 @@ def declarations(body):
 
 def theme_css(src):
     """色の変数の規則だけを、見本の面へ掛け直す。端末の設定での場合分けは要らない（いつも明るさを名指しする）"""
-    out = [f'/* {NOTE}。見本の面だけに掛ける色。画面の明るさ・配色とは別に、:root の data-ex-theme・data-ex-palette で決まる */',
+    out = [f'/* {NOTE}。見本の面だけに掛ける色。明るさはいつも画面と同じ、配色は見本だけ変えられる。:root の data-ex-theme・data-ex-palette で決まる */',
            '.gx-ex,.gx-scope{color-scheme:light}:root[data-ex-theme=dark] :is(.gx-ex,.gx-scope){color-scheme:dark}']
     for f in (lib.SD + 'swiss-default.css', *(lib.NK + x for x in ('neu.css', 'palettes.css', 'shadow.css', 'parts.css', 'soft.css', 'relief.css')), f'{ASSETS}/library.css'):
         rules = []
@@ -367,19 +367,16 @@ def page(src, entries, g):
             + opts('style', '見た目がある物だけ', [('', 'すべて')] + [(s['id'], s['name']) for s in g['styles']])
             + opts('coll', '集まり', [('', 'すべて')] + [(c['id'], c['name']) for c in g['collections'] if any(f['collection'] == c['id'] for f in fns)])
             + opts('proj', 'プロジェクト', [('', 'すべて')] + [(x['id'], x['name']) for x in g['projects'] if any(x['id'] in f['projects'] for f in fns)])
-            + opts('fav', 'お気に入り', [('', 'すべて'), ('1', '星を付けた物だけ')])
             + '<div class="neu-row"><button type="button" class="neu-btn" data-act="clear" data-icon="reset">絞り込みを解除</button></div>')
     colors = p.colors()
     swatch = lambda c: f'<i class="lib-sw" style="--a:{c["primary"]};--b:{c["accent"]}"></i>'
     show = (opts('look', '全体の見た目', [('', 'それぞれ')] + [(s['id'], s['name']) for s in g['styles'] if s['id'] != 'other'])
             + opts('gaps', '未実装の枠', [('', '見せる'), ('hide', '隠す')])
-            + opts('link', '見本の色', [('', '画面と別'), ('on', '画面に合わせる')])
-            + opts('theme', '見本の明るさ', [('', '端末'), ('light', '明るい'), ('dark', '暗い')])
-            + lib.opts('pal', '見本の配色', [('', '既定')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-gx')
+            + lib.opts('pal', '見本の配色', [('', '画面と同じ')] + [(i, swatch(c) + esc(re.sub('（.*', '', c['name']))) for i, c in colors.items()], 'data-gx')
             + opts('nav', '目次の置き方', [('', '自動'), ('side', '横の列'), ('tabs', '上のタブ'), ('float', '浮かせる')])
             + opts('pinch', '2本指で段を変える', [('', 'する'), ('off', 'しない')])
             + '<div class="neu-row"><button type="button" class="neu-btn" data-act="reset" data-icon="reset">展示の設定を初期値に</button></div>')
-    panel = p.panel([('find', '絞る', find, ''), ('show', '展示', show, '')], HOME + '#component-link')
+    panel = p.panel([('show', '展示', show, '')], HOME + '#component-link', theme=False)
     imports = [f for e in entries for f in e['imports']]
     css = list(dict.fromkeys(f for f in imports if f.endswith('.css') and f != lib.SD + 'swiss-default.css' and not f.startswith(lib.NK)))
     js = list(dict.fromkeys(f for f in imports if f.endswith('.js') and f not in (lib.SD + 'swiss-default.js', lib.NK + 'neu-kit.js', 'plugins/table-fit/table-fit.js')))
@@ -401,7 +398,7 @@ def page(src, entries, g):
 {links}
 <style>:root{{--band:{colors[PALETTE[0]]['primary']};--or:{colors[PALETTE[0]]['accent']}}}</style>
 <link rel="expect" href="#lib-end" blocking="render">
-<script>window.PAGE_NAV={{root:'./',pages:['index.html']}};window.LIBRARY_KEYS=['design-gallery']</script>
+<script>window.PAGE_NAV={{root:'./',pages:['index.html']}};window.LIBRARY_KEYS=['design-gallery','movable-panel:gallery-find']</script>
 <script src="{p.to(ASSETS + '/library-view.js')}"></script>
 <script src="{p.to(ASSETS + '/gallery-view.js')}"></script>
 <script type="application/json" id="gx-data">{json.dumps(data, ensure_ascii=False, separators=(',', ':'))}</script>
@@ -410,8 +407,9 @@ def page(src, entries, g):
 <header class="ui neu-app gx-bar" data-focus-hide><div class="gx-bar-in">
 <div class="neu-opts gx-views" role="group" aria-label="並べ方">{''.join(f'<button type="button" class="neu-btn" data-set-view="{i}" aria-pressed="{"true" if i == "sections" else "false"}">{n}</button>' for i, n in views)}</div>
 <div class="gx-tools"><div class="gx-zoom" role="group" aria-label="見本の大きさ">{btn('out', 'minus', '小さくして、多く見る')}<output class="neu-label" data-level aria-live="polite">標準</output>{btn('in', 'plus', '大きくする')}</div>
-{btn('fav', 'star', 'お気に入りだけ', ' aria-pressed="false"')}{btn('find', 'filter', '絞り込み', ' aria-controls="view" aria-expanded="false"')}<button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div></div></header>
+{btn('fav', 'star', 'お気に入りだけ', ' aria-pressed="false"')}{btn('find', 'filter', '絞り込み', ' aria-controls="find" aria-expanded="false"')}{lib.THEME}<button type="button" class="neu-btn" id="view-open" data-icon="settings" aria-label="調整パネル" aria-controls="view" aria-expanded="false"></button></div></div></header>
 <aside class="ui neu-app neu-panel lib-panel" id="view" aria-label="調整パネル" data-movable="library-view" data-guide data-focus-hide data-editorial="library" hidden>{panel}</aside>
+<aside class="ui neu-app neu-panel lib-panel gx-find" id="find" aria-label="絞り込み" data-movable="gallery-find" data-focus-hide hidden>{find}</aside>
 <div class="hero lib-hero gx-hero"><div class="wrap g12"><hgroup><h1 data-page-title><b class="neu-press">Design Gallery</b><span>.</span></h1></hgroup>
 <p class="gx-total"><b data-total>{len(fns)}</b><span>の機能</span></p>
 <search class="ui neu-app gx-search" aria-label="見本を探す"><label class="neu-field" data-icon="search"><span class="lib-sr">見本を探す</span><input class="neu-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="ボタン、入力、色…" data-q></label></search></div></div>
