@@ -21,7 +21,7 @@
   - 前の部品の余白と重なる分（相殺）は、越えた値を書く。調整欄の数字は、CSS に書く値そのもの。
   - 線に吸着して決めた値は、あとの揃え直しでも線に乗せる（`grid:true`）。矢印・微調整・数字で決めた値は、そのまま使う（`grid:false`）。左右には動かない。
 - 幅は スマホ ≤700／タブレット >700〜1100／PC >1100 の3つ。**触っていない幅は、元の位置・元の順のまま**。
-- 線に吸着：オンのとき、離した所に近い縦の線・横の線（1行目の基準線）に合わせる。元の位置と、つかんだときの位置も候補。
+- 線に吸着：オンのとき、見えている線のうち、離した所に近い縦の線・横の線（1行目の基準線）に合わせる。元の位置と、つかんだときの位置も候補。
 - ハンドル（44×44px）：微調整は 4px 動かして 1px（**4:1 は仮**。2:1・8:1 も選べる。実機で確かめて決める）。微調整の間は吸着しない。
 - 矢印キー 1px、Shift で次の線まで。並べ替えでは矢印で場所を選び、Enter で確定、Esc でやめる。
 - 動き始め：マウス 4px・指 8px。高さが画面の 60% を超える部品と、中を送れる部品は、指ではハンドルだけ（なぞると画面が送れる）。
@@ -44,7 +44,7 @@ const kit = PlacementKit.mount(host);   // setMode('free'|'order'|'space')・can
 | `selection().order` | `{id, node, label, parentId, parent, nodes, list, lock, custom, reason}`。`lock` は先頭に固定する数（章の見出しなら 1） |
 | `selection().space` | 余白で動かす相手。`{id, key:'top'\|'gap', node, grab, factor, label, short, value, custom, grid, fields:[{id,key,label,value,custom,grid}], siblings, reason}`。`grab` はつかむ所、`factor` は間の何番目か、`fields` は調整欄の数字 |
 | `geometry('space')` | `{top, zero, free, base, min, scale, lines}`。`zero`＝余白 0 のときの上端、`free`＝前の余白と重なって動かない分、`min`＝これより上へは行かない位置 |
-| `geometry()` | `{width, scale, left, top, base, lines:{x:[…], y:{origin,step}\|null}}`。**動かす前**の位置（ページの座標）。`scale` は host が自分で掛けた拡大率だけ（指の拡大は入れない）。`base` は1行目の基準線、無ければ `null`（上端で合わせる） |
+| `geometry()` | `{width, scale, left, top, base, lines:{x:[…], y:{origin,step}\|[…]\|null}, name?}`。`lines` には**いま見えていて吸着してよい線だけ**を入れる（1.2.0。`y` は等間隔なら `{origin,step}`、ばらばらなら配列、無ければ `null`）。`name(軸,位置)` を渡すと、動かしている間、吸着した線の名前を出す。**動かす前**の位置（ページの座標）。`scale` は host が自分で掛けた拡大率だけ（指の拡大は入れない）。`base` は1行目の基準線、無ければ `null`（上端で合わせる） |
 | `preview(change)` | 仮の表示。`{type:'offset', width, id, x, y}`・`{type:'space', width, id, key, px}` |
 | `commit(before, after, {key})` | 確定して履歴を1つ。できなければ理由の文を返す。`after.type` は `'offset'`・`'order'`・`'space'`（`{id, key, value:{px,grid}\|null}`）。`'order'` は `{parent, list}`（`list` が `null` なら元の順） |
 | `rollback()` | 仮の表示を消す |

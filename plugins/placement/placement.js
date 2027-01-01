@@ -1,4 +1,4 @@
-/* Placement v1.1.0 — 選んだ部品を指・マウス・キーで動かす操作と画面（計算は placement-core.js）。クラやん（claude-code）2027-01-01・DC#024
+/* Placement v1.2.0 — 選んだ部品を指・マウス・キーで動かす操作と画面（計算は placement-core.js）。クラやん（claude-code）2027-01-01・DC#024
    PlacementKit.mount(host) → {setMode,cancel,reset,refresh,state,dispose}。保存・履歴・DOM の書き換えは全部 host がやる。host の契約は README.md。
    外す（dispose）と、聞いている操作・枠・ハンドル・目印が消える。保存したデータには触らない */
 (function(root){'use strict';
@@ -104,7 +104,7 @@ function mount(host){
     else if(drag.from)place(grips,drag.from[0]+r.left-drag.from[2],drag.from[1]+r.top-drag.from[3]);
     const g=drag?.line;if(g?.x!=null)place(lineX,g.x-win.scrollX,0,1,H);else lineX.hidden=true;if(g?.y!=null)place(lineY,0,g.y-win.scrollY,W,1);else lineY.hidden=true;
     const s=(drag||pick)?.slot;if(s)place(slot,s.x-win.scrollX,s.y-win.scrollY,s.w,s.h);else slot.hidden=true;
-    if(drag?.active&&drag.mode!=='order'){tip.textContent=drag.mode==='space'?p.short+' '+drag.value.px+'px':fmt(drag.value);place(tip,Math.max(4,Math.min(W-130,r.left)),Math.max(4,r.top-30))}else tip.hidden=true;
+    if(drag?.active&&drag.mode!=='order'){tip.textContent=drag.mode==='space'?p.short+' '+drag.value.px+'px':fmt(drag.value)+(drag.hint?' → '+drag.hint:'');place(tip,Math.max(4,Math.min(W-130,r.left)),Math.max(4,r.top-30))}else tip.hidden=true;
   }
   const later=()=>{if(!frame)frame=win.requestAnimationFrame(()=>{frame=0;if(!dead)draw()})};
 
@@ -170,7 +170,7 @@ function mount(host){
     }
     const g=drag.geometry,to=C.travel(drag.start,{x:dx,y:dy},{scale:g.scale||1,ratio:drag.fine?st.ratio:1}),snapped=st.snap&&!drag.fine?C.snap(to,{...g,start:drag.start}):{...to,line:null};
     drag.value={x:snapped.x,y:snapped.y};drag.line=snapped.line;
-    host.preview({type:'offset',width:sel.width,id:sel.id,...drag.value});at.textContent=fmt(drag.value);later();
+    host.preview({type:'offset',width:sel.width,id:sel.id,...drag.value});at.textContent=fmt(drag.value);drag.hint=snapped.line&&g.name?[['x',snapped.line.x],['y',snapped.line.y]].map(([k,v])=>v==null?'':g.name(k,v)).filter(Boolean).join(' / '):'';later();
   }
   function hover(){const o=sel.order,x=drag.px+win.scrollX,y=drag.py+win.scrollY,i=slotFrom(o,drag.slots,x,y);drag.index=i;drag.slot=same(listAt(o,i),o.list)?null:slotAt(o,drag.slots,i);later()}
   /* 画面の端へ持っていくと、ゆっくり送る */
@@ -224,5 +224,5 @@ function mount(host){
   return {setMode:m=>set({mode:MODES.includes(m)?m:'free'}),cancel,reset,refresh,state:()=>({...st,dragging:!!drag?.active,handleOnly:only}),
     dispose(){if(dead)return;cancel();dead=true;off?.();ac.abort();win.cancelAnimationFrame(frame);setGrab(null);layer.remove();panel.remove()}};
 }
-root.PlacementKit=Object.freeze({VERSION:'1.1.0',mount});
+root.PlacementKit=Object.freeze({VERSION:'1.2.0',mount});
 })(window);

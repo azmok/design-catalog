@@ -201,15 +201,18 @@ def everything_on_grid(a):
 
 
 def column_division(a):
-    """列の線を 2・4・8 等分する。選ぶと列も見え、保存して戻る"""
+    """Column を 2・4・8・12 等分する。1つの幅が 8px 未満になる分割は線を出さず、理由を書く。選ぶと列も見え、保存して戻る"""
     lines = "(document.querySelector('#pg-cols path:nth-child(2)')?.getAttribute('d').match(/M/g)||[]).length"
     n = int(a.ev("+getComputedStyle(document.documentElement).getPropertyValue('--cols')"))
     before = a.m('#article section>*')
-    for k in (8, 2, 1, 4):
+    cw = a.ev("pageColumns().cw")
+    for k in (8, 12, 2, 1, 4):
         a.f.locator(f'#gd-cdiv [data-v="{k}"]').click()
         a.page.wait_for_timeout(80)
         assert a.pressed('rh-cols')
-        assert a.ev(lines) == n * (k - 1), (k, a.ev(lines))
+        want = n * (k - 1) if cw / k >= 8 else 0
+        assert a.ev(lines) == want, (k, cw, a.ev(lines))
+        assert ('隠している' in a.text('at-x-i')) == (k > 1 and not want), (k, a.text('at-x-i'))
     same(before, a.m('#article section>*'), tol=0)
 
 

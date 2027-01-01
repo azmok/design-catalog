@@ -1,8 +1,8 @@
-/* Placement Core v1.1.0 — 配置のデータと計算（画面を持たない）。クラやん（claude-code）2027-01-01・DC#024
+/* Placement Core v1.2.0 — 配置のデータと計算（画面を持たない）。クラやん（claude-code）2027-01-01・DC#024
    何の仕組みか：部品をどれだけずらしたか（offsets）と、どの順に並べるか（orders）を、画面幅ごとに JSON で持つ。
    ここは入力も画面も知らない。アプリ固有のセレクタ・グローバル変数は読まない。契約は README.md と spec.json。 */
 (function(root){'use strict';
-const VERSION='1.1.0',FORMAT=1,ATTR='data-edit-id';
+const VERSION='1.2.0',FORMAT=1,ATTR='data-edit-id';
 /* 幅の区分。CSS と JS で同じ条件を使い、700.5px のような小数の幅にも隙間を作らない */
 const WIDTHS={phone:'(width <= 700px)',tablet:'(700px < width <= 1100px)',desktop:'(width > 1100px)'};
 const widthOf=w=>w<=700?'phone':w<=1100?'tablet':'desktop';
@@ -199,21 +199,23 @@ const nearest=(v,list)=>list.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
 /* 線への吸着。g.left・g.top は動かす前の位置、g.base は1行目の基準線（無ければ上端で合わせる）。
    元の位置（0）と、つかんだときの位置（g.start）も候補に入れる。横だけ動かしたつもりで縦の位置まで変わらないように */
 const flat=g=>{const k=g.scale||1,y=g.lines.y;if(k===1)return g;   /* 拡大した画面の位置（画面の px）→ 部品の CSS px */
-  return {...g,left:g.left/k,top:g.top/k,base:g.base==null?null:g.base/k,lines:{x:(g.lines.x||[]).map(v=>v/k),y:y&&{origin:y.origin/k,step:y.step/k}}}};
+  return {...g,left:g.left/k,top:g.top/k,base:g.base==null?null:g.base/k,lines:{x:(g.lines.x||[]).map(v=>v/k),y:Array.isArray(y)?y.map(v=>v/k):y&&{origin:y.origin/k,step:y.step/k}}}};
 function snap(at,g){
   const zoom=g.scale||1;g=flat(g);
   const s=g.lines.y,from=g.base??g.top,pick=(v,k,line,edge)=>{
     const c=[[0,edge]];if(g.start)c.push([g.start[k],edge+g.start[k]]);if(line!=null)c.push([line-edge,line]);
     return c.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a)};
   const x=g.lines.x&&g.lines.x.length?pick(at.x,'x',nearest(g.left+at.x,g.lines.x),g.left):null;
-  const y=s&&s.step>0?pick(at.y,'y',s.origin+Math.round((from+at.y-s.origin)/s.step)*s.step,from):null;
+  const row=Array.isArray(s)?s.length?nearest(from+at.y,s):null:s&&s.step>0?s.origin+Math.round((from+at.y-s.origin)/s.step)*s.step:null;   /* 横の線は、等間隔なら {origin,step}、そうでなければ位置の一覧 */
+  const y=row==null?null:pick(at.y,'y',row,from);
   return {x:round(x?x[0]:at.x),y:round(y?y[0]:at.y),line:{x:x&&x[1]*zoom,y:y&&y[1]*zoom}};
 }
 /* 矢印1回分。grid なら、その向きの次の線まで（線が無ければ 1px） */
 function step(at,g,dx,dy,grid){
   g=flat(g);let {x,y}=at;const e=.05,s=g.lines.y;
   if(dx){const now=g.left+x,to=grid&&(g.lines.x||[]).filter(v=>dx>0?v>now+e:v<now-e).sort((a,b)=>dx*(a-b))[0];x=to==null||to===false?x+dx:to-g.left}
-  if(dy){const from=g.base??g.top;if(grid&&s&&s.step>0){const n=(from+y-s.origin)/s.step,k=e/s.step;y=s.origin+(dy>0?Math.floor(n+k)+1:Math.ceil(n-k)-1)*s.step-from}else y+=dy}
+  if(dy&&Array.isArray(s)){const from=g.base??g.top,now=from+y,to=grid?s.filter(v=>dy>0?v>now+e:v<now-e).sort((a,b)=>dy*(a-b))[0]:null;y=to==null?y+dy:to-from}
+  else if(dy){const from=g.base??g.top;if(grid&&s&&s.step>0){const n=(from+y-s.origin)/s.step,k=e/s.step;y=s.origin+(dy>0?Math.floor(n+k)+1:Math.ceil(n-k)-1)*s.step-from}else y+=dy}
   return {x:round(x),y:round(y)};
 }
 /* 並びの中で id を before の前へ（null なら最後へ） */

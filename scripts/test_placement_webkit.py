@@ -1,4 +1,4 @@
-"""部品の移動・並べ替え（plugins/placement）を WebKitGTK で通す短い検査（クラやん claude-code 2027-01-01・DC#024）。
+"""部品の移動・並べ替え（plugins/placement）と、Atlas の線・Measure（DC#026）を WebKitGTK で通す短い検査（クラやん claude-code 2027-01-01・DC#024）。
   要る物：apt の webkit2gtk-driver と xvfb（Linux だけ）。実機の Safari の代わりにはならない。全部の試験は test_placement.py（Chromium）
   使い方：python3 scripts/test_placement_webkit.py"""
 import json,subprocess,sys,time,urllib.request,os,functools,threading,http.server
@@ -65,5 +65,26 @@ try:
     L='#article section>ol';tops=lambda:js("return [...document.querySelector(arguments[0]).children].map(e=>Math.round((e.getBoundingClientRect().top+scrollY)*10)/10)",L)
     for n,want,name in ((1,[20]*4,'余白：リスト全体'),(3,[0,10,20,30],'余白：項目の間')):
         q=L+f'>li:nth-child({n})';sel(q);js("document.activeElement.blur()");a=tops();x,y=at(q,30,10);act('mouse',[(x,y),(x,y+8),(x,y+14),(x,y+20)]);time.sleep(.5);b=tops();t(name,[round(j-i,1) for i,j in zip(a,b)]==want,[a,b])
+    # Atlas の線と Measure（DC#026）：線を変えても動かない・別の測り方と数が合う・見えている線にだけ吸着する。測り方は test_atlas_grid.py と同じ物
+    sys.path.insert(0,os.path.join(ROOT,'scripts'))
+    try:from test_atlas_grid import GEO,PARTS,PROBE,PROSE,AUDIT
+    except ImportError as e:print('未確認 Atlas：',e);GEO=None
+    if GEO:
+        fn=lambda c,a:js('return ('+c+')(arguments[0])',a);press=lambda q:(js("document.querySelector(arguments[0]).click()",q),time.sleep(.5))
+        js("localStorage.clear();window.onpagehide=null");load();js("showDock(true);setTab('grid')");time.sleep(.6);g0=fn(GEO,PARTS);diff=[]
+        for q in ('#at-style [data-v=atlas]','#gd-cdiv [data-v="12"]','#at-y [data-v="12"]','#at-cg','#at-rg','#at-text','#at-text','#at-small'):
+            press(q);g1=fn(GEO,PARTS);diff+=[(q,a,b) for a,b in zip(g0,g1) if a!=b][:2]+([(q,len(g0),len(g1))] if len(g0)!=len(g1) else [])
+        t('Atlas：線を変えても動かない',not diff and len(g0)>300,diff[:3]);t('Atlas：線の絵',js("return document.querySelectorAll('#atlas-grid [data-layer]').length")>=5)
+        own,got=fn(PROBE,PROSE),fn(AUDIT,PROSE);ref={}
+        for p in own:ref.setdefault((p['tag'],p['text']),[]).append(p)
+        n,bad=0,[]
+        for r in got['rows']:
+            p=ref[(r['tag'],r['text'])].pop(0)
+            if p['miss']:continue
+            n+=len(p['y']);
+            if len(p['y'])!=len(r['y']) or any(abs(a-b)>.1 for a,b in zip(p['y'],r['y'])):bad.append((r['text'],p['y'][:3],r['y'][:3]))
+        t('Measure：別の測り方と同じ',n>60 and not bad,[n,bad[:3]])
+        sel(P);js("document.querySelector('#pl-panel [aria-label=\"線に吸着\"] button:first-child').click()");w=js("const g=atLayout();return g.cw+g.gap");b=off();x,y=at(P);d=round(w)-4
+        act('mouse',[(x,y),(x+d/2,y),(x+d,y)]);time.sleep(.4);o=off();t('見えている Column に吸着',len(o)==1 and abs(o[0]['x']-w)<.6,[o,w])
     call('DELETE',B);print('失敗',ok.count(False));sys.exit(1 if ok.count(False) or len(ok)<10 else 0)
 finally:D.terminate();X.terminate()

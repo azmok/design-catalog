@@ -333,6 +333,17 @@ def move(browser, app):
     a.select(P1)
     scroll_to(a, P1)
     a.js("()=>document.querySelector('#hclear').click()")
+    # 横は、見えている Column の線にだけ吸着する（DC#026 R3）。既定では Column を出していないので、動かした分そのまま
+    mouse(a, P1, 83, 47)
+    eq(offset(a)[0]['x'], 83, '見えない Column には吸着しない')
+    a.js('()=>ArticleEditor.undo()')
+    a.settle()
+    eq(offset(a), [], '戻す')
+    a.js("()=>togglePG('cols')")
+    a.settle()
+    a.select(P1)
+    scroll_to(a, P1)
+    a.js("()=>document.querySelector('#hclear').click()")
     # 4px 未満は動かない・クリックは効く
     mouse(a, P1, 3, 0)
     eq(offset(a), [], 'しきい値の手前')
@@ -635,6 +646,7 @@ def order(browser, app):
 def parts(browser, app):
     a = App(browser, app)
     a.open(None)
+    a.js("()=>togglePG('cols')")   # 横は見えている線にだけ吸着する
     a.still()
     out = []
     for s in ('h2', 'h3', 'h4', 'p', 'ul', 'ol', 'dl', '.tbl', 'pre', 'blockquote', 'figure', 'aside', 'hr'):
