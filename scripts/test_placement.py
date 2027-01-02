@@ -30,13 +30,15 @@ RECTS = """()=>[...document.querySelectorAll('header.hero *,#article,#article *,
 
 
 class App:
-    def __init__(self, browser, app='article-editor', w=1280, h=900, touch=False, scale=1, dark=False, config=None, post=A):
+    def __init__(self, browser, app='article-editor', w=1280, h=900, touch=False, scale=1, dark=False, config=None, post=A, guides='blue'):
         self.app, self.errors = app, []
         self.ctx = browser.new_context(viewport=dict(width=w, height=h), has_touch=touch, device_scale_factor=scale, color_scheme='dark' if dark else 'light')
         self.page = self.ctx.new_page()
         self.page.set_default_timeout(10000)
         self.page.on('pageerror', lambda e: self.errors.append(str(e)))
         body = (ROOT / 'apps' / app / 'index.html').read_text()
+        if guides == 'blue':   # この検査の線の試験は青いガイド用。既定（Atlas）は test_atlas_grid.py で見る
+            body = body.replace("DEF.pg.at={v:2,style:'atlas'", "DEF.pg.at={v:2,style:'blue'")
         if config:
             self.page.add_init_script('window.ARTICLE_EDITOR_CONFIG=' + json.dumps(config))
         self.page.route(re.compile(r'^https?://'), lambda r: r.fulfill(body=body, content_type='text/html') if r.request.url == 'http://localhost/' else r.fulfill(status=200, content_type='text/css', body=''))

@@ -46,6 +46,8 @@ def exercise(browser, app, width, height, dark, touch, old=None):
     else:
         tag='<head>'
     fixture=path.read_text().replace(tag,tag+preamble,1)
+    # ここは青いガイドの試験。既定（Atlas）は test_atlas_grid.py
+    fixture=fixture.replace("DEF.pg.at={v:2,style:'atlas'","DEF.pg.at={v:2,style:'blue'").replace("return {...a,v:2,style:'atlas'","return {...a,v:2,style:'blue'")
     page.route(re.compile(r'^https?://'), lambda r: r.fulfill(body=fixture, content_type='text/html') if r.request.url == 'http://localhost/'
                else r.fulfill(status=200, content_type='text/css', body=''))
     page.goto('http://localhost/')

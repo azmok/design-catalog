@@ -45,7 +45,7 @@ class App:
         pre, tag = '<script>' + seed + HOST + '</script>', '<head>'
         if app == 'editorial-studio':
             pre, tag = html.escape(pre, quote=False).replace('"', '&quot;'), '&lt;head&gt;'
-        body = (ROOT / 'apps' / app / 'index.html').read_text().replace(tag, tag + pre, 1)
+        body = (ROOT / 'apps' / app / 'index.html').read_text().replace(tag, tag + pre, 1).replace("DEF.pg.at={v:2,style:'atlas'", "DEF.pg.at={v:2,style:'blue'").replace("return {...a,v:2,style:'atlas'", "return {...a,v:2,style:'blue'")   # ここは青いガイドの試験。既定（Atlas）は test_atlas_grid.py
         page.route(re.compile(r'^https?://'), lambda r: r.fulfill(body=body, content_type='text/html') if r.request.url == 'http://localhost/'
                    else r.fulfill(status=200, content_type='text/css', body=''))
         self.app = app
