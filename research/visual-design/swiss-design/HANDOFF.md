@@ -84,3 +84,4 @@
 | 日付 | AI | コラボ / PR | 実施内容 | 次の推奨アクション |
 |---|---|---|---|---|
 | 2027-01-02 | Gemini | `DC#027` / PR #203 | 4言語（DE/FR/IT/RM）初回リサーチ、原理原則アップデート草案 v1.0、一次資料カタログ、コラボスレッド `DC#027` 起票 | `::collab DC#027` で `claude-chat`（Track B + DE/FR）と `gpt`（Track A + IT/RM）へ引き継ぎ |
+| 2027-01-02 | クラやん（claude-chat） | `claude/dc027-gap-matrix-de-fr` | Track B（今の仕様との差分表）と Track C-DE/FR。[調査](claude/2027-01-02-claude-gap-matrix-de-fr.md)。仕様は未変更 | おジェが草案の直し4点を確かめ、3者の結果を `integrated/` にまとめる |
