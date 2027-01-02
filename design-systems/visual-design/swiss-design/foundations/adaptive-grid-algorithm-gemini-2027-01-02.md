@@ -1,7 +1,7 @@
 # Adaptive Swiss Grid Algorithm — 幅ベース統一アルゴリズム設計メモ（試作・検証用）
 
-> 作成：おジェ（Gemini） · 2027-01-02（2D Column/Row 操作＋3点統合更新）  
-> 関連：[Swiss Grid System Atlas](README.md#grid-system--atlas) · [`plugins/atlas-grid`](../../../../plugins/atlas-grid/README.md) · [`plugins/placement`](../../../../plugins/placement/placement-core.js) · [動く検証デモ（HTML）](adaptive-grid-lab-gemini-2027-01-02.html)
+> 作成：おジェ（Gemini） · 2027-01-02（奇数ラダー・非対称スパン・ゼロシフトオーバーレイ追補）  
+> 関連：[Swiss Grid System Atlas](README.md#grid-system--atlas) · [`plugins/atlas-grid`](../../../../plugins/atlas-grid/README.md) · [`plugins/placement`](../../../../plugins/placement/placement-core.js) · [奇数ラダー＆非対称設計メモ](adaptive-grid-odd-asymmetry-design-2027-01-02.md) · [動く検証デモ（HTML）](adaptive-grid-lab-gemini-2027-01-02.html)
 
 ---
 
@@ -69,6 +69,7 @@ cw = (W - (n - 1) * gap) / n
 - **`any`（自由整数）**：`1〜12` のどの整数もそのまま採用（3・5・7 等の非対称スイスグリッドを許容）。
 - **`even`（偶数優先）**：`[1, 2, 4, 6, 8, 10, 12]` のうち `nClamped` 以下で最大のもの。
 - **`harmonic`（約数調和）**：`[1, 2, 3, 4, 6, 8, 12]` のうち `nClamped` 以下で最大のもの（2・3・4 分割の整合重視）。
+- **`odd`（奇数ラダー）**：`[1, 3, 5, 7, 9]` のうち `nClamped` 以下で最大のもの（11 列は細すぎるため自動上限は 9 列。手動モードでは 11 列も指定可）。
 
 #### B. `manual`（整数 `1〜12` 直指定）＋手動狭小ポリシー比較
 
@@ -124,6 +125,19 @@ freeCols = n - spanBody
 | `1 <= freeCols <= 2` | **2-Zone（iPad 相当）** | 左 `freeCols` 列（狭すぎる場合は本文上へ退避し `centered`） | 右 `spanBody` 列 | 本文内へ自動インライン化 |
 | `freeCols === 0` | **1-Column Stack（スマホ相当）** | 全幅（本文の上） | 全幅（`1..n` 列） | 本文内へ自動インライン化 |
 
+### Step 5：奇数ラダー・非対称スパン・Active Void（DC#027 原則3 連動）
+
+`spanPreset !== 'auto'`（エディトリアル）または `surfaceKind === 'lp'` のときは、`resolveAsymmetricLayout(n, surfaceKind, spanPreset, breakout, cw)` が空列（Active Void）を含む非対称スパンと役割タグ（`SEP` / `EMP` / `REST`）を返す。詳細表の正本は [奇数ラダー＆非対称設計メモ](adaptive-grid-odd-asymmetry-design-2027-01-02.md)。
+
+- **奇数ラダー・プリセット（`fluid` ガター併用）**：
+  - `odd7`（`cwMin = 110`, `harmony = 'odd'`, `ed-rail-rest`）：`390→3`, `667→5`, `820→5`, `1180→7`, `1280→7`, `1440→7`。
+  - `odd9`（`cwMin = 105`, `harmony = 'odd'`, `ed-sep-luxury`）：`390→3`, `667→5`, `820→5`, `1180→7`, `1280→9`, `1440→9`。
+  - `oddLp`（`cwMin = 105`, `harmony = 'odd'`, `surfaceKind = 'lp'`）：同一グリッド共有の 4セクション（Hero / Statement / Cases / CTA）。
+- **エディトリアル非対称型**：`ed-rail-rest`（`2:4:空1`）、`ed-void-notes`（`空1:4:2`、`n>=5` でインライン目次も `col 2` 開始に揃えて `col 1` の空列を維持、`n=5 && cw<120` では注釈をインライン化）、`ed-sep-luxury`（`2:空1:5:空1`）。
+- **Breakout**：右端 `rest` 空列があるときは図版のみ `margin-right: calc(-1 * (cw + gap))` で +1 列拡張。`n=3..4` の右空列がない幅ではキャプション左1列インデント（`emp`）へ自動翻訳。
+- **偶数列の対称回避ガード**：`n` が 4 以上の偶数のときに非対称構成が選ばれた場合、中央対称（例：`1:4:1`、`4:2:4`、`4:4`、`3:3`、`2:2`）を避け、余剰列を片側へ寄せて状態バナーと計算式9行目へ表示。
+- **Active Void オーバーレイ**：`#void-overlay`（`z-index: 4`）に `light-dark()` 3役割（`SEP` / `EMP` / `REST`）を描画し、`gridOpacity` に連動。計測前に `device.style.transform = ''` を解除して実座標を算出。
+
 ---
 
 ## 4. 代表設定での端末別シミュレーション例
@@ -170,7 +184,7 @@ const solved = AtlasGrid.solve({
   fixedCw: 160,             // mode === 'fixed-cw' のとき 40..1200
   overflowPolicy: 'warn',   // 'warn' | 'shrink-gap' | 'clamp-cols'
   cwMin: 135,               // mode === 'auto' のとき
-  harmony: 'any',           // 'any' | 'even' | 'harmonic'
+  harmony: 'any',           // 'any' | 'even' | 'harmonic' | 'odd'
   gapMode: 'fixed',         // 'fixed' | 'leading' | 'fluid'
   gap: 24,
   gapK: 0.75,               // gapMode === 'leading' のとき gap = L * gapK
@@ -193,14 +207,16 @@ const solved = AtlasGrid.solve({
 ## 7. 検証デモの表示・操作仕様と未確定事項
 
 - **ガター既定表示（2027-01-02 更新）**：`columnGutter: false`・`rowGutter: false`・`through: false` を既定にし、ピンクの Module の間は色塗りなしの透過隙間（ライト白／ダークグレー）として背景をそのまま見せる。`Baseline (Text)` も行ガターの内側を抜くことで行ガターの帯を分離し、必要な時だけグリッド操作パネルの「罫線・表示」タブで色塗り・貫通線・オパシティ（0〜100%、既定 92%）を個別に調整できる（旧 `localStorage` 保存も `layersVer: 2` で自動移行）。
+- **ゼロシフト・オーバーレイ表示（2027-01-02 更新）**：ステージ `.agl-canvas` に `isolation: isolate` を付与し、`.agl-type-area` から `z-index` を外すことでスタッキングコンテキストの閉じ込めを解消。マージンガイド・AtlasGrid SVG（`z-index: 3`）・Active Void（`z-index: 4`）・`.agl-zone-tag`（`position: absolute; bottom: calc(100% + 3px); z-index: 5; opacity: var(--agl-grid-alpha)`）をすべて通常フロー外のオーバーレイへ統一した。これにより「記事のみ」↔「記事＋グリッド」↔「グリッドのみ」↔「Active Voids ON/OFF」を切り替えても本文座標・行数・高さのズレを 0px に保つ。
+- **奇数ラダー＆非対称スパン拡張（2027-01-02 追補）**：`composition: 'auto' | 'odd7' | 'odd9' | 'oddLp'`、`surfaceKind: 'editorial' | 'lp'`、`spanPreset: 'auto' | 'ed-rail-rest' | 'ed-void-notes' | 'ed-sep-luxury'`、`breakout: false`、`layers.voids: false` を既定値として追加（初期起動状態は従来と同一、旧 `localStorage` / `StateJSON` と後方互換）。詳細仕様は [奇数ラダー＆非対称設計メモ](adaptive-grid-odd-asymmetry-design-2027-01-02.md) を正本とする。
 - **常時ライブプレビュー＋重複ゼロのパネル構成（2027-01-02 更新）**：
   - 初期画面からそのままライブ版面プレビューを開き、全画面への切り替え・終了ボタンや説明ヒーローは廃止。全端末シミュレーション比較表とリアルタイム計算式はプレビューの下へスクロールして確認できる。
-  - **グリッド操作パネル（`#controls-panel`、`data-neu-panel` ＋ `plugins/movable-panel`）**：グリッドに関わる調整を2タブへ一本化。`幅・2D`（端末幅・コンテナ幅・横 Column／自動丸め方／ガター計算方式・縦 Row・計算結果4カード）＋ `罫線・表示`（グリッドのオパシティ 0〜100%・ステージ表示・Atlas レイヤー・X/Y 細分割・行送り L・目標行長・初期値リセット）。状態バナーはタブ上部で常時表示。
+  - **グリッド操作パネル（`#controls-panel`、`data-neu-panel` ＋ `plugins/movable-panel`）**：グリッドに関わる調整を2タブへ一本化。`幅・2D`（端末幅・コンテナ幅・構成／奇数ラダー・プレビュー面／非対称スパン／Breakout・横 Column／自動丸め方／ガター計算方式・縦 Row・計算結果4カード）＋ `罫線・表示`（グリッドのオパシティ 0〜100%・ステージ表示・Atlas レイヤー 6種・X/Y 細分割・行送り L・目標行長・初期値リセット）。状態バナーはタブ上部で常時表示。
   - **調整パネル（`#settings`、`plugins/movable-panel`・初期非表示フローティング）**：重複していたグリッドタブ・ステージ表示・共通の青いページ罫線タブを外し、`見た目（配色のみ）`・`部品`・`保存（StateJSON）` の3タブに限定（プレビュー領域には `data-grid-ignore` を付与し、旧青い罫線保存値 `dc.editorial.grid.v2:adaptive-grid-lab` の `lines` も起動時に OFF へ補正）。
-- **今回やること**：独立した検証デモ（[adaptive-grid-lab-gemini-2027-01-02.html](adaptive-grid-lab-gemini-2027-01-02.html)）で、幅・列モード・モジュール横幅/縦幅・列/行ガター・`fluid` ガター・狭小ポリシー・比率連動・DC#024 区分をリアルタイムに操作し、体感を確認する。
-- **まだ変えていないもの**：`plugins/atlas-grid/atlas-grid.js`、`plugins/placement/placement-core.js`、`plugins/movable-panel/*`、`apps/article-editor/`、`apps/editorial-studio/` の本番コード。
+- **今回やること**：独立した検証デモ（[adaptive-grid-lab-gemini-2027-01-02.html](adaptive-grid-lab-gemini-2027-01-02.html)）で、幅・列モード・奇数ラダー・非対称スパン・LP 4セクション・Breakout・Active Void・ゼロシフトオーバーレイ・モジュール横幅/縦幅・列/行ガター・`fluid` ガター・狭小ポリシー・比率連動・DC#024 区分をリアルタイムに操作し、体感を確認する。
+- **まだ変えていないもの**：`plugins/atlas-grid/atlas-grid.js`、`plugins/placement/placement-core.js`、`plugins/movable-panel/*`、`apps/article-editor/`、`apps/editorial-studio/`、`spec/ai/*`、`design-systems/visual-design/swiss-design/default/tokens.json`、`templates/swiss-layouts/patterns.json` の本番コード・正本仕様。
 - **あずま確認後に決めること**：
-  1. 既定の `cwMin`（`135px` 系 vs `80px` 系）と `harmony`（`any` vs `harmonic`）。
+  1. 既定の `cwMin`（`135px` 系 vs `80px` 系）と `harmony`（`any` vs `harmonic` vs `odd`）。
   2. 列ガター既定を `fixed` / `leading` / `fluid` のどれにするか。
   3. 手動狭小時の既定ポリシーを `warn` / `shrink-gap` / `clamp-cols` のどれにするか。
   4. DC#026 Phase 2（PR #201 `pageGrid.tr` 含む）へ本アルゴリズム（＋ DC#024 との境界方針）を取り込むかどうか。
