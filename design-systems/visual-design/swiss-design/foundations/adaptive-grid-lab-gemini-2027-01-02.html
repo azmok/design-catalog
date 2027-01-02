@@ -351,18 +351,18 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-stage-scaler{position:relative;flex:none;transform-origin:top left}
 .agl-device{position:relative;background:var(--neu-paper);color:var(--neu-text);box-shadow:var(--sh-2);border-radius:4px;overflow:hidden;border:1px solid var(--agl-line)}
 .agl-device-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 14px;border-bottom:1px solid var(--agl-line);font-size:12px;line-height:18px;color:var(--neu-mute);font-variant-numeric:tabular-nums;background:var(--agl-soft)}
-.agl-canvas{position:relative;min-height:640px;overflow:hidden}
-.agl-margin-guide{position:absolute;top:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--neu-mute) 10%,transparent) 0 4px,transparent 4px 10px);z-index:1}
+.agl-canvas{position:relative;min-height:640px;overflow:hidden;isolation:isolate}
+.agl-margin-guide{position:absolute;top:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--neu-mute) 10%,transparent) 0 4px,transparent 4px 10px);z-index:3}
 .agl-margin-guide.left{left:0;border-right:1px dashed color-mix(in srgb,var(--neu-mute) 40%,transparent)}
 .agl-margin-guide.right{right:0;border-left:1px dashed color-mix(in srgb,var(--neu-mute) 40%,transparent)}
 .agl-svg-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
 .agl-svg-layer svg{display:block}
 
 /* 記事コンテンツ（自動割り付け対象） */
-.agl-type-area{position:relative;z-index:2;margin-inline:auto;padding-top:28px;padding-bottom:42px}
+.agl-type-area{position:relative;margin-inline:auto;padding-top:28px;padding-bottom:42px}
 .agl-grid-surface{display:grid;align-items:start;row-gap:var(--agl-RG,28px)}
 .agl-zone{position:relative;min-width:0}
-.agl-zone-tag{display:inline-block;margin-bottom:6px;padding:1px 6px;border-radius:4px;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.03em;background:color-mix(in srgb,var(--neu-acc) 14%,var(--neu-paper));color:var(--neu-acc);border:1px solid color-mix(in srgb,var(--neu-acc) 35%,transparent)}
+.agl-zone-tag{position:absolute;left:0;bottom:calc(100% + 3px);margin:0;padding:1px 6px;border-radius:4px;font-size:10px;line-height:15px;font-weight:700;letter-spacing:.03em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;pointer-events:none;z-index:5;opacity:var(--agl-grid-alpha,.92);background:color-mix(in srgb,var(--neu-acc) 14%,var(--neu-paper));color:var(--neu-acc);border:1px solid color-mix(in srgb,var(--neu-acc) 35%,transparent)}
 .agl-hero-zone{padding-bottom:14px;border-bottom:2px solid var(--neu-text)}
 .agl-hero-kicker{margin:0 0 6px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.08em;color:var(--neu-acc)}
 .agl-hero-h1{margin:0;font-size:32px;line-height:42px;font-weight:900;letter-spacing:-.03em}
@@ -431,6 +431,43 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:16px;border-top:1px solid var(--agl-line);font-size:12px;line-height:20px;color:var(--neu-mute)}
 .agl-foot a{color:var(--neu-acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
+/* 構成・奇数ラダー操作カード */
+.agl-comp-card{display:grid;gap:10px;padding:12px;border-radius:14px;background:var(--neu-paper);border:1px solid var(--agl-line);min-width:0}
+.agl-comp-card .neu-opts>.neu-btn{padding-inline:10px;font-size:12px;min-height:36px}
+
+/* Active Void（空列・余白3役割オーバーレイ：DC#027 原則3） */
+.agl-void-layer{position:absolute;inset:0;pointer-events:none;z-index:4}
+.agl-void-layer[hidden]{display:none!important}
+.agl-canvas[data-view=article] .agl-void-layer{display:none}
+.agl-void-box{position:absolute;border-radius:3px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;justify-content:space-between;padding:4px 5px;gap:2px 4px;overflow:hidden;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--void-c) 12%,transparent) 0 4px,transparent 4px 10px);border:1px solid color-mix(in srgb,var(--void-c) 58%,transparent);color:var(--void-c)}
+.agl-void-box[data-void-role=sep]{--void-c:light-dark(#2B5C8F,#7AB8F5)}
+.agl-void-box[data-void-role=emp]{--void-c:light-dark(#9A6700,#F2C96B)}
+.agl-void-box[data-void-role=rest]{--void-c:light-dark(#1F6F54,#6BD4AD)}
+.agl-void-tag{display:inline-flex;align-items:center;padding:1px 5px;border-radius:3px;font:700 10px/14px "Roboto Mono",monospace;letter-spacing:.04em;background:color-mix(in srgb,var(--void-c) 18%,var(--neu-paper));border:1px solid color-mix(in srgb,var(--void-c) 45%,transparent);white-space:nowrap}
+.agl-void-cols{font:700 10px/14px "Roboto Mono",monospace;opacity:.88;white-space:nowrap}
+
+/* 非対称エディトリアル：スマホ3列見出し分割・図版 Breakout・キャプション左空け */
+.agl-hero-zone.is-split-hero{display:grid;column-gap:var(--agl-gap,24px);row-gap:8px;align-items:start}
+.agl-hero-meta,.agl-hero-main{min-width:0}
+.agl-figure.is-breakout{margin-right:calc(-1 * (var(--agl-cw,160px) + var(--agl-gap,24px)));position:relative;border-color:var(--neu-acc);box-shadow:var(--sh-1)}
+.agl-figure figcaption.is-indented{margin-left:calc(var(--agl-cw,160px) + var(--agl-gap,24px))}
+
+/* LP・作品面（4セクション同一グリッド共有） */
+.agl-lp-surface{display:grid;gap:calc(var(--agl-RG,28px) * 1.5);min-width:0}
+.agl-lp-sec{display:grid;align-items:start;row-gap:var(--agl-RG,28px);padding-bottom:20px;border-bottom:1px solid var(--agl-line);min-width:0}
+.agl-lp-sec:last-child{border-bottom:0;padding-bottom:0}
+.agl-lp-sec>div,.agl-lp-sec>article,.agl-lp-sec>header,.agl-lp-sec>aside{min-width:0}
+.agl-lp-hero-h1{margin:0;font-size:28px;line-height:38px;font-weight:900;letter-spacing:-.03em}
+.agl-lp-lead{margin:10px 0 0;font-size:14px;line-height:24px;color:var(--neu-mute)}
+.agl-lp-visual{min-height:clamp(128px,var(--agl-H,224px),260px);border-radius:6px;background:linear-gradient(135deg,color-mix(in srgb,var(--neu-acc) 22%,var(--neu-paper)),color-mix(in srgb,var(--neu-pop,var(--neu-acc)) 30%,var(--neu-paper)));border:1px solid var(--agl-line);display:grid;place-items:center;padding:16px;text-align:center;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--neu-text)}
+.agl-lp-stmt{font-size:20px;line-height:var(--agl-L,28px);font-weight:700;margin:0;letter-spacing:-.01em}
+.agl-lp-sub{margin:8px 0 0;font-size:13px;line-height:21px;color:var(--neu-mute)}
+.agl-lp-card{padding:14px;border-radius:6px;background:var(--agl-soft);border:1px solid var(--agl-line);display:grid;gap:6px;min-width:0}
+.agl-lp-card h3{margin:0;font-size:14px;line-height:21px;font-weight:700;color:var(--neu-text)}
+.agl-lp-card p{margin:0;font-size:13px;line-height:21px;color:var(--neu-mute)}
+.agl-lp-cta-meta{font-size:12px;line-height:20px;color:var(--neu-mute);margin:0}
+.agl-lp-cta-btn{display:inline-flex;align-items:center;margin-top:10px;padding:8px 14px;border-radius:999px;background:var(--neu-acc);color:var(--neu-on-ink,#fff);font-size:12px;font-weight:700;width:fit-content}
+
 @media(max-width:820px){
   .agl-settings-panel:not(.mp-on){inset:auto 8px 8px;top:auto;right:8px;width:calc(100vw - 16px);max-height:min(54dvh,520px)}
 }
@@ -473,13 +510,18 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
               <div class="agl-margin-guide left" id="margin-left"></div>
               <div class="agl-margin-guide right" id="margin-right"></div>
               <div class="agl-svg-layer" id="atlas-svg-host" aria-hidden="true"></div>
+              <div class="agl-void-layer" id="void-overlay" aria-hidden="true" hidden></div>
               <div class="agl-type-area" id="type-area">
                 <div class="agl-grid-surface" id="article-grid">
                   <header class="agl-zone agl-hero-zone" id="zone-hero">
-                    <span class="agl-zone-tag" id="tag-hero">HERO 1–6</span>
-                    <p class="agl-hero-kicker">SWISS EDITORIAL · 2D ADAPTIVE GRID</p>
-                    <h3 class="agl-hero-h1" data-i18n="artTitle">版面の幅が、そのまま秩序になる。</h3>
-                    <p class="agl-hero-sub" data-i18n="artLead">列数とガター、さらに縦 Row の高さと行ガターまで1本の式でつなぐと、iPad の回転でもエディタのパネル開閉でも、記事の呼吸が崩れない。</p>
+                    <div class="agl-hero-meta" id="hero-meta">
+                      <span class="agl-zone-tag" id="tag-hero">HERO 1–6</span>
+                      <p class="agl-hero-kicker">SWISS EDITORIAL · 2D ADAPTIVE GRID</p>
+                    </div>
+                    <div class="agl-hero-main" id="hero-main">
+                      <h3 class="agl-hero-h1" data-i18n="artTitle">版面の幅が、そのまま秩序になる。</h3>
+                      <p class="agl-hero-sub" data-i18n="artLead">列数とガター、さらに縦 Row の高さと行ガターまで1本の式でつなぐと、iPad の回転でもエディタのパネル開閉でも、記事の呼吸が崩れない。</p>
+                    </div>
                   </header>
 
                   <nav class="agl-zone agl-rail-box" id="zone-rail" aria-label="見本記事の目次">
@@ -496,9 +538,9 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
                     <span class="agl-zone-tag" id="tag-prose">PROSE</span>
                     <h2 data-i18n="artH2">01 制約から列数を導く</h2>
                     <p data-i18n="artP1">スイスデザインのグリッドは、12列という数字を守ること自体が目的ではない。いま目の前にある版面幅と、1モジュールが保ちたい最小幅、そしてガターの距離から、もっとも無理のない列数を導き出すことが本質になる。</p>
-                    <figure class="agl-figure">
+                    <figure class="agl-figure" id="prose-figure">
                       <div class="agl-figure-art" id="figure-art">SPATIAL ZONE · 2D MODULE</div>
-                      <figcaption data-i18n="artCap">図1：版面幅 W や Row 設定が変わっても、モジュール（横×縦）と行送り L の関係が確認できる。</figcaption>
+                      <figcaption id="figure-caption" data-i18n="artCap">図1：版面幅 W や Row 設定が変わっても、モジュール（横×縦）と行送り L の関係が確認できる。</figcaption>
                     </figure>
                     <p data-i18n="artP2">外の列数が3列や5列の奇数であっても、モジュール内部を X4・Y8 で細分割できる。だから非対称の緊張感と、細部の整列を両立できる。</p>
                     <aside class="agl-notes-box agl-notes-inline" id="notes-inline" hidden>
@@ -512,6 +554,60 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
                     <h3 data-i18n="noteTitleSide">注釈</h3>
                     <p data-i18n="noteBodySide">余剰列が3列以上あるときは右側に独立配置され、本文の行長を保ったまま補足を並置できる。</p>
                   </aside>
+                </div>
+
+                <!-- LP・作品面 4セクション（奇数ラダー非対称プレビュー） -->
+                <div class="agl-lp-surface" id="lp-grid" hidden>
+                  <section class="agl-lp-sec" id="lp-sec-hero" data-lp-sec="hero" aria-label="01 Hero">
+                    <header class="agl-zone" id="lp-hero-text">
+                      <span class="agl-zone-tag" id="lp-tag-hero-t">HERO TEXT</span>
+                      <p class="agl-hero-kicker">01 HERO · ASYMMETRIC LP</p>
+                      <h3 class="agl-lp-hero-h1" data-i18n="lpHeroTitle">余白は飾りではなく、構造だ。</h3>
+                      <p class="agl-lp-lead" data-i18n="lpHeroLead">奇数ラダー（3→5→7→9列）なら、中央対称に逃げずに視線の緊張と静寂を1本の式で組める。</p>
+                    </header>
+                    <div class="agl-zone" id="lp-hero-visual">
+                      <span class="agl-zone-tag" id="lp-tag-hero-v">HERO VISUAL</span>
+                      <div class="agl-lp-visual" id="lp-hero-art">ODD LADDER · ACTIVE VOID</div>
+                    </div>
+                  </section>
+
+                  <section class="agl-lp-sec" id="lp-sec-statement" data-lp-sec="statement" aria-label="02 Statement">
+                    <article class="agl-zone" id="lp-stmt-body">
+                      <span class="agl-zone-tag" id="lp-tag-stmt">STATEMENT</span>
+                      <p class="agl-lp-stmt" data-i18n="lpStmtText">「1〜2列をまるごと空ける」ことで、padding の微調整では作れない強い階層と呼吸が生まれる。</p>
+                      <p class="agl-lp-sub" data-i18n="lpStmtSub">02 Statement — 左の空列は Emphasis（目立たせる余白）。</p>
+                    </article>
+                  </section>
+
+                  <section class="agl-lp-sec" id="lp-sec-cases" data-lp-sec="cases" aria-label="03 Cases / Features">
+                    <article class="agl-zone agl-lp-card" id="lp-case-1">
+                      <span class="agl-zone-tag" id="lp-tag-c1">CASE 01</span>
+                      <h3 data-i18n="lpCase1Title">01 区切る（Separation）</h3>
+                      <p data-i18n="lpCase1Body">線ではなく空1列で文字群と図版・目次を静かに分離する。</p>
+                    </article>
+                    <article class="agl-zone agl-lp-card" id="lp-case-2">
+                      <span class="agl-zone-tag" id="lp-tag-c2">CASE 02</span>
+                      <h3 data-i18n="lpCase2Title">02 目立たせる（Emphasis）</h3>
+                      <p data-i18n="lpCase2Body">主題の手前に大きな余白を置き、要素を増やさずに強弱を作る。</p>
+                    </article>
+                    <article class="agl-zone agl-lp-card" id="lp-case-3">
+                      <span class="agl-zone-tag" id="lp-tag-c3">CASE 03</span>
+                      <h3 data-i18n="lpCase3Title">03 休ませる（Rest）</h3>
+                      <p data-i18n="lpCase3Body">右端や中央の空列が、長文や一覧の終わりに視線の逃げ道を作る。</p>
+                    </article>
+                  </section>
+
+                  <section class="agl-lp-sec" id="lp-sec-cta" data-lp-sec="cta" aria-label="04 CTA / Footer">
+                    <div class="agl-zone" id="lp-cta-left">
+                      <span class="agl-zone-tag" id="lp-tag-cta-l">04 META</span>
+                      <p class="agl-lp-cta-meta" data-i18n="lpCtaMeta">DC#027 原則3 連動 · 非対称リズム検証面</p>
+                    </div>
+                    <aside class="agl-zone" id="lp-cta-right">
+                      <span class="agl-zone-tag" id="lp-tag-cta-r">CTA</span>
+                      <p class="agl-lp-stmt" data-i18n="lpCtaHead">均等3枚・50:50 に頼らない設計を、全幅で試す。</p>
+                      <span class="agl-lp-cta-btn" data-i18n="lpCtaBtn">Swiss Grid Atlas 準拠</span>
+                    </aside>
+                  </section>
                 </div>
               </div>
             </div>
@@ -587,6 +683,36 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
           <button type="button" class="neu-btn" id="panel-squeeze" aria-pressed="false" data-i18n="squeezeBtn">パネル開閉 −360px</button>
         </div>
 
+        <section class="agl-comp-card" aria-label="構成・奇数ラダーと非対称スパン">
+          <fieldset class="neu-opts" id="p-comp">
+            <legend class="neu-label" data-i18n="compLegend">構成・奇数ラダー</legend>
+            <button type="button" class="neu-btn" value="auto" aria-pressed="true" data-i18n="compAuto">自動</button>
+            <button type="button" class="neu-btn" value="odd7" data-i18n="compOdd7">奇数7 記事</button>
+            <button type="button" class="neu-btn" value="odd9" data-i18n="compOdd9">奇数9 高級誌</button>
+            <button type="button" class="neu-btn" value="oddLp" data-i18n="compOddLp">奇数 LP面</button>
+          </fieldset>
+
+          <div class="agl-axis-row" id="q-asym-wrap">
+            <fieldset class="neu-opts" id="p-surface">
+              <legend class="neu-label" data-i18n="surfaceLegend">プレビュー面</legend>
+              <button type="button" class="neu-btn" value="editorial" aria-pressed="true" data-i18n="surfEditorial">記事</button>
+              <button type="button" class="neu-btn" value="lp" data-i18n="surfLp">LP面</button>
+            </fieldset>
+
+            <fieldset class="neu-opts" id="p-span-preset">
+              <legend class="neu-label" data-i18n="spanPresetLegend">非対称スパン型</legend>
+              <button type="button" class="neu-btn" value="auto" aria-pressed="true" data-i18n="spanAuto">自動</button>
+              <button type="button" class="neu-btn" value="ed-rail-rest" data-i18n="spanRailRest">2:4:空1</button>
+              <button type="button" class="neu-btn" value="ed-void-notes" data-i18n="spanVoidNotes">空1:4:2</button>
+              <button type="button" class="neu-btn" value="ed-sep-luxury" data-i18n="spanSepLuxury">2:空1:5:空1</button>
+            </fieldset>
+
+            <div class="agl-axis-control" id="breakout-row">
+              <button type="button" class="neu-btn" id="toggle-breakout" aria-pressed="false" data-i18n="breakoutBtn">図版 Breakout（右空列を突き抜ける）</button>
+            </div>
+          </div>
+        </section>
+
         <div class="agl-axes-grid">
           <!-- 上カード：横・Column -->
           <section class="agl-axis-card" aria-label="横・Column のモジュール幅と列ガター">
@@ -614,6 +740,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
                 <button type="button" class="neu-btn" value="any" aria-pressed="true" data-i18n="harmAny">自由整数</button>
                 <button type="button" class="neu-btn" value="even" data-i18n="harmEven">偶数</button>
                 <button type="button" class="neu-btn" value="harmonic" data-i18n="harmDiv">約数調和</button>
+                <button type="button" class="neu-btn" value="odd" data-i18n="harmOdd">奇数</button>
               </fieldset>
             </div>
 
@@ -804,6 +931,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
           <button type="button" class="neu-btn" data-layer-toggle="rowGutter" aria-pressed="false" data-i18n="layerRowGutter">Row Gutter 色</button>
           <button type="button" class="neu-btn" data-layer-toggle="text" aria-pressed="true">Baseline (Text)</button>
           <button type="button" class="neu-btn" data-layer-toggle="through" aria-pressed="false" data-i18n="layerThrough">行ガター内 Baseline</button>
+          <button type="button" class="neu-btn" data-layer-toggle="voids" aria-pressed="false" data-i18n="layerVoids">空列・余白役割</button>
         </div>
       </div>
 
@@ -1387,7 +1515,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
   const HARMONY_SETS = {
     any: [1,2,3,4,5,6,7,8,9,10,11,12],
     even: [1,2,4,6,8,10,12],
-    harmonic: [1,2,3,4,6,8,12]
+    harmonic: [1,2,3,4,6,8,12],
+    odd: [1,3,5,7,9]
   };
   const RATIO_MAP = {
     '1': 1,
@@ -1596,6 +1725,15 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       }
     }
 
+    const asym = status !== 'error'
+      ? resolveAsymmetricLayout(n, opt.surfaceKind || 'editorial', opt.spanPreset || 'auto', !!opt.breakout, cw)
+      : null;
+    if(asym && (opt.surfaceKind || 'editorial') !== 'lp'){
+      rail = asym.rail;
+      prose = asym.prose;
+      notes = asym.notes;
+    }
+
     const placementBucket = placementBucketOf(V);
 
     return {
@@ -1603,7 +1741,359 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       fixedClamped, policyApplied, status,
       rowMode, rowLines, rowGapLines, H, RG, rowLSync, rowsCount,
       grid, placementBucket,
-      targetBodyPx, spanBody, freeCols, zoneMode, rail, prose, notes
+      targetBodyPx, spanBody, freeCols, zoneMode, rail, prose, notes,
+      asym
+    };
+  }
+
+  function resolveAsymmetricLayout(n, surfaceKind, spanPreset, breakout, cw){
+    const surf = surfaceKind === 'lp' ? 'lp' : 'editorial';
+    if(surf === 'editorial' && (!spanPreset || spanPreset === 'auto')) return null;
+
+    const evenGuardApplied = (n >= 4 && n % 2 === 0);
+    const voids = [];
+
+    if(surf === 'lp'){
+      let lp, shortJa, shortEn;
+      if(n >= 9){
+        const extra = n - 9;
+        lp = {
+          hero: {
+            text: { start: 1, span: 3, row: 1 },
+            visual: { start: 5, span: 5 + extra, row: 1 },
+            label: `3:空1:${5 + extra}`
+          },
+          statement: { body: { start: 3, span: 6 + extra, row: 1 } },
+          cases: n === 10
+            ? {
+                c1: { start: 1, span: 4, row: 1 },
+                c2: { start: 5, span: 3, row: 1 },
+                c3: { start: 8, span: 3, row: 1 }
+              }
+            : {
+                c1: { start: 1, span: 4, row: 1 },
+                c2: { start: 5, span: 2, row: 1 },
+                c3: { start: 7, span: 3 + extra, row: 1 }
+              },
+          cta: {
+            left: { start: 1, span: 2, row: 1 },
+            right: { start: 5, span: 5 + extra, row: 1 }
+          }
+        };
+        voids.push(
+          { sec: 'hero', start: 4, span: 1, role: 'sep' },
+          { sec: 'statement', start: 1, span: 2, role: 'emp' },
+          { sec: 'statement', start: 9 + extra, span: 1, role: 'rest' },
+          { sec: 'cta', start: 3, span: 2, role: 'rest' }
+        );
+        shortJa = 'LP 3:空1:5';
+        shortEn = 'LP 3:V1:5';
+      } else if(n >= 7){
+        const extra = n - 7;
+        lp = {
+          hero: {
+            text: { start: 1, span: 2, row: 1 },
+            visual: { start: 3, span: 5 + extra, row: 1 },
+            label: `2:${5 + extra}`
+          },
+          statement: { body: { start: 3, span: 5 + extra, row: 1 } },
+          cases: n === 8
+            ? {
+                c1: { start: 1, span: 5, row: 1 },
+                c2: { start: 6, span: 3, row: 1 },
+                c3: null
+              }
+            : {
+                c1: { start: 1, span: 4, row: 1 },
+                c2: { start: 5, span: 3, row: 1 },
+                c3: null
+              },
+          cta: {
+            left: { start: 6 + extra, span: 2, row: 1 },
+            right: { start: 2, span: 4 + extra, row: 1 }
+          }
+        };
+        voids.push(
+          { sec: 'statement', start: 1, span: 2, role: 'emp' },
+          { sec: 'cta', start: 1, span: 1, role: 'rest' }
+        );
+        shortJa = 'LP 2:5';
+        shortEn = 'LP 2:5';
+      } else if(n >= 5){
+        const extra = n - 5;
+        lp = {
+          hero: {
+            text: { start: 1, span: 2, row: 1 },
+            visual: { start: 3, span: 3 + extra, row: 1 },
+            label: `2:${3 + extra}`
+          },
+          statement: { body: { start: 2, span: 4 + extra, row: 1 } },
+          cases: n === 6
+            ? {
+                c1: { start: 1, span: 4, row: 1 },
+                c2: { start: 5, span: 2, row: 1 },
+                c3: null
+              }
+            : {
+                c1: { start: 1, span: 3, row: 1 },
+                c2: { start: 4, span: 2, row: 1 },
+                c3: null
+              },
+          cta: n === 6
+            ? {
+                left: { start: 1, span: 2, row: 1 },
+                right: { start: 3, span: 3, row: 1 }
+              }
+            : {
+                left: { start: 1, span: 1, row: 1 },
+                right: { start: 2, span: 3, row: 1 }
+              }
+        };
+        voids.push(
+          { sec: 'statement', start: 1, span: 1, role: 'emp' },
+          { sec: 'cta', start: n, span: 1, role: 'rest' }
+        );
+        shortJa = 'LP 2:3';
+        shortEn = 'LP 2:3';
+      } else if(n >= 3){
+        const extra = n - 3;
+        lp = {
+          hero: {
+            text: { start: 2, span: 2 + extra, row: 1 },
+            visual: { start: 1, span: n, row: 2 },
+            label: `空1:${2 + extra} + ${n}`
+          },
+          statement: { body: { start: 2, span: 2 + extra, row: 1 } },
+          cases: n === 4
+            ? {
+                c1: { start: 1, span: 3, row: 1 },
+                c2: { start: 4, span: 1, row: 1 },
+                c3: { start: 1, span: 4, row: 2 }
+              }
+            : {
+                c1: { start: 1, span: 2, row: 1 },
+                c2: { start: 3, span: 1, row: 1 },
+                c3: { start: 1, span: 3, row: 2 }
+              },
+          cta: {
+            left: { start: 1, span: 1, row: 1 },
+            right: { start: 2, span: 2 + extra, row: 1 }
+          }
+        };
+        voids.push(
+          { sec: 'hero', start: 1, span: 1, role: 'emp' },
+          { sec: 'statement', start: 1, span: 1, role: 'emp' }
+        );
+        shortJa = 'LP 空1:2';
+        shortEn = 'LP V1:2';
+      } else {
+        lp = {
+          hero: {
+            text: { start: 1, span: n, row: 1 },
+            visual: { start: 1, span: n, row: 2 },
+            label: 'STACK'
+          },
+          statement: { body: { start: 1, span: n, row: 1 } },
+          cases: {
+            c1: { start: 1, span: n, row: 1 },
+            c2: { start: 1, span: n, row: 2 },
+            c3: { start: 1, span: n, row: 3 }
+          },
+          cta: {
+            left: { start: 1, span: n, row: 1 },
+            right: { start: 1, span: n, row: 2 }
+          }
+        };
+        shortJa = 'LP 1列';
+        shortEn = 'LP 1-col';
+      }
+      return {
+        surfaceKind: 'lp',
+        spanPreset: 'lp',
+        shortJa,
+        shortEn,
+        evenGuardApplied,
+        voids,
+        lp,
+        breakoutApplied: false,
+        captionIndent: false,
+        heroSplit: null
+      };
+    }
+
+    /* Editorial 非対称スパン */
+    let rail = { start: 1, span: n, inline: true };
+    let prose = { start: 1, span: n };
+    let notes = { start: 1, span: n, inline: true };
+    let heroSplit = null;
+    let captionIndent = false;
+    let shortJa = spanPreset;
+    let shortEn = spanPreset;
+
+    if(spanPreset === 'ed-rail-rest'){
+      if(n >= 9){
+        const extra = n - 9;
+        rail = { start: 1, span: 2, inline: false };
+        prose = { start: 4, span: 5 + extra };
+        notes = { start: 4, span: 5 + extra, inline: true };
+        voids.push(
+          { start: 3, span: 1, role: 'sep', scope: 'body' },
+          { start: n, span: 1, role: 'rest', scope: 'body' }
+        );
+        shortJa = `2:空1:${5 + extra}:空1`;
+        shortEn = `2:V1:${5 + extra}:V1`;
+      } else if(n >= 7){
+        const extra = n - 7;
+        rail = { start: 1, span: 2, inline: false };
+        prose = { start: 3, span: 4 + extra };
+        notes = { start: 3, span: 4 + extra, inline: true };
+        voids.push({ start: n, span: 1, role: 'rest', scope: 'body' });
+        shortJa = `2:${4 + extra}:空1`;
+        shortEn = `2:${4 + extra}:V1`;
+      } else if(n === 6){
+        rail = { start: 1, span: 2, inline: false };
+        prose = { start: 3, span: 3 };
+        notes = { start: 3, span: 3, inline: true };
+        voids.push({ start: 6, span: 1, role: 'rest', scope: 'body' });
+        shortJa = '2:3:空1';
+        shortEn = '2:3:V1';
+      } else if(n === 5){
+        rail = { start: 1, span: 1, inline: false };
+        prose = { start: 2, span: 3 };
+        notes = { start: 2, span: 3, inline: true };
+        voids.push({ start: 5, span: 1, role: 'rest', scope: 'body' });
+        shortJa = '1:3:空1';
+        shortEn = '1:3:V1';
+      } else if(n >= 3){
+        heroSplit = { meta: { start: 1, span: 1 }, main: { start: 2, span: n - 1 } };
+        shortJa = `見出し1:${n - 1}`;
+        shortEn = `Hero 1:${n - 1}`;
+      } else {
+        shortJa = '全幅';
+        shortEn = 'Stack';
+      }
+    } else if(spanPreset === 'ed-void-notes'){
+      if(n >= 9){
+        const extra = n - 9;
+        prose = { start: 2, span: 5 + extra };
+        rail = { start: 2, span: 5 + extra, inline: true };
+        notes = { start: 8 + extra, span: 2, inline: false };
+        voids.push(
+          { start: 1, span: 1, role: 'emp', scope: 'body' },
+          { start: 7 + extra, span: 1, role: 'sep', scope: 'body' }
+        );
+        shortJa = `空1:${5 + extra}:空1:2`;
+        shortEn = `V1:${5 + extra}:V1:2`;
+      } else if(n >= 7){
+        const extra = n - 7;
+        prose = { start: 2, span: 4 + extra };
+        rail = { start: 2, span: 4 + extra, inline: true };
+        notes = { start: 6 + extra, span: 2, inline: false };
+        voids.push({ start: 1, span: 1, role: 'emp', scope: 'body' });
+        shortJa = `空1:${4 + extra}:2`;
+        shortEn = `V1:${4 + extra}:2`;
+      } else if(n === 6){
+        prose = { start: 2, span: 3 };
+        rail = { start: 2, span: 3, inline: true };
+        notes = { start: 5, span: 2, inline: false };
+        voids.push({ start: 1, span: 1, role: 'emp', scope: 'body' });
+        shortJa = '空1:3:2';
+        shortEn = 'V1:3:2';
+      } else if(n === 5){
+        if(cw < 120){
+          prose = { start: 2, span: 4 };
+          rail = { start: 2, span: 4, inline: true };
+          notes = { start: 2, span: 4, inline: true };
+          shortJa = '空1:4';
+          shortEn = 'V1:4';
+        } else {
+          prose = { start: 2, span: 3 };
+          rail = { start: 2, span: 3, inline: true };
+          notes = { start: 5, span: 1, inline: false };
+          shortJa = '空1:3:1';
+          shortEn = 'V1:3:1';
+        }
+        voids.push({ start: 1, span: 1, role: 'emp', scope: 'body' });
+      } else if(n >= 3){
+        captionIndent = true;
+        voids.push({ start: 1, span: 1, role: 'emp', scope: 'caption' });
+        shortJa = `注空1:${n - 1}`;
+        shortEn = `Cap V1:${n - 1}`;
+      } else {
+        shortJa = '全幅';
+        shortEn = 'Stack';
+      }
+    } else if(spanPreset === 'ed-sep-luxury'){
+      if(n >= 9){
+        const extra = n - 9;
+        rail = { start: 1, span: 2, inline: false };
+        prose = { start: 4, span: 5 + extra };
+        notes = { start: 4, span: 5 + extra, inline: true };
+        voids.push(
+          { start: 3, span: 1, role: 'sep', scope: 'body' },
+          { start: n, span: 1, role: 'rest', scope: 'body' }
+        );
+        shortJa = `2:空1:${5 + extra}:空1`;
+        shortEn = `2:V1:${5 + extra}:V1`;
+      } else if(n >= 7){
+        const extra = n - 7;
+        rail = { start: 1, span: 1, inline: false };
+        prose = { start: 3, span: 4 + extra };
+        notes = { start: 3, span: 4 + extra, inline: true };
+        voids.push(
+          { start: 2, span: 1, role: 'sep', scope: 'body' },
+          { start: n, span: 1, role: 'rest', scope: 'body' }
+        );
+        shortJa = `1:空1:${4 + extra}:空1`;
+        shortEn = `1:V1:${4 + extra}:V1`;
+      } else if(n >= 5){
+        prose = { start: 2, span: n - 1 };
+        rail = { start: 2, span: n - 1, inline: true };
+        notes = { start: 2, span: n - 1, inline: true };
+        voids.push({ start: 1, span: 1, role: 'emp', scope: 'body' });
+        shortJa = `空1:${n - 1}`;
+        shortEn = `V1:${n - 1}`;
+      } else if(n >= 3){
+        heroSplit = { meta: { start: 1, span: 1 }, main: { start: 2, span: n - 1 } };
+        shortJa = `見出し1:${n - 1}`;
+        shortEn = `Hero 1:${n - 1}`;
+      } else {
+        shortJa = '全幅';
+        shortEn = 'Stack';
+      }
+    }
+
+    let breakoutApplied = false;
+    if(breakout){
+      const hasRightRest = voids.some(v =>
+        v.scope === 'body' &&
+        v.role === 'rest' &&
+        v.start === prose.start + prose.span &&
+        v.start + v.span - 1 === n
+      );
+      if(hasRightRest){
+        breakoutApplied = true;
+      } else if(n === 3 || n === 4){
+        captionIndent = true;
+        if(!voids.some(v => v.scope === 'caption')){
+          voids.push({ start: 1, span: 1, role: 'emp', scope: 'caption' });
+        }
+      }
+    }
+
+    return {
+      surfaceKind: 'editorial',
+      spanPreset,
+      shortJa,
+      shortEn,
+      evenGuardApplied,
+      voids,
+      rail,
+      prose,
+      notes,
+      heroSplit,
+      breakoutApplied,
+      captionIndent
     };
   }
 
@@ -1612,6 +2102,10 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     preset: '1180',
     width: 1180,
     squeeze: false,
+    composition: 'auto',
+    surfaceKind: 'editorial',
+    spanPreset: 'auto',
+    breakout: false,
     mode: 'auto',
     manualCols: 6,
     fixedCw: 160,
@@ -1633,7 +2127,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     subX: 4,
     subY: 8,
     layersVer: 2,
-    layers: { module: true, columnGutter: false, rowGutter: false, text: true, through: false },
+    layers: { module: true, columnGutter: false, rowGutter: false, text: true, through: false, voids: false },
     gridOpacity: 92,
     view: 'both',
     fit: true
@@ -1672,6 +2166,20 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       liveBtn: '実画面',
       widthLabel: 'コンテナ幅 V',
       squeezeBtn: 'パネル開閉 −360px',
+      compLegend: '構成・奇数ラダー',
+      compAuto: '自動',
+      compOdd7: '奇数7 記事',
+      compOdd9: '奇数9 高級誌',
+      compOddLp: '奇数 LP面',
+      surfaceLegend: 'プレビュー面',
+      surfEditorial: '記事',
+      surfLp: 'LP面',
+      spanPresetLegend: '非対称スパン型',
+      spanAuto: '自動',
+      spanRailRest: '2:4:空1',
+      spanVoidNotes: '空1:4:2',
+      spanSepLuxury: '2:空1:5:空1',
+      breakoutBtn: '図版 Breakout（右空列を突き抜ける）',
       colCardTitle: '横・Column（モジュール横幅 ＆ 列ガター）',
       rowCardTitle: '縦・Row（モジュール縦幅 ＆ 行ガター）',
       modeLegend: '横の決め方',
@@ -1718,6 +2226,19 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       noteBody: '余剰列が少ない幅では、注釈が自動的に本文の下へ回り込み、文字が細く潰れるのを防ぐ。',
       noteTitleSide: '注釈',
       noteBodySide: '余剰列が3列以上あるときは右側に独立配置され、本文の行長を保ったまま補足を並置できる。',
+      lpHeroTitle: '余白は飾りではなく、構造だ。',
+      lpHeroLead: '奇数ラダー（3→5→7→9列）なら、中央対称に逃げずに視線の緊張と静寂を1本の式で組める。',
+      lpStmtText: '「1〜2列をまるごと空ける」ことで、padding の微調整では作れない強い階層と呼吸が生まれる。',
+      lpStmtSub: '02 Statement — 左の空列は Emphasis（目立たせる余白）。',
+      lpCase1Title: '01 区切る（Separation）',
+      lpCase1Body: '線ではなく空1列で文字群と図版・目次を静かに分離する。',
+      lpCase2Title: '02 目立たせる（Emphasis）',
+      lpCase2Body: '主題の手前に大きな余白を置き、要素を増やさずに強弱を作る。',
+      lpCase3Title: '03 休ませる（Rest）',
+      lpCase3Body: '右端や中央の空列が、長文や一覧の終わりに視線の逃げ道を作る。',
+      lpCtaMeta: 'DC#027 原則3 連動 · 非対称リズム検証面',
+      lpCtaHead: '均等3枚・50:50 に頼らない設計を、全幅で試す。',
+      lpCtaBtn: 'Swiss Grid Atlas 準拠',
       tableTitle: 'いまの1本の式で、全端末がどう変わるか（行を押すとその幅へ移動）',
       thDevice: '端末の例',
       thV: '幅 V',
@@ -1740,6 +2261,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       harmAny: '自由整数',
       harmEven: '偶数',
       harmDiv: '約数調和',
+      harmOdd: '奇数',
       gapModeLabel: '列ガターの計算方式',
       gapFixed: '固定 px',
       gapLead: '行送り L',
@@ -1751,6 +2273,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       layerColGutter: 'Column Gutter 色',
       layerRowGutter: 'Row Gutter 色',
       layerThrough: '行ガター内 Baseline',
+      layerVoids: '空列・余白役割',
       themeAria: 'ダークモード',
       controlsAria: 'グリッド操作パネル',
       settingsAria: '調整パネル',
@@ -1772,6 +2295,20 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       liveBtn: 'Live Window',
       widthLabel: 'Container Width V',
       squeezeBtn: 'Sidebar Squeeze −360px',
+      compLegend: 'Composition / Odd Ladder',
+      compAuto: 'Auto',
+      compOdd7: 'Odd-7 Editorial',
+      compOdd9: 'Odd-9 Luxury',
+      compOddLp: 'Odd LP',
+      surfaceLegend: 'Preview Surface',
+      surfEditorial: 'Editorial',
+      surfLp: 'LP',
+      spanPresetLegend: 'Asymmetric Span Preset',
+      spanAuto: 'Auto',
+      spanRailRest: '2:4:V1',
+      spanVoidNotes: 'V1:4:2',
+      spanSepLuxury: '2:V1:5:V1',
+      breakoutBtn: 'Figure Breakout (into right Rest void)',
       colCardTitle: 'Columns (Module Width & Col Gutter)',
       rowCardTitle: 'Rows (Module Height & Row Gutter)',
       modeLegend: 'Column Mode',
@@ -1818,6 +2355,19 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       noteBody: 'When spare columns are scarce, notes flow cleanly below prose instead of squeezing text.',
       noteTitleSide: 'Notes',
       noteBodySide: 'With 3+ spare columns, notes occupy a dedicated right zone while keeping body measure comfortable.',
+      lpHeroTitle: 'Whitespace is structure, not decoration.',
+      lpHeroLead: 'An odd ladder (3→5→7→9 cols) builds tension and silence from one formula without falling back to symmetry.',
+      lpStmtText: 'Leaving 1–2 full columns open creates hierarchy and breathing room that padding tweaks cannot reach.',
+      lpStmtSub: '02 Statement — Left empty columns act as Emphasis.',
+      lpCase1Title: '01 Separation',
+      lpCase1Body: 'Use an empty column instead of heavy rules to separate text, figures, and rails.',
+      lpCase2Title: '02 Emphasis',
+      lpCase2Body: 'Place generous open space before the subject to create contrast without extra elements.',
+      lpCase3Title: '03 Rest',
+      lpCase3Body: 'Keep right-edge or central voids so the eye can pause after dense prose or cards.',
+      lpCtaMeta: 'DC#027 Principle 3 · Asymmetric Rhythm Surface',
+      lpCtaHead: 'Test non-symmetric layouts across every viewport.',
+      lpCtaBtn: 'Swiss Grid Atlas',
       tableTitle: 'All-device matrix under the current formula (click a row to jump)',
       thDevice: 'Device',
       thV: 'Width V',
@@ -1840,6 +2390,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       harmAny: 'Any Int',
       harmEven: 'Even',
       harmDiv: 'Harmonic',
+      harmOdd: 'Odd',
       gapModeLabel: 'Column Gutter Mode',
       gapFixed: 'Fixed px',
       gapLead: 'Leading L',
@@ -1851,6 +2402,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       layerColGutter: 'Column Gutter Fill',
       layerRowGutter: 'Row Gutter Fill',
       layerThrough: 'Baseline in Row Gap',
+      layerVoids: 'Active Voids',
       themeAria: 'Dark Mode',
       controlsAria: 'Grid Controls Panel',
       settingsAria: 'Settings Panel',
@@ -1910,6 +2462,9 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     $('toggle-fit').setAttribute('aria-pressed', String(!!state.fit));
 
     NeuKit.pick($('preset-width'), state.preset);
+    NeuKit.pick($('p-comp'), state.composition);
+    NeuKit.pick($('p-surface'), state.surfaceKind);
+    NeuKit.pick($('p-span-preset'), state.spanPreset);
     NeuKit.pick($('quick-mode'), state.mode);
     NeuKit.pick($('q-overflow-policy'), state.overflowPolicy);
     NeuKit.pick($('row-mode'), state.rowMode);
@@ -1921,6 +2476,11 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     NeuKit.pick($('p-subx'), String(state.subX));
     NeuKit.pick($('p-suby'), String(state.subY));
     NeuKit.pick($('p-view'), state.view);
+
+    /* 構成・非対称スパン 表示切り替え */
+    $('p-span-preset').hidden = state.surfaceKind !== 'editorial';
+    $('breakout-row').hidden = state.surfaceKind !== 'editorial';
+    $('toggle-breakout').setAttribute('aria-pressed', String(!!state.breakout));
 
     /* 横・Column 表示切り替え */
     $('q-cwmin-wrap').hidden = state.mode !== 'auto';
@@ -1973,11 +2533,21 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     });
 
     /* 非表示だった neu-opts が表示されたときにつまみ位置を再計算 */
-    const visSig = [state.mode, state.gapMode, state.rowMode].join('|');
+    const visSig = [state.mode, state.gapMode, state.rowMode, state.surfaceKind].join('|');
     if(visSig !== lastVisSig){
       lastVisSig = visSig;
       requestAnimationFrame(() => dispatchEvent(new Event('resize')));
     }
+  }
+
+  function colRangeStr(start, span){
+    return span <= 1 ? String(start) : `${start}-${start + span - 1}`;
+  }
+
+  function voidRoleMeta(role){
+    if(role === 'sep') return { tag: 'SEP', name: 'Separation' };
+    if(role === 'emp') return { tag: 'EMP', name: 'Emphasis' };
+    return { tag: 'REST', name: 'Rest' };
   }
 
   function render(){
@@ -2002,11 +2572,17 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       rowRatio: state.rowRatio,
       rowSnapL: state.rowSnapL,
       measureEm: state.measureEm,
+      surfaceKind: state.surfaceKind,
+      spanPreset: state.spanPreset,
+      breakout: state.breakout,
       canvasHeight: 720
     });
 
     const lang = root.lang === 'en' ? 'en' : 'ja';
-    const zoneLabel = I18N[lang].zoneNames[s.zoneMode] || s.zoneMode;
+    const asym = s.asym;
+    const zoneLabel = asym
+      ? (lang === 'en' ? asym.shortEn : asym.shortJa)
+      : (I18N[lang].zoneNames[s.zoneMode] || s.zoneMode);
 
     /* 軸カード内サマリーと換算バッジ */
     $('col-card-summary').textContent = s.status === 'error'
@@ -2071,9 +2647,14 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       const modeText = lang === 'en'
         ? (state.mode === 'auto' ? 'Auto Solved' : state.mode === 'manual' ? 'Manual Locked' : 'Fixed Width')
         : (state.mode === 'auto' ? '自動計算 OK' : state.mode === 'manual' ? '手動列数 OK' : '横幅固定 OK');
+      const guardText = (asym && asym.evenGuardApplied)
+        ? (lang === 'en'
+            ? ` · Even-col guard (${s.n} cols): avoided symmetry`
+            : ` · 偶数列(${s.n}列)のため左右対称を自動回避`)
+        : '';
       $('status-msg').textContent = lang === 'en'
-        ? `${modeText} · ${s.n} cols × (${s.cw.toFixed(1)}×${s.H.toFixed(1)}px) · gap ${s.gap}/${s.RG.toFixed(1)}px · ${zoneLabel}`
-        : `${modeText} · ${s.n}列 × (${s.cw.toFixed(1)}×${s.H.toFixed(1)}px) · 列Gap ${s.gap}px / 行Gap ${s.RG.toFixed(1)}px · ${zoneLabel}`;
+        ? `${modeText} · ${s.n} cols × (${s.cw.toFixed(1)}×${s.H.toFixed(1)}px) · gap ${s.gap}/${s.RG.toFixed(1)}px · ${zoneLabel}${guardText}`
+        : `${modeText} · ${s.n}列 × (${s.cw.toFixed(1)}×${s.H.toFixed(1)}px) · 列Gap ${s.gap}px / 行Gap ${s.RG.toFixed(1)}px · ${zoneLabel}${guardText}`;
       rec.hidden = true;
     }
 
@@ -2094,16 +2675,21 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     $('m-cw-sub').textContent = lang === 'en'
       ? `ColGap ${s.gap}px · RowGap ${s.RG.toFixed(1)}px${s.rowLSync ? ' · L-sync' : ''}`
       : `列Gap ${s.gap}px · 行Gap ${s.RG.toFixed(1)}px${s.rowLSync ? ' · L同期' : ''}`;
-    $('m-zone').textContent = s.zoneMode;
-    $('m-zone-sub').textContent = zoneLabel;
+    $('m-zone').textContent = asym ? (lang === 'en' ? asym.shortEn : asym.shortJa) : s.zoneMode;
+    $('m-zone-sub').textContent = asym
+      ? (state.surfaceKind === 'lp' ? 'LP 4-section' : state.spanPreset) + (asym.evenGuardApplied ? ' · asym-guard' : '')
+      : zoneLabel;
     $('placement-badge').textContent = `DC#024: ${s.placementBucket}`;
 
-    /* ステージ構築 */
+    /* ステージ構築（計測前に transform を解除） */
     const device = $('stage-device');
     const canvas = $('stage-canvas');
     const typeArea = $('type-area');
     const gridEl = $('article-grid');
+    const lpGrid = $('lp-grid');
+    const voidOverlay = $('void-overlay');
 
+    device.style.transform = '';
     device.style.width = s.V + 'px';
     canvas.dataset.view = state.view;
     $('stage-device-label').textContent = `V = ${s.V}px${state.squeeze ? ' (panel −360px)' : ''}`;
@@ -2115,54 +2701,139 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     $('margin-right').style.width = Math.max(0, sideMargin) + 'px';
     $('margin-left').style.opacity = String(gridAlpha);
     $('margin-right').style.opacity = String(gridAlpha);
+    voidOverlay.style.opacity = String(gridAlpha);
+    canvas.style.setProperty('--agl-grid-alpha', String(gridAlpha));
 
     typeArea.style.width = s.W + 'px';
     typeArea.style.setProperty('--agl-L', s.L + 'px');
     typeArea.style.setProperty('--agl-RG', s.RG + 'px');
     typeArea.style.setProperty('--agl-H', s.H + 'px');
+    typeArea.style.setProperty('--agl-cw', (s.status === 'error' ? s.cwMin : s.cw).toFixed(2) + 'px');
+    typeArea.style.setProperty('--agl-gap', s.gap + 'px');
     typeArea.style.setProperty('--agl-measure', state.measureEm + 'em');
 
+    const isLP = state.surfaceKind === 'lp';
+    gridEl.hidden = isLP;
+    lpGrid.hidden = !isLP;
+
+    const colSpan = (z) => `${z.start} / span ${z.span}`;
+    const rangeText = z => z.span === 1 ? `${z.start}` : `${z.start}–${z.start + z.span - 1}`;
+
     if(s.status !== 'error'){
-      gridEl.style.gridTemplateColumns = `repeat(${s.n}, minmax(0, 1fr))`;
-      gridEl.style.columnGap = s.gap + 'px';
+      if(isLP && asym && asym.lp){
+        const lp = asym.lp;
+        const applySec = (id) => {
+          const el = $(id);
+          el.style.gridTemplateColumns = `repeat(${s.n}, minmax(0, 1fr))`;
+          el.style.columnGap = s.gap + 'px';
+        };
+        applySec('lp-sec-hero');
+        applySec('lp-sec-statement');
+        applySec('lp-sec-cases');
+        applySec('lp-sec-cta');
 
-      const colSpan = (z) => `${z.start} / span ${z.span}`;
-      $('zone-hero').style.gridColumn = `1 / span ${s.n}`;
-      $('tag-hero').textContent = `HERO 1–${s.n}`;
+        const hText = $('lp-hero-text');
+        const hVis = $('lp-hero-visual');
+        hText.style.gridColumn = colSpan(lp.hero.text);
+        hText.style.gridRow = String(lp.hero.text.row);
+        hVis.style.gridColumn = colSpan(lp.hero.visual);
+        hVis.style.gridRow = String(lp.hero.visual.row);
+        $('lp-tag-hero-t').textContent = `HERO ${rangeText(lp.hero.text)}`;
+        $('lp-tag-hero-v').textContent = `VISUAL ${rangeText(lp.hero.visual)}`;
+        $('lp-hero-art').textContent = `${s.n} COLS · ${lp.hero.label}`;
 
-      const railEl = $('zone-rail');
-      const proseEl = $('zone-prose');
-      const notesEl = $('zone-notes');
-      const notesIn = $('notes-inline');
-      const railList = $('rail-list');
+        const stmt = $('lp-stmt-body');
+        stmt.style.gridColumn = colSpan(lp.statement.body);
+        stmt.style.gridRow = String(lp.statement.body.row);
+        $('lp-tag-stmt').textContent = `STATEMENT ${rangeText(lp.statement.body)}`;
 
-      railEl.style.gridColumn = colSpan(s.rail);
-      proseEl.style.gridColumn = colSpan(s.prose);
-      railList.classList.toggle('inline-cols', s.rail.inline);
+        const c1 = $('lp-case-1');
+        const c2 = $('lp-case-2');
+        const c3 = $('lp-case-3');
+        c1.style.gridColumn = colSpan(lp.cases.c1);
+        c1.style.gridRow = String(lp.cases.c1.row);
+        $('lp-tag-c1').textContent = `CASE 01 · ${rangeText(lp.cases.c1)}`;
+        c2.style.gridColumn = colSpan(lp.cases.c2);
+        c2.style.gridRow = String(lp.cases.c2.row);
+        $('lp-tag-c2').textContent = `CASE 02 · ${rangeText(lp.cases.c2)}`;
+        if(lp.cases.c3){
+          c3.hidden = false;
+          c3.style.gridColumn = colSpan(lp.cases.c3);
+          c3.style.gridRow = String(lp.cases.c3.row);
+          $('lp-tag-c3').textContent = `CASE 03 · ${rangeText(lp.cases.c3)}`;
+        } else {
+          c3.hidden = true;
+        }
 
-      if(s.rail.inline){
-        railEl.style.gridRow = '2';
-        proseEl.style.gridRow = '3';
+        const ctaL = $('lp-cta-left');
+        const ctaR = $('lp-cta-right');
+        ctaL.style.gridColumn = colSpan(lp.cta.left);
+        ctaL.style.gridRow = String(lp.cta.left.row);
+        ctaR.style.gridColumn = colSpan(lp.cta.right);
+        ctaR.style.gridRow = String(lp.cta.right.row);
+        $('lp-tag-cta-l').textContent = `META ${rangeText(lp.cta.left)}`;
+        $('lp-tag-cta-r').textContent = `CTA ${rangeText(lp.cta.right)}`;
+
+        $('prose-figure').classList.remove('is-breakout');
+        $('figure-caption').classList.remove('is-indented');
       } else {
-        railEl.style.gridRow = '2';
-        proseEl.style.gridRow = '2';
-      }
+        gridEl.style.gridTemplateColumns = `repeat(${s.n}, minmax(0, 1fr))`;
+        gridEl.style.columnGap = s.gap + 'px';
 
-      if(s.notes.inline){
-        notesEl.hidden = true;
-        notesIn.hidden = false;
-      } else {
-        notesEl.hidden = false;
-        notesIn.hidden = true;
-        notesEl.style.gridColumn = colSpan(s.notes);
-        notesEl.style.gridRow = '2';
-      }
+        const heroEl = $('zone-hero');
+        const heroMeta = $('hero-meta');
+        const heroMain = $('hero-main');
+        heroEl.style.gridColumn = `1 / span ${s.n}`;
+        if(asym && asym.heroSplit){
+          heroEl.classList.add('is-split-hero');
+          heroEl.style.gridTemplateColumns = `repeat(${s.n}, minmax(0, 1fr))`;
+          heroMeta.style.gridColumn = colSpan(asym.heroSplit.meta);
+          heroMain.style.gridColumn = colSpan(asym.heroSplit.main);
+          $('tag-hero').textContent = `HERO ${rangeText(asym.heroSplit.meta)} + ${rangeText(asym.heroSplit.main)}`;
+        } else {
+          heroEl.classList.remove('is-split-hero');
+          heroEl.style.gridTemplateColumns = '';
+          heroMeta.style.gridColumn = '';
+          heroMain.style.gridColumn = '';
+          $('tag-hero').textContent = `HERO 1–${s.n}`;
+        }
 
-      const rangeText = z => z.span === 1 ? `${z.start}` : `${z.start}–${z.start + z.span - 1}`;
-      $('tag-rail').textContent = `RAIL ${rangeText(s.rail)}${s.rail.inline ? ' · STACK' : ''}`;
-      $('tag-prose').textContent = `PROSE ${rangeText(s.prose)} · ${state.measureEm}em`;
-      $('tag-notes').textContent = `NOTES ${rangeText(s.notes)}`;
-      $('figure-art').textContent = `${s.n} COLS × ${s.cw.toFixed(1)}×${s.H.toFixed(1)}PX · GAP ${s.gap}/${s.RG.toFixed(1)}PX`;
+        const railEl = $('zone-rail');
+        const proseEl = $('zone-prose');
+        const notesEl = $('zone-notes');
+        const notesIn = $('notes-inline');
+        const railList = $('rail-list');
+
+        railEl.style.gridColumn = colSpan(s.rail);
+        proseEl.style.gridColumn = colSpan(s.prose);
+        railList.classList.toggle('inline-cols', s.rail.inline);
+
+        if(s.rail.inline){
+          railEl.style.gridRow = '2';
+          proseEl.style.gridRow = '3';
+        } else {
+          railEl.style.gridRow = '2';
+          proseEl.style.gridRow = '2';
+        }
+
+        if(s.notes.inline){
+          notesEl.hidden = true;
+          notesIn.hidden = false;
+        } else {
+          notesEl.hidden = false;
+          notesIn.hidden = true;
+          notesEl.style.gridColumn = colSpan(s.notes);
+          notesEl.style.gridRow = s.rail.inline ? '2 / span 2' : '2';
+        }
+
+        $('prose-figure').classList.toggle('is-breakout', !!(asym && asym.breakoutApplied));
+        $('figure-caption').classList.toggle('is-indented', !!(asym && asym.captionIndent));
+
+        $('tag-rail').textContent = `RAIL ${rangeText(s.rail)}${s.rail.inline ? ' · STACK' : ''}`;
+        $('tag-prose').textContent = `PROSE ${rangeText(s.prose)} · ${state.measureEm}em`;
+        $('tag-notes').textContent = `NOTES ${rangeText(s.notes)}`;
+        $('figure-art').textContent = `${s.n} COLS × ${s.cw.toFixed(1)}×${s.H.toFixed(1)}PX · GAP ${s.gap}/${s.RG.toFixed(1)}PX${asym && asym.breakoutApplied ? ' · BREAKOUT' : ''}`;
+      }
     }
 
     /* 実高さに合わせて AtlasGrid SVG を描画 */
@@ -2199,6 +2870,49 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
           preview: 0
         }, { width: s.V, height: realHeight, d: window.devicePixelRatio || 1, opacity: gridAlpha });
       }
+    }
+
+    /* Active Void（空列・余白3役割）オーバーレイ描画（transform 解除済みで実座標計測） */
+    if(!state.layers.voids || s.status === 'error' || !asym || !asym.voids.length){
+      voidOverlay.hidden = true;
+      voidOverlay.innerHTML = '';
+    } else {
+      const canvasRect = canvas.getBoundingClientRect();
+      const typeRect = typeArea.getBoundingClientRect();
+      const originX = typeRect.left - canvasRect.left;
+      const step = s.cw + s.gap;
+      const bodyNodes = [];
+      if(!isLP){
+        bodyNodes.push($('zone-prose'));
+        if(!s.rail.inline || s.rail.start > 1 || (s.rail.start + s.rail.span - 1) < s.n) bodyNodes.push($('zone-rail'));
+        if(!s.notes.inline && !$('zone-notes').hidden) bodyNodes.push($('zone-notes'));
+      }
+
+      voidOverlay.innerHTML = asym.voids.map(v => {
+        let top = 28;
+        let bottom = realHeight - 24;
+        if(v.scope === 'caption'){
+          const r = $('figure-caption').getBoundingClientRect();
+          top = r.top - canvasRect.top - 4;
+          bottom = r.bottom - canvasRect.top + 4;
+        } else if(v.scope === 'body'){
+          const rects = bodyNodes.map(el => el.getBoundingClientRect());
+          top = Math.min(...rects.map(r => r.top)) - canvasRect.top;
+          bottom = Math.max(...rects.map(r => r.bottom)) - canvasRect.top;
+        } else if(v.sec){
+          const target = (v.sec === 'hero' && s.n <= 4) ? $('lp-hero-text') : $('lp-sec-' + v.sec);
+          const r = target.getBoundingClientRect();
+          top = r.top - canvasRect.top;
+          bottom = r.bottom - canvasRect.top - (v.sec === 'cta' || (v.sec === 'hero' && s.n <= 4) ? 0 : 12);
+        }
+        const left = originX + (v.start - 1) * step;
+        const width = v.span * s.cw + (v.span - 1) * s.gap;
+        const height = Math.max(24, bottom - top);
+        const colsStr = colRangeStr(v.start, v.span);
+        const meta = voidRoleMeta(v.role);
+        return `<div class="agl-void-box" data-void-role="${v.role}" data-void-cols="${colsStr}" data-void-sec="${v.sec || v.scope || 'body'}" style="left:${left.toFixed(1)}px;top:${top.toFixed(1)}px;width:${width.toFixed(1)}px;height:${height.toFixed(1)}px" title="${meta.name} (col ${colsStr})"><span class="agl-void-tag">${meta.tag}</span><span class="agl-void-cols">c${colsStr}</span></div>`;
+      }).join('');
+      voidOverlay.hidden = false;
     }
 
     $('stage-grid-label').textContent = s.status === 'error'
@@ -2240,26 +2954,34 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
         rowGapPx: state.rowGapPx,
         rowRatio: state.rowRatio,
         rowSnapL: state.rowSnapL,
-        measureEm: state.measureEm
+        measureEm: state.measureEm,
+        surfaceKind: state.surfaceKind,
+        spanPreset: state.spanPreset,
+        breakout: state.breakout
       });
       const active = Math.abs(d.w - s.V) < 4;
       const modStr = r.status === 'error' ? 'ERROR' : `${r.cw.toFixed(1)}×${r.H.toFixed(0)}`;
-      const shortZone = lang === 'en'
-        ? ({ '3-zone': '3-Zone', '2-zone': '2-Zone', 'centered': 'Center', 'stack': 'Stack' }[r.zoneMode] || r.zoneMode)
-        : ({ '3-zone': '3ゾーン', '2-zone': '2ゾーン', 'centered': '中央寄せ', 'stack': '1列積み' }[r.zoneMode] || r.zoneMode);
+      const shortZone = r.asym
+        ? (lang === 'en' ? r.asym.shortEn : r.asym.shortJa)
+        : (lang === 'en'
+            ? ({ '3-zone': '3-Zone', '2-zone': '2-Zone', 'centered': 'Center', 'stack': 'Stack' }[r.zoneMode] || r.zoneMode)
+            : ({ '3-zone': '3ゾーン', '2-zone': '2ゾーン', 'centered': '中央寄せ', 'stack': '1列積み' }[r.zoneMode] || r.zoneMode));
+      const bodyCell = r.asym && state.surfaceKind === 'lp'
+        ? `LP/${r.n}`
+        : `${r.asym ? r.asym.prose.span : r.spanBody}/${r.n}`;
       return `<tr data-jump="${d.w}" class="${active ? 'is-active' : ''}">
         <td>${lang === 'en' ? d.en : d.ja}</td>
         <td class="num">${d.w}px</td>
         <td class="num">${r.W.toFixed(0)}px</td>
         <td class="num">${r.n}</td>
         <td class="num">${modStr}</td>
-        <td class="num">${r.spanBody}/${r.n}</td>
+        <td class="num">${bodyCell}</td>
         <td>${shortZone}</td>
         <td><span class="agl-bucket-pill">${r.placementBucket}</span></td>
       </tr>`;
     }).join('');
 
-    /* リアルタイム計算式トレース（2D＋DC#024） */
+    /* リアルタイム計算式トレース（2D＋DC#024＋非対称スパン） */
     const gapDesc = state.gapMode === 'leading'
       ? `${s.L} × ${state.gapK} = ${s.gapReq}px`
       : state.gapMode === 'fluid'
@@ -2282,6 +3004,23 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       ? `${s.rowGapLines} × L(${s.L}) = ${s.RG.toFixed(1)}px`
       : `${s.RG.toFixed(1)}px (fixed px = ${s.rowGapLines.toFixed(2)}L)`;
 
+    let asymLine = '9. Asym Spans     = auto (standard Step 4 zone allocation)';
+    if(asym && s.status !== 'error'){
+      const voidsSummary = asym.voids.length
+        ? asym.voids.map(v => {
+            const meta = voidRoleMeta(v.role);
+            const vw = v.span * s.cw + (v.span - 1) * s.gap;
+            const prefix = v.sec ? `${v.sec} ` : v.scope === 'caption' ? 'caption ' : '';
+            return `${prefix}col ${colRangeStr(v.start, v.span)} (${meta.name} ${vw.toFixed(1)}px)`;
+          }).join(', ')
+        : 'none';
+      const brkStr = state.surfaceKind === 'lp'
+        ? ''
+        : ` · Breakout: ${asym.breakoutApplied ? 'ON' : asym.captionIndent && state.breakout ? 'ON (caption indent)' : state.breakout ? 'ON (standby)' : 'OFF'}`;
+      const guardStr = asym.evenGuardApplied ? ' · Even Guard: ON' : '';
+      asymLine = `9. Asym Spans     = ${asym.shortJa} [${state.harmony}-${s.n}] · Voids: ${voidsSummary}${brkStr}${guardStr}`;
+    }
+
     const lines = [
       `1. Margin     M   = clamp(${s.V} × 0.04, 16, 48) = ${s.margin.toFixed(1)}px`,
       `2. Type Area  W   = ${s.W.toFixed(1)}px (avail ${s.W_avail.toFixed(1)}px · DC#024 bucket: ${s.placementBucket})`,
@@ -2290,7 +3029,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       `5. Module W   cw  = (${s.W.toFixed(1)} − (${s.n} − 1) × ${s.gap}) / ${s.n} = ${s.cw.toFixed(2)}px`,
       `6. Row Height H   = ${rowHDesc}${s.rowLSync ? ' [L-sync]' : ''}`,
       `7. Row Gutter RG  = ${rowGDesc}`,
-      `8. Body Span      = min(${s.n}, ceil((${s.targetBodyPx} + ${s.gap} − 4) / (${s.cw.toFixed(1)} + ${s.gap}))) = ${s.spanBody} cols (free = ${s.freeCols} → ${s.zoneMode})`
+      `8. Body Span      = min(${s.n}, ceil((${s.targetBodyPx} + ${s.gap} − 4) / (${s.cw.toFixed(1)} + ${s.gap}))) = ${s.spanBody} cols (free = ${s.freeCols} → ${s.zoneMode})`,
+      asymLine
     ];
     $('formula-out').textContent = lines.join('\n');
   }
@@ -2354,26 +3094,90 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
   $('panel-squeeze').onclick = () => { state.squeeze = !state.squeeze; update(); };
   $('toggle-fit').onclick = () => { state.fit = !state.fit; update(); };
 
+  function detachComp(){
+    if(state.composition) state.composition = '';
+  }
+
+  /* 構成・奇数ラダー・非対称スパン */
+  $('p-comp').onchange = () => {
+    const v = $('p-comp').dataset.value;
+    state.composition = v;
+    if(v === 'auto'){
+      state.mode = 'auto';
+      state.harmony = 'any';
+      state.gapMode = 'fixed';
+      state.gap = 24;
+      state.cwMin = 135;
+      state.surfaceKind = 'editorial';
+      state.spanPreset = 'auto';
+      state.breakout = false;
+      state.layers.voids = false;
+    } else if(v === 'odd7'){
+      state.mode = 'auto';
+      state.harmony = 'odd';
+      state.gapMode = 'fluid';
+      state.cwMin = 110;
+      state.surfaceKind = 'editorial';
+      state.spanPreset = 'ed-rail-rest';
+      state.layers.voids = true;
+    } else if(v === 'odd9'){
+      state.mode = 'auto';
+      state.harmony = 'odd';
+      state.gapMode = 'fluid';
+      state.cwMin = 105;
+      state.surfaceKind = 'editorial';
+      state.spanPreset = 'ed-sep-luxury';
+      state.layers.voids = true;
+    } else if(v === 'oddLp'){
+      state.mode = 'auto';
+      state.harmony = 'odd';
+      state.gapMode = 'fluid';
+      state.cwMin = 105;
+      state.surfaceKind = 'lp';
+      state.spanPreset = 'auto';
+      state.breakout = false;
+      state.layers.voids = true;
+    }
+    update();
+  };
+
+  $('p-surface').onchange = () => {
+    detachComp();
+    state.surfaceKind = $('p-surface').dataset.value;
+    update();
+  };
+  $('p-span-preset').onchange = () => {
+    detachComp();
+    state.spanPreset = $('p-span-preset').dataset.value;
+    update();
+  };
+  $('toggle-breakout').onclick = () => {
+    state.breakout = !state.breakout;
+    update();
+  };
+
   /* 横・Column イベント */
-  $('quick-mode').onchange = () => { state.mode = $('quick-mode').dataset.value; update(); };
+  $('quick-mode').onchange = () => { detachComp(); state.mode = $('quick-mode').dataset.value; update(); };
   $('q-overflow-policy').onchange = () => { state.overflowPolicy = $('q-overflow-policy').dataset.value; update(); };
 
-  $('q-cwmin').oninput = e => { state.cwMin = Number(e.target.value); update(); };
-  $('q-cwmin-num').onchange = e => { state.cwMin = clamp(Math.round(numOr(e.target.value, 135)), 40, 600); update(); };
+  $('q-cwmin').oninput = e => { detachComp(); state.cwMin = Number(e.target.value); update(); };
+  $('q-cwmin-num').onchange = e => { detachComp(); state.cwMin = clamp(Math.round(numOr(e.target.value, 135)), 40, 600); update(); };
 
-  $('col-minus').onclick = () => { state.manualCols = clamp(state.manualCols - 1, 1, 12); update(); };
-  $('col-plus').onclick = () => { state.manualCols = clamp(state.manualCols + 1, 1, 12); update(); };
+  $('col-minus').onclick = () => { detachComp(); state.manualCols = clamp(state.manualCols - 1, 1, 12); update(); };
+  $('col-plus').onclick = () => { detachComp(); state.manualCols = clamp(state.manualCols + 1, 1, 12); update(); };
   $('manual-cols-num').onchange = e => {
+    detachComp();
     state.manualCols = clamp(Math.round(numOr(e.target.value, 1)), 1, 12);
     update();
   };
 
-  $('q-fixedcw').oninput = e => { state.fixedCw = Number(e.target.value); update(); };
-  $('q-fixedcw-num').onchange = e => { state.fixedCw = clamp(Math.round(numOr(e.target.value, 160)), 40, 1200); update(); };
+  $('q-fixedcw').oninput = e => { detachComp(); state.fixedCw = Number(e.target.value); update(); };
+  $('q-fixedcw-num').onchange = e => { detachComp(); state.fixedCw = clamp(Math.round(numOr(e.target.value, 160)), 40, 1200); update(); };
 
-  $('q-colgap').oninput = e => { state.gap = numOr(e.target.value, 24); update(); };
-  $('q-colgap-num').onchange = e => { state.gap = clamp(numOr(e.target.value, 24), 0, 120); update(); };
+  $('q-colgap').oninput = e => { detachComp(); state.gap = numOr(e.target.value, 24); update(); };
+  $('q-colgap-num').onchange = e => { detachComp(); state.gap = clamp(numOr(e.target.value, 24), 0, 120); update(); };
   $('btn-gap-to-fixed').onclick = () => {
+    detachComp();
     const cur = solveAdaptiveGrid({
       viewportWidth: effectiveWidth(),
       mode: state.mode, manualCols: state.manualCols, fixedCw: state.fixedCw,
@@ -2420,12 +3224,12 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     update();
   };
 
-  $('status-recover').onclick = () => { state.mode = 'auto'; update(); };
+  $('status-recover').onclick = () => { detachComp(); state.mode = 'auto'; update(); };
 
   /* グリッド操作パネル（幅・2D / 罫線・表示）イベント */
-  $('p-harmony').onchange = () => { state.harmony = $('p-harmony').dataset.value; update(); };
-  $('p-gapmode').onchange = () => { state.gapMode = $('p-gapmode').dataset.value; update(); };
-  $('p-gapk').onchange = () => { state.gapK = Number($('p-gapk').dataset.value); update(); };
+  $('p-harmony').onchange = () => { detachComp(); state.harmony = $('p-harmony').dataset.value; update(); };
+  $('p-gapmode').onchange = () => { detachComp(); state.gapMode = $('p-gapmode').dataset.value; update(); };
+  $('p-gapk').onchange = () => { detachComp(); state.gapK = Number($('p-gapk').dataset.value); update(); };
   $('p-leading').oninput = e => { state.L = Number(e.target.value); update(); };
   $('p-measure').onchange = () => { state.measureEm = Number($('p-measure').dataset.value); update(); };
   $('p-subx').onchange = () => { state.subX = Number($('p-subx').dataset.value); update(); };
