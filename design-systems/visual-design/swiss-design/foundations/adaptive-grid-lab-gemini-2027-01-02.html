@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Adaptive Swiss Grid Lab — 幅ベース統一アルゴリズム検証デモ</title>
 <meta name="swiss:palette" content="mono-bleu グリッド検証ツールなので、色の干渉が少ない静かな青">
-<script>try{const t=localStorage.getItem('agl-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;const p=localStorage.getItem('agl-palette');if(p)document.documentElement.dataset.palette=p;const l=localStorage.getItem('agl-lang');if(l==='en'||l==='ja')document.documentElement.lang=l}catch{}</script>
+<script>try{const t=localStorage.getItem('agl-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;const p=localStorage.getItem('agl-palette');if(p)document.documentElement.dataset.palette=p;const l=localStorage.getItem('agl-lang');if(l==='en'||l==='ja')document.documentElement.lang=l;const eg=JSON.parse(localStorage.getItem('dc.editorial.grid.v2:adaptive-grid-lab')||'null');if(eg&&typeof eg==='object'&&eg.lines){eg.lines=false;localStorage.setItem('dc.editorial.grid.v2:adaptive-grid-lab',JSON.stringify(eg))}}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style data-plugin="neu">/*<plugin:neu>*/
@@ -296,19 +296,16 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
   --agl-ok-ink:light-dark(#14532D,#86EFAC);
 }
 .neu-app{overflow-x:clip}
-.neu-bar .agl-meta-tag{font-size:12px;line-height:18px;color:var(--neu-mute);font-weight:500}
-.sheet{padding:clamp(16px,3.2vw,40px);display:grid;gap:24px;min-width:0}
-.agl-head{display:grid;gap:8px;min-width:0}
-.agl-eyebrow{margin:0;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--neu-acc)}
-.agl-title{margin:0;font-size:clamp(26px,4.4vw,44px);line-height:1.18;font-weight:900;letter-spacing:-.03em;overflow-wrap:anywhere}
-.agl-lead{margin:0;max-width:46em;font-size:15px;line-height:24px;color:var(--neu-mute)}
+.neu-bar .agl-badge{font-size:11px;line-height:16px;padding:3px 8px}
+.neu-bar #toggle-fit{font-size:12px;padding:6px 10px}
+.sheet{padding:clamp(12px,2vw,24px);display:grid;gap:20px;min-width:0}
 
-/* クイック操作バー */
-.agl-controls{display:grid;gap:14px;padding:16px;border-radius:16px;background:var(--agl-soft);border:1px solid var(--agl-line);min-width:0}
-.agl-ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0}
-.agl-slider-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;flex:1 1 240px;min-width:0}
-.agl-slider-wrap input[type=range]{flex:1 1 120px;min-width:96px}
-.agl-num,[data-neu=soft] .agl-num.neu-input{width:88px;min-height:40px;padding:8px 8px;text-align:center;font-variant-numeric:tabular-nums}
+/* クイック操作・グリッド設定（#controls-panel 内） */
+.agl-controls{display:grid;gap:12px;padding:12px;border-radius:14px;background:var(--agl-soft);border:1px solid var(--agl-line);min-width:0}
+.agl-ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+.agl-slider-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;flex:1 1 200px;min-width:0}
+.agl-slider-wrap input[type=range]{flex:1 1 110px;min-width:80px}
+.agl-num,[data-neu=soft] .agl-num.neu-input{width:76px;min-height:36px;padding:6px 6px;text-align:center;font-variant-numeric:tabular-nums}
 .agl-num-unit{display:inline-flex;align-items:center;gap:6px;flex:none}
 .agl-unit{font-size:12px;color:var(--neu-mute);font-weight:700;white-space:nowrap}
 .agl-step-group{display:inline-flex;align-items:center;gap:6px}
@@ -316,15 +313,15 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-col-pills .neu-btn{min-width:36px;min-height:36px;padding:6px 10px;font-variant-numeric:tabular-nums}
 
 /* 2D 軸カード（横・Column ／ 縦・Row） */
-.agl-axes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
-.agl-axis-card{display:grid;gap:12px;align-content:start;padding:14px;border-radius:14px;background:var(--neu-paper);border:1px solid var(--agl-line);min-width:0}
+.agl-axes-grid{display:grid;grid-template-columns:1fr;gap:10px;min-width:0}
+.agl-axis-card{display:grid;gap:10px;align-content:start;padding:12px;border-radius:14px;background:var(--neu-paper);border:1px solid var(--agl-line);min-width:0}
 .agl-axis-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
 .agl-axis-head h3{margin:0;font-size:13px;line-height:20px;font-weight:700;color:var(--neu-text)}
 .agl-axis-head small{font-size:11px;line-height:16px;color:var(--neu-mute);font-variant-numeric:tabular-nums}
 .agl-axis-row{display:grid;gap:6px;min-width:0}
 .agl-axis-control{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
-.agl-axis-control input[type=range]{flex:1 1 90px;min-width:72px}
-.agl-axis-card .neu-opts>.neu-btn{padding-inline:11px;font-size:12px;min-height:38px}
+.agl-axis-control input[type=range]{flex:1 1 70px;min-width:56px}
+.agl-axis-card .neu-opts>.neu-btn{padding-inline:10px;font-size:12px;min-height:36px}
 .agl-auto-readout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--agl-soft);border:1px dashed var(--agl-line);font-size:12px;line-height:18px;font-variant-numeric:tabular-nums}
 .agl-mini-btn,[data-neu=soft] .agl-mini-btn.neu-btn{min-height:34px;padding:5px 11px;font-size:12px;line-height:18px}
 .agl-axis-subsep{height:1px;background:var(--agl-line)}
@@ -333,26 +330,23 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-inline-badge.is-free{background:var(--agl-warn-bg);border-color:transparent;color:var(--agl-warn-ink)}
 
 /* 状態通知バナー（原則5＋1） */
-.agl-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;font-size:13px;line-height:20px;font-weight:700}
+.agl-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;font-size:12px;line-height:18px;font-weight:700}
 .agl-status[data-kind=ok]{background:var(--agl-ok-bg);color:var(--agl-ok-ink)}
 .agl-status[data-kind=warn]{background:var(--agl-warn-bg);color:var(--agl-warn-ink)}
 .agl-status[data-kind=error]{background:var(--agl-err-bg);color:var(--agl-err-ink)}
-.agl-status-text{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px}
+.agl-status-text{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 180px}
 
 /* メトリクスカード */
-.agl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;min-width:0}
-.agl-stat{padding:12px 14px;display:grid;gap:3px;align-content:start;border:1px solid var(--agl-line)}
-.agl-stat dt{font-size:12px;line-height:18px;color:var(--neu-mute);font-weight:500}
-.agl-stat dd{margin:0;font-size:19px;line-height:25px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--neu-text)}
-.agl-stat small{font-size:12px;line-height:18px;color:var(--neu-mute);font-variant-numeric:tabular-nums}
+.agl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0;min-width:0}
+.agl-stat{padding:9px 10px;display:grid;gap:3px;align-content:start;border:1px solid var(--agl-line)}
+.agl-stat dt{font-size:11px;line-height:16px;color:var(--neu-mute);font-weight:500}
+.agl-stat dd{margin:0;font-size:15px;line-height:20px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--neu-text)}
+.agl-stat small{font-size:11px;line-height:15px;color:var(--neu-mute);font-variant-numeric:tabular-nums}
 
-/* ライブ版面ステージ */
+/* ライブ版面ステージ（初期画面主役） */
 .agl-stage-sec{display:grid;gap:10px;min-width:0}
-.agl-stage-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.agl-stage-bar h2{margin:0;font-size:16px;line-height:24px;font-weight:700}
-.agl-stage-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--neu-mute);font-variant-numeric:tabular-nums}
-.agl-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--agl-soft);border:1px solid var(--agl-line);color:var(--neu-text);font-weight:700;font-size:12px;line-height:18px}
-.agl-stage-viewport{position:relative;width:100%;overflow-x:auto;overflow-y:hidden;padding:16px 8px;border-radius:14px;background:color-mix(in srgb,var(--neu-lo) 18%,var(--neu-bg));border:1px solid var(--agl-line);display:flex;justify-content:center}
+.agl-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--agl-soft);border:1px solid var(--agl-line);color:var(--neu-text);font-weight:700;font-size:12px;line-height:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.agl-stage-viewport{position:relative;width:100%;overflow-x:auto;overflow-y:hidden;padding:14px 8px;border-radius:14px;background:color-mix(in srgb,var(--neu-lo) 18%,var(--neu-bg));border:1px solid var(--agl-line);display:flex;justify-content:center}
 .agl-stage-viewport.actual-size{justify-content:flex-start}
 .agl-stage-scaler{position:relative;flex:none;transform-origin:top left}
 .agl-device{position:relative;background:var(--neu-paper);color:var(--neu-text);box-shadow:var(--sh-2);border-radius:4px;overflow:hidden;border:1px solid var(--agl-line)}
@@ -413,53 +407,37 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-table tbody tr:hover td{background:color-mix(in srgb,var(--neu-acc) 6%,var(--neu-paper))}
 .agl-bucket-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:var(--agl-soft);border:1px solid var(--agl-line);font-size:11px;line-height:16px;font-weight:700;color:var(--neu-mute)}
 
-/* 調整パネル内のレイアウト */
-.agl-panel-group{display:grid;gap:16px}
+/* パネル内のレイアウト（#controls-panel / #settings 共通） */
+.agl-panel-group{display:grid;gap:14px;min-width:0}
 .agl-field{display:grid;gap:6px;min-width:0}
 .agl-field-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .agl-field-val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--neu-acc)}
 .agl-checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .agl-checks .neu-btn{justify-content:flex-start;padding:8px 12px;font-size:12px;min-height:38px}
-.agl-divider{height:1px;background:var(--agl-line);margin:4px 0}
+.agl-divider{height:1px;background:var(--agl-line);margin:2px 0}
+
+/* グリッド操作パネル（ドッキング右 / 狭い画面下部シート / 可動フローティング） */
+.agl-ctrl-panel .neu-tabs{margin-bottom:10px}
+.agl-ctrl-panel .agl-status{margin-bottom:12px}
+.agl-ctrl-panel .neu-opts>.neu-btn{padding-inline:10px;font-size:12px}
+.agl-ctrl-panel.mp-on{z-index:30}
+
+/* 調整パネル（見た目＝配色・部品・保存のみ、浮かせて操作） */
+.agl-settings-panel:not(.mp-on){position:fixed;right:14px;top:76px;width:min(370px,calc(100vw - 28px));max-height:calc(100dvh - 92px);z-index:33;margin:0}
+.agl-settings-panel.mp-on{z-index:33}
+[data-focus-view] .agl-settings-panel{opacity:0;visibility:hidden;pointer-events:none}
 
 /* フッター */
 .agl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:16px;border-top:1px solid var(--agl-line);font-size:12px;line-height:20px;color:var(--neu-mute)}
 .agl-foot a{color:var(--neu-acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
-/* ライブ操作バンドル & 全画面ライブプレビュー＋可動グリッド操作パネル */
-.agl-bundle{display:grid;gap:16px;min-width:0}
-.agl-bundle .agl-stats{margin:0}
-.agl-ctrl-panel{position:fixed;right:14px;top:76px;width:min(390px,calc(100vw - 28px));max-height:calc(100dvh - 92px);z-index:31;margin:0}
-.agl-ctrl-panel.mp-on{z-index:31}
-.agl-ctrl-panel .agl-bundle{gap:12px}
-.agl-ctrl-panel .agl-controls{padding:12px;gap:10px}
-.agl-ctrl-panel .agl-axes-grid{grid-template-columns:1fr;gap:10px}
-.agl-ctrl-panel .agl-axis-card{padding:12px;gap:10px}
-.agl-ctrl-panel .agl-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.agl-ctrl-panel .agl-stat{padding:9px 10px}
-.agl-ctrl-panel .agl-stat dd{font-size:15px;line-height:20px}
-.agl-ctrl-panel .agl-stat small{font-size:11px;line-height:15px}
-.agl-ctrl-panel .agl-status{font-size:12px;line-height:18px;padding:8px 10px}
-.agl-ctrl-panel .agl-num,[data-neu=soft] .agl-ctrl-panel .agl-num.neu-input{width:76px;min-height:36px;padding:6px 6px}
-.agl-ctrl-panel .neu-opts>.neu-btn{padding-inline:10px;font-size:12px}
-.agl-ctrl-panel .agl-axis-control input[type=range]{flex:1 1 70px;min-width:56px}
-html[data-live-full],html[data-live-full] body{overflow:hidden}
-html[data-live-full] .neu-bar,html[data-live-full] .sheet>:not(.agl-stage-sec){visibility:hidden;pointer-events:none}
-html[data-live-full] .agl-stage-sec{position:fixed;inset:0;z-index:24;background:var(--neu-bg);display:flex;flex-direction:column;padding:10px 12px 12px;gap:10px;overflow:hidden;visibility:visible;pointer-events:auto}
-html[data-live-full] .agl-stage-bar{flex:none;padding:10px 14px;border-radius:20px;background:var(--neu-bg);box-shadow:var(--neu-up)}
-html[data-live-full] .agl-stage-viewport{flex:1 1 auto;min-height:0;overflow:auto;align-items:flex-start}
-html[data-live-full] #settings:not(.mp-on){position:fixed;right:14px;top:76px;width:min(370px,calc(100vw - 28px));max-height:calc(100dvh - 90px);z-index:33}
-html[data-live-full] #settings.mp-on{z-index:33}
-[data-focus-view] .agl-ctrl-panel{opacity:0;visibility:hidden;pointer-events:none}
-@media(max-width:740px){
-  .agl-axes-grid{grid-template-columns:1fr}
+@media(max-width:820px){
+  .agl-settings-panel:not(.mp-on){inset:auto 8px 8px;top:auto;right:8px;width:calc(100vw - 16px);max-height:min(54dvh,520px)}
 }
 @media(max-width:600px){
   .agl-checks{grid-template-columns:1fr}
   .agl-stats{grid-template-columns:1fr 1fr}
-  .agl-num,[data-neu=soft] .agl-num.neu-input{width:84px;padding-inline:8px}
-  html[data-live-full] .agl-ctrl-panel:not(.mp-on){inset:auto 8px 8px;top:auto;right:8px;width:calc(100vw - 16px);max-height:min(54dvh,520px)}
-  html[data-live-full] #settings:not(.mp-on){inset:auto 8px 8px;top:auto;right:8px;width:calc(100vw - 16px);max-height:min(54dvh,520px)}
+  .agl-num,[data-neu=soft] .agl-num.neu-input{width:76px;padding-inline:6px}
 }
 @media(max-width:380px){
   .agl-stats{grid-template-columns:1fr}
@@ -472,240 +450,24 @@ html[data-live-full] #settings.mp-on{z-index:33}
 <body class="neu-app">
 <header class="neu-bar" data-focus-hide>
   <h1>Adaptive Swiss Grid Lab</h1>
-  <span class="agl-meta-tag" data-i18n="barTag">幅ベース統一アルゴリズム試作</span>
+  <span class="agl-badge" id="placement-badge">DC#024: desktop</span>
+  <span class="agl-badge" id="scale-badge">100%</span>
+  <button type="button" class="neu-btn" id="toggle-fit" aria-pressed="true" data-i18n="fitBtn">画面に収める</button>
   <button type="button" class="neu-btn" id="lang" data-icon="language" aria-label="英語に切り替え"></button>
   <button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button>
-  <button type="button" class="neu-btn" id="btn-live-studio" data-icon="panel" aria-label="ライブ全画面でグリッド操作" aria-pressed="false"></button>
-  <button type="button" class="neu-btn" data-icon="settings" data-neu-panel="settings" aria-label="調整パネル"></button>
+  <button type="button" class="neu-btn" id="btn-controls" data-icon="panel" data-neu-panel="controls-panel" aria-label="グリッド操作パネル"></button>
+  <button type="button" class="neu-btn" id="btn-settings" data-icon="settings" aria-controls="settings" aria-expanded="false" aria-label="調整パネル"></button>
 </header>
 
 <div class="neu-work">
   <main class="neu-sheet sheet">
-    <section class="agl-head">
-      <p class="agl-eyebrow" data-i18n="eyebrow">SWISS GRID SYSTEM ATLAS · 2D UNIFIED SOLVER LAB</p>
-      <h2 class="agl-title" data-i18n="title">1本の式で、全端末のグリッドを決める。</h2>
-      <p class="agl-lead" data-i18n="lead">端末名で条件分岐するのをやめ、「いま使える版面幅」から横 Column・縦 Row のモジュール幅とガター、記事配置をまとめて検証するデモ。自動モード・手動整数・幅/高さ固定・比率連動をリアルタイムに切り替えられる。</p>
-    </section>
-
-    <div id="live-controls-slot">
-      <div id="live-controls-bundle" class="agl-bundle">
-    <section class="agl-controls" aria-label="版面幅と2Dモジュールのクイック操作">
-      <div class="agl-ctrl-row">
-        <fieldset class="neu-opts" id="preset-width">
-          <legend class="neu-label" data-i18n="deviceLegend">端末・プレビュー幅</legend>
-          <button type="button" class="neu-btn" value="390">iPhone縦 390</button>
-          <button type="button" class="neu-btn" value="667">iPhone横 667</button>
-          <button type="button" class="neu-btn" value="820">iPad縦 820</button>
-          <button type="button" class="neu-btn" value="1180" aria-pressed="true">iPad横 1180</button>
-          <button type="button" class="neu-btn" value="1280">PC 1280</button>
-          <button type="button" class="neu-btn" value="live" data-i18n="liveBtn">実画面</button>
-        </fieldset>
-      </div>
-
-      <div class="agl-ctrl-row">
-        <div class="agl-slider-wrap">
-          <label class="neu-label" for="width-range" data-i18n="widthLabel">コンテナ幅 V</label>
-          <input class="neu-range" id="width-range" type="range" min="320" max="1440" step="2" value="1180" aria-label="コンテナ幅（px）">
-          <span class="agl-num-unit"><input class="neu-input agl-num" id="width-num" type="number" min="320" max="1600" step="1" value="1180" aria-label="コンテナ幅の数値（px）"><span class="agl-unit">px</span></span>
-        </div>
-        <button type="button" class="neu-btn" id="panel-squeeze" aria-pressed="false" data-i18n="squeezeBtn">パネル開閉 −360px</button>
-      </div>
-
-      <div class="agl-axes-grid">
-        <!-- 左カード：横・Column -->
-        <section class="agl-axis-card" aria-label="横・Column のモジュール幅と列ガター">
-          <div class="agl-axis-head">
-            <h3 data-i18n="colCardTitle">横・Column（モジュール横幅 ＆ 列ガター）</h3>
-            <small id="col-card-summary">6 cols · 160.9px</small>
-          </div>
-
-          <fieldset class="neu-opts" id="quick-mode">
-            <legend class="neu-label" data-i18n="modeLegend">横の決め方</legend>
-            <button type="button" class="neu-btn" value="auto" aria-pressed="true" data-i18n="modeAutoShort">自動</button>
-            <button type="button" class="neu-btn" value="manual" data-i18n="modeManualShort">列数 1–12</button>
-            <button type="button" class="neu-btn" value="fixed-cw" data-i18n="modeFixedShort">幅固定 px</button>
-          </fieldset>
-
-          <div class="agl-axis-row" id="q-cwmin-wrap">
-            <label class="neu-label" for="q-cwmin" data-i18n="cwMinLabel">最小モジュール幅 cwMin</label>
-            <div class="agl-axis-control">
-              <input class="neu-range" id="q-cwmin" type="range" min="60" max="280" step="5" value="135" aria-label="最小モジュール幅（px）">
-              <input class="neu-input agl-num" id="q-cwmin-num" type="number" min="40" max="600" step="1" value="135" aria-label="最小モジュール幅の数値（px）">
-              <span class="agl-unit">px</span>
-            </div>
-          </div>
-
-          <div class="agl-axis-row" id="quick-manual-wrap" hidden>
-            <label class="neu-label" for="manual-cols-num" data-i18n="manualColsLabel">列数 n（整数 1〜12）</label>
-            <div class="agl-col-pills">
-              <div class="agl-step-group">
-                <button type="button" class="neu-btn" id="col-minus" data-icon="minus" aria-label="列数を1減らす"></button>
-                <input class="neu-input agl-num" id="manual-cols-num" type="number" min="1" max="12" step="1" value="6" aria-label="手動の列数">
-                <button type="button" class="neu-btn" id="col-plus" data-icon="plus" aria-label="列数を1増やす"></button>
-              </div>
-            </div>
-            <fieldset class="neu-opts" id="q-overflow-policy">
-              <legend class="neu-label" data-i18n="policyLegend">狭すぎるとき（cw &lt; 32px）</legend>
-              <button type="button" class="neu-btn" value="warn" aria-pressed="true" data-i18n="polWarn">警告のみ</button>
-              <button type="button" class="neu-btn" value="shrink-gap" data-i18n="polShrink">ガター縮小</button>
-              <button type="button" class="neu-btn" value="clamp-cols" data-i18n="polClamp">列削減</button>
-            </fieldset>
-          </div>
-
-          <div class="agl-axis-row" id="q-fixedcw-wrap" hidden>
-            <label class="neu-label" for="q-fixedcw" data-i18n="fixedCwLabel">モジュール横幅 cw</label>
-            <div class="agl-axis-control">
-              <input class="neu-range" id="q-fixedcw" type="range" min="60" max="400" step="2" value="160" aria-label="モジュール横幅（px）">
-              <input class="neu-input agl-num" id="q-fixedcw-num" type="number" min="40" max="1200" step="1" value="160" aria-label="モジュール横幅の数値（px）">
-              <span class="agl-unit">px</span>
-            </div>
-          </div>
-
-          <div class="agl-axis-subsep"></div>
-
-          <div class="agl-axis-row" id="q-colgap-wrap">
-            <label class="neu-label" for="q-colgap" data-i18n="colGapLabel">列ガター（Column Gutter）</label>
-            <div class="agl-axis-control">
-              <input class="neu-range" id="q-colgap" type="range" min="0" max="64" step="1" value="24" aria-label="列ガター（px）">
-              <input class="neu-input agl-num" id="q-colgap-num" type="number" min="0" max="120" step="1" value="24" aria-label="列ガターの数値（px）">
-              <span class="agl-unit">px</span>
-            </div>
-          </div>
-
-          <div class="agl-axis-row" id="q-colgap-auto" hidden>
-            <span class="neu-label" data-i18n="colGapLabel">列ガター（Column Gutter）</span>
-            <div class="agl-auto-readout">
-              <span id="q-colgap-auto-text">—</span>
-              <button type="button" class="neu-btn agl-mini-btn" id="btn-gap-to-fixed" data-i18n="toFixedPxBtn">手動 px へ</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 右カード：縦・Row -->
-        <section class="agl-axis-card" aria-label="縦・Row のモジュール縦幅と行ガター">
-          <div class="agl-axis-head">
-            <h3 data-i18n="rowCardTitle">縦・Row（モジュール縦幅 ＆ 行ガター）</h3>
-            <small id="row-card-summary">8L (224px) · RG 28px</small>
-          </div>
-
-          <fieldset class="neu-opts" id="row-mode">
-            <legend class="neu-label" data-i18n="rowModeLegend">縦の決め方</legend>
-            <button type="button" class="neu-btn" value="leading" aria-pressed="true" data-i18n="rowModeLeading">行送り L</button>
-            <button type="button" class="neu-btn" value="px" data-i18n="rowModePx">縦幅 px</button>
-            <button type="button" class="neu-btn" value="ratio" data-i18n="rowModeRatio">横幅比</button>
-          </fieldset>
-
-          <div class="agl-axis-row" id="q-rowlines-wrap">
-            <label class="neu-label" for="q-rowlines" data-i18n="rowLinesLabel">モジュール縦幅（L の倍数）</label>
-            <div class="agl-axis-control">
-              <input class="neu-range" id="q-rowlines" type="range" min="2" max="16" step="0.5" value="8" aria-label="行の高さ（Lの倍数）">
-              <input class="neu-input agl-num" id="q-rowlines-num" type="number" min="1" max="24" step="0.5" value="8" aria-label="行の高さの数値（Lの倍数）">
-              <span class="agl-unit">L</span>
-              <span class="agl-inline-badge is-sync" id="v-rowh-badge">= 224.0px</span>
-            </div>
-          </div>
-
-          <div class="agl-axis-row" id="q-rowh-wrap" hidden>
-            <label class="neu-label" for="q-rowh" data-i18n="rowHeightPxLabel">モジュール縦幅 H（px）</label>
-            <div class="agl-axis-control">
-              <input class="neu-range" id="q-rowh" type="range" min="40" max="480" step="2" value="224" aria-label="モジュール縦幅（px）">
-              <input class="neu-input agl-num" id="q-rowh-num" type="number" min="24" max="800" step="1" value="224" aria-label="モジュール縦幅の数値（px）">
-              <span class="agl-unit">px</span>
-              <span class="agl-inline-badge" id="v-rowl-badge">= 8.00L</span>
-              <button type="button" class="neu-btn agl-mini-btn" id="btn-row-snap-l" data-i18n="snapLBtn" hidden>Lに丸める</button>
-            </div>
-          </div>
-
-          <div class="agl-axis-row" id="q-rowratio-wrap" hidden>
-            <fieldset class="neu-opts" id="row-ratio-opts">
-              <legend class="neu-label" data-i18n="rowRatioLegend">横幅 cw に対する縦横比</legend>
-              <button type="button" class="neu-btn" value="1" aria-pressed="true">1:1</button>
-              <button type="button" class="neu-btn" value="0.75">4:3</button>
-              <button type="button" class="neu-btn" value="1.3333">3:4</button>
-              <button type="button" class="neu-btn" value="1.4142">1:√2</button>
-              <button type="button" class="neu-btn" value="0.5625">16:9</button>
-            </fieldset>
-            <div class="agl-axis-control">
-              <button type="button" class="neu-btn agl-mini-btn" id="row-snap-l" aria-pressed="false" data-i18n="snapLBtn">Lに丸める</button>
-              <span class="agl-inline-badge" id="v-rowr-badge">H = 160.9px</span>
-            </div>
-          </div>
-
-          <div class="agl-axis-subsep"></div>
-
-          <div class="agl-axis-row" id="q-rowgapl-wrap">
-            <label class="neu-label" for="q-rowgapl" data-i18n="rowGapLLabel">行ガター（Row Gutter · L 倍数）</label>
-            <div class="agl-axis-control">
-              <input class="neu-range" id="q-rowgapl" type="range" min="0" max="4" step="0.5" value="1" aria-label="行ガター（Lの倍数）">
-              <input class="neu-input agl-num" id="q-rowgapl-num" type="number" min="0" max="8" step="0.5" value="1" aria-label="行ガターの数値（Lの倍数）">
-              <span class="agl-unit">L</span>
-              <span class="agl-inline-badge is-sync" id="v-rg-badge">= 28.0px</span>
-            </div>
-          </div>
-
-          <div class="agl-axis-row" id="q-rowgappx-wrap" hidden>
-            <label class="neu-label" for="q-rowgappx" data-i18n="rowGapPxLabel">行ガター（Row Gutter · px）</label>
-            <div class="agl-axis-control">
-              <input class="neu-range" id="q-rowgappx" type="range" min="0" max="96" step="1" value="28" aria-label="行ガター（px）">
-              <input class="neu-input agl-num" id="q-rowgappx-num" type="number" min="0" max="160" step="1" value="28" aria-label="行ガターの数値（px）">
-              <span class="agl-unit">px</span>
-              <button type="button" class="neu-btn agl-mini-btn" id="btn-rg-match-cg" data-i18n="matchColGapBtn">= 列ガター</button>
-            </div>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <div class="agl-status" id="status-banner" data-kind="ok" role="status" aria-live="polite">
-      <div class="agl-status-text"><span id="status-msg"></span></div>
-      <button type="button" class="neu-btn" id="status-recover" hidden></button>
-    </div>
-
-    <dl class="agl-stats" aria-label="現在のグリッド計算結果">
-      <div class="neu-card agl-stat">
-        <dt data-i18n="statTypeArea">版面幅 W（Type Area）</dt>
-        <dd id="m-width">—</dd>
-        <small id="m-width-sub">—</small>
-      </div>
-      <div class="neu-card agl-stat">
-        <dt data-i18n="statCols">列数 n（Columns）</dt>
-        <dd id="m-cols">—</dd>
-        <small id="m-cols-sub">—</small>
-      </div>
-      <div class="neu-card agl-stat">
-        <dt data-i18n="statModule">1モジュール（横 × 縦）</dt>
-        <dd id="m-cw">—</dd>
-        <small id="m-cw-sub">—</small>
-      </div>
-      <div class="neu-card agl-stat">
-        <dt data-i18n="statZone">自動配置（Spatial Zone）</dt>
-        <dd id="m-zone">—</dd>
-        <small id="m-zone-sub">—</small>
-      </div>
-    </dl>
-      </div>
-    </div>
-
     <section class="agl-stage-sec" aria-label="ライブ版面プレビュー">
-      <div class="agl-stage-bar">
-        <h2 data-i18n="stageTitle">ライブ版面プレビュー（AtlasGrid 実計算）</h2>
-        <div class="agl-stage-meta">
-          <span class="agl-badge" id="placement-badge">DC#024: desktop</span>
-          <span class="agl-badge" id="scale-badge">100%</span>
-          <button type="button" class="neu-btn" id="toggle-fit" aria-pressed="true" data-i18n="fitBtn">画面に収める</button>
-          <button type="button" class="neu-btn" id="stage-theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button>
-          <button type="button" class="neu-btn" id="stage-controls-btn" data-icon="panel" aria-controls="controls-panel" aria-label="グリッド操作パネル（全画面プレビュー）" aria-expanded="false"></button>
-          <button type="button" class="neu-btn" id="stage-settings-btn" data-icon="settings" aria-label="調整パネル" aria-expanded="false"></button>
-          <button type="button" class="neu-btn" id="stage-exit-fs" data-icon="close" aria-label="全画面プレビューを閉じる" hidden></button>
-        </div>
-      </div>
-
-      <div class="agl-stage-viewport" id="stage-viewport">
+      <div class="agl-stage-viewport" id="stage-viewport" data-grid-ignore>
         <div class="agl-stage-scaler" id="stage-scaler">
           <div class="agl-device" id="stage-device">
             <div class="agl-device-top">
               <span id="stage-device-label">1180px</span>
-              <span id="stage-grid-label">6 cols × 3 rows · mod 160.9×224.0px · gap 24/28.0px</span>
+              <span id="stage-grid-label">6 cols × 3 rows · mod 160.9×224.0px · gap 24/28.0px · α92%</span>
             </div>
             <div class="agl-canvas" id="stage-canvas" data-view="both">
               <div class="agl-margin-guide left" id="margin-left"></div>
@@ -768,7 +530,7 @@ html[data-live-full] #settings.mp-on{z-index:33}
               <th class="num" data-i18n="thV">幅 V</th>
               <th class="num" data-i18n="thW">版面 W</th>
               <th class="num" data-i18n="thN">列数 n</th>
-              <th class="num" data-i18n="thCw">モジュール</th>
+              <th class="num" data-i18n="thCw">横×縦 (px)</th>
               <th class="num" data-i18n="thBody">本文列</th>
               <th data-i18n="thZone">自動配置</th>
               <th data-i18n="thBucket">DC#024</th>
@@ -790,56 +552,260 @@ html[data-live-full] #settings.mp-on{z-index:33}
     </footer>
   </main>
 
-  <!-- 調整パネルは1つだけ。タブで分ける（あずまの既定） -->
-  <aside class="neu-panel" id="settings" aria-label="調整パネル" data-movable="adaptive-grid-lab" data-editorial="adaptive-grid-lab" data-focus-hide>
-    <div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="adaptive-grid-lab">
-      <button type="button" class="neu-btn" role="tab" id="st-solver" aria-controls="sp-solver" aria-selected="true" data-i18n="tabSolver">グリッド</button>
-      <button type="button" class="neu-btn" role="tab" id="st-look" aria-controls="sp-look" aria-selected="false" tabindex="-1" data-i18n="tabLook">見た目</button>
-      <button type="button" class="neu-btn" role="tab" id="st-grid" aria-controls="sp-grid" aria-selected="false" tabindex="-1" data-i18n="tabRuler">罫線</button>
-      <button type="button" class="neu-btn" role="tab" id="st-parts" aria-controls="sp-parts" aria-selected="false" tabindex="-1" data-i18n="tabParts">部品</button>
-      <button type="button" class="neu-btn" role="tab" id="st-state" aria-controls="sp-state" aria-selected="false" tabindex="-1" data-i18n="tabState">保存</button>
+  <!-- グリッドに関する操作・罫線・オパシティはすべてここへ一本化 -->
+  <aside class="neu-panel agl-ctrl-panel" id="controls-panel" aria-label="グリッド操作" data-movable="adaptive-grid-controls" data-focus-hide>
+    <div class="neu-row neu-tabs" role="tablist" aria-label="グリッド操作の種類" data-neu-tabs="adaptive-grid-controls">
+      <button type="button" class="neu-btn" role="tab" id="ct-dims" aria-controls="cp-dims" aria-selected="true" data-i18n="tabDims">幅・2D</button>
+      <button type="button" class="neu-btn" role="tab" id="ct-lines" aria-controls="cp-lines" aria-selected="false" tabindex="-1" data-i18n="tabLines">罫線・表示</button>
     </div>
 
-    <div role="tabpanel" id="sp-solver" aria-labelledby="st-solver" class="agl-panel-group">
-      <fieldset class="neu-opts" id="p-harmony">
-        <legend class="neu-label" data-i18n="harmonyLabel">自動列数の丸め方</legend>
-        <button type="button" class="neu-btn" value="any" aria-pressed="true" data-i18n="harmAny">自由整数</button>
-        <button type="button" class="neu-btn" value="even" data-i18n="harmEven">偶数</button>
-        <button type="button" class="neu-btn" value="harmonic" data-i18n="harmDiv">約数調和</button>
-      </fieldset>
+    <div class="agl-status" id="status-banner" data-kind="ok" role="status" aria-live="polite">
+      <div class="agl-status-text"><span id="status-msg"></span></div>
+      <button type="button" class="neu-btn" id="status-recover" hidden></button>
+    </div>
 
-      <div class="agl-divider"></div>
+    <div role="tabpanel" id="cp-dims" aria-labelledby="ct-dims" class="agl-panel-group">
+      <section class="agl-controls" aria-label="版面幅と2Dモジュールの操作">
+        <div class="agl-ctrl-row">
+          <fieldset class="neu-opts" id="preset-width">
+            <legend class="neu-label" data-i18n="deviceLegend">端末・プレビュー幅</legend>
+            <button type="button" class="neu-btn" value="390">iPhone縦 390</button>
+            <button type="button" class="neu-btn" value="667">iPhone横 667</button>
+            <button type="button" class="neu-btn" value="820">iPad縦 820</button>
+            <button type="button" class="neu-btn" value="1180" aria-pressed="true">iPad横 1180</button>
+            <button type="button" class="neu-btn" value="1280">PC 1280</button>
+            <button type="button" class="neu-btn" value="live" data-i18n="liveBtn">実画面</button>
+          </fieldset>
+        </div>
 
-      <fieldset class="neu-opts" id="p-gapmode">
-        <legend class="neu-label" data-i18n="gapModeLabel">列ガターの計算方式</legend>
-        <button type="button" class="neu-btn" value="fixed" aria-pressed="true" data-i18n="gapFixed">固定 px</button>
-        <button type="button" class="neu-btn" value="leading" data-i18n="gapLead">行送り L</button>
-        <button type="button" class="neu-btn" value="fluid" data-i18n="gapFluid">幅連動</button>
-      </fieldset>
+        <div class="agl-ctrl-row">
+          <div class="agl-slider-wrap">
+            <label class="neu-label" for="width-range" data-i18n="widthLabel">コンテナ幅 V</label>
+            <input class="neu-range" id="width-range" type="range" min="320" max="1440" step="2" value="1180" aria-label="コンテナ幅（px）">
+            <span class="agl-num-unit"><input class="neu-input agl-num" id="width-num" type="number" min="320" max="1600" step="1" value="1180" aria-label="コンテナ幅の数値（px）"><span class="agl-unit">px</span></span>
+          </div>
+          <button type="button" class="neu-btn" id="panel-squeeze" aria-pressed="false" data-i18n="squeezeBtn">パネル開閉 −360px</button>
+        </div>
 
-      <fieldset class="neu-opts" id="p-gapk" hidden>
-        <legend class="neu-label" data-i18n="gapKLabel">ガター倍率（× L）</legend>
-        <button type="button" class="neu-btn" value="0.5">0.5L</button>
-        <button type="button" class="neu-btn" value="0.75" aria-pressed="true">0.75L</button>
-        <button type="button" class="neu-btn" value="1">1.0L</button>
+        <div class="agl-axes-grid">
+          <!-- 上カード：横・Column -->
+          <section class="agl-axis-card" aria-label="横・Column のモジュール幅と列ガター">
+            <div class="agl-axis-head">
+              <h3 data-i18n="colCardTitle">横・Column（モジュール横幅 ＆ 列ガター）</h3>
+              <small id="col-card-summary">6 cols · 160.9px</small>
+            </div>
+
+            <fieldset class="neu-opts" id="quick-mode">
+              <legend class="neu-label" data-i18n="modeLegend">横の決め方</legend>
+              <button type="button" class="neu-btn" value="auto" aria-pressed="true" data-i18n="modeAutoShort">自動</button>
+              <button type="button" class="neu-btn" value="manual" data-i18n="modeManualShort">列数 1–12</button>
+              <button type="button" class="neu-btn" value="fixed-cw" data-i18n="modeFixedShort">幅固定 px</button>
+            </fieldset>
+
+            <div class="agl-axis-row" id="q-cwmin-wrap">
+              <label class="neu-label" for="q-cwmin" data-i18n="cwMinLabel">最小モジュール幅 cwMin</label>
+              <div class="agl-axis-control">
+                <input class="neu-range" id="q-cwmin" type="range" min="60" max="280" step="5" value="135" aria-label="最小モジュール幅（px）">
+                <input class="neu-input agl-num" id="q-cwmin-num" type="number" min="40" max="600" step="1" value="135" aria-label="最小モジュール幅の数値（px）">
+                <span class="agl-unit">px</span>
+              </div>
+              <fieldset class="neu-opts" id="p-harmony">
+                <legend class="neu-label" data-i18n="harmonyLabel">自動列数の丸め方</legend>
+                <button type="button" class="neu-btn" value="any" aria-pressed="true" data-i18n="harmAny">自由整数</button>
+                <button type="button" class="neu-btn" value="even" data-i18n="harmEven">偶数</button>
+                <button type="button" class="neu-btn" value="harmonic" data-i18n="harmDiv">約数調和</button>
+              </fieldset>
+            </div>
+
+            <div class="agl-axis-row" id="quick-manual-wrap" hidden>
+              <label class="neu-label" for="manual-cols-num" data-i18n="manualColsLabel">列数 n（整数 1〜12）</label>
+              <div class="agl-col-pills">
+                <div class="agl-step-group">
+                  <button type="button" class="neu-btn" id="col-minus" data-icon="minus" aria-label="列数を1減らす"></button>
+                  <input class="neu-input agl-num" id="manual-cols-num" type="number" min="1" max="12" step="1" value="6" aria-label="手動の列数">
+                  <button type="button" class="neu-btn" id="col-plus" data-icon="plus" aria-label="列数を1増やす"></button>
+                </div>
+              </div>
+              <fieldset class="neu-opts" id="q-overflow-policy">
+                <legend class="neu-label" data-i18n="policyLegend">狭すぎるとき（cw &lt; 32px）</legend>
+                <button type="button" class="neu-btn" value="warn" aria-pressed="true" data-i18n="polWarn">警告のみ</button>
+                <button type="button" class="neu-btn" value="shrink-gap" data-i18n="polShrink">ガター縮小</button>
+                <button type="button" class="neu-btn" value="clamp-cols" data-i18n="polClamp">列削減</button>
+              </fieldset>
+            </div>
+
+            <div class="agl-axis-row" id="q-fixedcw-wrap" hidden>
+              <label class="neu-label" for="q-fixedcw" data-i18n="fixedCwLabel">モジュール横幅 cw</label>
+              <div class="agl-axis-control">
+                <input class="neu-range" id="q-fixedcw" type="range" min="60" max="400" step="2" value="160" aria-label="モジュール横幅（px）">
+                <input class="neu-input agl-num" id="q-fixedcw-num" type="number" min="40" max="1200" step="1" value="160" aria-label="モジュール横幅の数値（px）">
+                <span class="agl-unit">px</span>
+              </div>
+            </div>
+
+            <div class="agl-axis-subsep"></div>
+
+            <fieldset class="neu-opts" id="p-gapmode">
+              <legend class="neu-label" data-i18n="gapModeLabel">列ガターの計算方式</legend>
+              <button type="button" class="neu-btn" value="fixed" aria-pressed="true" data-i18n="gapFixed">固定 px</button>
+              <button type="button" class="neu-btn" value="leading" data-i18n="gapLead">行送り L</button>
+              <button type="button" class="neu-btn" value="fluid" data-i18n="gapFluid">幅連動</button>
+            </fieldset>
+
+            <fieldset class="neu-opts" id="p-gapk" hidden>
+              <legend class="neu-label" data-i18n="gapKLabel">ガター倍率（× L）</legend>
+              <button type="button" class="neu-btn" value="0.5">0.5L</button>
+              <button type="button" class="neu-btn" value="0.75" aria-pressed="true">0.75L</button>
+              <button type="button" class="neu-btn" value="1">1.0L</button>
+            </fieldset>
+
+            <div class="agl-axis-row" id="q-colgap-wrap">
+              <label class="neu-label" for="q-colgap" data-i18n="colGapLabel">列ガター（Column Gutter）</label>
+              <div class="agl-axis-control">
+                <input class="neu-range" id="q-colgap" type="range" min="0" max="64" step="1" value="24" aria-label="列ガター（px）">
+                <input class="neu-input agl-num" id="q-colgap-num" type="number" min="0" max="120" step="1" value="24" aria-label="列ガターの数値（px）">
+                <span class="agl-unit">px</span>
+              </div>
+            </div>
+
+            <div class="agl-axis-row" id="q-colgap-auto" hidden>
+              <span class="neu-label" data-i18n="colGapLabel">列ガター（Column Gutter）</span>
+              <div class="agl-auto-readout">
+                <span id="q-colgap-auto-text">—</span>
+                <button type="button" class="neu-btn agl-mini-btn" id="btn-gap-to-fixed" data-i18n="toFixedPxBtn">手動 px へ</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 下カード：縦・Row -->
+          <section class="agl-axis-card" aria-label="縦・Row のモジュール縦幅と行ガター">
+            <div class="agl-axis-head">
+              <h3 data-i18n="rowCardTitle">縦・Row（モジュール縦幅 ＆ 行ガター）</h3>
+              <small id="row-card-summary">8L (224px) · RG 28px</small>
+            </div>
+
+            <fieldset class="neu-opts" id="row-mode">
+              <legend class="neu-label" data-i18n="rowModeLegend">縦の決め方</legend>
+              <button type="button" class="neu-btn" value="leading" aria-pressed="true" data-i18n="rowModeLeading">行送り L</button>
+              <button type="button" class="neu-btn" value="px" data-i18n="rowModePx">縦幅 px</button>
+              <button type="button" class="neu-btn" value="ratio" data-i18n="rowModeRatio">横幅比</button>
+            </fieldset>
+
+            <div class="agl-axis-row" id="q-rowlines-wrap">
+              <label class="neu-label" for="q-rowlines" data-i18n="rowLinesLabel">モジュール縦幅（L の倍数）</label>
+              <div class="agl-axis-control">
+                <input class="neu-range" id="q-rowlines" type="range" min="2" max="16" step="0.5" value="8" aria-label="行の高さ（Lの倍数）">
+                <input class="neu-input agl-num" id="q-rowlines-num" type="number" min="1" max="24" step="0.5" value="8" aria-label="行の高さの数値（Lの倍数）">
+                <span class="agl-unit">L</span>
+                <span class="agl-inline-badge is-sync" id="v-rowh-badge">= 224.0px</span>
+              </div>
+            </div>
+
+            <div class="agl-axis-row" id="q-rowh-wrap" hidden>
+              <label class="neu-label" for="q-rowh" data-i18n="rowHeightPxLabel">モジュール縦幅 H（px）</label>
+              <div class="agl-axis-control">
+                <input class="neu-range" id="q-rowh" type="range" min="40" max="480" step="2" value="224" aria-label="モジュール縦幅（px）">
+                <input class="neu-input agl-num" id="q-rowh-num" type="number" min="24" max="800" step="1" value="224" aria-label="モジュール縦幅の数値（px）">
+                <span class="agl-unit">px</span>
+                <span class="agl-inline-badge" id="v-rowl-badge">= 8.00L</span>
+                <button type="button" class="neu-btn agl-mini-btn" id="btn-row-snap-l" data-i18n="snapLBtn" hidden>Lに丸める</button>
+              </div>
+            </div>
+
+            <div class="agl-axis-row" id="q-rowratio-wrap" hidden>
+              <fieldset class="neu-opts" id="row-ratio-opts">
+                <legend class="neu-label" data-i18n="rowRatioLegend">横幅 cw に対する縦横比</legend>
+                <button type="button" class="neu-btn" value="1" aria-pressed="true">1:1</button>
+                <button type="button" class="neu-btn" value="0.75">4:3</button>
+                <button type="button" class="neu-btn" value="1.3333">3:4</button>
+                <button type="button" class="neu-btn" value="1.4142">1:√2</button>
+                <button type="button" class="neu-btn" value="0.5625">16:9</button>
+              </fieldset>
+              <div class="agl-axis-control">
+                <button type="button" class="neu-btn agl-mini-btn" id="row-snap-l" aria-pressed="false" data-i18n="snapLBtn">Lに丸める</button>
+                <span class="agl-inline-badge" id="v-rowr-badge">H = 160.9px</span>
+              </div>
+            </div>
+
+            <div class="agl-axis-subsep"></div>
+
+            <div class="agl-axis-row" id="q-rowgapl-wrap">
+              <label class="neu-label" for="q-rowgapl" data-i18n="rowGapLLabel">行ガター（Row Gutter · L 倍数）</label>
+              <div class="agl-axis-control">
+                <input class="neu-range" id="q-rowgapl" type="range" min="0" max="4" step="0.5" value="1" aria-label="行ガター（Lの倍数）">
+                <input class="neu-input agl-num" id="q-rowgapl-num" type="number" min="0" max="8" step="0.5" value="1" aria-label="行ガターの数値（Lの倍数）">
+                <span class="agl-unit">L</span>
+                <span class="agl-inline-badge is-sync" id="v-rg-badge">= 28.0px</span>
+              </div>
+            </div>
+
+            <div class="agl-axis-row" id="q-rowgappx-wrap" hidden>
+              <label class="neu-label" for="q-rowgappx" data-i18n="rowGapPxLabel">行ガター（Row Gutter · px）</label>
+              <div class="agl-axis-control">
+                <input class="neu-range" id="q-rowgappx" type="range" min="0" max="96" step="1" value="28" aria-label="行ガター（px）">
+                <input class="neu-input agl-num" id="q-rowgappx-num" type="number" min="0" max="160" step="1" value="28" aria-label="行ガターの数値（px）">
+                <span class="agl-unit">px</span>
+                <button type="button" class="neu-btn agl-mini-btn" id="btn-rg-match-cg" data-i18n="matchColGapBtn">= 列ガター</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <dl class="agl-stats" aria-label="現在のグリッド計算結果">
+        <div class="neu-card agl-stat">
+          <dt data-i18n="statTypeArea">版面幅 W（Type Area）</dt>
+          <dd id="m-width">—</dd>
+          <small id="m-width-sub">—</small>
+        </div>
+        <div class="neu-card agl-stat">
+          <dt data-i18n="statCols">列数 n（Columns）</dt>
+          <dd id="m-cols">—</dd>
+          <small id="m-cols-sub">—</small>
+        </div>
+        <div class="neu-card agl-stat">
+          <dt data-i18n="statModule">1モジュール（横 × 縦）</dt>
+          <dd id="m-cw">—</dd>
+          <small id="m-cw-sub">—</small>
+        </div>
+        <div class="neu-card agl-stat">
+          <dt data-i18n="statZone">自動配置（Spatial Zone）</dt>
+          <dd id="m-zone">—</dd>
+          <small id="m-zone-sub">—</small>
+        </div>
+      </dl>
+    </div>
+
+    <div role="tabpanel" id="cp-lines" aria-labelledby="ct-lines" class="agl-panel-group" hidden>
+      <div class="agl-axis-row">
+        <div class="agl-field-head">
+          <label class="neu-label" for="p-grid-opacity" data-i18n="opacityLabel">グリッドのオパシティ</label>
+          <span class="agl-field-val" id="v-grid-opacity">92%</span>
+        </div>
+        <div class="agl-axis-control">
+          <input class="neu-range" id="p-grid-opacity" type="range" min="0" max="100" step="1" value="92" aria-label="グリッドの不透明度（%）">
+          <input class="neu-input agl-num" id="p-grid-opacity-num" type="number" min="0" max="100" step="1" value="92" aria-label="グリッドの不透明度の数値（%）">
+          <span class="agl-unit">%</span>
+        </div>
+      </div>
+
+      <fieldset class="neu-opts" id="p-view">
+        <legend class="neu-label" data-i18n="viewModeLabel">ステージ表示</legend>
+        <button type="button" class="neu-btn" value="both" aria-pressed="true" data-i18n="viewBoth">記事＋グリッド</button>
+        <button type="button" class="neu-btn" value="grid" data-i18n="viewGrid">グリッドのみ</button>
+        <button type="button" class="neu-btn" value="article" data-i18n="viewArt">記事のみ</button>
       </fieldset>
 
       <div class="agl-field">
-        <div class="agl-field-head">
-          <label class="neu-label" for="p-leading" data-i18n="leadingLabel">行送り L（Leading）</label>
-          <span class="agl-field-val" id="v-leading">28px</span>
+        <span class="neu-label" data-i18n="layersLabel">Atlas レイヤー</span>
+        <div class="agl-checks">
+          <button type="button" class="neu-btn" data-layer-toggle="module" aria-pressed="true">Module</button>
+          <button type="button" class="neu-btn" data-layer-toggle="columnGutter" aria-pressed="false" data-i18n="layerColGutter">Column Gutter 色</button>
+          <button type="button" class="neu-btn" data-layer-toggle="rowGutter" aria-pressed="false" data-i18n="layerRowGutter">Row Gutter 色</button>
+          <button type="button" class="neu-btn" data-layer-toggle="text" aria-pressed="true">Baseline (Text)</button>
+          <button type="button" class="neu-btn" data-layer-toggle="through" aria-pressed="false" data-i18n="layerThrough">行ガター内 Baseline</button>
         </div>
-        <input class="neu-range" id="p-leading" type="range" min="20" max="36" step="2" value="28">
       </div>
-
-      <fieldset class="neu-opts" id="p-measure">
-        <legend class="neu-label" data-i18n="measureLabel">本文の目標行長</legend>
-        <button type="button" class="neu-btn" value="30">30em</button>
-        <button type="button" class="neu-btn" value="35" aria-pressed="true">35em</button>
-        <button type="button" class="neu-btn" value="40">40em</button>
-      </fieldset>
-
-      <div class="agl-divider"></div>
 
       <fieldset class="neu-opts" id="p-subx">
         <legend class="neu-label">Subdivision Line (X)</legend>
@@ -858,39 +824,46 @@ html[data-live-full] #settings.mp-on{z-index:33}
         <button type="button" class="neu-btn" value="12">12</button>
       </fieldset>
 
+      <div class="agl-divider"></div>
+
       <div class="agl-field">
-        <span class="neu-label" data-i18n="layersLabel">Atlas レイヤー</span>
-        <div class="agl-checks">
-          <button type="button" class="neu-btn" data-layer-toggle="module" aria-pressed="true">Module</button>
-          <button type="button" class="neu-btn" data-layer-toggle="columnGutter" aria-pressed="false" data-i18n="layerColGutter">Column Gutter 色</button>
-          <button type="button" class="neu-btn" data-layer-toggle="rowGutter" aria-pressed="false" data-i18n="layerRowGutter">Row Gutter 色</button>
-          <button type="button" class="neu-btn" data-layer-toggle="text" aria-pressed="true">Baseline (Text)</button>
-          <button type="button" class="neu-btn" data-layer-toggle="through" aria-pressed="false" data-i18n="layerThrough">行ガター内 Baseline</button>
+        <div class="agl-field-head">
+          <label class="neu-label" for="p-leading" data-i18n="leadingLabel">行送り L（Leading）</label>
+          <span class="agl-field-val" id="v-leading">28px</span>
         </div>
+        <input class="neu-range" id="p-leading" type="range" min="20" max="36" step="2" value="28">
       </div>
+
+      <fieldset class="neu-opts" id="p-measure">
+        <legend class="neu-label" data-i18n="measureLabel">本文の目標行長</legend>
+        <button type="button" class="neu-btn" value="30">30em</button>
+        <button type="button" class="neu-btn" value="35" aria-pressed="true">35em</button>
+        <button type="button" class="neu-btn" value="40">40em</button>
+      </fieldset>
 
       <div class="neu-row">
         <button type="button" class="neu-btn" id="reset-solver" data-icon="reset" data-i18n="resetGridBtn">グリッド設定を初期値に</button>
       </div>
     </div>
-
-    <div role="tabpanel" id="sp-look" aria-labelledby="st-look" class="agl-panel-group" hidden>
-      <fieldset class="neu-opts" id="palette"><legend class="neu-label" data-i18n="paletteLabel">配色</legend></fieldset>
-      <fieldset class="neu-opts" id="p-view">
-        <legend class="neu-label" data-i18n="viewModeLabel">ステージ表示</legend>
-        <button type="button" class="neu-btn" value="both" aria-pressed="true" data-i18n="viewBoth">記事＋グリッド</button>
-        <button type="button" class="neu-btn" value="grid" data-i18n="viewGrid">グリッドのみ</button>
-        <button type="button" class="neu-btn" value="article" data-i18n="viewArt">記事のみ</button>
-      </fieldset>
-    </div>
-
-    <div role="tabpanel" id="sp-grid" aria-labelledby="st-grid" data-editorial-slot="grid" hidden></div>
-    <div role="tabpanel" id="sp-parts" aria-labelledby="st-parts" data-editorial-slot="parts" hidden></div>
-    <div role="tabpanel" id="sp-state" aria-labelledby="st-state" hidden></div>
   </aside>
 </div>
 
-<aside class="neu-panel agl-ctrl-panel" id="controls-panel" aria-label="グリッド操作" data-movable="adaptive-grid-controls" data-focus-hide hidden></aside>
+<!-- 調整パネル：配色・部品・保存のみ（グリッド設定・青い罫線は持たない） -->
+<aside class="neu-panel agl-settings-panel" id="settings" aria-label="調整パネル" data-movable="adaptive-grid-lab" data-editorial="adaptive-grid-lab" data-focus-hide hidden>
+  <div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="adaptive-grid-lab">
+    <button type="button" class="neu-btn" role="tab" id="st-look" aria-controls="sp-look" aria-selected="true" data-i18n="tabLook">見た目</button>
+    <button type="button" class="neu-btn" role="tab" id="st-parts" aria-controls="sp-parts" aria-selected="false" tabindex="-1" data-i18n="tabParts">部品</button>
+    <button type="button" class="neu-btn" role="tab" id="st-state" aria-controls="sp-state" aria-selected="false" tabindex="-1" data-i18n="tabState">保存</button>
+  </div>
+
+  <div role="tabpanel" id="sp-look" aria-labelledby="st-look" class="agl-panel-group">
+    <fieldset class="neu-opts" id="palette"><legend class="neu-label" data-i18n="paletteLabel">配色</legend></fieldset>
+  </div>
+
+  <div role="tabpanel" id="sp-parts" aria-labelledby="st-parts" data-editorial-slot="parts" hidden></div>
+  <div role="tabpanel" id="sp-state" aria-labelledby="st-state" hidden></div>
+  <div id="ed-grid-hidden" data-editorial-slot="grid" hidden aria-hidden="true"></div>
+</aside>
 
 <script data-plugin="neu-kit">/*<plugin:neu-kit>*/
 /* Neu Kit — 操作の絵と、パネルの開閉（クラやん 2026-12-27）。
@@ -1661,6 +1634,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     subY: 8,
     layersVer: 2,
     layers: { module: true, columnGutter: false, rowGutter: false, text: true, through: false },
+    gridOpacity: 92,
     view: 'both',
     fit: true
   };
@@ -1754,6 +1728,9 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       thZone: '自動配置',
       thBucket: 'DC#024',
       formulaTitle: 'リアルタイム計算式',
+      tabDims: '幅・2D',
+      tabLines: '罫線・表示',
+      opacityLabel: 'グリッドのオパシティ',
       tabSolver: 'グリッド',
       tabLook: '見た目',
       tabRuler: '罫線',
@@ -1775,10 +1752,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       layerRowGutter: 'Row Gutter 色',
       layerThrough: '行ガター内 Baseline',
       themeAria: 'ダークモード',
-      liveAria: 'ライブ全画面でグリッド操作',
-      controlsAria: 'グリッド操作パネル（全画面プレビュー）',
+      controlsAria: 'グリッド操作パネル',
       settingsAria: '調整パネル',
-      exitFsAria: '全画面プレビューを閉じる',
       resetGridBtn: 'グリッド設定を初期値に',
       paletteLabel: '配色',
       viewModeLabel: 'ステージ表示',
@@ -1853,6 +1828,9 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       thZone: 'Auto Zone',
       thBucket: 'DC#024',
       formulaTitle: 'Live Formula Trace',
+      tabDims: 'Size & 2D',
+      tabLines: 'Lines & View',
+      opacityLabel: 'Grid Opacity',
       tabSolver: 'Grid',
       tabLook: 'Look',
       tabRuler: 'Ruler',
@@ -1874,10 +1852,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       layerRowGutter: 'Row Gutter Fill',
       layerThrough: 'Baseline in Row Gap',
       themeAria: 'Dark Mode',
-      liveAria: 'Fullscreen Live Controls',
-      controlsAria: 'Grid Controls Panel (Fullscreen)',
+      controlsAria: 'Grid Controls Panel',
       settingsAria: 'Settings Panel',
-      exitFsAria: 'Exit Fullscreen Preview',
       resetGridBtn: 'Reset Grid Defaults',
       paletteLabel: 'Palette',
       viewModeLabel: 'Stage View',
@@ -1903,11 +1879,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     const setAria = (id, key) => { const e = $(id); if(e){ e.setAttribute('aria-label', t(key)); e.title = t(key); } };
     setAria('lang', 'langAria');
     setAria('theme', 'themeAria');
-    setAria('stage-theme', 'themeAria');
-    setAria('btn-live-studio', 'liveAria');
-    setAria('stage-controls-btn', 'controlsAria');
-    setAria('stage-settings-btn', 'settingsAria');
-    setAria('stage-exit-fs', 'exitFsAria');
+    setAria('btn-controls', 'controlsAria');
+    setAria('btn-settings', 'settingsAria');
   }
 
   /* ========== 4. 描画・同期 ========== */
@@ -1988,6 +1961,11 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
 
     $('p-leading').value = String(state.L);
     $('v-leading').textContent = state.L + 'px';
+
+    const gridOp = clamp(Math.round(numOr(state.gridOpacity, 92)), 0, 100);
+    $('p-grid-opacity').value = String(gridOp);
+    $('p-grid-opacity-num').value = String(gridOp);
+    $('v-grid-opacity').textContent = gridOp + '%';
 
     document.querySelectorAll('[data-layer-toggle]').forEach(btn => {
       const k = btn.dataset.layerToggle;
@@ -2130,9 +2108,13 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     canvas.dataset.view = state.view;
     $('stage-device-label').textContent = `V = ${s.V}px${state.squeeze ? ' (panel −360px)' : ''}`;
 
+    const gridOp = clamp(Math.round(numOr(state.gridOpacity, 92)), 0, 100);
+    const gridAlpha = +(gridOp / 100).toFixed(2);
     const sideMargin = (s.V - s.W) / 2;
     $('margin-left').style.width = Math.max(0, sideMargin) + 'px';
     $('margin-right').style.width = Math.max(0, sideMargin) + 'px';
+    $('margin-left').style.opacity = String(gridAlpha);
+    $('margin-right').style.opacity = String(gridAlpha);
 
     typeArea.style.width = s.W + 'px';
     typeArea.style.setProperty('--agl-L', s.L + 'px');
@@ -2215,13 +2197,13 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
           text: state.layers.text,
           through: !!state.layers.through,
           preview: 0
-        }, { width: s.V, height: realHeight, d: window.devicePixelRatio || 1, opacity: 0.92 });
+        }, { width: s.V, height: realHeight, d: window.devicePixelRatio || 1, opacity: gridAlpha });
       }
     }
 
     $('stage-grid-label').textContent = s.status === 'error'
       ? 'OVERFLOW'
-      : `${s.n} cols × ${rowsCount} rows · mod ${s.cw.toFixed(1)}×${s.H.toFixed(1)}px · gap ${s.gap}/${s.RG.toFixed(1)}px · X${state.subX}/Y${state.subY}`;
+      : `${s.n} cols × ${rowsCount} rows · mod ${s.cw.toFixed(1)}×${s.H.toFixed(1)}px · gap ${s.gap}/${s.RG.toFixed(1)}px · X${state.subX}/Y${state.subY} · α${gridOp}%`;
 
     /* ステージの縮小フィット（狭い画面でも横はみ出しゼロ） */
     const vp = $('stage-viewport');
@@ -2322,9 +2304,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
   /* ========== 5. イベント配線 ========== */
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   const syncTheme = () => {
-    const on = String(dark());
-    $('theme').setAttribute('aria-pressed', on);
-    $('stage-theme')?.setAttribute('aria-pressed', on);
+    $('theme').setAttribute('aria-pressed', String(dark()));
   };
   const toggleTheme = () => {
     root.dataset.theme = dark() ? 'light' : 'dark';
@@ -2332,7 +2312,6 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     syncTheme();
   };
   $('theme').onclick = toggleTheme;
-  $('stage-theme').onclick = toggleTheme;
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change', syncTheme);
   syncTheme();
 
@@ -2443,7 +2422,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
 
   $('status-recover').onclick = () => { state.mode = 'auto'; update(); };
 
-  /* 調整パネル内イベント */
+  /* グリッド操作パネル（幅・2D / 罫線・表示）イベント */
   $('p-harmony').onchange = () => { state.harmony = $('p-harmony').dataset.value; update(); };
   $('p-gapmode').onchange = () => { state.gapMode = $('p-gapmode').dataset.value; update(); };
   $('p-gapk').onchange = () => { state.gapK = Number($('p-gapk').dataset.value); update(); };
@@ -2452,6 +2431,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
   $('p-subx').onchange = () => { state.subX = Number($('p-subx').dataset.value); update(); };
   $('p-suby').onchange = () => { state.subY = Number($('p-suby').dataset.value); update(); };
   $('p-view').onchange = () => { state.view = $('p-view').dataset.value; update(); };
+  $('p-grid-opacity').oninput = e => { state.gridOpacity = clamp(Math.round(numOr(e.target.value, 92)), 0, 100); update(); };
+  $('p-grid-opacity-num').onchange = e => { state.gridOpacity = clamp(Math.round(numOr(e.target.value, 92)), 0, 100); update(); };
 
   document.querySelectorAll('[data-layer-toggle]').forEach(btn => {
     btn.onclick = () => {
@@ -2476,97 +2457,55 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     update();
   };
 
-  /* ========== 6. ライブ版面全画面＋可動グリッド操作パネル ========== */
+  /* ========== 6. グリッド操作パネル ＆ 調整パネル（非重複・常時ライブ） ========== */
   const ctrlPanel = $('controls-panel');
-  const liveBundle = $('live-controls-bundle');
-  const liveSlot = $('live-controls-slot');
-  const settingsBtn = document.querySelector('[data-neu-panel="settings"]');
-  const isLiveFull = () => 'liveFull' in root.dataset;
-
-  function ensureControlsBody(){
-    if(!ctrlPanel.classList.contains('mp') && window.MovablePanel?.attach){
-      MovablePanel.attach(ctrlPanel);
-    }
-    return ctrlPanel.querySelector('.mp-body') || ctrlPanel;
-  }
+  const settingsPanel = $('settings');
+  const btnControls = $('btn-controls');
+  const btnSettings = $('btn-settings');
+  const wideMQ = matchMedia('(min-width:821px)');
 
   function syncSettingsBtn(){
-    const open = !$('settings').hidden;
-    $('stage-settings-btn').setAttribute('aria-expanded', String(open));
+    btnSettings.setAttribute('aria-expanded', String(!settingsPanel.hidden));
   }
 
-  function syncControlsBtn(){
-    const full = isLiveFull();
-    const panelOpen = full && !ctrlPanel.hidden;
-    $('btn-live-studio').setAttribute('aria-pressed', String(full));
-    $('stage-controls-btn').setAttribute('aria-expanded', String(panelOpen));
-    $('stage-exit-fs').hidden = !full;
-  }
-
-  function setLiveFull(on){
-    if(on === isLiveFull()) return;
-    if(on){
-      if(!$('settings').hidden) settingsBtn?.click();
-      const body = ensureControlsBody();
-      body.append(liveBundle);
-      root.dataset.liveFull = '';
-      ctrlPanel.hidden = false;
-    } else {
-      liveSlot.append(liveBundle);
-      ctrlPanel.hidden = true;
-      delete root.dataset.liveFull;
+  btnSettings.onclick = () => {
+    const open = settingsPanel.hidden;
+    if(open && !wideMQ.matches && !ctrlPanel.hidden){
+      btnControls.click();
     }
-    syncControlsBtn();
+    settingsPanel.hidden = !open;
     syncSettingsBtn();
-    requestAnimationFrame(() => {
-      render();
-      dispatchEvent(new Event('resize'));
-    });
-  }
-
-  $('btn-live-studio').onclick = () => setLiveFull(!isLiveFull());
-  $('stage-controls-btn').onclick = () => {
-    if(!isLiveFull()){
-      setLiveFull(true);
-      return;
-    }
-    ctrlPanel.hidden = !ctrlPanel.hidden;
-    syncControlsBtn();
-    if(!ctrlPanel.hidden){
+    if(open){
       requestAnimationFrame(() => dispatchEvent(new Event('resize')));
     }
   };
-  $('stage-settings-btn').onclick = () => {
-    settingsBtn?.click();
-    syncSettingsBtn();
-  };
-  $('stage-exit-fs').onclick = () => setLiveFull(false);
 
-  new MutationObserver(syncSettingsBtn).observe($('settings'), { attributes: true, attributeFilter: ['hidden'] });
-
-  let narrowSettingsClosing = false;
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape'){
-      narrowSettingsClosing = !$('settings').hidden && !matchMedia('(min-width:821px)').matches;
+  new MutationObserver(syncSettingsBtn).observe(settingsPanel, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => {
+    if(!wideMQ.matches && !ctrlPanel.hidden && !settingsPanel.hidden){
+      settingsPanel.hidden = true;
+      syncSettingsBtn();
     }
-  }, true);
+    requestAnimationFrame(() => render());
+  }).observe(ctrlPanel, { attributes: true, attributeFilter: ['hidden'] });
+
   document.addEventListener('keydown', e => {
-    if(e.key !== 'Escape' || !isLiveFull()) return;
-    if(narrowSettingsClosing){ narrowSettingsClosing = false; return; }
+    if(e.key !== 'Escape' || settingsPanel.hidden || wideMQ.matches) return;
     if(document.querySelector('dialog[open]') || document.querySelector('.mp-veil') || 'focusView' in root.dataset) return;
-    e.preventDefault();
-    setLiveFull(false);
+    settingsPanel.hidden = true;
+    syncSettingsBtn();
+    btnSettings.focus();
   });
 
   StateJSON.attach($('sp-state'), {
     type: 'adaptive-grid-lab-state',
     version: 1,
     file: 'adaptive-grid-lab-state',
-    keys: ['agl-theme', 'agl-palette', 'agl-lang', STATE_KEY, 'movable-panel:adaptive-grid-lab', 'movable-panel:adaptive-grid-controls', 'neu-tabs:adaptive-grid-lab'],
+    keys: ['agl-theme', 'agl-palette', 'agl-lang', STATE_KEY, 'movable-panel:adaptive-grid-lab', 'movable-panel:adaptive-grid-controls', 'neu-tabs:adaptive-grid-lab', 'neu-tabs:adaptive-grid-controls'],
     editorial: 'adaptive-grid-lab',
     now: () => ({ theme: dark() ? 'dark' : 'light', palette: root.dataset.palette, lang: root.lang, grid: state }),
     reveal(){
-      if($('settings').hidden) settingsBtn?.click();
+      if(settingsPanel.hidden) btnSettings.click();
       NeuTabs.open('sp-state');
     }
   });
@@ -2575,7 +2514,6 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
 
   applyLang();
   syncControls();
-  syncControlsBtn();
   syncSettingsBtn();
   render();
 })();
