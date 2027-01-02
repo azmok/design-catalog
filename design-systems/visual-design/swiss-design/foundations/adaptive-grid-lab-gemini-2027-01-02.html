@@ -426,6 +426,31 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:16px;border-top:1px solid var(--agl-line);font-size:12px;line-height:20px;color:var(--neu-mute)}
 .agl-foot a{color:var(--neu-acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
+/* ライブ操作バンドル & 全画面ライブプレビュー＋可動グリッド操作パネル */
+.agl-bundle{display:grid;gap:16px;min-width:0}
+.agl-bundle .agl-stats{margin:0}
+.agl-ctrl-panel{position:fixed;right:14px;top:76px;width:min(390px,calc(100vw - 28px));max-height:calc(100dvh - 92px);z-index:31;margin:0}
+.agl-ctrl-panel.mp-on{z-index:31}
+.agl-ctrl-panel .agl-bundle{gap:12px}
+.agl-ctrl-panel .agl-controls{padding:12px;gap:10px}
+.agl-ctrl-panel .agl-axes-grid{grid-template-columns:1fr;gap:10px}
+.agl-ctrl-panel .agl-axis-card{padding:12px;gap:10px}
+.agl-ctrl-panel .agl-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.agl-ctrl-panel .agl-stat{padding:9px 10px}
+.agl-ctrl-panel .agl-stat dd{font-size:15px;line-height:20px}
+.agl-ctrl-panel .agl-stat small{font-size:11px;line-height:15px}
+.agl-ctrl-panel .agl-status{font-size:12px;line-height:18px;padding:8px 10px}
+.agl-ctrl-panel .agl-num,[data-neu=soft] .agl-ctrl-panel .agl-num.neu-input{width:76px;min-height:36px;padding:6px 6px}
+.agl-ctrl-panel .neu-opts>.neu-btn{padding-inline:10px;font-size:12px}
+.agl-ctrl-panel .agl-axis-control input[type=range]{flex:1 1 70px;min-width:56px}
+html[data-live-full],html[data-live-full] body{overflow:hidden}
+html[data-live-full] .neu-bar,html[data-live-full] .sheet>:not(.agl-stage-sec){visibility:hidden;pointer-events:none}
+html[data-live-full] .agl-stage-sec{position:fixed;inset:0;z-index:24;background:var(--neu-bg);display:flex;flex-direction:column;padding:10px 12px 12px;gap:10px;overflow:hidden;visibility:visible;pointer-events:auto}
+html[data-live-full] .agl-stage-bar{flex:none;padding:10px 14px;border-radius:20px;background:var(--neu-bg);box-shadow:var(--neu-up)}
+html[data-live-full] .agl-stage-viewport{flex:1 1 auto;min-height:0;overflow:auto;align-items:flex-start}
+html[data-live-full] #settings:not(.mp-on){position:fixed;right:14px;top:76px;width:min(370px,calc(100vw - 28px));max-height:calc(100dvh - 90px);z-index:33}
+html[data-live-full] #settings.mp-on{z-index:33}
+[data-focus-view] .agl-ctrl-panel{opacity:0;visibility:hidden;pointer-events:none}
 @media(max-width:740px){
   .agl-axes-grid{grid-template-columns:1fr}
 }
@@ -433,6 +458,8 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
   .agl-checks{grid-template-columns:1fr}
   .agl-stats{grid-template-columns:1fr 1fr}
   .agl-num,[data-neu=soft] .agl-num.neu-input{width:84px;padding-inline:8px}
+  html[data-live-full] .agl-ctrl-panel:not(.mp-on){inset:auto 8px 8px;top:auto;right:8px;width:calc(100vw - 16px);max-height:min(54dvh,520px)}
+  html[data-live-full] #settings:not(.mp-on){inset:auto 8px 8px;top:auto;right:8px;width:calc(100vw - 16px);max-height:min(54dvh,520px)}
 }
 @media(max-width:380px){
   .agl-stats{grid-template-columns:1fr}
@@ -448,6 +475,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
   <span class="agl-meta-tag" data-i18n="barTag">幅ベース統一アルゴリズム試作</span>
   <button type="button" class="neu-btn" id="lang" data-icon="language" aria-label="英語に切り替え"></button>
   <button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button>
+  <button type="button" class="neu-btn" id="btn-live-studio" data-icon="panel" aria-label="ライブ全画面でグリッド操作" aria-pressed="false"></button>
   <button type="button" class="neu-btn" data-icon="settings" data-neu-panel="settings" aria-label="調整パネル"></button>
 </header>
 
@@ -459,6 +487,8 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
       <p class="agl-lead" data-i18n="lead">端末名で条件分岐するのをやめ、「いま使える版面幅」から横 Column・縦 Row のモジュール幅とガター、記事配置をまとめて検証するデモ。自動モード・手動整数・幅/高さ固定・比率連動をリアルタイムに切り替えられる。</p>
     </section>
 
+    <div id="live-controls-slot">
+      <div id="live-controls-bundle" class="agl-bundle">
     <section class="agl-controls" aria-label="版面幅と2Dモジュールのクイック操作">
       <div class="agl-ctrl-row">
         <fieldset class="neu-opts" id="preset-width">
@@ -653,6 +683,8 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
         <small id="m-zone-sub">—</small>
       </div>
     </dl>
+      </div>
+    </div>
 
     <section class="agl-stage-sec" aria-label="ライブ版面プレビュー">
       <div class="agl-stage-bar">
@@ -661,6 +693,10 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
           <span class="agl-badge" id="placement-badge">DC#024: desktop</span>
           <span class="agl-badge" id="scale-badge">100%</span>
           <button type="button" class="neu-btn" id="toggle-fit" aria-pressed="true" data-i18n="fitBtn">画面に収める</button>
+          <button type="button" class="neu-btn" id="stage-theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button>
+          <button type="button" class="neu-btn" id="stage-controls-btn" data-icon="panel" aria-controls="controls-panel" aria-label="グリッド操作パネル（全画面プレビュー）" aria-expanded="false"></button>
+          <button type="button" class="neu-btn" id="stage-settings-btn" data-icon="settings" aria-label="調整パネル" aria-expanded="false"></button>
+          <button type="button" class="neu-btn" id="stage-exit-fs" data-icon="close" aria-label="全画面プレビューを閉じる" hidden></button>
         </div>
       </div>
 
@@ -826,9 +862,10 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
         <span class="neu-label" data-i18n="layersLabel">Atlas レイヤー</span>
         <div class="agl-checks">
           <button type="button" class="neu-btn" data-layer-toggle="module" aria-pressed="true">Module</button>
-          <button type="button" class="neu-btn" data-layer-toggle="columnGutter" aria-pressed="true">Column Gutter</button>
-          <button type="button" class="neu-btn" data-layer-toggle="rowGutter" aria-pressed="true">Row Gutter</button>
+          <button type="button" class="neu-btn" data-layer-toggle="columnGutter" aria-pressed="false" data-i18n="layerColGutter">Column Gutter 色</button>
+          <button type="button" class="neu-btn" data-layer-toggle="rowGutter" aria-pressed="false" data-i18n="layerRowGutter">Row Gutter 色</button>
           <button type="button" class="neu-btn" data-layer-toggle="text" aria-pressed="true">Baseline (Text)</button>
+          <button type="button" class="neu-btn" data-layer-toggle="through" aria-pressed="false" data-i18n="layerThrough">行ガター内 Baseline</button>
         </div>
       </div>
 
@@ -852,6 +889,8 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
     <div role="tabpanel" id="sp-state" aria-labelledby="st-state" hidden></div>
   </aside>
 </div>
+
+<aside class="neu-panel agl-ctrl-panel" id="controls-panel" aria-label="グリッド操作" data-movable="adaptive-grid-controls" data-focus-hide hidden></aside>
 
 <script data-plugin="neu-kit">/*<plugin:neu-kit>*/
 /* Neu Kit — 操作の絵と、パネルの開閉（クラやん 2026-12-27）。
@@ -1620,7 +1659,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     measureEm: 35,
     subX: 4,
     subY: 8,
-    layers: { module: true, columnGutter: true, rowGutter: true, text: true },
+    layersVer: 2,
+    layers: { module: true, columnGutter: false, rowGutter: false, text: true, through: false },
     view: 'both',
     fit: true
   };
@@ -1630,7 +1670,16 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
   try {
     const saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
     if(saved && typeof saved === 'object'){
-      state = { ...DEFAULTS, ...saved, layers: { ...DEFAULTS.layers, ...(saved.layers || {}) } };
+      const needsLayerMigrate = (Number(saved.layersVer) || 1) < 2;
+      state = {
+        ...DEFAULTS,
+        ...saved,
+        layersVer: 2,
+        layers: needsLayerMigrate
+          ? { ...DEFAULTS.layers }
+          : { ...DEFAULTS.layers, ...(saved.layers || {}) }
+      };
+      if(needsLayerMigrate) try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
     }
   } catch {}
 
@@ -1722,6 +1771,14 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       leadingLabel: '行送り L（Leading）',
       measureLabel: '本文の目標行長',
       layersLabel: 'Atlas レイヤー',
+      layerColGutter: 'Column Gutter 色',
+      layerRowGutter: 'Row Gutter 色',
+      layerThrough: '行ガター内 Baseline',
+      themeAria: 'ダークモード',
+      liveAria: 'ライブ全画面でグリッド操作',
+      controlsAria: 'グリッド操作パネル（全画面プレビュー）',
+      settingsAria: '調整パネル',
+      exitFsAria: '全画面プレビューを閉じる',
       resetGridBtn: 'グリッド設定を初期値に',
       paletteLabel: '配色',
       viewModeLabel: 'ステージ表示',
@@ -1791,10 +1848,10 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       thV: 'Width V',
       thW: 'Type W',
       thN: 'Cols n',
-      thCw: 'Module (W×H)',
-      thBody: 'Body span',
+      thCw: 'W×H (px)',
+      thBody: 'Body',
       thZone: 'Auto Zone',
-      thBucket: 'DC#024 Bucket',
+      thBucket: 'DC#024',
       formulaTitle: 'Live Formula Trace',
       tabSolver: 'Grid',
       tabLook: 'Look',
@@ -1813,6 +1870,14 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       leadingLabel: 'Leading L',
       measureLabel: 'Body Measure',
       layersLabel: 'Atlas Layers',
+      layerColGutter: 'Column Gutter Fill',
+      layerRowGutter: 'Row Gutter Fill',
+      layerThrough: 'Baseline in Row Gap',
+      themeAria: 'Dark Mode',
+      liveAria: 'Fullscreen Live Controls',
+      controlsAria: 'Grid Controls Panel (Fullscreen)',
+      settingsAria: 'Settings Panel',
+      exitFsAria: 'Exit Fullscreen Preview',
       resetGridBtn: 'Reset Grid Defaults',
       paletteLabel: 'Palette',
       viewModeLabel: 'Stage View',
@@ -1835,8 +1900,14 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       const k = el.dataset.i18n;
       if(I18N[lang][k]) el.textContent = I18N[lang][k];
     });
-    $('lang').setAttribute('aria-label', t('langAria'));
-    $('lang').title = t('langAria');
+    const setAria = (id, key) => { const e = $(id); if(e){ e.setAttribute('aria-label', t(key)); e.title = t(key); } };
+    setAria('lang', 'langAria');
+    setAria('theme', 'themeAria');
+    setAria('stage-theme', 'themeAria');
+    setAria('btn-live-studio', 'liveAria');
+    setAria('stage-controls-btn', 'controlsAria');
+    setAria('stage-settings-btn', 'settingsAria');
+    setAria('stage-exit-fs', 'exitFsAria');
   }
 
   /* ========== 4. 描画・同期 ========== */
@@ -2142,7 +2213,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
           x: subX,
           y: state.subY,
           text: state.layers.text,
-          through: true,
+          through: !!state.layers.through,
           preview: 0
         }, { width: s.V, height: realHeight, d: window.devicePixelRatio || 1, opacity: 0.92 });
       }
@@ -2250,12 +2321,18 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
 
   /* ========== 5. イベント配線 ========== */
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
-  const syncTheme = () => $('theme').setAttribute('aria-pressed', String(dark()));
-  $('theme').onclick = () => {
+  const syncTheme = () => {
+    const on = String(dark());
+    $('theme').setAttribute('aria-pressed', on);
+    $('stage-theme')?.setAttribute('aria-pressed', on);
+  };
+  const toggleTheme = () => {
     root.dataset.theme = dark() ? 'light' : 'dark';
     try { localStorage.setItem('agl-theme', root.dataset.theme); } catch {}
     syncTheme();
   };
+  $('theme').onclick = toggleTheme;
+  $('stage-theme').onclick = toggleTheme;
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change', syncTheme);
   syncTheme();
 
@@ -2399,15 +2476,97 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     update();
   };
 
+  /* ========== 6. ライブ版面全画面＋可動グリッド操作パネル ========== */
+  const ctrlPanel = $('controls-panel');
+  const liveBundle = $('live-controls-bundle');
+  const liveSlot = $('live-controls-slot');
+  const settingsBtn = document.querySelector('[data-neu-panel="settings"]');
+  const isLiveFull = () => 'liveFull' in root.dataset;
+
+  function ensureControlsBody(){
+    if(!ctrlPanel.classList.contains('mp') && window.MovablePanel?.attach){
+      MovablePanel.attach(ctrlPanel);
+    }
+    return ctrlPanel.querySelector('.mp-body') || ctrlPanel;
+  }
+
+  function syncSettingsBtn(){
+    const open = !$('settings').hidden;
+    $('stage-settings-btn').setAttribute('aria-expanded', String(open));
+  }
+
+  function syncControlsBtn(){
+    const full = isLiveFull();
+    const panelOpen = full && !ctrlPanel.hidden;
+    $('btn-live-studio').setAttribute('aria-pressed', String(full));
+    $('stage-controls-btn').setAttribute('aria-expanded', String(panelOpen));
+    $('stage-exit-fs').hidden = !full;
+  }
+
+  function setLiveFull(on){
+    if(on === isLiveFull()) return;
+    if(on){
+      if(!$('settings').hidden) settingsBtn?.click();
+      const body = ensureControlsBody();
+      body.append(liveBundle);
+      root.dataset.liveFull = '';
+      ctrlPanel.hidden = false;
+    } else {
+      liveSlot.append(liveBundle);
+      ctrlPanel.hidden = true;
+      delete root.dataset.liveFull;
+    }
+    syncControlsBtn();
+    syncSettingsBtn();
+    requestAnimationFrame(() => {
+      render();
+      dispatchEvent(new Event('resize'));
+    });
+  }
+
+  $('btn-live-studio').onclick = () => setLiveFull(!isLiveFull());
+  $('stage-controls-btn').onclick = () => {
+    if(!isLiveFull()){
+      setLiveFull(true);
+      return;
+    }
+    ctrlPanel.hidden = !ctrlPanel.hidden;
+    syncControlsBtn();
+    if(!ctrlPanel.hidden){
+      requestAnimationFrame(() => dispatchEvent(new Event('resize')));
+    }
+  };
+  $('stage-settings-btn').onclick = () => {
+    settingsBtn?.click();
+    syncSettingsBtn();
+  };
+  $('stage-exit-fs').onclick = () => setLiveFull(false);
+
+  new MutationObserver(syncSettingsBtn).observe($('settings'), { attributes: true, attributeFilter: ['hidden'] });
+
+  let narrowSettingsClosing = false;
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){
+      narrowSettingsClosing = !$('settings').hidden && !matchMedia('(min-width:821px)').matches;
+    }
+  }, true);
+  document.addEventListener('keydown', e => {
+    if(e.key !== 'Escape' || !isLiveFull()) return;
+    if(narrowSettingsClosing){ narrowSettingsClosing = false; return; }
+    if(document.querySelector('dialog[open]') || document.querySelector('.mp-veil') || 'focusView' in root.dataset) return;
+    e.preventDefault();
+    setLiveFull(false);
+  });
+
   StateJSON.attach($('sp-state'), {
     type: 'adaptive-grid-lab-state',
     version: 1,
     file: 'adaptive-grid-lab-state',
-    keys: ['agl-theme', 'agl-palette', 'agl-lang', STATE_KEY, 'movable-panel:adaptive-grid-lab', 'neu-tabs:adaptive-grid-lab'],
+    keys: ['agl-theme', 'agl-palette', 'agl-lang', STATE_KEY, 'movable-panel:adaptive-grid-lab', 'movable-panel:adaptive-grid-controls', 'neu-tabs:adaptive-grid-lab'],
     editorial: 'adaptive-grid-lab',
     now: () => ({ theme: dark() ? 'dark' : 'light', palette: root.dataset.palette, lang: root.lang, grid: state }),
     reveal(){
-      if($('settings').hidden) document.querySelector('[data-neu-panel=settings]').click();
+      if($('settings').hidden) settingsBtn?.click();
       NeuTabs.open('sp-state');
     }
   });
@@ -2416,6 +2575,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
 
   applyLang();
   syncControls();
+  syncControlsBtn();
+  syncSettingsBtn();
   render();
 })();
 </script>
