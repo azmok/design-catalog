@@ -192,10 +192,11 @@ const solved = AtlasGrid.solve({
 
 ## 7. 検証デモの表示・操作仕様と未確定事項
 
-- **ガター既定表示（2027-01-02 更新）**：`columnGutter: false`・`rowGutter: false`・`through: false` を既定にし、ピンクの Module の間は色塗りなしの透過隙間（ライト白／ダークグレー）として背景をそのまま見せる。`Baseline (Text)` も行ガターの内側を抜くことで行ガターの帯を分離し、必要な時だけ調整パネルで色塗り・貫通線を個別に ON にできる（旧 `localStorage` 保存も `layersVer: 2` で自動移行）。
-- **ライブ全画面プレビュー＋可動グリッド操作パネル（2027-01-02 更新）**：
-  - 最上部バー右上（言語・明暗切替・**ライブ全画面ボタン**・調整パネル）に加えて、ライブ版面プレビュー右上にも明暗切替・グリッド操作パネル・調整パネル・全画面終了ボタンを配置。
-  - ライブ全画面（`html[data-live-full]`）時は、端末幅・横Column/縦Row・状態バナー・計算結果4カードの単一 DOM を [`plugins/movable-panel`](../../../../plugins/movable-panel/README.md) の可動パネル（`#controls-panel`、移動・四隅リサイズ・最小296px・StateJSON 保存）へ移し、全画面プレビューを見ながらリアルタイムに操作できる。`×` でパネルだけ閉じても全画面プレビューは維持される。
+- **ガター既定表示（2027-01-02 更新）**：`columnGutter: false`・`rowGutter: false`・`through: false` を既定にし、ピンクの Module の間は色塗りなしの透過隙間（ライト白／ダークグレー）として背景をそのまま見せる。`Baseline (Text)` も行ガターの内側を抜くことで行ガターの帯を分離し、必要な時だけグリッド操作パネルの「罫線・表示」タブで色塗り・貫通線・オパシティ（0〜100%、既定 92%）を個別に調整できる（旧 `localStorage` 保存も `layersVer: 2` で自動移行）。
+- **常時ライブプレビュー＋重複ゼロのパネル構成（2027-01-02 更新）**：
+  - 初期画面からそのままライブ版面プレビューを開き、全画面への切り替え・終了ボタンや説明ヒーローは廃止。全端末シミュレーション比較表とリアルタイム計算式はプレビューの下へスクロールして確認できる。
+  - **グリッド操作パネル（`#controls-panel`、`data-neu-panel` ＋ `plugins/movable-panel`）**：グリッドに関わる調整を2タブへ一本化。`幅・2D`（端末幅・コンテナ幅・横 Column／自動丸め方／ガター計算方式・縦 Row・計算結果4カード）＋ `罫線・表示`（グリッドのオパシティ 0〜100%・ステージ表示・Atlas レイヤー・X/Y 細分割・行送り L・目標行長・初期値リセット）。状態バナーはタブ上部で常時表示。
+  - **調整パネル（`#settings`、`plugins/movable-panel`・初期非表示フローティング）**：重複していたグリッドタブ・ステージ表示・共通の青いページ罫線タブを外し、`見た目（配色のみ）`・`部品`・`保存（StateJSON）` の3タブに限定（プレビュー領域には `data-grid-ignore` を付与し、旧青い罫線保存値 `dc.editorial.grid.v2:adaptive-grid-lab` の `lines` も起動時に OFF へ補正）。
 - **今回やること**：独立した検証デモ（[adaptive-grid-lab-gemini-2027-01-02.html](adaptive-grid-lab-gemini-2027-01-02.html)）で、幅・列モード・モジュール横幅/縦幅・列/行ガター・`fluid` ガター・狭小ポリシー・比率連動・DC#024 区分をリアルタイムに操作し、体感を確認する。
 - **まだ変えていないもの**：`plugins/atlas-grid/atlas-grid.js`、`plugins/placement/placement-core.js`、`plugins/movable-panel/*`、`apps/article-editor/`、`apps/editorial-studio/` の本番コード。
 - **あずま確認後に決めること**：
