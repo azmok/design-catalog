@@ -190,12 +190,16 @@ const solved = AtlasGrid.solve({
 
 ---
 
-## 7. 今回の検証範囲と未確定事項
+## 7. 検証デモの表示・操作仕様と未確定事項
 
+- **ガター既定表示（2027-01-02 更新）**：`columnGutter: false`・`rowGutter: false`・`through: false` を既定にし、ピンクの Module の間は色塗りなしの透過隙間（ライト白／ダークグレー）として背景をそのまま見せる。`Baseline (Text)` も行ガターの内側を抜くことで行ガターの帯を分離し、必要な時だけ調整パネルで色塗り・貫通線を個別に ON にできる（旧 `localStorage` 保存も `layersVer: 2` で自動移行）。
+- **ライブ全画面プレビュー＋可動グリッド操作パネル（2027-01-02 更新）**：
+  - 最上部バー右上（言語・明暗切替・**ライブ全画面ボタン**・調整パネル）に加えて、ライブ版面プレビュー右上にも明暗切替・グリッド操作パネル・調整パネル・全画面終了ボタンを配置。
+  - ライブ全画面（`html[data-live-full]`）時は、端末幅・横Column/縦Row・状態バナー・計算結果4カードの単一 DOM を [`plugins/movable-panel`](../../../../plugins/movable-panel/README.md) の可動パネル（`#controls-panel`、移動・四隅リサイズ・最小296px・StateJSON 保存）へ移し、全画面プレビューを見ながらリアルタイムに操作できる。`×` でパネルだけ閉じても全画面プレビューは維持される。
 - **今回やること**：独立した検証デモ（[adaptive-grid-lab-gemini-2027-01-02.html](adaptive-grid-lab-gemini-2027-01-02.html)）で、幅・列モード・モジュール横幅/縦幅・列/行ガター・`fluid` ガター・狭小ポリシー・比率連動・DC#024 区分をリアルタイムに操作し、体感を確認する。
-- **まだ変えていないもの**：`plugins/atlas-grid/atlas-grid.js`、`plugins/placement/placement-core.js`、`apps/article-editor/`、`apps/editorial-studio/` の本番コード（DC#026 Phase 1 独立レビュー待ちと無衝突）。
+- **まだ変えていないもの**：`plugins/atlas-grid/atlas-grid.js`、`plugins/placement/placement-core.js`、`plugins/movable-panel/*`、`apps/article-editor/`、`apps/editorial-studio/` の本番コード。
 - **あずま確認後に決めること**：
   1. 既定の `cwMin`（`135px` 系 vs `80px` 系）と `harmony`（`any` vs `harmonic`）。
   2. 列ガター既定を `fixed` / `leading` / `fluid` のどれにするか。
   3. 手動狭小時の既定ポリシーを `warn` / `shrink-gap` / `clamp-cols` のどれにするか。
-  4. DC#026 Phase 2 へ本アルゴリズム（＋ DC#024 との境界方針）を取り込むかどうか。
+  4. DC#026 Phase 2（PR #201 `pageGrid.tr` 含む）へ本アルゴリズム（＋ DC#024 との境界方針）を取り込むかどうか。
