@@ -306,13 +306,31 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 /* クイック操作バー */
 .agl-controls{display:grid;gap:14px;padding:16px;border-radius:16px;background:var(--agl-soft);border:1px solid var(--agl-line);min-width:0}
 .agl-ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0}
-.agl-slider-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1 1 240px;min-width:0}
-.agl-slider-wrap input[type=range]{flex:1 1 140px;min-width:110px}
-.agl-num,[data-neu=soft] .agl-num.neu-input{width:100px;padding-inline:10px;text-align:center;font-variant-numeric:tabular-nums}
-.agl-unit{font-size:12px;color:var(--neu-mute);font-weight:700}
+.agl-slider-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;flex:1 1 240px;min-width:0}
+.agl-slider-wrap input[type=range]{flex:1 1 120px;min-width:96px}
+.agl-num,[data-neu=soft] .agl-num.neu-input{width:88px;min-height:40px;padding:8px 8px;text-align:center;font-variant-numeric:tabular-nums}
+.agl-num-unit{display:inline-flex;align-items:center;gap:6px;flex:none}
+.agl-unit{font-size:12px;color:var(--neu-mute);font-weight:700;white-space:nowrap}
 .agl-step-group{display:inline-flex;align-items:center;gap:6px}
-.agl-col-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.agl-col-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .agl-col-pills .neu-btn{min-width:36px;min-height:36px;padding:6px 10px;font-variant-numeric:tabular-nums}
+
+/* 2D 軸カード（横・Column ／ 縦・Row） */
+.agl-axes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.agl-axis-card{display:grid;gap:12px;align-content:start;padding:14px;border-radius:14px;background:var(--neu-paper);border:1px solid var(--agl-line);min-width:0}
+.agl-axis-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+.agl-axis-head h3{margin:0;font-size:13px;line-height:20px;font-weight:700;color:var(--neu-text)}
+.agl-axis-head small{font-size:11px;line-height:16px;color:var(--neu-mute);font-variant-numeric:tabular-nums}
+.agl-axis-row{display:grid;gap:6px;min-width:0}
+.agl-axis-control{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.agl-axis-control input[type=range]{flex:1 1 90px;min-width:72px}
+.agl-axis-card .neu-opts>.neu-btn{padding-inline:11px;font-size:12px;min-height:38px}
+.agl-auto-readout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--agl-soft);border:1px dashed var(--agl-line);font-size:12px;line-height:18px;font-variant-numeric:tabular-nums}
+.agl-mini-btn,[data-neu=soft] .agl-mini-btn.neu-btn{min-height:34px;padding:5px 11px;font-size:12px;line-height:18px}
+.agl-axis-subsep{height:1px;background:var(--agl-line)}
+.agl-inline-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--agl-soft);border:1px solid var(--agl-line);font-size:11px;line-height:16px;font-weight:700;color:var(--neu-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.agl-inline-badge.is-sync{background:var(--agl-ok-bg);border-color:transparent;color:var(--agl-ok-ink)}
+.agl-inline-badge.is-free{background:var(--agl-warn-bg);border-color:transparent;color:var(--agl-warn-ink)}
 
 /* 状態通知バナー（原則5＋1） */
 .agl-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;font-size:13px;line-height:20px;font-weight:700}
@@ -322,10 +340,10 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-status-text{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px}
 
 /* メトリクスカード */
-.agl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;min-width:0}
+.agl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;min-width:0}
 .agl-stat{padding:12px 14px;display:grid;gap:3px;align-content:start;border:1px solid var(--agl-line)}
 .agl-stat dt{font-size:12px;line-height:18px;color:var(--neu-mute);font-weight:500}
-.agl-stat dd{margin:0;font-size:20px;line-height:26px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--neu-text)}
+.agl-stat dd{margin:0;font-size:19px;line-height:25px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--neu-text)}
 .agl-stat small{font-size:12px;line-height:18px;color:var(--neu-mute);font-variant-numeric:tabular-nums}
 
 /* ライブ版面ステージ */
@@ -338,7 +356,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-stage-viewport.actual-size{justify-content:flex-start}
 .agl-stage-scaler{position:relative;flex:none;transform-origin:top left}
 .agl-device{position:relative;background:var(--neu-paper);color:var(--neu-text);box-shadow:var(--sh-2);border-radius:4px;overflow:hidden;border:1px solid var(--agl-line)}
-.agl-device-top{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--agl-line);font-size:12px;line-height:18px;color:var(--neu-mute);font-variant-numeric:tabular-nums;background:var(--agl-soft)}
+.agl-device-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 14px;border-bottom:1px solid var(--agl-line);font-size:12px;line-height:18px;color:var(--neu-mute);font-variant-numeric:tabular-nums;background:var(--agl-soft)}
 .agl-canvas{position:relative;min-height:640px;overflow:hidden}
 .agl-margin-guide{position:absolute;top:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--neu-mute) 10%,transparent) 0 4px,transparent 4px 10px);z-index:1}
 .agl-margin-guide.left{left:0;border-right:1px dashed color-mix(in srgb,var(--neu-mute) 40%,transparent)}
@@ -348,12 +366,12 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 
 /* 記事コンテンツ（自動割り付け対象） */
 .agl-type-area{position:relative;z-index:2;margin-inline:auto;padding-top:28px;padding-bottom:42px}
-.agl-grid-surface{display:grid;align-items:start;row-gap:var(--agl-L,28px)}
+.agl-grid-surface{display:grid;align-items:start;row-gap:var(--agl-RG,28px)}
 .agl-zone{position:relative;min-width:0}
 .agl-zone-tag{display:inline-block;margin-bottom:6px;padding:1px 6px;border-radius:4px;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.03em;background:color-mix(in srgb,var(--neu-acc) 14%,var(--neu-paper));color:var(--neu-acc);border:1px solid color-mix(in srgb,var(--neu-acc) 35%,transparent)}
 .agl-hero-zone{padding-bottom:14px;border-bottom:2px solid var(--neu-text)}
 .agl-hero-kicker{margin:0 0 6px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.08em;color:var(--neu-acc)}
-.agl-hero-h1{margin:0;font-size:clamp(26px,4.5%,44px);font-size:32px;line-height:42px;font-weight:900;letter-spacing:-.03em}
+.agl-hero-h1{margin:0;font-size:32px;line-height:42px;font-weight:900;letter-spacing:-.03em}
 .agl-hero-sub{margin:10px 0 0;font-size:15px;line-height:28px;color:var(--neu-mute);max-width:42em}
 
 .agl-rail-box{padding-top:2px;font-size:13px;line-height:21px}
@@ -368,7 +386,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-prose-box p{margin:0 0 var(--agl-L,28px);max-width:var(--agl-measure,35em)}
 .agl-prose-box p:last-child{margin-bottom:0}
 .agl-figure{margin:0 0 var(--agl-L,28px);padding:16px;border-radius:6px;background:var(--agl-soft);border:1px solid var(--agl-line);display:grid;gap:8px}
-.agl-figure-art{height:calc(var(--agl-L,28px) * 4);border-radius:4px;background:linear-gradient(135deg,color-mix(in srgb,var(--neu-acc) 22%,var(--neu-paper)),color-mix(in srgb,var(--neu-pop,var(--neu-acc)) 28%,var(--neu-paper)));display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--neu-text);letter-spacing:.04em}
+.agl-figure-art{height:clamp(64px,var(--agl-H,112px),280px);border-radius:4px;background:linear-gradient(135deg,color-mix(in srgb,var(--neu-acc) 22%,var(--neu-paper)),color-mix(in srgb,var(--neu-pop,var(--neu-acc)) 28%,var(--neu-paper)));display:grid;place-items:center;padding:8px;text-align:center;font-size:13px;font-weight:700;color:var(--neu-text);letter-spacing:.04em}
 .agl-figure figcaption{font-size:12px;line-height:21px;color:var(--neu-mute)}
 
 .agl-notes-box{font-size:13px;line-height:21px;color:var(--neu-mute);border-left:2px solid var(--neu-acc);padding-left:10px}
@@ -385,14 +403,15 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-sec h2{margin:0;font-size:18px;line-height:26px;font-weight:700}
 .agl-formula{margin:0;padding:14px 16px;border-radius:12px;background:var(--agl-soft);border:1px solid var(--agl-line);font:500 13px/22px "Roboto Mono",ui-monospace,monospace;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:var(--neu-text)}
 .agl-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--agl-line);border-radius:12px}
-.agl-table{width:100%;border-collapse:collapse;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
-.agl-table th,.agl-table td{padding:9px 12px;border-bottom:1px solid var(--agl-line);text-align:left;white-space:nowrap}
-.agl-table th{font-size:12px;color:var(--neu-mute);background:var(--agl-soft);font-weight:700}
+.agl-table{width:100%;border-collapse:collapse;font-size:12px;line-height:19px;font-variant-numeric:tabular-nums}
+.agl-table th,.agl-table td{padding:8px 8px;border-bottom:1px solid var(--agl-line);text-align:left;white-space:nowrap}
+.agl-table th{font-size:11px;color:var(--neu-mute);background:var(--agl-soft);font-weight:700}
 .agl-table tr:last-child td{border-bottom:0}
 .agl-table tr.is-active td{background:color-mix(in srgb,var(--neu-acc) 10%,var(--neu-paper));font-weight:700}
 .agl-table td.num,.agl-table th.num{text-align:right}
 .agl-table tbody tr{cursor:pointer}
 .agl-table tbody tr:hover td{background:color-mix(in srgb,var(--neu-acc) 6%,var(--neu-paper))}
+.agl-bucket-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:var(--agl-soft);border:1px solid var(--agl-line);font-size:11px;line-height:16px;font-weight:700;color:var(--neu-mute)}
 
 /* 調整パネル内のレイアウト */
 .agl-panel-group{display:grid;gap:16px}
@@ -407,13 +426,19 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 .agl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:16px;border-top:1px solid var(--agl-line);font-size:12px;line-height:20px;color:var(--neu-mute)}
 .agl-foot a{color:var(--neu-acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
+@media(max-width:740px){
+  .agl-axes-grid{grid-template-columns:1fr}
+}
 @media(max-width:600px){
   .agl-checks{grid-template-columns:1fr}
   .agl-stats{grid-template-columns:1fr 1fr}
-  .agl-num{width:90px}
+  .agl-num,[data-neu=soft] .agl-num.neu-input{width:84px;padding-inline:8px}
 }
 @media(max-width:380px){
   .agl-stats{grid-template-columns:1fr}
+}
+@media(pointer:coarse){
+  .agl-axis-card .neu-opts>.neu-btn,.agl-mini-btn,[data-neu=soft] .agl-mini-btn.neu-btn{min-height:44px}
 }
 </style>
 </head>
@@ -429,12 +454,12 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
 <div class="neu-work">
   <main class="neu-sheet sheet">
     <section class="agl-head">
-      <p class="agl-eyebrow" data-i18n="eyebrow">SWISS GRID SYSTEM ATLAS · UNIFIED SOLVER LAB</p>
+      <p class="agl-eyebrow" data-i18n="eyebrow">SWISS GRID SYSTEM ATLAS · 2D UNIFIED SOLVER LAB</p>
       <h2 class="agl-title" data-i18n="title">1本の式で、全端末のグリッドを決める。</h2>
-      <p class="agl-lead" data-i18n="lead">端末名で条件分岐するのをやめ、「いま使える版面幅」から列数・モジュール幅・記事配置を自動算出する検証デモ。自動モードと手動 1〜12 列をリアルタイムに切り替えられる。</p>
+      <p class="agl-lead" data-i18n="lead">端末名で条件分岐するのをやめ、「いま使える版面幅」から横 Column・縦 Row のモジュール幅とガター、記事配置をまとめて検証するデモ。自動モード・手動整数・幅/高さ固定・比率連動をリアルタイムに切り替えられる。</p>
     </section>
 
-    <section class="agl-controls" aria-label="版面幅と列数のクイック操作">
+    <section class="agl-controls" aria-label="版面幅と2Dモジュールのクイック操作">
       <div class="agl-ctrl-row">
         <fieldset class="neu-opts" id="preset-width">
           <legend class="neu-label" data-i18n="deviceLegend">端末・プレビュー幅</legend>
@@ -451,27 +476,153 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
         <div class="agl-slider-wrap">
           <label class="neu-label" for="width-range" data-i18n="widthLabel">コンテナ幅 V</label>
           <input class="neu-range" id="width-range" type="range" min="320" max="1440" step="2" value="1180" aria-label="コンテナ幅（px）">
-          <input class="neu-input agl-num" id="width-num" type="number" min="320" max="1600" step="1" value="1180" aria-label="コンテナ幅の数値（px）">
-          <span class="agl-unit">px</span>
+          <span class="agl-num-unit"><input class="neu-input agl-num" id="width-num" type="number" min="320" max="1600" step="1" value="1180" aria-label="コンテナ幅の数値（px）"><span class="agl-unit">px</span></span>
         </div>
         <button type="button" class="neu-btn" id="panel-squeeze" aria-pressed="false" data-i18n="squeezeBtn">パネル開閉 −360px</button>
       </div>
 
-      <div class="agl-ctrl-row">
-        <fieldset class="neu-opts" id="quick-mode">
-          <legend class="neu-label" data-i18n="modeLegend">列数の決め方</legend>
-          <button type="button" class="neu-btn" value="auto" aria-pressed="true" data-i18n="modeAuto">自動（幅ベース統一式）</button>
-          <button type="button" class="neu-btn" value="manual" data-i18n="modeManual">手動（整数 1〜12）</button>
-        </fieldset>
-
-        <div class="agl-col-pills" id="quick-manual-wrap" hidden>
-          <span class="neu-label" data-i18n="manualColsLabel">列数 n</span>
-          <div class="agl-step-group">
-            <button type="button" class="neu-btn" id="col-minus" data-icon="minus" aria-label="列数を1減らす"></button>
-            <input class="neu-input agl-num" id="manual-cols-num" type="number" min="1" max="12" step="1" value="6" aria-label="手動の列数">
-            <button type="button" class="neu-btn" id="col-plus" data-icon="plus" aria-label="列数を1増やす"></button>
+      <div class="agl-axes-grid">
+        <!-- 左カード：横・Column -->
+        <section class="agl-axis-card" aria-label="横・Column のモジュール幅と列ガター">
+          <div class="agl-axis-head">
+            <h3 data-i18n="colCardTitle">横・Column（モジュール横幅 ＆ 列ガター）</h3>
+            <small id="col-card-summary">6 cols · 160.9px</small>
           </div>
-        </div>
+
+          <fieldset class="neu-opts" id="quick-mode">
+            <legend class="neu-label" data-i18n="modeLegend">横の決め方</legend>
+            <button type="button" class="neu-btn" value="auto" aria-pressed="true" data-i18n="modeAutoShort">自動</button>
+            <button type="button" class="neu-btn" value="manual" data-i18n="modeManualShort">列数 1–12</button>
+            <button type="button" class="neu-btn" value="fixed-cw" data-i18n="modeFixedShort">幅固定 px</button>
+          </fieldset>
+
+          <div class="agl-axis-row" id="q-cwmin-wrap">
+            <label class="neu-label" for="q-cwmin" data-i18n="cwMinLabel">最小モジュール幅 cwMin</label>
+            <div class="agl-axis-control">
+              <input class="neu-range" id="q-cwmin" type="range" min="60" max="280" step="5" value="135" aria-label="最小モジュール幅（px）">
+              <input class="neu-input agl-num" id="q-cwmin-num" type="number" min="40" max="600" step="1" value="135" aria-label="最小モジュール幅の数値（px）">
+              <span class="agl-unit">px</span>
+            </div>
+          </div>
+
+          <div class="agl-axis-row" id="quick-manual-wrap" hidden>
+            <label class="neu-label" for="manual-cols-num" data-i18n="manualColsLabel">列数 n（整数 1〜12）</label>
+            <div class="agl-col-pills">
+              <div class="agl-step-group">
+                <button type="button" class="neu-btn" id="col-minus" data-icon="minus" aria-label="列数を1減らす"></button>
+                <input class="neu-input agl-num" id="manual-cols-num" type="number" min="1" max="12" step="1" value="6" aria-label="手動の列数">
+                <button type="button" class="neu-btn" id="col-plus" data-icon="plus" aria-label="列数を1増やす"></button>
+              </div>
+            </div>
+            <fieldset class="neu-opts" id="q-overflow-policy">
+              <legend class="neu-label" data-i18n="policyLegend">狭すぎるとき（cw &lt; 32px）</legend>
+              <button type="button" class="neu-btn" value="warn" aria-pressed="true" data-i18n="polWarn">警告のみ</button>
+              <button type="button" class="neu-btn" value="shrink-gap" data-i18n="polShrink">ガター縮小</button>
+              <button type="button" class="neu-btn" value="clamp-cols" data-i18n="polClamp">列削減</button>
+            </fieldset>
+          </div>
+
+          <div class="agl-axis-row" id="q-fixedcw-wrap" hidden>
+            <label class="neu-label" for="q-fixedcw" data-i18n="fixedCwLabel">モジュール横幅 cw</label>
+            <div class="agl-axis-control">
+              <input class="neu-range" id="q-fixedcw" type="range" min="60" max="400" step="2" value="160" aria-label="モジュール横幅（px）">
+              <input class="neu-input agl-num" id="q-fixedcw-num" type="number" min="40" max="1200" step="1" value="160" aria-label="モジュール横幅の数値（px）">
+              <span class="agl-unit">px</span>
+            </div>
+          </div>
+
+          <div class="agl-axis-subsep"></div>
+
+          <div class="agl-axis-row" id="q-colgap-wrap">
+            <label class="neu-label" for="q-colgap" data-i18n="colGapLabel">列ガター（Column Gutter）</label>
+            <div class="agl-axis-control">
+              <input class="neu-range" id="q-colgap" type="range" min="0" max="64" step="1" value="24" aria-label="列ガター（px）">
+              <input class="neu-input agl-num" id="q-colgap-num" type="number" min="0" max="120" step="1" value="24" aria-label="列ガターの数値（px）">
+              <span class="agl-unit">px</span>
+            </div>
+          </div>
+
+          <div class="agl-axis-row" id="q-colgap-auto" hidden>
+            <span class="neu-label" data-i18n="colGapLabel">列ガター（Column Gutter）</span>
+            <div class="agl-auto-readout">
+              <span id="q-colgap-auto-text">—</span>
+              <button type="button" class="neu-btn agl-mini-btn" id="btn-gap-to-fixed" data-i18n="toFixedPxBtn">手動 px へ</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右カード：縦・Row -->
+        <section class="agl-axis-card" aria-label="縦・Row のモジュール縦幅と行ガター">
+          <div class="agl-axis-head">
+            <h3 data-i18n="rowCardTitle">縦・Row（モジュール縦幅 ＆ 行ガター）</h3>
+            <small id="row-card-summary">8L (224px) · RG 28px</small>
+          </div>
+
+          <fieldset class="neu-opts" id="row-mode">
+            <legend class="neu-label" data-i18n="rowModeLegend">縦の決め方</legend>
+            <button type="button" class="neu-btn" value="leading" aria-pressed="true" data-i18n="rowModeLeading">行送り L</button>
+            <button type="button" class="neu-btn" value="px" data-i18n="rowModePx">縦幅 px</button>
+            <button type="button" class="neu-btn" value="ratio" data-i18n="rowModeRatio">横幅比</button>
+          </fieldset>
+
+          <div class="agl-axis-row" id="q-rowlines-wrap">
+            <label class="neu-label" for="q-rowlines" data-i18n="rowLinesLabel">モジュール縦幅（L の倍数）</label>
+            <div class="agl-axis-control">
+              <input class="neu-range" id="q-rowlines" type="range" min="2" max="16" step="0.5" value="8" aria-label="行の高さ（Lの倍数）">
+              <input class="neu-input agl-num" id="q-rowlines-num" type="number" min="1" max="24" step="0.5" value="8" aria-label="行の高さの数値（Lの倍数）">
+              <span class="agl-unit">L</span>
+              <span class="agl-inline-badge is-sync" id="v-rowh-badge">= 224.0px</span>
+            </div>
+          </div>
+
+          <div class="agl-axis-row" id="q-rowh-wrap" hidden>
+            <label class="neu-label" for="q-rowh" data-i18n="rowHeightPxLabel">モジュール縦幅 H（px）</label>
+            <div class="agl-axis-control">
+              <input class="neu-range" id="q-rowh" type="range" min="40" max="480" step="2" value="224" aria-label="モジュール縦幅（px）">
+              <input class="neu-input agl-num" id="q-rowh-num" type="number" min="24" max="800" step="1" value="224" aria-label="モジュール縦幅の数値（px）">
+              <span class="agl-unit">px</span>
+              <span class="agl-inline-badge" id="v-rowl-badge">= 8.00L</span>
+              <button type="button" class="neu-btn agl-mini-btn" id="btn-row-snap-l" data-i18n="snapLBtn" hidden>Lに丸める</button>
+            </div>
+          </div>
+
+          <div class="agl-axis-row" id="q-rowratio-wrap" hidden>
+            <fieldset class="neu-opts" id="row-ratio-opts">
+              <legend class="neu-label" data-i18n="rowRatioLegend">横幅 cw に対する縦横比</legend>
+              <button type="button" class="neu-btn" value="1" aria-pressed="true">1:1</button>
+              <button type="button" class="neu-btn" value="0.75">4:3</button>
+              <button type="button" class="neu-btn" value="1.3333">3:4</button>
+              <button type="button" class="neu-btn" value="1.4142">1:√2</button>
+              <button type="button" class="neu-btn" value="0.5625">16:9</button>
+            </fieldset>
+            <div class="agl-axis-control">
+              <button type="button" class="neu-btn agl-mini-btn" id="row-snap-l" aria-pressed="false" data-i18n="snapLBtn">Lに丸める</button>
+              <span class="agl-inline-badge" id="v-rowr-badge">H = 160.9px</span>
+            </div>
+          </div>
+
+          <div class="agl-axis-subsep"></div>
+
+          <div class="agl-axis-row" id="q-rowgapl-wrap">
+            <label class="neu-label" for="q-rowgapl" data-i18n="rowGapLLabel">行ガター（Row Gutter · L 倍数）</label>
+            <div class="agl-axis-control">
+              <input class="neu-range" id="q-rowgapl" type="range" min="0" max="4" step="0.5" value="1" aria-label="行ガター（Lの倍数）">
+              <input class="neu-input agl-num" id="q-rowgapl-num" type="number" min="0" max="8" step="0.5" value="1" aria-label="行ガターの数値（Lの倍数）">
+              <span class="agl-unit">L</span>
+              <span class="agl-inline-badge is-sync" id="v-rg-badge">= 28.0px</span>
+            </div>
+          </div>
+
+          <div class="agl-axis-row" id="q-rowgappx-wrap" hidden>
+            <label class="neu-label" for="q-rowgappx" data-i18n="rowGapPxLabel">行ガター（Row Gutter · px）</label>
+            <div class="agl-axis-control">
+              <input class="neu-range" id="q-rowgappx" type="range" min="0" max="96" step="1" value="28" aria-label="行ガター（px）">
+              <input class="neu-input agl-num" id="q-rowgappx-num" type="number" min="0" max="160" step="1" value="28" aria-label="行ガターの数値（px）">
+              <span class="agl-unit">px</span>
+              <button type="button" class="neu-btn agl-mini-btn" id="btn-rg-match-cg" data-i18n="matchColGapBtn">= 列ガター</button>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -492,7 +643,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
         <small id="m-cols-sub">—</small>
       </div>
       <div class="neu-card agl-stat">
-        <dt data-i18n="statModule">1モジュール幅 cw</dt>
+        <dt data-i18n="statModule">1モジュール（横 × 縦）</dt>
         <dd id="m-cw">—</dd>
         <small id="m-cw-sub">—</small>
       </div>
@@ -507,6 +658,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
       <div class="agl-stage-bar">
         <h2 data-i18n="stageTitle">ライブ版面プレビュー（AtlasGrid 実計算）</h2>
         <div class="agl-stage-meta">
+          <span class="agl-badge" id="placement-badge">DC#024: desktop</span>
           <span class="agl-badge" id="scale-badge">100%</span>
           <button type="button" class="neu-btn" id="toggle-fit" aria-pressed="true" data-i18n="fitBtn">画面に収める</button>
         </div>
@@ -517,7 +669,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
           <div class="agl-device" id="stage-device">
             <div class="agl-device-top">
               <span id="stage-device-label">1180px</span>
-              <span id="stage-grid-label">6 cols · cw 160.9px · gap 24px</span>
+              <span id="stage-grid-label">6 cols × 3 rows · mod 160.9×224.0px · gap 24/28.0px</span>
             </div>
             <div class="agl-canvas" id="stage-canvas" data-view="both">
               <div class="agl-margin-guide left" id="margin-left"></div>
@@ -527,9 +679,9 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
                 <div class="agl-grid-surface" id="article-grid">
                   <header class="agl-zone agl-hero-zone" id="zone-hero">
                     <span class="agl-zone-tag" id="tag-hero">HERO 1–6</span>
-                    <p class="agl-hero-kicker">SWISS EDITORIAL · ADAPTIVE GRID</p>
+                    <p class="agl-hero-kicker">SWISS EDITORIAL · 2D ADAPTIVE GRID</p>
                     <h3 class="agl-hero-h1" data-i18n="artTitle">版面の幅が、そのまま秩序になる。</h3>
-                    <p class="agl-hero-sub" data-i18n="artLead">列数とガターを1本の式でつなぐと、iPad の回転でもエディタのパネル開閉でも、記事の呼吸が崩れない。</p>
+                    <p class="agl-hero-sub" data-i18n="artLead">列数とガター、さらに縦 Row の高さと行ガターまで1本の式でつなぐと、iPad の回転でもエディタのパネル開閉でも、記事の呼吸が崩れない。</p>
                   </header>
 
                   <nav class="agl-zone agl-rail-box" id="zone-rail" aria-label="見本記事の目次">
@@ -537,7 +689,7 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
                     <h3 data-i18n="tocTitle">目次</h3>
                     <ul class="agl-rail-list" id="rail-list">
                       <li class="active" data-i18n="toc1">01 制約から列数を導く</li>
-                      <li data-i18n="toc2">02 ガター厳守とモジュール幅</li>
+                      <li data-i18n="toc2">02 ガター厳守と2Dモジュール</li>
                       <li data-i18n="toc3">03 役割ベースの自動配置</li>
                     </ul>
                   </nav>
@@ -547,8 +699,8 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
                     <h2 data-i18n="artH2">01 制約から列数を導く</h2>
                     <p data-i18n="artP1">スイスデザインのグリッドは、12列という数字を守ること自体が目的ではない。いま目の前にある版面幅と、1モジュールが保ちたい最小幅、そしてガターの距離から、もっとも無理のない列数を導き出すことが本質になる。</p>
                     <figure class="agl-figure">
-                      <div class="agl-figure-art" id="figure-art">SPATIAL ZONE · MODULE ALIGNMENT</div>
-                      <figcaption data-i18n="artCap">図1：版面幅 W が変わっても、モジュール幅 cw と行送り L の関係が保たれる。</figcaption>
+                      <div class="agl-figure-art" id="figure-art">SPATIAL ZONE · 2D MODULE</div>
+                      <figcaption data-i18n="artCap">図1：版面幅 W や Row 設定が変わっても、モジュール（横×縦）と行送り L の関係が確認できる。</figcaption>
                     </figure>
                     <p data-i18n="artP2">外の列数が3列や5列の奇数であっても、モジュール内部を X4・Y8 で細分割できる。だから非対称の緊張感と、細部の整列を両立できる。</p>
                     <aside class="agl-notes-box agl-notes-inline" id="notes-inline" hidden>
@@ -580,9 +732,10 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
               <th class="num" data-i18n="thV">幅 V</th>
               <th class="num" data-i18n="thW">版面 W</th>
               <th class="num" data-i18n="thN">列数 n</th>
-              <th class="num" data-i18n="thCw">モジュール幅 cw</th>
+              <th class="num" data-i18n="thCw">モジュール</th>
               <th class="num" data-i18n="thBody">本文列</th>
               <th data-i18n="thZone">自動配置</th>
+              <th data-i18n="thBucket">DC#024</th>
             </tr>
           </thead>
           <tbody id="matrix-body"></tbody>
@@ -612,14 +765,6 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
     </div>
 
     <div role="tabpanel" id="sp-solver" aria-labelledby="st-solver" class="agl-panel-group">
-      <div class="agl-field" id="p-cwmin-wrap">
-        <div class="agl-field-head">
-          <label class="neu-label" for="p-cwmin" data-i18n="cwMinLabel">最小モジュール幅 cwMin</label>
-          <span class="agl-field-val" id="v-cwmin">135px</span>
-        </div>
-        <input class="neu-range" id="p-cwmin" type="range" min="60" max="260" step="5" value="135">
-      </div>
-
       <fieldset class="neu-opts" id="p-harmony">
         <legend class="neu-label" data-i18n="harmonyLabel">自動列数の丸め方</legend>
         <button type="button" class="neu-btn" value="any" aria-pressed="true" data-i18n="harmAny">自由整数</button>
@@ -630,18 +775,11 @@ a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){-
       <div class="agl-divider"></div>
 
       <fieldset class="neu-opts" id="p-gapmode">
-        <legend class="neu-label" data-i18n="gapModeLabel">ガターの決め方</legend>
+        <legend class="neu-label" data-i18n="gapModeLabel">列ガターの計算方式</legend>
         <button type="button" class="neu-btn" value="fixed" aria-pressed="true" data-i18n="gapFixed">固定 px</button>
-        <button type="button" class="neu-btn" value="leading" data-i18n="gapLead">行送り L 連動</button>
+        <button type="button" class="neu-btn" value="leading" data-i18n="gapLead">行送り L</button>
+        <button type="button" class="neu-btn" value="fluid" data-i18n="gapFluid">幅連動</button>
       </fieldset>
-
-      <div class="agl-field" id="p-gap-wrap">
-        <div class="agl-field-head">
-          <label class="neu-label" for="p-gap" data-i18n="gapLabel">Column Gutter（gap）</label>
-          <span class="agl-field-val" id="v-gap">24px</span>
-        </div>
-        <input class="neu-range" id="p-gap" type="range" min="0" max="48" step="2" value="24">
-      </div>
 
       <fieldset class="neu-opts" id="p-gapk" hidden>
         <legend class="neu-label" data-i18n="gapKLabel">ガター倍率（× L）</legend>
@@ -1232,14 +1370,35 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
   const root = document.documentElement;
   const $ = id => document.getElementById(id);
 
-  /* ========== 1. 統一アルゴリズム本体（将来 plugins/atlas-grid の solve() 候補） ========== */
+  /* ========== 1. 2D 統一アルゴリズム本体（将来 plugins/atlas-grid の solve() 候補） ========== */
+  const CW_FLOOR = 32;
   const HARMONY_SETS = {
     any: [1,2,3,4,5,6,7,8,9,10,11,12],
     even: [1,2,4,6,8,10,12],
     harmonic: [1,2,3,4,6,8,12]
   };
+  const RATIO_MAP = {
+    '1': 1,
+    '0.75': 0.75,
+    '1.3333': 4 / 3,
+    '1.4142': Math.SQRT2,
+    '0.5625': 9 / 16
+  };
+  const RATIO_LABEL = {
+    '1': '1:1',
+    '0.75': '4:3',
+    '1.3333': '3:4',
+    '1.4142': '1:√2',
+    '0.5625': '16:9'
+  };
 
   function clamp(v, min, max){ return Math.min(max, Math.max(min, v)); }
+
+  function numOr(v, fb){
+    if(v === '' || v === null || v === undefined) return fb;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fb;
+  }
 
   function snapCols(nRaw, harmony, nMin, nMax){
     const clamped = clamp(Math.floor(nRaw), nMin, nMax);
@@ -1251,50 +1410,133 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     return clamp(best, nMin, nMax);
   }
 
+  function placementBucketOf(V){
+    return V <= 700 ? 'phone' : V <= 1100 ? 'tablet' : 'desktop';
+  }
+
   function solveAdaptiveGrid(opt){
-    const V = Math.max(240, Number(opt.viewportWidth) || 1180);
-    const maxW = Number(opt.maxWidth) || 1200;
+    const V = Math.max(240, numOr(opt.viewportWidth, 1180));
+    const maxW = numOr(opt.maxWidth, 1200);
     const mMin = 16, mRatio = 0.04, mMax = 48;
     const margin = clamp(V * mRatio, mMin, mMax);
-    const W = Math.min(maxW, Math.max(0, V - 2 * margin));
-    const L = Math.max(16, Number(opt.L) || 28);
-    const gap = opt.gapMode === 'leading'
-      ? Math.round(L * (Number(opt.gapK) || 0.75) * 10) / 10
-      : Math.max(0, Number(opt.gap) || 0);
-    const cwMin = Math.max(40, Number(opt.cwMin) || 135);
-    const nMin = 1, nMax = 12;
+    const W_avail = Math.min(maxW, Math.max(0, V - 2 * margin));
+    const L = Math.max(16, numOr(opt.L, 28));
 
-    let nRaw, n;
-    if(opt.mode === 'manual'){
-      n = clamp(Math.round(Number(opt.manualCols) || 1), nMin, nMax);
-      nRaw = n;
+    /* Column Gutter 3モード（0 を正確に保持） */
+    let gapReq = 24;
+    if(opt.gapMode === 'leading'){
+      gapReq = Math.round(L * numOr(opt.gapK, 0.75) * 10) / 10;
+    } else if(opt.gapMode === 'fluid'){
+      gapReq = Math.round(clamp(V * 0.02, 12, 28) * 10) / 10;
     } else {
-      nRaw = (W + gap) / (cwMin + gap);
-      n = snapCols(nRaw, opt.harmony || 'any', nMin, nMax);
+      gapReq = clamp(numOr(opt.gap, 24), 0, 120);
     }
 
-    const cw = (W - (n - 1) * gap) / n;
+    const cwMin = clamp(numOr(opt.cwMin, 135), 40, 600);
+    const nMin = 1, nMax = 12;
+
+    let gap = gapReq;
+    let W = W_avail;
+    let nRaw = 1, n = 1, cw = W_avail;
+    let nReq = 0;
+    let fixedClamped = false;
+    let policyApplied = 'none';
+
+    if(opt.mode === 'manual'){
+      nReq = clamp(Math.round(numOr(opt.manualCols, 1)), nMin, nMax);
+      nRaw = nReq;
+      n = nReq;
+      cw = (W - (n - 1) * gap) / n;
+      if(cw < CW_FLOOR){
+        const pol = opt.overflowPolicy || 'warn';
+        if(pol === 'shrink-gap' && n > 1){
+          if(W >= n * CW_FLOOR){
+            gap = Math.max(0, Math.floor(((W - n * CW_FLOOR) / (n - 1)) * 10) / 10);
+            cw = (W - (n - 1) * gap) / n;
+            policyApplied = 'shrink-gap';
+          } else {
+            gap = 0;
+            cw = W / n;
+            policyApplied = 'shrink-gap-zero';
+          }
+        } else if(pol === 'clamp-cols'){
+          const nSafe = Math.max(1, Math.floor((W + gap) / (CW_FLOOR + gap)));
+          n = Math.min(nReq, nSafe);
+          cw = (W - (n - 1) * gap) / n;
+          policyApplied = 'clamp-cols';
+        }
+      }
+    } else if(opt.mode === 'fixed-cw'){
+      const fixedCw = clamp(numOr(opt.fixedCw, 160), 40, 1200);
+      if(fixedCw > W_avail){
+        nRaw = 1;
+        n = 1;
+        cw = W_avail;
+        W = W_avail;
+        fixedClamped = true;
+      } else {
+        nRaw = (W_avail + gap) / (fixedCw + gap);
+        n = clamp(Math.floor(nRaw), nMin, nMax);
+        cw = fixedCw;
+        W = n * cw + (n - 1) * gap;
+      }
+    } else {
+      nRaw = (W_avail + gap) / (cwMin + gap);
+      n = snapCols(nRaw, opt.harmony || 'any', nMin, nMax);
+      cw = (W - (n - 1) * gap) / n;
+    }
+
     let status = 'ok';
     if(!Number.isFinite(cw) || cw <= 0) status = 'error';
-    else if(cw < 40) status = 'warn';
+    else if(cw < CW_FLOOR || fixedClamped || policyApplied !== 'none') status = 'warn';
 
+    /* 縦軸 Row 3モード（leading / px / ratio、0 の行ガターを正確に保持） */
+    let rowLines = 8, rowGapLines = 1, H = 8 * L, RG = L;
+    const rowMode = opt.rowMode || 'leading';
+    if(rowMode === 'px'){
+      H = clamp(numOr(opt.rowHeightPx, 224), 24, 800);
+      RG = clamp(numOr(opt.rowGapPx, 28), 0, 160);
+      rowLines = H / L;
+      rowGapLines = RG / L;
+    } else if(rowMode === 'ratio'){
+      const ratioKey = String(opt.rowRatio || '1');
+      const k = RATIO_MAP[ratioKey] || 1;
+      const baseCw = status === 'error' ? cwMin : cw;
+      const rawH = baseCw * k;
+      H = clamp(opt.rowSnapL ? Math.max(L, Math.round(rawH / L) * L) : rawH, 24, 800);
+      RG = clamp(numOr(opt.rowGapPx, 28), 0, 160);
+      rowLines = H / L;
+      rowGapLines = RG / L;
+    } else {
+      rowLines = clamp(numOr(opt.rowLines, 8), 1, 24);
+      rowGapLines = clamp(numOr(opt.rowGapLines, 1), 0, 8);
+      H = rowLines * L;
+      RG = rowGapLines * L;
+    }
+
+    const rowLSync =
+      Math.abs(rowLines - Math.round(rowLines)) < 1e-3 &&
+      Math.abs(rowGapLines - Math.round(rowGapLines)) < 1e-3;
+
+    const canvasH = Math.max(640, numOr(opt.canvasHeight, 720));
     const grid = status === 'error'
       ? null
       : AtlasGrid.layout({
           left: (V - W) / 2,
           top: 28,
-          bottom: Math.max(640, Number(opt.canvasHeight) || 720),
+          bottom: canvasH - 24,
           width: W,
           n,
           gap,
           L,
-          rowLines: 8,
-          gapLines: 1
+          rowLines,
+          gapLines: rowGapLines
         });
+    const rowsCount = grid ? AtlasGrid.rows(grid).length : 0;
 
     /* Spatial Zone 自動割り付け（絶対番号なし） */
     const fontSize = 16;
-    const targetBodyPx = (Number(opt.measureEm) || 35) * fontSize;
+    const targetBodyPx = numOr(opt.measureEm, 35) * fontSize;
     const step = cw + gap;
     const spanBody = (status === 'error' || step <= 0)
       ? n
@@ -1331,7 +1573,6 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
           prose = { start: 1 + freeCols, span: spanBody };
           notes = { start: 1 + freeCols, span: spanBody, inline: true };
         } else {
-          /* 目次にするには狭すぎる余白は左右均等マージンとして本文を中央へ */
           const leftPad = Math.floor(freeCols / 2);
           zoneMode = 'centered';
           rail = { start: 1 + leftPad, span: spanBody, inline: true };
@@ -1343,25 +1584,39 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       }
     }
 
+    const placementBucket = placementBucketOf(V);
+
     return {
-      V, margin, W, L, gap, cwMin, nRaw, n, cw, status, grid,
+      V, margin, W_avail, W, L, gapReq, gap, cwMin, nReq, nRaw, n, cw,
+      fixedClamped, policyApplied, status,
+      rowMode, rowLines, rowGapLines, H, RG, rowLSync, rowsCount,
+      grid, placementBucket,
       targetBodyPx, spanBody, freeCols, zoneMode, rail, prose, notes
     };
   }
 
-  /* ========== 2. 状態管理（端末保存＋StateJSON 連携） ========== */
+  /* ========== 2. 状態管理（端末保存＋StateJSON 連携・旧保存互換） ========== */
   const DEFAULTS = {
     preset: '1180',
     width: 1180,
     squeeze: false,
     mode: 'auto',
     manualCols: 6,
+    fixedCw: 160,
+    overflowPolicy: 'warn',
     cwMin: 135,
     harmony: 'any',
     gapMode: 'fixed',
     gap: 24,
     gapK: 0.75,
     L: 28,
+    rowMode: 'leading',
+    rowLines: 8,
+    rowGapLines: 1,
+    rowHeightPx: 224,
+    rowGapPx: 28,
+    rowRatio: '1',
+    rowSnapL: false,
     measureEm: 35,
     subX: 4,
     subY: 8,
@@ -1387,32 +1642,54 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
   const I18N = {
     ja: {
       barTag: '幅ベース統一アルゴリズム試作',
-      eyebrow: 'SWISS GRID SYSTEM ATLAS · UNIFIED SOLVER LAB',
+      eyebrow: 'SWISS GRID SYSTEM ATLAS · 2D UNIFIED SOLVER LAB',
       title: '1本の式で、全端末のグリッドを決める。',
-      lead: '端末名で条件分岐するのをやめ、「いま使える版面幅」から列数・モジュール幅・記事配置を自動算出する検証デモ。自動モードと手動 1〜12 列をリアルタイムに切り替えられる。',
+      lead: '端末名で条件分岐するのをやめ、「いま使える版面幅」から横 Column・縦 Row のモジュール幅とガター、記事配置をまとめて検証するデモ。自動モード・手動整数・幅/高さ固定・比率連動をリアルタイムに切り替えられる。',
       deviceLegend: '端末・プレビュー幅',
       liveBtn: '実画面',
       widthLabel: 'コンテナ幅 V',
       squeezeBtn: 'パネル開閉 −360px',
-      modeLegend: '列数の決め方',
-      modeAuto: '自動（幅ベース統一式）',
-      modeManual: '手動（整数 1〜12）',
-      manualColsLabel: '列数 n',
+      colCardTitle: '横・Column（モジュール横幅 ＆ 列ガター）',
+      rowCardTitle: '縦・Row（モジュール縦幅 ＆ 行ガター）',
+      modeLegend: '横の決め方',
+      modeAutoShort: '自動',
+      modeManualShort: '列数 1–12',
+      modeFixedShort: '幅固定 px',
+      cwMinLabel: '最小モジュール幅 cwMin',
+      manualColsLabel: '列数 n（整数 1〜12）',
+      policyLegend: '狭すぎるとき（cw < 32px）',
+      polWarn: '警告のみ',
+      polShrink: 'ガター縮小',
+      polClamp: '列削減',
+      fixedCwLabel: 'モジュール横幅 cw',
+      colGapLabel: '列ガター（Column Gutter）',
+      toFixedPxBtn: '手動 px へ',
+      rowModeLegend: '縦の決め方',
+      rowModeLeading: '行送り L',
+      rowModePx: '縦幅 px',
+      rowModeRatio: '横幅比',
+      rowLinesLabel: 'モジュール縦幅（L の倍数）',
+      rowHeightPxLabel: 'モジュール縦幅 H（px）',
+      rowRatioLegend: '横幅 cw に対する縦横比',
+      snapLBtn: 'Lに丸める',
+      rowGapLLabel: '行ガター（Row Gutter · L 倍数）',
+      rowGapPxLabel: '行ガター（Row Gutter · px）',
+      matchColGapBtn: '= 列ガター',
       statTypeArea: '版面幅 W（Type Area）',
       statCols: '列数 n（Columns）',
-      statModule: '1モジュール幅 cw',
+      statModule: '1モジュール（横 × 縦）',
       statZone: '自動配置（Spatial Zone）',
       stageTitle: 'ライブ版面プレビュー（AtlasGrid 実計算）',
       fitBtn: '画面に収める',
       artTitle: '版面の幅が、そのまま秩序になる。',
-      artLead: '列数とガターを1本の式でつなぐと、iPad の回転でもエディタのパネル開閉でも、記事の呼吸が崩れない。',
+      artLead: '列数とガター、さらに縦 Row の高さと行ガターまで1本の式でつなぐと、iPad の回転でもエディタのパネル開閉でも、記事の呼吸が崩れない。',
       tocTitle: '目次',
       toc1: '01 制約から列数を導く',
-      toc2: '02 ガター厳守とモジュール幅',
+      toc2: '02 ガター厳守と2Dモジュール',
       toc3: '03 役割ベースの自動配置',
       artH2: '01 制約から列数を導く',
       artP1: 'スイスデザインのグリッドは、12列という数字を守ること自体が目的ではない。いま目の前にある版面幅と、1モジュールが保ちたい最小幅、そしてガターの距離から、もっとも無理のない列数を導き出すことが本質になる。',
-      artCap: '図1：版面幅 W が変わっても、モジュール幅 cw と行送り L の関係が保たれる。',
+      artCap: '図1：版面幅 W や Row 設定が変わっても、モジュール（横×縦）と行送り L の関係が確認できる。',
       artP2: '外の列数が3列や5列の奇数であっても、モジュール内部を X4・Y8 で細分割できる。だから非対称の緊張感と、細部の整列を両立できる。',
       noteTitle: '注釈（自動インライン）',
       noteBody: '余剰列が少ない幅では、注釈が自動的に本文の下へ回り込み、文字が細く潰れるのを防ぐ。',
@@ -1423,24 +1700,24 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       thV: '幅 V',
       thW: '版面 W',
       thN: '列数 n',
-      thCw: 'モジュール幅 cw',
+      thCw: '横×縦 (px)',
       thBody: '本文列',
       thZone: '自動配置',
+      thBucket: 'DC#024',
       formulaTitle: 'リアルタイム計算式',
       tabSolver: 'グリッド',
       tabLook: '見た目',
       tabRuler: '罫線',
       tabParts: '部品',
       tabState: '保存',
-      cwMinLabel: '最小モジュール幅 cwMin',
       harmonyLabel: '自動列数の丸め方',
       harmAny: '自由整数',
       harmEven: '偶数',
       harmDiv: '約数調和',
-      gapModeLabel: 'ガターの決め方',
+      gapModeLabel: '列ガターの計算方式',
       gapFixed: '固定 px',
-      gapLead: '行送り L 連動',
-      gapLabel: 'Column Gutter（gap）',
+      gapLead: '行送り L',
+      gapFluid: '幅連動',
       gapKLabel: 'ガター倍率（× L）',
       leadingLabel: '行送り L（Leading）',
       measureLabel: '本文の目標行長',
@@ -1456,32 +1733,54 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     },
     en: {
       barTag: 'Width-based Unified Grid Prototype',
-      eyebrow: 'SWISS GRID SYSTEM ATLAS · UNIFIED SOLVER LAB',
+      eyebrow: 'SWISS GRID SYSTEM ATLAS · 2D UNIFIED SOLVER LAB',
       title: 'One formula for every screen.',
-      lead: 'Replace device breakpoints with a single width-driven solver that computes columns, module width, and spatial zones automatically—or switch to manual 1–12 integer columns anytime.',
+      lead: 'Replace device breakpoints with a single width-driven solver that controls both Column width/gutter and Row height/gutter—supporting Auto, Manual 1–12, Fixed px, and Ratio modes in real time.',
       deviceLegend: 'Device / Preview Width',
       liveBtn: 'Live Window',
       widthLabel: 'Container Width V',
       squeezeBtn: 'Sidebar Squeeze −360px',
+      colCardTitle: 'Columns (Module Width & Col Gutter)',
+      rowCardTitle: 'Rows (Module Height & Row Gutter)',
       modeLegend: 'Column Mode',
-      modeAuto: 'Auto (Unified Formula)',
-      modeManual: 'Manual (1–12 Integer)',
-      manualColsLabel: 'Columns n',
+      modeAutoShort: 'Auto',
+      modeManualShort: 'Cols 1–12',
+      modeFixedShort: 'Fixed W',
+      cwMinLabel: 'Min Module Width cwMin',
+      manualColsLabel: 'Columns n (1–12 integer)',
+      policyLegend: 'When too narrow (cw < 32px)',
+      polWarn: 'Warn',
+      polShrink: 'Shrink Gap',
+      polClamp: 'Clamp Cols',
+      fixedCwLabel: 'Module Width cw',
+      colGapLabel: 'Column Gutter',
+      toFixedPxBtn: 'To Manual px',
+      rowModeLegend: 'Row Mode',
+      rowModeLeading: 'Leading L',
+      rowModePx: 'Height px',
+      rowModeRatio: 'Ratio',
+      rowLinesLabel: 'Module Height (× L)',
+      rowHeightPxLabel: 'Module Height H (px)',
+      rowRatioLegend: 'Aspect Ratio vs cw',
+      snapLBtn: 'Snap to L',
+      rowGapLLabel: 'Row Gutter (× L)',
+      rowGapPxLabel: 'Row Gutter (px)',
+      matchColGapBtn: '= Col Gutter',
       statTypeArea: 'Type Area Width W',
       statCols: 'Columns n',
-      statModule: 'Module Width cw',
+      statModule: 'Module (W × H)',
       statZone: 'Spatial Zone Layout',
       stageTitle: 'Live Type Area Preview (AtlasGrid)',
       fitBtn: 'Fit to Screen',
       artTitle: 'Available width becomes order.',
-      artLead: 'When columns and gutters obey one constraint formula, iPad rotation and panel resizing never break editorial rhythm.',
+      artLead: 'When columns, rows, and gutters obey one constraint formula, iPad rotation and panel resizing never break editorial rhythm.',
       tocTitle: 'Contents',
       toc1: '01 Deriving columns from width',
-      toc2: '02 Fixed gutter & module math',
+      toc2: '02 Fixed gutter & 2D modules',
       toc3: '03 Semantic zone allocation',
       artH2: '01 Deriving columns from width',
       artP1: 'A Swiss grid is not about forcing 12 columns everywhere. It derives the most natural column count from the real type area, a minimum module width, and a disciplined gutter.',
-      artCap: 'Fig 1: Module width cw and baseline leading L stay coherent across any width W.',
+      artCap: 'Fig 1: Module dimensions (W × H) and baseline leading L stay coherent across any width W.',
       artP2: 'Even with odd counts like 3 or 5 columns, internal X4/Y8 subdivisions preserve micro-alignment while enabling asymmetric balance.',
       noteTitle: 'Notes (Auto Inline)',
       noteBody: 'When spare columns are scarce, notes flow cleanly below prose instead of squeezing text.',
@@ -1492,24 +1791,24 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       thV: 'Width V',
       thW: 'Type W',
       thN: 'Cols n',
-      thCw: 'Module cw',
+      thCw: 'Module (W×H)',
       thBody: 'Body span',
       thZone: 'Auto Zone',
+      thBucket: 'DC#024 Bucket',
       formulaTitle: 'Live Formula Trace',
       tabSolver: 'Grid',
       tabLook: 'Look',
       tabRuler: 'Ruler',
       tabParts: 'Parts',
       tabState: 'Save',
-      cwMinLabel: 'Min Module Width cwMin',
       harmonyLabel: 'Auto Column Rounding',
       harmAny: 'Any Int',
       harmEven: 'Even',
       harmDiv: 'Harmonic',
-      gapModeLabel: 'Gutter Mode',
+      gapModeLabel: 'Column Gutter Mode',
       gapFixed: 'Fixed px',
       gapLead: 'Leading L',
-      gapLabel: 'Column Gutter (gap)',
+      gapFluid: 'Fluid',
       gapKLabel: 'Gutter Ratio (× L)',
       leadingLabel: 'Leading L',
       measureLabel: 'Body Measure',
@@ -1550,6 +1849,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     { id: '1440', ja: 'PC 広め', en: 'Desktop 1440', w: 1440 }
   ];
 
+  let lastVisSig = '';
+
   function effectiveWidth(){
     const base = state.preset === 'live' ? Math.max(320, Math.round($('stage-viewport').clientWidth - 20)) : state.width;
     return Math.max(320, state.squeeze ? base - 360 : base);
@@ -1566,6 +1867,9 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
 
     NeuKit.pick($('preset-width'), state.preset);
     NeuKit.pick($('quick-mode'), state.mode);
+    NeuKit.pick($('q-overflow-policy'), state.overflowPolicy);
+    NeuKit.pick($('row-mode'), state.rowMode);
+    NeuKit.pick($('row-ratio-opts'), String(state.rowRatio));
     NeuKit.pick($('p-harmony'), state.harmony);
     NeuKit.pick($('p-gapmode'), state.gapMode);
     NeuKit.pick($('p-gapk'), String(state.gapK));
@@ -1574,19 +1878,43 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     NeuKit.pick($('p-suby'), String(state.subY));
     NeuKit.pick($('p-view'), state.view);
 
+    /* 横・Column 表示切り替え */
+    $('q-cwmin-wrap').hidden = state.mode !== 'auto';
     $('quick-manual-wrap').hidden = state.mode !== 'manual';
-    $('p-cwmin-wrap').hidden = state.mode === 'manual';
-    $('p-harmony').hidden = state.mode === 'manual';
+    $('q-fixedcw-wrap').hidden = state.mode !== 'fixed-cw';
+    $('p-harmony').hidden = state.mode !== 'auto';
+
+    $('q-cwmin').value = String(clamp(state.cwMin, 60, 280));
+    $('q-cwmin-num').value = String(state.cwMin);
     $('manual-cols-num').value = String(state.manualCols);
     $('col-minus').disabled = state.manualCols <= 1;
     $('col-plus').disabled = state.manualCols >= 12;
+    $('q-fixedcw').value = String(clamp(state.fixedCw, 60, 400));
+    $('q-fixedcw-num').value = String(state.fixedCw);
 
-    $('p-cwmin').value = String(state.cwMin);
-    $('v-cwmin').textContent = state.cwMin + 'px';
-    $('p-gap').value = String(state.gap);
-    $('v-gap').textContent = state.gap + 'px';
-    $('p-gap-wrap').hidden = state.gapMode === 'leading';
+    $('q-colgap-wrap').hidden = state.gapMode !== 'fixed';
+    $('q-colgap-auto').hidden = state.gapMode === 'fixed';
+    $('q-colgap').value = String(clamp(state.gap, 0, 64));
+    $('q-colgap-num').value = String(state.gap);
     $('p-gapk').hidden = state.gapMode !== 'leading';
+
+    /* 縦・Row 表示切り替え */
+    $('q-rowlines-wrap').hidden = state.rowMode !== 'leading';
+    $('q-rowh-wrap').hidden = state.rowMode !== 'px';
+    $('q-rowratio-wrap').hidden = state.rowMode !== 'ratio';
+    $('q-rowgapl-wrap').hidden = state.rowMode !== 'leading';
+    $('q-rowgappx-wrap').hidden = state.rowMode === 'leading';
+
+    $('q-rowlines').value = String(clamp(state.rowLines, 2, 16));
+    $('q-rowlines-num').value = String(state.rowLines);
+    $('q-rowh').value = String(clamp(state.rowHeightPx, 40, 480));
+    $('q-rowh-num').value = String(state.rowHeightPx);
+    $('q-rowgapl').value = String(clamp(state.rowGapLines, 0, 4));
+    $('q-rowgapl-num').value = String(state.rowGapLines);
+    $('q-rowgappx').value = String(clamp(state.rowGapPx, 0, 96));
+    $('q-rowgappx-num').value = String(state.rowGapPx);
+    $('row-snap-l').setAttribute('aria-pressed', String(!!state.rowSnapL));
+
     $('p-leading').value = String(state.L);
     $('v-leading').textContent = state.L + 'px';
 
@@ -1594,6 +1922,13 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       const k = btn.dataset.layerToggle;
       btn.setAttribute('aria-pressed', String(!!state.layers[k]));
     });
+
+    /* 非表示だった neu-opts が表示されたときにつまみ位置を再計算 */
+    const visSig = [state.mode, state.gapMode, state.rowMode].join('|');
+    if(visSig !== lastVisSig){
+      lastVisSig = visSig;
+      requestAnimationFrame(() => dispatchEvent(new Event('resize')));
+    }
   }
 
   function render(){
@@ -1602,18 +1937,52 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       viewportWidth: V,
       mode: state.mode,
       manualCols: state.manualCols,
+      fixedCw: state.fixedCw,
+      overflowPolicy: state.overflowPolicy,
       cwMin: state.cwMin,
       harmony: state.harmony,
       gapMode: state.gapMode,
       gap: state.gap,
       gapK: state.gapK,
       L: state.L,
+      rowMode: state.rowMode,
+      rowLines: state.rowLines,
+      rowGapLines: state.rowGapLines,
+      rowHeightPx: state.rowHeightPx,
+      rowGapPx: state.rowGapPx,
+      rowRatio: state.rowRatio,
+      rowSnapL: state.rowSnapL,
       measureEm: state.measureEm,
       canvasHeight: 720
     });
 
     const lang = root.lang === 'en' ? 'en' : 'ja';
     const zoneLabel = I18N[lang].zoneNames[s.zoneMode] || s.zoneMode;
+
+    /* 軸カード内サマリーと換算バッジ */
+    $('col-card-summary').textContent = s.status === 'error'
+      ? `${s.n} cols · OVERFLOW`
+      : `${s.n} cols · ${s.cw.toFixed(1)}px · gap ${s.gap}px`;
+    $('row-card-summary').textContent = `${s.H.toFixed(1)}px (${s.rowLines.toFixed(2)}L) · RG ${s.RG.toFixed(1)}px`;
+
+    if(state.gapMode !== 'fixed'){
+      const src = state.gapMode === 'leading'
+        ? `${state.gapK}L (${s.L}px × ${state.gapK})`
+        : `clamp(12, 0.02×${s.V}, 28)`;
+      $('q-colgap-auto-text').textContent = `${s.gap.toFixed(1)}px  [${src}]`;
+    }
+
+    $('v-rowh-badge').textContent = `= ${s.H.toFixed(1)}px`;
+    $('v-rowh-badge').className = 'agl-inline-badge ' + (s.rowLSync ? 'is-sync' : 'is-free');
+    $('v-rg-badge').textContent = `= ${s.RG.toFixed(1)}px`;
+    $('v-rg-badge').className = 'agl-inline-badge ' + (s.rowLSync ? 'is-sync' : 'is-free');
+
+    $('v-rowl-badge').textContent = `= ${s.rowLines.toFixed(2)}L` + (s.rowLSync ? (lang === 'en' ? ' (L-sync)' : ' (L同期)') : '');
+    $('v-rowl-badge').className = 'agl-inline-badge ' + (s.rowLSync ? 'is-sync' : 'is-free');
+    $('btn-row-snap-l').hidden = s.rowLSync;
+
+    $('v-rowr-badge').textContent = `H = ${s.H.toFixed(1)}px (${s.rowLines.toFixed(2)}L)`;
+    $('v-rowr-badge').className = 'agl-inline-badge ' + (s.rowLSync ? 'is-sync' : 'is-free');
 
     /* 状態バナー（原則5＋1） */
     const banner = $('status-banner');
@@ -1625,30 +1994,60 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
         : `版面幅 ${s.W.toFixed(0)}px に ${s.n}列・ガター ${s.gap}px は入りません（cw = ${s.cw.toFixed(1)}px）。`;
       rec.textContent = lang === 'en' ? 'Switch to Auto' : '自動計算に戻す';
       rec.hidden = false;
+    } else if(s.policyApplied === 'shrink-gap' || s.policyApplied === 'shrink-gap-zero'){
+      $('status-msg').textContent = lang === 'en'
+        ? `Narrow guard (shrink-gap): kept ${s.n} cols, reduced gutter ${s.gapReq}px → ${s.gap}px (cw = ${s.cw.toFixed(1)}px).`
+        : `狭小ガード（ガター縮小で維持）：${s.n}列を保ったまま列ガターを ${s.gapReq}px → ${s.gap}px に縮小（cw = ${s.cw.toFixed(1)}px）。`;
+      rec.textContent = lang === 'en' ? 'Switch to Auto' : '自動計算に戻す';
+      rec.hidden = false;
+    } else if(s.policyApplied === 'clamp-cols'){
+      $('status-msg').textContent = lang === 'en'
+        ? `Narrow guard (clamp-cols): kept gutter ${s.gap}px, clamped ${s.nReq} → ${s.n} cols (cw = ${s.cw.toFixed(1)}px).`
+        : `狭小ガード（安全クランプで列削減）：ガター ${s.gap}px を守り、${s.nReq}列 → ${s.n}列へ調整（cw = ${s.cw.toFixed(1)}px）。`;
+      rec.textContent = lang === 'en' ? 'Switch to Auto' : '自動計算に戻す';
+      rec.hidden = false;
+    } else if(s.fixedClamped){
+      $('status-msg').textContent = lang === 'en'
+        ? `Fixed module width (${state.fixedCw}px) exceeds Type Area (${s.W_avail.toFixed(1)}px); clamped to 1 col (${s.cw.toFixed(1)}px).`
+        : `指定モジュール幅（${state.fixedCw}px）が版面幅（${s.W_avail.toFixed(1)}px）を超えたため、1列（${s.cw.toFixed(1)}px）に収めたで。`;
+      rec.textContent = lang === 'en' ? 'Switch to Auto' : '自動計算に戻す';
+      rec.hidden = false;
     } else if(s.status === 'warn'){
       $('status-msg').textContent = lang === 'en'
-        ? `Module width is very narrow (${s.cw.toFixed(1)}px < 40px). Consider fewer columns or smaller gutter.`
-        : `モジュール幅がかなり細くなっています（${s.cw.toFixed(1)}px < 40px）。列数を減らすかガターを狭めて確認してな。`;
+        ? `Module width is below floor (${s.cw.toFixed(1)}px < ${CW_FLOOR}px). Consider fewer columns or a narrow-guard policy.`
+        : `モジュール幅が安全下限未満です（${s.cw.toFixed(1)}px < ${CW_FLOOR}px）。列数を減らすか「ガター縮小／列削減」を試してな。`;
       rec.textContent = lang === 'en' ? 'Switch to Auto' : '自動計算に戻す';
       rec.hidden = false;
     } else {
+      const modeText = lang === 'en'
+        ? (state.mode === 'auto' ? 'Auto Solved' : state.mode === 'manual' ? 'Manual Locked' : 'Fixed Width')
+        : (state.mode === 'auto' ? '自動計算 OK' : state.mode === 'manual' ? '手動列数 OK' : '横幅固定 OK');
       $('status-msg').textContent = lang === 'en'
-        ? `${state.mode === 'auto' ? 'Auto Solved' : 'Manual Locked'} · ${s.n} Columns × ${s.cw.toFixed(1)}px (Gutter ${s.gap}px preserved) · ${zoneLabel}`
-        : `${state.mode === 'auto' ? '自動計算 OK' : '手動固定 OK'} · ${s.n} 列 × ${s.cw.toFixed(1)}px（ガター ${s.gap}px 厳守） · ${zoneLabel}`;
+        ? `${modeText} · ${s.n} cols × (${s.cw.toFixed(1)}×${s.H.toFixed(1)}px) · gap ${s.gap}/${s.RG.toFixed(1)}px · ${zoneLabel}`
+        : `${modeText} · ${s.n}列 × (${s.cw.toFixed(1)}×${s.H.toFixed(1)}px) · 列Gap ${s.gap}px / 行Gap ${s.RG.toFixed(1)}px · ${zoneLabel}`;
       rec.hidden = true;
     }
 
     /* メトリクスカード */
     $('m-width').textContent = s.W.toFixed(1) + 'px';
-    $('m-width-sub').textContent = `V ${s.V}px − 2 × Margin ${s.margin.toFixed(1)}px`;
+    $('m-width-sub').textContent = state.mode === 'fixed-cw' && !s.fixedClamped
+      ? `avail ${s.W_avail.toFixed(1)}px (used ${s.W.toFixed(1)}px)`
+      : `V ${s.V}px − 2 × Margin ${s.margin.toFixed(1)}px`;
     $('m-cols').textContent = String(s.n);
     $('m-cols-sub').textContent = state.mode === 'auto'
       ? `raw ${s.nRaw.toFixed(2)} → ${state.harmony}`
-      : (lang === 'en' ? 'Manual integer (1–12)' : '手動整数（1〜12）');
-    $('m-cw').textContent = s.status === 'error' ? 'N/A' : s.cw.toFixed(1) + 'px';
-    $('m-cw-sub').textContent = `gap ${s.gap}px · L ${s.L}px`;
+      : state.mode === 'fixed-cw'
+        ? (lang === 'en' ? `auto fit (raw ${s.nRaw.toFixed(2)})` : `幅から算出（raw ${s.nRaw.toFixed(2)}）`)
+        : (s.policyApplied === 'clamp-cols'
+            ? (lang === 'en' ? `clamped from ${s.nReq}` : `要求 ${s.nReq}列 → 安全制限`)
+            : (lang === 'en' ? 'Manual integer (1–12)' : '手動整数（1〜12）'));
+    $('m-cw').textContent = s.status === 'error' ? 'N/A' : `${s.cw.toFixed(1)} × ${s.H.toFixed(1)}px`;
+    $('m-cw-sub').textContent = lang === 'en'
+      ? `ColGap ${s.gap}px · RowGap ${s.RG.toFixed(1)}px${s.rowLSync ? ' · L-sync' : ''}`
+      : `列Gap ${s.gap}px · 行Gap ${s.RG.toFixed(1)}px${s.rowLSync ? ' · L同期' : ''}`;
     $('m-zone').textContent = s.zoneMode;
     $('m-zone-sub').textContent = zoneLabel;
+    $('placement-badge').textContent = `DC#024: ${s.placementBucket}`;
 
     /* ステージ構築 */
     const device = $('stage-device');
@@ -1659,9 +2058,6 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     device.style.width = s.V + 'px';
     canvas.dataset.view = state.view;
     $('stage-device-label').textContent = `V = ${s.V}px${state.squeeze ? ' (panel −360px)' : ''}`;
-    $('stage-grid-label').textContent = s.status === 'error'
-      ? 'OVERFLOW'
-      : `${s.n} cols · cw ${s.cw.toFixed(1)}px · gap ${s.gap}px · X${state.subX}/Y${state.subY}`;
 
     const sideMargin = (s.V - s.W) / 2;
     $('margin-left').style.width = Math.max(0, sideMargin) + 'px';
@@ -1669,6 +2065,8 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
 
     typeArea.style.width = s.W + 'px';
     typeArea.style.setProperty('--agl-L', s.L + 'px');
+    typeArea.style.setProperty('--agl-RG', s.RG + 'px');
+    typeArea.style.setProperty('--agl-H', s.H + 'px');
     typeArea.style.setProperty('--agl-measure', state.measureEm + 'em');
 
     if(s.status !== 'error'){
@@ -1711,15 +2109,17 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
       $('tag-rail').textContent = `RAIL ${rangeText(s.rail)}${s.rail.inline ? ' · STACK' : ''}`;
       $('tag-prose').textContent = `PROSE ${rangeText(s.prose)} · ${state.measureEm}em`;
       $('tag-notes').textContent = `NOTES ${rangeText(s.notes)}`;
-      $('figure-art').textContent = `${s.n} COLS × ${s.cw.toFixed(1)}PX · GAP ${s.gap}PX`;
+      $('figure-art').textContent = `${s.n} COLS × ${s.cw.toFixed(1)}×${s.H.toFixed(1)}PX · GAP ${s.gap}/${s.RG.toFixed(1)}PX`;
     }
 
     /* 実高さに合わせて AtlasGrid SVG を描画 */
     const realHeight = Math.max(640, typeArea.scrollHeight + 16);
     canvas.style.minHeight = realHeight + 'px';
     const host = $('atlas-svg-host');
+    let rowsCount = s.rowsCount;
     if(s.status === 'error'){
       host.innerHTML = '';
+      rowsCount = 0;
     } else {
       const g = AtlasGrid.layout({
         left: sideMargin,
@@ -1729,10 +2129,11 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
         n: s.n,
         gap: s.gap,
         L: s.L,
-        rowLines: 8,
-        gapLines: 1
+        rowLines: s.rowLines,
+        gapLines: s.rowGapLines
       });
       if(g){
+        rowsCount = AtlasGrid.rows(g).length;
         const subX = AtlasGrid.density(g, state.subX, 1, false).hidden ? 1 : state.subX;
         host.innerHTML = AtlasGrid.svg(g, {
           module: state.layers.module,
@@ -1746,6 +2147,10 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
         }, { width: s.V, height: realHeight, d: window.devicePixelRatio || 1, opacity: 0.92 });
       }
     }
+
+    $('stage-grid-label').textContent = s.status === 'error'
+      ? 'OVERFLOW'
+      : `${s.n} cols × ${rowsCount} rows · mod ${s.cw.toFixed(1)}×${s.H.toFixed(1)}px · gap ${s.gap}/${s.RG.toFixed(1)}px · X${state.subX}/Y${state.subY}`;
 
     /* ステージの縮小フィット（狭い画面でも横はみ出しゼロ） */
     const vp = $('stage-viewport');
@@ -1767,37 +2172,72 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
         viewportWidth: d.w,
         mode: state.mode,
         manualCols: state.manualCols,
+        fixedCw: state.fixedCw,
+        overflowPolicy: state.overflowPolicy,
         cwMin: state.cwMin,
         harmony: state.harmony,
         gapMode: state.gapMode,
         gap: state.gap,
         gapK: state.gapK,
         L: state.L,
+        rowMode: state.rowMode,
+        rowLines: state.rowLines,
+        rowGapLines: state.rowGapLines,
+        rowHeightPx: state.rowHeightPx,
+        rowGapPx: state.rowGapPx,
+        rowRatio: state.rowRatio,
+        rowSnapL: state.rowSnapL,
         measureEm: state.measureEm
       });
       const active = Math.abs(d.w - s.V) < 4;
-      const cwStr = r.status === 'error' ? 'ERROR' : r.cw.toFixed(1) + 'px';
+      const modStr = r.status === 'error' ? 'ERROR' : `${r.cw.toFixed(1)}×${r.H.toFixed(0)}`;
+      const shortZone = lang === 'en'
+        ? ({ '3-zone': '3-Zone', '2-zone': '2-Zone', 'centered': 'Center', 'stack': 'Stack' }[r.zoneMode] || r.zoneMode)
+        : ({ '3-zone': '3ゾーン', '2-zone': '2ゾーン', 'centered': '中央寄せ', 'stack': '1列積み' }[r.zoneMode] || r.zoneMode);
       return `<tr data-jump="${d.w}" class="${active ? 'is-active' : ''}">
         <td>${lang === 'en' ? d.en : d.ja}</td>
         <td class="num">${d.w}px</td>
-        <td class="num">${r.W.toFixed(1)}px</td>
+        <td class="num">${r.W.toFixed(0)}px</td>
         <td class="num">${r.n}</td>
-        <td class="num">${cwStr}</td>
-        <td class="num">${r.spanBody} / ${r.n}</td>
-        <td>${I18N[lang].zoneNames[r.zoneMode] || r.zoneMode}</td>
+        <td class="num">${modStr}</td>
+        <td class="num">${r.spanBody}/${r.n}</td>
+        <td>${shortZone}</td>
+        <td><span class="agl-bucket-pill">${r.placementBucket}</span></td>
       </tr>`;
     }).join('');
 
-    /* リアルタイム計算式トレース */
+    /* リアルタイム計算式トレース（2D＋DC#024） */
+    const gapDesc = state.gapMode === 'leading'
+      ? `${s.L} × ${state.gapK} = ${s.gapReq}px`
+      : state.gapMode === 'fluid'
+        ? `clamp(12, 0.02 × ${s.V}, 28) = ${s.gapReq}px`
+        : `${s.gapReq}px (fixed)`;
+    const gapFinal = s.gap !== s.gapReq ? `${gapDesc} → ${s.gap}px (policy: ${s.policyApplied})` : gapDesc;
+
+    const colLine = state.mode === 'auto'
+      ? `4. Columns    n   = snap_${state.harmony}(floor((${s.W_avail.toFixed(1)} + ${s.gap}) / (${s.cwMin} + ${s.gap}))) = snap(${Math.floor(s.nRaw)}) → ${s.n}`
+      : state.mode === 'fixed-cw'
+        ? `4. Columns    n   = ${s.fixedClamped ? `1 (clamped; fixedCw ${state.fixedCw}px > W_avail)` : `floor((${s.W_avail.toFixed(1)} + ${s.gap}) / (${state.fixedCw} + ${s.gap})) = ${s.n}`}`
+        : `4. Columns    n   = ${s.n}${s.policyApplied === 'clamp-cols' ? ` (clamped from ${s.nReq})` : ` (manual integer; policy: ${state.overflowPolicy})`}`;
+
+    const rowHDesc = state.rowMode === 'leading'
+      ? `${s.rowLines} × L(${s.L}) = ${s.H.toFixed(1)}px`
+      : state.rowMode === 'ratio'
+        ? `${s.cw.toFixed(1)} × ratio(${RATIO_LABEL[String(state.rowRatio)] || state.rowRatio})${state.rowSnapL ? ' [snapped L]' : ''} = ${s.H.toFixed(1)}px (${s.rowLines.toFixed(2)}L)`
+        : `${s.H.toFixed(1)}px (fixed px = ${s.rowLines.toFixed(2)}L)`;
+    const rowGDesc = state.rowMode === 'leading'
+      ? `${s.rowGapLines} × L(${s.L}) = ${s.RG.toFixed(1)}px`
+      : `${s.RG.toFixed(1)}px (fixed px = ${s.rowGapLines.toFixed(2)}L)`;
+
     const lines = [
-      `1. Margin    M  = clamp(${s.V} × 0.04, 16, 48) = ${s.margin.toFixed(1)}px`,
-      `2. Type Area W  = min(1200, ${s.V} − 2 × ${s.margin.toFixed(1)}) = ${s.W.toFixed(1)}px`,
-      `3. Gutter   gap = ${state.gapMode === 'leading' ? `${s.L} × ${state.gapK} = ${s.gap}px` : `${s.gap}px (fixed)`}`,
-      state.mode === 'auto'
-        ? `4. Columns   n  = snap_${state.harmony}(floor((${s.W.toFixed(1)} + ${s.gap}) / (${s.cwMin} + ${s.gap}))) = snap(${Math.floor(s.nRaw)}) → ${s.n}`
-        : `4. Columns   n  = ${s.n} (manual integer)`,
-      `5. Module    cw = (${s.W.toFixed(1)} − (${s.n} − 1) × ${s.gap}) / ${s.n} = ${s.cw.toFixed(2)}px`,
-      `6. Body Span    = min(${s.n}, ceil((${s.targetBodyPx} + ${s.gap} − 4) / (${s.cw.toFixed(1)} + ${s.gap}))) = ${s.spanBody} cols (free = ${s.freeCols} → ${s.zoneMode})`
+      `1. Margin     M   = clamp(${s.V} × 0.04, 16, 48) = ${s.margin.toFixed(1)}px`,
+      `2. Type Area  W   = ${s.W.toFixed(1)}px (avail ${s.W_avail.toFixed(1)}px · DC#024 bucket: ${s.placementBucket})`,
+      `3. Col Gutter gap = ${gapFinal}`,
+      colLine,
+      `5. Module W   cw  = (${s.W.toFixed(1)} − (${s.n} − 1) × ${s.gap}) / ${s.n} = ${s.cw.toFixed(2)}px`,
+      `6. Row Height H   = ${rowHDesc}${s.rowLSync ? ' [L-sync]' : ''}`,
+      `7. Row Gutter RG  = ${rowGDesc}`,
+      `8. Body Span      = min(${s.n}, ceil((${s.targetBodyPx} + ${s.gap} − 4) / (${s.cw.toFixed(1)} + ${s.gap}))) = ${s.spanBody} cols (free = ${s.freeCols} → ${s.zoneMode})`
     ];
     $('formula-out').textContent = lines.join('\n');
   }
@@ -1849,7 +2289,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
     update();
   };
   $('width-num').onchange = e => {
-    const v = clamp(Math.round(Number(e.target.value) || 1180), 320, 1600);
+    const v = clamp(Math.round(numOr(e.target.value, 1180)), 320, 1600);
     state.preset = 'custom';
     state.width = v;
     update();
@@ -1858,20 +2298,77 @@ if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
   $('panel-squeeze').onclick = () => { state.squeeze = !state.squeeze; update(); };
   $('toggle-fit').onclick = () => { state.fit = !state.fit; update(); };
 
+  /* 横・Column イベント */
   $('quick-mode').onchange = () => { state.mode = $('quick-mode').dataset.value; update(); };
+  $('q-overflow-policy').onchange = () => { state.overflowPolicy = $('q-overflow-policy').dataset.value; update(); };
+
+  $('q-cwmin').oninput = e => { state.cwMin = Number(e.target.value); update(); };
+  $('q-cwmin-num').onchange = e => { state.cwMin = clamp(Math.round(numOr(e.target.value, 135)), 40, 600); update(); };
+
   $('col-minus').onclick = () => { state.manualCols = clamp(state.manualCols - 1, 1, 12); update(); };
   $('col-plus').onclick = () => { state.manualCols = clamp(state.manualCols + 1, 1, 12); update(); };
   $('manual-cols-num').onchange = e => {
-    state.manualCols = clamp(Math.round(Number(e.target.value) || 1), 1, 12);
+    state.manualCols = clamp(Math.round(numOr(e.target.value, 1)), 1, 12);
+    update();
+  };
+
+  $('q-fixedcw').oninput = e => { state.fixedCw = Number(e.target.value); update(); };
+  $('q-fixedcw-num').onchange = e => { state.fixedCw = clamp(Math.round(numOr(e.target.value, 160)), 40, 1200); update(); };
+
+  $('q-colgap').oninput = e => { state.gap = numOr(e.target.value, 24); update(); };
+  $('q-colgap-num').onchange = e => { state.gap = clamp(numOr(e.target.value, 24), 0, 120); update(); };
+  $('btn-gap-to-fixed').onclick = () => {
+    const cur = solveAdaptiveGrid({
+      viewportWidth: effectiveWidth(),
+      mode: state.mode, manualCols: state.manualCols, fixedCw: state.fixedCw,
+      overflowPolicy: state.overflowPolicy, cwMin: state.cwMin, harmony: state.harmony,
+      gapMode: state.gapMode, gap: state.gap, gapK: state.gapK, L: state.L
+    });
+    state.gap = Math.round(cur.gapReq);
+    state.gapMode = 'fixed';
+    update();
+  };
+
+  /* 縦・Row イベント */
+  $('row-mode').onchange = () => { state.rowMode = $('row-mode').dataset.value; update(); };
+  $('q-rowlines').oninput = e => { state.rowLines = numOr(e.target.value, 8); update(); };
+  $('q-rowlines-num').onchange = e => { state.rowLines = clamp(numOr(e.target.value, 8), 1, 24); update(); };
+
+  $('q-rowh').oninput = e => { state.rowHeightPx = numOr(e.target.value, 224); update(); };
+  $('q-rowh-num').onchange = e => { state.rowHeightPx = clamp(numOr(e.target.value, 224), 24, 800); update(); };
+
+  $('row-ratio-opts').onchange = () => { state.rowRatio = $('row-ratio-opts').dataset.value; update(); };
+  $('row-snap-l').onclick = () => { state.rowSnapL = !state.rowSnapL; update(); };
+
+  $('q-rowgapl').oninput = e => { state.rowGapLines = numOr(e.target.value, 1); update(); };
+  $('q-rowgapl-num').onchange = e => { state.rowGapLines = clamp(numOr(e.target.value, 1), 0, 8); update(); };
+
+  $('q-rowgappx').oninput = e => { state.rowGapPx = numOr(e.target.value, 28); update(); };
+  $('q-rowgappx-num').onchange = e => { state.rowGapPx = clamp(numOr(e.target.value, 28), 0, 160); update(); };
+
+  $('btn-rg-match-cg').onclick = () => {
+    const cur = solveAdaptiveGrid({
+      viewportWidth: effectiveWidth(),
+      mode: state.mode, manualCols: state.manualCols, fixedCw: state.fixedCw,
+      overflowPolicy: state.overflowPolicy, cwMin: state.cwMin, harmony: state.harmony,
+      gapMode: state.gapMode, gap: state.gap, gapK: state.gapK, L: state.L
+    });
+    state.rowGapPx = Math.round(cur.gap);
+    update();
+  };
+
+  $('btn-row-snap-l').onclick = () => {
+    const L = Math.max(16, numOr(state.L, 28));
+    state.rowHeightPx = Math.max(L, Math.round(numOr(state.rowHeightPx, 224) / L) * L);
+    state.rowGapPx = Math.round(numOr(state.rowGapPx, 28) / L) * L;
     update();
   };
 
   $('status-recover').onclick = () => { state.mode = 'auto'; update(); };
 
-  $('p-cwmin').oninput = e => { state.cwMin = Number(e.target.value); update(); };
+  /* 調整パネル内イベント */
   $('p-harmony').onchange = () => { state.harmony = $('p-harmony').dataset.value; update(); };
   $('p-gapmode').onchange = () => { state.gapMode = $('p-gapmode').dataset.value; update(); };
-  $('p-gap').oninput = e => { state.gap = Number(e.target.value); update(); };
   $('p-gapk').onchange = () => { state.gapK = Number($('p-gapk').dataset.value); update(); };
   $('p-leading').oninput = e => { state.L = Number(e.target.value); update(); };
   $('p-measure').onchange = () => { state.measureEm = Number($('p-measure').dataset.value); update(); };
