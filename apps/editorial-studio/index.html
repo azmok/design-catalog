@@ -1338,6 +1338,7 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
       &lt;/details&gt;
       &lt;details class=&quot;grp&quot; open id=&quot;at-meas&quot;&gt;&lt;summary&gt;Measure&lt;/summary&gt;
         &lt;p class=&quot;msg&quot; id=&quot;at-sum&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+        &lt;div id=&quot;gd-old&quot; hidden&gt;&lt;p class=&quot;msg&quot;&gt;前の版で保存した設定のまま。新しい既定は、記事の題・リード・入れ子の段落まで全部の行を揃え、横罫線を見せる。記事の位置が少し動く。「元に戻す」で戻せる。&lt;/p&gt;&lt;button class=&quot;sb pri&quot; id=&quot;gd-new&quot;&gt;新しい既定にする&lt;/button&gt;&lt;/div&gt;
         &lt;div class=&quot;at-wrap&quot;&gt;&lt;table id=&quot;at-tab&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Role&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Lines&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;On L&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Worst Y&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;On Column&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
         &lt;p class=&quot;msg&quot; id=&quot;at-placed&quot;&gt;&lt;/p&gt;
         &lt;dl id=&quot;at-sel&quot; aria-label=&quot;Selected element&quot;&gt;&lt;/dl&gt;
@@ -1349,7 +1350,6 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
         &lt;p id=&quot;rh-report&quot; class=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
       &lt;/details&gt;
       &lt;details class=&quot;grp&quot; open&gt;&lt;summary&gt;位置を揃える / Snap&lt;/summary&gt;
-        &lt;div id=&quot;gd-old&quot; hidden&gt;&lt;p class=&quot;msg&quot;&gt;前の版で保存した設定のまま。新しい既定は、記事の題・リード・入れ子の段落まで全部の行を揃え、横罫線を見せる。&lt;/p&gt;&lt;button class=&quot;sb pri&quot; id=&quot;gd-new&quot;&gt;新しい既定にする&lt;/button&gt;&lt;/div&gt;
         &lt;div class=&quot;al-row&quot;&gt;&lt;b id=&quot;gd-top-l&quot;&gt;ブロック上端を揃える&lt;/b&gt;&lt;button class=&quot;sb&quot; id=&quot;rh-section&quot; aria-labelledby=&quot;gd-top-l rh-section&quot;&gt;&lt;/button&gt;&lt;/div&gt;
         &lt;div class=&quot;al-row&quot;&gt;&lt;b&gt;揃える単位&lt;/b&gt;&lt;div class=&quot;sg&quot; id=&quot;gd-unit&quot; role=&quot;group&quot; aria-label=&quot;揃える単位&quot;&gt;&lt;button data-v=&quot;line&quot;&gt;1行&lt;/button&gt;&lt;button data-v=&quot;step&quot;&gt;1B&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
         &lt;p class=&quot;msg&quot; id=&quot;gd-unit-i&quot;&gt;&lt;/p&gt;
@@ -2251,7 +2251,7 @@ const isHex=h=&gt;/^#[0-9a-f]{6}$/i.test(h);
 const editable=t=&gt;t&amp;&amp;(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));
 let PGI=0;
 const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,cdiv:4,base:true,rows:false,B:14,off:0,L:12,g:4,a:15,snap:true,bl:true,blP:true,blH:true,unit:'line',band:true,to:'text',fit:'all',os:false,oe:false,lv:{h1:true,h2:true,h3:true,h4:true,h5:true,h6:true},eg:{p:'base',h1:'base',h2:'base',h3:'base',h4:'base',h5:'base',h6:'base'},v:3,mod:'page',ov:{}},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
-DEF.pg.at={style:'blue',mod:true,cg:false,rg:false,sub:true,ry:true,text:true,y:8,rows:8,gap:1,thru:true,six:false,a:100,small:false,sx:true,sy:true};   /* 線の見え方だけの設定。読むページ用の Swiss Default に混ざらないよう、上の1行とは分けて足す */
+DEF.pg.at={v:2,style:'atlas',mod:true,cg:false,rg:false,sub:true,ry:true,text:true,y:8,rows:8,gap:1,thru:true,six:false,a:100,small:false,sx:true,sy:true};   /* 線の見え方だけの設定。読むページ用の Swiss Default に混ざらないよう、上の1行とは分けて足す */
 /* 記事の種類にかかわらず Roboto Mono＋Zen を既定にする（あずま 2026-12-27・#008）。なくした書体（jetbrains-zen・journal・zen）で保存した分は、開くときに faceNow で読み替える。Noto は維持。 */
 DEF.lay.face=AE_CFG.typeface==='original'?'original':'roboto-zen';
 const faceNow=f=&gt;window.MixedType.tokens.legacyFaces[f]||f;
@@ -2613,12 +2613,14 @@ const OLD_PG={bl:false,blP:true,blH:true,mod:'page',unit:'step',band:false,to:'b
 const OLD_LV={h1:false,h2:true,h3:true,h4:true,h5:true,h6:true};   /* 前の版は記事の題を対象にしていなかった */
 const PG_ONE={mod:['page','section'],unit:['line','step'],to:['text','box'],fit:['all','first']};
 const readLv=(o,old)=&gt;Object.fromEntries(LEVELS.map(k=&gt;[k,typeof o?.[k]==='boolean'?o[k]:(old?OLD_LV:DEF.pg.lv)[k]]));
-/* Atlas のガイドの設定。表示とドラッグの吸着だけで、配置の計算には使わない。at の無い保存は、前と同じ青いガイドで開く */
+/* Atlas のガイドの設定。表示とドラッグの吸着だけで、配置の計算には使わない。最初は Atlas（あずま 2027-01-02）。v の無い保存は Blue が既定だった頃の物なので Atlas に上げる。線を全部隠していた人には出さない。v:2 で選んだ Blue はそのまま */
 const AT_N={y:[1,4,8,12],style:['blue','atlas']},AT_R={rows:[1,24],gap:[0,8],a:[10,100]};
 const readAt=o=&gt;Object.fromEntries(Object.entries(DEF.pg.at).map(([k,d])=&gt;{const v=o?.[k];return [k,typeof v===typeof d&amp;&amp;(AT_N[k]?AT_N[k].includes(v):AT_R[k]?Number.isFinite(v)&amp;&amp;v&gt;=AT_R[k][0]&amp;&amp;v&lt;=AT_R[k][1]:true)?AT_R[k]?Math.round(v):v:d]}));
+const upAt=p=&gt;{const a=readAt(p.at);if(p.at?.v===2||p.at?.style==='atlas')return {...a,v:2};
+  return {...a,v:2,style:'atlas',...([p.base,p.cols,p.rows].every(v=&gt;v===false)?{mod:false,cg:false,rg:false,sub:false,ry:false,text:false,six:false}:{})}};
 const readEg=o=&gt;Object.fromEntries(['p',...LEVELS].map(k=&gt;[k,Object.hasOwn(EDGES,o?.[k])?o[k]:'base']));
 /* 「新しい既定にする」：全部の行を揃え、横罫線を見せる。行の高さ・余白・個別の設定・濃さは変えない */
-function pgDefaults(){const d=S.lay.rhythm.div;for(const k of ['base','snap','bl','blP','blH','unit','band','to','fit','lv','eg','os','oe','v'])S.pg[k]=clone(DEF.pg[k]);if(S.lay.rhythm.mode==='auto'&amp;&amp;!wholeLines(S.pg.L,S.pg.g,d))Object.assign(S.pg,{L:3*d,g:d})}
+function pgDefaults(){const d=S.lay.rhythm.div;for(const k of ['base','snap','bl','blP','blH','unit','band','to','fit','lv','eg','os','oe','v'])S.pg[k]=clone(DEF.pg[k]);if(S.lay.rhythm.mode==='auto'&amp;&amp;!wholeLines(S.pg.L,S.pg.g,d))Object.assign(S.pg,{L:3*d,g:d});if(atOn())S.pg.at={...S.pg.at,text:true}}
 /* 前回の画面の状態だけは、1行ごとの揃えに上げる（あずま 2026-12-28）。吸着を切っていた・間隔を固定していた人はそのまま */
 function upgradePg(p){
   if(!p||p.v||!S.pg.snap||S.lay.rhythm.mode!=='auto')return;
@@ -2631,7 +2633,7 @@ function readPg(p){
   for(const k of Object.keys(DEF.pg))if(k==='ov')S.pg.ov=cleanOv(p.ov);
     else if(k==='v')S.pg.v=p.v&gt;=3?3:2;
     else if(k==='cdiv')S.pg.cdiv=[1,2,4,8,12].includes(p.cdiv)?p.cdiv:DEF.pg.cdiv;   /* 12 は 2027-01-01 から。前の版で開くと 4 になる */
-    else if(k==='at')S.pg.at=readAt(p.at);
+    else if(k==='at')S.pg.at=upAt(p);
     else if(k==='lv')S.pg.lv=readLv(p.lv,!(p.v&gt;=3));
     else if(k==='eg')S.pg.eg=readEg(p.eg);
     else if(typeof p[k]===typeof DEF.pg[k]&amp;&amp;(!PG_ONE[k]||PG_ONE[k].includes(p[k])))S.pg[k]=p[k];

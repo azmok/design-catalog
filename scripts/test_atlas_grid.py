@@ -43,7 +43,7 @@ results = {}
 
 
 def start(browser, app, w=1440, h=900, post=None, atlas=True, **k):
-    a = App(browser, app, w=w, h=h, post=post, **k)
+    a = App(browser, app, w=w, h=h, post=post, guides=None, **k)
     if not post:
         a.still()
     if atlas:
@@ -275,18 +275,35 @@ def saved(browser, app):
     eq(a.js('s=>ArticleEditor.importState(s).errors', json.loads(json.dumps(full))), [])
     a.settle(400)
     eq(a.js('()=>(p=>[p.cdiv,p.at])(ArticleEditor.state().pageGrid)'), want, 'JSON の読み込み')
-    # 前の版：at が無い。X はそのまま、見た目は Blue。壊れた値は既定に戻す
+    # 前の版：at が無い・v が無い。X はそのまま、見た目は Atlas（あずま 2027-01-02）。壊れた値は既定に戻す
     old = json.loads(json.dumps(full))
     at = old['pageGrid'].pop('at')
     for k in (1, 2, 4, 8):
         old['pageGrid']['cdiv'] = k
         a.js('s=>ArticleEditor.importState(s)', old)
         a.settle()
-        eq(a.js('()=>(p=>[p.cdiv,p.at.style,p.at.y,p.at.rows])(ArticleEditor.state().pageGrid)'), [k, 'blue', 8, 8], f'前の版 X{k}')
+        eq(a.js('()=>(p=>[p.cdiv,p.at.style,p.at.y,p.at.rows])(ArticleEditor.state().pageGrid)'), [k, 'atlas', 8, 8], f'前の版 X{k}')
     old['pageGrid'].update(cdiv=5, at=dict(at, style='zz', y=7, rows=999, gap=-1, mod='x'))
     a.js('s=>ArticleEditor.importState(s)', old)
     a.settle()
-    eq(a.js('()=>(p=>[p.cdiv,p.at.style,p.at.y,p.at.rows,p.at.gap,p.at.mod])(ArticleEditor.state().pageGrid)'), [4, 'blue', 8, 8, 1, True], '壊れた値')
+    eq(a.js('()=>(p=>[p.cdiv,p.at.style,p.at.y,p.at.rows,p.at.gap,p.at.mod])(ArticleEditor.state().pageGrid)'), [4, 'atlas', 8, 8, 1, True], '壊れた値')
+    # Blue が既定だった頃の保存は Atlas に上げる。線を全部隠していた人には出さない。いまの版で選んだ Blue はそのまま
+    read = '()=>(p=>[p.at.style,p.at.mod||p.at.sub||p.at.ry||p.at.text,document.querySelectorAll("#pg [data-layer]").length>0])(ArticleEditor.state().pageGrid)'
+    for guide, mark, want in ((dict(base=True), {}, ['atlas', True, True]), (dict(base=False, cols=False, rows=False), {}, ['atlas', False, False]), (dict(base=True), dict(v=2), ['blue', True, False])):
+        old['pageGrid'] = dict(full['pageGrid'], **guide, at=dict({k: v for k, v in full['pageGrid']['at'].items() if k != 'v'}, style='blue', **mark))
+        a.js('s=>ArticleEditor.importState(s)', old)
+        a.settle(400)
+        eq(a.js(read), want, f'青の保存 {guide} {mark}')
+    # 前の揃え方（v2）の保存：Measure の中のボタンで、全部の行の揃えに変わる。勝手には変えない
+    old['pageGrid'] = dict(full['pageGrid'], v=2, unit='step', fit='first', bl=False, band=False, B=7)
+    a.js('s=>ArticleEditor.importState(s)', old)
+    a.settle(500)
+    tab(a)
+    few = a.js(SUM)['onBaseline']
+    assert a.js("()=>!document.getElementById('gd-old').hidden&&!!document.getElementById('gd-old').closest('#at-meas')")
+    click(a, '#gd-new')
+    a.settle(600)
+    assert a.js(SUM)['onBaseline'] > few and a.js("()=>document.getElementById('gd-old').hidden"), few
     a.close()
 
 
@@ -344,7 +361,7 @@ def before(browser, app):
             for r in (Path(BASE), root):
                 T.ROOT = r
                 try:
-                    a = App(browser, app, w=w, h=h, post=post)
+                    a = App(browser, app, w=w, h=h, post=post, guides=None)
                     a.still()
                     got.append((geo(a), a.js('()=>ArticleEditor.css()'), a.js("()=>document.getElementById('pg').innerHTML")))
                     a.close()
