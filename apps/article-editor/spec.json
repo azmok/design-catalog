@@ -43,6 +43,7 @@
     },
     "section_snap": "header・main・section・footer と本文の h2・h3 の頭を現在のグリッド線に吸着（スクリプト）",
     "all_parts_snap": "目次・注・表・数式・コード・リスト・引用・見本帳・フォーム・フッターまで、行送りと余白と箱の高さを 1B の倍数にし、1行目の基準線を横罫線へ。新しい既定（v3・全部の行）のときだけ",
+    "tracks": "pageGrid.tr（phone・tablet・desktop ごと。n 列の数・G ガター・W 記事の幅・h/hL 行の高さ・rg/rgL 行のガター）。横は記事も動き、書き出しにも入る。縦は線だけ。無い幅は既定",
     "guides": "pageGrid.at（style blue|atlas・層の表示・y・rows・gap・sx・sy ほか）と cdiv（1・2・4・8・12）。見え方だけで、記事は動かない。計算は plugins/atlas-grid",
     "measure": "全部の行の基準線を、版面の上端＋kL と比べる。許す差 0.1px。1B の線に乗っているだけの行は off に数える。X の目標は未定（合否にしない）",
     "baseline_snap": "本文・見出しの1行目の基準線を、本文の1行ごとの線に吸着。既定オン。章の見出し h2 は箱の上端を段の帯（3行＋1行）の上端へ。要素ごとに 継承・オン・オフ（#017）"

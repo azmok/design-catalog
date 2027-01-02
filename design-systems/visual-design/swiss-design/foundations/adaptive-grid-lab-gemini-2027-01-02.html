@@ -1,0 +1,1927 @@
+<!doctype html>
+<html lang="ja" data-palette="mono-bleu" data-neu="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adaptive Swiss Grid Lab — 幅ベース統一アルゴリズム検証デモ</title>
+<meta name="swiss:palette" content="mono-bleu グリッド検証ツールなので、色の干渉が少ない静かな青">
+<script>try{const t=localStorage.getItem('agl-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;const p=localStorage.getItem('agl-palette');if(p)document.documentElement.dataset.palette=p;const l=localStorage.getItem('agl-lang');if(l==='en'||l==='ja')document.documentElement.lang=l}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style data-plugin="neu">/*<plugin:neu>*/
+/* ニューモーフィズムの正本（クラやん 2026-12-23、2026-12-27 に部品 neu-kit へ移した）。build_apps.py が、各アプリの <style data-plugin="neu"> と見本に入れる。
+   決まり（あずま 2026-12-23）：出っ張り＝押せる。へこみ＝オン・選択中・押している間。平ら＝押せない（無効・飾り）。入力欄＝へこみ＋少し暗い底（色と短い線は付けない。あずま 2026-12-27）。
+   影の明暗差は 3:1 に届かないので、オンは「へこみ＋アクセント色＋下の短い線」の3つで示す（線と地の明暗差はライト 5.4・ダーク 6.9）。
+   使い方：ボタン background:var(--neu-bg);box-shadow:var(--neu-up-s)／オン background:var(--neu-on);color:var(--neu-acc);box-shadow:var(--neu-in) */
+:root{--neu-bg:#E7EAF0;--neu-hi:#FFFFFF;--neu-lo:#B4BBC9;--neu-ink:#2F3746;--neu-mute:#5D667A;--neu-acc:#4650C4;--neu-edge:#FFFFFF;--neu-drop:0 12px 28px -6px rgba(38,46,66,.30),0 3px 8px rgba(38,46,66,.14);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D667A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-theme=dark]{--neu-bg:#2A2D34;--neu-hi:#3D424C;--neu-lo:#131518;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF;--neu-edge:#41464F;--neu-drop:0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* data-theme の無いページは、端末の設定に合わせる */
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--neu-bg:#2A2D34;--neu-hi:#3D424C;--neu-lo:#131518;--neu-ink:#E4E7ED;--neu-mute:#A0A7B3;--neu-acc:#AAB2FF;--neu-edge:#41464F;--neu-drop:0 14px 30px -6px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4);--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A0A7B3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+/* --neu-up は記事や絵の上に浮く大きな面。外に白い光を出すと濃い絵の上できついので、縁の内側に光、外は影だけ */
+:root{--neu-up:inset 1.5px 1.5px 2px var(--neu-edge),inset -1.5px -1.5px 2px var(--neu-lo),var(--neu-drop);--neu-up-s:2px 2px 5px var(--neu-lo),-2px -2px 5px var(--neu-hi);--neu-up-h:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 2px 2px 5px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);--neu-on:linear-gradient(var(--neu-acc),var(--neu-acc)) 50% calc(100% - 3px)/14px 2px no-repeat var(--neu-bg);--neu-well:color-mix(in srgb,var(--neu-lo) 24%,var(--neu-bg));--neu-well-in:inset 3px 3px 7px var(--neu-lo),inset -2px -2px 5px var(--neu-hi);--neu-line:inset 0 -1.5px 0 var(--neu-mute);--neu-line-f:inset 0 -2px 0 var(--neu-acc)}
+
+/*</plugin:neu>*/</style>
+<style data-plugin="neu-palettes">/*<plugin:neu-palettes>*/
+/* 生成物：plugins/neu-kit/palette.py（scripts/build_apps.py が流す）。手で直さない。正本は plugins/color-kit/swiss/style.json の chosen。
+   使い方：<html data-palette="riso-federal">。書かなければ、Studio と同じ中立の色（neu.css） */
+/* Riso Federal（Noe Shiftica のサイトの配色・決定） */
+:root[data-palette=riso-federal]{--neu-pop:#F15060;--neu-paper:#F4F1EA;--neu-text:#2F4472;--neu-paper-d:#1B1F27;--neu-text-d:#EDEBE5;--neu-bg:#EDE9E0;--neu-hi:#FFFFFF;--neu-lo:#BFBAAE;--neu-ink:#2F4472;--neu-mute:#556078;--neu-acc:#C6213E;--neu-edge:#FFFFFF;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23556078' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-palette=riso-federal][data-theme=dark]{--neu-bg:#282D36;--neu-hi:#3C414C;--neu-lo:#12151B;--neu-ink:#EAE6DD;--neu-mute:#9BA2AE;--neu-acc:#FE747C;--neu-edge:#404550;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239BA2AE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-palette=riso-federal]:not([data-theme]){--neu-bg:#282D36;--neu-hi:#3C414C;--neu-lo:#12151B;--neu-ink:#EAE6DD;--neu-mute:#9BA2AE;--neu-acc:#FE747C;--neu-edge:#404550;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239BA2AE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+/* Teal Fluoro（保存） */
+:root[data-palette=teal-fluoro]{--neu-pop:#FF48B0;--neu-paper:#F3F1EC;--neu-text:#004F54;--neu-paper-d:#162222;--neu-text-d:#EDEBE5;--neu-bg:#ECE9E3;--neu-hi:#FFFFFF;--neu-lo:#BEBAB2;--neu-ink:#004F54;--neu-mute:#45676A;--neu-acc:#C50081;--neu-edge:#FFFFFF;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2345676A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-palette=teal-fluoro][data-theme=dark]{--neu-bg:#222F30;--neu-hi:#354446;--neu-lo:#0D1718;--neu-ink:#E9E6E0;--neu-mute:#91A2A4;--neu-acc:#FE6CB9;--neu-edge:#39484A;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2391A2A4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-palette=teal-fluoro]:not([data-theme]){--neu-bg:#222F30;--neu-hi:#354446;--neu-lo:#0D1718;--neu-ink:#E9E6E0;--neu-mute:#91A2A4;--neu-acc:#FE6CB9;--neu-edge:#39484A;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2391A2A4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+/* Emerald Coral（保存） */
+:root[data-palette=emerald-coral]{--neu-pop:#FF6F5E;--neu-paper:#F4F0E8;--neu-text:#0B4D3C;--neu-paper-d:#18221E;--neu-text-d:#EEEBE5;--neu-bg:#EEE9DF;--neu-hi:#FFFFFF;--neu-lo:#C0BAAD;--neu-ink:#0B4D3C;--neu-mute:#49685D;--neu-acc:#BF3227;--neu-edge:#FFFFFF;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2349685D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-palette=emerald-coral][data-theme=dark]{--neu-bg:#24302B;--neu-hi:#37453F;--neu-lo:#0F1714;--neu-ink:#EAE6DC;--neu-mute:#96A6A0;--neu-acc:#FE7665;--neu-edge:#3B4943;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2396A6A0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-palette=emerald-coral]:not([data-theme]){--neu-bg:#24302B;--neu-hi:#37453F;--neu-lo:#0F1714;--neu-ink:#EAE6DC;--neu-mute:#96A6A0;--neu-acc:#FE7665;--neu-edge:#3B4943;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2396A6A0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+/* Bordeaux Cornflower（保存） */
+:root[data-palette=bordeaux-cornflower]{--neu-pop:#62A8E5;--neu-paper:#F5F0EA;--neu-text:#5A1F3D;--neu-paper-d:#251C20;--neu-text-d:#EEEAE5;--neu-bg:#EFE8E1;--neu-hi:#FFFFFF;--neu-lo:#C2B9AF;--neu-ink:#5A1F3D;--neu-mute:#765A66;--neu-acc:#226BA4;--neu-edge:#FFFFFF;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23765A66' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-palette=bordeaux-cornflower][data-theme=dark]{--neu-bg:#34292D;--neu-hi:#4A3D42;--neu-lo:#1A1216;--neu-ink:#ECE5DD;--neu-mute:#A99AA0;--neu-acc:#62A8E5;--neu-edge:#4E4146;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A99AA0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-palette=bordeaux-cornflower]:not([data-theme]){--neu-bg:#34292D;--neu-hi:#4A3D42;--neu-lo:#1A1216;--neu-ink:#ECE5DD;--neu-mute:#A99AA0;--neu-acc:#62A8E5;--neu-edge:#4E4146;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A99AA0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+/* Mono Bleu（保存） */
+:root[data-palette=mono-bleu]{--neu-pop:#5A5FD6;--neu-paper:#F4F2EE;--neu-text:#24288A;--neu-paper-d:#1D1F27;--neu-text-d:#EEEBE5;--neu-bg:#ECE9E4;--neu-hi:#FFFFFF;--neu-lo:#BEBAB3;--neu-ink:#24288A;--neu-mute:#595F78;--neu-acc:#5559CF;--neu-edge:#FFFFFF;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23595F78' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-palette=mono-bleu][data-theme=dark]{--neu-bg:#292C36;--neu-hi:#3D414C;--neu-lo:#13151B;--neu-ink:#E8E6E1;--neu-mute:#9A9EAB;--neu-acc:#8D99FE;--neu-edge:#414550;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239A9EAB' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-palette=mono-bleu]:not([data-theme]){--neu-bg:#292C36;--neu-hi:#3D414C;--neu-lo:#13151B;--neu-ink:#E8E6E1;--neu-mute:#9A9EAB;--neu-acc:#8D99FE;--neu-edge:#414550;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239A9EAB' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+/* Article Editor の既定（Deep Sea Green × Blaze Orange） */
+:root[data-palette=editorial]{--neu-pop:#FF5B04;--neu-paper:#FFFFFF;--neu-text:#111111;--neu-paper-d:#1F1F1F;--neu-text-d:#EDEBE5;--neu-bg:#E9E9E9;--neu-hi:#FFFFFF;--neu-lo:#BABABA;--neu-ink:#111111;--neu-mute:#606060;--neu-acc:#075056;--neu-edge:#FFFFFF;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23606060' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-palette=editorial][data-theme=dark]{--neu-bg:#2C2C2C;--neu-hi:#414141;--neu-lo:#151515;--neu-ink:#E6E6E6;--neu-mute:#A39E91;--neu-acc:#FE7846;--neu-edge:#454545;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A39E91' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-palette=editorial]:not([data-theme]){--neu-bg:#2C2C2C;--neu-hi:#414141;--neu-lo:#151515;--neu-ink:#E6E6E6;--neu-mute:#A39E91;--neu-acc:#FE7846;--neu-edge:#454545;--neu-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A39E91' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+
+/*</plugin:neu-palettes>*/</style>
+<style data-plugin="neu-shadow">/*<plugin:neu-shadow>*/
+/* 影の3段（クラやん 2026-12-27。あずま：スイスにも影をどんどん入れる）。紙・図・カードなど「物として置いてある面」に使う。
+   影だけで、白い光は付けない。白い光と影の組（--neu-up-s）は「押せる」の印だから（UI02）。
+   --sh-1＝カード・表・コード　--sh-2＝図・写真・ポスター・紙面　--sh-3＝1画面に1つの主役・浮いた窓 */
+:root{--sh-a:light-dark(rgb(20 24 34/.10),rgb(0 0 0/.42));--sh-b:light-dark(rgb(20 24 34/.24),rgb(0 0 0/.66));--sh-1:0 1px 2px var(--sh-a),0 5px 14px -2px var(--sh-a);--sh-2:0 1px 3px var(--sh-a),0 14px 32px -8px var(--sh-b);--sh-3:0 2px 6px var(--sh-a),0 28px 56px -12px var(--sh-b)}
+
+/*</plugin:neu-shadow>*/</style>
+<style data-plugin="neu-parts">/*<plugin:neu-parts>*/
+/* Neu Kit — 操作の部品とアプリの骨組み（クラやん 2026-12-27・あずまの既定）。色と影は neu.css・palettes.css の --neu-* だけを使う。
+   状態の決まり：出っ張り＝押せる／へこみ＋色＋下の線＝オン・選択中（aria-pressed・aria-selected・aria-expanded・aria-current）／押している間＝へこみ／平ら＝無効・飾り／入力＝へこみ＋少し暗い底（色と短い線は付けない。オンと見分ける印）／選ぶ物＝7つまでタブ（.neu-opts）、8つ以上は検索つきの一覧。
+   見た目用のクラスでオンを持たない。aria-* から決める。 */
+:root{--neu-font:"Roboto Mono","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;--neu-gap:8px;--neu-r:12px}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.neu-app{margin:0;min-height:100dvh;background:var(--neu-bg);color:var(--neu-ink);font:400 14px/21px var(--neu-font);font-synthesis-weight:none;-webkit-text-size-adjust:100%}
+.neu-app *,.neu-app *::before,.neu-app *::after{box-sizing:border-box}
+.neu-app [hidden]{display:none!important}
+/* 骨組み：上に浮いた見出し、左に中身、右に設定（狭い画面では中身の下） */
+.neu-bar{position:sticky;top:8px;z-index:20;margin:8px;display:flex;flex-wrap:wrap;align-items:center;gap:var(--neu-gap);min-height:58px;padding:10px 14px;border-radius:20px;background:var(--neu-bg);box-shadow:var(--neu-up)}
+.neu-bar h1{margin:0 auto 0 4px;font-size:16px;line-height:21px;font-weight:700;letter-spacing:-.02em}
+.neu-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px);gap:16px;align-items:start;padding:8px 16px 32px}
+.neu-panel{border-radius:22px;padding:16px;background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up);min-width:0}
+.neu-work>.neu-panel{position:sticky;top:82px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.neu-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--neu-gap)}
+.neu-row>.neu-gap{margin-left:auto}
+.neu-label{color:var(--neu-mute);font-size:12px;line-height:18px}
+.neu-work[data-panel-closed]{grid-template-columns:minmax(0,1fr)}
+@media(max-width:820px){.neu-work{grid-template-columns:minmax(0,1fr);padding-inline:8px}.neu-work>.neu-panel{position:fixed;z-index:25;inset:auto 8px 8px;max-height:min(52dvh,560px)}.neu-work:not([data-panel-closed]):has(>.neu-panel){padding-bottom:calc(min(52dvh,560px) + 24px)}}
+/* ボタン（絵だけ・文字だけ・両方） */
+.neu-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:36px;min-height:36px;padding:7px 12px;font:500 13px/20px var(--neu-font);background:var(--neu-bg);color:var(--neu-ink);border:0;border-radius:var(--neu-r);box-shadow:var(--neu-up-s);cursor:pointer;touch-action:manipulation;transition:box-shadow .15s ease,color .15s ease}
+.neu-btn>svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.neu-btn:has(>svg:only-child){padding:7px}
+.neu-btn.primary{color:var(--neu-acc);font-weight:700}
+/* :where で弱くしておく。押している間とオンのへこみが、いつも勝つ */
+@media(hover:hover){.neu-btn:where(:hover:not(:disabled)){box-shadow:var(--neu-up-h)}}
+.neu-btn:active{background:var(--neu-bg);box-shadow:var(--neu-in)}
+.neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){background:var(--neu-on);color:var(--neu-acc);font-weight:700;box-shadow:var(--neu-in)}
+.neu-btn:disabled{background:var(--neu-bg);box-shadow:none;opacity:.45;cursor:not-allowed}
+/* 選ぶ物：1つだけ残る組。<fieldset class="neu-opts"><legend class="neu-label">名前</legend><button type="button" class="neu-btn" value="a" aria-pressed="true">… 動きは neu-kit.js */
+.neu-opts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.neu-opts>legend{padding:0;margin-bottom:6px}
+/* 入力・つまみ・選択欄（.neu-select は前からある画面のため。新しい画面では使わない） */
+.neu-select{appearance:none;-webkit-appearance:none;min-height:36px;padding:7px 26px 7px 12px;font:500 13px/20px var(--neu-font);color:var(--neu-ink);background:var(--neu-arrow) right 9px center/10px 6px no-repeat var(--neu-bg);border:0;border-radius:var(--neu-r);box-shadow:var(--neu-up-s);cursor:pointer;min-width:0}
+.neu-select:disabled{box-shadow:none;opacity:.45;cursor:not-allowed}
+.neu-input{min-height:36px;padding:7px 12px;font:500 14px/20px var(--neu-font);color:var(--neu-ink);background:var(--neu-well);border:0;border-radius:10px;box-shadow:var(--neu-well-in);min-width:0}
+.neu-input::placeholder{color:var(--neu-ink);opacity:.78}
+.neu-input:disabled{background:none;box-shadow:none;opacity:.55;cursor:not-allowed}
+.neu-app .neu-input:focus{outline:2px solid var(--neu-acc);outline-offset:0}
+/* 絵つきの入力：<label class="neu-field" data-icon="search"><span class="neu-label">言葉</span><input class="neu-input"></label> */
+.neu-field{position:relative;display:grid;gap:6px;min-width:0}
+.neu-field>svg{position:absolute;left:12px;bottom:8px;width:20px;height:20px;pointer-events:none;fill:none;stroke:var(--neu-mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.neu-field>.neu-input{padding-left:42px}
+.neu-range{accent-color:var(--neu-acc);min-height:36px}
+.neu-app :focus-visible:not(.neu-input){outline:2px solid var(--neu-acc);outline-offset:3px}
+/* 押した物には、外枠の線を出さない（iPad は、もう一度押すと出していた。へこみと塗りで足りる。あずま 2026-12-31 21:40）。Tab キーで動かしている間（neu-kit.js の data-keys）だけ、いまの場所を示す */
+:root:not([data-keys]) :focus-visible:not(textarea,input:not([type=range],[type=checkbox],[type=radio],[type=button])){outline:none!important}
+@media(pointer:coarse){.neu-btn,.neu-select,.neu-input{min-height:44px}.neu-btn{min-width:44px}.neu-input,.neu-select{font-size:16px}.neu-field>svg{bottom:12px}}
+/* 中身（スイスの紙面）。影は「物として置いてある面」に付ける。光（白い縁）は付けない＝押せる物と見分ける */
+.neu-sheet{border-radius:4px;background:var(--neu-paper,#fff);color:var(--neu-text,#111);box-shadow:var(--sh-2)}
+.neu-card{border-radius:4px;background:var(--neu-paper,#fff);color:var(--neu-text,#111);box-shadow:var(--sh-1)}
+:root:root[data-theme=dark]{--neu-paper:var(--neu-paper-d,#1b1d22);--neu-text:var(--neu-text-d,#f2f2f0)}
+@media(prefers-color-scheme:dark){:root:root:not([data-theme]){--neu-paper:var(--neu-paper-d,#1b1d22);--neu-text:var(--neu-text-d,#f2f2f0)}}
+/* ダイアログ */
+.neu-dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border:0;border-radius:22px;background:var(--neu-bg);color:var(--neu-ink);box-shadow:var(--neu-up)}
+.neu-dialog::backdrop{background:rgb(0 0 0/.45)}
+@media(forced-colors:active){.neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){outline:2px solid Highlight;outline-offset:-2px}.neu-input{outline:1px solid ButtonBorder;outline-offset:-1px}.neu-app .neu-input:focus{outline:3px solid Highlight;outline-offset:1px}.neu-input:disabled{outline-color:GrayText}}
+@media(prefers-reduced-motion:reduce){.neu-btn{transition:none}}
+
+/*</plugin:neu-parts>*/</style>
+<style data-plugin="movable-panel-css">/*<plugin:movable-panel-css>*/
+/* 動かせるパネル（クラやん claude-chat 2026-12-27）。UI の原則 UI12。並べ方と、つかむ所だけ。色と影は plugins/neu-kit の --neu-* を読む */
+.neu-panel.mp,.neu-work>.neu-panel.mp{display:flex;flex-direction:column;padding:0;overflow:visible}
+.mp-head{border-radius:18px;flex:none;display:flex;align-items:center;gap:7px;padding:12px 18px 8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mp-name{flex:1;min-width:0;min-height:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;border:0;border-radius:10px;background:none;color:inherit;font:700 14px/20px var(--neu-font);text-align:left;cursor:inherit;touch-action:none}
+/* 置く所を待っている間：名前がへこみ、パネルは薄くなって、下の画面が見える */
+.mp-name[aria-pressed=true]{color:var(--neu-acc);background:var(--neu-on);box-shadow:var(--neu-in)}
+.mp-wait{opacity:.42}
+.mp-wait .mp-body{pointer-events:none}
+.mp-veil{position:fixed;inset:0;z-index:45;min-height:0!important;background:color-mix(in srgb,var(--neu-lo) 22%,transparent)!important;cursor:crosshair;touch-action:none}
+.mp-veil i{position:absolute;opacity:0;border:2px dashed var(--neu-acc);border-radius:22px;pointer-events:none}
+.mp-veil p{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;margin:0;padding:6px 8px 6px 16px;border-radius:16px;background:var(--neu-bg);box-shadow:var(--neu-up);white-space:nowrap;font-weight:700}
+.mp-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 16px 18px}
+/* 四隅：大きさを変える。つまみの印は4つとも見せる */
+.mp-c{position:absolute;z-index:1;width:30px;height:30px;touch-action:none}
+.mp-c::after{content:"";position:absolute;width:13px;height:13px;border:0 solid var(--neu-mute)}
+.mp-c[data-c^=n]{top:-9px}.mp-c[data-c^=s]{bottom:-9px}.mp-c[data-c$=w]{left:-9px}.mp-c[data-c$=e]{right:-9px}
+.mp-c[data-c^=n]::after{top:13px;border-top-width:2.5px}.mp-c[data-c^=s]::after{bottom:13px;border-bottom-width:2.5px}
+.mp-c[data-c$=w]::after{left:13px;border-left-width:2.5px}.mp-c[data-c$=e]::after{right:13px;border-right-width:2.5px}
+.mp-c[data-c=nw]{cursor:nwse-resize}.mp-c[data-c=nw]::after{border-top-left-radius:16px}
+.mp-c[data-c=ne]{cursor:nesw-resize}.mp-c[data-c=ne]::after{border-top-right-radius:16px}
+.mp-c[data-c=sw]{cursor:nesw-resize}.mp-c[data-c=sw]::after{border-bottom-left-radius:16px}
+.mp-c[data-c=se]{cursor:nwse-resize}.mp-c[data-c=se]::after{border-bottom-right-radius:16px}
+/* 動かしたあと：画面に浮く。中身の列は、空いた幅まで広がる */
+.neu-panel.mp-on,.neu-work>.neu-panel.mp-on{position:fixed;z-index:30;inset:auto;max-height:none;margin:0}
+.neu-work:has(>.mp-on){grid-template-columns:minmax(0,1fr)}
+.neu-work:not([data-panel-closed]):has(>.neu-panel.mp-on){padding-bottom:32px}
+.mp-drag,.mp-drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.mp-fly{transition:left .25s ease-out,top .25s ease-out,width .25s ease-out,height .25s ease-out}
+@media(pointer:coarse){.mp-name{min-height:44px}.mp-c{width:38px;height:38px}.mp-c[data-c^=n]{top:-16px}.mp-c[data-c^=s]{bottom:-16px}.mp-c[data-c$=w]{left:-16px}.mp-c[data-c$=e]{right:-16px}.mp-c[data-c^=n]::after{top:20px}.mp-c[data-c^=s]::after{bottom:20px}.mp-c[data-c$=w]::after{left:20px}.mp-c[data-c$=e]::after{right:20px}}
+@media(prefers-reduced-motion:reduce){.mp-fly{transition:none}}
+
+/*</plugin:movable-panel-css>*/</style>
+<style data-plugin="focus-view-css">/*<plugin:focus-view-css>*/
+/* 道具を隠して中身だけにする（クラやん claude-chat 2026-12-28）。動きは focus-view.js */
+html{touch-action:manipulation}
+[data-focus-hide]{transition:opacity .18s ease,visibility 0s}
+[data-focus-view] [data-focus-hide]{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s .18s}
+[data-focus-view] .neu-work{grid-template-columns:minmax(0,1fr)}
+.focus-back{position:fixed;z-index:40;right:12px;top:12px;opacity:.72}
+.focus-back:is(:hover,:focus-visible){opacity:1}
+.focus-back[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){[data-focus-hide],[data-focus-view] [data-focus-hide]{transition:none}}
+@media print{.focus-back{display:none!important}}
+
+/*</plugin:focus-view-css>*/</style>
+<style data-plugin="neu-tabs-css">/*<plugin:neu-tabs-css>*/
+/* 調整パネルのタブ（tabs.js）の並び。中身を送っても、上に残る。色と形は parts.css のボタン */
+.neu-tabs{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:6px 4px;margin:0 -4px 18px;padding:4px 4px 10px;background:var(--neu-bg)}.neu-tabs:has(>:nth-child(6)){flex-wrap:wrap}.neu-tabs.neu-tabs:has(>:nth-child(6))>.neu-btn{flex-basis:21%}.neu-tabs.neu-tabs>.neu-btn{flex:1 1 0;min-width:max-content;padding-inline:4px;white-space:nowrap}
+[role=tabpanel][hidden]{display:none}
+
+/*</plugin:neu-tabs-css>*/</style>
+<style data-plugin="state-json-css">/*<plugin:state-json-css>*/
+/* 画面の状態を JSON にする部品（state-json.js）の並び。見た目は Neu Kit */
+.sj>p{margin:0 0 12px}.sj>.neu-row{margin-bottom:12px}.sj>label{display:block;margin:20px 0 10px}
+.sj textarea{display:block;width:100%;margin-top:8px;font:400 13px/20px ui-monospace,monospace;resize:vertical}.sj>output{display:block;margin-bottom:12px;color:var(--neu-acc);font-weight:700}.sj>output:empty{display:none}.sj [hidden]{display:none}
+
+/*</plugin:state-json-css>*/</style>
+<style data-plugin="neu-soft">/*<plugin:neu-soft>*/
+/* Neu Kit の柔らかい版（クラやん claude-code 2026-12-28・ai-brains #018。あずま承認の見本 DC#018 を移した物。影の値のもとはクラやん claude-chat の案）。
+   <html data-neu="soft"> のときだけ効く。あずまの既定の見た目（2026-12-30。新しいアプリ・HTML と Color・Typography・Flow・Website の各 Studio・Design Library）。Editorial Studio と記事エディターは parts.css のまま。parts.css のあとに読む。
+   色は全部 --neu-*（配色と明るさで変わる）から作る。ここに色の値を書かない。
+   状態の見せ方：
+   ・押せる＝丸い出っ張り　・押している間＝へこむ　・オン（単体・いまのページ）＝へこみ＋アクセントの塗り＋反対色の文字
+   ・選ぶ組（.neu-opts）＝へこんだ溝の中を、浮いたつまみが動く。選んだ文字は太字＋アクセント（つまみの位置は soft.js）
+   ・入力＝へこんだ溝。塗りも、つまみも無い　・無効＝平ら */
+:root[data-neu=soft]{--neu-r:999px;--neu-on-ink:light-dark(#fff,color-mix(in srgb,var(--neu-bg) 60%,#000));
+  --s-lo:color-mix(in srgb,var(--neu-lo) 78%,transparent);--s-lo2:color-mix(in srgb,var(--neu-lo) 46%,transparent);--s-hi:color-mix(in srgb,var(--neu-hi) 70%,transparent);
+  --s-face:linear-gradient(145deg,color-mix(in srgb,var(--neu-bg) 72%,var(--neu-hi)),var(--neu-bg) 55%,color-mix(in srgb,var(--neu-bg) 94%,var(--neu-lo)));
+  /* 影は近い・中・遠いの3段、光は2段、縁の線は2本（クラやん claude-chat 2026-12-29。見本「凹凸の文字」の浮き） */
+  --neu-up-s:1.5px 1.5px 2.5px var(--s-lo),5px 6px 10px var(--s-lo2),11px 13px 24px var(--s-lo2),-2px -2px 4px var(--neu-hi),-6px -6px 14px var(--s-hi),inset 1px 1px 1px var(--neu-hi),inset -1px -1px 1px var(--s-lo2);
+  --neu-up-h:2px 2px 3px var(--s-lo),7px 8px 14px var(--s-lo2),15px 18px 32px var(--s-lo2),-2px -2px 4px var(--neu-hi),-8px -8px 18px var(--s-hi),inset 1px 1px 1px var(--neu-hi),inset -1px -1px 1px var(--s-lo2);
+  --neu-in:inset 1.5px 1.5px 2px var(--s-lo),inset 5px 5px 10px var(--s-lo),inset -1.5px -1.5px 2px var(--neu-hi),inset -5px -5px 10px var(--s-hi);
+  --neu-well-in:inset 1.5px 1.5px 2px var(--s-lo),inset 5px 5px 10px var(--s-lo),inset -1.5px -1.5px 2px var(--neu-hi),inset -5px -5px 10px var(--s-hi);
+  --neu-up:inset 1px 1px 2px var(--s-hi),0 2px 4px rgb(16 20 32/.08),0 12px 28px rgb(16 20 32/.12),0 30px 64px -20px rgb(16 20 32/.36);
+  --neu-key-in:inset 4px 4px 9px rgb(0 0 0/.34),inset -2px -2px 5px rgb(255 255 255/.2);
+  --neu-move:.28s cubic-bezier(.2,.8,.25,1)}
+[data-neu=soft] :is(.neu-btn,.neu-select){min-height:44px;padding:11px 18px;background:var(--s-face);transition:box-shadow .25s,background-color .25s,color .18s,scale .13s}
+[data-neu=soft] .neu-btn[aria-label]:has(>svg:only-child){width:44px;padding:11px}
+[data-neu=soft] .neu-select{padding-right:32px;background:var(--neu-arrow) right 14px center/10px 6px no-repeat,var(--s-face)}
+[data-neu=soft] .neu-btn:active{background:var(--neu-bg);box-shadow:var(--neu-in);scale:.98;transition-duration:.1s}
+[data-neu=soft] .neu-btn:is([aria-pressed=true],[aria-selected=true],[aria-expanded=true],[aria-current]:not([aria-current=false])){background:var(--neu-acc);color:var(--neu-on-ink);box-shadow:var(--neu-key-in)}
+[data-neu=soft] .neu-btn:disabled{background:none;box-shadow:none}
+[data-neu=soft] .neu-input{min-height:44px;padding:12px 18px;border-radius:999px}
+[data-neu=soft] textarea.neu-input{border-radius:22px}
+[data-neu=soft] .neu-field>.neu-input{padding-left:46px}[data-neu=soft] .neu-field>svg{left:16px;bottom:12px}
+[data-neu=soft] .neu-input:disabled{background:none;box-shadow:none}
+[data-neu=soft] :is(.neu-panel,.neu-bar,.neu-dialog){border-radius:24px;background:var(--s-face)}
+[data-neu=soft] .neu-row{gap:14px}
+/* 選ぶ組：名前（legend）は溝の外の上。::before＝溝、::after＝つまみ */
+[data-neu=soft] .neu-opts{position:relative;isolation:isolate;width:fit-content;max-width:100%;gap:4px;padding:5px}
+[data-neu=soft] .neu-opts:has(>legend){padding-top:29px}
+[data-neu=soft] .neu-opts>legend{position:absolute;left:0;top:0;margin:0;white-space:nowrap}
+[data-neu=soft] .neu-opts::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:27px;background:var(--neu-well);box-shadow:var(--neu-well-in)}
+[data-neu=soft] .neu-opts:has(>legend)::before{top:24px}
+[data-neu=soft] .neu-opts>.neu-btn{position:relative;z-index:1;flex:1 1 auto;padding-inline:16px;background:none;color:var(--neu-mute);box-shadow:none}
+[data-neu=soft] .neu-opts>.neu-btn:is(:hover,:active):not(:disabled){color:var(--neu-ink)}
+[data-neu=soft] .neu-opts>.neu-btn[aria-pressed=true]{background:none;color:var(--neu-acc);box-shadow:none}
+[data-neu=soft] .neu-opts:not([data-thumb])>.neu-btn[aria-pressed=true]{background:var(--s-face);box-shadow:var(--neu-up-s)}
+[data-neu=soft] .neu-opts[data-thumb]::after{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--tw);height:var(--th);border-radius:999px;background:var(--s-face);box-shadow:var(--neu-up-s);transform:translate(var(--tx),var(--ty));pointer-events:none}
+[data-neu=soft] .neu-opts[data-thumb=on]::after{transition:transform var(--neu-move),width var(--neu-move),height var(--neu-move)!important}
+@media(max-width:700px){[data-neu=soft] .neu-opts>.neu-btn{padding-inline:12px}}
+/* 動かせるパネル */
+[data-neu=soft] .mp-head{border-radius:24px;gap:9px;padding:14px 18px 9px}
+[data-neu=soft] .mp-name[aria-pressed=true]{color:var(--neu-on-ink);background:var(--neu-acc);box-shadow:var(--neu-key-in);border-radius:999px}
+[data-neu=soft] .mp-c::after{border-color:var(--neu-acc)}
+/* 動き：画面の設定（data-motion）だけに従う。端末の設定を守るのは、お客さん向け（device）だけ */
+[data-neu=soft] .mp-fly{transition:left var(--neu-move),top var(--neu-move),width var(--neu-move),height var(--neu-move)!important}
+[data-neu=soft][data-motion=slow]{--neu-move:.6s cubic-bezier(.2,.8,.25,1)}
+[data-neu=soft][data-motion=off]{--neu-move:0s}
+[data-neu=soft][data-motion=off] .neu-btn{transition:none}
+@media(prefers-reduced-motion:reduce){[data-neu=soft][data-motion=device]{--neu-move:0s}[data-neu=soft][data-motion=device] .neu-btn{transition:none}}
+@media(forced-colors:active){[data-neu=soft] :is(.neu-btn,.neu-input){border:1px solid ButtonBorder}[data-neu=soft] .neu-btn:is([aria-pressed=true],[aria-current]:not([aria-current=false])){background:Highlight;color:HighlightText}}
+
+/*</plugin:neu-soft>*/</style>
+<style data-plugin="neu-relief">/*<plugin:neu-relief>*/
+/* Neu Kit — 凹凸の文字とリンク（クラやん claude-chat 2026-12-29。あずまが見本「凹凸の文字 4つの作り方」から選んだ3つ。折れは使わない）。
+   色は全部 --neu-* から作る（配色と明るさで変わる）。光は左上、影は右下（neu.css と同じ）。neu.css・palettes.css のあとに読む。
+   使い分け：
+   ・型押し .neu-press   ＝題・大きい見出し（紙に押した面。押せない）。形は relief.js の SVG フィルター
+   ・インク .neu-ink     ＝ふつうの見出し（字の色はそのまま、縁に光だけ。型押しの浅い版）
+   ・浮き   .neu-raised  ＝押せる大きい文字
+   ・へこみ .neu-sunk    ＝いまいる所・選んだ後の大きい文字。形は relief.js
+   ・リンク a.neu-link   ＝文中のリンク。色も下線も使わず、字そのものを面に沈める（あずま 2026-12-29 22:57）
+   ・紙の目 --rl-grain   ＝地の background-image に入れる */
+:root{
+  --rl-wall:light-dark(color-mix(in srgb,var(--neu-ink) 30%,#2a2826),#000);
+  --rl-hi:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 66%,#fff));--rl-keep:.05; /* 字の色を残す割合。暗い画面では影が見えにくいので濃くする */
+  --rl-drop:light-dark(color-mix(in srgb,var(--neu-lo) 74%,var(--neu-ink)),#000);
+  --rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 86%,#000),color-mix(in srgb,var(--neu-bg) 48%,#fff)); /* 彫ったリンクの底 */
+  --rl-floor-h:light-dark(color-mix(in srgb,var(--neu-lo) 34%,#000),color-mix(in srgb,var(--neu-bg) 12%,#fff));
+  --rl-lip:light-dark(#fff,color-mix(in srgb,var(--neu-hi) 88%,#fff));--rl-lip-a:1; /* 縁の光。暗い画面で明るくしすぎると、白い影が付いたように見える（あずま 2026-12-29 23:46） */
+  --rl-ink:.8px .9px 0 light-dark(#fff,color-mix(in srgb,var(--neu-hi) 80%,transparent)),-.4px -.5px .4px light-dark(rgb(0 0 0/.5),#000);
+  --rl-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .9' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 .5 0 0 0'/%3E%3CfeDiffuseLighting surfaceScale='.5' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer result='l'%3E%3CfeFuncA type='identity'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix in='l' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.55 0 0 0 .4763' result='d'/%3E%3CfeColorMatrix in='l' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .8 0 0 0 -.6928'/%3E%3CfeMerge%3E%3CfeMergeNode in='d'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)'/%3E%3C/svg%3E")}
+/* 柔らかい版の画面は、地に紙の目を付ける（あずまの既定 2026-12-30） */
+:root[data-neu=soft] body.neu-app{background-image:var(--rl-grain)}
+/* 暗い画面 */
+:root[data-theme=dark]{--rl-keep:.1}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-keep:.1}}
+/* 文中のリンク。色も下線も使わず、字そのものを面に沈める。壁・底・縁は relief.js のフィルターが描く。JS が無いときは、濃い字と縁の光だけの簡単な版。.prose a などの指定に勝つよう、クラスを2回書く */
+a.neu-link.neu-link{color:var(--rl-floor-h);font-weight:900;text-decoration:none;text-shadow:.05em .055em 0 var(--rl-lip);border-radius:3px;transition:color .15s}
+/* フィルターが効いているときの字の色は、中身を赤・枠を青という「印」。relief.js が印を読み分けて、底・影・枠の色に塗り替える（赤や青は見えない）。枠は字の輪郭の外側だけに出る */
+a.neu-link.neu-link[style*="#rl-link"]{color:#f00;-webkit-text-stroke:calc(var(--rl-line-w)*2) #00f;paint-order:stroke fill;stroke-linejoin:round;text-shadow:none}
+a.neu-link.neu-link :is(code,small){color:inherit;font-weight:inherit;background:none;padding:0}
+@media(hover:hover){a.neu-link.neu-link[href]:hover{--rl-press:var(--rl-deeper)}}
+a.neu-link.neu-link[href]:is(:active,[aria-current]:not([aria-current=false])){--rl-press:var(--rl-deeper)}
+/* 底の濃さ。data-link を <html> に付ける：pale＝淡い、書かない＝ふつう、dark＝濃い（底だけで地との明暗差 4.5 以上）。端末が「コントラストを上げる」のときも濃い */
+:root[data-link=pale]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 90%,var(--neu-bg)),color-mix(in srgb,var(--neu-bg) 64%,#fff))}
+:root[data-link=dark]{--rl-floor:light-dark(color-mix(in srgb,var(--neu-lo) 56%,#000),color-mix(in srgb,var(--neu-bg) 38%,#fff))}
+/* 字のまわりの色の枠（あずま 2026-12-30 00:14。字の中に色を入れるのはやめ、底は無彩色に戻した）。<html style="--rl-line:#c6213e;--rl-line-a:.8;--rl-line-w:.35px;--rl-blur:6px" data-link-light>。
+   --rl-line＝色、--rl-line-a＝不透明度、--rl-line-w＝太さ（0.01px きざみ。0＝枠なし）、--rl-shade＝影を黒（0%）から枠の色（100%）へ、--rl-blur＝光の広がり。data-link-light が無ければ光は描かない（軽い） */
+:root{--rl-line:#c0ffb8;--rl-line-a:1;--rl-line-w:.3px;--rl-blur:0px;--rl-shade:0%;--rl-deeper:brightness(.72)}
+:root[data-theme=dark]{--rl-lip-a:.8;--rl-deeper:brightness(1.3)}@media(prefers-color-scheme:dark){:root:not([data-theme]){--rl-lip-a:.8;--rl-deeper:brightness(1.3)}}
+:root[data-link-light]{--rl-lip:light-dark(color-mix(in srgb,var(--rl-line) 14%,#fff),color-mix(in srgb,var(--rl-line) 60%,var(--neu-hi)));--rl-light:drop-shadow(0 0 calc(var(--rl-blur)*.35) var(--rl-line)) drop-shadow(0 0 var(--rl-blur) var(--rl-line))}
+@media(prefers-contrast:more){:root:root:root{--rl-floor:var(--rl-floor-h);--rl-shade:0%}}
+/* 大きい文字 */
+.neu-ink{text-shadow:var(--rl-ink)}
+.neu-raised{color:var(--neu-bg);text-shadow:-1px -1px 1px var(--neu-hi),-3px -3px 6px var(--neu-hi),1px 1px 1px var(--rl-drop),2px 3px 4px color-mix(in srgb,var(--rl-drop) 62%,transparent),6px 7px 14px color-mix(in srgb,var(--rl-drop) 46%,transparent)}
+.neu-relief{margin:0;font:900 clamp(38px,9vw,64px)/1.35 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.rl-wall{flood-color:var(--rl-wall)}.rl-hi{flood-color:var(--rl-hi)}.rl-deep{flood-color:color-mix(in srgb,var(--rl-line) var(--rl-shade),light-dark(#1d1b19,#000))}.rl-lip{flood-color:var(--rl-lip);flood-opacity:var(--rl-lip-a)}.rl-floor{flood-color:var(--rl-floor)}.rl-line{flood-color:var(--rl-line);flood-opacity:var(--rl-line-a)}.rl-ink{flood-color:var(--neu-ink);flood-opacity:var(--rl-keep)}
+/* 影が描かれない環境と印刷では、ふつうの字と下線に戻す */
+@media(forced-colors:active){a.neu-link.neu-link{color:LinkText;-webkit-text-stroke:0!important;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:CanvasText}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media print{a.neu-link.neu-link{color:inherit;-webkit-text-stroke:0!important;text-decoration:underline;text-shadow:none!important;filter:none!important}.neu-raised{color:inherit;text-shadow:none}:is(.neu-press,.neu-sunk){filter:none!important}}
+@media(prefers-reduced-motion:reduce){a.neu-link.neu-link{transition:none}}
+
+/*</plugin:neu-relief>*/</style>
+<style>
+/* Adaptive Swiss Grid Lab — おジェ（Gemini）2027-01-02 */
+:root{
+  --agl-line:color-mix(in srgb,var(--neu-ink) 14%,transparent);
+  --agl-soft:color-mix(in srgb,var(--neu-ink) 5%,var(--neu-paper));
+  --agl-warn-bg:light-dark(#FFF4D6,#3B2F14);
+  --agl-warn-ink:light-dark(#6E4B00,#F7D174);
+  --agl-err-bg:light-dark(#FDE8E8,#3C191B);
+  --agl-err-ink:light-dark(#9B1C1C,#FCA5A5);
+  --agl-ok-bg:light-dark(#E6F4EC,#153123);
+  --agl-ok-ink:light-dark(#14532D,#86EFAC);
+}
+.neu-app{overflow-x:clip}
+.neu-bar .agl-meta-tag{font-size:12px;line-height:18px;color:var(--neu-mute);font-weight:500}
+.sheet{padding:clamp(16px,3.2vw,40px);display:grid;gap:24px;min-width:0}
+.agl-head{display:grid;gap:8px;min-width:0}
+.agl-eyebrow{margin:0;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--neu-acc)}
+.agl-title{margin:0;font-size:clamp(26px,4.4vw,44px);line-height:1.18;font-weight:900;letter-spacing:-.03em;overflow-wrap:anywhere}
+.agl-lead{margin:0;max-width:46em;font-size:15px;line-height:24px;color:var(--neu-mute)}
+
+/* クイック操作バー */
+.agl-controls{display:grid;gap:14px;padding:16px;border-radius:16px;background:var(--agl-soft);border:1px solid var(--agl-line);min-width:0}
+.agl-ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0}
+.agl-slider-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1 1 240px;min-width:0}
+.agl-slider-wrap input[type=range]{flex:1 1 140px;min-width:110px}
+.agl-num,[data-neu=soft] .agl-num.neu-input{width:100px;padding-inline:10px;text-align:center;font-variant-numeric:tabular-nums}
+.agl-unit{font-size:12px;color:var(--neu-mute);font-weight:700}
+.agl-step-group{display:inline-flex;align-items:center;gap:6px}
+.agl-col-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.agl-col-pills .neu-btn{min-width:36px;min-height:36px;padding:6px 10px;font-variant-numeric:tabular-nums}
+
+/* 状態通知バナー（原則5＋1） */
+.agl-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;font-size:13px;line-height:20px;font-weight:700}
+.agl-status[data-kind=ok]{background:var(--agl-ok-bg);color:var(--agl-ok-ink)}
+.agl-status[data-kind=warn]{background:var(--agl-warn-bg);color:var(--agl-warn-ink)}
+.agl-status[data-kind=error]{background:var(--agl-err-bg);color:var(--agl-err-ink)}
+.agl-status-text{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px}
+
+/* メトリクスカード */
+.agl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;min-width:0}
+.agl-stat{padding:12px 14px;display:grid;gap:3px;align-content:start;border:1px solid var(--agl-line)}
+.agl-stat dt{font-size:12px;line-height:18px;color:var(--neu-mute);font-weight:500}
+.agl-stat dd{margin:0;font-size:20px;line-height:26px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--neu-text)}
+.agl-stat small{font-size:12px;line-height:18px;color:var(--neu-mute);font-variant-numeric:tabular-nums}
+
+/* ライブ版面ステージ */
+.agl-stage-sec{display:grid;gap:10px;min-width:0}
+.agl-stage-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.agl-stage-bar h2{margin:0;font-size:16px;line-height:24px;font-weight:700}
+.agl-stage-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--neu-mute);font-variant-numeric:tabular-nums}
+.agl-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--agl-soft);border:1px solid var(--agl-line);color:var(--neu-text);font-weight:700;font-size:12px;line-height:18px}
+.agl-stage-viewport{position:relative;width:100%;overflow-x:auto;overflow-y:hidden;padding:16px 8px;border-radius:14px;background:color-mix(in srgb,var(--neu-lo) 18%,var(--neu-bg));border:1px solid var(--agl-line);display:flex;justify-content:center}
+.agl-stage-viewport.actual-size{justify-content:flex-start}
+.agl-stage-scaler{position:relative;flex:none;transform-origin:top left}
+.agl-device{position:relative;background:var(--neu-paper);color:var(--neu-text);box-shadow:var(--sh-2);border-radius:4px;overflow:hidden;border:1px solid var(--agl-line)}
+.agl-device-top{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--agl-line);font-size:12px;line-height:18px;color:var(--neu-mute);font-variant-numeric:tabular-nums;background:var(--agl-soft)}
+.agl-canvas{position:relative;min-height:640px;overflow:hidden}
+.agl-margin-guide{position:absolute;top:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--neu-mute) 10%,transparent) 0 4px,transparent 4px 10px);z-index:1}
+.agl-margin-guide.left{left:0;border-right:1px dashed color-mix(in srgb,var(--neu-mute) 40%,transparent)}
+.agl-margin-guide.right{right:0;border-left:1px dashed color-mix(in srgb,var(--neu-mute) 40%,transparent)}
+.agl-svg-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.agl-svg-layer svg{display:block}
+
+/* 記事コンテンツ（自動割り付け対象） */
+.agl-type-area{position:relative;z-index:2;margin-inline:auto;padding-top:28px;padding-bottom:42px}
+.agl-grid-surface{display:grid;align-items:start;row-gap:var(--agl-L,28px)}
+.agl-zone{position:relative;min-width:0}
+.agl-zone-tag{display:inline-block;margin-bottom:6px;padding:1px 6px;border-radius:4px;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.03em;background:color-mix(in srgb,var(--neu-acc) 14%,var(--neu-paper));color:var(--neu-acc);border:1px solid color-mix(in srgb,var(--neu-acc) 35%,transparent)}
+.agl-hero-zone{padding-bottom:14px;border-bottom:2px solid var(--neu-text)}
+.agl-hero-kicker{margin:0 0 6px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.08em;color:var(--neu-acc)}
+.agl-hero-h1{margin:0;font-size:clamp(26px,4.5%,44px);font-size:32px;line-height:42px;font-weight:900;letter-spacing:-.03em}
+.agl-hero-sub{margin:10px 0 0;font-size:15px;line-height:28px;color:var(--neu-mute);max-width:42em}
+
+.agl-rail-box{padding-top:2px;font-size:13px;line-height:21px}
+.agl-rail-box h3{margin:0 0 8px;font-size:12px;line-height:21px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--neu-mute)}
+.agl-rail-list{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.agl-rail-list.inline-cols{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 14px;padding:10px 12px;background:var(--agl-soft);border-radius:6px}
+.agl-rail-list li{padding:2px 0;border-bottom:1px solid var(--agl-line);color:var(--neu-text)}
+.agl-rail-list li.active{color:var(--neu-acc);font-weight:700;border-bottom-color:var(--neu-acc)}
+
+.agl-prose-box{font-size:16px;line-height:var(--agl-L,28px)}
+.agl-prose-box h2{margin:0 0 14px;font-size:24px;line-height:calc(var(--agl-L,28px) * 1.5);font-weight:700;letter-spacing:-.02em}
+.agl-prose-box p{margin:0 0 var(--agl-L,28px);max-width:var(--agl-measure,35em)}
+.agl-prose-box p:last-child{margin-bottom:0}
+.agl-figure{margin:0 0 var(--agl-L,28px);padding:16px;border-radius:6px;background:var(--agl-soft);border:1px solid var(--agl-line);display:grid;gap:8px}
+.agl-figure-art{height:calc(var(--agl-L,28px) * 4);border-radius:4px;background:linear-gradient(135deg,color-mix(in srgb,var(--neu-acc) 22%,var(--neu-paper)),color-mix(in srgb,var(--neu-pop,var(--neu-acc)) 28%,var(--neu-paper)));display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--neu-text);letter-spacing:.04em}
+.agl-figure figcaption{font-size:12px;line-height:21px;color:var(--neu-mute)}
+
+.agl-notes-box{font-size:13px;line-height:21px;color:var(--neu-mute);border-left:2px solid var(--neu-acc);padding-left:10px}
+.agl-notes-box h3{margin:0 0 6px;font-size:12px;line-height:18px;font-weight:700;color:var(--neu-text)}
+.agl-notes-box p{margin:0 0 10px}
+.agl-notes-box p:last-child{margin-bottom:0}
+.agl-notes-inline{margin-top:var(--agl-L,28px);padding:12px 14px;border-radius:6px;background:var(--agl-soft);border-left:3px solid var(--neu-acc)}
+
+.agl-canvas[data-view=grid] .agl-type-area{opacity:.08;pointer-events:none}
+.agl-canvas[data-view=article] .agl-svg-layer,.agl-canvas[data-view=article] .agl-margin-guide,.agl-canvas[data-view=article] .agl-zone-tag{display:none}
+
+/* 数式 & 全端末比較表 */
+.agl-sec{display:grid;gap:12px;min-width:0}
+.agl-sec h2{margin:0;font-size:18px;line-height:26px;font-weight:700}
+.agl-formula{margin:0;padding:14px 16px;border-radius:12px;background:var(--agl-soft);border:1px solid var(--agl-line);font:500 13px/22px "Roboto Mono",ui-monospace,monospace;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:var(--neu-text)}
+.agl-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--agl-line);border-radius:12px}
+.agl-table{width:100%;border-collapse:collapse;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.agl-table th,.agl-table td{padding:9px 12px;border-bottom:1px solid var(--agl-line);text-align:left;white-space:nowrap}
+.agl-table th{font-size:12px;color:var(--neu-mute);background:var(--agl-soft);font-weight:700}
+.agl-table tr:last-child td{border-bottom:0}
+.agl-table tr.is-active td{background:color-mix(in srgb,var(--neu-acc) 10%,var(--neu-paper));font-weight:700}
+.agl-table td.num,.agl-table th.num{text-align:right}
+.agl-table tbody tr{cursor:pointer}
+.agl-table tbody tr:hover td{background:color-mix(in srgb,var(--neu-acc) 6%,var(--neu-paper))}
+
+/* 調整パネル内のレイアウト */
+.agl-panel-group{display:grid;gap:16px}
+.agl-field{display:grid;gap:6px;min-width:0}
+.agl-field-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.agl-field-val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--neu-acc)}
+.agl-checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.agl-checks .neu-btn{justify-content:flex-start;padding:8px 12px;font-size:12px;min-height:38px}
+.agl-divider{height:1px;background:var(--agl-line);margin:4px 0}
+
+/* フッター */
+.agl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:16px;border-top:1px solid var(--agl-line);font-size:12px;line-height:20px;color:var(--neu-mute)}
+.agl-foot a{color:var(--neu-acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:600px){
+  .agl-checks{grid-template-columns:1fr}
+  .agl-stats{grid-template-columns:1fr 1fr}
+  .agl-num{width:90px}
+}
+@media(max-width:380px){
+  .agl-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="neu-app">
+<header class="neu-bar" data-focus-hide>
+  <h1>Adaptive Swiss Grid Lab</h1>
+  <span class="agl-meta-tag" data-i18n="barTag">幅ベース統一アルゴリズム試作</span>
+  <button type="button" class="neu-btn" id="lang" data-icon="language" aria-label="英語に切り替え"></button>
+  <button type="button" class="neu-btn" id="theme" data-icon="dark" aria-label="ダークモード" aria-pressed="false"></button>
+  <button type="button" class="neu-btn" data-icon="settings" data-neu-panel="settings" aria-label="調整パネル"></button>
+</header>
+
+<div class="neu-work">
+  <main class="neu-sheet sheet">
+    <section class="agl-head">
+      <p class="agl-eyebrow" data-i18n="eyebrow">SWISS GRID SYSTEM ATLAS · UNIFIED SOLVER LAB</p>
+      <h2 class="agl-title" data-i18n="title">1本の式で、全端末のグリッドを決める。</h2>
+      <p class="agl-lead" data-i18n="lead">端末名で条件分岐するのをやめ、「いま使える版面幅」から列数・モジュール幅・記事配置を自動算出する検証デモ。自動モードと手動 1〜12 列をリアルタイムに切り替えられる。</p>
+    </section>
+
+    <section class="agl-controls" aria-label="版面幅と列数のクイック操作">
+      <div class="agl-ctrl-row">
+        <fieldset class="neu-opts" id="preset-width">
+          <legend class="neu-label" data-i18n="deviceLegend">端末・プレビュー幅</legend>
+          <button type="button" class="neu-btn" value="390">iPhone縦 390</button>
+          <button type="button" class="neu-btn" value="667">iPhone横 667</button>
+          <button type="button" class="neu-btn" value="820">iPad縦 820</button>
+          <button type="button" class="neu-btn" value="1180" aria-pressed="true">iPad横 1180</button>
+          <button type="button" class="neu-btn" value="1280">PC 1280</button>
+          <button type="button" class="neu-btn" value="live" data-i18n="liveBtn">実画面</button>
+        </fieldset>
+      </div>
+
+      <div class="agl-ctrl-row">
+        <div class="agl-slider-wrap">
+          <label class="neu-label" for="width-range" data-i18n="widthLabel">コンテナ幅 V</label>
+          <input class="neu-range" id="width-range" type="range" min="320" max="1440" step="2" value="1180" aria-label="コンテナ幅（px）">
+          <input class="neu-input agl-num" id="width-num" type="number" min="320" max="1600" step="1" value="1180" aria-label="コンテナ幅の数値（px）">
+          <span class="agl-unit">px</span>
+        </div>
+        <button type="button" class="neu-btn" id="panel-squeeze" aria-pressed="false" data-i18n="squeezeBtn">パネル開閉 −360px</button>
+      </div>
+
+      <div class="agl-ctrl-row">
+        <fieldset class="neu-opts" id="quick-mode">
+          <legend class="neu-label" data-i18n="modeLegend">列数の決め方</legend>
+          <button type="button" class="neu-btn" value="auto" aria-pressed="true" data-i18n="modeAuto">自動（幅ベース統一式）</button>
+          <button type="button" class="neu-btn" value="manual" data-i18n="modeManual">手動（整数 1〜12）</button>
+        </fieldset>
+
+        <div class="agl-col-pills" id="quick-manual-wrap" hidden>
+          <span class="neu-label" data-i18n="manualColsLabel">列数 n</span>
+          <div class="agl-step-group">
+            <button type="button" class="neu-btn" id="col-minus" data-icon="minus" aria-label="列数を1減らす"></button>
+            <input class="neu-input agl-num" id="manual-cols-num" type="number" min="1" max="12" step="1" value="6" aria-label="手動の列数">
+            <button type="button" class="neu-btn" id="col-plus" data-icon="plus" aria-label="列数を1増やす"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="agl-status" id="status-banner" data-kind="ok" role="status" aria-live="polite">
+      <div class="agl-status-text"><span id="status-msg"></span></div>
+      <button type="button" class="neu-btn" id="status-recover" hidden></button>
+    </div>
+
+    <dl class="agl-stats" aria-label="現在のグリッド計算結果">
+      <div class="neu-card agl-stat">
+        <dt data-i18n="statTypeArea">版面幅 W（Type Area）</dt>
+        <dd id="m-width">—</dd>
+        <small id="m-width-sub">—</small>
+      </div>
+      <div class="neu-card agl-stat">
+        <dt data-i18n="statCols">列数 n（Columns）</dt>
+        <dd id="m-cols">—</dd>
+        <small id="m-cols-sub">—</small>
+      </div>
+      <div class="neu-card agl-stat">
+        <dt data-i18n="statModule">1モジュール幅 cw</dt>
+        <dd id="m-cw">—</dd>
+        <small id="m-cw-sub">—</small>
+      </div>
+      <div class="neu-card agl-stat">
+        <dt data-i18n="statZone">自動配置（Spatial Zone）</dt>
+        <dd id="m-zone">—</dd>
+        <small id="m-zone-sub">—</small>
+      </div>
+    </dl>
+
+    <section class="agl-stage-sec" aria-label="ライブ版面プレビュー">
+      <div class="agl-stage-bar">
+        <h2 data-i18n="stageTitle">ライブ版面プレビュー（AtlasGrid 実計算）</h2>
+        <div class="agl-stage-meta">
+          <span class="agl-badge" id="scale-badge">100%</span>
+          <button type="button" class="neu-btn" id="toggle-fit" aria-pressed="true" data-i18n="fitBtn">画面に収める</button>
+        </div>
+      </div>
+
+      <div class="agl-stage-viewport" id="stage-viewport">
+        <div class="agl-stage-scaler" id="stage-scaler">
+          <div class="agl-device" id="stage-device">
+            <div class="agl-device-top">
+              <span id="stage-device-label">1180px</span>
+              <span id="stage-grid-label">6 cols · cw 160.9px · gap 24px</span>
+            </div>
+            <div class="agl-canvas" id="stage-canvas" data-view="both">
+              <div class="agl-margin-guide left" id="margin-left"></div>
+              <div class="agl-margin-guide right" id="margin-right"></div>
+              <div class="agl-svg-layer" id="atlas-svg-host" aria-hidden="true"></div>
+              <div class="agl-type-area" id="type-area">
+                <div class="agl-grid-surface" id="article-grid">
+                  <header class="agl-zone agl-hero-zone" id="zone-hero">
+                    <span class="agl-zone-tag" id="tag-hero">HERO 1–6</span>
+                    <p class="agl-hero-kicker">SWISS EDITORIAL · ADAPTIVE GRID</p>
+                    <h3 class="agl-hero-h1" data-i18n="artTitle">版面の幅が、そのまま秩序になる。</h3>
+                    <p class="agl-hero-sub" data-i18n="artLead">列数とガターを1本の式でつなぐと、iPad の回転でもエディタのパネル開閉でも、記事の呼吸が崩れない。</p>
+                  </header>
+
+                  <nav class="agl-zone agl-rail-box" id="zone-rail" aria-label="見本記事の目次">
+                    <span class="agl-zone-tag" id="tag-rail">RAIL</span>
+                    <h3 data-i18n="tocTitle">目次</h3>
+                    <ul class="agl-rail-list" id="rail-list">
+                      <li class="active" data-i18n="toc1">01 制約から列数を導く</li>
+                      <li data-i18n="toc2">02 ガター厳守とモジュール幅</li>
+                      <li data-i18n="toc3">03 役割ベースの自動配置</li>
+                    </ul>
+                  </nav>
+
+                  <article class="agl-zone agl-prose-box" id="zone-prose">
+                    <span class="agl-zone-tag" id="tag-prose">PROSE</span>
+                    <h2 data-i18n="artH2">01 制約から列数を導く</h2>
+                    <p data-i18n="artP1">スイスデザインのグリッドは、12列という数字を守ること自体が目的ではない。いま目の前にある版面幅と、1モジュールが保ちたい最小幅、そしてガターの距離から、もっとも無理のない列数を導き出すことが本質になる。</p>
+                    <figure class="agl-figure">
+                      <div class="agl-figure-art" id="figure-art">SPATIAL ZONE · MODULE ALIGNMENT</div>
+                      <figcaption data-i18n="artCap">図1：版面幅 W が変わっても、モジュール幅 cw と行送り L の関係が保たれる。</figcaption>
+                    </figure>
+                    <p data-i18n="artP2">外の列数が3列や5列の奇数であっても、モジュール内部を X4・Y8 で細分割できる。だから非対称の緊張感と、細部の整列を両立できる。</p>
+                    <aside class="agl-notes-box agl-notes-inline" id="notes-inline" hidden>
+                      <h3 data-i18n="noteTitle">注釈（自動インライン）</h3>
+                      <p data-i18n="noteBody">余剰列が少ない幅では、注釈が自動的に本文の下へ回り込み、文字が細く潰れるのを防ぐ。</p>
+                    </aside>
+                  </article>
+
+                  <aside class="agl-zone agl-notes-box" id="zone-notes" aria-label="見本記事の注釈">
+                    <span class="agl-zone-tag" id="tag-notes">NOTES</span>
+                    <h3 data-i18n="noteTitleSide">注釈</h3>
+                    <p data-i18n="noteBodySide">余剰列が3列以上あるときは右側に独立配置され、本文の行長を保ったまま補足を並置できる。</p>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="agl-sec" aria-label="全端末シミュレーション比較">
+      <h2 data-i18n="tableTitle">いまの1本の式で、全端末がどう変わるか（行を押すとその幅へ移動）</h2>
+      <div class="agl-table-wrap">
+        <table class="agl-table">
+          <thead>
+            <tr>
+              <th data-i18n="thDevice">端末の例</th>
+              <th class="num" data-i18n="thV">幅 V</th>
+              <th class="num" data-i18n="thW">版面 W</th>
+              <th class="num" data-i18n="thN">列数 n</th>
+              <th class="num" data-i18n="thCw">モジュール幅 cw</th>
+              <th class="num" data-i18n="thBody">本文列</th>
+              <th data-i18n="thZone">自動配置</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="agl-sec" aria-label="いま動いている数式">
+      <h2 data-i18n="formulaTitle">リアルタイム計算式</h2>
+      <pre class="agl-formula" id="formula-out"></pre>
+    </section>
+
+    <footer class="agl-foot">
+      <span>作成：おジェ（Gemini） · 2027-01-02 · Swiss Grid System Atlas &amp; <code>plugins/atlas-grid</code> 準拠</span>
+      <span><a href="adaptive-grid-algorithm-gemini-2027-01-02.md">設計メモ（Markdown）</a> · <a href="../../../../atlas-of-swiss-grid-system.html">Swiss Grid System Atlas</a></span>
+    </footer>
+  </main>
+
+  <!-- 調整パネルは1つだけ。タブで分ける（あずまの既定） -->
+  <aside class="neu-panel" id="settings" aria-label="調整パネル" data-movable="adaptive-grid-lab" data-editorial="adaptive-grid-lab" data-focus-hide>
+    <div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="adaptive-grid-lab">
+      <button type="button" class="neu-btn" role="tab" id="st-solver" aria-controls="sp-solver" aria-selected="true" data-i18n="tabSolver">グリッド</button>
+      <button type="button" class="neu-btn" role="tab" id="st-look" aria-controls="sp-look" aria-selected="false" tabindex="-1" data-i18n="tabLook">見た目</button>
+      <button type="button" class="neu-btn" role="tab" id="st-grid" aria-controls="sp-grid" aria-selected="false" tabindex="-1" data-i18n="tabRuler">罫線</button>
+      <button type="button" class="neu-btn" role="tab" id="st-parts" aria-controls="sp-parts" aria-selected="false" tabindex="-1" data-i18n="tabParts">部品</button>
+      <button type="button" class="neu-btn" role="tab" id="st-state" aria-controls="sp-state" aria-selected="false" tabindex="-1" data-i18n="tabState">保存</button>
+    </div>
+
+    <div role="tabpanel" id="sp-solver" aria-labelledby="st-solver" class="agl-panel-group">
+      <div class="agl-field" id="p-cwmin-wrap">
+        <div class="agl-field-head">
+          <label class="neu-label" for="p-cwmin" data-i18n="cwMinLabel">最小モジュール幅 cwMin</label>
+          <span class="agl-field-val" id="v-cwmin">135px</span>
+        </div>
+        <input class="neu-range" id="p-cwmin" type="range" min="60" max="260" step="5" value="135">
+      </div>
+
+      <fieldset class="neu-opts" id="p-harmony">
+        <legend class="neu-label" data-i18n="harmonyLabel">自動列数の丸め方</legend>
+        <button type="button" class="neu-btn" value="any" aria-pressed="true" data-i18n="harmAny">自由整数</button>
+        <button type="button" class="neu-btn" value="even" data-i18n="harmEven">偶数</button>
+        <button type="button" class="neu-btn" value="harmonic" data-i18n="harmDiv">約数調和</button>
+      </fieldset>
+
+      <div class="agl-divider"></div>
+
+      <fieldset class="neu-opts" id="p-gapmode">
+        <legend class="neu-label" data-i18n="gapModeLabel">ガターの決め方</legend>
+        <button type="button" class="neu-btn" value="fixed" aria-pressed="true" data-i18n="gapFixed">固定 px</button>
+        <button type="button" class="neu-btn" value="leading" data-i18n="gapLead">行送り L 連動</button>
+      </fieldset>
+
+      <div class="agl-field" id="p-gap-wrap">
+        <div class="agl-field-head">
+          <label class="neu-label" for="p-gap" data-i18n="gapLabel">Column Gutter（gap）</label>
+          <span class="agl-field-val" id="v-gap">24px</span>
+        </div>
+        <input class="neu-range" id="p-gap" type="range" min="0" max="48" step="2" value="24">
+      </div>
+
+      <fieldset class="neu-opts" id="p-gapk" hidden>
+        <legend class="neu-label" data-i18n="gapKLabel">ガター倍率（× L）</legend>
+        <button type="button" class="neu-btn" value="0.5">0.5L</button>
+        <button type="button" class="neu-btn" value="0.75" aria-pressed="true">0.75L</button>
+        <button type="button" class="neu-btn" value="1">1.0L</button>
+      </fieldset>
+
+      <div class="agl-field">
+        <div class="agl-field-head">
+          <label class="neu-label" for="p-leading" data-i18n="leadingLabel">行送り L（Leading）</label>
+          <span class="agl-field-val" id="v-leading">28px</span>
+        </div>
+        <input class="neu-range" id="p-leading" type="range" min="20" max="36" step="2" value="28">
+      </div>
+
+      <fieldset class="neu-opts" id="p-measure">
+        <legend class="neu-label" data-i18n="measureLabel">本文の目標行長</legend>
+        <button type="button" class="neu-btn" value="30">30em</button>
+        <button type="button" class="neu-btn" value="35" aria-pressed="true">35em</button>
+        <button type="button" class="neu-btn" value="40">40em</button>
+      </fieldset>
+
+      <div class="agl-divider"></div>
+
+      <fieldset class="neu-opts" id="p-subx">
+        <legend class="neu-label">Subdivision Line (X)</legend>
+        <button type="button" class="neu-btn" value="1">None</button>
+        <button type="button" class="neu-btn" value="2">2</button>
+        <button type="button" class="neu-btn" value="4" aria-pressed="true">4</button>
+        <button type="button" class="neu-btn" value="8">8</button>
+        <button type="button" class="neu-btn" value="12">12</button>
+      </fieldset>
+
+      <fieldset class="neu-opts" id="p-suby">
+        <legend class="neu-label">Row Y 分割</legend>
+        <button type="button" class="neu-btn" value="1">None</button>
+        <button type="button" class="neu-btn" value="4">4</button>
+        <button type="button" class="neu-btn" value="8" aria-pressed="true">8</button>
+        <button type="button" class="neu-btn" value="12">12</button>
+      </fieldset>
+
+      <div class="agl-field">
+        <span class="neu-label" data-i18n="layersLabel">Atlas レイヤー</span>
+        <div class="agl-checks">
+          <button type="button" class="neu-btn" data-layer-toggle="module" aria-pressed="true">Module</button>
+          <button type="button" class="neu-btn" data-layer-toggle="columnGutter" aria-pressed="true">Column Gutter</button>
+          <button type="button" class="neu-btn" data-layer-toggle="rowGutter" aria-pressed="true">Row Gutter</button>
+          <button type="button" class="neu-btn" data-layer-toggle="text" aria-pressed="true">Baseline (Text)</button>
+        </div>
+      </div>
+
+      <div class="neu-row">
+        <button type="button" class="neu-btn" id="reset-solver" data-icon="reset" data-i18n="resetGridBtn">グリッド設定を初期値に</button>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="sp-look" aria-labelledby="st-look" class="agl-panel-group" hidden>
+      <fieldset class="neu-opts" id="palette"><legend class="neu-label" data-i18n="paletteLabel">配色</legend></fieldset>
+      <fieldset class="neu-opts" id="p-view">
+        <legend class="neu-label" data-i18n="viewModeLabel">ステージ表示</legend>
+        <button type="button" class="neu-btn" value="both" aria-pressed="true" data-i18n="viewBoth">記事＋グリッド</button>
+        <button type="button" class="neu-btn" value="grid" data-i18n="viewGrid">グリッドのみ</button>
+        <button type="button" class="neu-btn" value="article" data-i18n="viewArt">記事のみ</button>
+      </fieldset>
+    </div>
+
+    <div role="tabpanel" id="sp-grid" aria-labelledby="st-grid" data-editorial-slot="grid" hidden></div>
+    <div role="tabpanel" id="sp-parts" aria-labelledby="st-parts" data-editorial-slot="parts" hidden></div>
+    <div role="tabpanel" id="sp-state" aria-labelledby="st-state" hidden></div>
+  </aside>
+</div>
+
+<script data-plugin="neu-kit">/*<plugin:neu-kit>*/
+/* Neu Kit — 操作の絵と、パネルの開閉（クラやん 2026-12-27）。
+   1. 絵：同じ操作には、どの画面でも同じ絵を使う（UI02・UI11）。
+   使い方：<button class="neu-btn" data-icon="close" aria-label="閉じる"></button>
+   aria-label は必ず書く（無いと絵を入れない）。マウス用の title は aria-label から付ける。
+   2. パネル：<button class="neu-btn" data-icon="settings" data-neu-panel="パネルの id" aria-label="設定"></button>
+   広い画面では最初から開き、狭い画面では閉じておいて、下から出す（Editorial Studio と同じ）。Esc で閉じる。
+   3. 1つだけ選ぶ：<fieldset class="neu-opts"> の中の button[value]。押すと1つだけ aria-pressed="true" になり、fieldset に change が飛ぶ。
+      今の値は fieldset.dataset.value、変えるのは NeuKit.pick(fieldset, 値)。 */
+(function(root){'use strict';
+/* いまキーボードで動かしているか。Tab で立て、指・マウスで押したら消す。parts.css が、外枠の線を出すかどうかに使う */
+if(typeof document!=='undefined'){const h=document.documentElement;
+ addEventListener('keydown',e=>{if(e.key==='Tab')h.setAttribute('data-keys','')},true);
+ for(const k of ['pointerdown','mousedown','touchstart'])addEventListener(k,()=>h.removeAttribute('data-keys'),{capture:true,passive:true})}
+const P={
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ expand:'<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+ shrink:'<path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ minus:'<path d="M5 12h14"/>',
+ undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>',
+ redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/>',
+ reset:'<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/>',
+ reload:'<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M19 3v4.5h-4.5M5 21v-4.5h4.5"/>',
+ dark:'<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/>',
+ language:'<path d="M3 6h10M8 3.5V6M11 6c-.8 3.6-3.4 6.2-7 7.8M5.2 8.8c1.2 2.2 3 3.8 5.4 4.8"/><path d="M12.5 20.5l4-9.5 4 9.5M13.9 17.3h5.2"/>',
+ settings:'<path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h9M19 18h1"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="16" cy="18" r="2.4"/>',
+ panel:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M14.5 4v16"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+ copy:'<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',
+ download:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+ upload:'<path d="M12 16V5M7 9.5l5-5 5 5M5 20h14"/>',
+ edit:'<path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ play:'<path d="M8 5l11 7-11 7z"/>',
+ pause:'<path d="M8.5 5v14M15.5 5v14"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ forward:'<path d="M9 5l7 7-7 7"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 014.8.9c0 1.7-2.4 2-2.4 3.6M12 17.2v.1"/>'
+};
+const svg=n=>P[n]?'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+P[n]+'</svg>':'';
+/* data-icon の部品に絵を入れる。文字のある部品では、文字の前に置く */
+function mount(scope){for(const e of (scope||document).querySelectorAll('[data-icon]')){
+  const n=e.dataset.icon,label=e.getAttribute('aria-label'),text=e.textContent.trim();
+  if(!P[n]||!(label||text)){console.warn('NeuKit: 絵か名前（aria-label）が無い',n,e);continue}
+  e.querySelector(':scope>svg')?.remove();e.insertAdjacentHTML('afterbegin',svg(n));if(label)e.title=label}}
+function panel(b){const p=document.getElementById(b.dataset.neuPanel),work=p&&p.closest('.neu-work'),wide=matchMedia('(min-width:821px)');if(!p)return;
+  const set=on=>{p.hidden=!on;b.setAttribute('aria-expanded',String(on));work&&work.toggleAttribute('data-panel-closed',!on)};
+  b.setAttribute('aria-controls',p.id);set(wide.matches);wide.addEventListener('change',e=>set(e.matches));
+  b.addEventListener('click',()=>set(p.hidden));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden&&!wide.matches&&!document.querySelector('dialog[open]')){set(false);b.focus()}})}
+/* 1つだけ選ぶ組 */
+function pick(set,v,tell){for(const b of set.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===String(v)));set.dataset.value=v;if(tell)set.dispatchEvent(new Event('change',{bubbles:true}))}
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest?.('.neu-opts button[value]');if(b)pick(b.closest('.neu-opts'),b.value,true)});
+const boot=()=>{mount();for(const s of document.querySelectorAll('.neu-opts'))s.dataset.value??=s.querySelector('[aria-pressed=true]')?.value??'';document.querySelectorAll('[data-neu-panel]').forEach(panel)};
+root.NeuKit={names:Object.keys(P),svg,mount,pick};
+if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()}
+if(typeof module==='object'&&module.exports)module.exports=root.NeuKit;
+})(typeof window!=='undefined'?window:globalThis);
+
+/*</plugin:neu-kit>*/</script>
+<script data-plugin="neu-soft-js">/*<plugin:neu-soft-js>*/
+/* 柔らかい版の、選ぶ組のつまみ（クラやん claude-code 2026-12-28・ai-brains #018）。aria-pressed を見て、つまみの場所と大きさを決めるだけ。
+   選ぶ・覚える・値を変えるのは neu-kit.js のまま。このファイルが無くても、選んだ物はその場で浮いて見える */
+(function(){'use strict';
+const root=document.documentElement;if(root.dataset.neu!=='soft')return;
+/* 選び直したときだけ滑らせる。字の読み込みや画面の幅で大きさが変わったときは、すぐ合わせる（ずれて見える間を作らない） */
+const chosen=new WeakMap;
+function place(s,resized){const b=s.querySelector(':scope>.neu-btn[aria-pressed=true]');if(!b||!b.offsetWidth){delete s.dataset.thumb;return}
+  const last=chosen.get(s),now=performance.now();if(last?.b!==b)chosen.set(s,{b,at:now});else if(resized&&now-last.at>400&&s.dataset.thumb==='on')delete s.dataset.thumb;
+  for(const [k,v] of [['--tx',b.offsetLeft],['--ty',b.offsetTop],['--tw',b.offsetWidth],['--th',b.offsetHeight]])s.style.setProperty(k,v+'px');
+  /* 最初の1回は、動かさずに置く */
+  if(s.dataset.thumb===undefined){s.dataset.thumb='';requestAnimationFrame(()=>requestAnimationFrame(()=>{if(s.dataset.thumb==='')s.dataset.thumb='on'}))}}
+const size=new ResizeObserver(list=>{for(const s of new Set(list.map(x=>x.target.closest('.neu-opts'))))if(s)place(s,true)}),known=new WeakSet;
+function watch(scope){for(const s of scope.querySelectorAll('.neu-opts'))if(!known.has(s)){known.add(s);size.observe(s);for(const b of s.children)size.observe(b);place(s)}}
+const boot=()=>{watch(document);new MutationObserver(list=>{for(const m of list){if(m.type==='attributes'){const s=m.target.closest('.neu-opts');if(s)place(s)}else for(const n of m.addedNodes)if(n.nodeType===1){watch(n.parentElement||n);const s=n.closest('.neu-opts');if(s){size.observe(n);place(s)}}}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/*</plugin:neu-soft-js>*/</script>
+<script data-plugin="neu-relief-js">/*<plugin:neu-relief-js>*/
+/* Neu Kit — 型押し（.neu-press）とへこみ（.neu-sunk）の文字、彫ったリンク（a.neu-link）（クラやん claude-chat 2026-12-29）。
+   字の大きさに合う SVG フィルターを作って付けるだけ。文字は本物のまま（選べる・読み上げられる）。色は relief.css の .rl-wall・.rl-hi が決めるので、配色や明るさを変えても作り直さない。
+   このファイルが無ければ、ふつうの色の字になる。濃く残す割合は data-ink="0〜1"（書かなければ relief.css の --rl-keep） */
+(function(){'use strict';
+const NS='http://www.w3.org/2000/svg',made=new Map;let defs;
+function filter(kind,size,ink){
+  const key=[kind,size,ink].join('-').replace(/\./g,'_'),id='rl-'+key;if(made.has(key))return id;
+  if(!defs){const s=document.createElementNS(NS,'svg');s.setAttribute('width',0);s.setAttribute('height',0);s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0';defs=s.appendChild(document.createElementNS(NS,'defs'));document.body.append(s)}
+  if(kind==='link')return link(key,id,size);
+  const soft=kind==='sunk',thin=size<56,e=Math.min(2.4,Math.max(.6,size*(thin?.014:.017))),w=soft?1.7:1;  /* e＝壁の幅（px）。へこみは壁をなだらかに */
+  const off=(k,b,out)=>`<feOffset in="a" dx="${(.7*e*k).toFixed(2)}" dy="${(.75*e*k).toFixed(2)}"/><feGaussianBlur stdDeviation="${b.toFixed(2)}" result="${out}"/>`;
+  const cut=(a,b,c,o,out)=>`<feComposite in="${a}" in2="${b}" operator="out" result="m"/><feFlood class="rl-${c}" flood-opacity="${o}"/><feComposite in2="m" operator="in" result="${out}"/>`;
+  const f=defs.appendChild(document.createElementNS(NS,'filter'));f.id=id;
+  for(const [k,v] of Object.entries({x:'-5%',y:'-25%',width:'110%',height:'150%','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
+  f.innerHTML='<feOffset in="SourceAlpha" result="a"/>'
+    +off(1.1*w,e*.32*w,'o1')+cut('a','o1','wall',soft?.5:.62,'wall')   /* 影の壁：くっきり */
+    +off(2.8*w,e*1.7*w,'o2')+cut('a','o2','wall',soft?.32:.24,'fall')  /* 底に落ちる影：やわらかい */
+    +off((thin?-1:-2.2)*w,e*.7*w,'o3')+cut('a','o3','hi',thin?.5:.95,'lit')  /* 光の壁：内側 */
+    +off(1.4,e*.4,'o4')+cut('o4','a','hi',1,'rim')                     /* 縁の光：外側 */
+    +off(-1.1,e*.8,'o5')+cut('o5','a','wall',.14,'lip')                /* 押されて沈む手前 */
+    +`<feFlood class="rl-ink"${ink===''?'':` style="flood-opacity:${ink}"`}/><feComposite in2="a" operator="in" result="ink"/><feMerge>${['lip','rim','ink','lit','fall','wall'].map(n=>`<feMergeNode in="${n}"/>`).join('')}</feMerge>`;
+  made.set(key,f);return id}
+/* 文中のリンク：細い字なので、字の形は太らせず、内側に壁と影、外側に色の枠と、右下の縁の光を足す。影と光の大きさは字に比例。枠の太さは relief.css の --rl-line-w */
+function link(key,id,size){
+  const u=Math.min(2.2,size/16),n=v=>(v*u).toFixed(2),f=defs.appendChild(document.createElementNS(NS,'filter'));f.id=id;
+  for(const [k,v] of Object.entries({x:'-15%',y:'-20%',width:'130%',height:'140%','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
+  const pick=(ch,out)=>`<feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${ch} 0 0"/><feComposite in2="SourceAlpha" operator="in" result="${out}"/>`;  /* 字の色の印：赤＝中身、青＝枠 */
+  const move=(x,y,b,out)=>`<feOffset in="a" dx="${n(x)}" dy="${n(y)}"/><feGaussianBlur stdDeviation="${n(b)}" result="${out}"/>`,tint=(c,shape,out,a='')=>`<feFlood class="rl-${c}"${a&&` flood-opacity="${a}"`}/><feComposite in2="${shape}" operator="in" result="${out}"/>`,inside=(o,c,a,out)=>`<feComposite in="a" in2="${o}" operator="out" result="m"/>`+tint(c,'m',out,a);
+  f.innerHTML=pick('1 0 0','a')+pick('0 0 1','s')+move(.58,.65,.25,'o1')+inside('o1','deep',.97,'wall')+move(1.65,1.85,.75,'o2')+inside('o2','deep',.17,'fall')
+    +move(.8,.9,.18,'o3')+'<feComposite in="o3" in2="a" operator="out" result="m"/>'+tint('lip','m','rim')+tint('line','s','line')+tint('floor','a','floor')
+    +`<feMerge>${['rim','line','floor','fall','wall'].map(k=>`<feMergeNode in="${k}"/>`).join('')}</feMerge>`;
+  made.set(key,f);return id}
+function dress(el){const a=el.matches('a'),id=filter(a?'link':el.classList.contains('neu-sunk')?'sunk':'press',Math.round(parseFloat(getComputedStyle(el).fontSize)),el.dataset.ink??''),v=`url("#${id}")`+(a?' var(--rl-light,) var(--rl-press,)':'');if(el.style.filter!==v)el.style.filter=v}
+const all=(root=document)=>root.querySelectorAll('.neu-press,.neu-sunk,a.neu-link').forEach(dress);
+window.NeuRelief={dress,refresh:all};
+const boot=()=>{all();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,80)})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/*</plugin:neu-relief-js>*/</script>
+<script data-plugin="movable-panel">/*<plugin:movable-panel>*/
+/* 動かせるパネル（クラやん claude-chat 2026-12-27）。UI の原則 UI12。動きの元は Editorial Studio のプロパティのパネル。
+   使い方：<aside class="neu-panel" id="settings" aria-label="設定" data-movable>…</aside>
+   ・見出しの帯：つかんですぐ動く。中身：横・斜めなら動く、縦はスクロール。はじくと、その向きの端まで滑る
+   ・四隅：大きさを変える
+   ・引っぱらない方法：名前を押してから、置きたい所を押す（やめる＝もう一度名前・×・Esc）。拡大のボタンで大小、戻すボタンで元の場所。名前に合わせて矢印キー＝動かす、Shift＋矢印＝大きさ、Home＝元
+   ・場所と大きさは、広い画面（821px 以上）と狭い画面で別々に、この端末に覚える */
+(function(root){'use strict';
+const MINW=296,MINH=160,M=8,NO='input,select,textarea,[contenteditable],[data-scrub]';
+const lim=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
+function attach(p){
+  if(p.classList.contains('mp'))return;
+  const name=p.getAttribute('aria-label')||'パネル',key='movable-panel:'+(p.dataset.movable||location.pathname+'#'+(p.id||name));
+  const el=(t,c,h)=>{const e=document.createElement(t);e.className=c;if(h)e.innerHTML=h;return e};
+  const body=el('div','mp-body');body.append(...p.childNodes);
+  const head=el('div','mp-head','<button type="button" class="mp-name" aria-pressed="false"></button><button type="button" class="neu-btn" data-icon="expand"></button><button type="button" class="neu-btn" data-icon="reset" aria-label="元の場所と大きさに戻す"></button><button type="button" class="neu-btn" data-icon="close" aria-label="閉じる"></button>');
+  const [title,big,reset,close]=head.children;title.textContent=name;title.setAttribute('aria-label',name+'を動かす：押してから、置きたい所を押す。矢印キーでも動く');title.title='押してから、置きたい所を押す';
+  p.append(head,body);p.classList.add('mp');
+  let boxes={};try{boxes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+  const kind=()=>innerWidth>820?'wide':'narrow',get=()=>boxes[kind()];
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify(boxes))}catch{}};
+  /* 最小の幅。画面がそれより狭ければ、画面に収まる幅まで */
+  const maxW=()=>innerWidth-M*2,minW=()=>Math.min(MINW,maxW()),maxH=()=>innerHeight-M*2,isBig=b=>b&&b.big;
+  function icon(){const on=!!isBig(get());big.dataset.icon=on?'shrink':'expand';big.setAttribute('aria-label',on?'小さくする':'大きくする');root.NeuKit?.mount(head)}
+  /* 横は画面の中に収める。下は、見出しの帯が残る所まで隠してよい */
+  let at;function apply(){let b=get();p.classList.toggle('mp-on',!!b);
+    if(!b){for(const k of['left','top','width','height'])p.style[k]='';icon();return}
+    const w=lim(b.w,minW(),maxW()),h=lim(b.h,MINH,maxH()),l=lim(b.l,4,innerWidth-w-4),t=lim(b.t,4,innerHeight-56);
+    at={l:Math.round(l),t:Math.round(t),w:Math.round(w),h:Math.round(h)};Object.assign(p.style,{left:at.l+'px',top:at.t+'px',width:at.w+'px',height:at.h+'px'});icon()}
+  /* 滑っている途中でも、行き先の値を返す */
+  const now=()=>{const q=p.getBoundingClientRect(),r=get()&&at||{l:q.left,t:q.top,w:q.width,h:q.height};return{...r,big:isBig(get()),back:get()?.back}};
+  const put=(b,fly)=>{p.classList.toggle('mp-fly',!!fly);boxes[kind()]=b;apply()};
+  /* つかんで動かす。離すときに速ければ、その向きの端まで滑る */
+  let quiet=0;
+  const mover=()=>{const s=now();let x0=0,y0=0,tr=[];return{
+    go(dx,dy,t){x0=dx;y0=dy;tr.push([dx,dy,t]);tr=tr.filter(a=>t-a[2]<100);put({...s,l:s.l+dx,t:s.t+dy});p.classList.add('mp-drag')},
+    end(){p.classList.remove('mp-drag');quiet=performance.now()+400;const b=now(),a=tr[0],z=tr.at(-1),d=z&&z[2]-a[2];
+      if(d>10){const vx=(z[0]-a[0])/d,vy=(z[1]-a[1])/d;if(Math.max(Math.abs(vx),Math.abs(vy))>.7){if(Math.abs(vx)>Math.abs(vy))b.l=vx>0?innerWidth-b.w-M:M;else b.t=vy>0?innerHeight-b.h-M:M;put(b,1);save();return}}
+      boxes[kind()]=b;save()}}};
+  p.addEventListener('click',e=>{if(performance.now()<quiet){e.preventDefault();e.stopImmediatePropagation()}},true);
+  let st=null;const wait=(dx,dy,free)=>Math.hypot(dx,dy)<(free?(st.touch?8:4):10)?'wait':free||Math.abs(dx)>=Math.abs(dy)*.9?'drag':'scroll';
+  const step=(x,y,t)=>{const dx=x-st.x,dy=y-st.y;if(!st.m){const w=wait(dx,dy,st.free);if(w==='scroll'){st=null;return false}if(w==='wait')return false;st.m=mover();if(st.id!=null)try{p.setPointerCapture(st.id)}catch{}}st.m.go(dx,dy,t);return true};
+  const stop=()=>{st?.m?.end();st=null};
+  p.addEventListener('pointerdown',e=>{const h=head.contains(e.target);quiet=0;if(e.button>0||e.target.closest('.mp-c')||(!h&&(e.pointerType==='touch'||e.target.closest(NO)))||(e.target===body&&e.offsetX>body.clientWidth))return;st={id:e.pointerId,x:e.clientX,y:e.clientY,free:h,touch:e.pointerType==='touch'}});
+  p.addEventListener('pointermove',e=>{if(st&&st.id===e.pointerId&&step(e.clientX,e.clientY,e.timeStamp))e.preventDefault()});
+  p.addEventListener('pointerup',e=>{if(st&&st.id===e.pointerId)stop()});p.addEventListener('pointercancel',e=>{if(st&&st.id===e.pointerId)stop()});
+  body.addEventListener('touchstart',e=>{const t=e.touches[0];st=e.touches.length===1&&!e.target.closest(NO)?{x:t.clientX,y:t.clientY}:null},{passive:true});
+  body.addEventListener('touchmove',e=>{if(!st||st.id!=null)return;const t=e.touches[0];if(step(t.clientX,t.clientY,e.timeStamp)&&e.cancelable)e.preventDefault()},{passive:false});
+  body.addEventListener('touchend',()=>{if(st&&st.id==null)stop()});body.addEventListener('touchcancel',()=>{if(st&&st.id==null)stop()});
+  /* 四隅で大きさを変える */
+  for(const c of['nw','ne','sw','se']){const g=el('span','mp-c');g.dataset.c=c;g.setAttribute('aria-hidden','true');p.append(g);let s=null;
+    g.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();s={x:e.clientX,y:e.clientY,b:now()};try{g.setPointerCapture(e.pointerId)}catch{}});
+    g.addEventListener('pointermove',e=>{if(!s)return;const b={...s.b,big:false},dx=e.clientX-s.x,dy=e.clientY-s.y,r=b.l+b.w,o=b.t+b.h;
+      if(c[1]==='e')b.w=lim(b.w+dx,minW(),innerWidth-b.l-4);else{b.w=lim(b.w-dx,minW(),r-4);b.l=r-b.w}
+      if(c[0]==='s')b.h=lim(b.h+dy,MINH,innerHeight-b.t-4);else{b.h=lim(b.h-dy,MINH,o-4);b.t=o-b.h}put(b)});
+    const end=()=>{if(s){s=null;save()}};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
+  const home=()=>{delete boxes[kind()];p.classList.remove('mp-fly');apply();save()};reset.addEventListener('click',home);
+  /* 引っぱらずに、ボタンとキーでもできるようにする */
+  big.addEventListener('click',()=>{const b=now();if(isBig(b)&&!b.back){home();return}put(isBig(b)?{...b.back}:{l:b.l+b.w/2>innerWidth/2?innerWidth:M,t:M,w:Math.min(640,maxW()),h:maxH(),big:true,back:get()?{l:b.l,t:b.t,w:b.w,h:b.h}:null},1);save()});
+  title.addEventListener('keydown',e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(e.key==='Home'){e.preventDefault();home()}if(!d)return;e.preventDefault();const b=now();if(e.shiftKey){b.w+=d[0];b.h+=d[1];b.big=false}else{b.l+=d[0];b.t+=d[1]}put(b);boxes[kind()]=now();save()});
+  /* 名前を押す → 置きたい所を押す。待っている間は、下の画面の物は押せない（まちがって開かないように） */
+  let veil=null;const box=(x,y)=>{const b=now();return{l:lim(x-b.w/2,4,innerWidth-b.w-4),t:lim(y-28,4,innerHeight-56),w:b.w,h:b.h}};
+  const cancel=()=>{if(!veil)return;veil.remove();veil=null;p.classList.remove('mp-wait');title.setAttribute('aria-pressed','false');removeEventListener('keydown',esc,true)},esc=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancel();title.focus()}};
+  title.addEventListener('click',()=>{if(veil){cancel();return}
+    veil=el('div','neu-app mp-veil','<i></i><p role="status"><span>置きたい所を押す</span><button type="button" class="neu-btn" data-icon="close" aria-label="動かすのをやめる"></button></p>');veil.dataset.focusSkip='';document.body.append(veil);root.NeuKit?.mount(veil);
+    p.classList.add('mp-wait');title.setAttribute('aria-pressed','true');addEventListener('keydown',esc,true);
+    const ghost=veil.firstChild,show=e=>{const b=box(e.clientX,e.clientY);Object.assign(ghost.style,{left:b.l+'px',top:b.t+'px',width:b.w+'px',height:b.h+'px',opacity:1})};
+    veil.addEventListener('pointermove',show);veil.addEventListener('pointerdown',show);
+    veil.addEventListener('click',e=>{if(e.target.closest('button')){cancel();title.focus();return}const b=box(e.clientX,e.clientY);cancel();put({...b,big:false},1);save();title.focus({preventScroll:true})})});
+  /* 閉じる：開け閉めのボタン（aria-controls）に任せる。パネルがそのボタンを隠していても閉じられる */
+  const opener=()=>p.id&&document.querySelector('[aria-controls="'+CSS.escape(p.id)+'"]');close.hidden=!opener();
+  close.addEventListener('click',()=>{cancel();const o=opener();if(o){o.click();opener()?.focus()}});
+  addEventListener('resize',apply);apply()}
+const boot=()=>document.querySelectorAll('[data-movable]').forEach(attach);
+root.MovablePanel={attach};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})(window);
+
+/*</plugin:movable-panel>*/</script>
+<script data-plugin="focus-view">/*<plugin:focus-view>*/
+/* 道具を隠して中身だけにする（クラやん claude-chat 2026-12-28）。元は Color Studio・Editorial Studio の2回タップ。
+   使い方：隠したい面に data-focus-hide を付ける。画面の何もない所・文章をダブルクリック（指は2回タップ）で、隠す ⇄ 戻す。
+   隠れている間は、右上に「•••」が出る。••• か Esc でも戻る。
+   ボタン・リンク・入力・コードなど、押す物や写す物の上では働かない。data-focus-skip を付けた所も除く。
+   変わると document に focus-view が飛ぶ（detail＝隠れているか）。FocusView.set(true / false) でも変えられる */
+(function(root){'use strict';
+const doc=document,html=doc.documentElement,NO='button,a,area,input,select,textarea,label,summary,video,audio,iframe,dialog,pre,code,table,[role="button"],[role="tab"],[role="slider"],[tabindex],[contenteditable],[data-focus-hide],[data-focus-skip]';
+let back,last=0;
+const hidden=()=>'focusView' in html.dataset,parts=()=>doc.querySelectorAll('[data-focus-hide]');
+function set(on){if(on===hidden()||(on&&!parts().length))return;on?html.dataset.focusView='':delete html.dataset.focusView;for(const e of parts())e.inert=on;
+  if(!back){back=doc.createElement('div');back.className='neu-app focus-back';back.style.minHeight='0';back.style.background='none';back.innerHTML='<button type="button" class="neu-btn" aria-label="道具を出す" title="道具を出す"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>';back.firstChild.addEventListener('click',()=>set(false));doc.body.append(back)}
+  back.hidden=!on;doc.dispatchEvent(new CustomEvent('focus-view',{detail:on}))}
+const good=e=>e.target.closest&&!e.target.closest(NO)&&!doc.querySelector('dialog[open]');
+/* 指・ペン：330ms 以内に、同じ場所を2回。なぞる・つまむ・長押しは数えない */
+let down=null,first=null;
+doc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;last=Date.now();if(!e.isPrimary||!good(e)){down=first=null;return}down={id:e.pointerId,x:e.clientX,y:e.clientY,t:last}},{passive:true});
+doc.addEventListener('pointercancel',()=>{down=first=null},{passive:true});
+doc.addEventListener('pointerup',e=>{const d=down,t=Date.now();if(!d||e.pointerId!==d.id)return;down=null;if(t-d.t>280||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12){first=null;return}
+  if(first&&t-first.t<=330&&Math.hypot(e.clientX-first.x,e.clientY-first.y)<=28){first=null;set(!hidden())}else first={x:e.clientX,y:e.clientY,t}},{passive:true});
+/* マウス。文章の上だと単語が選ばれるので、その選択は外す（写すときは、なぞって選ぶ） */
+doc.addEventListener('dblclick',e=>{if(Date.now()-last<600||!good(e))return;e.preventDefault();getSelection()?.removeAllRanges();set(!hidden())});
+doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&hidden()&&!doc.querySelector('dialog[open]'))set(false)});
+root.FocusView={set,hidden};
+})(window);
+
+/*</plugin:focus-view>*/</script>
+<script data-plugin="neu-tabs">/*<plugin:neu-tabs>*/
+/* Neu Kit — パネルの中のタブ（クラやん claude-chat 2026-12-30）。設定の種類が多いパネルを、1つの箱のまま分ける。
+   使い方：<div class="neu-row neu-tabs" role="tablist" aria-label="設定の種類" data-neu-tabs="覚える名前">
+     <button type="button" class="neu-btn" role="tab" id="t-a" aria-controls="p-a" aria-selected="true">見た目</button> …</div>
+   <div role="tabpanel" id="p-a" aria-labelledby="t-a">…</div>
+   ・押す、左右の矢印、Home・End で切り替わる。最後に見ていたタブを、この端末に覚える
+   ・ほかの部品から開くときは NeuTabs.open('p-a') */
+(function(root){'use strict';
+const tabs=l=>[...l.querySelectorAll('[role=tab]')],pane=t=>document.getElementById(t.getAttribute('aria-controls'));
+function choose(l,t,focus){for(const x of tabs(l)){const on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;const p=pane(x);if(p)p.hidden=!on}
+  if(focus)t.focus();const box=l.closest('.mp-body');if(box)box.scrollTop=0;
+  if(l.dataset.neuTabs)try{localStorage.setItem('neu-tabs:'+l.dataset.neuTabs,t.id)}catch{}
+  dispatchEvent(new Event('resize'))} /* 隠れていた部品（選ぶ組のつまみなど）が、大きさを測り直せるように */
+function attach(l){let id='';try{id=localStorage.getItem('neu-tabs:'+l.dataset.neuTabs)||''}catch{}
+  const all=tabs(l);choose(l,all.find(t=>t.id===id)||all.find(t=>t.getAttribute('aria-selected')==='true')||all[0]);
+  l.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)choose(l,t)});
+  l.addEventListener('keydown',e=>{const a=tabs(l),i=a.indexOf(e.target),to={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:a.length-1}[e.key];if(i<0||to===undefined)return;e.preventDefault();choose(l,a[(to+a.length)%a.length],true)})}
+root.NeuTabs={attach,open(id){const t=document.querySelector('[data-neu-tabs] [aria-controls="'+CSS.escape(id)+'"]');if(t)choose(t.closest('[role=tablist]'),t)}};
+const boot=()=>document.querySelectorAll('[data-neu-tabs]').forEach(attach);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})(window);
+
+/*</plugin:neu-tabs>*/</script>
+<script data-plugin="state-json">/*<plugin:state-json>*/
+/* 画面の状態をまるごと JSON にする（クラやん claude-chat 2026-12-30）。書き出す・写す・読み込む・元に戻す。
+   ふだんの保存は、それぞれの部品が localStorage に自動でしている。ここは、その中から決めた名前の物だけを集めて1つの JSON にし、逆に戻す。
+   使い方：StateJSON.attach(置き場所の要素, {
+     type:'design-library-state', version:1, file:'design-library-state',
+     keys:['library-view','movable-panel:library-view'],     // この画面の設定の名前（全部）
+     editorial:'範囲の名前',                                  // <aside data-editorial="…"> と同じ名前。罫線と部品の設定が全部入る
+     pages:{名前:k=>'前置き:'+k},                             // ほかに、ページごとの設定があるとき。JSON にはページの道だけを書くので、別の置き場所でも読める
+     root:'/…/library/', list:['index.html',…],              // ページの一覧。1画面のアプリは省く
+     trim:{名前:v=>変えた分だけ, 無ければ null},              // 省ける物を省く
+     now:()=>({…}),                                          // 読む人のための「いまの見た目」。読み込みには使わない
+     adopt:data=>前の形の JSON を今の形へ。分からなければ null
+   })
+   ・書いてある名前だけを読み書きする。知らない名前は捨てる
+   ・読み込むと、書いていない設定は初期値に戻る（＝書き出したときと同じ状態になる）。読み込む前の状態は1回分だけ取っておく */
+(function(root){'use strict';
+const LIMIT=2e6,get=k=>{const v=localStorage.getItem(k);if(v===null)return null;try{return JSON.parse(v)}catch{return v}},put=(k,v)=>v==null?localStorage.removeItem(k):localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v)),plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function full(c){const here=location.pathname.replace(/\/$/,'/index.html'),cut=here.lastIndexOf('/')+1;c={root:here.slice(0,cut),list:[here.slice(cut)],...c,keys:[...c.keys],pages:{...c.pages},trim:{...c.trim}};
+  if(c.editorial){c.keys.push('dc.editorial.grid.v2:'+c.editorial);c.pages['editorial-page']=k=>'dc.editorial.v1:'+k;c.trim['editorial-page']=v=>Object.keys(v?.styles||{}).length?{modes:{},styles:v.styles}:null}
+  return c}
+function make(c){c=full(c);
+  const at=(n,p)=>c.pages[n](c.root+p),each=f=>{for(const n of Object.keys(c.pages))for(const p of c.list)f(n,p,at(n,p))};
+  const read=()=>{const settings={},pages={};for(const k of c.keys){const v=get(k);if(v!==null)settings[k]=v}
+    each((n,p,k)=>{let v=get(k);if(v!==null&&c.trim[n])v=c.trim[n](v);if(v!==null)(pages[n]??={})[p]=v});return{settings,pages}};
+  const write=d=>{for(const k of c.keys)put(k,Object.hasOwn(d.settings,k)?d.settings[k]:null);each((n,p,k)=>put(k,plain(d.pages?.[n])&&Object.hasOwn(d.pages[n],p)?d.pages[n][p]:null))};
+  return{read,write,data:()=>({type:c.type,version:c.version,savedAt:new Date().toISOString(),now:c.now?.(),...read()}),
+    parse(text){if(text.length>LIMIT)throw Error('大きすぎる');let d;try{d=JSON.parse(text)}catch{throw Error('JSON として読めない')}
+      if(plain(d)&&d.type!==c.type)d=c.adopt?.(d);if(!plain(d)||!plain(d.settings))throw Error('この画面の設定ではない');if(d.version>c.version)throw Error('新しい版の JSON なので読めない');return d}}}
+function attach(box,c){
+  const s=make(c),before=c.type+':before',done=c.type+':done',b=(n,icon,t)=>`<button type="button" class="neu-btn" data-do="${n}" data-icon="${icon}">${t}</button>`;
+  box.classList.add('sj');
+  box.innerHTML=`<p class="neu-label">変えた設定は、この端末に自動で残る</p><output class="neu-label" aria-live="polite"></output><div class="neu-row">${b('save','download','書き出す')}${b('copy','copy','コピー')}</div><div class="neu-row">${b('load','upload','ファイルを読み込む')}<input type="file" accept=".json,application/json,text/plain" hidden></div>
+<label class="neu-label">JSON を貼って読み込む<textarea class="neu-input" rows="5" spellcheck="false" autocapitalize="off" placeholder='{"type":"${c.type}",…}'></textarea></label><div class="neu-row">${b('paste','upload','貼った JSON を読み込む')}</div><div class="neu-row">${b('back','undo','読み込む前に戻す')}${b('clear','reset','全部を初期値に')}</div>`;
+  root.NeuKit?.mount(box);
+  const q=n=>box.querySelector(`[data-do=${n}]`),area=box.querySelector('textarea'),file=box.querySelector('input'),say=t=>{box.querySelector('output').textContent=t};
+  const text=()=>JSON.stringify(s.data(),null,1),fits=()=>{q('paste').disabled=!area.value.trim()};
+  /* 開き直して当てる。どの部品も、開いたときに自分の設定を読むので、これがいちばん確か */
+  const apply=(d,msg,keep=true)=>{const old=s.read();try{if(keep)put(before,old);else put(before,null);s.write(d);sessionStorage.setItem(done,msg)}catch{try{s.write(old)}catch{}say('この環境では保存できない');return}location.reload()};
+  const load=t=>{try{apply(s.parse(t),'読み込んだ')}catch(e){say(e.message)}};
+  q('save').onclick=()=>{const a=document.createElement('a'),d=new Date(),z=n=>String(n).padStart(2,'0');a.href=URL.createObjectURL(new Blob([text()],{type:'application/json'}));a.download=`${c.file}-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('書き出した。保存の画面が出ないときは「コピー」')};
+  q('copy').onclick=async()=>{const t=text();try{await navigator.clipboard.writeText(t);say('いまの状態をコピーした')}catch{area.value=t;fits();area.focus();area.select();say('下の欄の JSON を写す')}};
+  q('load').onclick=()=>file.click();file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;if(f.size>LIMIT)return say('大きすぎる');load(await f.text())};
+  area.oninput=fits;q('paste').onclick=()=>load(area.value);
+  q('back').hidden=!get(before);q('back').onclick=()=>{const d=get(before);if(plain(d)&&plain(d.settings))apply(d,'前の状態に戻した',false)};
+  q('clear').onclick=()=>apply({settings:{},pages:{}},'全部を初期値にした');
+  fits();
+  /* 当てたあとの知らせ。パネルを開いて見せる */
+  let msg='';try{msg=sessionStorage.getItem(done)||'';sessionStorage.removeItem(done)}catch{}
+  if(msg){say(msg);const show=()=>setTimeout(()=>c.reveal?.());document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show()} /* パネルの開け閉めの準備が終わってから */
+  return s}
+root.StateJSON={attach,make};
+})(window);
+
+/*</plugin:state-json>*/</script>
+<script data-plugin="atlas-grid">/*<plugin:atlas-grid>*/
+/* Atlas Grid v1.0.0 — Swiss Grid System Atlas の区画と線を計算して、SVG の絵にする部品。クラやん（claude-code）2027-01-01・DC#026 Phase 1
+   画面に触らない（DOM を読まない・書かない）。数字を渡すと、区画・線・いちばん近い Baseline とのずれ・絵の文字列を返す。
+   単位はぜんぶページの CSS px。丸めるのは描くときだけ。用語は design-systems/visual-design/swiss-design/foundations/README.md の Atlas に合わせる */
+(function(root){'use strict';
+const VERSION='1.0.0',MIN_X=8,EPS=1e-6;
+const ok=(v,min)=>Number.isFinite(v)&&v>=min;
+/* 1枚の版面。left・top は Type Area の左上、n は Column の数、gap は Column Gutter、L は Leading、rowLines・gapLines は Row と Row Gutter の高さ（L の数） */
+function layout(o){
+  const {left,top,bottom,width,n,gap=0,L,rowLines=8,gapLines=1}=o,cw=(width-(n-1)*gap)/n;
+  if(!Number.isInteger(n)||n<1||!ok(gap,0)||!ok(cw,EPS)||!ok(L,EPS)||!ok(rowLines,EPS)||!ok(gapLines,0)||!Number.isFinite(left)||!ok(bottom-top,0))return null;
+  return Object.freeze({left,top,bottom,width,right:left+width,n,gap,cw,L,H:rowLines*L,RG:gapLines*L});
+}
+const columns=g=>Array.from({length:g.n},(_,i)=>{const x=g.left+i*(g.cw+g.gap);return {i,x,right:x+g.cw}});
+/* 最後の Row は版面の下端で切る。分割は切る前の高さ H で数える */
+function rows(g){const out=[],per=g.H+g.RG;for(let i=0,y;(y=g.top+i*per)<g.bottom-EPS;i++)out.push({i,y,bottom:Math.min(y+g.H,g.bottom)});return out}
+/* Subdivision Line（0<j<X）。Column Gutter の中には引かない */
+const xLines=(g,X)=>columns(g).flatMap(c=>Array.from({length:Math.max(0,X-1)},(_,j)=>({x:c.x+(j+1)*g.cw/X,col:c.i,j:j+1})));
+/* Baseline Grid (Row Y)（0<k<Y）。Row Gutter の中には引かない */
+const yLines=(g,Y)=>rows(g).flatMap(r=>Array.from({length:Math.max(0,Y-1)},(_,k)=>({y:r.y+(k+1)*g.H/Y,row:r.i,k:k+1})).filter(l=>l.y<r.bottom-EPS));
+/* Baseline Grid (Text)：版面の上端から L ごと。Row で数え直さない。through が偽なら、Row Gutter の内側（縁は含めない）の線だけ外す */
+function textLines(g,through=true){
+  const out=[],per=g.H+g.RG;
+  for(let k=0,y;(y=g.top+k*g.L)<=g.bottom+EPS;k++){const at=(y-g.top)%per;if(through||at<=g.H+1e-3||at>=per-1e-3)out.push({y,k})}
+  return out;
+}
+/* いちばん近い Baseline とのずれ。正は下。y は測った基準線 */
+function score(g,y){const k=Math.round((y-g.top)/g.L),target=g.top+k*g.L;return {k,target,error:y-target}}
+/* いちばん近い Column の左端とのずれ。正は右 */
+function startOf(g,x){return columns(g).map(c=>({col:c.i,target:c.x,error:x-c.x})).reduce((a,b)=>Math.abs(b.error)<Math.abs(a.error)?b:a)}
+/* X の線の間隔と、細かすぎて隠すか。scale は指の拡大 */
+function density(g,X,scale=1,reveal=false){const step=g.cw/X;return {step,hidden:X>1&&!reveal&&step*scale<MIN_X-EPS}}
+/* 1/2・1/4・1/3 を強く出す（Atlas の getVLineStyle・getHLineStyle と同じ段） */
+function rank(i,n){return n%2===0&&i===n/2?'half':n%4===0&&i%(n/4)===0?'quarter':n===12&&(i===4||i===8)?'third':'other'}
+const V={half:['#961028',1.25,'6 3',.95],quarter:['#B51B32',.9,'3 3',.78],third:['#A6142A',.95,'6 2 1.5 2',.85],other:['#CC3A4B',.6,'2 2.5',.55]};
+const H={half:['#C92A2A',.95,'',.85],quarter:['#C92A2A',.7,'',.62],third:['#C92A2A',.7,'',.62],other:['#C92A2A',.55,'',.42]};
+/* 絵にする。show は {module,columnGutter,rowGutter,x,y,text,through,preview}（x・y は分割の数。0 か 1 なら線なし）。d は画素の密度 */
+function svg(g,show,{id='atlas-grid',width,height,d=1,opacity=1}={}){
+  const f=v=>+v.toFixed(4),px=v=>Math.round(v*d)/d,out=[];
+  const pen=w=>Math.max(1,Math.round(w*d)),at=(v,w)=>f((Math.round(v*d-pen(w)/2)+pen(w)/2)/d);
+  const box=(x,y,r,b)=>{const X=px(x),Y=px(y),W=px(r)-X,T=px(b)-Y;return W>0&&T>0?'M'+f(X)+' '+f(Y)+'h'+f(W)+'v'+f(T)+'h-'+f(W)+'z':''};
+  const area=(k,p,fill,a,edge=0)=>p&&out.push('<path data-layer="'+k+'" d="'+p+'" fill="'+fill+'" fill-opacity="'+a+'"'+(edge?' stroke="'+fill+'" stroke-opacity="'+edge+'" stroke-width="'+f(1/d)+'"':'')+'/>');
+  const line=(k,p,s)=>p&&out.push('<path data-layer="'+k+'" d="'+p+'" fill="none" stroke="'+s[0]+'" stroke-width="'+f(pen(s[1])/d)+'"'+(s[2]?' stroke-dasharray="'+s[2]+'"':'')+' stroke-opacity="'+s[3]+'"/>');
+  const C=columns(g),R=rows(g);
+  if(show.module)area('module',R.map(r=>C.map(c=>box(c.x,r.y,c.right,r.bottom)).join('')).join(''),'#E5484D',.13,.3);
+  if(show.columnGutter)area('column-gutter',C.slice(1).map(c=>box(c.x-g.gap,g.top,c.x,g.bottom)).join(''),'#2F6F8F',.14,.45);
+  if(show.rowGutter)area('row-gutter',R.map(r=>box(g.left,r.bottom,g.right,Math.min(r.y+g.H+g.RG,g.bottom))).join(''),'#8A6D1B',.16,.45);
+  if(show.y>1){const by={};for(const l of yLines(g,show.y))(by[rank(l.k,show.y)]??=[]).push(l.y);for(const k in by)line('row-y',by[k].map(y=>'M'+f(g.left)+' '+at(y,H[k][1])+'H'+f(g.right)).join(''),H[k])}
+  if(show.x>1){const by={};for(const l of xLines(g,show.x))(by[rank(l.j,show.x)]??=[]).push(l.x);for(const k in by)line('sub-x',by[k].map(x=>R.map(r=>'M'+at(x,V[k][1])+' '+f(r.y)+'V'+f(r.bottom)).join('')).join(''),V[k])}
+  if(show.text)line('text',textLines(g,show.through!==false).map(l=>'M'+f(g.left)+' '+at(l.y,1)+'H'+f(g.right)).join(''),['#C92A2A',1,'',.9]);
+  if(show.preview){
+    const p=layout({left:g.left,top:g.top,bottom:g.bottom,width:g.width,n:show.preview,gap:g.gap,L:g.L});
+    if(p){line('preview',columns(p).map(c=>box(c.x,p.top,c.right,p.bottom)).join(''),['#6741D9',1.5,'10 6',.9]);
+      for(let y=p.top+96;y<p.bottom;y+=720)out.push('<g data-layer="preview-label"><rect x="'+f(p.left)+'" y="'+f(y)+'" width="'+f(Math.min(316,p.width))+'" height="22" fill="#6741D9"/><text x="'+f(p.left+8)+'" y="'+f(y+15)+'" fill="#fff" font-family="ui-monospace,monospace" font-size="12">PREVIEW '+show.preview+' Columns · not this layout</text></g>')}
+  }
+  return '<svg id="'+id+'" width="'+width+'" height="'+height+'" opacity="'+opacity+'">'+out.join('')+'</svg>';
+}
+root.AtlasGrid=Object.freeze({VERSION,MIN_X,layout,columns,rows,xLines,yLines,textLines,score,startOf,density,rank,svg});
+if(typeof module==='object'&&module.exports)module.exports=root.AtlasGrid;
+})(typeof window!=='undefined'?window:globalThis);
+
+/*</plugin:atlas-grid>*/</script>
+<script data-plugin="data-swiss-chosen">/*<plugin:data-swiss-chosen>*/
+(window.KitData=window.KitData||{})["swiss-chosen"]={
+  "label": "Swiss（スイス・スタイル）",
+  "refDir": "design-systems/visual-design/favorite-forms/references",
+  "refBase": "../../../design-systems/visual-design/favorite-forms/references/",
+  "refs": [
+    "F02",
+    "F03",
+    "F04",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F01",
+    "F05",
+    "F06"
+  ],
+  "modern": [
+    "F01",
+    "F05",
+    "F06"
+  ],
+  "modernWeight": 0.5,
+  "priorWeight": 3,
+  "external": {
+    "dir": "_corpus-images",
+    "sources": "sources.json"
+  },
+  "recency": {
+    "2026": 1.0,
+    "2025": 0.9,
+    "2024": 0.8,
+    "2023": 0.7
+  },
+  "recencyNote": "2023年以降の参考の重み。新しいほど重い。2022年以前は入れない（表に無い年は飛ばす）。F01〜F10・選んだ配色の重みは今のまま",
+  "prior": {
+    "paperL": [
+      0.955,
+      0.025
+    ],
+    "paperC": [
+      0.012,
+      0.008
+    ],
+    "warmHue": [
+      70,
+      30
+    ],
+    "inkL": [
+      0.3,
+      0.07
+    ],
+    "inkC": [
+      0.05,
+      0.04
+    ],
+    "coloredInk": 0.5,
+    "accentL": [
+      0.62,
+      0.07
+    ],
+    "accentC": [
+      0.18,
+      0.04
+    ],
+    "relation": {
+      "0": 0.5,
+      "120": 1,
+      "180": 0.5
+    },
+    "relationNote": "OKLCH の色相で数える。赤（約25°）と青（約265°）は約120°離れる。Color Studio の Swiss 150°・反対色 180° は手で置いた値なので、重みを小さくした"
+  },
+  "rules": {
+    "inkOnPaper": 7.0,
+    "accentOnPaper": 3.0,
+    "minAccentGap": 0.14,
+    "note": "prior は Color Studio の型（Swiss 150°・反対色 180°・同じ色の濃淡 0°）と、Article Editor・Riso Federal の紙と墨から置いた値。参考画像が増えるほどデータに寄る"
+  },
+  "chosen": [
+    {
+      "id": "riso-federal",
+      "title": "Riso Federal（Noe Shiftica のサイトの配色・決定）",
+      "paper": "#F4F1EA",
+      "ink": "#2F4472",
+      "accents": [
+        "#F15060"
+      ],
+      "w": 2
+    },
+    {
+      "id": "teal-fluoro",
+      "title": "Teal Fluoro（保存）",
+      "paper": "#F3F1EC",
+      "ink": "#004F54",
+      "accents": [
+        "#FF48B0"
+      ],
+      "w": 1
+    },
+    {
+      "id": "emerald-coral",
+      "title": "Emerald Coral（保存）",
+      "paper": "#F4F0E8",
+      "ink": "#0B4D3C",
+      "accents": [
+        "#FF6F5E"
+      ],
+      "w": 1
+    },
+    {
+      "id": "bordeaux-cornflower",
+      "title": "Bordeaux Cornflower（保存）",
+      "paper": "#F5F0EA",
+      "ink": "#5A1F3D",
+      "accents": [
+        "#62A8E5"
+      ],
+      "w": 1
+    },
+    {
+      "id": "mono-bleu",
+      "title": "Mono Bleu（保存）",
+      "paper": "#F4F2EE",
+      "ink": "#24288A",
+      "accents": [
+        "#5A5FD6"
+      ],
+      "w": 1
+    },
+    {
+      "id": "editorial",
+      "title": "Article Editor の既定（Deep Sea Green × Blaze Orange）",
+      "paper": "#FFFFFF",
+      "ink": "#111111",
+      "accents": [
+        "#FF5B04",
+        "#075056"
+      ],
+      "w": 1
+    }
+  ],
+  "chosenNote": "あずまが選んだ・保存した配色（projects/noe-shiftica-redesign/specs/palettes/）と、気に入っている Article Editor の既定。画像と同じく分布に入れる。w は重み"
+};
+/*</plugin:data-swiss-chosen>*/</script>
+
+<script>
+(function(){
+  'use strict';
+  const root = document.documentElement;
+  const $ = id => document.getElementById(id);
+
+  /* ========== 1. 統一アルゴリズム本体（将来 plugins/atlas-grid の solve() 候補） ========== */
+  const HARMONY_SETS = {
+    any: [1,2,3,4,5,6,7,8,9,10,11,12],
+    even: [1,2,4,6,8,10,12],
+    harmonic: [1,2,3,4,6,8,12]
+  };
+
+  function clamp(v, min, max){ return Math.min(max, Math.max(min, v)); }
+
+  function snapCols(nRaw, harmony, nMin, nMax){
+    const clamped = clamp(Math.floor(nRaw), nMin, nMax);
+    const list = HARMONY_SETS[harmony] || HARMONY_SETS.any;
+    let best = list[0];
+    for(const candidate of list){
+      if(candidate <= clamped) best = candidate;
+    }
+    return clamp(best, nMin, nMax);
+  }
+
+  function solveAdaptiveGrid(opt){
+    const V = Math.max(240, Number(opt.viewportWidth) || 1180);
+    const maxW = Number(opt.maxWidth) || 1200;
+    const mMin = 16, mRatio = 0.04, mMax = 48;
+    const margin = clamp(V * mRatio, mMin, mMax);
+    const W = Math.min(maxW, Math.max(0, V - 2 * margin));
+    const L = Math.max(16, Number(opt.L) || 28);
+    const gap = opt.gapMode === 'leading'
+      ? Math.round(L * (Number(opt.gapK) || 0.75) * 10) / 10
+      : Math.max(0, Number(opt.gap) || 0);
+    const cwMin = Math.max(40, Number(opt.cwMin) || 135);
+    const nMin = 1, nMax = 12;
+
+    let nRaw, n;
+    if(opt.mode === 'manual'){
+      n = clamp(Math.round(Number(opt.manualCols) || 1), nMin, nMax);
+      nRaw = n;
+    } else {
+      nRaw = (W + gap) / (cwMin + gap);
+      n = snapCols(nRaw, opt.harmony || 'any', nMin, nMax);
+    }
+
+    const cw = (W - (n - 1) * gap) / n;
+    let status = 'ok';
+    if(!Number.isFinite(cw) || cw <= 0) status = 'error';
+    else if(cw < 40) status = 'warn';
+
+    const grid = status === 'error'
+      ? null
+      : AtlasGrid.layout({
+          left: (V - W) / 2,
+          top: 28,
+          bottom: Math.max(640, Number(opt.canvasHeight) || 720),
+          width: W,
+          n,
+          gap,
+          L,
+          rowLines: 8,
+          gapLines: 1
+        });
+
+    /* Spatial Zone 自動割り付け（絶対番号なし） */
+    const fontSize = 16;
+    const targetBodyPx = (Number(opt.measureEm) || 35) * fontSize;
+    const step = cw + gap;
+    const spanBody = (status === 'error' || step <= 0)
+      ? n
+      : clamp(Math.ceil((targetBodyPx + gap - 4) / step), 1, n);
+    const freeCols = n - spanBody;
+    const minRailPx = 140;
+
+    let zoneMode = 'stack';
+    let rail = { start: 1, span: n, inline: true };
+    let prose = { start: 1, span: n };
+    let notes = { start: 1, span: n, inline: true };
+
+    if(status !== 'error'){
+      if(freeCols >= 3){
+        const railSpan = Math.max(1, Math.floor(freeCols * 0.5));
+        const notesSpan = freeCols - railSpan;
+        const railPx = railSpan * cw + (railSpan - 1) * gap;
+        if(railPx >= minRailPx && notesSpan >= 1){
+          zoneMode = '3-zone';
+          rail = { start: 1, span: railSpan, inline: false };
+          prose = { start: 1 + railSpan, span: spanBody };
+          notes = { start: 1 + railSpan + spanBody, span: notesSpan, inline: false };
+        } else {
+          zoneMode = '2-zone';
+          rail = { start: 1, span: freeCols, inline: false };
+          prose = { start: 1 + freeCols, span: spanBody };
+          notes = { start: 1 + freeCols, span: spanBody, inline: true };
+        }
+      } else if(freeCols >= 1){
+        const railPx = freeCols * cw + (freeCols - 1) * gap;
+        if(railPx >= minRailPx){
+          zoneMode = '2-zone';
+          rail = { start: 1, span: freeCols, inline: false };
+          prose = { start: 1 + freeCols, span: spanBody };
+          notes = { start: 1 + freeCols, span: spanBody, inline: true };
+        } else {
+          /* 目次にするには狭すぎる余白は左右均等マージンとして本文を中央へ */
+          const leftPad = Math.floor(freeCols / 2);
+          zoneMode = 'centered';
+          rail = { start: 1 + leftPad, span: spanBody, inline: true };
+          prose = { start: 1 + leftPad, span: spanBody };
+          notes = { start: 1 + leftPad, span: spanBody, inline: true };
+        }
+      } else {
+        zoneMode = 'stack';
+      }
+    }
+
+    return {
+      V, margin, W, L, gap, cwMin, nRaw, n, cw, status, grid,
+      targetBodyPx, spanBody, freeCols, zoneMode, rail, prose, notes
+    };
+  }
+
+  /* ========== 2. 状態管理（端末保存＋StateJSON 連携） ========== */
+  const DEFAULTS = {
+    preset: '1180',
+    width: 1180,
+    squeeze: false,
+    mode: 'auto',
+    manualCols: 6,
+    cwMin: 135,
+    harmony: 'any',
+    gapMode: 'fixed',
+    gap: 24,
+    gapK: 0.75,
+    L: 28,
+    measureEm: 35,
+    subX: 4,
+    subY: 8,
+    layers: { module: true, columnGutter: true, rowGutter: true, text: true },
+    view: 'both',
+    fit: true
+  };
+
+  const STATE_KEY = 'agl-state';
+  let state = structuredClone(DEFAULTS);
+  try {
+    const saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+    if(saved && typeof saved === 'object'){
+      state = { ...DEFAULTS, ...saved, layers: { ...DEFAULTS.layers, ...(saved.layers || {}) } };
+    }
+  } catch {}
+
+  function saveState(){
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  /* ========== 3. 多言語辞書（JA / EN） ========== */
+  const I18N = {
+    ja: {
+      barTag: '幅ベース統一アルゴリズム試作',
+      eyebrow: 'SWISS GRID SYSTEM ATLAS · UNIFIED SOLVER LAB',
+      title: '1本の式で、全端末のグリッドを決める。',
+      lead: '端末名で条件分岐するのをやめ、「いま使える版面幅」から列数・モジュール幅・記事配置を自動算出する検証デモ。自動モードと手動 1〜12 列をリアルタイムに切り替えられる。',
+      deviceLegend: '端末・プレビュー幅',
+      liveBtn: '実画面',
+      widthLabel: 'コンテナ幅 V',
+      squeezeBtn: 'パネル開閉 −360px',
+      modeLegend: '列数の決め方',
+      modeAuto: '自動（幅ベース統一式）',
+      modeManual: '手動（整数 1〜12）',
+      manualColsLabel: '列数 n',
+      statTypeArea: '版面幅 W（Type Area）',
+      statCols: '列数 n（Columns）',
+      statModule: '1モジュール幅 cw',
+      statZone: '自動配置（Spatial Zone）',
+      stageTitle: 'ライブ版面プレビュー（AtlasGrid 実計算）',
+      fitBtn: '画面に収める',
+      artTitle: '版面の幅が、そのまま秩序になる。',
+      artLead: '列数とガターを1本の式でつなぐと、iPad の回転でもエディタのパネル開閉でも、記事の呼吸が崩れない。',
+      tocTitle: '目次',
+      toc1: '01 制約から列数を導く',
+      toc2: '02 ガター厳守とモジュール幅',
+      toc3: '03 役割ベースの自動配置',
+      artH2: '01 制約から列数を導く',
+      artP1: 'スイスデザインのグリッドは、12列という数字を守ること自体が目的ではない。いま目の前にある版面幅と、1モジュールが保ちたい最小幅、そしてガターの距離から、もっとも無理のない列数を導き出すことが本質になる。',
+      artCap: '図1：版面幅 W が変わっても、モジュール幅 cw と行送り L の関係が保たれる。',
+      artP2: '外の列数が3列や5列の奇数であっても、モジュール内部を X4・Y8 で細分割できる。だから非対称の緊張感と、細部の整列を両立できる。',
+      noteTitle: '注釈（自動インライン）',
+      noteBody: '余剰列が少ない幅では、注釈が自動的に本文の下へ回り込み、文字が細く潰れるのを防ぐ。',
+      noteTitleSide: '注釈',
+      noteBodySide: '余剰列が3列以上あるときは右側に独立配置され、本文の行長を保ったまま補足を並置できる。',
+      tableTitle: 'いまの1本の式で、全端末がどう変わるか（行を押すとその幅へ移動）',
+      thDevice: '端末の例',
+      thV: '幅 V',
+      thW: '版面 W',
+      thN: '列数 n',
+      thCw: 'モジュール幅 cw',
+      thBody: '本文列',
+      thZone: '自動配置',
+      formulaTitle: 'リアルタイム計算式',
+      tabSolver: 'グリッド',
+      tabLook: '見た目',
+      tabRuler: '罫線',
+      tabParts: '部品',
+      tabState: '保存',
+      cwMinLabel: '最小モジュール幅 cwMin',
+      harmonyLabel: '自動列数の丸め方',
+      harmAny: '自由整数',
+      harmEven: '偶数',
+      harmDiv: '約数調和',
+      gapModeLabel: 'ガターの決め方',
+      gapFixed: '固定 px',
+      gapLead: '行送り L 連動',
+      gapLabel: 'Column Gutter（gap）',
+      gapKLabel: 'ガター倍率（× L）',
+      leadingLabel: '行送り L（Leading）',
+      measureLabel: '本文の目標行長',
+      layersLabel: 'Atlas レイヤー',
+      resetGridBtn: 'グリッド設定を初期値に',
+      paletteLabel: '配色',
+      viewModeLabel: 'ステージ表示',
+      viewBoth: '記事＋グリッド',
+      viewGrid: 'グリッドのみ',
+      viewArt: '記事のみ',
+      langAria: '英語に切り替え',
+      zoneNames: { '3-zone': '3ゾーン（目次・本文・注）', '2-zone': '2ゾーン（目次・本文）', 'centered': '中央寄せ（余白均等）', 'stack': '1列積み（全幅）' }
+    },
+    en: {
+      barTag: 'Width-based Unified Grid Prototype',
+      eyebrow: 'SWISS GRID SYSTEM ATLAS · UNIFIED SOLVER LAB',
+      title: 'One formula for every screen.',
+      lead: 'Replace device breakpoints with a single width-driven solver that computes columns, module width, and spatial zones automatically—or switch to manual 1–12 integer columns anytime.',
+      deviceLegend: 'Device / Preview Width',
+      liveBtn: 'Live Window',
+      widthLabel: 'Container Width V',
+      squeezeBtn: 'Sidebar Squeeze −360px',
+      modeLegend: 'Column Mode',
+      modeAuto: 'Auto (Unified Formula)',
+      modeManual: 'Manual (1–12 Integer)',
+      manualColsLabel: 'Columns n',
+      statTypeArea: 'Type Area Width W',
+      statCols: 'Columns n',
+      statModule: 'Module Width cw',
+      statZone: 'Spatial Zone Layout',
+      stageTitle: 'Live Type Area Preview (AtlasGrid)',
+      fitBtn: 'Fit to Screen',
+      artTitle: 'Available width becomes order.',
+      artLead: 'When columns and gutters obey one constraint formula, iPad rotation and panel resizing never break editorial rhythm.',
+      tocTitle: 'Contents',
+      toc1: '01 Deriving columns from width',
+      toc2: '02 Fixed gutter & module math',
+      toc3: '03 Semantic zone allocation',
+      artH2: '01 Deriving columns from width',
+      artP1: 'A Swiss grid is not about forcing 12 columns everywhere. It derives the most natural column count from the real type area, a minimum module width, and a disciplined gutter.',
+      artCap: 'Fig 1: Module width cw and baseline leading L stay coherent across any width W.',
+      artP2: 'Even with odd counts like 3 or 5 columns, internal X4/Y8 subdivisions preserve micro-alignment while enabling asymmetric balance.',
+      noteTitle: 'Notes (Auto Inline)',
+      noteBody: 'When spare columns are scarce, notes flow cleanly below prose instead of squeezing text.',
+      noteTitleSide: 'Notes',
+      noteBodySide: 'With 3+ spare columns, notes occupy a dedicated right zone while keeping body measure comfortable.',
+      tableTitle: 'All-device matrix under the current formula (click a row to jump)',
+      thDevice: 'Device',
+      thV: 'Width V',
+      thW: 'Type W',
+      thN: 'Cols n',
+      thCw: 'Module cw',
+      thBody: 'Body span',
+      thZone: 'Auto Zone',
+      formulaTitle: 'Live Formula Trace',
+      tabSolver: 'Grid',
+      tabLook: 'Look',
+      tabRuler: 'Ruler',
+      tabParts: 'Parts',
+      tabState: 'Save',
+      cwMinLabel: 'Min Module Width cwMin',
+      harmonyLabel: 'Auto Column Rounding',
+      harmAny: 'Any Int',
+      harmEven: 'Even',
+      harmDiv: 'Harmonic',
+      gapModeLabel: 'Gutter Mode',
+      gapFixed: 'Fixed px',
+      gapLead: 'Leading L',
+      gapLabel: 'Column Gutter (gap)',
+      gapKLabel: 'Gutter Ratio (× L)',
+      leadingLabel: 'Leading L',
+      measureLabel: 'Body Measure',
+      layersLabel: 'Atlas Layers',
+      resetGridBtn: 'Reset Grid Defaults',
+      paletteLabel: 'Palette',
+      viewModeLabel: 'Stage View',
+      viewBoth: 'Article + Grid',
+      viewGrid: 'Grid Only',
+      viewArt: 'Article Only',
+      langAria: 'Switch to Japanese',
+      zoneNames: { '3-zone': '3-Zone (Rail · Body · Notes)', '2-zone': '2-Zone (Rail · Body)', 'centered': 'Centered (Balanced)', 'stack': '1-Column Stack' }
+    }
+  };
+
+  function t(key){
+    const lang = root.lang === 'en' ? 'en' : 'ja';
+    return (I18N[lang] && I18N[lang][key]) || I18N.ja[key] || key;
+  }
+
+  function applyLang(){
+    const lang = root.lang === 'en' ? 'en' : 'ja';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if(I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+    $('lang').setAttribute('aria-label', t('langAria'));
+    $('lang').title = t('langAria');
+  }
+
+  /* ========== 4. 描画・同期 ========== */
+  const DEVICES = [
+    { id: '390', ja: 'iPhone 縦', en: 'iPhone Portrait', w: 390 },
+    { id: '667', ja: 'iPhone 横', en: 'iPhone Landscape', w: 667 },
+    { id: '820', ja: 'iPad 縦', en: 'iPad Portrait', w: 820 },
+    { id: '1180', ja: 'iPad 横', en: 'iPad Landscape', w: 1180 },
+    { id: '1280', ja: 'PC 標準', en: 'Desktop 1280', w: 1280 },
+    { id: '1440', ja: 'PC 広め', en: 'Desktop 1440', w: 1440 }
+  ];
+
+  function effectiveWidth(){
+    const base = state.preset === 'live' ? Math.max(320, Math.round($('stage-viewport').clientWidth - 20)) : state.width;
+    return Math.max(320, state.squeeze ? base - 360 : base);
+  }
+
+  function syncControls(){
+    const effV = effectiveWidth();
+    $('width-range').value = String(clamp(state.width, 320, 1440));
+    $('width-num').value = String(state.preset === 'live' ? effV : state.width);
+    $('width-range').disabled = state.preset === 'live';
+    $('width-num').disabled = state.preset === 'live';
+    $('panel-squeeze').setAttribute('aria-pressed', String(!!state.squeeze));
+    $('toggle-fit').setAttribute('aria-pressed', String(!!state.fit));
+
+    NeuKit.pick($('preset-width'), state.preset);
+    NeuKit.pick($('quick-mode'), state.mode);
+    NeuKit.pick($('p-harmony'), state.harmony);
+    NeuKit.pick($('p-gapmode'), state.gapMode);
+    NeuKit.pick($('p-gapk'), String(state.gapK));
+    NeuKit.pick($('p-measure'), String(state.measureEm));
+    NeuKit.pick($('p-subx'), String(state.subX));
+    NeuKit.pick($('p-suby'), String(state.subY));
+    NeuKit.pick($('p-view'), state.view);
+
+    $('quick-manual-wrap').hidden = state.mode !== 'manual';
+    $('p-cwmin-wrap').hidden = state.mode === 'manual';
+    $('p-harmony').hidden = state.mode === 'manual';
+    $('manual-cols-num').value = String(state.manualCols);
+    $('col-minus').disabled = state.manualCols <= 1;
+    $('col-plus').disabled = state.manualCols >= 12;
+
+    $('p-cwmin').value = String(state.cwMin);
+    $('v-cwmin').textContent = state.cwMin + 'px';
+    $('p-gap').value = String(state.gap);
+    $('v-gap').textContent = state.gap + 'px';
+    $('p-gap-wrap').hidden = state.gapMode === 'leading';
+    $('p-gapk').hidden = state.gapMode !== 'leading';
+    $('p-leading').value = String(state.L);
+    $('v-leading').textContent = state.L + 'px';
+
+    document.querySelectorAll('[data-layer-toggle]').forEach(btn => {
+      const k = btn.dataset.layerToggle;
+      btn.setAttribute('aria-pressed', String(!!state.layers[k]));
+    });
+  }
+
+  function render(){
+    const V = effectiveWidth();
+    const s = solveAdaptiveGrid({
+      viewportWidth: V,
+      mode: state.mode,
+      manualCols: state.manualCols,
+      cwMin: state.cwMin,
+      harmony: state.harmony,
+      gapMode: state.gapMode,
+      gap: state.gap,
+      gapK: state.gapK,
+      L: state.L,
+      measureEm: state.measureEm,
+      canvasHeight: 720
+    });
+
+    const lang = root.lang === 'en' ? 'en' : 'ja';
+    const zoneLabel = I18N[lang].zoneNames[s.zoneMode] || s.zoneMode;
+
+    /* 状態バナー（原則5＋1） */
+    const banner = $('status-banner');
+    const rec = $('status-recover');
+    banner.dataset.kind = s.status;
+    if(s.status === 'error'){
+      $('status-msg').textContent = lang === 'en'
+        ? `Cannot fit ${s.n} columns with ${s.gap}px gutters inside ${s.W.toFixed(0)}px (cw = ${s.cw.toFixed(1)}px).`
+        : `版面幅 ${s.W.toFixed(0)}px に ${s.n}列・ガター ${s.gap}px は入りません（cw = ${s.cw.toFixed(1)}px）。`;
+      rec.textContent = lang === 'en' ? 'Switch to Auto' : '自動計算に戻す';
+      rec.hidden = false;
+    } else if(s.status === 'warn'){
+      $('status-msg').textContent = lang === 'en'
+        ? `Module width is very narrow (${s.cw.toFixed(1)}px < 40px). Consider fewer columns or smaller gutter.`
+        : `モジュール幅がかなり細くなっています（${s.cw.toFixed(1)}px < 40px）。列数を減らすかガターを狭めて確認してな。`;
+      rec.textContent = lang === 'en' ? 'Switch to Auto' : '自動計算に戻す';
+      rec.hidden = false;
+    } else {
+      $('status-msg').textContent = lang === 'en'
+        ? `${state.mode === 'auto' ? 'Auto Solved' : 'Manual Locked'} · ${s.n} Columns × ${s.cw.toFixed(1)}px (Gutter ${s.gap}px preserved) · ${zoneLabel}`
+        : `${state.mode === 'auto' ? '自動計算 OK' : '手動固定 OK'} · ${s.n} 列 × ${s.cw.toFixed(1)}px（ガター ${s.gap}px 厳守） · ${zoneLabel}`;
+      rec.hidden = true;
+    }
+
+    /* メトリクスカード */
+    $('m-width').textContent = s.W.toFixed(1) + 'px';
+    $('m-width-sub').textContent = `V ${s.V}px − 2 × Margin ${s.margin.toFixed(1)}px`;
+    $('m-cols').textContent = String(s.n);
+    $('m-cols-sub').textContent = state.mode === 'auto'
+      ? `raw ${s.nRaw.toFixed(2)} → ${state.harmony}`
+      : (lang === 'en' ? 'Manual integer (1–12)' : '手動整数（1〜12）');
+    $('m-cw').textContent = s.status === 'error' ? 'N/A' : s.cw.toFixed(1) + 'px';
+    $('m-cw-sub').textContent = `gap ${s.gap}px · L ${s.L}px`;
+    $('m-zone').textContent = s.zoneMode;
+    $('m-zone-sub').textContent = zoneLabel;
+
+    /* ステージ構築 */
+    const device = $('stage-device');
+    const canvas = $('stage-canvas');
+    const typeArea = $('type-area');
+    const gridEl = $('article-grid');
+
+    device.style.width = s.V + 'px';
+    canvas.dataset.view = state.view;
+    $('stage-device-label').textContent = `V = ${s.V}px${state.squeeze ? ' (panel −360px)' : ''}`;
+    $('stage-grid-label').textContent = s.status === 'error'
+      ? 'OVERFLOW'
+      : `${s.n} cols · cw ${s.cw.toFixed(1)}px · gap ${s.gap}px · X${state.subX}/Y${state.subY}`;
+
+    const sideMargin = (s.V - s.W) / 2;
+    $('margin-left').style.width = Math.max(0, sideMargin) + 'px';
+    $('margin-right').style.width = Math.max(0, sideMargin) + 'px';
+
+    typeArea.style.width = s.W + 'px';
+    typeArea.style.setProperty('--agl-L', s.L + 'px');
+    typeArea.style.setProperty('--agl-measure', state.measureEm + 'em');
+
+    if(s.status !== 'error'){
+      gridEl.style.gridTemplateColumns = `repeat(${s.n}, minmax(0, 1fr))`;
+      gridEl.style.columnGap = s.gap + 'px';
+
+      const colSpan = (z) => `${z.start} / span ${z.span}`;
+      $('zone-hero').style.gridColumn = `1 / span ${s.n}`;
+      $('tag-hero').textContent = `HERO 1–${s.n}`;
+
+      const railEl = $('zone-rail');
+      const proseEl = $('zone-prose');
+      const notesEl = $('zone-notes');
+      const notesIn = $('notes-inline');
+      const railList = $('rail-list');
+
+      railEl.style.gridColumn = colSpan(s.rail);
+      proseEl.style.gridColumn = colSpan(s.prose);
+      railList.classList.toggle('inline-cols', s.rail.inline);
+
+      if(s.rail.inline){
+        railEl.style.gridRow = '2';
+        proseEl.style.gridRow = '3';
+      } else {
+        railEl.style.gridRow = '2';
+        proseEl.style.gridRow = '2';
+      }
+
+      if(s.notes.inline){
+        notesEl.hidden = true;
+        notesIn.hidden = false;
+      } else {
+        notesEl.hidden = false;
+        notesIn.hidden = true;
+        notesEl.style.gridColumn = colSpan(s.notes);
+        notesEl.style.gridRow = '2';
+      }
+
+      const rangeText = z => z.span === 1 ? `${z.start}` : `${z.start}–${z.start + z.span - 1}`;
+      $('tag-rail').textContent = `RAIL ${rangeText(s.rail)}${s.rail.inline ? ' · STACK' : ''}`;
+      $('tag-prose').textContent = `PROSE ${rangeText(s.prose)} · ${state.measureEm}em`;
+      $('tag-notes').textContent = `NOTES ${rangeText(s.notes)}`;
+      $('figure-art').textContent = `${s.n} COLS × ${s.cw.toFixed(1)}PX · GAP ${s.gap}PX`;
+    }
+
+    /* 実高さに合わせて AtlasGrid SVG を描画 */
+    const realHeight = Math.max(640, typeArea.scrollHeight + 16);
+    canvas.style.minHeight = realHeight + 'px';
+    const host = $('atlas-svg-host');
+    if(s.status === 'error'){
+      host.innerHTML = '';
+    } else {
+      const g = AtlasGrid.layout({
+        left: sideMargin,
+        top: 28,
+        bottom: realHeight - 24,
+        width: s.W,
+        n: s.n,
+        gap: s.gap,
+        L: s.L,
+        rowLines: 8,
+        gapLines: 1
+      });
+      if(g){
+        const subX = AtlasGrid.density(g, state.subX, 1, false).hidden ? 1 : state.subX;
+        host.innerHTML = AtlasGrid.svg(g, {
+          module: state.layers.module,
+          columnGutter: state.layers.columnGutter,
+          rowGutter: state.layers.rowGutter,
+          x: subX,
+          y: state.subY,
+          text: state.layers.text,
+          through: true,
+          preview: 0
+        }, { width: s.V, height: realHeight, d: window.devicePixelRatio || 1, opacity: 0.92 });
+      }
+    }
+
+    /* ステージの縮小フィット（狭い画面でも横はみ出しゼロ） */
+    const vp = $('stage-viewport');
+    const scaler = $('stage-scaler');
+    vp.classList.toggle('actual-size', !state.fit);
+    const avail = Math.max(240, vp.clientWidth - 20);
+    const scale = state.fit ? Math.min(1, avail / s.V) : 1;
+    const totalH = device.offsetHeight || (realHeight + 36);
+    scaler.style.width = Math.round(s.V * scale) + 'px';
+    scaler.style.height = Math.round(totalH * scale) + 'px';
+    device.style.transformOrigin = 'top left';
+    device.style.transform = scale < 0.999 ? `scale(${scale.toFixed(4)})` : '';
+    $('scale-badge').textContent = Math.round(scale * 100) + '%';
+
+    /* 全端末一括比較表 */
+    const tbody = $('matrix-body');
+    tbody.innerHTML = DEVICES.map(d => {
+      const r = solveAdaptiveGrid({
+        viewportWidth: d.w,
+        mode: state.mode,
+        manualCols: state.manualCols,
+        cwMin: state.cwMin,
+        harmony: state.harmony,
+        gapMode: state.gapMode,
+        gap: state.gap,
+        gapK: state.gapK,
+        L: state.L,
+        measureEm: state.measureEm
+      });
+      const active = Math.abs(d.w - s.V) < 4;
+      const cwStr = r.status === 'error' ? 'ERROR' : r.cw.toFixed(1) + 'px';
+      return `<tr data-jump="${d.w}" class="${active ? 'is-active' : ''}">
+        <td>${lang === 'en' ? d.en : d.ja}</td>
+        <td class="num">${d.w}px</td>
+        <td class="num">${r.W.toFixed(1)}px</td>
+        <td class="num">${r.n}</td>
+        <td class="num">${cwStr}</td>
+        <td class="num">${r.spanBody} / ${r.n}</td>
+        <td>${I18N[lang].zoneNames[r.zoneMode] || r.zoneMode}</td>
+      </tr>`;
+    }).join('');
+
+    /* リアルタイム計算式トレース */
+    const lines = [
+      `1. Margin    M  = clamp(${s.V} × 0.04, 16, 48) = ${s.margin.toFixed(1)}px`,
+      `2. Type Area W  = min(1200, ${s.V} − 2 × ${s.margin.toFixed(1)}) = ${s.W.toFixed(1)}px`,
+      `3. Gutter   gap = ${state.gapMode === 'leading' ? `${s.L} × ${state.gapK} = ${s.gap}px` : `${s.gap}px (fixed)`}`,
+      state.mode === 'auto'
+        ? `4. Columns   n  = snap_${state.harmony}(floor((${s.W.toFixed(1)} + ${s.gap}) / (${s.cwMin} + ${s.gap}))) = snap(${Math.floor(s.nRaw)}) → ${s.n}`
+        : `4. Columns   n  = ${s.n} (manual integer)`,
+      `5. Module    cw = (${s.W.toFixed(1)} − (${s.n} − 1) × ${s.gap}) / ${s.n} = ${s.cw.toFixed(2)}px`,
+      `6. Body Span    = min(${s.n}, ceil((${s.targetBodyPx} + ${s.gap} − 4) / (${s.cw.toFixed(1)} + ${s.gap}))) = ${s.spanBody} cols (free = ${s.freeCols} → ${s.zoneMode})`
+    ];
+    $('formula-out').textContent = lines.join('\n');
+  }
+
+  function update(){
+    syncControls();
+    saveState();
+    render();
+  }
+
+  /* ========== 5. イベント配線 ========== */
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  const syncTheme = () => $('theme').setAttribute('aria-pressed', String(dark()));
+  $('theme').onclick = () => {
+    root.dataset.theme = dark() ? 'light' : 'dark';
+    try { localStorage.setItem('agl-theme', root.dataset.theme); } catch {}
+    syncTheme();
+  };
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change', syncTheme);
+  syncTheme();
+
+  $('lang').onclick = () => {
+    root.lang = root.lang === 'en' ? 'ja' : 'en';
+    try { localStorage.setItem('agl-lang', root.lang); } catch {}
+    applyLang();
+    render();
+  };
+
+  $('palette').insertAdjacentHTML(
+    'beforeend',
+    KitData['swiss-chosen'].chosen.map(c => `<button type="button" class="neu-btn" value="${c.id}">${c.title.replace(/（.*/,'')}</button>`).join('')
+  );
+  NeuKit.pick($('palette'), root.dataset.palette);
+  $('palette').onchange = () => {
+    root.dataset.palette = $('palette').dataset.value;
+    try { localStorage.setItem('agl-palette', root.dataset.palette); } catch {}
+  };
+
+  $('preset-width').onchange = () => {
+    const v = $('preset-width').dataset.value;
+    state.preset = v;
+    if(v !== 'live') state.width = Number(v);
+    update();
+  };
+
+  $('width-range').oninput = e => {
+    state.preset = 'custom';
+    state.width = Number(e.target.value);
+    update();
+  };
+  $('width-num').onchange = e => {
+    const v = clamp(Math.round(Number(e.target.value) || 1180), 320, 1600);
+    state.preset = 'custom';
+    state.width = v;
+    update();
+  };
+
+  $('panel-squeeze').onclick = () => { state.squeeze = !state.squeeze; update(); };
+  $('toggle-fit').onclick = () => { state.fit = !state.fit; update(); };
+
+  $('quick-mode').onchange = () => { state.mode = $('quick-mode').dataset.value; update(); };
+  $('col-minus').onclick = () => { state.manualCols = clamp(state.manualCols - 1, 1, 12); update(); };
+  $('col-plus').onclick = () => { state.manualCols = clamp(state.manualCols + 1, 1, 12); update(); };
+  $('manual-cols-num').onchange = e => {
+    state.manualCols = clamp(Math.round(Number(e.target.value) || 1), 1, 12);
+    update();
+  };
+
+  $('status-recover').onclick = () => { state.mode = 'auto'; update(); };
+
+  $('p-cwmin').oninput = e => { state.cwMin = Number(e.target.value); update(); };
+  $('p-harmony').onchange = () => { state.harmony = $('p-harmony').dataset.value; update(); };
+  $('p-gapmode').onchange = () => { state.gapMode = $('p-gapmode').dataset.value; update(); };
+  $('p-gap').oninput = e => { state.gap = Number(e.target.value); update(); };
+  $('p-gapk').onchange = () => { state.gapK = Number($('p-gapk').dataset.value); update(); };
+  $('p-leading').oninput = e => { state.L = Number(e.target.value); update(); };
+  $('p-measure').onchange = () => { state.measureEm = Number($('p-measure').dataset.value); update(); };
+  $('p-subx').onchange = () => { state.subX = Number($('p-subx').dataset.value); update(); };
+  $('p-suby').onchange = () => { state.subY = Number($('p-suby').dataset.value); update(); };
+  $('p-view').onchange = () => { state.view = $('p-view').dataset.value; update(); };
+
+  document.querySelectorAll('[data-layer-toggle]').forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.layerToggle;
+      state.layers[k] = !state.layers[k];
+      update();
+    };
+  });
+
+  $('reset-solver').onclick = () => {
+    state = structuredClone(DEFAULTS);
+    update();
+  };
+
+  $('matrix-body').onclick = e => {
+    const tr = e.target.closest('tr[data-jump]');
+    if(!tr) return;
+    const w = Number(tr.dataset.jump);
+    state.width = w;
+    state.preset = ['390','667','820','1180','1280'].includes(String(w)) ? String(w) : 'custom';
+    state.squeeze = false;
+    update();
+  };
+
+  StateJSON.attach($('sp-state'), {
+    type: 'adaptive-grid-lab-state',
+    version: 1,
+    file: 'adaptive-grid-lab-state',
+    keys: ['agl-theme', 'agl-palette', 'agl-lang', STATE_KEY, 'movable-panel:adaptive-grid-lab', 'neu-tabs:adaptive-grid-lab'],
+    editorial: 'adaptive-grid-lab',
+    now: () => ({ theme: dark() ? 'dark' : 'light', palette: root.dataset.palette, lang: root.lang, grid: state }),
+    reveal(){
+      if($('settings').hidden) document.querySelector('[data-neu-panel=settings]').click();
+      NeuTabs.open('sp-state');
+    }
+  });
+
+  new ResizeObserver(() => render()).observe($('stage-viewport'));
+
+  applyLang();
+  syncControls();
+  render();
+})();
+</script>
+<script data-dc-editor src="../../../../plugins/editorial-controls/editor.js"></script>
+</body>
+</html>

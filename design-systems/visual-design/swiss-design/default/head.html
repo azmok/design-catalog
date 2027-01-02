@@ -667,8 +667,8 @@ function swissTypeCompute(vw,available,m=35,mode='balanced'){
 function swissType(){
  const vw=de.clientWidth||innerWidth,pr=document.querySelector('.prose'),grid=pr?.parentElement,rs=getComputedStyle(de),gs=grid?getComputedStyle(grid):rs;
  const state=window.swissTypeState?.(),m=state?.m||parseFloat(gs.getPropertyValue('--m'))||35,mode=state?.type||rs.getPropertyValue('--type-profile').trim()||'balanced';
- const n=+rs.getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
- const available=Math.max(1,vw>1100?inner-3*(inner+G)/n:inner);
+ const n=+rs.getPropertyValue('--cols')||12,q=rs.getPropertyValue('--rail').trim(),rail=q===''?3:+q,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
+ const available=Math.max(1,vw>1100?inner-rail*(inner+G)/n:inner);
  const v=swissTypeCompute(vw,available,m,mode);
  for(const [k,val] of Object.entries({'--fs':v.fs+'px','--B':v.L+'px','--b':v.q+'px','--ls':v.ls.toFixed(4)+'em','--h2-line':v.h2+'px','--h3-line':v.h3+'px'}))de.style.setProperty(k,val);
  de.dataset.cpl=v.cpl.toFixed(1);de.dataset.typeProfile=mode;window.swissTypeMetrics=v;

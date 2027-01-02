@@ -1,6 +1,6 @@
 """Atlas の線と Measure（DC#026 Phase 1・plugins/atlas-grid）の検査。クラやん（claude-code）2027-01-02。本物の画面で、線を変えても記事が動かないことと、測った数が正しいことを確かめる。
 
-  uv run --no-project --python 3.12 --with playwright==1.63.0 python scripts/test_atlas_grid.py [still|audit|moved|snap|saved|widths|export] [--app article-editor|editorial-studio]
+  uv run --no-project --python 3.12 --with playwright==1.63.0 python scripts/test_atlas_grid.py [still|audit|moved|snap|saved|widths|export|tracks|spans] [--app article-editor|editorial-studio]
   GRID_BASE=<変更前のリポジトリ> を付けると before も流し、変更前と全部の要素の位置・書き出しを比べる。GRID_OUT=<置き場所> で測った結果を JSON に残す
 
 Measure の数は、ここの PROBE で別に数え直して比べる。PROBE は画面側の測る関数（firstBaseline・leafLines・gridAudit）を使わず、文字の直前に大きさ 0 の印を置いて基準線を読む。
@@ -93,7 +93,7 @@ def still(browser, app):
             ops += [(i, lambda i=i: click(a, f'#at-{i}')), (i + ' もう一度', lambda i=i: click(a, f'#at-{i}'))]
         ops += [(f'X{v}', lambda v=v: click(a, f'#gd-cdiv [data-v="{v}"]')) for v in (1, 2, 4, 8, 12)]
         ops += [(f'Y{v}', lambda v=v: click(a, f'#at-y [data-v="{v}"]')) for v in (1, 4, 8, 12)]
-        ops += [('Row 3', lambda: field(a, 'at-rows', 3)), ('Gutter 4', lambda: field(a, 'at-gap', 4)), ('濃さ', lambda: field(a, 'at-a', 40))]
+        ops += [('Row 84px', lambda: field(a, 'tr-h', 84)), ('Row Gutter 112.5px', lambda: field(a, 'tr-rg', 112.5)), ('濃さ', lambda: field(a, 'at-a', 40))]
         ops += [(i, lambda i=i: click(a, i)) for i in ('#at-thru', '#at-small', '#at-sx', '#at-sy')]
         if w == 820:
             ops.append(('6 Columns', lambda: click(a, '#at-six')))
@@ -255,7 +255,8 @@ def saved(browser, app):
     a = start(browser, app, post=T.A)
     for s in ('#gd-cdiv [data-v="12"]', '#at-y [data-v="4"]', '#at-rg', '#at-sub'):
         click(a, s)
-    field(a, 'at-rows', 6)
+    a.js("()=>atSet({rows:6},'Row')")
+    a.settle(200)
     want = a.js('()=>(p=>[p.cdiv,p.at])(ArticleEditor.state().pageGrid)')
     eq([want[0], want[1]['y'], want[1]['rows'], want[1]['rg'], want[1]['sub'], want[1]['style']], [12, 4, 6, True, False, 'atlas'])
     full = a.state()
@@ -372,7 +373,172 @@ def before(browser, app):
             results.setdefault('before/after', {})[f"{app} {w} {'記事A' if post else '既定の記事'}"] = dict(boxes=len(got[0][0]), moved=0, css='same', guides='same' if got[0][2] == got[1][2] else 'changed')
 
 
-TESTS = dict(still=still, audit=audit, moved=moved, snap=snap, saved=saved, widths=widths, export=export, before=before)
+# ---------- 列の数・モジュールの大きさ・ガター（あずま 2027-01-02） ----------
+TRACK = "()=>{const c=pageColumns(),p=document.querySelector('.prose').getBoundingClientRect(),q=rowSize(),n=document.querySelectorAll('#pg [data-layer=module]').length;return {n:c.n,G:c.G,cw:c.cw,all:c.n*c.cw+(c.n-1)*c.G,left:c.left,prose:[p.left+scrollX,p.width],H:q.H,RG:q.RG,drawn:n,fields:['tr-n','tr-cw','tr-g','tr-h','tr-rg'].map(i=>+document.getElementById(i).value),over:document.documentElement.scrollWidth-document.documentElement.clientWidth}}"
+# なぞる：欄の上で [dx,dy] を steps 回に分けて動かす。途中で欄に出た数を全部返す
+DRAG = """async ([id,dx,dy,type,steps])=>{const e=document.getElementById(id),r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,seen=[],ev=(t,X,Y)=>e.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:7,pointerType:type,isPrimary:true,button:t==='pointermove'?-1:0,buttons:t==='pointerup'?0:1,clientX:X,clientY:Y}));
+  ev('pointerdown',x,y);for(let i=1;i<=steps;i++){ev('pointermove',x+dx*i/steps,y+dy*i/steps);seen.push(+e.value);await new Promise(k=>setTimeout(k,40))}ev('pointerup',x+dx,y+dy);return seen}"""
+
+
+def near(a, b, tol, what):
+    assert abs(a - b) <= tol, f'{what}: {a} と {b}'
+
+
+def tracks(browser, app):
+    a = start(browser, app, 1440, 900, post=T.A)
+    tab(a)
+    get = lambda: a.js(TRACK)
+    first, was = geo(a), get()
+    eq([was['n'], was['G'], round(was['all'])], [12, 28, 1200], '既定')
+    eq(a.js("()=>document.getElementById('pg-tracks').textContent"), '', '既定では CSS を足さない')
+    # A：幅を広げると、列の数とガターはそのままで、記事の幅が広がる。小数1桁まで
+    field(a, 'tr-cw', 80.3)
+    a.settle(500)
+    t = get()
+    eq([t['n'], t['G'], t['fields'][1]], [12, 28, 80.3])
+    near(t['cw'], 80.3, .02, 'モジュールの幅')
+    near(t['all'], 12 * 80.3 + 11 * 28, .2, '記事の幅')
+    assert t['prose'][1] > was['prose'][1] + 30 and t['over'] <= 0, (was, t)
+    # 列の数・ガターだけを変えると、記事の幅はそのまま
+    for i, v in (('tr-n', 6), ('tr-g', 10.5), ('tr-g', 0), ('tr-g', 40.1)):
+        field(a, i, v)
+        a.settle(400)
+        q = get()
+        near(q['all'], t['all'], .2, f'{i}={v} で記事の幅が変わった')
+        near(q['G'] if i == 'tr-g' else q['n'], v, .01, i)
+        near(q['cw'], (q['all'] - (q['n'] - 1) * q['G']) / q['n'], .02, '列の幅')
+    # 画面が上限
+    field(a, 'tr-cw', 999)
+    a.settle(400)
+    t = get()
+    assert t['over'] <= 0 and 1310 < t['all'] <= 1440 - 2 * 57.6 + .6, t
+    # 消す・戻す
+    click(a, '#tr-g-on')
+    eq([get()['G'], a.js("()=>document.getElementById('tr-g-on').textContent")], [0, 'Off'])
+    click(a, '#tr-g-on')
+    near(get()['G'], 40.1, .01, '戻したガター')
+    # 空・字・範囲の外
+    now = get()['fields']
+    for bad in ('', 'abc'):
+        for i in ('tr-n', 'tr-cw', 'tr-g', 'tr-h', 'tr-rg'):
+            field(a, i, bad)
+    eq(get()['fields'], now, '空や字では変わらない')
+    field(a, 'tr-n', 0)
+    eq(get()['n'], 1)
+    field(a, 'tr-n', 7.4)
+    eq(get()['n'], 7, '整数')
+    # なぞる：横は 0.5、指の上下は 0.1、列は整数、モジュールは 0.1
+    field(a, 'tr-g', 20)
+    def drag(i, dx, dy, kind, step, steps=12):
+        seen = a.js(DRAG, [i, dx, dy, kind, steps])
+        a.settle(250)
+        assert len(set(seen)) > 2 and all(abs(v / step - round(v / step)) < 1e-6 for v in seen), (i, kind, seen)
+        near(get()['fields'][['tr-n', 'tr-cw', 'tr-g', 'tr-h', 'tr-rg'].index(i)], seen[-1], .001, i + ' 離した後')
+        return seen
+    for i in ('tr-g', 'tr-rg'):
+        for kind in ('mouse', 'touch'):
+            s = drag(i, 40, 0, kind, .5)
+            assert s[-1] > s[0], s
+        s = drag(i, 0, -40, 'touch', .1)
+        assert s[-1] > s[0] and any(abs(v * 2 - round(v * 2)) > .01 for v in s), ('0.1 刻みにならない', s)
+        s = drag(i, 0, 40, 'touch', .1)
+        assert s[-1] < s[0], s
+    field(a, 'tr-n', 6)
+    drag('tr-n', 130, 0, 'mouse', 1)
+    field(a, 'tr-n', 6)
+    drag('tr-cw', -40, 0, 'touch', .1)
+    drag('tr-h', 0, -60, 'touch', .1)
+    # 縦は線だけ。記事は動かない
+    a.settle(600)
+    a.still()
+    base = geo(a)
+    field(a, 'tr-h', 133.3)
+    field(a, 'tr-rg', 7.7)
+    click(a, '#tr-rg-on')
+    a.settle(500)
+    same(base, geo(a), '行の高さで記事が動いた')
+    eq([get()['H'], get()['RG']], [133.3, 0])
+    click(a, '#tr-fit')
+    q = get()
+    near(q['H'] % a.js('()=>atLayout().L'), 0, .01, '行送りに合わせる')
+    # 戻す・やり直す・開き直し・JSON
+    field(a, 'tr-n', 5)
+    a.settle(500)
+    want = a.js('()=>ArticleEditor.state().pageGrid.tr')
+    a.js('()=>ArticleEditor.undo()')
+    a.settle(500)
+    assert get()['n'] != 5, '戻す'
+    a.js('()=>ArticleEditor.redo()')
+    a.settle(500)
+    eq([get()['n'], a.js('()=>ArticleEditor.state().pageGrid.tr')], [5, want], 'やり直す')
+    full, place = json.loads(json.dumps(a.state())), geo(a)
+    a.settle(500)
+    a.load(None)
+    a.still()
+    eq([get()['n'], a.js('()=>ArticleEditor.state().pageGrid.tr')], [5, want], '開き直し')
+    a.open(T.A)
+    # 幅ごとに別：スマホ・タブレットは既定のまま
+    for w, n in ((390, 4), (820, 12), (1440, 5)):
+        a.page.set_viewport_size(dict(width=w, height=900))
+        a.settle(900)
+        eq(get()['n'], n, f'{w} の列')
+    # Reset で、最初と同じ位置に戻る
+    tab(a)
+    click(a, '#tr-reset')
+    a.settle(700)
+    a.still()
+    same(first, geo(a), 'Reset')
+    eq(a.js('()=>ArticleEditor.state().pageGrid.tr'), {})
+    eq(a.js('s=>ArticleEditor.importState(s).errors', full), [])
+    a.settle(700)
+    a.still()
+    same(place, geo(a), 'JSON の読み込み')
+    full['pageGrid']['tr'] = dict(desktop=dict(n='x', G=-4, W=None, h=1e9), zz=dict(n=3), phone=7)
+    a.js('s=>ArticleEditor.importState(s)', full)
+    a.settle(500)
+    eq([a.js('()=>ArticleEditor.state().pageGrid.tr'), get()['n']], [{}, 12], '壊れた値')
+    eq(a.errors, [])
+    a.close()
+
+
+# ---------- どの列の数・ガターでも、はみ出さず、部品の端が列に乗る。書き出しも同じ ----------
+# .sgcs-art-in は Studio の表紙の絵。枠の中で切り抜くので、既定でも画面より大きい
+SPAN = """()=>{const c=pageColumns(),W=document.documentElement.clientWidth,bad=[],s=c.cw+c.G;
+ for(const e of document.querySelectorAll('body>header.hero *,body>main.art *,body>section.related *,body>footer.foot *')){if(e.closest('.ui,svg,pre,.tbl,table,math,.sgcs-art-in')||!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(r.width&&(r.right>W+1||r.left<-1))bad.push('はみ出し '+e.localName+'.'+e.className)}
+ for(const q of ['.hero hgroup','.poster','.hmeta','.prose','.related h2','.related ul','.related li','.journal-cols>*'])for(const e of document.querySelectorAll(q)){const r=e.getBoundingClientRect();if(!r.width)continue;for(const v of [(r.left-c.left)/s,(r.right+c.G-c.left)/s])if(Math.abs(v-Math.round(v))*s>.6)bad.push('列の外 '+q+' '+v.toFixed(2))}
+ const p=document.querySelector('.prose').getBoundingClientRect(),l=document.querySelector('.rail').getBoundingClientRect();if(l.right>p.left+1&&l.bottom>p.top+1)bad.push('目次と本文が重なる');
+ if(document.documentElement.scrollWidth>W)bad.push('横に動く');return bad.slice(0,6)}"""
+# 冒頭の図（.poster）は入れない：Studio の画面では隠して別の表紙を出し、書き出しには入る
+BOX = "()=>['.hero hgroup','.hmeta','.rail','.prose','.related ul','.related li','.journal-cols>*'].flatMap(q=>[...document.querySelectorAll(q)].slice(0,4).map(e=>{const r=e.getBoundingClientRect();return [q,Math.round(r.left),Math.round(r.width)]}))"
+
+
+def spans(browser, app):
+    for w, h in ((1440, 900), (1000, 800), (820, 1180), (320, 700)):
+        a = start(browser, app, w, h)
+        for n, G, W in ((1, 28, None), (2, 0, None), (3, 60.5, None), (5, 0, None), (6, 12, None), (8, 28, 640), (16, 7.3, None), (24, 60.5, None)):
+            a.js("([n,G,W])=>trackSet({n,G,W:W||undefined})", [n, G, W])
+            a.settle(260)
+            eq(a.js(SPAN), [], f'{w}px n={n} G={G} W={W}')
+        if w in (1440, 820):   # 書き出した HTML を、同じ幅と、境目の反対側で開く
+            a.js("()=>trackSet({n:5,G:9.5,W:700})")
+            a.settle(700)
+            html = a.js("""async()=>{let out;const C=URL.createObjectURL,K=HTMLAnchorElement.prototype.click;URL.createObjectURL=b=>{out=b;return C.call(URL,b)};HTMLAnchorElement.prototype.click=()=>{};
+              document.getElementById('xresp').click();for(let i=0;i<120&&!out;i++)await new Promise(r=>setTimeout(r,100));URL.createObjectURL=C;HTMLAnchorElement.prototype.click=K;return await out.text()}""")
+            want = a.js(BOX)
+            g = browser.new_page(viewport=dict(width=w, height=h))
+            g.route('**/*', lambda r: r.abort())
+            g.set_content(html, wait_until='domcontentloaded')
+            g.wait_for_timeout(900)
+            eq(g.evaluate(BOX), want, f'{w}px の書き出し')
+            g.set_viewport_size(dict(width=390, height=800))
+            g.wait_for_timeout(500)
+            eq(g.evaluate("()=>[getComputedStyle(document.querySelector('.g12')).gridTemplateColumns.split(' ').length,document.documentElement.scrollWidth]"), [4, 390], '書き出しのスマホ幅は既定のまま')
+            g.close()
+        eq(a.errors, [])
+        a.close()
+
+
+TESTS = dict(still=still, audit=audit, moved=moved, snap=snap, saved=saved, widths=widths, export=export, tracks=tracks, spans=spans, before=before)
 
 
 def main():

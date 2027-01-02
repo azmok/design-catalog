@@ -1050,15 +1050,24 @@ pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--g-fill);
     </div>
 
     <div class="pn" data-p="grid" id="gd" hidden>
+      <details class="grp" open id="tr-grp"><summary>Columns &amp; Rows<span class="sp"></span><button class="sb" id="tr-reset" type="button">Reset</button></summary>
+        <div class="g2"><label class="fld"><span class="fl" data-scrub="tr-n">Columns</span><input id="tr-n" inputmode="numeric" autocomplete="off"></label>
+          <label class="fld"><span class="fl" data-scrub="tr-cw">Module W</span><input id="tr-cw" inputmode="decimal" autocomplete="off"><em>px</em></label></div>
+        <div class="tr-g"><label class="fld"><span class="fl" data-scrub="tr-g">Column Gutter</span><input id="tr-g" inputmode="decimal" autocomplete="off"><em>px</em></label><button class="sb" id="tr-g-on" type="button" aria-label="Column Gutter"></button></div>
+        <p class="msg" id="tr-i" role="status"></p>
+        <div class="g2"><label class="fld"><span class="fl" data-scrub="tr-h">Module H</span><input id="tr-h" inputmode="decimal" autocomplete="off"><em>px</em></label><button class="sb" id="tr-fit" type="button">行送り（L）に合わせる</button></div>
+        <div class="tr-g"><label class="fld"><span class="fl" data-scrub="tr-rg">Row Gutter</span><input id="tr-rg" inputmode="decimal" autocomplete="off"><em>px</em></label><button class="sb" id="tr-rg-on" type="button" aria-label="Row Gutter"></button></div>
+        <p class="msg" id="tr-r-i" role="status"></p>
+        <p class="msg">横の数字を変えると記事も並び直す。縦は線だけ変わり、文字は行送りの線に残る。ガターは横ドラッグで 0.5px、指で上下になぞると 0.1px ずつ。</p>
+      </details>
       <details class="grp" open id="at-grp"><summary>Swiss Grid<span class="sp"></span><button class="sb" id="at-reset" type="button">Reset guides</button></summary>
         <div class="al-row"><b>Guide style</b><div class="sg" id="at-style" role="group" aria-label="Guide style"><button data-v="blue">Blue</button><button data-v="atlas">Atlas</button></div></div>
+        <div class="al-row" id="at-show"><b>色で見せる線と面</b></div>
         <div class="rh-layers" id="at-layers" role="group" aria-label="Atlas layers"></div>
         <div class="al-row"><b>Subdivision Line (X)</b><div class="sg" id="gd-cdiv" role="group" aria-label="Subdivision Line (X)"><button data-v="1">None</button><button data-v="2">2</button><button data-v="4">4</button><button data-v="8">8</button><button data-v="12">12</button></div></div>
         <p class="msg" id="at-x-i" role="status"></p>
         <div class="al-row" id="at-y-row"><b>Baseline Grid (Row Y)</b><div class="sg" id="at-y" role="group" aria-label="Baseline Grid (Row Y)"><button data-v="1">None</button><button data-v="4">4</button><button data-v="8">8</button><button data-v="12">12</button></div></div>
         <div id="at-more">
-          <div class="g2"><label class="fld"><span class="fl" data-scrub="at-rows">Row</span><input id="at-rows" inputmode="decimal" autocomplete="off"><em>L</em></label>
-            <label class="fld"><span class="fl" data-scrub="at-gap">Row Gutter</span><input id="at-gap" inputmode="decimal" autocomplete="off"><em>L</em></label></div>
           <p class="msg" id="at-y-i"></p>
           <div class="al-row"><b id="at-thru-l">Text lines through Row Gutter</b><button class="sb" id="at-thru" aria-labelledby="at-thru-l at-thru"></button></div>
           <div class="al-row"><b id="at-six-l">Preview 6 Columns</b><button class="sb" id="at-six" aria-labelledby="at-six-l at-six"></button></div>
@@ -1332,6 +1341,7 @@ $('covsum').textContent=`${ALL.length} 要素のうち ${used} 要素を使用�
 </style>
 <style>
 .al-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px}
+.tr-g{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;margin-top:8px}#tr-grp .g2+.msg,#tr-grp .tr-g+.msg{margin:6px 0 10px}#tr-grp .sb{min-width:0}
 .al-row b{font-size:12px}
 .al-row>.lbl{flex:none}.gd-lv{flex-wrap:wrap;justify-content:flex-end}
 .al-row+.msg{margin-top:0}
@@ -1973,6 +1983,7 @@ if(typeof module==='object'&&module.exports)module.exports=root.MixedType;
 })(typeof window!=='undefined'?window:globalThis);
 
 /*</plugin:mixed-type>*/</script>
+<style id="pg-tracks"></style>
 <script>
 {
 /* ================= editor (blog) ================= */
@@ -1986,6 +1997,7 @@ const editable=t=>t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.ta
 let PGI=0;
 const DEF={primary:'#075056',accent:'#FF5B04',gridColor:'#2979FF',pg:{cols:false,cdiv:4,base:true,rows:false,B:14,off:0,L:12,g:4,a:15,snap:true,bl:true,blP:true,blH:true,unit:'line',band:true,to:'text',fit:'all',os:false,oe:false,lv:{h1:true,h2:true,h3:true,h4:true,h5:true,h6:true},eg:{p:'base',h1:'base',h2:'base',h3:'base',h4:'base',h5:'base',h6:'base'},v:3,mod:'page',ov:{}},lay:{m:35,mw:62,al:'right',h:2,type:'balanced',gridSync:true,face:'original'}};
 DEF.pg.at={v:2,style:'atlas',mod:true,cg:false,rg:false,sub:true,ry:true,text:true,y:8,rows:8,gap:1,thru:true,six:false,a:100,small:false,sx:true,sy:true};   /* 線の見え方だけの設定。読むページ用の Swiss Default に混ざらないよう、上の1行とは分けて足す */
+DEF.pg.tr={};   /* 列の数・幅・ガターと行の高さ。画面の幅ごと（phone・tablet・desktop）。空＝既定 */
 /* 記事の種類にかかわらず Roboto Mono＋Zen を既定にする（あずま 2026-12-27・#008）。なくした書体（jetbrains-zen・journal・zen）で保存した分は、開くときに faceNow で読み替える。Noto は維持。 */
 DEF.lay.face=AE_CFG.typeface==='original'?'original':'roboto-zen';
 const faceNow=f=>window.MixedType.tokens.legacyFaces[f]||f;
@@ -2090,11 +2102,102 @@ function gridLines(H){
 }
 /* ページの段：段の数・すき間・1段の幅・左端 */
 function pageColumns(){
-  const rs=getComputedStyle(document.documentElement),n=+rs.getPropertyValue('--cols')||12,G=parseFloat(rs.getPropertyValue('--G'))||24;
+  const rs=getComputedStyle(document.documentElement),n=+rs.getPropertyValue('--cols')||12,raw=rs.getPropertyValue('--G').trim(),g=parseFloat(/^[\d.]+px$/.test(raw)?raw:getComputedStyle(document.querySelector('.g12')).columnGap),G=Number.isFinite(g)?g:0;
   const w=document.querySelector('.wrap'),wr=w.getBoundingClientRect(),wc=getComputedStyle(w),pl=parseFloat(wc.paddingLeft)||0,pr=parseFloat(wc.paddingRight)||0;
   return {n,G,left:wr.left+scrollX+pl,cw:(wr.width-pl-pr-(n-1)*G)/n};
 }
 const columnWidth=()=>Math.round(pageColumns().cw*1e4)/1e4;
+/* ---------- 列の数・モジュールの大きさ・ガター（あずま 2027-01-02） ----------
+   S.pg.tr[画面の幅]＝{n 列の数, G ガター, W 記事の幅, h・hL 行の高さ（px・L の数）, rg・rgL 行のガター, Gk・rgk 消す前の値}。無い項目は既定。
+   モジュールの幅は W として持つ。列の数かガターだけを変えたときは、W をそのままにして列の幅を計算し直す。
+   横は CSS の変数と、部品が何列ぶんかを書き換えるので、記事も動く。同じ CSS を書き出しにも入れる。縦（h・rg）は線だけ */
+const TR_BASE={phone:{n:4,G:16},tablet:{n:12,G:28},desktop:{n:12,G:28}},TR_W=1200,TR_MIN=8;
+const TR_AT={phone:[0,700],tablet:[701,1100],desktop:[1101,0]},TR_R={n:[1,24],G:[0,200],W:[TR_MIN,6000],h:[24,2000],hL:[1,100],rg:[0,1000],rgL:[0,50],Gk:[.1,200],rgk:[.1,1000]};
+const r1=v=>Math.round(v*10)/10,trW=v=>Math.round(v*1e4)/1e4;
+function readTr(o){
+  const out={};
+  for(const w in TR_BASE){const s=o?.[w],t={};if(!s||typeof s!=='object')continue;
+    for(const k in TR_R){const v=s[k];if(typeof v==='number'&&Number.isFinite(v)&&v>=TR_R[k][0]&&v<=TR_R[k][1])t[k]=/^(n|hL|rgL)$/.test(k)?Math.round(v):k==='W'?trW(v):r1(v)}
+    if(Object.keys(t).length)out[w]=t}
+  return out;
+}
+const trackOf=(w,tr)=>{const b=TR_BASE[w],t={W:TR_W,...b,...tr?.[w]};return {...t,own:t.n!==b.n||t.G!==b.G||t.W!==TR_W}};
+/* PC で目次と本文を左右に分けるときの、目次の列の数。2列までは上下に積む */
+const railOf=(w,n)=>w!=='desktop'||n<3?0:Math.max(1,Math.round(n/4));
+/* その幅の画面での、列の幅・ガター・記事の幅（CSS の min() と同じ計算） */
+function trackSize(t,vw){const A=Math.min(t.W,vw-2*Math.max(20,vw*.04)),G=t.n<2?0:Math.max(0,Math.min(t.G,(A-t.n*TR_MIN)/(t.n-1)));return {A,G,cw:(A-(t.n-1)*G)/t.n}}
+function trackCSS(tr){
+  const out=[];
+  for(const w in TR_BASE){
+    const t=trackOf(w,tr);if(!t.own)continue;
+    const {n}=t,g0=TR_BASE[w].G,[lo,hi]=TR_AT[w],media=(a,b,css)=>css&&out.push('@media '+[a&&'(min-width:'+a+'px)',b&&'(max-width:'+b+'px)'].filter(Boolean).join(' and ')+'{\n'+css+'}');
+    const {cw,G}=trackSize(t,{phone:390,tablet:820,desktop:1440}[w]),A='min('+t.W+'px,100vw - 2*var(--pad))',tight=trackSize(t,lo||320).G<t.G;
+    const span=px=>Math.min(n,Math.max(1,Math.ceil((px+G)/(cw+G)-.02))),cells=k=>'calc('+k+'*var(--cw) + '+(k-1)+'*var(--G))';
+    const rail=railOf(w,n),P=n-rail,tpl=k=>P<2?'minmax(0,1fr) minmax(0,2fr)':cells(Math.min(k,P-1))+' minmax(0,1fr)';
+    const at=k=>Math.round((k-1)*n/12)+1,from=(a,b)=>'grid-column:'+a+'/'+b;
+    const q=[1,2,4,8].find(k=>cw/k<=48)||12,wide=w==='desktop',dl=wide?150:w==='tablet'?90:70;
+    let c=':root{--cols:'+n+';--G:'+(tight&&n>1?'min('+t.G+'px,calc(('+A+' - '+n*TR_MIN+'px)/'+(n-1)+'))':t.G+'px')+';--cw:calc(('+A+' - '+(n-1)+'*var(--G))/'+n+')'+(wide?';--rail:'+rail:'')+'}\n';
+    if(t.W!==TR_W)c+='.wrap,.foot .journal-cols,.foot .copyright{width:min('+t.W+'px,100% - 2*var(--pad))}\n';
+    /* 字下げや、並んだリンクの間は、列のガターではない。0 にしても文字が線や隣に付かないように、元の値のまま */
+    c+='blockquote{padding-left:'+g0+'px}pre:not(.ui *){padding-right:'+g0+'px}.site nav ul,.opts{column-gap:'+g0+'px}.related ul{row-gap:'+g0+'px}\n';
+    c+='.hmeta{grid-template-columns:repeat(auto-fill,min(100%,'+cells(span(110))+'))}\n.toc a{grid-template-columns:max(20px,calc(var(--cw)/'+q+')) minmax(0,1fr)}\n';
+    c+='.prose dl,.spec dl.def{grid-template-columns:'+tpl(span(dl))+'}\n'+(wide?'.spec dl.def{grid-template-columns:'+tpl(span(70))+'}\n':'')+'.inl{grid-template-columns:'+(P<2?'minmax(0,1fr) minmax(0,2fr)':'calc('+Math.min(span(wide?150:w==='tablet'?90:100),P-1)+'*(var(--cw) + var(--G))) minmax(0,1fr)')+'}\n';
+    const foot=Math.min(n,Math.max(Math.round(n/{phone:2,tablet:3,desktop:4}[w]),span(wide||w==='tablet'?150:130)));
+    c+='.foot .journal-cols>*{grid-column:span '+foot+'}\n'+(w==='tablet'?'.foot .journal-cols>:first-child{grid-column:1/-1}\n':w==='phone'?'.foot .journal-cols>.social{grid-column:1/-1}\n':'');
+    if(!wide){const u='calc(var(--cw) + var(--G))',X='calc(var(--m)*var(--fs,16px) + var(--G))';   /* 中央に置くので、列の数が偶数なら偶数の列、奇数なら奇数の列の幅 */
+      c+='.rail,.prose{max-width:calc('+(n%2?'max(0px,round(nearest,'+X+' - '+u+',2*'+u+')) + '+u:'max(2*'+u+',round(nearest,'+X+',2*'+u+'))')+' - var(--G))}\n'}
+    else{
+      c+=rail?'.rail{'+from(1,rail+1)+(t.G<14?';padding-right:'+r1(14-t.G)+'px':'')+'}.prose{'+from(rail+1,-1)+'}\n':'.rail{grid-column:1/-1;position:static;margin-bottom:var(--B)}.prose{grid-column:1/-1}\n';
+      const k=P<3?0:Math.round(P/3);c+='.prose .note{width:'+(k?'calc((100% + var(--G))*'+k+'/'+P+' - var(--G))':'calc((100% + var(--G))/3 - var(--G))')+'}\n';
+    }
+    media(lo,hi,c);
+    /* 左右に分かれるのは 901px から。それより狭い所は、もとの CSS が全幅にしている */
+    if(w!=='phone'){
+      const side=n<3?0:Math.max(1,Math.round(n/4)),h=Math.min(n,Math.max(2,at(10))),R=n-side;
+      const grid=(box,N)=>{const k=Math.min(N,Math.max(1,Math.floor(N/3),span(150)));return box+'{grid-template-columns:repeat('+N+',minmax(0,1fr))}'+box+'>*{grid-column:span '+k+'}'+(box==='.cards'?box+'>.w2{grid-column:span '+Math.min(N,2*k)+'}'+box+'>.w3{grid-column:1/-1}':'')};
+      let d=n<3?'.hero hgroup,.hmeta{grid-column:1/-1}.poster{grid-column:1/-1;grid-row:auto;height:220px;min-height:0}.site nav,.site search{grid-column:1/-1}\n'
+        :'.hero hgroup,.hmeta{'+from(1,h)+'}.poster{'+from(h,-1)+'}.site nav{'+from(side+1,h)+'}.site search{'+from(h,-1)+'}\n';
+      if(n>2&&h<=side+1)d+='.site nav,.site search{grid-column:1/-1}\n';
+      d+=(side?'.related h2{'+from(1,side+1)+'}.related ul{'+from(side+1,-1)+'}':'.related h2,.related ul{grid-column:1/-1}')+'\n'+grid('.related ul',R)+'\n';
+      media(Math.max(901,lo),hi,d);
+      if(wide)media(lo,hi,(rail?'.spec-h{'+from(1,rail+1)+'}.cards{'+from(rail+1,-1)+'}':'.spec-h,.cards{grid-column:1/-1}')+'\n'+grid('.cards',P)+'\n');
+      else media(801,hi,grid('.cards',n)+'\n');
+    }
+  }
+  return out.join('\n');
+}
+function trackStyle(){const e=$('pg-tracks'),t=trackCSS(S.pg.tr);if(e.textContent!==t){e.textContent=t;document.documentElement.style.removeProperty('--cw')}}   /* --cw は揃える処理が測って入れた値。測り直すまでは CSS の計算に戻す */
+function rowSize(){const t=S.pg.tr[plWidth()]||{},A=S.pg.at,L=metrics.L;return {H:t.h??(t.hL??A.rows)*L,RG:t.rg??(t.rgL??A.gap)*L}}
+/* いまの画面の幅の設定だけを替える。S.pg.tr は履歴と共有するので、いつも新しい物に替える。v が undefined の項目は消す */
+function trackSet(o){
+  const w=plWidth(),t={...S.pg.tr[w],...o};for(const k in t)if(t[k]===undefined)delete t[k];
+  const tr={...S.pg.tr,[w]:t};if(!Object.keys(t).length)delete tr[w];S.pg.tr=tr;
+  const was=$('pg-tracks').textContent;trackStyle();
+  if($('pg-tracks').textContent!==was){window.swissType?.();window.swissLayout?.();snapLater()}
+  pgRender();atSync();saveUI();
+}
+const trackRoom=()=>document.documentElement.clientWidth-2*Math.max(20,innerWidth*.04);
+function trackSync(){
+  const c=pageColumns(),w=plWidth(),{H,RG}=rowSize(),L=metrics.L,all=c.n*c.cw+(c.n-1)*c.G,px=v=>fmt(r2(v))+'px',whole=v=>Math.abs(v/L-Math.round(v/L))<1e-3,on=(id,v)=>{$(id).textContent=v?'On':'Off';$(id).setAttribute('aria-pressed',String(v))};
+  on('tr-g-on',trackOf(w,S.pg.tr).G>0);on('tr-rg-on',RG>0);
+  $('tr-i').textContent=PL_W[w]+'の幅だけの設定。'+c.n+' × '+px(c.cw)+(c.n>1?' ＋ '+(c.n-1)+' × '+px(c.G):'')+' = '+px(all)+(all>=trackRoom()-.6?'。画面いっぱい。モジュールを広げるには、列の数かガターを減らす。':'。');
+  $('tr-r-i').textContent='Row '+fmt(r2(H/L))+'L・Row Gutter '+fmt(r2(RG/L))+'L（L = '+px(L)+'）'+(whole(H+RG)?'。':'。L の整数倍ではないので、行の区切りは下へ行くほど文字の線とずれる。');
+  $('tr-fit').disabled=whole(H)&&whole(RG);$('tr-reset').disabled=!S.pg.tr[w];
+}
+function buildTracks(){
+  const c=()=>pageColumns(),area=()=>Math.min(trackOf(plWidth(),S.pg.tr).W,trackRoom()),f=(id,o)=>reg(id,o);
+  f('tr-n',{label:'Columns',min:1,get max(){const G=c().G;return Math.max(1,Math.min(TR_R.n[1],Math.floor((area()+G)/(TR_MIN+G))))},step:1,rate:.04,get:()=>c().n,set:v=>{v=Math.round(v);if(v!==c().n)trackSet({n:v})}});
+  f('tr-cw',{label:'Module Width',min:TR_MIN,get max(){const q=c();return Math.max(TR_MIN,Math.floor((trackRoom()-(q.n-1)*q.G)/q.n*10+1e-6)/10)},step:.1,rate:.1,get:()=>r1(c().cw),set:v=>{const q=c();v=r1(v);if(v!==r1(q.cw))trackSet({W:trW(q.n*v+(q.n-1)*q.G)})}});
+  f('tr-g',{label:'Column Gutter',min:0,get max(){const n=c().n;return n<2?TR_R.G[1]:Math.max(0,Math.min(TR_R.G[1],Math.floor((area()-n*TR_MIN)/(n-1)*10+1e-6)/10))},step:.5,fine:.1,get:()=>r1(c().G),set:v=>{v=r1(v);if(v!==r1(c().G))trackSet({G:v})}});
+  f('tr-h',{label:'Module Height',min:TR_R.h[0],max:TR_R.h[1],step:.1,rate:.2,get:()=>metrics?r1(rowSize().H):'',set:v=>{v=r1(v);if(v!==r1(rowSize().H))trackSet({h:v,hL:undefined})}});
+  f('tr-rg',{label:'Row Gutter',min:0,max:TR_R.rg[1],step:.5,fine:.1,get:()=>metrics?r1(rowSize().RG):'',set:v=>{v=r1(v);if(v!==r1(rowSize().RG))trackSet({rg:v,rgL:undefined})}});
+  const done=label=>{syncNums();commit(label,false)};
+  $('tr-g-on').onclick=()=>{const t=trackOf(plWidth(),S.pg.tr);trackSet(t.G>0?{G:0,Gk:t.G}:{G:t.Gk||TR_BASE[plWidth()].G,Gk:undefined});done('Column Gutter')};
+  $('tr-rg-on').onclick=()=>{const {RG}=rowSize(),t=S.pg.tr[plWidth()]||{};trackSet(RG>0?{rg:0,rgL:undefined,rgk:r1(RG)}:{rg:t.rgk||r1(metrics.L),rgL:undefined,rgk:undefined});done('Row Gutter')};
+  $('tr-fit').onclick=()=>{const {H,RG}=rowSize(),L=metrics.L;trackSet({h:undefined,hL:Math.max(1,Math.round(H/L)),rg:undefined,rgL:Math.round(RG/L)});done('Row を行送りに合わせる')};
+  $('tr-reset').onclick=e=>{e.preventDefault();trackSet(Object.fromEntries(Object.keys(TR_R).map(k=>[k,undefined])));done('Columns & Rows を既定に戻す')};
+  aeCSS.push(st=>{const t=trackCSS(st.pg?.tr);return t&&['','/* 列の数・モジュールの幅・ガター */',t]});
+}
 /* 段の両端と、段の中を 2・4・8・12 等分した線。両端は濃く、中は半分の濃さ。中の線は、間が 8px より細かいと出さない */
 function columnLines(H,{n,G,left,cw}){
   const all=S.pg.cdiv,k=atFine({cw}).hidden?1:all,d=devicePixelRatio||1,px=v=>+(Math.round(v*d)/d).toFixed(4),W=document.documentElement.clientWidth;if(all<2)return '';
@@ -2114,7 +2217,7 @@ const AT_LAYERS={mod:['Module','#E5484D','<rect x="1" width="8" height="7"/><rec
 function atLayout(){
   const c=pageColumns(),m=metrics,r=[...document.querySelectorAll(ROOTS)].filter(e=>!e.matches('.ui')&&e.getClientRects().length).map(e=>e.getBoundingClientRect());
   if(!m||!r.length)return null;
-  return AtlasGrid.layout({left:c.left,width:c.n*c.cw+(c.n-1)*c.G,n:c.n,gap:c.G,L:m.L,rowLines:S.pg.at.rows,gapLines:S.pg.at.gap,top:Math.min(...r.map(q=>q.top))+scrollY,bottom:Math.max(...r.map(q=>q.bottom))+scrollY});
+  return AtlasGrid.layout({left:c.left,width:c.n*c.cw+(c.n-1)*c.G,n:c.n,gap:c.G,L:m.L,rowLines:rowSize().H/m.L,gapLines:rowSize().RG/m.L,top:Math.min(...r.map(q=>q.top))+scrollY,bottom:Math.max(...r.map(q=>q.bottom))+scrollY});
 }
 const atFine=({cw})=>AtlasGrid.density({cw},S.pg.cdiv,visualViewport?.scale||1,S.pg.at.small);
 const atSix=()=>plWidth()==='tablet';
@@ -2368,6 +2471,7 @@ function readPg(p){
     else if(k==='v')S.pg.v=p.v>=3?3:2;
     else if(k==='cdiv')S.pg.cdiv=[1,2,4,8,12].includes(p.cdiv)?p.cdiv:DEF.pg.cdiv;   /* 12 は 2027-01-01 から。前の版で開くと 4 になる */
     else if(k==='at')S.pg.at=upAt(p);
+    else if(k==='tr')S.pg.tr=readTr(p.tr);
     else if(k==='lv')S.pg.lv=readLv(p.lv,!(p.v>=3));
     else if(k==='eg')S.pg.eg=readEg(p.eg);
     else if(typeof p[k]===typeof DEF.pg[k]&&(!PG_ONE[k]||PG_ONE[k].includes(p[k])))S.pg[k]=p[k];
@@ -2684,11 +2788,13 @@ document.addEventListener('pointerdown',e=>{if(e.button>0)return;
   if(!l){const i=numInput(e.target);if(!i||document.activeElement===i)return;l=i;id=i.id}
   const d=NUM[id];if(!d||(d.on&&!d.on()))return;
   e.preventDefault();const touch=e.pointerType!=='mouse',isIn=l.tagName==='INPUT',slop=isIn?(touch?8:4):2;
-  let val=+d.get()||0,lx=e.clientX,ly=e.clientY,lt=e.timeStamp,dist=0,moved=false;
+  let val=+d.get()||0,lx=e.clientX,ly=e.clientY,lt=e.timeStamp,dist=0,moved=false,fine=0;const x0=lx,y0=ly;
   try{l.setPointerCapture(e.pointerId)}catch(_){}l.classList.add('on');
   const mv=ev=>{const dx=ev.clientX-lx,dy=ev.clientY-ly,dt=Math.max(1,ev.timeStamp-lt);lx=ev.clientX;ly=ev.clientY;lt=ev.timeStamp;
-    const m=dx-dy;dist+=Math.abs(dx)+Math.abs(dy);if(!moved){if(dist<slop)return;moved=true;document.body.style.cursor='ns-resize'}
-    val=num(val+m*rateOf(d)*scrubAccel(Math.abs(m)/dt,touch)*(ev.shiftKey?10:1),d.min,d.max);liveNum(id,roundTo(val,stepOf(d)))};
+    let m=dx-dy;dist+=Math.abs(dx)+Math.abs(dy);if(!moved){if(dist<slop)return;moved=true;if(d.fine)fine=touch&&Math.abs(ev.clientY-y0)>Math.abs(ev.clientX-x0)?d.fine:-1;document.body.style.cursor='ns-resize'}
+    /* fine のある欄（ガター）は、なぞり始めの向きで決まる：指で上下＝細かい刻み、横＝ふつうの刻み */
+    if(fine)m=fine>0?-dy:touch?dx:m;const st=fine>0?fine:stepOf(d);
+    val=num(val+m*(fine>0?fine*.25:rateOf(d))*scrubAccel(Math.abs(m)/dt,touch)*(ev.shiftKey?10:1),d.min,d.max);liveNum(id,roundTo(val,st))};
   const up=()=>{l.removeEventListener('pointermove',mv);l.removeEventListener('pointerup',up);l.removeEventListener('pointercancel',up);document.body.style.cursor='';l.classList.remove('on');
     if(moved){flushLive();commit(labelFor(d))}else if(!l.classList.contains('sw')){const i=$(id);i.focus();i.select&&i.select()}};
   l.addEventListener('pointermove',mv);l.addEventListener('pointerup',up);l.addEventListener('pointercancel',up)});
@@ -2708,6 +2814,7 @@ document.addEventListener('dblclick',e=>{const l=e.target.closest('.fl[data-prop
 /* ---------- page grid controls ---------- */
 let edgeFor='p';
 function buildPG(){
+  buildTracks();
   const o={pgL:['L',1,96,1,'段の帯の高さ'],pgG:['g',0,32,1,'段の帯の間'],pgA:['a',5,100,5,'グリッドの濃さ']};
   for(const [id,[k,a,b,st,lb]] of Object.entries(o))reg(id,{label:lb,min:a,max:b,step:st,get:()=>S.pg[k],set:v=>{S.pg[k]=Math.round(v);pgRender();syncRhythm();if(k!=='a'&&S.pg.band)snapLater();saveUI()}});
   const flip=(id,k,name)=>{$(id).onclick=()=>{S.pg[k]=!S.pg[k];syncRhythm();snapSections();saveUI();commit(name,false);toast(name+' '+(S.pg[k]?'オン':'オフ'))}};
@@ -2720,7 +2827,7 @@ function buildPG(){
   $('at-style').onclick=e=>{const b=e.target.closest('button');if(b)atSet({style:b.dataset.v},'Guide style')};
   $('at-y').onclick=e=>{const b=e.target.closest('button');if(b)atSet({y:+b.dataset.v,ry:b.dataset.v!=='1'},'Baseline Grid (Row Y)')};
   $('at-reset').onclick=e=>{e.preventDefault();S.pg.cdiv=DEF.pg.cdiv;atSet({...DEF.pg.at,style:S.pg.at.style},'Reset guides')};
-  for(const [k,label] of [['rows','Row'],['gap','Row Gutter'],['a','Opacity']])reg('at-'+k,{label,min:AT_R[k][0],max:AT_R[k][1],step:k==='a'?5:1,get:()=>S.pg.at[k],set:v=>{S.pg.at={...S.pg.at,[k]:Math.round(v)};atSync();pgRender();saveUI()}});
+  for(const [k,label] of [['a','Opacity']])reg('at-'+k,{label,min:AT_R[k][0],max:AT_R[k][1],step:k==='a'?5:1,get:()=>S.pg.at[k],set:v=>{S.pg.at={...S.pg.at,[k]:Math.round(v)};atSync();pgRender();saveUI()}});
   $('at-meas').addEventListener('toggle',auditLater);
   const pick=(id,run)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;run(b.dataset.v);syncRhythm();snapSections();saveUI()}};
   $('gd-lv').innerHTML=LEVELS.map(k=>`<button data-v="${k}">${k.toUpperCase()}</button>`).join('');
@@ -2748,11 +2855,11 @@ function atSync(){
   for(const [id,v] of [['at-style',A.style],['at-y',A.y],['gd-cdiv',S.pg.cdiv]])for(const b of $(id).children){b.setAttribute('aria-pressed',String(b.dataset.v===String(v)));b.disabled=off}
   for(const k in AT_LAYERS){set('at-'+k,A[k]&&!off);$('at-'+k).disabled=off}
   for(const k of ['thru','six','small'])set('at-'+k,A[k],A[k]?'On':'Off');for(const k of ['sx','sy'])set('at-'+k,A[k]);
-  $('at-layers').hidden=$('at-y-row').hidden=$('at-more').hidden=!atlas;
+  $('at-show').hidden=$('at-layers').hidden=$('at-y-row').hidden=$('at-more').hidden=!atlas;
   for(const k of ['cols','base','rows'])if($('rh-'+k))$('rh-'+k).hidden=atlas;
   $('at-x-i').textContent=S.pg.cdiv<2?'':'Column '+fmt(r2(c.cw))+'px ÷ '+S.pg.cdiv+' = '+fmt(r2(f.step))+'px'+(f.hidden?'。8px より細かいので隠している（選んだ '+S.pg.cdiv+' は残る）。指で拡大するか、下の「Show X lines under 8px」で出る。':'。');
-  const H=A.rows*m.L,step=H/A.y;
-  $('at-y-i').textContent='L '+fmt(m.L)+'px・Row '+fmt(H)+'px'+(A.y>1?' ÷ '+A.y+' = '+fmt(r2(step))+'px'+(Math.abs(step-m.L)<.001?'（L と同じ。Row の中では Text と重なる）':'（'+fmt(r2(step/m.L))+'L。文字の線ではない）'):'')+'・Row Gutter '+fmt(A.gap*m.L)+'px'+(A.thru||A.gap>1?'':'（1L 以下は内側に文字の線が無いので、下の切り替えで見た目は変わらない）')+'。';
+  trackSync();const {H,RG}=rowSize(),step=H/A.y;
+  $('at-y-i').textContent='L '+fmt(m.L)+'px・Row '+fmt(r2(H))+'px'+(A.y>1?' ÷ '+A.y+' = '+fmt(r2(step))+'px'+(Math.abs(step-m.L)<.001?'（L と同じ。Row の中では Text と重なる）':'（'+fmt(r2(step/m.L))+'L。文字の線ではない）'):'')+'・Row Gutter '+fmt(r2(RG))+'px'+(A.thru||RG>m.L?'':'（1L 以下は内側に文字の線が無いので、下の切り替えで見た目は変わらない）')+'。';
   $('at-six-i').textContent=!A.six?'':atSix()?'紫の破線は見本。いまの割り付けは '+c.n+' Columns のままで、吸着も測定も見本は使わない。':'見本が出るのは 701〜1100px の幅だけ（いまは '+document.documentElement.clientWidth+'px）。';
   const t=atTargets(false),q=atTargets(true),y=!!(t.y.length||t.step),words=[t.x.length?'':A.sx?'X の線が見えていないので、横は吸着しない':'X はオフ',y?'':A.sy?'Y の線が見えていないので、縦は吸着しない':'Y はオフ',y&&!q.y.length&&!q.step?'文字は Baseline Grid (Text) だけに吸着する。いまは見えていない':''].filter(Boolean);
   $('at-snap-i').textContent=off?'間隔が「停止」の間は吸着も休む。':words.length?words.join('。')+'。':'見えている線だけに吸着する。';
@@ -3003,6 +3110,7 @@ function buildRhythm(){
 }
 window.swissTypeRefresh=()=>{layInfo();snapLater();typePanel();if(xsrc==='cur')showCode()};
 function applyLay(){
+  trackStyle();
   const L=S.lay,de=document.documentElement,pr=document.querySelector('.prose');
   pr.parentElement.style.setProperty('--m',L.m);pr.style.setProperty('--fhm',L.h);
   de.dataset.mw=L.mw;de.dataset.mal=L.al;
@@ -3935,7 +4043,7 @@ function initUI(){
 
 /* ---------- history ---------- */
 let HS=[],hi=-1,restoring=false;
-const snapAll=()=>({...aeSave(true),primary:S.primary,accent:S.accent,gridColor:S.gridColor,rules:clone(rules),lay:clone(S.lay),pg:{v:S.pg.v,snap:S.pg.snap,unit:S.pg.unit,band:S.pg.band,bl:S.pg.bl,blP:S.pg.blP,blH:S.pg.blH,to:S.pg.to,fit:S.pg.fit,os:S.pg.os,oe:S.pg.oe,lv:S.pg.lv,eg:S.pg.eg,mod:S.pg.mod,ov:S.pg.ov,cdiv:S.pg.cdiv,at:S.pg.at,B:S.pg.B,off:S.pg.off,L:S.pg.L,g:S.pg.g,a:S.pg.a}});
+const snapAll=()=>({...aeSave(true),primary:S.primary,accent:S.accent,gridColor:S.gridColor,rules:clone(rules),lay:clone(S.lay),pg:{v:S.pg.v,snap:S.pg.snap,unit:S.pg.unit,band:S.pg.band,bl:S.pg.bl,blP:S.pg.blP,blH:S.pg.blH,to:S.pg.to,fit:S.pg.fit,os:S.pg.os,oe:S.pg.oe,lv:S.pg.lv,eg:S.pg.eg,mod:S.pg.mod,ov:S.pg.ov,cdiv:S.pg.cdiv,at:S.pg.at,tr:S.pg.tr,B:S.pg.B,off:S.pg.off,L:S.pg.L,g:S.pg.g,a:S.pg.a}});
 /* key：同じ key が続く間は、時間に関係なく1つの履歴にまとめる（矢印での移動） */
 function commit(lb,merge=true,key=''){
   if(restoring)return;const s=snapAll(),now=Date.now(),top=HS[hi];
@@ -4085,7 +4193,7 @@ function typeCSS(ly,st){
  const mode=['balanced','readable','legacy'].includes(ly.type)?ly.type:'balanced',fn=window.swissTypeCompute;
  const out=['/* Typography profile: '+mode+'; exact responsive calculation: swiss-type.js. CSS-only fallback uses viewport steps. */',':root{--type-profile:'+mode+';}'];
  if(fn){for(const w of [0,320,360,390,430,500,560,600,700,820,1101,1200,1260,1320,1380,1440]){
- const vw=Math.max(320,w),n=vw<=700?4:12,G=vw<=700?16:28,inner=Math.min(1200,vw-2*Math.max(20,vw*.04)),a=vw>1100?inner-3*(inner+G)/n:inner,v=fn(vw,a,ly.m,mode);
+ const vw=Math.max(320,w),k=vw<=700?'phone':vw<=1100?'tablet':'desktop',t=trackOf(k,st.pg?.tr),{A:inner,G}=trackSize(t,vw),n=t.n,a=vw>1100?inner-railOf(k,n)*(inner+G)/n:inner,v=fn(vw,a,ly.m,mode);
  const m=rhythm.compute(v,r,Math.ceil(Math.min(84,Math.max(40,vw*.066))*1.08/14)*14);
  const css=':root{'+Object.entries(rhVars(m,r.mode==='off')).map(([k,x])=>k+':'+x+';').join('')+'--ls:'+v.ls.toFixed(4)+'em;--h2-line:'+v.h2+'px;--h3-line:'+v.h3+'px;}';
  out.push(w?'@media(min-width:'+w+'px){'+css+'}':css);
@@ -4119,7 +4227,7 @@ function plExport(st){
   if(res.held.length)L.push('','/* 保留 '+res.held.length+'件：原文が変わって、同じ部品だと言い切れない物は入れていない */');
   return L;
 }
-const jsonFor=(st,name)=>JSON.stringify({name,format:'swiss-blog/v1',...aeJSON(st),colors:{primary:st.primary,accent:st.accent,grid:st.gridColor},pageGrid:st.pg,layout:{...DEF.lay,...st.lay,face:faceNow(st.lay?.face||DEF.lay.face),rhythm:exportGrid(st)},rules:st.rules||{},tokens:{B:exportMetrics(st).L,halfB:exportMetrics(st).q,gridStep:exportGrid(st).mode==='off'?null:exportMetrics(st).step,cols:{desktop:12,phone:4},gutter:{desktop:28,phone:16},type:{body:exportMetrics(st).fs+'/'+exportMetrics(st).L,...exportMetrics(st).values}}},null,2);
+const jsonFor=(st,name)=>JSON.stringify({name,format:'swiss-blog/v1',...aeJSON(st),colors:{primary:st.primary,accent:st.accent,grid:st.gridColor},pageGrid:st.pg,layout:{...DEF.lay,...st.lay,face:faceNow(st.lay?.face||DEF.lay.face),rhythm:exportGrid(st)},rules:st.rules||{},tokens:{B:exportMetrics(st).L,halfB:exportMetrics(st).q,gridStep:exportGrid(st).mode==='off'?null:exportMetrics(st).step,cols:{desktop:trackOf('desktop',st.pg?.tr).n,phone:trackOf('phone',st.pg?.tr).n},gutter:{desktop:trackOf('desktop',st.pg?.tr).G,phone:trackOf('phone',st.pg?.tr).G},type:{body:exportMetrics(st).fs+'/'+exportMetrics(st).L,...exportMetrics(st).values}}},null,2);
 function showCode(){const st=xsrc==='cur'?snapState():xstate;$('code').textContent=cssFor(st,xsrc==='cur'?'current':xname,xsrc==='cur')}
 let DL=null;
 function crc32(u){let c=~0;for(let i=0;i<u.length;i++){c^=u[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xEDB88320&-(c&1))}return ~c>>>0}
@@ -4619,7 +4727,7 @@ window.ArticleEditor=Object.freeze({
   state(){flushLive();return JSON.parse(jsonFor(snapState(),'current'))},
   importState(o,{dry=false}={}){return importState(o,dry)},
   css(){flushLive();return cssFor(snapState(),'current',true)},
-  resetStyles(){++gfChangeID;++gfActionID;rules={};S.pg.ov={};S.lay=clone(DEF.lay);applyLay();saveUI();applyRules();showProps();syncNums();commit('記事CSSリセット')},
+  resetStyles(){++gfChangeID;++gfActionID;rules={};S.pg.ov={};S.pg.tr={};S.lay=clone(DEF.lay);applyLay();saveUI();applyRules();showProps();syncNums();commit('記事CSSリセット')},
   commit(label){flushLive();commit(String(label),false)},
   undo(){flushLive();restore(hi-1)},redo(){flushLive();restore(hi+1)},
   canUndo:()=>hi>0,canRedo:()=>hi<HS.length-1,
@@ -5032,8 +5140,8 @@ function swissTypeCompute(vw,available,m=35,mode='balanced'){
 function swissType(){
  const vw=de.clientWidth||innerWidth,pr=document.querySelector('.prose'),grid=pr?.parentElement,rs=getComputedStyle(de),gs=grid?getComputedStyle(grid):rs;
  const state=window.swissTypeState?.(),m=state?.m||parseFloat(gs.getPropertyValue('--m'))||35,mode=state?.type||rs.getPropertyValue('--type-profile').trim()||'balanced';
- const n=+rs.getPropertyValue('--cols')||12,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
- const available=Math.max(1,vw>1100?inner-3*(inner+G)/n:inner);
+ const n=+rs.getPropertyValue('--cols')||12,q=rs.getPropertyValue('--rail').trim(),rail=q===''?3:+q,G=parseFloat(gs.columnGap)||0,inner=grid?.clientWidth||Math.min(1200,vw-2*Math.max(20,vw*.04));
+ const available=Math.max(1,vw>1100?inner-rail*(inner+G)/n:inner);
  const v=swissTypeCompute(vw,available,m,mode);
  for(const [k,val] of Object.entries({'--fs':v.fs+'px','--B':v.L+'px','--b':v.q+'px','--ls':v.ls.toFixed(4)+'em','--h2-line':v.h2+'px','--h3-line':v.h3+'px'}))de.style.setProperty(k,val);
  de.dataset.cpl=v.cpl.toFixed(1);de.dataset.typeProfile=mode;window.swissTypeMetrics=v;
